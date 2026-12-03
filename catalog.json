@@ -144,6 +144,10 @@
     "ca": "Tots surten amb l'àudio apagat. Canvia'ls tots alhora al projecte: la millora es nota quan no en queda cap d'antic.",
     "es": "Todos salen con el audio apagado. Cámbialos todos a la vez en el proyecto: la mejora se nota cuando no queda ninguno antiguo.",
     "en": "They all ship with audio off. Replace them all at once in your project: the gain shows when no old one is left."
+   },
+   "neutral": {
+    "Motion": 1,
+    "Birthanim": "off"
    }
   },
   {
@@ -192,6 +196,15 @@
     "ca": "Tots surten amb l'àudio apagat. Canvia'ls tots alhora al projecte: la millora es nota quan no en queda cap d'antic.",
     "es": "Todos salen con el audio apagado. Cámbialos todos a la vez en el proyecto: la mejora se nota cuando no queda ninguno antiguo.",
     "en": "They all ship with audio off. Replace them all at once in your project: the gain shows when no old one is left."
+   },
+   "neutral": {
+    "Pathsizeby": "short",
+    "Gridrowsmode": "divide",
+    "Gridgapy": {
+     "from": "Gridgap",
+     "mul": 1
+    },
+    "Gridalt": false
    }
   },
   {
@@ -314,6 +327,17 @@
     "ca": "Tots surten amb l'àudio apagat. Canvia'ls tots alhora al projecte: la millora es nota quan no en queda cap d'antic.",
     "es": "Todos salen con el audio apagado. Cámbialos todos a la vez en el proyecto: la mejora se nota cuando no queda ninguno antiguo.",
     "en": "They all ship with audio off. Replace them all at once in your project: the gain shows when no old one is left."
+   },
+   "stop": "Stop",
+   "care": {
+    "before": "2.0.0",
+    "ca": "Passa d'11 sortides a 3: la imatge amb les capes que triïs, les cares i l'estat. Cal refer els cables.",
+    "es": "Pasa de 11 salidas a 3: la imagen con las capas que elijas, las caras y el estado. Hay que rehacer los cables.",
+    "en": "It goes from 11 outputs to 3: the image with the layers you choose, the faces and the status. Cables need redoing."
+   },
+   "neutral": {
+    "Coverage": 1,
+    "Gridshuffleevery": "off"
    }
   },
   {
@@ -351,6 +375,42 @@
     "ca": "Tots surten amb l'àudio apagat. Canvia'ls tots alhora al projecte: la millora es nota quan no en queda cap d'antic.",
     "es": "Todos salen con el audio apagado. Cámbialos todos a la vez en el proyecto: la mejora se nota cuando no queda ninguno antiguo.",
     "en": "They all ship with audio off. Replace them all at once in your project: the gain shows when no old one is left."
+   },
+   "neutral": {
+    "Spherepolys": "triangles",
+    "Segments": {
+     "from": "Detail",
+     "mul": 2,
+     "min": 6,
+     "max": 128
+    },
+    "Rows": {
+     "from": "Detail",
+     "mul": 0.3333333333333333,
+     "min": 1
+    },
+    "Cubediv": {
+     "from": "Detail",
+     "mul": 0.25,
+     "min": 1
+    },
+    "Sidediv": 1,
+    "Caprings": 0,
+    "Edgeset": "polygons",
+    "Pattern": "off",
+    "Movemode": "off",
+    "Moveposx": 0,
+    "Moveposy": 0,
+    "Gradtilt": 0,
+    "Gradturn": 0,
+    "Gradangle": 90,
+    "Gradstart": 0,
+    "Gradend": 1,
+    "Gradmid": 0.5,
+    "Gradrepeat": 1,
+    "Gradmirror": false,
+    "Gradbands": 0,
+    "Gradflow": 0
    }
   },
   {
@@ -399,6 +459,23 @@
     "ca": "Tots surten amb l'àudio apagat. Canvia'ls tots alhora al projecte: la millora es nota quan no en queda cap d'antic.",
     "es": "Todos salen con el audio apagado. Cámbialos todos a la vez en el proyecto: la mejora se nota cuando no queda ninguno antiguo.",
     "en": "They all ship with audio off. Replace them all at once in your project: the gain shows when no old one is left."
+   },
+   "neutral": {
+    "Diagonals": 0,
+    "Wround": 0,
+    "Woval": 0,
+    "Wrounded": 0,
+    "Wcurved": 0,
+    "Wtwisted": 0,
+    "Wtapered": 0,
+    "Wwarch": 0,
+    "Wwround": 0,
+    "Wwpointed": 0,
+    "Wwcross": 0,
+    "Wwdiamond": 0,
+    "Parkchance": 0,
+    "Plazachance": 0,
+    "Wwrect": 1
    }
   },
   {
@@ -525,6 +602,12 @@
     "ca": "Tots surten amb l'àudio apagat. Canvia'ls tots alhora al projecte: la millora es nota quan no en queda cap d'antic.",
     "es": "Todos salen con el audio apagado. Cámbialos todos a la vez en el proyecto: la mejora se nota cuando no queda ninguno antiguo.",
     "en": "They all ship with audio off. Replace them all at once in your project: the gain shows when no old one is left."
+   },
+   "care": {
+    "before": "2.0.0",
+    "ca": "La impressió (tintes, trames i paper) ha passat a printFX i el Light Leak ja no hi és.",
+    "es": "La impresión (tintas, tramas y papel) pasó a printFX y el Light Leak ya no está.",
+    "en": "Printing (inks, screens and paper) moved to printFX, and Light Leak is gone."
    }
   },
   {
@@ -767,6 +850,15 @@
     "ca": "Compon quatre capes a la seva mida original sobre un llenç: posició, gir, escala, retall, ordre, opacitat i barreja.",
     "es": "Compone cuatro capas a su tamaño original sobre un lienzo: posición, giro, escala, recorte, orden, opacidad y mezcla.",
     "en": "Composes four layers at native size on a canvas: position, rotation, scale, crop, order, opacity and blending."
+   },
+   "was": [
+    "composeFX"
+   ],
+   "care": {
+    "before": "1.1.0",
+    "ca": "`Order` va al revés que a composeFX: ara 1 és la capa de sobre. Valor nou = 5 − el que tenies.",
+    "es": "`Order` va al revés que en composeFX: ahora 1 es la capa de encima. Valor nuevo = 5 − el que tenías.",
+    "en": "`Order` runs the other way from composeFX: 1 is now the top layer. New value = 5 − the old one."
    }
   },
   {
@@ -780,7 +872,10 @@
     "ca": "Mesclador de sis canals amb mode i opacitat per canal, Solo, Mute, Flash, Master, Blackout i multiview.",
     "es": "Mezclador de seis canales con modo y opacidad por canal, Solo, Mute, Flash, Master, Blackout y multiview.",
     "en": "Six-channel mixer with mode and opacity per channel, Solo, Mute, Flash, Master, Blackout and multiview."
-   }
+   },
+   "was": [
+    "mixer6FX"
+   ]
   },
   {
    "name": "switcherMIX",
@@ -804,6 +899,9 @@
     "ca": "Tots surten amb l'àudio apagat. Canvia'ls tots alhora al projecte: la millora es nota quan no en queda cap d'antic.",
     "es": "Todos salen con el audio apagado. Cámbialos todos a la vez en el proyecto: la mejora se nota cuando no queda ninguno antiguo.",
     "en": "They all ship with audio off. Replace them all at once in your project: the gain shows when no old one is left."
+   },
+   "neutral": {
+    "Autosource": "beat"
    }
   },
   {
@@ -862,6 +960,30 @@
     "ca": "Learn agafa qualsevol paràmetre editable: també textos, fonts, mides, fitxers i operadors. Les llistes llargues s'obren en dos tocs.",
     "es": "Learn coge cualquier parámetro editable: también textos, fuentes, tamaños, archivos y operadores. Las listas largas se abren en dos toques.",
     "en": "Learn picks up any editable parameter: texts, fonts, sizes, files and operators too. Long lists open in two taps."
+   },
+   "keep": {
+    "storage": [
+     "cc_install"
+    ]
+   }
+  },
+  {
+   "name": "libraryCTRL",
+   "cat": "CTRL",
+   "version": "1.0.0",
+   "file": "tox/CTRL/libraryCTRL.tox",
+   "size": 53454,
+   "sha256": "a14aae8e11519f8d6bc5c38d84c7ea7204211ce01d27d02b01acbf61663b56c7",
+   "what": {
+    "ca": "Posa al dia els mòduls d'un projecte i n'hi afegeix de nous: et diu què canvia, conserva cables i ajustos i sempre pots tornar enrere.",
+    "es": "Pone al día los módulos de un proyecto y le añade otros nuevos: te dice qué cambia, conserva cables y ajustes y siempre puedes volver atrás.",
+    "en": "Brings a project's modules up to date and adds new ones: it tells you what changes, keeps cables and settings, and you can always go back."
+   },
+   "date": "2026-12-03",
+   "news": {
+    "ca": "Mòdul nou. Et diu quins mòduls del projecte tenen una versió més nova, els canvia conservant cables i ajustos, i n'afegeix d'altres des de la biblioteca.",
+    "es": "Módulo nuevo. Te dice qué módulos del proyecto tienen una versión más nueva, los cambia conservando cables y ajustes, y añade otros desde la librería.",
+    "en": "New module. Tells you which modules in your project have a newer version, swaps them keeping cables and settings, and adds others from the library."
    }
   },
   {
@@ -881,6 +1003,11 @@
     "ca": "Learn reconeix paràmetres amb símbols o accents al nom i mòduls afegits al projecte amb Learn ja activat.",
     "es": "Learn reconoce parámetros con símbolos o tildes en el nombre y módulos añadidos al proyecto con Learn ya encendido.",
     "en": "Learn recognises parameters with symbols or accents in their name, and modules added to the project while Learn is already on."
+   },
+   "keep": {
+    "storage": [
+     "midi_off"
+    ]
    }
   },
   {
@@ -907,6 +1034,11 @@
     "ca": "Adorm i desperta mòduls a mà o per escenes perquè el que no es veu no gasti, i diu quant costa cadascun.",
     "es": "Duerme y despierta módulos a mano o por escenas para que lo que no se ve no gaste, y dice cuánto cuesta cada uno.",
     "en": "Puts modules to sleep and wakes them, by hand or by scenes, so what isn't seen costs nothing, and tells you what each one costs."
+   },
+   "keep": {
+    "storage": [
+     "pw_managed"
+    ]
    }
   },
   {
@@ -944,6 +1076,11 @@
     "ca": "Tots surten amb l'àudio apagat. Canvia'ls tots alhora al projecte: la millora es nota quan no en queda cap d'antic.",
     "es": "Todos salen con el audio apagado. Cámbialos todos a la vez en el proyecto: la mejora se nota cuando no queda ninguno antiguo.",
     "en": "They all ship with audio off. Replace them all at once in your project: the gain shows when no old one is left."
+   },
+   "keep": {
+    "dats": [
+     "bank"
+    ]
    }
   },
   {
@@ -996,7 +1133,10 @@
     "ca": "Les sortides del projecte en un node: NDI, Spout i pantalla completa, per zona o en finestra.",
     "es": "Las salidas del proyecto en un nodo: NDI, Spout y pantalla completa, por zona o en ventana.",
     "en": "The project's outputs in one node: NDI, Spout and display, full screen, by area or in a window."
-   }
+   },
+   "was": [
+    "outXPORT"
+   ]
   },
   {
    "name": "ledOUT",

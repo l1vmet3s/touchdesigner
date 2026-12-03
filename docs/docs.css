@@ -508,3 +508,7 @@ footer { max-width: 1200px; margin-left: auto; margin-right: auto; }
 .nw { border-top: 1px solid var(--hair); padding: 20px 0 24px; display: grid; gap: 14px; scroll-margin-top: 80px; }
 .nw > p { max-width: 76ch; }
 .nw .mate b { font-weight: 400; color: var(--muted); }
+/* portada: libraryCTRL */
+.libstart { align-items: start; }
+.libstart .btn { text-transform: none; }
+.libstart .shots img { border: 1px solid var(--hair); }

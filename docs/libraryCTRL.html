@@ -1,0 +1,2173 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>libraryCTRL · l1vmet3s.av</title>
+<meta name="description" content="Brings a project&#x27;s modules up to date and adds new ones: it tells you what changes, keeps cables and settings, and you can always go back.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Redaction+35:ital,wght@0,400;0,700;1,400&family=Datatype:wdth,wght@50..100,100..900&display=swap">
+<link rel="stylesheet" href="docs.css">
+<link rel="alternate" type="application/rss+xml" title="l1vmet3s.av" href="feed-en.xml">
+</head>
+<body>
+<div class="top"><div class="wrap"><a class="brand" href="index.html">l1vmet3s<span>.av</span></a><nav><a href="index.html" aria-current="page"><span data-l="ca" lang="ca">Mòduls</span><span data-l="es" lang="es">Módulos</span><span data-l="en" lang="en">Modules</span></a><a href="news.html"><span data-l="ca" lang="ca">Novetats</span><span data-l="es" lang="es">Novedades</span><span data-l="en" lang="en">News</span></a><a href="start.html"><span data-l="ca" lang="ca">Començar</span><span data-l="es" lang="es">Empezar</span><span data-l="en" lang="en">Start</span></a><a href="concepts.html"><span data-l="ca" lang="ca">Idees</span><span data-l="es" lang="es">Ideas</span><span data-l="en" lang="en">Ideas</span></a><a href="method.html"><span data-l="ca" lang="ca">Taller</span><span data-l="es" lang="es">Taller</span><span data-l="en" lang="en">Workshop</span></a></nav>
+<div class="langs" role="group" aria-label="Idioma"><button data-lang="ca">CA</button><button data-lang="es">ES</button><button data-lang="en">EN</button></div></div></div>
+<main>
+<div class="r-ctrl"><header class="wrap mh"><div class="crumb"><a href="index.html"><span data-l="ca" lang="ca">Mòduls</span><span data-l="es" lang="es">Módulos</span><span data-l="en" lang="en">Modules</span></a><span>/</span><a href="index.html?fam=CTRL#moduls">CTRL</a></div>
+<h1>library<i>CTRL</i></h1><p class="lead"><span data-l="ca" lang="ca">Posa al dia els mòduls d&#x27;un projecte i n&#x27;hi afegeix de nous: et diu què canvia, conserva cables i ajustos i sempre pots tornar enrere.</span><span data-l="es" lang="es">Pone al día los módulos de un proyecto y le añade otros nuevos: te dice qué cambia, conserva cables y ajustes y siempre puedes volver atrás.</span><span data-l="en" lang="en">Brings a project&#x27;s modules up to date and adds new ones: it tells you what changes, keeps cables and settings, and you can always go back.</span></p>
+<div class="facts"><span>v<b>1.0.0</b></span><span><b>34</b> <span data-l="ca" lang="ca">controls</span><span data-l="es" lang="es">controles</span><span data-l="en" lang="en">controls</span></span><span><b>20</b> <span data-l="ca" lang="ca">operadors</span><span data-l="es" lang="es">operadores</span><span data-l="en" lang="en">operators</span></span><span><b>2105</b> <span data-l="ca" lang="ca">línies de codi</span><span data-l="es" lang="es">líneas de código</span><span data-l="en" lang="en">lines of code</span></span><span><b>52</b> KB</span></div><div class="getbar"><a class="btn primary" href="../tox/CTRL/libraryCTRL.tox" download><span data-l="ca" lang="ca">Baixa</span><span data-l="es" lang="es">Descargar</span><span data-l="en" lang="en">Download</span> libraryCTRL.tox</a><a class="btn" href="news.html#libraryCTRL-1.0.0"><span data-l="ca" lang="ca">Què hi ha de nou</span><span data-l="es" lang="es">Qué hay de nuevo</span><span data-l="en" lang="en">What's new</span></a></div></header>
+<div class="wrap mbody"><aside class="rail"><ol><li><a href="#look"><span data-l="ca" lang="ca">Mirar</span><span data-l="es" lang="es">Mirar</span><span data-l="en" lang="en">Look</span></a></li><li><a href="#use"><span data-l="ca" lang="ca">Usar</span><span data-l="es" lang="es">Usar</span><span data-l="en" lang="en">Use</span></a></li><li><a href="#pars"><span data-l="ca" lang="ca">Paràmetres</span><span data-l="es" lang="es">Parámetros</span><span data-l="en" lang="en">Parameters</span></a></li><li><a href="#understand"><span data-l="ca" lang="ca">Entendre</span><span data-l="es" lang="es">Entender</span><span data-l="en" lang="en">Understand</span></a></li><li><a href="#inside"><span data-l="ca" lang="ca">Per dins</span><span data-l="es" lang="es">Por dentro</span><span data-l="en" lang="en">Inside</span></a></li><li><a href="#workshop"><span data-l="ca" lang="ca">Taller</span><span data-l="es" lang="es">Taller</span><span data-l="en" lang="en">Workshop</span></a></li></ol></aside><div>
+<section id="look" aria-label="Look">
+<div class="mimg tile"><img src="img/libraryCTRL.webp" width="680" height="684" alt="libraryCTRL"></div>
+<div class="ports"><ul><li><em><span data-l="ca" lang="ca">sense entrades</span><span data-l="es" lang="es">sin entradas</span><span data-l="en" lang="en">no inputs</span></em></li></ul><div class="bx">libraryCTRL</div><ul class="o"><li><b>out1</b><span class="fm">CHOP</span><em>state</em></li></ul></div></section>
+<section id="use"><div class="sec-head"><h2><span data-l="ca" lang="ca">Usar</span><span data-l="es" lang="es">Usar</span><span data-l="en" lang="en">Use</span></h2></div><div class="stackv">
+<div class="try"><b><span data-l="ca" lang="ca">Prova això</span><span data-l="es" lang="es">Prueba esto</span><span data-l="en" lang="en">Try this</span></b><p><span data-l="ca" lang="ca">En un projecte antic, prem <code>Check Now</code> i llegeix <code>What&#x27;s New</code> d&#x27;un mòdul abans de fer <code>Update This One</code>. Després prova <code>Restore Previous Version</code>.</span><span data-l="es" lang="es">En un proyecto antiguo, pulsa <code>Check Now</code> y lee <code>What&#x27;s New</code> de un módulo antes de darle a <code>Update This One</code>. Después prueba <code>Restore Previous Version</code>.</span><span data-l="en" lang="en">In an old project, press <code>Check Now</code> and read a module&#x27;s <code>What&#x27;s New</code> before <code>Update This One</code>. Then try <code>Restore Previous Version</code>.</span></p></div>
+<p class="esn"><span data-l="ca" lang="ca">Aquesta part és en castellà.</span><span data-l="es" lang="es"></span><span data-l="en" lang="en">This part is in Spanish.</span></p>
+<div class="md" lang="es"><ol><li>Arrastrar <code>tox/CTRL/libraryCTRL.tox</code> a cualquier sitio del proyecto.</li><li><b>CHECK NOW</b>. En la lista: flúor = versión nueva que conserva todo; ámbar = pierde algo o es un cambio grande; gris = al día.</li><li>Pulsar una fila para leer qué cambia. <b>UPDATE</b> para ese, <b>UPDATE ALL</b> para todos los que no pierden nada.</li><li>Si no convence, <b>GO BACK TO</b> en la misma ficha.</li><li>Guardar el proyecto cuando esté bien: hasta entonces, el <code>.toe</code> del disco sigue con los módulos viejos.</li><li><b>LIBRARY</b>: la librería por categorías. <b>ADD</b> pone el módulo en la red que estás mirando.</li><li>Página Palette → <b>Update My Palette</b>: la librería, ordenada, en la paleta de TouchDesigner.</li></ol>
+<p><b>Al sacar una versión de un módulo</b> (mantenedores): si estrena opciones que salen encendidas, apuntar en <code>docs/web/library.json</code> → <code>neutral</code> el valor que deja la imagen como estaba; si hay que avisar de algo, en <code>care</code>; si cambia de nombre, en <code>was</code>; si guarda algo que no es un parámetro, en <code>keep</code>. Después, <code>python3 tools/build_docs.py</code> rehace <code>catalog.json</code>. Al añadir un módulo nuevo, <code>python3 tools/link_palette.py</code> lo enlaza en la paleta de este ordenador.</p>
+<p><b>Export</b>: COMP vacío en <code>test_box</code> → build1 → build2 → build3 → build4 → <b>en otra llamada</b>, build5 + guardar en <code>tox/CTRL/</code> → <code>tools/sign_tox.py</code> → cargar en frío.</p>
+<p><b>Límites</b>: lo cambiado a mano dentro de un módulo no pasa al nuevo (está en la copia); no se actualiza a sí mismo; no mira dentro de los módulos de la librería ni en otros <code>.toe</code>.</p></div>
+<h3><span data-l="ca" lang="ca">Va bé amb</span><span data-l="es" lang="es">Va bien con</span><span data-l="en" lang="en">Goes well with</span></h3><div class="mate"><a class="r-src" href="typeGEN.html">typeGEN</a><a class="r-fx" href="stackFX.html">stackFX</a><a class="r-src" href="faceTrackGEN.html">faceTrackGEN</a><a class="r-fx" href="loopFX.html">loopFX</a><a class="r-fx" href="composeMIX.html">composeMIX</a><a class="r-ctrl" href="sceneCTRL.html">sceneCTRL</a></div>
+</div></section>
+<section id="pars"><div class="sec-head"><h2><span data-l="ca" lang="ca">Paràmetres</span><span data-l="es" lang="es">Parámetros</span><span data-l="en" lang="en">Parameters</span></h2></div><p class="hint" style="margin-bottom:16px"><span data-l="ca" lang="ca">El panell real del mòdul amb els seus valors per defecte. Prem una fila per saber què fa; les notes són en castellà.</span><span data-l="es" lang="es">El panel real del módulo con sus valores por defecto. Pulsa una fila para saber qué hace.</span><span data-l="en" lang="en">The module's real panel with its default values. Press a row to see what it does; notes are in Spanish.</span></p><div class="pp" id="panel"></div></section>
+<section id="understand"><div class="sec-head"><h2><span data-l="ca" lang="ca">Entendre</span><span data-l="es" lang="es">Entender</span><span data-l="en" lang="en">Understand</span></h2></div><div class="stackv"><p class="big"><span data-l="ca" lang="ca">Carrega la versió nova aturada, hi passa tot el que havies tocat, desa la vella al disc i només llavors les canvia. No mira ni es connecta enlloc si no l&#x27;hi demanes.</span><span data-l="es" lang="es">Carga la versión nueva parada, le pasa todo lo que habías tocado, guarda la vieja en el disco y solo entonces las cambia. No mira ni se conecta a nada si no se lo pides.</span><span data-l="en" lang="en">It loads the new version while it&#x27;s stopped, hands it everything you had touched, saves the old one to disk, and only then swaps them. It never checks or connects unless you ask.</span></p>
+<h3><span data-l="ca" lang="ca">Les idees que hi ha a sota</span><span data-l="es" lang="es">Las ideas que hay debajo</span><span data-l="en" lang="en">The ideas underneath</span></h3><div class="mate"><a href="concepts.html#textures"><span data-l="ca" lang="ca">Imatges com a dades</span><span data-l="es" lang="es">Imágenes como datos</span><span data-l="en" lang="en">Images as data</span></a></div>
+</div></section>
+<section id="inside"><div class="sec-head"><h2><span data-l="ca" lang="ca">Per dins</span><span data-l="es" lang="es">Por dentro</span><span data-l="en" lang="en">Inside</span></h2></div><div class="netbar" id="netbar"></div><div class="inside"><div class="net" id="net"></div><aside class="info" id="netinfo" aria-live="polite"></aside></div>
+<div style="margin-top:24px"><p class="esn"><span data-l="ca" lang="ca">Aquesta part és en castellà.</span><span data-l="es" lang="es"></span><span data-l="en" lang="en">This part is in Spanish.</span></p>
+<details class="fold "><summary>El recorrido de la señal <small>esquema en texto</small></summary><div class="in md"><pre class="code">list_exec (Parameter Execute, pars propios) ─┐
+tile_click (Panel Execute, clics del panel) ─┼→ util ── toda la lógica; nada por frame
+start (Execute, onStart / onCreate) ─────────┘    │
+                                                  ├→ stage (Base COMP con el cooking apagado): aquí se carga el .tox nuevo
+                                                  ├→ items (Table: un módulo del proyecto por fila)
+                                                  ├→ report (Text: lo que pasó en la última actualización)
+                                                  ├→ state (Constant) → null_out → out1
+                                                  └→ panel:
+   tile_size, tile_data (Script TOP: las cajas) ─┐
+   tile_spec (Table) → tile_txt (Text TOP) ──────┴→ tile_glsl → null_tile → tile (Container) ← win (Window COMP)</pre>
+<p>Fuera del módulo, y solo cuando se pide: los módulos del proyecto que se cambian, la copia en Documentos, lo bajado de la web y la carpeta <code>l1vmet3s</code> de la paleta.</p></div></details>
+<details class="fold "><summary>Operador a operador <small>configuración clave</small></summary><div class="in md"><div class="table-wrap"><table><thead><tr><th>Operador</th><th>Configuración clave</th></tr></thead><tbody><tr><td><code>util</code></td><td>Todo el Python. build1 lo escribe entero; build2, build3 y build4 reponen cada uno su sección, en su sitio</td></tr><tr><td><code>list_exec</code></td><td>Parameter Execute sobre <code>..</code>, solo pars propios: <code>on_change</code> y <code>on_pulse</code></td></tr><tr><td><code>start</code></td><td>Execute con <code>onStart</code> y <code>onCreate</code>. Nada por frame</td></tr><tr><td><code>stage</code></td><td>Base COMP con <code>allowCooking = False</code>: el <code>.tox</code> nuevo se carga aquí y no arranca nada (ni cámaras, ni red, ni procesos)</td></tr><tr><td><code>items</code></td><td><code>path module cat from to state lost losttext skip</code>: la lista de PROJECT</td></tr><tr><td><code>report</code></td><td>Texto largo del último cambio</td></tr><tr><td><code>state</code> → <code>null_out</code> → <code>out1</code></td><td>Constant que solo se escribe al cambiar</td></tr><tr><td><code>tile_size</code>, <code>tile_data</code></td><td>Nº de cajas y sus rectángulos, colores y tipo en una textura N × 3 (Script TOP, rgba32f)</td></tr><tr><td><code>tile_spec</code> → <code>tile_txt</code></td><td>Todos los textos del panel en un solo Text TOP (Arial Bold, Spec DAT)</td></tr><tr><td><code>tile_glsl</code> → <code>null_tile</code> → <code>tile</code></td><td>Dibuja las cajas y colorea el texto por zonas; Container de 680 × 684, también el visor del nodo</td></tr><tr><td><code>tile_click</code></td><td>Panel Execute (<code>lselect</code>): busca la caja pulsada y hace lo suyo</td></tr><tr><td><code>win</code></td><td>Window COMP; <code>winop</code> solo mientras está abierta; <code>cursorvisible = alwaysvisible</code>; Esc cierra</td></tr></tbody></table></div>
+<h3>De dónde sale la información</h3>
+<ul><li><b><code>catalog.json</code></b> (raíz de la librería; lo escribe <code>tools/build_docs.py</code>): por módulo, versión, archivo, tamaño y sha256, qué hace y las novedades en tres idiomas.</li><li><b><code>docs/web/library.json</code></b> (a mano; <code>build_docs.py</code> lo mete en el catálogo): lo que una versión nueva necesita para entrar bien en un proyecto que ya existe.</li></ul>
+<div class="table-wrap"><table><thead><tr><th>Clave</th><th>Para qué</th></tr></thead><tbody><tr><td><code>was</code></td><td>Nombres anteriores de un módulo (<a href="composeMIX.html"><code>composeMIX</code></a> era <code>composeFX</code>)</td></tr><tr><td><code>keep</code></td><td>Lo que no son parámetros y tiene que pasar: DATs y entradas del storage (el banco de sceneCTRL…)</td></tr><tr><td><code>stop</code></td><td>El pulso que hay que dar al viejo antes de cambiarlo (el detector de faceTrackGEN)</td></tr><tr><td><code>care</code></td><td>Avisos por versión, en tres idiomas</td></tr><tr><td><code>neutral</code></td><td>El valor que deja <b>como estaba</b> cada opción que estrena una versión: el <code>.tox</code> sale con un ejemplo encendido</td></tr></tbody></table></div></div></details>
+</div>
+</section>
+<section id="workshop"><div class="sec-head"><h2><span data-l="ca" lang="ca">Taller</span><span data-l="es" lang="es">Taller</span><span data-l="en" lang="en">Workshop</span></h2></div><div class="stackv">
+<h3><span data-l="ca" lang="ca">El codi</span><span data-l="es" lang="es">El código</span><span data-l="en" lang="en">The code</span></h3><div><details class="fold src" id="src-util"><summary><code>util</code> <small>python · 1999 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python"># libraryCTRL util — fase 1: catálogo, módulos del proyecto, actualizar, informe y volver atrás. Todo por pulso.
+import hashlib, json, os, re, time
+
+STATE = {}                                       # por ruta del COMP: catálogo, filas, cola, fichas de cada .tox
+HEAD = [&#x27;path&#x27;, &#x27;module&#x27;, &#x27;cat&#x27;, &#x27;from&#x27;, &#x27;to&#x27;, &#x27;state&#x27;, &#x27;lost&#x27;, &#x27;losttext&#x27;, &#x27;skip&#x27;]
+NL = chr(10)
+ARROW = &#x27; &#x27; + chr(8594) + &#x27; &#x27;
+
+
+def state(comp):
+	return STATE.setdefault(comp.path, {})
+
+
+def say(comp, msg, name=&#x27;Status&#x27;):
+	p = comp.par[name]
+	if p.eval() != msg:
+		p.val = msg
+
+
+def out(comp, **kw):
+	st = comp.op(&#x27;state&#x27;)
+	for i, n in enumerate((&#x27;modules&#x27;, &#x27;outdated&#x27;, &#x27;busy&#x27;)):
+		if n in kw and st.par[&#x27;const%dvalue&#x27; % i].eval() != kw[n]:
+			st.par[&#x27;const%dvalue&#x27; % i].val = kw[n]
+
+
+def locked(comp):
+	if ui.performMode:
+		say(comp, &#x27;Not in Perform Mode&#x27;)
+		return True
+	if state(comp).get(&#x27;busy&#x27;):
+		say(comp, &#x27;Still working, wait&#x27;)
+		return True
+	return False
+
+
+# ---- la librería: una carpeta con catalog.json y tox/&lt;CAT&gt;/
+def documents():
+	return os.path.dirname(os.path.dirname(app.userPaletteFolder))
+
+
+def library(comp):
+	&quot;&quot;&quot;Carpeta de la librería. Vacía: la de la paleta (l1vmet3s dentro de ella, o el sitio al que apuntan sus enlaces).&quot;&quot;&quot;
+	f = comp.par.Folder.eval()
+	if f:
+		try:
+			f = tdu.expandPath(f)
+		except Exception:
+			pass
+		tries = [f, os.path.dirname(f.rstrip(&#x27;/&#x27;))]
+	else:
+		pal = app.userPaletteFolder
+		tries = [os.path.join(pal, &#x27;l1vmet3s&#x27;), os.path.dirname(os.path.dirname(os.path.realpath(os.path.join(pal, &#x27;CTRL&#x27;))))]
+	for t in tries:
+		if os.path.isfile(os.path.join(t, &#x27;catalog.json&#x27;)):
+			return t.replace(chr(92), &#x27;/&#x27;)
+	return None
+
+
+def load_catalog(comp):
+	s = state(comp)
+	root = library(comp)
+	s[&#x27;root&#x27;], s[&#x27;cat&#x27;], s[&#x27;was&#x27;] = root, {}, {}
+	if root is None:
+		return False
+	with open(root + &#x27;/catalog.json&#x27;, encoding=&#x27;utf-8&#x27;) as f:
+		d = json.load(f)
+	for m in d[&#x27;modules&#x27;]:
+		s[&#x27;cat&#x27;][m[&#x27;name&#x27;]] = m
+		for w in m.get(&#x27;was&#x27;, ()):
+			s[&#x27;was&#x27;][w] = m[&#x27;name&#x27;]
+	return True
+
+
+def fetch(comp, m):
+	&quot;&quot;&quot;Ruta del .tox comprobado con su sha256, o un texto con el problema.&quot;&quot;&quot;
+	f = state(comp)[&#x27;root&#x27;] + &#x27;/&#x27; + m[&#x27;file&#x27;]
+	if not os.path.isfile(f):
+		return None, &#x27;file missing: &#x27; + m[&#x27;file&#x27;]
+	with open(f, &#x27;rb&#x27;) as h:
+		if hashlib.sha256(h.read()).hexdigest() != m[&#x27;sha256&#x27;]:
+			return None, m[&#x27;name&#x27;] + &#x27;: the file does not match the catalog&#x27;
+	return f, &#x27;&#x27;
+
+
+def clear(box):
+	for c in list(box.children):
+		c.destroy()
+
+
+def load(comp, f):
+	&quot;&quot;&quot;Carga un .tox sin que arranque nada: stage tiene el cooking apagado.&quot;&quot;&quot;
+	box = comp.op(&#x27;stage&#x27;)
+	box.allowCooking = False
+	clear(box)
+	return box.loadTox(f)
+
+
+# ---- los módulos del proyecto
+def vtuple(v):
+	return tuple(int(x) for x in re.findall(&#x27;[0-9]+&#x27;, v)[:3])
+
+
+def identity(comp, o):
+	&quot;&quot;&quot;(nombre en el catálogo, versión) o None. Sin página About, solo los FX sueltos antiguos, por su nombre.&quot;&quot;&quot;
+	s = state(comp)
+	p = getattr(o.par, &#x27;Module&#x27;, None)
+	if p is not None and p.readOnly and getattr(o.par, &#x27;Version&#x27;, None) is not None:
+		w = re.match(&#x27;[A-Za-z0-9]*&#x27;, str(p.eval())).group(0)
+		n = s[&#x27;was&#x27;].get(w, w)
+		return (n, str(o.par.Version.eval()), n != w) if n in s[&#x27;cat&#x27;] else None
+	n = re.sub(&#x27;[0-9]+$&#x27;, &#x27;&#x27;, o.name)
+	if p is None and n in s[&#x27;cat&#x27;] and o.customPages and s[&#x27;cat&#x27;][n][&#x27;cat&#x27;] == &#x27;FX&#x27; and getattr(o.par, &#x27;Bypass&#x27;, None) is not None:
+		return n, &#x27;&#x27;, False
+	return None
+
+
+def walk(comp):
+	&quot;&quot;&quot;Todos los módulos del proyecto, sin entrar dentro de ellos, de las interfaces de TD ni de los clones.&quot;&quot;&quot;
+	found, todo = [], [c for c in op(&#x27;/&#x27;).children if c.isCOMP and c.name not in (&#x27;ui&#x27;, &#x27;sys&#x27;, &#x27;local&#x27;, &#x27;perform&#x27;)]
+	while todo:
+		o = todo.pop(0)
+		if o == comp:
+			continue
+		k = identity(comp, o)
+		if k:
+			found.append((o,) + k)
+		elif &#x27;libraryCTRL&#x27; not in o.tags:
+			todo += [c for c in o.children if c.isCOMP]
+	return found
+
+
+def pages(c):
+	return [p for p in c.customPars if p.page is not None and p.page.name != &#x27;About&#x27;]
+
+
+def spec(comp, m):
+	&quot;&quot;&quot;Ficha del .tox nuevo (tipo, menú y secuencia de cada parámetro y sus entradas), para avisar antes de cambiar nada.&quot;&quot;&quot;
+	c = state(comp).setdefault(&#x27;specs&#x27;, {})
+	if m[&#x27;sha256&#x27;] not in c:
+		f, why = fetch(comp, m)
+		if f is None:
+			return None, why
+		o = load(comp, f)
+		c[m[&#x27;sha256&#x27;]] = {&#x27;pars&#x27;: {p.name: (p.style, list(p.menuNames) if p.style == &#x27;Menu&#x27; else None) for p in pages(o)},
+						  &#x27;seqs&#x27;: [q.name for q in seqs(o)],
+						  &#x27;ins&#x27;: [k.inOP.name if k.inOP else &#x27;&#x27; for k in o.inputConnectors],
+						  &#x27;outs&#x27;: [k.outOP.name if k.outOP else &#x27;&#x27; for k in o.outputConnectors]}
+		o.destroy()
+	return c[m[&#x27;sha256&#x27;]], &#x27;&#x27;
+
+
+def seqs(o):
+	d = {}
+	for p in pages(o):
+		if p.sequence is not None:
+			d[p.sequence.name] = p.sequence
+	return list(d.values())
+
+
+def touched(p):
+	&quot;&quot;&quot;¿Lo ha movido alguien? (por expresión, bind o export, o un valor distinto del de fábrica)&quot;&quot;&quot;
+	if p.isOP and p.mode == ParMode.CONSTANT:
+		return bool(p.val)                       # vacío se lee None y de fábrica es &#x27;&#x27;
+	return p.mode != ParMode.CONSTANT or p.eval() != p.default
+
+
+def matters(p):
+	&quot;&quot;&quot;¿Se nota si no pasa? Lo tocado, y lo que el audio está moviendo aunque siga con su valor de fábrica (To…, Level…).&quot;&quot;&quot;
+	if touched(p):
+		return True
+	a = getattr(p.owner.par, &#x27;Audio&#x27;, None)
+	return bool(p.name.startswith((&#x27;To&#x27;, &#x27;Level&#x27;)) and p.isNumber and p.eval() and a is not None and a.eval())
+
+
+def old_audio(p, names):
+	&quot;&quot;&quot;Nombres de antes del audio común: Band → Hit Band y la fuente Audio Level de Modulate → su banda. (parámetro, valor) o None.&quot;&quot;&quot;
+	band = {&#x27;kick&#x27;: &#x27;low&#x27;, &#x27;full&#x27;: &#x27;full&#x27;}
+	b = getattr(p.owner.par, &#x27;Audioband&#x27;, None)
+	if p.name == &#x27;Audioband&#x27; and &#x27;Hitband&#x27; in names and p.eval() in band:
+		return &#x27;Hitband&#x27;, band[p.eval()]
+	if re.match(&#x27;M[0-9]src$&#x27;, p.name) and p.eval() == &#x27;level&#x27; and p.name in names:
+		return p.name, band.get(b.eval() if b is not None else &#x27;kick&#x27;, &#x27;low&#x27;)
+	return None
+
+
+def neutral(old, new, m):
+	&quot;&quot;&quot;Lo que estrena la versión nueva, en el valor que deja la imagen como estaba (el .tox sale con un ejemplo puesto).&quot;&quot;&quot;
+	d = {p.name: &#x27;off&#x27; for p in pages(new) if re.match(&#x27;M[0-9]src$&#x27;, p.name)}
+	d.update(m.get(&#x27;neutral&#x27;, {}) if m else {})
+	r = {}
+	for n, v in d.items():
+		if getattr(new.par, n, None) is None or getattr(old.par, n, None) is not None:
+			continue
+		if isinstance(v, dict):
+			q = getattr(old.par, v[&#x27;from&#x27;], None)
+			if q is None:
+				continue
+			v = min(v.get(&#x27;max&#x27;, 1e9), max(v.get(&#x27;min&#x27;, -1e9), q.eval() * v[&#x27;mul&#x27;]))
+			if new.par[n].style == &#x27;Int&#x27;:
+				v = int(v + 1e-6)
+		r[n] = v
+	return r
+
+
+def menu_ok(v, new, old):
+	&quot;&quot;&quot;La opción existe, o el menú es de los que el módulo rellena solo (el nuevo trae un trozo del viejo).&quot;&quot;&quot;
+	return v in new or (set(new) &lt; set(old) and v in old)
+
+
+def kind_ok(p, style):
+	return p.style == style or (p.style in (&#x27;Str&#x27;, &#x27;StrMenu&#x27;, &#x27;File&#x27;, &#x27;Folder&#x27;) and style in (&#x27;Str&#x27;, &#x27;StrMenu&#x27;, &#x27;File&#x27;, &#x27;Folder&#x27;)) or \
+		(p.style in (&#x27;Float&#x27;, &#x27;Int&#x27;) and style in (&#x27;Float&#x27;, &#x27;Int&#x27;))
+
+
+def text_of(p):
+	if p.mode == ParMode.EXPRESSION:
+		return p.expr
+	if p.mode == ParMode.BIND:
+		return &#x27;bind &#x27; + p.bindExpr
+	v = p.eval()
+	return (&#x27;%.4g&#x27; % v) if isinstance(v, float) else str(v)
+
+
+def losses(o, sp):
+	&quot;&quot;&quot;Lo que no pasa a la versión nueva: solo lo que se ha tocado.&quot;&quot;&quot;
+	out_, base = [], lambda p: re.sub(&#x27;[0-9]+&#x27;, &#x27;0&#x27;, p.name, count=1)
+	for p in pages(o):
+		if p.style in (&#x27;Pulse&#x27;, &#x27;Momentary&#x27;, &#x27;Header&#x27;, &#x27;Sequence&#x27;) or p.readOnly or not matters(p) or old_audio(p, sp[&#x27;pars&#x27;]):
+			continue
+		n = p.name if p.name in sp[&#x27;pars&#x27;] or p.sequence is None else base(p)
+		q = sp[&#x27;pars&#x27;].get(n)
+		if q is None or not kind_ok(p, q[0]):
+			out_.append(&#x27;%s = %s&#x27; % (p.label, text_of(p)))
+		elif p.style == &#x27;Menu&#x27; and p.mode == ParMode.CONSTANT and q[1] is not None and not menu_ok(p.eval(), q[1], p.menuNames):
+			out_.append(&#x27;%s = %s&#x27; % (p.label, text_of(p)))
+	for k, ic in enumerate(o.inputConnectors):
+		if ic.connections and end(ic, &#x27;inOP&#x27;, k, sp[&#x27;ins&#x27;]) is None:
+			out_.append(&#x27;cable into input %d&#x27; % (k + 1))
+	for k, oc in enumerate(o.outputConnectors):
+		if oc.connections and end(oc, &#x27;outOP&#x27;, k, sp[&#x27;outs&#x27;]) is None:
+			out_.append(&#x27;cable from output %d&#x27; % (k + 1))
+	return out_
+
+
+def end(conn, attr, k, names):
+	&quot;&quot;&quot;Índice del conector equivalente: por el nombre del In / Out de dentro; si no, el mismo sitio.&quot;&quot;&quot;
+	o = getattr(conn, attr)
+	if o is not None and o.name in names:
+		return names.index(o.name)
+	return k if k &lt; len(names) and not (o is not None and names[k]) else None
+
+
+def skips(comp):
+	return set(comp.fetch(&#x27;lb_skip&#x27;, [], search=False))
+
+
+def check(comp):
+	&quot;&quot;&quot;Lee el catálogo, mira el proyecto y rellena items, el menú y el estado.&quot;&quot;&quot;
+	s = state(comp)
+	t = comp.op(&#x27;items&#x27;)
+	try:
+		ok = load_catalog(comp)
+	except Exception as e:
+		ok = False
+		say(comp, &#x27;catalog.json cannot be read: %s&#x27; % e)
+	if not ok:
+		t.clear()
+		t.appendRow(HEAD)
+		if s.get(&#x27;root&#x27;) is None:
+			say(comp, &#x27;No library found: choose the folder that has catalog.json&#x27;)
+		fill_menu(comp)
+		out(comp, modules=0, outdated=0)
+		return
+	rows, bad, sk = [], [], skips(comp)
+	for o, n, v, renamed in walk(comp):
+		m = s[&#x27;cat&#x27;][n]
+		a, b = vtuple(v), vtuple(m[&#x27;version&#x27;])
+		st, lost = &#x27;ok&#x27;, []
+		if not a:
+			st = &#x27;unknown&#x27;
+		elif a &gt; b:
+			st = &#x27;newer&#x27;
+		elif a &lt; b:
+			st = &#x27;update&#x27; if a[0] == b[0] and not renamed else &#x27;major&#x27;
+		if st in (&#x27;update&#x27;, &#x27;major&#x27;, &#x27;unknown&#x27;):
+			sp, why = spec(comp, m)
+			if sp is None:
+				st = &#x27;blocked&#x27;
+				bad.append(why)
+			else:
+				lost = losses(o, sp)
+		rows.append([o.path, n, m[&#x27;cat&#x27;], v, m[&#x27;version&#x27;], st, len(lost), &#x27; · &#x27;.join(lost), int(o.path in sk)])
+	rank = {&#x27;update&#x27;: 0, &#x27;major&#x27;: 1, &#x27;unknown&#x27;: 1, &#x27;blocked&#x27;: 2, &#x27;newer&#x27;: 3, &#x27;ok&#x27;: 4}
+	rows.sort(key=lambda r: (rank[r[5]], r[0].lower()))
+	t.clear()
+	t.appendRow(HEAD)
+	for r in rows:
+		t.appendRow(r)
+	clear(comp.op(&#x27;stage&#x27;))
+	old = sum(r[5] in (&#x27;update&#x27;, &#x27;major&#x27;, &#x27;unknown&#x27;) for r in rows)
+	fill_menu(comp)
+	out(comp, modules=len(rows), outdated=old)
+	say(comp, &#x27;%d modules, %s&#x27; % (len(rows), &#x27;all up to date&#x27; if not old else &#x27;%d with a newer version&#x27; % old) +
+		(&#x27; · &#x27; + bad[0] if bad else &#x27;&#x27;))
+
+
+def rows(comp):
+	t = comp.op(&#x27;items&#x27;)
+	return [dict(zip(HEAD, [c.val for c in t.row(i)])) for i in range(1, t.numRows)]
+
+
+def row(comp, path=None):
+	path = path or comp.par.Pick.eval()
+	return next((r for r in rows(comp) if r[&#x27;path&#x27;] == path), None)
+
+
+def short(comp, path):
+	base = comp.parent().path.rstrip(&#x27;/&#x27;) + &#x27;/&#x27;
+	return path[len(base):] if path.startswith(base) else path
+
+
+def fill_menu(comp):
+	p, rr = comp.par.Pick, rows(comp)
+	names = [r[&#x27;path&#x27;] for r in rr] or [&#x27;none&#x27;]
+	labels = []
+	for r in rr:
+		l = short(comp, r[&#x27;path&#x27;])
+		if r[&#x27;state&#x27;] in (&#x27;update&#x27;, &#x27;major&#x27;, &#x27;unknown&#x27;, &#x27;blocked&#x27;):
+			l += &#x27;   %s%s%s&#x27; % (r[&#x27;from&#x27;] or &#x27;?&#x27;, ARROW, r[&#x27;to&#x27;])
+			if int(r[&#x27;lost&#x27;]):
+				l += &#x27;   (%s lost)&#x27; % r[&#x27;lost&#x27;]
+		elif r[&#x27;state&#x27;] == &#x27;newer&#x27;:
+			l += &#x27;   %s, newer than the library&#x27; % r[&#x27;from&#x27;]
+		labels.append(l)
+	cur = p.eval()
+	p.menuNames, p.menuLabels = names, labels or [&#x27;Press Check Now&#x27;]
+	p.val = cur if cur in names else names[0]
+	show(comp)
+
+
+def show(comp):
+	&quot;&quot;&quot;La ficha del módulo elegido.&quot;&quot;&quot;
+	s, r = state(comp), row(comp)
+	m = s.get(&#x27;cat&#x27;, {}).get(r[&#x27;module&#x27;]) if r else None
+	la = comp.par.Language.eval()
+	ch = &#x27;&#x27;
+	if r:
+		ch = r[&#x27;from&#x27;] or &#x27;before versions&#x27;
+		if r[&#x27;state&#x27;] in (&#x27;update&#x27;, &#x27;major&#x27;, &#x27;unknown&#x27;, &#x27;blocked&#x27;):
+			ch += ARROW + r[&#x27;to&#x27;]
+		else:
+			ch += &#x27; · up to date&#x27; if r[&#x27;state&#x27;] == &#x27;ok&#x27; else &#x27; · newer than the library (%s)&#x27; % r[&#x27;to&#x27;]
+		if r[&#x27;state&#x27;] in (&#x27;major&#x27;, &#x27;unknown&#x27;):
+			ch += &#x27; · big change: only one by one&#x27;
+	say(comp, ch, &#x27;Change&#x27;)
+	late = bool(r) and r[&#x27;state&#x27;] in (&#x27;update&#x27;, &#x27;major&#x27;, &#x27;unknown&#x27;)
+	say(comp, m.get(&#x27;news&#x27;, {}).get(la, &#x27;&#x27;).replace(&#x27;`&#x27;, &#x27;&#x27;) if m and late else &#x27;&#x27;, &#x27;News&#x27;)
+	nt = m.get(&#x27;note&#x27;, {}).get(la, &#x27;&#x27;) if m and late else &#x27;&#x27;
+	care = m.get(&#x27;care&#x27;) if m and late else None
+	if care and vtuple(r[&#x27;from&#x27;]) &lt; vtuple(care[&#x27;before&#x27;]):
+		nt = care[la] + (&#x27; &#x27; + nt if nt else &#x27;&#x27;)
+	say(comp, nt.replace(&#x27;`&#x27;, &#x27;&#x27;), &#x27;Note&#x27;)
+	say(comp, r[&#x27;losttext&#x27;] if r else &#x27;&#x27;, &#x27;Lost&#x27;)
+	v = bool(r) and r[&#x27;skip&#x27;] == &#x27;1&#x27;
+	if comp.par.Skip.eval() != v:
+		comp.par.Skip.val = v
+
+
+def set_skip(comp, on):
+	r = row(comp)
+	if r is None or (r[&#x27;skip&#x27;] == &#x27;1&#x27;) == on:
+		return
+	sk = skips(comp)
+	(sk.add if on else sk.discard)(r[&#x27;path&#x27;])
+	comp.store(&#x27;lb_skip&#x27;, sorted(sk))
+	t = comp.op(&#x27;items&#x27;)
+	for i in range(1, t.numRows):
+		if t[i, &#x27;path&#x27;].val == r[&#x27;path&#x27;]:
+			t[i, &#x27;skip&#x27;] = int(on)
+
+
+# ---- pasar lo de uno a otro
+def raw(p, base):
+	v = p.val
+	if isinstance(v, td.OP):
+		return base.relativePath(v)
+	return v
+
+
+def transfer(old, new, m):
+	&quot;&quot;&quot;Valores, expresiones, binds, secuencias y lo que el módulo guarda aparte. Devuelve (lo que debe quedar, lo perdido).&quot;&quot;&quot;
+	want, lost = {}, []
+	names = set(p.name for p in pages(new))
+	for n, v in neutral(old, new, m).items():
+		new.par[n].val = v
+		want[n] = (ParMode.CONSTANT, new.par[n].eval(), &#x27;&#x27;)
+	nseq = {q.name: q for q in seqs(new)}
+	for q in seqs(old):
+		if q.name in nseq and nseq[q.name].numBlocks != q.numBlocks:
+			nseq[q.name].numBlocks = q.numBlocks
+	for p in pages(old):
+		if p.style in (&#x27;Pulse&#x27;, &#x27;Momentary&#x27;, &#x27;Header&#x27;, &#x27;Sequence&#x27;):
+			continue
+		ro = p.readOnly
+		if ro and p.mode != ParMode.CONSTANT:
+			continue                             # lecturas del propio módulo
+		al = None if ro else old_audio(p, names)
+		if al:
+			new.par[al[0]].val = al[1]
+			want[al[0]] = (ParMode.CONSTANT, al[1], &#x27;&#x27;)
+			continue
+		q = getattr(new.par, p.name, None)
+		if q is None or not kind_ok(p, q.style) or q.readOnly != ro:
+			if not ro and matters(p):
+				lost.append(&#x27;%s = %s&#x27; % (p.label, text_of(p)))
+			continue
+		try:
+			if ro:
+				q.readOnly = False
+				q.val = raw(p, old.parent())
+				q.readOnly = True
+				continue
+			if p.style == &#x27;Menu&#x27; and p.eval() not in q.menuNames:
+				if p.mode == ParMode.CONSTANT and not menu_ok(p.eval(), q.menuNames, p.menuNames):
+					if touched(p):
+						lost.append(&#x27;%s = %s&#x27; % (p.label, text_of(p)))
+					continue
+				q.menuNames, q.menuLabels = p.menuNames, p.menuLabels
+			v = p.eval() if p.style == &#x27;Menu&#x27; else raw(p, old.parent())
+			if p.mode != ParMode.EXPORT:
+				q.val = v
+			if p.mode == ParMode.EXPRESSION:
+				q.expr = p.expr
+				q.mode = ParMode.EXPRESSION
+			elif p.mode == ParMode.BIND:
+				q.bindExpr = p.bindExpr
+				q.mode = ParMode.BIND
+			want[p.name] = (p.mode, v, p.expr if p.mode == ParMode.EXPRESSION else p.bindExpr if p.mode == ParMode.BIND else &#x27;&#x27;)
+		except Exception as e:
+			lost.append(&#x27;%s = %s (%s)&#x27; % (p.label, text_of(p), e))
+	k = m.get(&#x27;keep&#x27;, {}) if m else {}
+	for n in k.get(&#x27;dats&#x27;, ()):
+		if old.op(n) is not None and new.op(n) is not None:
+			new.op(n).text = old.op(n).text
+	for n in k.get(&#x27;storage&#x27;, ()):
+		if n in old.storage:
+			new.store(n, old.storage[n])
+	for n in (&#x27;parentshortcut&#x27;, &#x27;opshortcut&#x27;):
+		a, b = getattr(old.par, n, None), getattr(new.par, n, None)
+		if a is not None and b is not None and a.eval() and a.eval() != b.eval():
+			b.val = a.eval()
+	return want, lost
+
+
+def rewire(old, new):
+	&quot;&quot;&quot;Los cables, conectando el nuevo sobre el sitio del viejo: borrar antes el viejo corre las entradas de un Composite.&quot;&quot;&quot;
+	lost = []
+	ins = [k.inOP.name if k.inOP else &#x27;&#x27; for k in new.inputConnectors]
+	outs = [k.outOP.name if k.outOP else &#x27;&#x27; for k in new.outputConnectors]
+	for k, ic in enumerate(old.inputConnectors):
+		for src in list(ic.connections):
+			i = end(ic, &#x27;inOP&#x27;, k, ins)
+			try:
+				new.inputConnectors[i].connect(new.outputConnectors[src.index] if src.owner == old else src)
+			except Exception:
+				lost.append(&#x27;cable from %s&#x27; % src.owner.name)
+	for k, oc in enumerate(old.outputConnectors):
+		for dst in list(oc.connections):
+			if dst.owner in (old, new):
+				continue
+			i = end(oc, &#x27;outOP&#x27;, k, outs)
+			try:
+				dst.connect(new.outputConnectors[i])
+			except Exception:
+				lost.append(&#x27;cable into %s&#x27; % dst.owner.name)
+	return lost
+
+
+# ---- copias de seguridad
+def backups(comp):
+	f = comp.par.Backupfolder.eval()
+	return (f or os.path.join(documents(), &#x27;l1vmet3s_av&#x27;, &#x27;libraryCTRL&#x27;, &#x27;backups&#x27;)).replace(chr(92), &#x27;/&#x27;)
+
+
+def project_name():
+	return re.sub(&#x27;([.][0-9]+)?[.]toe$&#x27;, &#x27;&#x27;, project.name)
+
+
+def read_index(comp):
+	f = backups(comp) + &#x27;/index.json&#x27;
+	try:
+		with open(f, encoding=&#x27;utf-8&#x27;) as h:
+			return json.load(h)
+	except FileNotFoundError:
+		return []
+
+
+def write_index(comp, d):
+	f = backups(comp) + &#x27;/index.json&#x27;
+	with open(f + &#x27;.tmp&#x27;, &#x27;w&#x27;, encoding=&#x27;utf-8&#x27;) as h:
+		json.dump(d, h, ensure_ascii=False, indent=1)
+	os.replace(f + &#x27;.tmp&#x27;, f)
+
+
+def copies(comp, path):
+	return [e for e in read_index(comp) if e[&#x27;project&#x27;] == project_name() and e[&#x27;path&#x27;] == path and os.path.isfile(backups(comp) + &#x27;/&#x27; + e[&#x27;file&#x27;])]
+
+
+def backup(comp, o, name, ver):
+	root, pj = backups(comp), project_name()
+	safe = re.sub(&#x27;[^A-Za-z0-9_-]+&#x27;, &#x27;_&#x27;, pj)
+	os.makedirs(root + &#x27;/&#x27; + safe, exist_ok=True)
+	idx = read_index(comp)
+	stem = &#x27;%s/%s_%s_%s&#x27; % (safe, re.sub(&#x27;[^A-Za-z0-9_-]+&#x27;, &#x27;_&#x27;, o.path.strip(&#x27;/&#x27;)), ver or &#x27;0&#x27;, time.strftime(&#x27;%Y%m%d_%H%M%S&#x27;))
+	f, k = stem + &#x27;.tox&#x27;, 1
+	while os.path.exists(root + &#x27;/&#x27; + f):
+		k += 1
+		f = &#x27;%s_%d.tox&#x27; % (stem, k)
+	o.save(root + &#x27;/&#x27; + f)
+	if not os.path.isfile(root + &#x27;/&#x27; + f):
+		raise IOError(&#x27;the backup was not written&#x27;)
+	idx.append({&#x27;project&#x27;: pj, &#x27;path&#x27;: o.path, &#x27;module&#x27;: name, &#x27;version&#x27;: ver, &#x27;file&#x27;: f, &#x27;time&#x27;: time.strftime(&#x27;%Y-%m-%d %H:%M:%S&#x27;)})
+	mine = [e for e in idx if e[&#x27;project&#x27;] == pj and e[&#x27;path&#x27;] == o.path]
+	for e in mine[:-max(1, int(comp.par.Keep.eval()))]:
+		idx.remove(e)
+		if os.path.isfile(root + &#x27;/&#x27; + e[&#x27;file&#x27;]):
+			os.remove(root + &#x27;/&#x27; + e[&#x27;file&#x27;])
+	write_index(comp, idx)
+
+
+# ---- el cambio
+LOOK = (&#x27;nodeX&#x27;, &#x27;nodeY&#x27;, &#x27;nodeWidth&#x27;, &#x27;nodeHeight&#x27;, &#x27;color&#x27;, &#x27;comment&#x27;, &#x27;viewer&#x27;)
+
+
+def replace(comp, path, f, m, ver, keepvals=True):
+	&quot;&quot;&quot;Cambia el módulo de path por el del archivo f. Devuelve un dict con lo que hay que repasar después.&quot;&quot;&quot;
+	old = op(path)
+	box = old.parent()
+	new = load(comp, f)
+	want, lost = transfer(old, new, m) if keepvals else ({}, [])
+	backup(comp, old, m[&#x27;name&#x27;], ver)
+	name, look, tags, cook = old.name, {k: getattr(old, k) for k in LOOK}, set(old.tags), old.allowCooking
+	sel = old.selected
+	stop = m.get(&#x27;stop&#x27;)
+	if stop and hasattr(old, stop):
+		try:
+			getattr(old, stop)()
+		except Exception as e:
+			print(&#x27;libraryCTRL: %s de %s: %s&#x27; % (stop, name, e))
+	docked = list(old.docked)
+	for d in docked:
+		d.dock = None                            # si no, se irían con el viejo
+	new.name = name
+	old.name = name + &#x27;_libold&#x27;
+	c = None
+	try:
+		c = box.copy(new, name=name)             # aquí arranca: ya con sus valores y su nombre
+		lost += rewire(old, c)
+	except Exception:
+		if c is not None:
+			c.destroy()
+		old.name = name
+		for d in docked:
+			d.dock = old
+		raise
+	old.destroy()
+	clear(comp.op(&#x27;stage&#x27;))
+	for k, v in look.items():
+		try:
+			setattr(c, k, v)
+		except Exception as e:
+			print(&#x27;libraryCTRL: %s.%s: %s&#x27; % (name, k, e))
+	for t in tags:
+		c.tags.add(t)
+	for d in docked:
+		d.dock = c
+	c.selected = sel
+	c.allowCooking = True
+	return {&#x27;path&#x27;: path, &#x27;want&#x27;: want, &#x27;lost&#x27;: lost, &#x27;cook&#x27;: cook, &#x27;cat&#x27;: m[&#x27;cat&#x27;], &#x27;new&#x27;: c.id}
+
+
+def pool(o):
+	&quot;&quot;&quot;Parameter Execute del módulo que vigilan sus propios parámetros.&quot;&quot;&quot;
+	r = []
+	for d in o.findChildren(type=parameterexecuteDAT, depth=1):
+		if d.par.active.eval() and d.par.valuechange.eval():
+			w = d.par.op.eval()
+			if w == o or (isinstance(w, (list, tuple)) and o in w):
+				r.append(d)
+	return r
+
+
+def poke(job):
+	&quot;&quot;&quot;Los valores llegaron con el módulo parado: se le avisa de cada uno como si se hubiera movido a mano. Hay módulos que
+	guardan tablas o texturas calculadas a partir de sus parámetros. Los CTRL y XPORT lo hacen solos al cargarse.&quot;&quot;&quot;
+	o = op(job[&#x27;path&#x27;])
+	if o is None or job[&#x27;cat&#x27;] in (&#x27;CTRL&#x27;, &#x27;XPORT&#x27;):
+		return
+	ch = [n for n, w in job[&#x27;want&#x27;].items() if getattr(o.par, n, None) is not None and (w[0] != ParMode.CONSTANT or o.par[n].eval() != o.par[n].default)]
+	for d in pool(o):
+		pat = d.par.pars.eval()
+		t = d.text
+		i = t.find(&#x27;def onValueChange&#x27;)
+		j = t.find(&#x27;def &#x27;, i + 5)
+		one = re.findall(&quot;op[(]&#x27;util&#x27;[)][.]module[.]([a-z_]+)[(]parent[(][)][)]&quot;, t[i:j if j &gt; 0 else len(t)])
+		try:
+			if len(one) == 1 and pat.strip() == &#x27;*&#x27;:
+				getattr(o.op(&#x27;util&#x27;).module, one[0])(o)
+				continue
+			for n in tdu.match(pat, ch):
+				d.module.onValueChange(o.par[n], o.par[n].default)
+		except Exception as e:
+			print(&#x27;libraryCTRL: %s de %s: %s&#x27; % (d.name, o.name, e))
+
+
+def differs(p, w):
+	if p.mode != w[0]:
+		return True
+	if w[0] == ParMode.EXPRESSION:
+		return p.expr != w[2]
+	if w[0] == ParMode.BIND:
+		return p.bindExpr != w[2]
+	if w[0] != ParMode.CONSTANT:
+		return False
+	a, b = p.eval() if p.style == &#x27;Menu&#x27; else raw(p, p.owner.parent()), w[1]
+	if isinstance(b, float) or isinstance(a, float):
+		return abs(float(a) - float(b)) &gt; 1e-6 * max(1.0, abs(float(b)))
+	return a != b
+
+
+def settle(job, fix=True):
+	&quot;&quot;&quot;Repaso: un módulo puede tocar sus propios pars al avisarle de otro (Modulate: Target → Min / Max).&quot;&quot;&quot;
+	o, bad = op(job[&#x27;path&#x27;]), []
+	if o is None:
+		return [&#x27;?&#x27;]
+	for n, w in job[&#x27;want&#x27;].items():
+		p = getattr(o.par, n, None)
+		if p is None or not differs(p, w):
+			continue
+		if not fix:
+			bad.append(&#x27;%s = %s&#x27; % (p.label, w[2] or w[1]))
+			continue
+		try:
+			if w[0] == ParMode.EXPRESSION:
+				p.expr = w[2]
+				p.mode = w[0]
+			elif w[0] == ParMode.BIND:
+				p.bindExpr = w[2]
+				p.mode = w[0]
+			elif w[0] == ParMode.CONSTANT:
+				p.val = w[1]
+		except Exception as e:
+			print(&#x27;libraryCTRL: %s: %s&#x27; % (n, e))
+	return bad
+
+
+# ---- la cola: un módulo detrás de otro, con unos frames para que cada uno se asiente
+def recording(comp):
+	for r in rows(comp):
+		if r[&#x27;module&#x27;] == &#x27;recXPORT&#x27; and op(r[&#x27;path&#x27;]) is not None:
+			c = op(r[&#x27;path&#x27;]).op(&#x27;out2&#x27;)
+			if c is not None and c[&#x27;recording&#x27;] is not None and c[&#x27;recording&#x27;].eval() &gt; 0:
+				return True
+	return False
+
+
+def learn_off(comp):
+	&quot;&quot;&quot;Un midiCTRL o un consoleCTRL con Learn encendido aprendería de la propia actualización.&quot;&quot;&quot;
+	l = []
+	for r in rows(comp):
+		o = op(r[&#x27;path&#x27;])
+		p = getattr(o.par, &#x27;Learn&#x27;, None) if o is not None else None
+		if p is not None and p.style == &#x27;Toggle&#x27; and p.mode == ParMode.CONSTANT and p.eval():
+			p.val = False
+			l.append(r[&#x27;path&#x27;])
+	return l
+
+
+def start(comp, jobs):
+	&quot;&quot;&quot;jobs: [(ruta, &#x27;update&#x27; o archivo de una copia)]&quot;&quot;&quot;
+	s = state(comp)
+	if not jobs:
+		return
+	if recording(comp):
+		say(comp, &#x27;recXPORT is recording: stop it first&#x27;)
+		return
+	s[&#x27;busy&#x27;], s[&#x27;queue&#x27;], s[&#x27;done&#x27;], s[&#x27;log&#x27;] = True, list(jobs), 0, []
+	s[&#x27;total&#x27;] = len(jobs)
+	s[&#x27;learn&#x27;] = learn_off(comp)
+	out(comp, busy=1)
+	say(comp, &#x27;Updating 1 / %d&#x27; % len(jobs))
+	later(comp, &#x27;step&#x27;, 3 if s[&#x27;learn&#x27;] else 1)
+
+
+def later(comp, fn, frames):
+	run(&quot;args[0].valid and getattr(args[0].op(&#x27;util&#x27;).module, args[1])(args[0])&quot;, comp, fn, delayRef=op.TDResources, delayFrames=frames)
+
+
+def step(comp):
+	s = state(comp)
+	if not s.get(&#x27;queue&#x27;):
+		return finish(comp)
+	path, what = s[&#x27;queue&#x27;].pop(0)
+	r = row(comp, path)
+	s[&#x27;job&#x27;] = None
+	say(comp, &#x27;Updating %d / %d: %s&#x27; % (s[&#x27;total&#x27;] - len(s[&#x27;queue&#x27;]), s[&#x27;total&#x27;], short(comp, path)))
+	try:
+		if r is None or op(path) is None:
+			raise IOError(&#x27;it is no longer there&#x27;)
+		m = s[&#x27;cat&#x27;][r[&#x27;module&#x27;]]
+		if ui.performMode:
+			raise IOError(&#x27;not in Perform Mode&#x27;)
+		k = identity(comp, op(path))
+		if not k or k[0] != r[&#x27;module&#x27;]:
+			raise IOError(&#x27;it is not the same module any more: press Check Now&#x27;)
+		if what == &#x27;update&#x27;:
+			f, why = fetch(comp, m)
+			if f is None:
+				raise IOError(why)
+			j = replace(comp, path, f, m, k[1])
+		else:
+			j = replace(comp, path, what[&#x27;file&#x27;], m, k[1], False)
+		j[&#x27;from&#x27;], j[&#x27;to&#x27;] = k[1] or &#x27;?&#x27;, str(op(path).par.Version.eval()) if getattr(op(path).par, &#x27;Version&#x27;, None) is not None else &#x27;?&#x27;
+		s[&#x27;job&#x27;] = j
+	except Exception as e:
+		s[&#x27;log&#x27;].append({&#x27;path&#x27;: path, &#x27;error&#x27;: str(e)})
+		clear(comp.op(&#x27;stage&#x27;))
+		return later(comp, &#x27;step&#x27;, 1)
+	later(comp, &#x27;do_poke&#x27;, 4)
+
+
+def do_poke(comp):
+	j = state(comp)[&#x27;job&#x27;]
+	if j[&#x27;want&#x27;]:
+		poke(j)
+	for k in (3, 6, 10):
+		later(comp, &#x27;do_settle&#x27;, k)
+	later(comp, &#x27;do_close&#x27;, 14)
+
+
+def do_settle(comp):
+	settle(state(comp)[&#x27;job&#x27;])
+
+
+def alive(o):
+	&quot;&quot;&quot;Errores de verdad: los que quedan al volver a procesar lo que se quejó mientras se cargaba.&quot;&quot;&quot;
+	for p in o.customPars:
+		if p.readOnly and p.mode == ParMode.EXPRESSION:
+			try:
+				p.eval()
+			except Exception:
+				pass
+	if o.errors(recurse=True):
+		o.clearScriptErrors(recurse=True)
+		for c in o.findChildren(key=lambda c: bool(c.errors())):
+			c.cook(force=True)
+	return o.errors(recurse=True)
+
+
+def do_close(comp):
+	s = state(comp)
+	j = s[&#x27;job&#x27;]
+	j[&#x27;lost&#x27;] += settle(j, fix=False)
+	o = op(j[&#x27;path&#x27;])
+	if o is not None:
+		e = alive(o)
+		o.allowCooking = j[&#x27;cook&#x27;]
+		j[&#x27;errors&#x27;] = e.strip().split(NL)[0][:200] if e else &#x27;&#x27;
+	s[&#x27;log&#x27;].append(j)
+	step(comp)
+
+
+def finish(comp):
+	s = state(comp)
+	for p in s.get(&#x27;learn&#x27;, ()):
+		if op(p) is not None:
+			op(p).par.Learn.val = True
+	log = s[&#x27;log&#x27;]
+	lines = [time.strftime(&#x27;%Y-%m-%d %H:%M&#x27;)]
+	good = [j for j in log if &#x27;error&#x27; not in j]
+	for j in log:
+		if &#x27;error&#x27; in j:
+			lines.append(&#x27;%s  NOT CHANGED: %s&#x27; % (short(comp, j[&#x27;path&#x27;]), j[&#x27;error&#x27;]))
+			continue
+		lines.append(&#x27;%s  %s%s%s  %s&#x27; % (short(comp, j[&#x27;path&#x27;]), j[&#x27;from&#x27;], ARROW, j[&#x27;to&#x27;], &#x27;nothing lost&#x27; if not j[&#x27;lost&#x27;] else &#x27;not carried over:&#x27;))
+		lines += [&#x27;    &#x27; + x for x in j[&#x27;lost&#x27;]]
+		if j[&#x27;errors&#x27;]:
+			lines.append(&#x27;    error: &#x27; + j[&#x27;errors&#x27;])
+	comp.op(&#x27;report&#x27;).text = NL.join(lines)
+	n = sum(len(j[&#x27;lost&#x27;]) for j in good)
+	s[&#x27;busy&#x27;] = False
+	s[&#x27;job&#x27;] = None
+	out(comp, busy=0)
+	check(comp)
+	msg = &#x27;%d changed&#x27; % len(good)
+	if len(good) &lt; len(log):
+		msg += &#x27;, %d not changed&#x27; % (len(log) - len(good))
+	msg += &#x27;, nothing lost&#x27; if not n else &#x27;, %d setting%s not carried over&#x27; % (n, &#x27;&#x27; if n == 1 else &#x27;s&#x27;)
+	if any(j[&#x27;errors&#x27;] for j in good):
+		msg += &#x27;, with errors&#x27;
+	say(comp, msg + &#x27; (details in the report DAT)&#x27;, &#x27;Report&#x27;)
+
+
+# ---- los pulsos
+def on_update(comp):
+	s, r = state(comp), row(comp)
+	if r is None or &#x27;cat&#x27; not in s:
+		say(comp, &#x27;Press Check Now first&#x27;)
+		return
+	if r[&#x27;state&#x27;] not in (&#x27;update&#x27;, &#x27;major&#x27;, &#x27;unknown&#x27;):
+		say(comp, short(comp, r[&#x27;path&#x27;]) + &#x27;: nothing to update&#x27;)
+		return
+	if int(r[&#x27;lost&#x27;]) or r[&#x27;state&#x27;] != &#x27;update&#x27;:
+		a = s.get(&#x27;armed&#x27;)
+		if not a or a[0] != r[&#x27;path&#x27;] or time.time() - a[1] &gt; 10:
+			s[&#x27;armed&#x27;] = (r[&#x27;path&#x27;], time.time())
+			say(comp, (&#x27;%s setting%s will be lost&#x27; % (r[&#x27;lost&#x27;], &#x27;&#x27; if r[&#x27;lost&#x27;] == &#x27;1&#x27; else &#x27;s&#x27;) if int(r[&#x27;lost&#x27;]) else &#x27;Big change&#x27;) + &#x27;: press Update again within 10 s&#x27;)
+			return
+	s[&#x27;armed&#x27;] = None
+	start(comp, [(r[&#x27;path&#x27;], &#x27;update&#x27;)])
+
+
+def takes(comp):
+	&quot;&quot;&quot;Lo que cogería Update All: (los anticuados, los que de verdad cambiaría)&quot;&quot;&quot;
+	lossy = comp.par.Allwhat.eval() == &#x27;lossy&#x27;
+	late = [r for r in rows(comp) if r[&#x27;state&#x27;] == &#x27;update&#x27; and r[&#x27;skip&#x27;] != &#x27;1&#x27;]
+	return late, [(r[&#x27;path&#x27;], &#x27;update&#x27;) for r in late if lossy or not int(r[&#x27;lost&#x27;])]
+
+
+def on_update_all(comp):
+	if &#x27;cat&#x27; not in state(comp):
+		say(comp, &#x27;Press Check Now first&#x27;)
+		return
+	late, jobs = takes(comp)
+	if not jobs:
+		say(comp, &#x27;Nothing to update&#x27; if not late else &#x27;%d would lose settings: one by one, or Update All Takes&#x27; % len(late))
+		return
+	start(comp, jobs)
+
+
+def on_restore(comp):
+	s, r = state(comp), row(comp)
+	if r is None or &#x27;cat&#x27; not in s:
+		say(comp, &#x27;Press Check Now first&#x27;)
+		return
+	c = copies(comp, r[&#x27;path&#x27;])
+	if not c:
+		say(comp, short(comp, r[&#x27;path&#x27;]) + &#x27;: no previous version saved&#x27;)
+		return
+	start(comp, [(r[&#x27;path&#x27;], {&#x27;file&#x27;: backups(comp) + &#x27;/&#x27; + c[-1][&#x27;file&#x27;]})])
+
+
+def on_change(comp, par, prev):
+	if par.name == &#x27;Pick&#x27; or par.name == &#x27;Language&#x27;:
+		a = state(comp).get(&#x27;armed&#x27;)
+		if a and a[0] != comp.par.Pick.eval():
+			state(comp)[&#x27;armed&#x27;] = None
+		show(comp)
+	elif par.name == &#x27;Skip&#x27;:
+		set_skip(comp, bool(par.eval()))
+
+
+def on_pulse(comp, par):
+	if par.name == &#x27;Openbackups&#x27;:
+		os.makedirs(backups(comp), exist_ok=True)
+		ui.viewFile(backups(comp))
+	elif par.name in (&#x27;Check&#x27;, &#x27;Update&#x27;, &#x27;Updateall&#x27;, &#x27;Restore&#x27;):
+		if not locked(comp):
+			{&#x27;Check&#x27;: check, &#x27;Update&#x27;: on_update, &#x27;Updateall&#x27;: on_update_all, &#x27;Restore&#x27;: on_restore}[par.name](comp)
+
+
+def on_start(comp):
+	&quot;&quot;&quot;Al abrir el proyecto o soltar el .tox: en blanco. No mira nada hasta que se pulsa Check Now.&quot;&quot;&quot;
+	STATE.pop(comp.path, None)
+	t = comp.op(&#x27;items&#x27;)
+	t.clear()
+	t.appendRow(HEAD)
+	clear(comp.op(&#x27;stage&#x27;))
+	fill_menu(comp)
+	out(comp, modules=0, outdated=0, busy=0)
+	say(comp, &#x27;Press Check Now&#x27;)
+
+
+# ---- build2: panel ----
+import numpy as np
+
+# ---- maqueta (px, y hacia abajo): alto fijo, para que la ventana no cambie de tamaño
+TW, NROW, ROWH = 680, 9, 32
+Y_TOOL, Y_ROWS = 44, 92
+Y_DET = Y_ROWS + NROW * ROWH + 8
+NLINE, LINEH = 8, 20
+Y_BTN = Y_DET + 40 + NLINE * LINEH + 16
+Y_FOOT = Y_BTN + 40
+TH = Y_FOOT + 40
+PAD, TXTX = 14, 124
+C_BG, C_ROW, C_SEL = (0.025, 0.025, 0.025), (0.07, 0.07, 0.07), (0.17, 0.17, 0.16)
+C_BTN, C_LINE, C_OFF = (0.19, 0.19, 0.18), (0.24, 0.24, 0.23), (0.35, 0.35, 0.34)
+C_ACC, C_INK = (0.863, 1.0, 0.18), (0.025, 0.025, 0.025)      # flúor de la casa (#dcff2e)
+C_TXT, C_DIM = (0.93, 0.93, 0.9), (0.56, 0.56, 0.53)
+C_AMB, C_ERR = (1.0, 0.68, 0.0), (1.0, 0.4, 0.33)
+LATE = (&#x27;update&#x27;, &#x27;major&#x27;, &#x27;unknown&#x27;)
+DOTS = chr(8230)
+TAB = chr(9)
+SURE = 10                                        # segundos para la segunda pulsación
+
+
+def text_w(comp, t):
+	c = state(comp).setdefault(&#x27;tw&#x27;, {})
+	if t not in c:
+		if len(c) &gt; 4000:
+			c.clear()
+		c[t] = float(comp.op(&#x27;tile_txt&#x27;).evalTextSize(t)[0]) if t else 0.0
+	return c[t]
+
+
+def cut(comp, t, w):
+	if text_w(comp, t) &lt;= w:
+		return t
+	while len(t) &gt; 1 and text_w(comp, t + DOTS) &gt; w:
+		t = t[:-1]
+	return t.rstrip() + DOTS
+
+
+def wrap(comp, t, w, n):
+	&quot;&quot;&quot;Parte un texto en n líneas como mucho; lo que no cabe acaba en puntos suspensivos.&quot;&quot;&quot;
+	r, cur = [], &#x27;&#x27;
+	for word in t.split():
+		k = (cur + &#x27; &#x27; + word).strip()
+		if cur and text_w(comp, k) &gt; w:
+			r.append(cur)
+			cur = word
+		else:
+			cur = k
+	if cur:
+		r.append(cur)
+	if len(r) &gt; n:
+		r = r[:n - 1] + [&#x27; &#x27;.join(r[n - 1:])]
+	return [cut(comp, x, w) for x in r]
+
+
+def armed(comp, what):
+	a = state(comp).get(&#x27;armed&#x27;)
+	return bool(a) and a[0] == what and time.time() - a[1] &lt;= SURE
+
+
+# ---- dibujar: se pide al cambiar algo y se hace una vez, en el frame siguiente
+def redraw(comp, ms=0):
+	s = state(comp)
+	if ms:
+		run(&quot;args[0].valid and args[0].op(&#x27;util&#x27;).module.redraw(args[0])&quot;, comp, delayRef=op.TDResources, delayMilliSeconds=ms)
+	elif not s.get(&#x27;drawing&#x27;):
+		s[&#x27;drawing&#x27;] = True
+		run(&quot;args[0].valid and args[0].op(&#x27;util&#x27;).module.tile_draw(args[0])&quot;, comp, delayRef=op.TDResources, delayFrames=1)
+
+
+def pages_bar(comp, n, pg, kind, label, button):
+	&quot;&quot;&quot;&lt; 1 / 3 &gt; arriba a la derecha. Devuelve la página que toca.&quot;&quot;&quot;
+	k = max(1, -(-n // NROW))
+	pg = max(0, min(pg, k - 1))
+	if k &gt; 1:
+		y = Y_TOOL + 9
+		button(TW - PAD - 116, y, 30, 30, &#x27;&lt;&#x27;, kind, pg - 1, on=pg &gt; 0)
+		t = &#x27;%d / %d&#x27; % (pg + 1, k)
+		label(TW - PAD - 58 - text_w(comp, t) / 2, y + 15, t, C_DIM)
+		button(TW - PAD - 30, y, 30, 30, &#x27;&gt;&#x27;, kind, pg + 1, on=pg &lt; k - 1)
+	return pg
+
+
+def details(comp, parts, rect, label):
+	&quot;&quot;&quot;La ficha: (título, texto, tinta, líneas como mucho)&quot;&quot;&quot;
+	y, left = Y_DET + 48, NLINE
+	for h, t, ink, n in parts:
+		ls = wrap(comp, t.replace(&#x27;`&#x27;, &#x27;&#x27;), TW - PAD - TXTX - 8, min(n, left)) if t and left &gt; 0 else []
+		for i, l in enumerate(ls):
+			if i == 0:
+				label(PAD, y, h, C_DIM)
+			label(TXTX + 8, y, l, ink)
+			y += LINEH
+		left -= len(ls)
+		if ls:
+			y += 4
+
+
+def project_view(comp, s, busy, rect, label, button, hits):
+	rr, y = rows(comp), Y_TOOL + 9
+	# botones de todo el proyecto
+	button(PAD, y, 122, 30, &#x27;CHECK NOW&#x27;, &#x27;check&#x27;, on=not busy, fill=C_BTN if rr else C_ACC, ink=C_TXT if rr else C_INK)
+	if rr:
+		_, jobs = takes(comp)
+		if armed(comp, &#x27;all&#x27;):
+			button(PAD + 130, y, 176, 30, &#x27;SURE? PRESS AGAIN&#x27;, &#x27;all&#x27;, fill=C_AMB, ink=C_INK, on=not busy)
+		else:
+			button(PAD + 130, y, 176, 30, &#x27;UPDATE ALL (%d)&#x27; % len(jobs), &#x27;all&#x27;, on=bool(jobs) and not busy, fill=C_ACC, ink=C_INK)
+		lossy = comp.par.Allwhat.eval() == &#x27;lossy&#x27;
+		x = PAD + 318
+		rect(x, y + 8, x + 14, y + 22, C_DIM)
+		rect(x + 2, y + 10, x + 12, y + 20, C_ACC if lossy else C_BG)
+		w = label(x + 22, y + 15, &#x27;even if settings are lost&#x27;, C_TXT if lossy else C_DIM)
+		hits.append((x - 4, y, x + 26 + w, y + 30, &#x27;lossy&#x27;, 0))
+	pg = s[&#x27;page&#x27;] = pages_bar(comp, len(rr), s.get(&#x27;page&#x27;, 0), &#x27;page&#x27;, label, button)
+	# módulos
+	pick = comp.par.Pick.eval()
+	if not rr:
+		label(PAD, Y_ROWS + 24, &#x27;CHECK NOW looks for modules of the library in this project.&#x27;, C_TXT)
+		label(PAD, Y_ROWS + 48, &#x27;Nothing changes until you press UPDATE.&#x27;, C_DIM)
+	for j, r in enumerate(rr[pg * NROW:(pg + 1) * NROW]):
+		ya = Y_ROWS + j * ROWH
+		yc, yb = ya + ROWH / 2 - 1, ya + ROWH - 2
+		sel = r[&#x27;path&#x27;] == pick
+		rect(PAD, ya, TW - PAD, yb, C_SEL if sel else C_ROW)
+		if sel:
+			rect(PAD, ya, PAD + 3, yb, C_TXT)
+		hits.append((PAD, ya, TW - PAD, yb, &#x27;row&#x27;, r[&#x27;path&#x27;]))
+		big = r[&#x27;state&#x27;] in (&#x27;major&#x27;, &#x27;unknown&#x27;)
+		led = C_ACC if r[&#x27;state&#x27;] == &#x27;update&#x27; else C_AMB if big else C_ERR if r[&#x27;state&#x27;] == &#x27;blocked&#x27; else C_OFF
+		rect(PAD + 12, yc - 5, PAD + 22, yc + 5, led)
+		old = r[&#x27;state&#x27;] in LATE
+		label(PAD + 34, yc, cut(comp, short(comp, r[&#x27;path&#x27;]), 220), C_TXT if old or sel else C_DIM)
+		x = PAD + 266
+		if old or r[&#x27;state&#x27;] == &#x27;blocked&#x27;:
+			w = label(x, yc, (r[&#x27;from&#x27;] or &#x27;?&#x27;) + ARROW, C_DIM)
+			label(x + w + text_w(comp, &#x27; &#x27;), yc, r[&#x27;to&#x27;], led)
+		else:
+			label(x, yc, r[&#x27;from&#x27;], C_DIM)
+		note = &#x27;out of Update All&#x27; if r[&#x27;skip&#x27;] == &#x27;1&#x27; else &#x27;%s lost&#x27; % r[&#x27;lost&#x27;] if old and int(r[&#x27;lost&#x27;]) else &#x27;big change&#x27; if big else \
+			&#x27;file problem&#x27; if r[&#x27;state&#x27;] == &#x27;blocked&#x27; else &#x27;newer than the library&#x27; if r[&#x27;state&#x27;] == &#x27;newer&#x27; else &#x27;&#x27;
+		label(TW - PAD - 104, yc, note, C_DIM if r[&#x27;skip&#x27;] == &#x27;1&#x27; or r[&#x27;state&#x27;] == &#x27;newer&#x27; else C_AMB, right=True)
+		if old:
+			sure = armed(comp, r[&#x27;path&#x27;])
+			button(TW - PAD - 94, ya + 3, 90, ROWH - 8, &#x27;SURE?&#x27; if sure else &#x27;UPDATE&#x27;, &#x27;update&#x27;, r[&#x27;path&#x27;], on=not busy,
+				fill=C_AMB if sure else C_LINE if not sel else C_OFF, ink=C_INK if sure else C_TXT)
+	# ficha del elegido
+	rect(0, Y_DET, TW, Y_DET + 1, C_LINE)
+	r = row(comp)
+	if r:
+		w = label(PAD, Y_DET + 20, cut(comp, short(comp, r[&#x27;path&#x27;]), 300), C_TXT)
+		what = r[&#x27;module&#x27;] + &#x27;   &#x27; if short(comp, r[&#x27;path&#x27;]) != r[&#x27;module&#x27;] else &#x27;&#x27;
+		label(PAD + w + 16, Y_DET + 20, cut(comp, what + comp.par.Change.eval(), TW - 2 * PAD - w - 16), C_DIM)
+		parts = [(&#x27;WILL BE LOST&#x27;, comp.par.Lost.eval() if r[&#x27;state&#x27;] in LATE else &#x27;&#x27;, C_AMB, 3),
+				 (&#x27;KEEP IN MIND&#x27;, comp.par.Note.eval(), C_TXT, 3), (&quot;WHAT&#x27;S NEW&quot;, comp.par.News.eval(), C_TXT, 3)]
+		k = s.get(&#x27;last&#x27;, {}).get(r[&#x27;path&#x27;])
+		if k:
+			parts.insert(0, (&#x27;LAST CHANGE&#x27;, k[0], k[1], 3))
+		details(comp, parts, rect, label)
+		old = r[&#x27;state&#x27;] in LATE
+		if old:
+			sure = armed(comp, r[&#x27;path&#x27;])
+			t = &#x27;UPDATE TO &#x27; + r[&#x27;to&#x27;]
+			if sure:
+				t = &#x27;SURE? PRESS AGAIN&#x27;
+			button(PAD, Y_BTN, 190, 30, t, &#x27;update&#x27;, r[&#x27;path&#x27;], on=not busy, fill=C_AMB if sure else C_ACC, ink=C_INK)
+		x = PAD + (198 if old else 0)
+		c = copies(comp, r[&#x27;path&#x27;])
+		if c:
+			button(x, Y_BTN, 190, 30, &#x27;GO BACK TO &#x27; + (c[-1][&#x27;version&#x27;] or &#x27;THE OLD ONE&#x27;), &#x27;restore&#x27;, r[&#x27;path&#x27;], on=not busy)
+			x += 198
+		if old or r[&#x27;skip&#x27;] == &#x27;1&#x27;:
+			on = r[&#x27;skip&#x27;] == &#x27;1&#x27;
+			rect(x + 6, Y_BTN + 8, x + 20, Y_BTN + 22, C_DIM)
+			rect(x + 8, Y_BTN + 10, x + 18, Y_BTN + 20, C_ACC if on else C_BG)
+			w = label(x + 28, Y_BTN + 15, &#x27;out of Update All&#x27;, C_TXT if on else C_DIM)
+			hits.append((x, Y_BTN, x + 32 + w, Y_BTN + 30, &#x27;skip&#x27;, r[&#x27;path&#x27;]))
+
+
+VIEWS = {&#x27;project&#x27;: project_view}                # las fases siguientes añaden la suya
+TABS = [(&#x27;project&#x27;, &#x27;PROJECT&#x27;)]
+
+
+def foot_tag(comp):
+	return &#x27;&#x27;                                    # la fase 4 dice de dónde sale la lista
+
+
+def tile_draw(comp):
+	s = state(comp)
+	s[&#x27;drawing&#x27;] = False
+	rects, texts, hits = [], [], []
+	busy = bool(s.get(&#x27;busy&#x27;))
+
+	def rect(x0, y0, x1, y1, fill=None, ink=None):
+		rects.append((x0, y0, x1, y1, fill, ink))
+
+	def label(x, yc, t, ink=C_TXT, right=False):
+		if not t:
+			return 0
+		w = text_w(comp, t)
+		x0 = round(x - w if right else x)
+		texts.append((x0, TH - round(yc) - 5, t))
+		rect(x0 - 1, yc - 11, x0 + w + 2, yc + 10, None, ink)
+		return w
+
+	def button(x0, y0, w, h, t, kind, arg=0, on=True, fill=C_BTN, ink=C_TXT):
+		&quot;&quot;&quot;on False = apagado: se ve, pero no responde.&quot;&quot;&quot;
+		rect(x0, y0, x0 + w, y0 + h, fill if on else C_ROW)
+		label(x0 + (w - text_w(comp, t)) / 2, y0 + h / 2, t, ink if on else C_OFF)
+		if on:
+			hits.append((x0, y0, x0 + w, y0 + h, kind, arg))
+
+	rr = rows(comp)
+	late = [r for r in rr if r[&#x27;state&#x27;] in LATE]
+	rect(0, 0, TW, TH, C_BG)
+	# cabecera
+	view = s.get(&#x27;view&#x27;, &#x27;project&#x27;)
+	if len(TABS) &gt; 1:
+		for i, (k, t) in enumerate(TABS):
+			on = k == view
+			button(PAD + i * 90, 8, 86, 28, t, &#x27;tab&#x27;, k, fill=C_TXT if on else C_BTN, ink=C_INK if on else C_TXT)
+	else:
+		label(PAD, 22, &#x27;libraryCTRL&#x27;, C_DIM)
+	hx = PAD + 90 * len(TABS) + 12 if len(TABS) &gt; 1 else TXTX
+	st, ink = comp.par.Status.eval(), C_TXT
+	if busy:
+		ink = C_AMB
+	elif rr:
+		st, ink = (&#x27;%d of %d have a newer version&#x27; % (len(late), len(rr)), C_ACC) if late else (&#x27;%d modules, all up to date&#x27; % len(rr), C_TXT)
+		if any(r[&#x27;state&#x27;] == &#x27;blocked&#x27; for r in rr):
+			st, ink = &#x27;%d of %d with a file problem&#x27; % (sum(r[&#x27;state&#x27;] == &#x27;blocked&#x27; for r in rr), len(rr)), C_ERR
+	elif view != &#x27;project&#x27; and s.get(&#x27;cat&#x27;):
+		st = &#x27;%d modules in the library&#x27; % len(s[&#x27;cat&#x27;])
+	win = comp.op(&#x27;win&#x27;).isOpen
+	button(TW - PAD - 130, 8, 130, 28, &#x27;CLOSE WINDOW&#x27; if win else &#x27;OPEN WINDOW&#x27;, &#x27;window&#x27;)
+	label(hx, 22, cut(comp, st, TW - PAD - 142 - hx), ink)
+	if busy:
+		done = (s.get(&#x27;total&#x27;, 1) - len(s.get(&#x27;queue&#x27;, ()))) / max(1, s.get(&#x27;total&#x27;, 1))
+		rect(0, Y_TOOL - 3, TW * done, Y_TOOL, C_AMB)
+	else:
+		rect(0, Y_TOOL - 1, TW, Y_TOOL, C_LINE)
+	VIEWS[view](comp, s, busy, rect, label, button, hits)
+	rect(0, Y_FOOT, TW, Y_FOOT + 1, C_LINE)
+	t = comp.par.Report.eval().replace(&#x27; (details in the report DAT)&#x27;, &#x27;&#x27;)
+	fw = TW - 2 * PAD - label(TW - PAD, Y_FOOT + 20, foot_tag(comp), C_OFF, right=True) - 12
+	if not busy and s.get(&#x27;warn&#x27;):
+		label(PAD, Y_FOOT + 20, cut(comp, s[&#x27;warn&#x27;], fw), C_AMB)
+	elif t:
+		label(PAD, Y_FOOT + 20, cut(comp, &#x27;Last: &#x27; + t, fw), C_ERR if &#x27;error&#x27; in t or &#x27;not changed&#x27; in t else C_DIM)
+	else:
+		label(PAD, Y_FOOT + 20, &#x27;The old version is always saved before a change.&#x27; if view == &#x27;project&#x27; else &#x27;ADD puts a new one in the network you are looking at.&#x27;, C_DIM)
+
+	# escribir solo lo que cambia
+	s[&#x27;hits&#x27;] = hits
+	tx = NL.join([&#x27;x&#x27; + TAB + &#x27;y&#x27; + TAB + &#x27;text&#x27;] + [&#x27;%d%s%d%s%s&#x27; % (x, TAB, y, TAB, t.replace(TAB, &#x27; &#x27;)) for x, y, t in texts])
+	d = comp.op(&#x27;tile_spec&#x27;)
+	if s.get(&#x27;ttext&#x27;) != tx:
+		s[&#x27;ttext&#x27;] = d.text = tx
+	arr = np.zeros((3, len(rects), 4), dtype=np.float32)
+	for i, (x0, y0, x1, y1, fill, ink) in enumerate(rects):
+		arr[0, i] = (x0, y0, x1, y1)
+		if fill is not None:
+			arr[1, i] = fill + (1.0,)
+		if ink is not None:
+			arr[2, i] = ink + (1.0,)
+	old = s.get(&#x27;tarr&#x27;)
+	if old is None or old.shape != arr.shape or not np.array_equal(old, arr):
+		s[&#x27;tarr&#x27;] = arr
+		ts = comp.op(&#x27;tile_size&#x27;)
+		ts.par.const0value = len(rects)
+		ts.par.const1value = (ts.par.const1value.eval() + 1) % 100000
+
+
+def tile_array(comp):
+	a = state(comp).get(&#x27;tarr&#x27;)
+	return a if a is not None else np.zeros((3, 1, 4), dtype=np.float32)
+
+
+# ---- clics
+def tile_click(comp, u, v):
+	s = state(comp)
+	x, y = u * TW, (1.0 - v) * TH
+	for x0, y0, x1, y1, kind, arg in reversed(s.get(&#x27;hits&#x27;, [])):     # el último dibujado manda (UPDATE va sobre su fila)
+		if x0 &lt;= x &lt; x1 and y0 &lt;= y &lt; y1:
+			return do_click(comp, kind, arg)
+
+
+def do_click(comp, kind, arg):
+	s = state(comp)
+	s[&#x27;warn&#x27;] = &#x27;&#x27;
+	redraw(comp)
+	if kind == &#x27;window&#x27;:
+		return close_window(comp) if comp.op(&#x27;win&#x27;).isOpen else open_window(comp)
+	if kind == &#x27;page&#x27;:
+		s[&#x27;page&#x27;] = arg
+		return
+	if kind == &#x27;row&#x27;:
+		comp.par.Pick.val = arg
+		return
+	if kind == &#x27;lossy&#x27;:
+		comp.par.Allwhat.val = &#x27;safe&#x27; if comp.par.Allwhat.eval() == &#x27;lossy&#x27; else &#x27;lossy&#x27;
+		return
+	if kind == &#x27;skip&#x27;:
+		comp.par.Skip.val = not comp.par.Skip.eval()
+		return
+	if locked(comp):
+		if ui.performMode:
+			s[&#x27;warn&#x27;] = &#x27;Not in Perform Mode&#x27;
+		return
+	if kind == &#x27;check&#x27;:
+		check(comp)
+	elif kind == &#x27;all&#x27;:
+		if armed(comp, &#x27;all&#x27;):
+			s[&#x27;armed&#x27;] = None
+			on_update_all(comp)
+		else:
+			s[&#x27;armed&#x27;] = (&#x27;all&#x27;, time.time())
+			redraw(comp, SURE * 1000 + 300)
+	else:
+		comp.par.Pick.val = arg
+		show(comp)
+		if kind == &#x27;update&#x27;:
+			on_update(comp)
+			if s.get(&#x27;armed&#x27;):
+				redraw(comp, SURE * 1000 + 300)
+		else:
+			on_restore(comp)
+
+
+# ---- ventana: el panel solo está enganchado a ella mientras está abierta (si no, le quita el ratón al nodo)
+def open_window(comp):
+	w = comp.op(&#x27;win&#x27;)
+	w.par.winop = &#x27;tile&#x27;
+	run(&quot;args[0].valid and args[0].par.winopen.pulse()&quot;, w, delayRef=op.TDResources, delayFrames=2)
+	run(&quot;args[0].valid and args[0].op(&#x27;util&#x27;).module.watch_window(args[0])&quot;, comp, delayRef=op.TDResources, delayFrames=20)
+
+
+def close_window(comp):
+	w = comp.op(&#x27;win&#x27;)
+	if w.isOpen:
+		w.par.winclose.pulse()
+	run(&quot;args[0].valid and setattr(args[0].par, &#x27;winop&#x27;, &#x27;&#x27;)&quot;, w, delayRef=op.TDResources, delayFrames=2)
+	redraw(comp)
+	run(&quot;args[0].valid and args[0].op(&#x27;util&#x27;).module.redraw(args[0])&quot;, comp, delayRef=op.TDResources, delayFrames=6)
+
+
+def watch_window(comp, was=False):
+	&quot;&quot;&quot;Solo mientras está abierta: dos veces por segundo mira si la han cerrado con Esc o con la X.&quot;&quot;&quot;
+	if not comp.op(&#x27;win&#x27;).isOpen:
+		return close_window(comp)
+	if not was:
+		redraw(comp)
+	run(&quot;args[0].valid and args[0].op(&#x27;util&#x27;).module.watch_window(args[0], True)&quot;, comp, delayRef=op.TDResources, delayFrames=30)
+
+
+# ---- enganches con la fase 1: todo lo que cambia algo pasa por aquí
+_say_b1, _set_skip_b1, _on_change_b1, _on_pulse_b1, _on_start_b1, _finish_b1, _check_b1 = \
+	say, set_skip, on_change, on_pulse, on_start, finish, check
+
+
+def say(comp, msg, name=&#x27;Status&#x27;):
+	_say_b1(comp, msg, name)
+	redraw(comp)
+
+
+def set_skip(comp, on):
+	_set_skip_b1(comp, on)
+	redraw(comp)
+
+
+def check(comp):
+	_check_b1(comp)
+	rr = rows(comp)
+	if rr and rr[0][&#x27;state&#x27;] in LATE and (row(comp) or {}).get(&#x27;state&#x27;) not in LATE and not state(comp).get(&#x27;keep_pick&#x27;):
+		comp.par.Pick.val = rr[0][&#x27;path&#x27;]            # lo primero que se ve es lo que hay por actualizar
+		show(comp)
+	redraw(comp)
+
+
+def on_change(comp, par, prev):
+	_on_change_b1(comp, par, prev)
+	if par.name == &#x27;Pick&#x27;:
+		i = next((i for i, r in enumerate(rows(comp)) if r[&#x27;path&#x27;] == par.eval()), None)
+		if i is not None:
+			state(comp)[&#x27;page&#x27;] = i // NROW
+	redraw(comp)
+
+
+def on_pulse(comp, par):
+	if par.name == &#x27;Openwindow&#x27;:
+		return open_window(comp) if not comp.op(&#x27;win&#x27;).isOpen else close_window(comp)
+	_on_pulse_b1(comp, par)
+	redraw(comp)
+
+
+def finish(comp):
+	s = state(comp)
+	last = s.setdefault(&#x27;last&#x27;, {})
+	for j in s[&#x27;log&#x27;]:
+		if &#x27;error&#x27; in j:
+			last[j[&#x27;path&#x27;]] = (&#x27;Not changed: &#x27; + j[&#x27;error&#x27;], C_ERR)
+		else:
+			t = j[&#x27;from&#x27;] + ARROW + j[&#x27;to&#x27;] + &#x27;, &#x27;
+			if j[&#x27;errors&#x27;]:
+				last[j[&#x27;path&#x27;]] = (t + &#x27;with an error: &#x27; + j[&#x27;errors&#x27;], C_ERR)
+			else:
+				last[j[&#x27;path&#x27;]] = (t + (&#x27;nothing lost&#x27; if not j[&#x27;lost&#x27;] else &#x27;not carried over: &#x27; + &#x27;, &#x27;.join(j[&#x27;lost&#x27;])), C_AMB if j[&#x27;lost&#x27;] else C_ACC)
+	s[&#x27;keep_pick&#x27;] = True                            # tras actualizar se queda en el que se ha cambiado
+	_finish_b1(comp)
+	s[&#x27;keep_pick&#x27;] = False
+
+
+def on_start(comp):
+	w = comp.op(&#x27;win&#x27;)
+	if w is not None:
+		if w.isOpen:
+			w.par.winclose.pulse()                   # TD reabre al cargar las ventanas que se guardaron abiertas
+		w.par.winop = &#x27;&#x27;
+	_on_start_b1(comp)
+	if comp.op(&#x27;tile_spec&#x27;) is not None:
+		redraw(comp)
+
+
+# ---- build3: librería ----
+# ---- vista de la librería: el catálogo por categorías y ADD
+CATS = (&#x27;all&#x27;, &#x27;GEN&#x27;, &#x27;FX&#x27;, &#x27;3D&#x27;, &#x27;MIX&#x27;, &#x27;CTRL&#x27;, &#x27;OUT&#x27;, &#x27;XPORT&#x27;)
+C_CAT = {&#x27;GEN&#x27;: C_ACC, &#x27;3D&#x27;: C_ACC, &#x27;FX&#x27;: (1.0, 0.36, 0.96), &#x27;MIX&#x27;: (1.0, 0.36, 0.96), &#x27;CTRL&#x27;: (0.18, 0.95, 1.0),
+		 &#x27;OUT&#x27;: (1.0, 0.6, 0.18), &#x27;XPORT&#x27;: (1.0, 0.6, 0.18)}     # los colores de la web: hacer, transformar, controlar, sacar
+
+
+def lib_open(comp):
+	&quot;&quot;&quot;Lee el catálogo si aún no está y cuenta lo que ya hay en el proyecto.&quot;&quot;&quot;
+	s = state(comp)
+	if not s.get(&#x27;cat&#x27;):
+		try:
+			if not load_catalog(comp):
+				s[&#x27;warn&#x27;] = &#x27;No library found: choose the folder that has catalog.json&#x27;
+		except Exception as e:
+			s[&#x27;warn&#x27;] = &#x27;catalog.json cannot be read: %s&#x27; % e
+	count_here(comp)
+	lib_menu(comp)
+
+
+def count_here(comp):
+	d = {}
+	if state(comp).get(&#x27;cat&#x27;):
+		for o, n, v, ren in walk(comp):
+			d.setdefault(n, []).append(short(comp, o.path) + (&#x27; &#x27; + v if v else &#x27;&#x27;))
+	state(comp)[&#x27;here&#x27;] = d
+
+
+def lib_list(comp):
+	c = comp.par.Category.eval()
+	r = [m for m in state(comp).get(&#x27;cat&#x27;, {}).values() if c in (&#x27;all&#x27;, m[&#x27;cat&#x27;])]
+	return sorted(r, key=lambda m: m[&#x27;name&#x27;].lower())
+
+
+def lib_menu(comp):
+	p = comp.par.Addmodule
+	names = [m[&#x27;name&#x27;] for m in lib_list(comp)] or [&#x27;none&#x27;]
+	if list(p.menuNames) != names:
+		cur = p.eval()
+		p.menuNames, p.menuLabels = names, names if names != [&#x27;none&#x27;] else [&#x27;Press Check Now&#x27;]
+		p.val = cur if cur in names else names[0]
+	lib_show(comp)
+
+
+def lib_show(comp):
+	m = state(comp).get(&#x27;cat&#x27;, {}).get(comp.par.Addmodule.eval())
+	say(comp, m[&#x27;what&#x27;].get(comp.par.Language.eval(), &#x27;&#x27;).replace(&#x27;`&#x27;, &#x27;&#x27;) if m else &#x27;&#x27;, &#x27;What&#x27;)
+
+
+def network(comp):
+	&quot;&quot;&quot;La red que se está mirando. Nunca dentro de un módulo ni de las carpetas de TD: entonces, la de fuera.&quot;&quot;&quot;
+	pane = next((p for p in [ui.panes.current] + list(ui.panes) if p is not None and p.type == PaneType.NETWORKEDITOR), None)
+	o = pane.owner if pane is not None else None
+	if o is None or o.path == &#x27;/&#x27; or o.path.split(&#x27;/&#x27;)[1] in (&#x27;ui&#x27;, &#x27;sys&#x27;, &#x27;local&#x27;, &#x27;perform&#x27;):
+		return comp.parent(), None
+	box, a = o, o
+	while a is not None and a.path != &#x27;/&#x27;:
+		if a == comp or identity(comp, a):
+			box = a.parent()
+		a = a.parent()
+	return box, pane if box == o else None
+
+
+def free_spot(box, new, x, y):
+	&quot;&quot;&quot;El hueco libre más cercano a (x, y).&quot;&quot;&quot;
+	w, h, m = new.nodeWidth, new.nodeHeight, 25
+	busy = [(c.nodeX - m, c.nodeY - m, c.nodeX + c.nodeWidth + m, c.nodeY + c.nodeHeight + m) for c in box.children if c is not new and c != new]
+	x, y = round((x - w / 2) / 25) * 25, round((y - h / 2) / 25) * 25
+	for d in range(0, 200):
+		ring = [(i, j) for i in range(-d, d + 1) for j in range(-d, d + 1) if max(abs(i), abs(j)) == d]
+		for i, j in sorted(ring, key=lambda q: (q[0] ** 2 + q[1] ** 2, -q[0], q[1])):
+			a, b = x + i * 50, y + j * 50
+			if not any(a &lt; q[2] and a + w &gt; q[0] and b &lt; q[3] and b + h &gt; q[1] for q in busy):
+				return a, b
+	return x, y
+
+
+def add(comp, name):
+	&quot;&quot;&quot;Pone un módulo nuevo, tal como sale de la librería, en la red que está abierta.&quot;&quot;&quot;
+	s = state(comp)
+	s[&#x27;warn&#x27;] = &#x27;&#x27;
+	m = s.get(&#x27;cat&#x27;, {}).get(name)
+	if m is None:
+		s[&#x27;warn&#x27;] = &#x27;Press Check Now first&#x27;
+		return None
+	try:
+		f, why = fetch(comp, m)
+		if f is None:
+			raise IOError(why)
+		box, pane = network(comp)
+		n, k = name, 0
+		while box.op(n) is not None:
+			k += 1
+			n = name + str(k)
+		src = load(comp, f)
+		ui.undo.startBlock(&#x27;Add &#x27; + n)
+		try:
+			c = box.copy(src, name=n)                # aquí arranca
+			x, y = (pane.x, pane.y) if pane is not None else (comp.nodeX + comp.nodeWidth + 100, comp.nodeY + comp.nodeHeight / 2)
+			c.nodeX, c.nodeY = free_spot(box, c, x, y)
+			for q in list(box.selectedChildren):
+				q.selected = False
+			c.selected = c.current = True
+		finally:
+			ui.undo.endBlock()
+		clear(comp.op(&#x27;stage&#x27;))
+	except Exception as e:
+		clear(comp.op(&#x27;stage&#x27;))
+		s[&#x27;warn&#x27;] = &#x27;Not added: %s&#x27; % e
+		return None
+	run(&quot;args[0].valid and args[1].valid and args[0].op(&#x27;util&#x27;).module.alive(args[1])&quot;, comp, c, delayRef=op.TDResources, delayFrames=10)     # quejas de mientras se cargaba
+	if rows(comp):
+		s[&#x27;keep_pick&#x27;] = True
+		check(comp)                                  # la otra vista ya lo cuenta
+		s[&#x27;keep_pick&#x27;] = False
+	count_here(comp)
+	say(comp, &#x27;%s %s added to %s&#x27; % (n, m[&#x27;version&#x27;], box.path), &#x27;Report&#x27;)
+	redraw(comp)
+	return c
+
+
+def library_view(comp, s, busy, rect, label, button, hits):
+	y, x = Y_TOOL + 9, PAD
+	cat = comp.par.Category.eval()
+	for c in CATS:
+		t = c.upper()
+		w = round(text_w(comp, t)) + 18
+		on = c == cat
+		button(x, y, w, 30, t, &#x27;lcat&#x27;, c, fill=C_CAT.get(c, C_TXT) if on else C_BTN, ink=C_INK if on else C_TXT)
+		x += w + 5
+	ml = lib_list(comp)
+	s[&#x27;lpage&#x27;] = pages_bar(comp, len(ml), s.get(&#x27;lpage&#x27;, 0), &#x27;lpage&#x27;, label, button)
+	pick = comp.par.Addmodule.eval()
+	here = s.get(&#x27;here&#x27;, {})
+	if not ml:
+		label(PAD, Y_ROWS + 24, &#x27;No library found.&#x27;, C_TXT)
+		label(PAD, Y_ROWS + 48, &#x27;Choose its folder (the one with catalog.json) on the Library page.&#x27;, C_DIM)
+	la = comp.par.Language.eval()
+	for j, m in enumerate(ml[s[&#x27;lpage&#x27;] * NROW:(s[&#x27;lpage&#x27;] + 1) * NROW]):
+		ya = Y_ROWS + j * ROWH
+		yc, yb = ya + ROWH / 2 - 1, ya + ROWH - 2
+		n, sel = m[&#x27;name&#x27;], m[&#x27;name&#x27;] == pick
+		rect(PAD, ya, TW - PAD, yb, C_SEL if sel else C_ROW)
+		if sel:
+			rect(PAD, ya, PAD + 3, yb, C_TXT)
+		hits.append((PAD, ya, TW - PAD, yb, &#x27;lrow&#x27;, n))
+		rect(PAD + 12, yc - 5, PAD + 22, yc + 5, C_CAT[m[&#x27;cat&#x27;]])
+		label(PAD + 34, yc, n, C_TXT)
+		q = len(here.get(n, ()))
+		wq = label(TW - PAD - 78, yc, &#x27;%d here&#x27; % q, C_DIM, right=True) + 14 if q else 0
+		label(PAD + 170, yc, cut(comp, m[&#x27;what&#x27;].get(la, &#x27;&#x27;).replace(&#x27;`&#x27;, &#x27;&#x27;), TW - 2 * PAD - 170 - 80 - wq), C_TXT if sel else C_DIM)
+		button(TW - PAD - 68, ya + 3, 64, ROWH - 8, &#x27;ADD&#x27;, &#x27;add&#x27;, n, on=not busy, fill=C_OFF if sel else C_LINE)
+	rect(0, Y_DET, TW, Y_DET + 1, C_LINE)
+	m = s.get(&#x27;cat&#x27;, {}).get(pick)
+	if m:
+		w = label(PAD, Y_DET + 20, m[&#x27;name&#x27;], C_TXT)
+		label(PAD + w + 16, Y_DET + 20, m[&#x27;cat&#x27;], C_CAT[m[&#x27;cat&#x27;]])
+		label(PAD + w + 16 + text_w(comp, m[&#x27;cat&#x27;]) + 16, Y_DET + 20, m[&#x27;version&#x27;] + &#x27;   &#x27; + m.get(&#x27;date&#x27;, &#x27;&#x27;), C_DIM)
+		details(comp, [(&#x27;WHAT IT DOES&#x27;, m[&#x27;what&#x27;].get(la, &#x27;&#x27;), C_TXT, 3), (&#x27;IN PROJECT&#x27;, &#x27;, &#x27;.join(here.get(pick, ())), C_DIM, 1),
+					   (&quot;WHAT&#x27;S NEW&quot;, m.get(&#x27;news&#x27;, {}).get(la, &#x27;&#x27;), C_DIM, 3)], rect, label)
+		button(PAD, Y_BTN, 270, 30, &#x27;ADD TO THE OPEN NETWORK&#x27;, &#x27;add&#x27;, pick, on=not busy, fill=C_ACC, ink=C_INK)
+
+
+VIEWS[&#x27;library&#x27;] = library_view
+if (&#x27;library&#x27;, &#x27;LIBRARY&#x27;) not in TABS:
+	TABS.append((&#x27;library&#x27;, &#x27;LIBRARY&#x27;))
+
+
+_do_click_b2, _on_change_b2, _on_pulse_b2, _on_start_b2, _check_b2 = do_click, on_change, on_pulse, on_start, check
+
+
+def do_click(comp, kind, arg):
+	s = state(comp)
+	if kind not in (&#x27;tab&#x27;, &#x27;lcat&#x27;, &#x27;lpage&#x27;, &#x27;lrow&#x27;, &#x27;add&#x27;):
+		return _do_click_b2(comp, kind, arg)
+	s[&#x27;warn&#x27;] = &#x27;&#x27;
+	redraw(comp)
+	if kind == &#x27;tab&#x27;:
+		s[&#x27;view&#x27;] = arg
+		s[&#x27;armed&#x27;] = None
+		if arg == &#x27;library&#x27;:
+			lib_open(comp)
+	elif kind == &#x27;lpage&#x27;:
+		s[&#x27;lpage&#x27;] = arg
+	elif kind == &#x27;lcat&#x27;:
+		s[&#x27;lpage&#x27;] = 0
+		comp.par.Category.val = arg
+		lib_menu(comp)
+	elif kind == &#x27;lrow&#x27;:
+		comp.par.Addmodule.val = arg
+		lib_show(comp)
+	elif kind == &#x27;add&#x27;:
+		comp.par.Addmodule.val = arg
+		lib_show(comp)
+		if not locked(comp):
+			add(comp, arg)
+		elif ui.performMode:
+			s[&#x27;warn&#x27;] = &#x27;Not in Perform Mode&#x27;
+
+
+def on_change(comp, par, prev):
+	_on_change_b2(comp, par, prev)
+	if par.name == &#x27;Category&#x27;:
+		lib_menu(comp)
+	elif par.name in (&#x27;Addmodule&#x27;, &#x27;Language&#x27;):
+		lib_show(comp)
+
+
+def on_pulse(comp, par):
+	if par.name == &#x27;Add&#x27;:
+		if not locked(comp):
+			add(comp, comp.par.Addmodule.eval())
+			redraw(comp)
+		return
+	_on_pulse_b2(comp, par)
+
+
+def check(comp):
+	_check_b2(comp)
+	count_here(comp)
+	lib_menu(comp)
+
+
+def on_start(comp):
+	_on_start_b2(comp)
+	lib_menu(comp)
+
+
+# ---- build4: web y paleta ----
+# ---- dos orígenes: una carpeta o la web. La web se guarda en una carpeta con la misma forma; lo demás no nota la diferencia
+import shutil, ssl, threading, time, urllib.error, urllib.request
+
+AGENT = {&#x27;User-Agent&#x27;: &#x27;libraryCTRL&#x27;}
+FILE_OK = re.compile(&#x27;tox/[A-Za-z0-9]+/[A-Za-z0-9_]+[.]tox&#x27;)
+PACK = &#x27;l1vmet3s&#x27;                                # carpeta dentro de la paleta
+
+
+def palette():
+	return app.userPaletteFolder.replace(chr(92), &#x27;/&#x27;)
+
+
+def linked():
+	&quot;&quot;&quot;¿La paleta ya es la librería (enlaces de carpeta)? El ordenador donde se hacen los módulos.&quot;&quot;&quot;
+	p = palette()
+	return os.path.isdir(p + &#x27;/CTRL&#x27;) and os.path.normcase(os.path.realpath(p + &#x27;/CTRL&#x27;)) != os.path.normcase(os.path.join(os.path.realpath(p), &#x27;CTRL&#x27;))
+
+
+def source(comp):
+	v = comp.par.Source.eval()
+	return v if v != &#x27;auto&#x27; else &#x27;local&#x27; if comp.par.Folder.eval() or linked() else &#x27;web&#x27;
+
+
+def address(comp):
+	a = comp.par.Webaddress.eval().strip()
+	if not re.match(&#x27;https://[^/]+|http://(localhost|127[.]0[.]0[.]1)(:|/|$)&#x27;, a):
+		return None
+	return a.rstrip(&#x27;/&#x27;) + &#x27;/&#x27;
+
+
+def web_root(comp):
+	return (documents() + &#x27;/l1vmet3s_av/libraryCTRL/web/&#x27; + re.sub(&#x27;[^A-Za-z0-9.-]+&#x27;, &#x27;_&#x27;, (address(comp) or &#x27;none&#x27;).split(&#x27;//&#x27;)[-1].strip(&#x27;/&#x27;))).replace(chr(92), &#x27;/&#x27;)
+
+
+_library_b1, _fetch_b1 = library, fetch
+
+
+def library(comp):
+	if source(comp) == &#x27;local&#x27;:
+		return _library_b1(comp)
+	r = web_root(comp)
+	return r if os.path.isfile(r + &#x27;/catalog.json&#x27;) else None
+
+
+def fetch(comp, m):
+	f, why = _fetch_b1(comp, m)
+	if f is None and source(comp) == &#x27;web&#x27;:
+		why = state(comp).get(&#x27;neterrs&#x27;, {}).get(m[&#x27;name&#x27;]) or state(comp).get(&#x27;neterr&#x27;) or m[&#x27;name&#x27;] + &#x27;: not downloaded yet, press CHECK NOW&#x27;
+	return f, why
+
+
+def have(comp, m):
+	return _fetch_b1(comp, m)[0] is not None
+
+
+# ---- descargas: en un hilo que no toca nada de TouchDesigner
+def good_catalog(b):
+	d = json.loads(b.decode(&#x27;utf-8&#x27;))
+	for m in d[&#x27;modules&#x27;]:
+		if not (FILE_OK.fullmatch(m[&#x27;file&#x27;]) and re.fullmatch(&#x27;[0-9a-f]{64}&#x27;, m[&#x27;sha256&#x27;]) and re.fullmatch(&#x27;[A-Za-z0-9_]+&#x27;, m[&#x27;name&#x27;]) and m[&#x27;cat&#x27;] and m[&#x27;version&#x27;]):
+			raise ValueError(&#x27;wrong entry in the list&#x27;)
+	return True
+
+
+def trust():
+	&quot;&quot;&quot;Control de certificados completo, con las raíces que trae TouchDesigner (certifi) y las de Windows que no han caducado: el
+	contexto por defecto carga también las caducadas y rechaza webs buenas (una copia vieja de ISRG Root X2, en la de la librería).&quot;&quot;&quot;
+	c = ssl.SSLContext(ssl.PROTOCOL_TLS_CLIENT)
+	try:
+		import certifi
+		c.load_verify_locations(certifi.where())
+	except (ImportError, OSError):
+		pass
+	if not hasattr(ssl, &#x27;enum_certificates&#x27;):
+		c.set_default_verify_paths()
+		return c
+	for der, kind, use in ssl.enum_certificates(&#x27;ROOT&#x27;):
+		if kind != &#x27;x509_asn&#x27; or not (use is True or &#x27;1.3.6.1.5.5.7.3.1&#x27; in use):
+			continue
+		try:
+			one = ssl.SSLContext(ssl.PROTOCOL_TLS_CLIENT)
+			one.load_verify_locations(cadata=der)
+			if all(ssl.cert_time_to_seconds(x[&#x27;notAfter&#x27;]) &gt; time.time() for x in one.get_ca_certs()):
+				c.load_verify_locations(cadata=der)
+		except ssl.SSLError:
+			pass
+	return c
+
+
+def worker(job):
+	ctx = trust()
+	for url, dst, name, size, sha in job[&#x27;items&#x27;]:
+		if job[&#x27;stop&#x27;]:
+			break
+		try:
+			with urllib.request.urlopen(urllib.request.Request(url, headers=AGENT), timeout=15, context=ctx) as r:
+				b = r.read(size + 1)
+			if len(b) &gt; size:
+				raise ValueError(&#x27;bigger than it should be&#x27;)
+			if sha is None:
+				good_catalog(b)
+			elif hashlib.sha256(b).hexdigest() != sha:
+				raise ValueError(&#x27;it does not match the list yet, try again later&#x27;)
+			os.makedirs(os.path.dirname(dst), exist_ok=True)
+			with open(dst + &#x27;.tmp&#x27;, &#x27;wb&#x27;) as h:
+				h.write(b)
+			os.replace(dst + &#x27;.tmp&#x27;, dst)
+		except urllib.error.HTTPError as e:
+			job[&#x27;errs&#x27;][name] = &#x27;%s: the web answers %d&#x27; % (name, e.code)
+		except (urllib.error.URLError, TimeoutError, ConnectionError) as e:
+			bad = isinstance(getattr(e, &#x27;reason&#x27;, None), ssl.SSLError)
+			job[&#x27;err&#x27;] = &#x27;The certificate of the web is not valid on this computer&#x27; if bad else &#x27;No connection with the web&#x27;
+			break
+		except Exception as e:
+			job[&#x27;errs&#x27;][name] = &#x27;%s: %s&#x27; % (name, e)
+		job[&#x27;done&#x27;] += 1
+
+
+def download(comp, items, then, *args):
+	s = state(comp)
+	s[&#x27;neterr&#x27;], s[&#x27;neterrs&#x27;] = &#x27;&#x27;, {}
+	if not items:
+		return then(comp, *args)
+	job = {&#x27;items&#x27;: items, &#x27;done&#x27;: 0, &#x27;err&#x27;: &#x27;&#x27;, &#x27;errs&#x27;: {}, &#x27;was&#x27;: comp.par.Status.eval(), &#x27;stop&#x27;: False, &#x27;then&#x27;: then, &#x27;args&#x27;: args}
+	s[&#x27;busy&#x27;], s[&#x27;net&#x27;] = True, job
+	out(comp, busy=1)
+	job[&#x27;thread&#x27;] = threading.Thread(target=worker, args=(job,), daemon=True)
+	job[&#x27;thread&#x27;].start()
+	poll_net(comp)
+
+
+def poll_net(comp):
+	s = state(comp)
+	job = s.get(&#x27;net&#x27;)
+	if not job:
+		return
+	n = len(job[&#x27;items&#x27;])
+	if job[&#x27;thread&#x27;].is_alive():
+		s[&#x27;total&#x27;], s[&#x27;queue&#x27;] = n, [0] * (n - job[&#x27;done&#x27;])     # la barra de arriba
+		say(comp, &#x27;Connecting&#x27; + DOTS if job[&#x27;items&#x27;][0][4] is None else &#x27;Downloading %d / %d&#x27; % (min(n, job[&#x27;done&#x27;] + 1), n))
+		redraw(comp)
+		return run(&quot;args[0].valid and args[0].op(&#x27;util&#x27;).module.poll_net(args[0])&quot;, comp, delayMilliSeconds=100, delayRef=op.TDResources)
+	s[&#x27;net&#x27;], s[&#x27;busy&#x27;], s[&#x27;queue&#x27;] = None, False, []
+	s[&#x27;neterr&#x27;], s[&#x27;neterrs&#x27;] = job[&#x27;err&#x27;] or next(iter(job[&#x27;errs&#x27;].values()), &#x27;&#x27;), job[&#x27;errs&#x27;]
+	say(comp, job[&#x27;was&#x27;])
+	out(comp, busy=0)
+	job[&#x27;then&#x27;](comp, *job[&#x27;args&#x27;])
+	redraw(comp)
+
+
+def items_of(comp, mods):
+	a, r = address(comp), web_root(comp)
+	return [(a + m[&#x27;file&#x27;], r + &#x27;/&#x27; + m[&#x27;file&#x27;], m[&#x27;name&#x27;], int(m[&#x27;size&#x27;]), m[&#x27;sha256&#x27;]) for m in mods if not have(comp, m)]
+
+
+# ---- CHECK NOW
+def check_now(comp):
+	s = state(comp)
+	s[&#x27;warn&#x27;] = &#x27;&#x27;
+	if source(comp) == &#x27;local&#x27;:
+		check(comp)
+		return own_news(comp)
+	a = address(comp)
+	if a is None:
+		s[&#x27;warn&#x27;] = &#x27;The Web Address has to start with https://&#x27;
+		say(comp, s[&#x27;warn&#x27;])
+		return redraw(comp)
+	download(comp, [(a + &#x27;catalog.json&#x27;, web_root(comp) + &#x27;/catalog.json&#x27;, &#x27;catalog.json&#x27;, 8000000, None)], got_list)
+
+
+def got_list(comp):
+	s = state(comp)
+	err = s[&#x27;neterr&#x27;]
+	if library(comp) is None:
+		s[&#x27;warn&#x27;] = err or &#x27;No list on that web&#x27;
+		return say(comp, s[&#x27;warn&#x27;])
+	if err:
+		err += &#x27;: using the list of &#x27; + list_date(comp)
+	else:
+		os.utime(web_root(comp) + &#x27;/catalog.json&#x27;)
+	try:
+		load_catalog(comp)
+	except Exception as e:
+		s[&#x27;warn&#x27;] = &#x27;catalog.json cannot be read: %s&#x27; % e
+		return say(comp, s[&#x27;warn&#x27;])
+	late = {n: s[&#x27;cat&#x27;][n] for o, n, v, ren in walk(comp) if vtuple(v) &lt; vtuple(s[&#x27;cat&#x27;][n][&#x27;version&#x27;])}
+	if s[&#x27;neterr&#x27;]:
+		return got_files(comp, err)                  # sin conexión: con lo que haya
+	download(comp, items_of(comp, late.values()), got_files, err)
+
+
+def got_files(comp, err):
+	s = state(comp)
+	e2 = s[&#x27;neterr&#x27;]
+	check(comp)
+	s[&#x27;warn&#x27;] = err or e2
+	if not s[&#x27;warn&#x27;]:
+		own_news(comp)
+	redraw(comp)
+
+
+def own_news(comp):
+	m = state(comp).get(&#x27;cat&#x27;, {}).get(&#x27;libraryCTRL&#x27;)
+	if m and vtuple(m[&#x27;version&#x27;]) &gt; vtuple(comp.par.Version.eval()):
+		state(comp)[&#x27;warn&#x27;] = &#x27;Newer libraryCTRL (%s) in LIBRARY: add it, delete this one&#x27; % m[&#x27;version&#x27;]
+		redraw(comp)
+
+
+def list_date(comp):
+	r = library(comp)
+	return time.strftime(&#x27;%Y-%m-%d&#x27;, time.localtime(os.path.getmtime(r + &#x27;/catalog.json&#x27;))) if r else &#x27;&#x27;
+
+
+def foot_tag(comp):
+	if not state(comp).get(&#x27;cat&#x27;):
+		return &#x27;&#x27;
+	return &#x27;from the web, &#x27; + list_date(comp) if source(comp) == &#x27;web&#x27; else &#x27;from a folder&#x27;
+
+
+# ---- actualizar y añadir: lo que falte se baja antes
+_start_b1, _add_b3, _lib_open_b3 = start, add, lib_open
+
+
+def start(comp, jobs):
+	s = state(comp)
+	if source(comp) == &#x27;local&#x27; or not s.get(&#x27;cat&#x27;):
+		return _start_b1(comp, jobs)
+	mods = {r[&#x27;module&#x27;]: s[&#x27;cat&#x27;][r[&#x27;module&#x27;]] for p, w in jobs if w == &#x27;update&#x27; for r in [row(comp, p)] if r}
+	download(comp, items_of(comp, mods.values()), _start_b1, jobs)
+
+
+def add(comp, name):
+	s = state(comp)
+	m = s.get(&#x27;cat&#x27;, {}).get(name)
+	if m is None or source(comp) == &#x27;local&#x27;:
+		return _add_b3(comp, name)
+	return download(comp, items_of(comp, [m]), _add_b3, name)
+
+
+# ---- la paleta de quien usa la librería: Palette/l1vmet3s/&lt;CAT&gt;, solo lo que es de la librería
+def pal_have(comp):
+	&quot;&quot;&quot;Lo que puso libraryCTRL en la paleta: {nombre: ficha}&quot;&quot;&quot;
+	try:
+		with open(palette() + &#x27;/&#x27; + PACK + &#x27;/catalog.json&#x27;, encoding=&#x27;utf-8&#x27;) as f:
+			return {m[&#x27;name&#x27;]: m for m in json.load(f)[&#x27;modules&#x27;]}
+	except (OSError, ValueError, KeyError):
+		return {}
+
+
+def pal_todo(comp):
+	old, cat = pal_have(comp), state(comp).get(&#x27;cat&#x27;, {})
+	return [m for n, m in cat.items() if n not in old or old[n][&#x27;sha256&#x27;] != m[&#x27;sha256&#x27;] or old[n][&#x27;file&#x27;] != m[&#x27;file&#x27;]
+			or not os.path.isfile(pal_path(m))], [m for n, m in old.items() if n not in cat]
+
+
+def pal_path(m):
+	return palette() + &#x27;/&#x27; + PACK + &#x27;/&#x27; + m[&#x27;file&#x27;][4:]
+
+
+def pal_info(comp):
+	s = state(comp)
+	if linked():
+		t, k = &#x27;Your palette is linked to the library&#x27;, &#x27;linked&#x27;
+	elif not s.get(&#x27;cat&#x27;):
+		t, k = &#x27;Press Check Now&#x27;, &#x27;none&#x27;
+	else:
+		new, gone = pal_todo(comp)
+		if not pal_have(comp):
+			t, k = &#x27;Not in your palette yet&#x27;, &#x27;new&#x27;
+		elif new or gone:
+			t, k = &#x27;%d to update in your palette&#x27; % (len(new) + len(gone)), &#x27;late&#x27;
+		else:
+			t, k = &#x27;Your palette is up to date&#x27;, &#x27;ok&#x27;
+	s[&#x27;pal&#x27;] = k
+	say(comp, t, &#x27;Paletteinfo&#x27;)
+
+
+def pal_update(comp):
+	s = state(comp)
+	s[&#x27;warn&#x27;] = &#x27;&#x27;
+	pal_info(comp)
+	if s[&#x27;pal&#x27;] in (&#x27;linked&#x27;, &#x27;ok&#x27;):
+		return say(comp, comp.par.Paletteinfo.eval(), &#x27;Report&#x27;)
+	if s[&#x27;pal&#x27;] == &#x27;none&#x27;:
+		s[&#x27;warn&#x27;] = &#x27;Press CHECK NOW first&#x27;
+		return
+	new = pal_todo(comp)[0]
+	if source(comp) == &#x27;local&#x27;:
+		return pal_write(comp)
+	download(comp, items_of(comp, new), pal_write)
+
+
+def sha_of(f):
+	with open(f, &#x27;rb&#x27;) as h:
+		return hashlib.sha256(h.read()).hexdigest()
+
+
+def pal_write(comp):
+	s = state(comp)
+	old, root = pal_have(comp), palette() + &#x27;/&#x27; + PACK
+	new, gone = pal_todo(comp)
+	safe = backups(comp) + &#x27;/palette_&#x27; + time.strftime(&#x27;%Y%m%d_%H%M%S&#x27;)
+	done, kept, bad = 0, 0, []
+
+	def aside(f, m):
+		&quot;&quot;&quot;Lo que ha guardado encima el usuario no se pierde: va a la carpeta de copias.&quot;&quot;&quot;
+		if not os.path.isfile(f) or (m is not None and sha_of(f) in (m[&#x27;sha256&#x27;], old.get(m[&#x27;name&#x27;], {}).get(&#x27;sha256&#x27;))):
+			return 0
+		d = safe + &#x27;/&#x27; + f[len(root) + 1:]
+		os.makedirs(os.path.dirname(d), exist_ok=True)
+		shutil.copy2(f, d)
+		return 1
+	try:
+		for m in new:
+			f, why = fetch(comp, m)
+			if f is None:
+				bad.append(why)
+				continue
+			d = pal_path(m)
+			kept += aside(d, m)
+			os.makedirs(os.path.dirname(d), exist_ok=True)
+			shutil.copyfile(f, d + &#x27;.tmp&#x27;)
+			os.replace(d + &#x27;.tmp&#x27;, d)
+			o = old.get(m[&#x27;name&#x27;])
+			if o and o[&#x27;file&#x27;] != m[&#x27;file&#x27;]:
+				gone.append(o)
+			old[m[&#x27;name&#x27;]] = m
+			done += 1
+		for m in gone:                               # ya no está en la librería (o ha cambiado de categoría)
+			d = pal_path(m)
+			kept += aside(d, m)
+			if os.path.isfile(d):
+				os.remove(d)
+			if old.get(m[&#x27;name&#x27;]) is m:
+				del old[m[&#x27;name&#x27;]]
+		os.makedirs(root, exist_ok=True)
+		with open(root + &#x27;/catalog.json.tmp&#x27;, &#x27;w&#x27;, encoding=&#x27;utf-8&#x27;) as h:
+			json.dump({&#x27;modules&#x27;: list(old.values())}, h, ensure_ascii=False, indent=1)
+		os.replace(root + &#x27;/catalog.json.tmp&#x27;, root + &#x27;/catalog.json&#x27;)
+		pal_list()
+	except Exception as e:
+		bad.append(str(e))
+	pal_info(comp)
+	say(comp, &#x27;%d module%s put in your palette (My Components / %s)&#x27; % (done, &#x27;&#x27; if done == 1 else &#x27;s&#x27;, PACK) + (&#x27;, %d of yours saved in Backups&#x27; % kept if kept else &#x27;&#x27;), &#x27;Report&#x27;)
+	if bad:
+		s[&#x27;warn&#x27;] = &#x27;Palette: &#x27; + bad[0] + (&#x27; (and %d more)&#x27; % (len(bad) - 1) if len(bad) &gt; 1 else &#x27;&#x27;)
+	redraw(comp)
+
+
+def pal_list():
+	&quot;&quot;&quot;La lista que enseña el Palette Browser es un archivo: se pone al día nuestra carpeta y no se toca lo demás.&quot;&quot;&quot;
+	p = palette()
+
+	def tree(d, i):
+		k = [x for x in sorted(os.listdir(d), key=str.lower) if os.path.isdir(d + &#x27;/&#x27; + x) or x.endswith(&#x27;.tox&#x27;)]
+		r = {&#x27;name&#x27;: os.path.basename(d), &#x27;path&#x27;: d[len(p):].replace(&#x27;/&#x27;, chr(92)), &#x27;id&#x27;: i, &#x27;type&#x27;: &#x27;directory&#x27;, &#x27;children&#x27;: []}
+		for n, x in enumerate(k):
+			q, j = d + &#x27;/&#x27; + x, &#x27;%s.%d&#x27; % (i, n + 1)
+			r[&#x27;children&#x27;].append(tree(q, j) if os.path.isdir(q) else {&#x27;name&#x27;: x, &#x27;path&#x27;: q[len(p):].replace(&#x27;/&#x27;, chr(92)), &#x27;id&#x27;: j, &#x27;type&#x27;: &#x27;file&#x27;})
+		return r
+	f = p + &#x27;/paletteData.json&#x27;
+	try:
+		with open(f, encoding=&#x27;utf-8&#x27;) as h:
+			d = json.load(h)
+		ch = d[&#x27;children&#x27;]
+	except (OSError, ValueError, KeyError):
+		d = {&#x27;id&#x27;: &#x27;2&#x27;, &#x27;localRoot&#x27;: &#x27;app.userPaletteFolder&#x27;, &#x27;name&#x27;: &#x27;My Components&#x27;, &#x27;palette&#x27;: &#x27;My Components&#x27;, &#x27;path&#x27;: &#x27;app.userPaletteFolder&#x27;, &#x27;type&#x27;: &#x27;directory&#x27;}
+		ch = [c for c in tree(p, &#x27;2&#x27;)[&#x27;children&#x27;] if c[&#x27;name&#x27;] != PACK]
+	mine = next((c for c in ch if c[&#x27;name&#x27;] == PACK), None)
+	i = mine[&#x27;id&#x27;] if mine else &#x27;2.%d&#x27; % (1 + max([int(c[&#x27;id&#x27;].split(&#x27;.&#x27;)[-1]) for c in ch] or [0]))
+	ch = [c for c in ch if c is not mine] + [tree(p + &#x27;/&#x27; + PACK, i)]
+	d[&#x27;children&#x27;] = sorted(ch, key=lambda c: int(c[&#x27;id&#x27;].split(&#x27;.&#x27;)[-1]))
+	t = json.dumps(d, sort_keys=True, indent=4)
+	with open(f + &#x27;.tmp&#x27;, &#x27;w&#x27;, encoding=&#x27;utf-8&#x27;) as h:
+		h.write(t)
+	os.replace(f + &#x27;.tmp&#x27;, f)
+	live = op(&#x27;/ui/dialogs/palette/palette/cusPalette&#x27;)
+	if live is not None and p == app.userPaletteFolder.replace(chr(92), &#x27;/&#x27;):
+		live.text = t                                # el Palette Browser abierto la enseña ya
+
+
+# ---- panel
+_library_view_b3 = VIEWS[&#x27;library&#x27;]
+
+
+def library_view4(comp, s, busy, rect, label, button, hits):
+	if not s.get(&#x27;cat&#x27;):
+		web = source(comp) == &#x27;web&#x27;
+		label(PAD, Y_ROWS + 24, &#x27;Downloads the list, and the new version of the modules in this project.&#x27; if web else &#x27;No library found.&#x27;, C_TXT)
+		label(PAD, Y_ROWS + 48, cut(comp, comp.par.Webaddress.eval(), TW - 2 * PAD) if web else
+			&#x27;Choose its folder (the one with catalog.json) or Source = Web on the Library page.&#x27;, C_DIM)
+		if web:
+			button(PAD, Y_TOOL + 9, 150, 30, &#x27;GET THE LIST&#x27;, &#x27;check&#x27;, on=not busy, fill=C_ACC, ink=C_INK)
+		return
+	_library_view_b3(comp, s, busy, rect, label, button, hits)
+	k, x = s.get(&#x27;pal&#x27;, &#x27;none&#x27;), PAD + 278
+	if k in (&#x27;linked&#x27;, &#x27;ok&#x27;):
+		label(x + 10, Y_BTN + 15, comp.par.Paletteinfo.eval(), C_DIM)
+	else:
+		button(x, Y_BTN, 270, 30, &#x27;PUT THEM ALL IN MY PALETTE&#x27; if k == &#x27;new&#x27; else &#x27;UPDATE MY PALETTE&#x27;, &#x27;palette&#x27;, on=not busy)
+
+
+VIEWS[&#x27;library&#x27;] = library_view4
+
+_do_click_b3, _on_change_b3, _on_pulse_b3, _check_b3, _on_start_b3 = do_click, on_change, on_pulse, check, on_start
+
+
+def lib_open(comp):
+	s = state(comp)
+	if s.get(&#x27;cat&#x27;) or library(comp) is not None:
+		_lib_open_b3(comp)
+		pal_info(comp)
+
+
+def do_click(comp, kind, arg):
+	if kind not in (&#x27;check&#x27;, &#x27;palette&#x27;):
+		return _do_click_b3(comp, kind, arg)
+	redraw(comp)
+	if locked(comp):
+		if ui.performMode:
+			state(comp)[&#x27;warn&#x27;] = &#x27;Not in Perform Mode&#x27;
+	elif kind == &#x27;check&#x27;:
+		check_now(comp)
+	else:
+		pal_update(comp)
+
+
+def on_change(comp, par, prev):
+	_on_change_b3(comp, par, prev)
+	if par.name in (&#x27;Source&#x27;, &#x27;Folder&#x27;, &#x27;Webaddress&#x27;):
+		s = state(comp)
+		if s.get(&#x27;busy&#x27;):
+			return
+		s[&#x27;cat&#x27;], s[&#x27;armed&#x27;], s[&#x27;warn&#x27;] = {}, None, &#x27;&#x27;       # otra librería: hay que volver a mirar
+		t = comp.op(&#x27;items&#x27;)
+		t.clear()
+		t.appendRow(HEAD)
+		fill_menu(comp)
+		lib_menu(comp)
+		pal_info(comp)
+		out(comp, modules=0, outdated=0)
+		say(comp, &#x27;Press Check Now&#x27;)
+
+
+def on_pulse(comp, par):
+	if par.name in (&#x27;Check&#x27;, &#x27;Updatepalette&#x27;):
+		if not locked(comp):
+			check_now(comp) if par.name == &#x27;Check&#x27; else pal_update(comp)
+		return redraw(comp)
+	_on_pulse_b3(comp, par)
+
+
+def check(comp):
+	_check_b3(comp)
+	pal_info(comp)
+
+
+def on_start(comp):
+	_on_start_b3(comp)
+	pal_info(comp)
+</pre></details><details class="fold src" id="src-start"><summary><code>start</code> <small>python · 30 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python"># start: al abrir el proyecto o soltar el .tox. Nada por frame.
+def onStart():
+	op(&#x27;util&#x27;).module.on_start(me.parent())
+	return
+
+def onCreate():
+	op(&#x27;util&#x27;).module.on_start(me.parent())
+	return
+
+def onExit():
+	return
+
+def onFrameStart(frame):
+	return
+
+def onFrameEnd(frame):
+	return
+
+def onPlayStateChange(state):
+	return
+
+def onDeviceChange():
+	return
+
+def onProjectPreSave():
+	return
+
+def onProjectPostSave():
+	return
+</pre></details><details class="fold src" id="src-list_exec"><summary><code>list_exec</code> <small>python · 21 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python"># list_exec: pars del propio libraryCTRL → util
+def onValueChange(par, prev):
+	op(&#x27;util&#x27;).module.on_change(me.parent(), par, prev)
+	return
+
+def onPulse(par):
+	op(&#x27;util&#x27;).module.on_pulse(me.parent(), par)
+	return
+
+def onExpressionChange(par, val, prev):
+	return
+
+def onExportChange(par, val, prev):
+	return
+
+def onEnableChange(par, val, prev):
+	return
+
+def onModeChange(par, val, prev):
+	return
+</pre></details><details class="fold src" id="src-tile_click"><summary><code>tile_click</code> <small>python · 18 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python"># tile_click: un clic en el panel
+def onOffToOn(panelValue):
+	t = me.parent().op(&#x27;tile&#x27;)
+	op(&#x27;util&#x27;).module.tile_click(me.parent(), float(t.panel.u), float(t.panel.v))
+	return
+
+def whileOn(panelValue):
+	return
+
+def onOnToOff(panelValue):
+	return
+
+def whileOff(panelValue):
+	return
+
+def onValueChange(panelValue, prev):
+	return
+</pre></details><details class="fold src" id="src-tile_shader"><summary><code>tile_shader</code> <small>glsl · 25 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="glsl">// libraryCTRL: tile. Entrada 0 = rects (N x 3: fila 0 caja x0 y0 x1 y1 en px con y hacia abajo, fila 1 relleno,
+// fila 2 tinta del texto; alfa 0 = no cambia), entrada 1 = textos en blanco (Text TOP). El último rect manda.
+uniform vec4 uN;    // x: nº de rects
+out vec4 fragColor;
+void main() {
+	vec2 R = uTDOutputInfo.res.zw;
+	vec2 p = vUV.st * R;
+	float yd = R.y - p.y;
+	vec3 c = vec3(0.07);
+	vec3 ink = vec3(0.92);
+	int n = int(uN.x + 0.5);
+	for (int i = 0; i &lt; n; i++) {
+		vec4 r = texelFetch(sTD2DInputs[0], ivec2(i, 0), 0);
+		if (p.x &gt;= r.x &amp;&amp; p.x &lt; r.z &amp;&amp; yd &gt;= r.y &amp;&amp; yd &lt; r.w) {
+			vec4 f = texelFetch(sTD2DInputs[0], ivec2(i, 1), 0);
+			vec4 k = texelFetch(sTD2DInputs[0], ivec2(i, 2), 0);
+			if (f.a &gt; 0.0) c = f.rgb;
+			if (k.a &gt; 0.0) ink = k.rgb;
+		}
+	}
+	vec4 t = texture(sTD2DInputs[1], vUV.st);
+	c = mix(c, ink, t.a);
+	fragColor = TDOutputSwizzle(vec4(c, 1.0));
+}
+</pre></details><details class="fold src" id="src-tile_data_callbacks"><summary><code>tile_data_callbacks</code> <small>python · 12 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python"># libraryCTRL: rects del tile (util.tile_array) a la textura; solo cocina cuando cambia tile_size (tick)
+def onSetupParameters(scriptOp):
+	return
+
+def onPulse(par):
+	return
+
+def onCook(scriptOp):
+	scriptOp.parent().op(&#x27;tile_size&#x27;)[&#x27;tick&#x27;].eval()
+	scriptOp.copyNumpyArray(scriptOp.parent().op(&#x27;util&#x27;).module.tile_array(scriptOp.parent()))
+	return
+</pre></details></div>
+<div><p class="esn"><span data-l="ca" lang="ca">Aquesta part és en castellà.</span><span data-l="es" lang="es"></span><span data-l="en" lang="en">This part is in Spanish.</span></p>
+<details class="fold "><summary>Decisiones de diseño</summary><div class="in md"><ul><li><b>Cambiar el componente entero</b>, no parchear por dentro. Lo que hubiera modificado a mano dentro de un módulo no pasa al nuevo; queda en la copia.</li><li><b>Solo pasa lo que has tocado.</b> Un valor que sigue en el default viejo toma el default nuevo, salvo en las opciones que la versión nueva estrena: esas entran en su valor neutro para que la imagen no cambie sola.</li><li><b>Nada automático.</b> Ni comprueba al abrir el proyecto ni se conecta por su cuenta. En un directo, lo último que hace falta es un módulo que decide. En Perform, o mientras recXPORT graba, se niega a cambiar nada.</li><li><b>Siempre hay vuelta atrás</b>: la copia se guarda antes de tocar y Restore la vuelve a poner por el mismo camino.</li><li><b>Segunda pulsación solo cuando hay algo que perder</b> (ajustes que no pasan, cambio de número mayor o de nombre). Pedirla siempre enseña a pulsar dos veces sin leer.</li><li><b>Update All no hace los cambios grandes</b>: esos hay que mirarlos de uno en uno.</li><li><b>La web se guarda en disco con la misma forma que la librería local.</b> Todo lo demás lee de una carpeta y no sabe de dónde vino.</li><li><b>No se actualiza a sí mismo</b>: avisa de que hay uno más nuevo; se añade el nuevo y se borra el viejo.</li><li><b>El panel no tiene scroll</b>: nueve filas por página y un alto fijo, para que los botones no se muevan de sitio.</li></ul></div></details>
+<details class="fold "><summary>Lo que falló y cómo se arregló</summary><div class="in md"><div class="table-wrap"><table><thead><tr><th>Síntoma</th><th>Causa</th><th>Solución</th></tr></thead><tbody><tr><td>Con la web ya publicada, «No connection with the web»; el navegador la abría</td><td>Windows guarda una raíz caducada (<code>ISRG Root X2</code>) y Python la elige antes que la buena</td><td><code>trust()</code>: las raíces de certifi y las de Windows sin caducar, con la comprobación completa (checklist #578)</td></tr><tr><td>Al actualizar un módulo conectado a un Composite, las capas cambiaban de orden</td><td>Borrar el viejo antes de cablear: las entradas múltiples se corren</td><td>Conectar el nuevo <b>sobre</b> la entrada del viejo y borrar el viejo después</td></tr><tr><td>El módulo nuevo arrancaba con los valores del <code>.tox</code> y después cambiaba</td><td><code>onCreate</code> salta en la misma llamada que lo crea</td><td>Cargarlo en <code>stage</code> (sin cooking), pasarle los valores y copiarlo ya completo a su red</td></tr><tr><td>typeGEN, stackFX… salían con los valores buenos y la imagen del ejemplo</td><td>Con el módulo parado sus Parameter Execute no se enteran de lo escrito</td><td><code>poke</code> (volver a avisar) y <code>settle</code> (repasar los valores) unos frames después</td></tr><tr><td>typeGEN 1.1 → 1.2 llenaba la pantalla de líneas</td><td>El <code>.tox</code> nuevo trae encendidas opciones que la versión vieja no tenía</td><td>Tabla <code>neutral</code> en <code>library.json</code></td></tr><tr><td>«Audio CHOP» aparecía como ajuste perdido sin haberlo tocado</td><td>Un par OP vacío no es igual a su default al compararlos</td><td><code>touched</code> trata aparte los pars OP</td></tr><tr><td>loopFX y stackFX informaban de un error que ya no estaba</td><td>Errores del instante de cargar, que se quedan apuntados</td><td><code>alive</code>: limpiar errores, recocinar los operadores que se quejaban y mirar otra vez antes de informar</td></tr><tr><td>El ratón desaparecía encima de la ventana</td><td><code>cursorvisible = &#x27;always&#x27;</code> no existe y el menú cayó a <code>nocursor</code> en silencio</td><td><code>alwaysvisible</code>, y los builds comprueban los valores de menú</td></tr><tr><td>Re-ejecutar build2 rompía el módulo</td><td>Ponía su sección detrás de la de build3, que la amplía</td><td>Cada build repone su sección en el sitio donde estaba</td></tr><tr><td>Con el timeline parado, la descarga no terminaba nunca</td><td><code>run(delayFrames)</code> cuenta frames del timeline</td><td><code>run(delayMilliSeconds, delayRef=op.TDResources)</code></td></tr><tr><td>El fallo de una descarga salía en todos los módulos</td><td>Un solo mensaje de error común</td><td>Errores por módulo</td></tr></tbody></table></div></div></details>
+<details class="fold "><summary>Cuánto cuesta</summary><div class="in md"><div class="table-wrap"><table><thead><tr><th>Qué</th><th>Medido</th></tr></thead><tbody><tr><td>En reposo</td><td>0 operadores cocinando, 0 Python por frame</td></tr><tr><td>Check Now con carpeta local</td><td>~1 s (la primera vez lee la ficha de los que tienen versión nueva)</td></tr><tr><td>Cambiar un módulo</td><td>~0,2 s, más 14–30 frames de repaso</td></tr><tr><td>89 actualizaciones seguidas</td><td>68 s</td></tr><tr><td>Añadir un módulo</td><td>de casi nada a ~2 s (city3D y gradientGEN, los más pesados)</td></tr><tr><td>Descargando</td><td>42–45 ms el frame más largo; la librería entera pesa 2,6 MB</td></tr></tbody></table></div>
+<p>Cambiar módulos da tirones: es trabajo de preparación, no de directo.</p>
+<p>Comprobado: 89 versiones de <code>tox/Old</code> actualizadas sin errores ni cables perdidos, con la imagen igual que la vieja (menos analogFX 1.1, cuya parte de impresión pasó a printFX: avisa); Restore ida y vuelta con 0 diferencias (gridGEN, y ledOUT con 4 tiras y 238 ajustes); los 55 módulos del catálogo añadidos seguidos sin solaparse. Un archivo alterado no se carga. Un módulo dormido sigue dormido y el Learn de midiCTRL / consoleCTRL se apaga durante el cambio y vuelve a como estaba.</p>
+<p><b>Sin probar</b>: actualizar faceTrackGEN, setupCTRL, videoinGEN, beatsyncCTRL, pulsesyncCTRL y consoleCTRL (abren hardware, red o procesos). La descarga contra la web publicada (llumetes.pages.dev) está probada: buscar, actualizar y añadir.</p></div></details>
+</div>
+</div></section>
+<div class="pn"><a class="r-ctrl" href="consoleCTRL.html">← consoleCTRL</a><a class="r-ctrl" href="midiCTRL.html">midiCTRL →</a></div></div></div></div>
+<script type="application/json" id="mod-data">{"name":"libraryCTRL","ver":"1.0.0","pages":[{"page":"Library","pars":[{"n":"Source","l":"Source","s":"Menu","t":"Source","d":"auto","m":["Auto","Local Folder","Web"],"mn":["auto","local","web"]},{"n":"Folder","l":"Library Folder (empty = the one in your palette)","s":"Folder","t":"Folder","d":""},{"n":"Webaddress","l":"Web Address","s":"Str","t":"Webaddress","d":"https://llumetes.pages.dev/"},{"n":"Check","l":"Check Now","s":"Pulse","t":"Check","sec":1},{"n":"Openwindow","l":"Open / Close Window","s":"Pulse","t":"Openwindow"},{"n":"Language","l":"News In","s":"Menu","t":"Language","d":"ca","m":["Català","Castellano","English"],"mn":["ca","es","en"]},{"n":"Status","l":"Status","s":"Str","t":"Status","ro":1,"sec":1,"d":"Press Check Now"}]},{"page":"Project","pars":[{"n":"Pick","l":"Module","s":"Menu","t":"Pick","d":"none","m":["Press Check Now"],"mn":["none"]},{"n":"Change","l":"Version","s":"Str","t":"Change","ro":1,"d":""},{"n":"News","l":"What's New","s":"Str","t":"News","ro":1,"d":""},{"n":"Note","l":"Keep in Mind","s":"Str","t":"Note","ro":1,"d":""},{"n":"Lost","l":"Settings That Will Not Carry Over","s":"Str","t":"Lost","ro":1,"d":""},{"n":"Update","l":"Update This One","s":"Pulse","t":"Update","sec":1},{"n":"Restore","l":"Restore Previous Version","s":"Pulse","t":"Restore"},{"n":"Skip","l":"Leave This One Out of Update All","s":"Toggle","t":"Skip","d":false},{"n":"Updateall","l":"Update All","s":"Pulse","t":"Updateall","sec":1},{"n":"Allwhat","l":"Update All Takes","s":"Menu","t":"Allwhat","d":"safe","m":["Only Those That Keep Everything","Also Those That Lose Settings"],"mn":["safe","lossy"]},{"n":"Report","l":"Last Result","s":"Str","t":"Report","ro":1,"sec":1,"d":""}]},{"page":"Add","pars":[{"n":"Category","l":"Category","s":"Menu","t":"Category","d":"all","m":["All","GEN","FX","3D","MIX","CTRL","OUT","XPORT"],"mn":["all","GEN","FX","3D","MIX","CTRL","OUT","XPORT"]},{"n":"Addmodule","l":"Module","s":"Menu","t":"Addmodule","d":"none","m":["Press Check Now"],"mn":["none"]},{"n":"What","l":"What It Does","s":"Str","t":"What","ro":1,"d":""},{"n":"Add","l":"Add to the Open Network","s":"Pulse","t":"Add","sec":1}]},{"page":"Palette","pars":[{"n":"Paletteinfo","l":"Now","s":"Str","t":"Paletteinfo","ro":1,"d":""},{"n":"Updatepalette","l":"Update My Palette","s":"Pulse","t":"Updatepalette"}]},{"page":"Backups","pars":[{"n":"Backupfolder","l":"Folder (empty = Documents)","s":"Folder","t":"Backupfolder","d":""},{"n":"Keep","l":"Copies per Module","s":"Int","t":"Keep","d":5,"r":[1.0,20.0]},{"n":"Openbackups","l":"Open Folder","s":"Pulse","t":"Openbackups"}]},{"page":"About","pars":[{"n":"Version","l":"Version","s":"Str","t":"Version","ro":1,"d":"1.0.0"},{"n":"Module","l":"Module","s":"Str","t":"Module","ro":1,"d":"libraryCTRL · Módulo 57 · CTRL"},{"n":"Docs","l":"Docs","s":"Str","t":"Docs","ro":1,"d":"docs/modulos/libraryCTRL_documentacion.md"},{"n":"Author","l":"Author","s":"Str","t":"Author","ro":1,"sec":1,"d":"l1vmet3s.av"},{"n":"License","l":"License","s":"Str","t":"License","ro":1,"d":"CC BY 4.0 · Creative Commons Attribution 4.0 International"},{"n":"Attribution","l":"Attribution","s":"Str","t":"Attribution","ro":1,"d":"libraryCTRL 1.0.0 by l1vmet3s.av, CC BY 4.0"},{"n":"Licenseurl","l":"License URL","s":"Str","t":"Licenseurl","ro":1,"d":"https://creativecommons.org/licenses/by/4.0/"}]}],"net":[{"n":"win","ty":"windowCOMP","f":"COMP","x":275,"y":-300,"w":160,"h":130,"rf":["./out1"]},{"n":"out1","ty":"outCHOP","f":"CHOP","x":50,"y":0,"w":130,"h":90,"i":["null_out"],"e":[["autoexportroot","parent()"]]},{"n":"tile","ty":"containerCOMP","f":"COMP","x":100,"y":-300,"w":160,"h":130,"e":[["resizecomp","me"],["repocomp","me"]],"rf":["null_tile","/sys/drag","/sys/drop","./out1"]},{"n":"util","ty":"textDAT","f":"DAT","x":-600,"y":300,"w":130,"h":90},{"n":"items","ty":"tableDAT","f":"DAT","x":-425,"y":300,"w":130,"h":90},{"n":"stage","ty":"baseCOMP","f":"COMP","x":-125,"y":300,"w":160,"h":130,"rf":["./out1"]},{"n":"start","ty":"executeDAT","f":"DAT","x":-600,"y":0,"w":130,"h":90,"e":[["fromop","parent()"]]},{"n":"state","ty":"constantCHOP","f":"CHOP","x":-300,"y":0,"w":130,"h":90,"e":[["rate","me.time.rate"],["autoexportroot","parent()"]]},{"n":"report","ty":"textDAT","f":"DAT","x":-275,"y":300,"w":130,"h":90},{"n":"null_out","ty":"nullCHOP","f":"CHOP","x":-125,"y":0,"w":130,"h":90,"i":["state"],"e":[["autoexportroot","parent()"]]},{"n":"tile_txt","ty":"textTOP","f":"TOP","x":-425,"y":-300,"w":130,"h":90,"rf":["tile_spec"]},{"n":"list_exec","ty":"parameterexecuteDAT","f":"DAT","x":-600,"y":150,"w":130,"h":90,"e":[["fromop","parent()"]],"rf":[".."]},{"n":"null_tile","ty":"nullTOP","f":"TOP","x":-75,"y":-300,"w":130,"h":90,"i":["tile_glsl"]},{"n":"tile_data","ty":"scriptTOP","f":"TOP","x":-425,"y":-150,"w":130,"h":90,"rf":["tile_data_callbacks"]},{"n":"tile_glsl","ty":"glslTOP","f":"TOP","x":-250,"y":-300,"w":130,"h":90,"i":["tile_data","tile_txt"],"e":[["vec0valuex","op('tile_size')['n']"]],"rf":["tile_shader"]},{"n":"tile_size","ty":"constantCHOP","f":"CHOP","x":-600,"y":-150,"w":130,"h":90,"e":[["rate","me.time.rate"],["autoexportroot","parent()"]]},{"n":"tile_spec","ty":"tableDAT","f":"DAT","x":-600,"y":-300,"w":130,"h":90},{"n":"tile_click","ty":"panelexecuteDAT","f":"DAT","x":100,"y":-450,"w":130,"h":90,"e":[["fromop","parent()"]],"rf":["tile"]},{"n":"tile_shader","ty":"textDAT","f":"DAT","x":-250,"y":-150,"w":130,"h":90,"dk":"tile_glsl"},{"n":"tile_data_callbacks","ty":"textDAT","f":"DAT","x":-450,"y":0,"w":130,"h":90,"dk":"tile_data"}],"notes":{"Source":"De dónde sale la librería. Auto: la carpeta elegida o la paleta enlazada si existen; si no, la web. Local Folder: solo la carpeta. Web: solo la web","Folder":"La carpeta de la librería (la que tiene <code>catalog.json<\/code> y <code>tox<\/code>). Vacía: la busca detrás de la paleta","Webaddress":"Solo https (o http en el propio ordenador)","Check":"Lee la lista y compara con los módulos del proyecto. Con la web, baja también los que tienen versión nueva. No cambia nada","Openwindow":"El mismo panel en una ventana aparte (Esc la cierra)","Language":"Idioma de las novedades y avisos: Català, Castellano, English","Status":"Cuántos módulos hay y cuántos tienen versión nueva, o qué falla","Pick":"El módulo del proyecto del que habla esta página","Change":"Versión del proyecto → versión de la librería","News":"Qué cambia en las versiones que hay entre medias","Note":"Lo que hay que saber antes de actualizar","Lost":"Los parámetros que has tocado y que ya no existen en la versión nueva","Update":"Cambia este módulo. Si se pierden ajustes o es un cambio grande, pide una segunda pulsación en 10 s","Restore":"Vuelve a la última copia guardada de este módulo, con sus ajustes","Skip":"Update All lo salta. Se guarda con el proyecto","Updateall":"Cambia todos los que tienen versión nueva, uno detrás de otro. Los cambios grandes o de nombre se quedan para hacerlos de uno en uno","Allwhat":"Only Those That Keep Everything: solo los que no pierden ningún ajuste. Also Those That Lose Settings: también los demás","Report":"Qué pasó en el último cambio. El detalle, en el Text DAT <code>report<\/code>","Category":"Filtra la lista: All, GEN, FX, 3D, MIX, CTRL, OUT, XPORT","Addmodule":"El módulo que se va a añadir","What":"Qué hace, en una frase","Add":"Lo pone en la red que estás mirando, en un hueco libre cerca del centro. Ctrl+Z lo quita","Paletteinfo":"Cómo está la librería en tu paleta de TouchDesigner","Updatepalette":"Pone o pone al día la carpeta <code>l1vmet3s<\/code> de tu paleta. Solo toca lo que puso este módulo; si guardaste algo encima, hace una copia antes","Backupfolder":"Dónde se guardan las versiones viejas. Vacía: <code>Documentos/l1vmet3s_av/libraryCTRL/backups<\/code>","Keep":"Cuántas copias se guardan de cada módulo; las más antiguas se borran","Openbackups":"Abre la carpeta de copias en el explorador","Version":"Versión del módulo","Module":"Nombre original del módulo","Docs":"Solo lectura","Author":"Firma","License":"Puedes usarlo, cambiarlo y compartirlo citando a l1vmet3s.av","Attribution":"Texto para citar","Licenseurl":"La licencia entera"},"types":{"baseCOMP":["Una capsa que conté una altra xarxa.","Una caja que contiene otra red.","A box holding another network."],"constantCHOP":["Números fixos o calculats amb una expressió.","Números fijos o calculados con una expresión.","Fixed numbers, or numbers computed by an expression."],"containerCOMP":["Un tros d'interfície.","Un trozo de interfaz.","A piece of interface."],"executeDAT":["Executa Python al començament o al final de cada frame, o en carregar.","Ejecuta Python al principio o al final de cada frame, o al cargar.","Runs Python at the start or end of each frame, or on load."],"glslTOP":["Un shader: un petit programa que s'executa per a cada píxel a la GPU.","Un shader: un pequeño programa que se ejecuta para cada píxel en la GPU.","A shader: a small program run for every pixel on the GPU."],"nullCHOP":["No fa res: és el punt net d'on llegeixen els altres.","No hace nada: es el punto limpio de donde leen los demás.","Does nothing: it's the clean point others read from."],"nullTOP":["No fa res: el punt net d'on llegeixen els altres.","No hace nada: el punto limpio de donde leen los demás.","Does nothing: the clean point others read from."],"outCHOP":["Sortida de números del mòdul.","Salida de números del módulo.","The module's number output."],"panelexecuteDAT":["Executa Python quan es toca una interfície.","Ejecuta Python cuando se toca una interfaz.","Runs Python when an interface is touched."],"parameterexecuteDAT":["Executa Python quan canvia un paràmetre del panell.","Ejecuta Python cuando cambia un parámetro del panel.","Runs Python when a panel parameter changes."],"scriptTOP":["Una imatge calculada amb numpy: gairebé sempre dades.","Una imagen calculada con numpy: casi siempre datos.","An image computed with numpy: nearly always data."],"tableDAT":["Una taula de files i columnes.","Una tabla de filas y columnas.","A table of rows and columns."],"textDAT":["Text: codi Python, un shader o una nota.","Texto: código Python, un shader o una nota.","Text: Python code, a shader or a note."],"textTOP":["Dibuixa text com a imatge.","Dibuja texto como imagen.","Draws text as an image."],"windowCOMP":["Una finestra de sortida.","Una ventana de salida.","An output window."]}}</script>
+</main>
+<div class="wrap"><footer><span>l1vmet3s.av · <a href="https://github.com/l1vmet3s/touchdesigner">GitHub</a></span><span class="cc"><b>CC BY 4.0</b> <span data-l="ca" lang="ca"><a href="https://creativecommons.org/licenses/by/4.0/deed.ca">Creative Commons Reconeixement 4.0</a></span><span data-l="es" lang="es"><a href="https://creativecommons.org/licenses/by/4.0/deed.es">Creative Commons Reconocimiento 4.0</a></span><span data-l="en" lang="en"><a href="https://creativecommons.org/licenses/by/4.0/deed.en">Creative Commons Attribution 4.0</a></span></span></footer></div>
+<script src="docs.js"></script>
+</body>
+</html>
