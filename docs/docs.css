@@ -319,6 +319,7 @@ pre.code code, .fld code { background: none; padding: 0; }
 .btn { text-decoration: none; display: inline-block; }
 a.btn.primary { color: var(--on-flu); }
 .hero-cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+.hero-ig { margin-top: 18px; color: var(--muted); }
 .hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); }
 .hero h1 { font-size: clamp(52px, 7.6vw, 104px); }
 .hero-fig img, .shots img { width: 100%; height: auto; }

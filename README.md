@@ -2,7 +2,7 @@
 
 Say *llumetes*, "little lights" in Catalan. **56 TouchDesigner modules** for live visuals and installations. Every `.tox` is self-contained: drag it into your project and it works.
 
-**[Website and documentation: llumetes.pages.dev](https://llumetes.pages.dev/)** · [Download all](https://llumetes.pages.dev/l1vmet3s-td.zip) · [News](https://llumetes.pages.dev/docs/news.html) · [CC BY 4.0](LICENSE.md)
+**[Website and documentation: llumetes.pages.dev](https://llumetes.pages.dev/)** · [Download all](https://llumetes.pages.dev/l1vmet3s-td.zip) · [News](https://llumetes.pages.dev/docs/news.html) · [Instagram](https://www.instagram.com/l1vmet3s.av) · [CC BY 4.0](LICENSE.md)
 
 ![city3D](docs/img/city_source.webp)
 
