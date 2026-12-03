@@ -37,7 +37,7 @@ One file puts the whole library inside your TouchDesigner and keeps it up to dat
 | `tools/` | HAP video converter, Ableton Link installer, face detector for faceTrackGEN |
 | `catalog.json` | Version and hash of every module |
 
-Found a bug or have an idea? Open an [issue](https://github.com/l1vmet3s/touchdesigner/issues). To hear about new versions: **Watch → Custom → Releases**.
+Found a bug or have an idea? Open an [issue](https://github.com/l1vmet3s/touchdesigner/issues/new/choose). Questions and things you made: [Discussions](https://github.com/l1vmet3s/touchdesigner/discussions). No account? [Contact](https://llumetes.pages.dev/docs/contact.html). To hear about new versions: **Watch → Custom → Releases**.
 
 ---
 

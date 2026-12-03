@@ -502,7 +502,11 @@ footer { max-width: 1200px; margin-left: auto; margin-right: auto; }
 
 /* descargas y novedades */
 .getbar { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
-.getbar .btn, .nw .btn { text-transform: none; }
+.getbar .btn, .nw .btn, .doors .btn { text-transform: none; }
+.doors .card { grid-template-rows: auto 1fr auto; }
+.doors .btn { justify-self: start; }
+.doors .card:last-child { grid-column: 1 / -1; }
+.steps + .note { margin-top: 18px; }
 .mh .btn.primary { background: var(--flu); }
 .newsl h2 { margin: 56px 0 8px; color: var(--title); }
 .newsl h2:first-child { margin-top: 0; }
@@ -513,3 +517,4 @@ footer { max-width: 1200px; margin-left: auto; margin-right: auto; }
 .libstart { align-items: start; }
 .libstart .btn { text-transform: none; }
 .libstart .shots img { border: 1px solid var(--hair); }
+@media (max-width: 480px) { .top nav { justify-content: space-between; } .top nav a { font-size: 11px; letter-spacing: 0; padding: 6px 2px; } }

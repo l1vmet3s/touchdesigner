@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Question
+    url: https://github.com/l1vmet3s/touchdesigner/discussions/new?category=q-a
+    about: How to do something, or which module to pick
+  - name: Show what you made
+    url: https://github.com/l1vmet3s/touchdesigner/discussions/new?category=show-and-tell
+    about: A live set, an installation or a five-minute test
+  - name: Instagram
+    url: https://www.instagram.com/l1vmet3s.av
+    about: A direct message, about anything

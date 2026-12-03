@@ -1,0 +1,31 @@
+name: Bug report
+description: Something breaks or doesn't do what its page says
+title: "module: "
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: "Català, castellano or English. This page is public: leave out anything private."
+  - type: input
+    id: module
+    attributes: {label: Module, placeholder: city3D}
+    validations: {required: true}
+  - type: input
+    id: version
+    attributes: {label: Module version, description: "On the module's About page", placeholder: 1.1.0}
+    validations: {required: true}
+  - type: input
+    id: touchdesigner
+    attributes: {label: TouchDesigner version and operating system, placeholder: "2025.32820, Windows 11"}
+    validations: {required: true}
+  - type: textarea
+    id: what
+    attributes: {label: What happens, description: "And what you expected instead. Drag screenshots or a short video in here."}
+    validations: {required: true}
+  - type: textarea
+    id: steps
+    attributes: {label: How to make it happen, placeholder: "1. Drag the module into a new project\n2. Set ...\n3. ..."}
+    validations: {required: true}
+  - type: textarea
+    id: errors
+    attributes: {label: Error text, description: "If TouchDesigner shows one, paste it here", render: text}

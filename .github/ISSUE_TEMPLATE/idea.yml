@@ -1,0 +1,15 @@
+name: Idea
+description: An option you miss, or a new module
+title: "idea: "
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: "Català, castellano or English. This page is public: leave out anything private."
+  - type: textarea
+    id: goal
+    attributes: {label: What you would like to do, description: "The result you want on screen or on stage. Images and links help."}
+    validations: {required: true}
+  - type: input
+    id: module
+    attributes: {label: Module, description: "If it is about one that already exists", placeholder: city3D}
