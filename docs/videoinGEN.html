@@ -1,0 +1,672 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>videoinGEN · l1vmet3s.av</title>
+<meta name="description" content="The project&#x27;s video input: webcam, capture card, NDI or Spout from one menu, with framing and protection if the signal drops.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Redaction+35:ital,wght@0,400;0,700;1,400&family=Datatype:wdth,wght@50..100,100..900&display=swap">
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+<div class="top"><div class="wrap"><a class="brand" href="index.html">l1vmet3s<span>.av</span></a><nav><a href="index.html" aria-current="page"><span data-l="ca" lang="ca">Mòduls</span><span data-l="es" lang="es">Módulos</span><span data-l="en" lang="en">Modules</span></a><a href="news.html"><span data-l="ca" lang="ca">Novetats</span><span data-l="es" lang="es">Novedades</span><span data-l="en" lang="en">News</span></a><a href="start.html"><span data-l="ca" lang="ca">Començar</span><span data-l="es" lang="es">Empezar</span><span data-l="en" lang="en">Start</span></a><a href="concepts.html"><span data-l="ca" lang="ca">Idees</span><span data-l="es" lang="es">Ideas</span><span data-l="en" lang="en">Ideas</span></a><a href="method.html"><span data-l="ca" lang="ca">Taller</span><span data-l="es" lang="es">Taller</span><span data-l="en" lang="en">Workshop</span></a></nav>
+<div class="langs" role="group" aria-label="Idioma"><button data-lang="ca">CA</button><button data-lang="es">ES</button><button data-lang="en">EN</button></div></div></div>
+<main>
+<div class="r-src"><header class="wrap mh"><div class="crumb"><a href="index.html"><span data-l="ca" lang="ca">Mòduls</span><span data-l="es" lang="es">Módulos</span><span data-l="en" lang="en">Modules</span></a><span>/</span><a href="index.html?fam=GEN#moduls">GEN</a></div>
+<h1>videoin<i>GEN</i></h1><p class="lead"><span data-l="ca" lang="ca">L&#x27;entrada de vídeo del projecte: webcam, capturadora, NDI o Spout triats en un sol menú, amb enquadrament i protecció si es perd el senyal.</span><span data-l="es" lang="es">La entrada de vídeo del proyecto: webcam, capturadora, NDI o Spout elegidos en un solo menú, con encuadre y protección si se pierde la señal.</span><span data-l="en" lang="en">The project&#x27;s video input: webcam, capture card, NDI or Spout from one menu, with framing and protection if the signal drops.</span></p>
+<div class="facts"><span>v<b>1.0.0</b></span><span><b>35</b> <span data-l="ca" lang="ca">controls</span><span data-l="es" lang="es">controles</span><span data-l="en" lang="en">controls</span></span><span><b>31</b> <span data-l="ca" lang="ca">operadors</span><span data-l="es" lang="es">operadores</span><span data-l="en" lang="en">operators</span></span><span><b>613</b> <span data-l="ca" lang="ca">línies de codi</span><span data-l="es" lang="es">líneas de código</span><span data-l="en" lang="en">lines of code</span></span><span><b>18</b> KB</span></div><div class="getbar"><a class="btn primary" href="../tox/GEN/videoinGEN.tox" download><span data-l="ca" lang="ca">Baixa</span><span data-l="es" lang="es">Descargar</span><span data-l="en" lang="en">Download</span> videoinGEN.tox</a></div></header>
+<div class="wrap mbody"><aside class="rail"><ol><li><a href="#look"><span data-l="ca" lang="ca">Mirar</span><span data-l="es" lang="es">Mirar</span><span data-l="en" lang="en">Look</span></a></li><li><a href="#use"><span data-l="ca" lang="ca">Usar</span><span data-l="es" lang="es">Usar</span><span data-l="en" lang="en">Use</span></a></li><li><a href="#pars"><span data-l="ca" lang="ca">Paràmetres</span><span data-l="es" lang="es">Parámetros</span><span data-l="en" lang="en">Parameters</span></a></li><li><a href="#understand"><span data-l="ca" lang="ca">Entendre</span><span data-l="es" lang="es">Entender</span><span data-l="en" lang="en">Understand</span></a></li><li><a href="#inside"><span data-l="ca" lang="ca">Per dins</span><span data-l="es" lang="es">Por dentro</span><span data-l="en" lang="en">Inside</span></a></li><li><a href="#workshop"><span data-l="ca" lang="ca">Taller</span><span data-l="es" lang="es">Taller</span><span data-l="en" lang="en">Workshop</span></a></li></ol></aside><div>
+<section id="look" aria-label="Look">
+<div class="mimg tile"><img src="img/videoinGEN.webp" width="640" height="440" alt="videoinGEN"></div>
+<div class="ports"><ul><li><em><span data-l="ca" lang="ca">sense entrades</span><span data-l="es" lang="es">sin entradas</span><span data-l="en" lang="en">no inputs</span></em></li></ul><div class="bx">videoinGEN</div><ul class="o"><li><b>out1</b><span class="fm">TOP</span><em>image</em></li><li><b>out2</b><span class="fm">CHOP</span><em>state</em></li></ul></div></section>
+<section id="use"><div class="sec-head"><h2><span data-l="ca" lang="ca">Usar</span><span data-l="es" lang="es">Usar</span><span data-l="en" lang="en">Use</span></h2></div><div class="stackv">
+<div class="try"><b><span data-l="ca" lang="ca">Prova això</span><span data-l="es" lang="es">Prueba esto</span><span data-l="en" lang="en">Try this</span></b><p><span data-l="ca" lang="ca">Amb un vídeo de proporció diferent, posa <code>Fit</code> en Fill i mou Position X amb <code>Lock to Edges</code> activat: mai no es veu el fons.</span><span data-l="es" lang="es">Con un vídeo de proporción distinta, pon <code>Fit</code> en Fill y mueve Position X con <code>Lock to Edges</code> activado: nunca se ve el fondo.</span><span data-l="en" lang="en">With a video of a different aspect, set <code>Fit</code> to Fill and move Position X with <code>Lock to Edges</code> on: the background never shows.</span></p></div>
+<p class="esn"><span data-l="ca" lang="ca">Aquesta part és en castellà.</span><span data-l="es" lang="es"></span><span data-l="en" lang="en">This part is in Spanish.</span></p>
+<div class="md" lang="es"><ol><li>Arrastrar <code>tox/GEN/videoinGEN.tox</code>. Al cargar lee las listas: el menú <b>Source</b> sale con las cámaras, las fuentes NDI de la red (y de este ordenador, con <code>Extra Search IPs = 127.0.0.1</code>) y los emisores Spout.</li><li>Elegir la fuente. Status pasa por Connecting a Live (una webcam tarda ~1,5 s en abrir). Si la fuente no está, queda en Waiting y entra sola cuando aparece; Refresh fuerza la búsqueda (o Autoscan para que busque cada Scan Every).</li><li><b>Fit</b>: Canvas Project (o Custom), el modo de encaje y, para quedarse con un trozo, Scale &gt; 1 o Fill y Position X / Y (con Lock, ±1 = un borde de la imagen). Rotate para cámaras en vertical. Reset Framing vuelve al encaje limpio.</li><li><b>Cámaras y capturadoras</b>: Driver DirectShow para webcams, capturadoras USB (UVC) y cámaras virtuales de OBS; Blackmagic / AJA / Datapath para tarjetas de esos fabricantes. Signal Format Auto o un formato concreto; Deinterlace para señales entrelazadas. Una cámara solo la abre un operador a la vez.</li><li><b>Señal perdida</b>: Hold Last Frame (defecto), Black o Transparent; el tile en rojo (LOST · HOLD). Al volver la fuente, vuelve sola.</li><li><code>out2</code> para LEDs o lógica: <code>live</code>, <code>lost</code>, <code>connecting</code>, <code>type</code>, <code>width</code>, <code>height</code>, <code>fps</code>.</li><li>Licencia no comercial: una fuente 1080p entra a 1280 × 720 (el NDI In avisa &quot;Resolution limited…&quot;).</li></ol></div>
+<h3><span data-l="ca" lang="ca">Va bé amb</span><span data-l="es" lang="es">Va bien con</span><span data-l="en" lang="en">Goes well with</span></h3><div class="mate"><a class="r-ctrl" href="setupCTRL.html">setupCTRL</a></div>
+</div></section>
+<section id="pars"><div class="sec-head"><h2><span data-l="ca" lang="ca">Paràmetres</span><span data-l="es" lang="es">Parámetros</span><span data-l="en" lang="en">Parameters</span></h2></div><p class="hint" style="margin-bottom:16px"><span data-l="ca" lang="ca">El panell real del mòdul amb els seus valors per defecte. Prem una fila per saber què fa; les notes són en castellà.</span><span data-l="es" lang="es">El panel real del módulo con sus valores por defecto. Pulsa una fila para saber qué hace.</span><span data-l="en" lang="en">The module's real panel with its default values. Press a row to see what it does; notes are in Spanish.</span></p><div class="pp" id="panel"></div></section>
+<section id="understand"><div class="sec-head"><h2><span data-l="ca" lang="ca">Entendre</span><span data-l="es" lang="es">Entender</span><span data-l="en" lang="en">Understand</span></h2></div><div class="stackv"><p class="big"><span data-l="ca" lang="ca">Només està oberta la font triada. Guarda sempre els últims frames: si deixen d&#x27;arribar imatges noves, mostra l&#x27;última bona fins que la font torna.</span><span data-l="es" lang="es">Solo está abierta la fuente elegida. Guarda siempre los últimos frames: si dejan de llegar imágenes nuevas, muestra la última buena hasta que la fuente vuelve.</span><span data-l="en" lang="en">Only the chosen source is open. It always keeps the last few frames: if new images stop arriving, it shows the last good one until the source returns.</span></p>
+<p class="esn"><span data-l="ca" lang="ca">Aquesta part és en castellà.</span><span data-l="es" lang="es"></span><span data-l="en" lang="en">This part is in Spanish.</span></p><div class="cards" lang="es"><div class="card"><h3>Con más detalle</h3><p>Solo está abierta la fuente elegida: las demás no ocupan la cámara ni la red. La lista se lee al cargar y con Refresh (o sola cada pocos segundos), y una cámara se abre en el mejor formato con fps fluidos. El encaje es un solo shader comprobado píxel a píxel; Position va de un borde de la imagen al otro, así que con Lock nunca se ve el fondo. El nodo enseña la salida, un LED de estado (verde, ámbar, rojo), el tipo y el nombre de la fuente, y la resolución con los fps. ~0,3 ms por frame con todo.</p></div><div class="card"><h3>La idea</h3><p>Meter cámaras e imagen de otros programas en el show sin pelearse con un operador distinto para cada tipo, y que un corte de señal no deje la pantalla en negro.</p></div></div>
+</div></section>
+<section id="inside"><div class="sec-head"><h2><span data-l="ca" lang="ca">Per dins</span><span data-l="es" lang="es">Por dentro</span><span data-l="en" lang="en">Inside</span></h2></div><div class="netbar" id="netbar"></div><div class="inside"><div class="net" id="net"></div><aside class="info" id="netinfo" aria-live="polite"></aside></div>
+<div style="margin-top:24px"><p class="esn"><span data-l="ca" lang="ca">Aquesta part és en castellà.</span><span data-l="es" lang="es"></span><span data-l="en" lang="en">This part is in Spanish.</span></p>
+<details class="fold "><summary>El recorrido de la señal <small>esquema en texto</small></summary><div class="in md"><pre class="code">dev_in (Video Device In: webcam, USB, capturadora) ┐
+ndi_in (NDI In)                                     ├→ src (Switch: solo cocina la elegida) → hold (Cache, 3 frames)
+sp_in  (Syphon Spout In)                            │      → fit (GLSL: giro, espejo, Fit, Scale, Position, fondo, modo)
+empty  (Constant 16 × 16 transparente)              ┘      → null_out → out1
+dev_info / ndi_info / sp_info (Info CHOP: frames recibidos, resolución, fps)
+scan_dev (Video Device In inactivo: lista de dispositivos) · ndi_list (NDI DAT: fuentes NDI) · sources (Table: tipo, clave, nombre interno)
+outmode (Constant CHOP: 0 imagen, 1 negro, 2 transparente) → uniform uMode de fit
+state (Constant CHOP: live, lost, connecting, type, width, height, fps) → null_state → out2
+null_out ┐
+tile_spec → tile_text (Text TOP) ┴→ tile_glsl → null_tile (opviewer) · tile_badge (Constant CHOP: bordes de las etiquetas)
+util (lógica) · parexec (pars → util.on_par / on_pulse) · parexec_fit (Reset Framing) · exec (onStart / onCreate → refresh; onFrameStart → watch)</pre></div></details>
+<details class="fold "><summary>Operador a operador <small>configuración clave</small></summary><div class="in md"><div class="table-wrap"><table><thead><tr><th>Operador</th><th>Configuración clave</th></tr></thead><tbody><tr><td><code>dev_in</code></td><td>Video Device In: <code>active</code>, <code>driver</code>, <code>device</code> (nombre interno, lo escribe <code>util.apply</code>), <code>signalformat</code> (<code>util.sync_format</code>), <code>deinterlace</code>; <b><code>allowfallback</code> Off</b></td></tr><tr><td><code>ndi_in</code></td><td>NDI In: <code>active</code> solo con una fuente NDI elegida, <code>name</code> = el nombre de la fuente (aunque aún no esté en la red), <code>extraips</code>, <code>bandwidth</code></td></tr><tr><td><code>sp_in</code></td><td>Syphon Spout In: <code>usespoutactivesender</code> Off, <code>sendername</code> = el emisor elegido o vacío; su menú es la lista de emisores</td></tr><tr><td><code>empty</code></td><td>Constant 16 × 16 transparente (entrada 3 de <code>src</code>: sin fuente)</td></tr><tr><td><code>src</code></td><td>Switch TOP, <code>index</code> lo escribe Python (0 dispositivo, 1 NDI, 2 Spout, 3 nada): las demás no cocinan</td></tr><tr><td><code>hold</code></td><td>Cache TOP <code>cachesize</code> 3: <code>active</code> On en directo; perdida + Hold → <code>active</code> Off y <code>outputindex</code> −2; <code>resetpulse</code> al cambiar de fuente</td></tr><tr><td><code>fit</code></td><td>GLSL TOP con <code>fit_shader</code>, <code>outputresolution</code> custom = <code>util.canvas()</code>, <code>rgba8fixed</code>, <code>inputextenduv</code> hold; uniforms <code>uFit</code> (modo, Scale, Position), <code>uOpt</code> (giro, espejos, Lock), <code>uBg</code>, <code>uMode</code> (= <code>outmode</code>)</td></tr><tr><td><code>outmode</code></td><td>Constant CHOP <code>mode</code>: 0 imagen, 1 negro, 2 transparente (lo escribe <code>util.update</code>)</td></tr><tr><td><code>dev_info</code> / <code>ndi_info</code> / <code>sp_info</code></td><td>Info CHOP de cada entrada; solo se lee el de la fuente elegida</td></tr><tr><td><code>scan_dev</code></td><td>Video Device In inactivo, mismo <code>driver</code>: su menú <code>device</code> es la lista de dispositivos</td></tr><tr><td><code>ndi_list</code></td><td>NDI DAT (<code>extraips</code>, sin callbacks): fuentes NDI de la red sin conectarse a ninguna</td></tr><tr><td><code>sources</code></td><td>Table DAT <code>type key internal</code>, reescrita solo si cambia la lista</td></tr><tr><td><code>state</code> / <code>null_state</code> / <code>out2</code></td><td>Constant CHOP <code>live lost connecting type width height fps</code>, escrito solo si cambia</td></tr><tr><td><code>tile_spec</code> / <code>tile_text</code></td><td>Spec DAT (x, y, texto) → Text TOP 640 × 440, Arial bold 20 px, blanco sobre transparente; solo cocina cuando cambia la tabla</td></tr><tr><td><code>tile_badge</code></td><td>Constant CHOP <code>badge0 badge1 status0</code> (px): etiqueta del tipo y comienzo de la palabra de estado</td></tr><tr><td><code>tile_glsl</code> / <code>null_tile</code></td><td>GLSL 640 × 440 con <code>tile_shader</code> (preview + LED + etiqueta + textos coloreados por zona); <code>opviewer = ./null_tile</code></td></tr><tr><td><code>util</code></td><td>Texto Python (build1 + build2 + build3, tras sus marcas)</td></tr><tr><td><code>parexec</code></td><td>Parameter Execute sobre <code>..</code>: <code>Active Source Show Driver Format Deinterlace Extraips Bandwidth Onloss Losttime Refresh Reopen</code></td></tr><tr><td><code>parexec_fit</code></td><td>Parameter Execute: pulso <code>Resetframing</code></td></tr><tr><td><code>exec</code></td><td>Execute DAT: onStart / onCreate → <code>util.refresh</code>; onFrameStart → <code>util.watch</code> (~0,03 ms)</td></tr></tbody></table></div></div></details>
+</div>
+</section>
+<section id="workshop"><div class="sec-head"><h2><span data-l="ca" lang="ca">Taller</span><span data-l="es" lang="es">Taller</span><span data-l="en" lang="en">Workshop</span></h2></div><div class="stackv">
+<h3><span data-l="ca" lang="ca">El codi</span><span data-l="es" lang="es">El código</span><span data-l="en" lang="en">The code</span></h3><div><details class="fold src" id="src-exec"><summary><code>exec</code> <small>python · 18 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python">def onStart():
+	op(&#x27;util&#x27;).module.refresh(parent())
+	return
+
+def onCreate():
+	op(&#x27;util&#x27;).module.refresh(parent())
+	return
+
+def onExit():
+	return
+
+def onFrameStart(frame):
+	op(&#x27;util&#x27;).module.watch(parent())
+	return
+
+def onFrameEnd(frame):
+	return
+</pre></details><details class="fold src" id="src-util"><summary><code>util</code> <small>python · 470 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python"># videoinGEN util — fase 1: fuentes, escaneo y estado
+import time
+
+DOT = &#x27; &#x27; + chr(183) + &#x27; &#x27;
+PREFIX = {&#x27;dev&#x27;: &#x27;CAM&#x27;, &#x27;ndi&#x27;: &#x27;NDI&#x27;, &#x27;spout&#x27;: &#x27;SPOUT&#x27;}
+TYPE_ID = {&#x27;none&#x27;: 0, &#x27;dev&#x27;: 1, &#x27;ndi&#x27;: 2, &#x27;spout&#x27;: 3}
+SRC_INDEX = {&#x27;dev&#x27;: 0, &#x27;ndi&#x27;: 1, &#x27;spout&#x27;: 2}
+INFO = {&#x27;dev&#x27;: &#x27;dev_info&#x27;, &#x27;ndi&#x27;: &#x27;ndi_info&#x27;, &#x27;spout&#x27;: &#x27;sp_info&#x27;}
+HOLD_BACK = -2      # frames hacia atrás al congelar (la pérdida se detecta 1-2 frames tarde)
+STATE = {}
+
+def st(comp):
+	return STATE.setdefault(comp.path, {})
+
+def _set(p, v):
+	if p.eval() != v:
+		p.val = v
+
+def _ro(p, v):
+	if p.eval() != v:
+		p.readOnly = False
+		p.val = v
+		p.readOnly = True
+
+def key_type(key):
+	for t, pre in PREFIX.items():
+		if key.startswith(pre + DOT):
+			return t, key[len(pre + DOT):]
+	return &#x27;none&#x27;, &#x27;&#x27;
+
+# ---------- lista de fuentes ----------
+def scan(comp):
+	# lee las tres listas y reescribe la tabla sources solo si cambia; True si ha cambiado
+	rows = []
+	sd = comp.op(&#x27;scan_dev&#x27;)
+	drv = comp.par.Driver.eval()
+	if sd.par.driver.eval() != drv:
+		sd.par.driver = drv
+	try:
+		sd.par.refreshdevices.pulse()
+	except Exception as e:
+		print(&#x27;videoinGEN: refresh devices&#x27;, e)
+	# cada lectura del menú de dispositivos recorre el sistema (~2 ms): etiquetas solo si cambian los nombres
+	s = st(comp)
+	names = list(sd.par.device.menuNames)
+	if s.get(&#x27;dev_names&#x27;) != names:
+		s[&#x27;dev_names&#x27;] = names
+		s[&#x27;dev_labels&#x27;] = list(sd.par.device.menuLabels)
+	seen = {}
+	for name, label in zip(names, s[&#x27;dev_labels&#x27;]):
+		n = seen.get(label, 0) + 1
+		seen[label] = n
+		lab = label if n == 1 else label + &#x27; (%d)&#x27; % n
+		rows.append((&#x27;dev&#x27;, &#x27;CAM&#x27; + DOT + lab, name))
+	nd = comp.op(&#x27;ndi_list&#x27;)
+	if nd.numRows &gt; 1:
+		hdr = [c.val for c in nd.row(0)]
+		ci = hdr.index(&#x27;sourceName&#x27;) if &#x27;sourceName&#x27; in hdr else 0
+		ca = hdr.index(&#x27;active&#x27;) if &#x27;active&#x27; in hdr else -1
+		for r in range(1, nd.numRows):
+			nm = nd[r, ci].val
+			if nm and (ca &lt; 0 or nd[r, ca].val != &#x27;0&#x27;):
+				rows.append((&#x27;ndi&#x27;, &#x27;NDI&#x27; + DOT + nm, nm))
+	for nm in comp.op(&#x27;sp_in&#x27;).par.sendername.menuNames:
+		if nm:
+			rows.append((&#x27;spout&#x27;, &#x27;SPOUT&#x27; + DOT + nm, nm))
+	key = tuple(rows)
+	if s.get(&#x27;rows&#x27;) == key:
+		return False
+	s[&#x27;rows&#x27;] = key
+	t = comp.op(&#x27;sources&#x27;)
+	t.clear()
+	t.appendRow([&#x27;type&#x27;, &#x27;key&#x27;, &#x27;internal&#x27;])
+	for r in rows:
+		t.appendRow(list(r))
+	return True
+
+def lookup(comp, key):
+	# (tipo, nombre interno) de una fuente presente en la lista; None si no está
+	for typ, k, internal in st(comp).get(&#x27;rows&#x27;, ()):
+		if k == key:
+			return typ, internal
+	return None
+
+def sync_menu(comp):
+	show = comp.par.Show.eval()
+	cur = comp.par.Source.eval()
+	names, labels = [&#x27;none&#x27;], [&#x27;None&#x27;]
+	present = False
+	for typ, k, internal in st(comp).get(&#x27;rows&#x27;, ()):
+		if k == cur:
+			present = True
+		if show == &#x27;all&#x27; or show == typ or k == cur:
+			names.append(k)
+			labels.append(k)
+	if cur != &#x27;none&#x27; and not present:
+		names.append(cur)
+		labels.append(cur + &#x27;  (not found)&#x27;)
+	p = comp.par.Source
+	if list(p.menuNames) != names or list(p.menuLabels) != labels:
+		p.menuNames = names
+		p.menuLabels = labels
+
+# ---------- formato de señal (dispositivos) ----------
+def parse_fmt(label):
+	# &#x27;1280x720p 30.00Hz&#x27; -&gt; (1280, 720, 30.0); (0, 0, 0) si no se entiende
+	s = label.lower()
+	try:
+		a, rest = s.split(&#x27;x&#x27;, 1)
+		w = int(&#x27;&#x27;.join(ch for ch in a if ch.isdigit()))
+		hs = &#x27;&#x27;
+		for ch in rest:
+			if ch.isdigit():
+				hs += ch
+			else:
+				break
+		h = int(hs)
+		fps = 0.0
+		if &#x27;hz&#x27; in rest:
+			tok = rest.split(&#x27;hz&#x27;)[0].split()[-1]
+			fps = float(&#x27;&#x27;.join(ch for ch in tok if ch.isdigit() or ch == &#x27;.&#x27;))
+		return w, h, fps
+	except Exception:
+		return 0, 0, 0.0
+
+def best_fmt(names, labels):
+	# la mayor resolución con fps fluidos (&gt;= 24 o el del proyecto), y los fps más cercanos al proyecto
+	rate = float(project.cookRate)
+	best, score = names[0], None
+	for n, l in zip(names, labels):
+		w, h, f = parse_fmt(l)
+		sc = (f &gt;= min(24.0, rate) - 0.5, w * h, -abs(f - rate))
+		if score is None or sc &gt; score:
+			best, score = n, sc
+	return best
+
+def sync_format(comp):
+	# rellena el menú Signal Format con los formatos del dispositivo abierto y aplica el elegido (o Auto)
+	s = st(comp)
+	dv = comp.op(&#x27;dev_in&#x27;)
+	sf = dv.par.signalformat
+	names, labels = list(sf.menuNames), list(sf.menuLabels)
+	if not names:
+		return
+	p = comp.par.Format
+	fn, fl = [&#x27;auto&#x27;] + names, [&#x27;Auto (best)&#x27;] + labels
+	if list(p.menuNames) != fn:
+		p.menuNames = fn
+		p.menuLabels = fl
+	want = p.eval()
+	auto = want not in names
+	if auto:
+		want = best_fmt(names, labels)
+	k = (dv.par.device.eval(), want)
+	if s.get(&#x27;fmt&#x27;) != k:
+		s[&#x27;fmt&#x27;] = k
+		s[&#x27;fmt_label&#x27;] = labels[names.index(want)]
+		if sf.eval() != want:
+			sf.val = want
+			reset_signal(comp)
+
+# ---------- aplicar la fuente elegida ----------
+def reset_signal(comp):
+	s = st(comp)
+	s[&#x27;count&#x27;] = None
+	s[&#x27;ever&#x27;] = False
+	s[&#x27;t_last&#x27;] = None
+
+def _reactivate(path, token):
+	comp = op(path)
+	if comp is None or st(comp).get(&#x27;reopen&#x27;) != token:
+		return
+	if st(comp).get(&#x27;typ&#x27;) == &#x27;dev&#x27;:
+		comp.op(&#x27;dev_in&#x27;).par.active = True
+
+def apply(comp, reopen=False):
+	s = st(comp)
+	key = comp.par.Source.eval()
+	typ, name = key_type(key)
+	if not comp.par.Active.eval():
+		typ = &#x27;none&#x27;
+	found = lookup(comp, key)
+	dv, nd, spi = comp.op(&#x27;dev_in&#x27;), comp.op(&#x27;ndi_in&#x27;), comp.op(&#x27;sp_in&#x27;)
+	changed = (s.get(&#x27;key&#x27;), s.get(&#x27;typ&#x27;)) != (key, typ)
+	# dispositivo (webcam, USB, capturadora): solo con la fuente en la lista (el par es un menú de nombres internos)
+	_set(dv.par.driver, comp.par.Driver.eval())
+	_set(dv.par.deinterlace, comp.par.Deinterlace.eval())
+	if typ == &#x27;dev&#x27; and found is not None:
+		internal = found[1]
+		if internal not in dv.par.device.menuNames:
+			dv.par.refreshdevices.pulse()
+		if dv.par.device.eval() != internal:
+			dv.par.device = internal
+			s[&#x27;fmt&#x27;] = None
+			changed = True
+		if reopen and dv.par.active.eval():
+			dv.par.active = False
+			tok = s.get(&#x27;reopen&#x27;, 0) + 1
+			s[&#x27;reopen&#x27;] = tok
+			run(&#x27;args[0](args[1], args[2])&#x27;, _reactivate, comp.path, tok, delayFrames=3)
+			changed = True
+		elif not dv.par.active.eval():
+			dv.par.active = True
+	else:
+		_set(dv.par.active, False)
+	# NDI: el nombre se pone aunque no esté en la lista (se conecta sola cuando aparezca)
+	ips = comp.par.Extraips.eval()
+	_set(nd.par.extraips, ips)
+	_set(comp.op(&#x27;ndi_list&#x27;).par.extraips, ips)
+	_set(nd.par.bandwidth, comp.par.Bandwidth.eval())
+	if typ == &#x27;ndi&#x27;:
+		_set(nd.par.name, name)
+		_set(nd.par.active, True)
+	else:
+		_set(nd.par.active, False)
+	# Spout: sin Active; solo cocina si el Switch lo elige
+	_set(spi.par.sendername, name if typ == &#x27;spout&#x27; else &#x27;&#x27;)
+	_set(comp.op(&#x27;src&#x27;).par.index, SRC_INDEX.get(typ, 3))
+	if changed:
+		reset_signal(comp)
+		comp.op(&#x27;hold&#x27;).par.resetpulse.pulse()
+	s[&#x27;key&#x27;], s[&#x27;typ&#x27;], s[&#x27;act&#x27;] = key, typ, bool(comp.par.Active.eval())
+	update(comp)
+
+# ---------- estado (cada frame) ----------
+def read_info(comp, typ):
+	i = comp.op(INFO[typ])
+	def g(n):
+		c = i.chan(n)
+		return float(c.eval()) if c is not None else 0.0
+	if typ == &#x27;dev&#x27;:
+		return g(&#x27;capture_total&#x27;), g(&#x27;connected&#x27;), g(&#x27;resx&#x27;), g(&#x27;resy&#x27;), g(&#x27;capture_fps&#x27;)
+	if typ == &#x27;ndi&#x27;:
+		return g(&#x27;received_frames&#x27;), g(&#x27;connected&#x27;), g(&#x27;resx&#x27;), g(&#x27;resy&#x27;), g(&#x27;receive_fps&#x27;)
+	return None, 1.0, g(&#x27;resx&#x27;), g(&#x27;resy&#x27;), g(&#x27;sender_fps&#x27;)
+
+def update(comp, t=None):
+	s = st(comp)
+	if t is None:
+		t = time.perf_counter()
+	typ = s.get(&#x27;typ&#x27;, &#x27;none&#x27;)
+	key = comp.par.Source.eval()
+	w = h = fps = 0.0
+	if not comp.par.Active.eval():
+		state = &#x27;off&#x27;
+	elif typ == &#x27;none&#x27;:
+		state = &#x27;none&#x27;
+	else:
+		found = lookup(comp, key) is not None
+		count, conn, w, h, fps = read_info(comp, typ)
+		if typ == &#x27;spout&#x27;:
+			# sin contador de frames: vivo si el emisor sigue en la lista (leída cada frame, ~25 us) y no es
+			# el 128 x 128 vacío que da el Spout In cuando el emisor desaparece
+			found = key_type(key)[1] in comp.op(&#x27;sp_in&#x27;).par.sendername.menuNames
+			fresh = found and not (int(w) == 128 and int(h) == 128)
+		else:
+			fresh = count is not None and s.get(&#x27;count&#x27;) is not None and count != s[&#x27;count&#x27;]
+			s[&#x27;count&#x27;] = count
+		if fresh:
+			s[&#x27;t_last&#x27;] = t
+			s[&#x27;ever&#x27;] = True
+		alive = s.get(&#x27;t_last&#x27;) is not None and t - s[&#x27;t_last&#x27;] &lt; comp.par.Losttime.eval() and conn &gt; 0.5
+		if typ == &#x27;spout&#x27;:
+			alive = fresh        # el Spout In pasa a negro al momento: congelar ya, sin esperar Lost After
+		if alive:
+			state = &#x27;live&#x27;
+		elif s.get(&#x27;ever&#x27;):
+			state = &#x27;lost&#x27;
+		elif not found:
+			state = &#x27;waiting&#x27;
+		else:
+			state = &#x27;connecting&#x27;
+		if typ == &#x27;dev&#x27; and found:
+			sync_format(comp)
+	s[&#x27;state&#x27;] = state
+	# salida: en directo por el Cache (graba); perdida = congelado unos frames atrás, negro o transparente
+	# (outmode: 0 imagen, 1 negro, 2 transparente; lo leen el Switch loss y, desde la fase 2, el shader del lienzo)
+	hold = comp.op(&#x27;hold&#x27;)
+	mode = comp.par.Onloss.eval()
+	if state == &#x27;live&#x27;:
+		idx = 0
+		_set(hold.par.active, True)
+		_set(hold.par.outputindex, 0)
+	elif state == &#x27;lost&#x27; and mode == &#x27;hold&#x27;:
+		idx = 0
+		_set(hold.par.active, False)
+		_set(hold.par.outputindex, HOLD_BACK)
+	elif state == &#x27;lost&#x27; and mode == &#x27;black&#x27;:
+		idx = 1
+	else:
+		idx = 2
+	_set(comp.op(&#x27;outmode&#x27;).par.const0value, idx)
+	# out2
+	sc = comp.op(&#x27;state&#x27;)
+	vals = (1 if state == &#x27;live&#x27; else 0, 1 if state == &#x27;lost&#x27; else 0,
+			1 if state in (&#x27;connecting&#x27;, &#x27;waiting&#x27;) else 0, TYPE_ID.get(typ, 0),
+			int(w) if state in (&#x27;live&#x27;, &#x27;lost&#x27;) else 0, int(h) if state in (&#x27;live&#x27;, &#x27;lost&#x27;) else 0,
+			int(round(fps)) if state == &#x27;live&#x27; else 0)
+	for i, v in enumerate(vals):
+		_set(getattr(sc.par, &#x27;const%dvalue&#x27; % i), v)
+	# textos de solo lectura
+	status = {&#x27;off&#x27;: &#x27;Off&#x27;, &#x27;none&#x27;: &#x27;No source&#x27;, &#x27;waiting&#x27;: &#x27;Waiting (source not found)&#x27;,
+			  &#x27;connecting&#x27;: &#x27;Connecting...&#x27;, &#x27;live&#x27;: &#x27;Live&#x27;,
+			  &#x27;lost&#x27;: &#x27;Signal lost&#x27; + {&#x27;hold&#x27;: DOT + &#x27;holding last frame&#x27;, &#x27;black&#x27;: DOT + &#x27;black&#x27;,
+									   &#x27;transparent&#x27;: DOT + &#x27;transparent&#x27;}[mode]}[state]
+	_ro(comp.par.Status, status)
+	if typ == &#x27;none&#x27;:
+		info = &#x27;&#x27;
+	elif state in (&#x27;live&#x27;, &#x27;lost&#x27;):
+		info = key + DOT + &#x27;%d %s %d&#x27; % (w, chr(215), h)
+		if state == &#x27;live&#x27; and fps &gt; 0:
+			info += DOT + &#x27;%d fps&#x27; % round(fps)
+		if typ == &#x27;dev&#x27; and s.get(&#x27;fmt_label&#x27;):
+			info += DOT + s[&#x27;fmt_label&#x27;] + (&#x27; (auto)&#x27; if comp.par.Format.eval() == &#x27;auto&#x27; else &#x27;&#x27;)
+	else:
+		info = key
+	_ro(comp.par.Sourceinfo, info)
+
+def on_list_change(comp):
+	sync_menu(comp)
+	s = st(comp)
+	typ = s.get(&#x27;typ&#x27;, &#x27;none&#x27;)
+	if typ == &#x27;none&#x27;:
+		return
+	found = lookup(comp, comp.par.Source.eval())
+	state = s.get(&#x27;state&#x27;)
+	if typ == &#x27;dev&#x27;:
+		if found is not None and (state in (&#x27;waiting&#x27;, &#x27;lost&#x27;) or comp.op(&#x27;dev_in&#x27;).par.device.eval() != found[1]):
+			apply(comp, reopen=(state == &#x27;lost&#x27;))
+	elif state == &#x27;waiting&#x27; and found is not None:
+		apply(comp)
+
+def refresh(comp):
+	STATE.pop(comp.path, None)
+	scan(comp)
+	sync_menu(comp)
+	apply(comp)
+	st(comp)[&#x27;t_scan&#x27;] = time.perf_counter()
+
+def watch(comp):
+	s = st(comp)
+	if &#x27;typ&#x27; not in s:
+		refresh(comp)
+		return
+	# red de seguridad: el Parameter Execute no avisa de lo cambiado antes de su primer cook (copias, cargas)
+	if (comp.par.Source.eval(), bool(comp.par.Active.eval())) != (s.get(&#x27;key&#x27;), s.get(&#x27;act&#x27;)):
+		sync_menu(comp)
+		apply(comp)
+	t = time.perf_counter()
+	if comp.par.Autoscan.eval() and t - s.get(&#x27;t_scan&#x27;, 0.0) &gt;= comp.par.Scanevery.eval():
+		s[&#x27;t_scan&#x27;] = t
+		if scan(comp):
+			on_list_change(comp)
+	update(comp, t)
+
+def on_par(comp, par):
+	n = par.name
+	if n in (&#x27;Active&#x27;, &#x27;Source&#x27;, &#x27;Deinterlace&#x27;, &#x27;Extraips&#x27;, &#x27;Bandwidth&#x27;):
+		sync_menu(comp)
+		apply(comp)
+	elif n == &#x27;Show&#x27;:
+		sync_menu(comp)
+	elif n == &#x27;Driver&#x27;:
+		scan(comp)
+		sync_menu(comp)
+		apply(comp)
+	elif n == &#x27;Format&#x27;:
+		st(comp)[&#x27;fmt&#x27;] = None
+		update(comp)
+	elif n in (&#x27;Onloss&#x27;, &#x27;Losttime&#x27;):
+		update(comp)
+
+def on_pulse(comp, par):
+	if par.name == &#x27;Refresh&#x27;:
+		st(comp)[&#x27;t_scan&#x27;] = time.perf_counter()
+		scan(comp)
+		on_list_change(comp)
+		sync_menu(comp)
+	elif par.name == &#x27;Reopen&#x27;:
+		apply(comp, reopen=True)
+
+# ---- build2: lienzo ----
+def canvas(comp):
+	# (ancho, alto) del lienzo: Custom o la resolución del proyecto (Container de /perform, como el resto de la librería)
+	if comp.par.Outres.eval() == &#x27;custom&#x27;:
+		return max(16, int(comp.par.Outsize1.eval())), max(16, int(comp.par.Outsize2.eval()))
+	win = op(&#x27;/perform&#x27;)
+	c = win.par.winop.eval() if win is not None else None
+	if c is not None and hasattr(c.par, &#x27;w&#x27;):
+		return max(16, int(c.par.w.eval())), max(16, int(c.par.h.eval()))
+	return 1280, 720
+
+def reset_framing(comp):
+	for n, v in ((&#x27;Scale&#x27;, 1.0), (&#x27;Posx&#x27;, 0.0), (&#x27;Posy&#x27;, 0.0), (&#x27;Rotate&#x27;, &#x27;r0&#x27;), (&#x27;Flipx&#x27;, False), (&#x27;Flipy&#x27;, False)):
+		getattr(comp.par, n).val = v
+
+# ---- build3: tile ----
+TILE_W, TILE_H, HEAD, FOOT = 640, 440, 44, 36
+STATUS_WORD = {&#x27;off&#x27;: &#x27;OFF&#x27;, &#x27;none&#x27;: &#x27;NO SOURCE&#x27;, &#x27;waiting&#x27;: &#x27;WAITING&#x27;, &#x27;connecting&#x27;: &#x27;CONNECTING&#x27;,
+			   &#x27;live&#x27;: &#x27;LIVE&#x27;, &#x27;lost&#x27;: &#x27;LOST&#x27;}
+CENTER = {&#x27;off&#x27;: &#x27;OFF&#x27;, &#x27;none&#x27;: &#x27;NO SOURCE&#x27;, &#x27;waiting&#x27;: &#x27;WAITING FOR SOURCE&#x27;, &#x27;connecting&#x27;: &#x27;CONNECTING&#x27;}
+TEXT_W = {}
+
+def text_w(comp, s):
+	# ancho en px de un texto con la fuente del tile (en caché: evalTextSize cuesta)
+	if s not in TEXT_W:
+		try:
+			TEXT_W[s] = float(comp.op(&#x27;tile_text&#x27;).evalTextSize(s)[0])
+		except Exception:
+			TEXT_W[s] = 11.0 * len(s)
+	return TEXT_W[s]
+
+def tile_sync(comp):
+	s = st(comp)
+	state = s.get(&#x27;state&#x27;, &#x27;none&#x27;)
+	key = comp.par.Source.eval()
+	typ, name = key_type(key)
+	sc = comp.op(&#x27;null_state&#x27;)
+	w, h, fps = int(sc[&#x27;width&#x27;].eval()), int(sc[&#x27;height&#x27;].eval()), int(sc[&#x27;fps&#x27;].eval())
+	cw, ch = canvas(comp)
+	mode = comp.par.Onloss.eval()
+	k = (state, key, w, h, fps, cw, ch, mode)
+	if s.get(&#x27;tile&#x27;) == k:
+		return
+	s[&#x27;tile&#x27;] = k
+	x = chr(215)
+	rows = []
+	badge = PREFIX.get(typ, &#x27;&#x27;)
+	bx0 = bx1 = 0.0
+	hy = TILE_H - HEAD // 2 - 7
+	if badge:
+		bx0 = 40.0
+		rows.append((48, hy, badge))
+		bx1 = 48.0 + text_w(comp, badge) + 8.0
+		nm = name if len(name) &lt;= 34 else name[:33] + chr(8230)
+		rows.append((int(bx1 + 12), hy, nm))
+	else:
+		rows.append((40, hy, &#x27;videoinGEN&#x27;))
+	if state in (&#x27;live&#x27;, &#x27;lost&#x27;) and w &gt; 0:
+		left = &#x27;%d %s %d  %s  %d %s %d&#x27; % (w, x, h, chr(8594), cw, x, ch)
+		if state == &#x27;live&#x27; and fps &gt; 0:
+			left += &#x27;  &#x27; + chr(183) + &#x27;  %d fps&#x27; % fps
+	else:
+		left = &#x27;%s  %d %s %d&#x27; % (chr(8594), cw, x, ch)
+	rows.append((16, 11, left))
+	word = STATUS_WORD.get(state, &#x27;&#x27;)
+	if state == &#x27;lost&#x27;:
+		word += {&#x27;hold&#x27;: &#x27; &#x27; + chr(183) + &#x27; HOLD&#x27;, &#x27;black&#x27;: &#x27; &#x27; + chr(183) + &#x27; BLACK&#x27;, &#x27;transparent&#x27;: &#x27;&#x27;}[mode]
+	sx = TILE_W - 16 - text_w(comp, word)
+	rows.append((int(sx), 11, word))
+	if state in CENTER:
+		msg = CENTER[state]
+		rows.append((int((TILE_W - text_w(comp, msg)) / 2), FOOT + (TILE_H - HEAD - FOOT) // 2 - 7, msg))
+	d = comp.op(&#x27;tile_spec&#x27;)
+	d.clear()
+	d.appendRow([&#x27;x&#x27;, &#x27;y&#x27;, &#x27;text&#x27;])
+	for r in rows:
+		d.appendRow([str(r[0]), str(r[1]), r[2]])
+	b = comp.op(&#x27;tile_badge&#x27;)
+	_set(b.par.const0value, bx0)
+	_set(b.par.const1value, bx1)
+	_set(b.par.const2value, float(int(sx) - 2))
+
+_update_b1 = update
+
+def update(comp, t=None):
+	_update_b1(comp, t)
+	if comp.op(&#x27;tile_spec&#x27;) is not None:
+		tile_sync(comp)
+</pre></details><details class="fold src" id="src-parexec"><summary><code>parexec</code> <small>python · 20 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python">def onValueChange(par, prev):
+	op(&#x27;util&#x27;).module.on_par(parent(), par)
+	return
+
+def onPulse(par):
+	op(&#x27;util&#x27;).module.on_pulse(parent(), par)
+	return
+
+def onExpressionChange(par, val, prev):
+	return
+
+def onExportChange(par, val, prev):
+	return
+
+def onEnableChange(par, val, prev):
+	return
+
+def onModeChange(par, val, prev):
+	return
+</pre></details><details class="fold src" id="src-fit_shader"><summary><code>fit_shader</code> <small>glsl · 43 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="glsl">// videoinGEN: la fuente en el lienzo. Rotación y espejo, Fit, Scale, Position (con Lock to Edges), fondo y modo.
+//   Position: -1..1 = fracción del recorrido hasta que el borde de la imagen toca el del lienzo (Lock lo limita a +-1);
+//   sin Lock, si la imagen no sobra ni falta, el recorrido es medio lienzo.
+uniform vec4 uFit;    // x: modo (0 fit, 1 fill, 2 stretch, 3 native, 4 fit width, 5 fit height), y: scale, z: pos x, w: pos y
+uniform vec4 uOpt;    // x: rotación (0, 1 = 90 CW, 2 = 180, 3 = 90 CCW), y: flip x, z: flip y, w: lock
+uniform vec4 uBg;     // fondo RGBA (recto)
+uniform vec4 uMode;   // x: 0 imagen, 1 negro, 2 transparente
+out vec4 fragColor;
+void main() {
+	vec2 C = uTDOutputInfo.res.zw;
+	if (uMode.x &gt; 1.5) { fragColor = TDOutputSwizzle(vec4(0.0)); return; }
+	if (uMode.x &gt; 0.5) { fragColor = TDOutputSwizzle(vec4(0.0, 0.0, 0.0, 1.0)); return; }
+	vec2 S = uTD2DInfos[0].res.zw;
+	int rot = int(uOpt.x + 0.5);
+	vec2 Sr = (rot == 1 || rot == 3) ? S.yx : S;
+	vec2 k = C / Sr;
+	int m = int(uFit.x + 0.5);
+	vec2 sc = vec2(min(k.x, k.y));
+	if (m == 1) sc = vec2(max(k.x, k.y));
+	else if (m == 2) sc = k;
+	else if (m == 3) sc = vec2(1.0);
+	else if (m == 4) sc = vec2(k.x);
+	else if (m == 5) sc = vec2(k.y);
+	vec2 D = Sr * sc * max(uFit.y, 1e-4);
+	vec2 travel = abs(D - C) * 0.5;
+	vec2 pos = uFit.zw;
+	vec2 unit = travel;
+	if (uOpt.w &gt; 0.5) pos = clamp(pos, -1.0, 1.0);
+	else unit = max(travel, C * 0.5 * step(travel, vec2(0.5)));
+	vec2 q = (gl_FragCoord.xy - (C * 0.5 + pos * unit)) / D + 0.5;
+	vec2 edge = (0.5 - abs(q - 0.5)) * D;
+	float inside = clamp(min(edge.x, edge.y) + 0.5, 0.0, 1.0);
+	if (uOpt.y &gt; 0.5) q.x = 1.0 - q.x;
+	if (uOpt.z &gt; 0.5) q.y = 1.0 - q.y;
+	vec2 uv = q;
+	if (rot == 1) uv = vec2(1.0 - q.y, q.x);
+	else if (rot == 2) uv = 1.0 - q;
+	else if (rot == 3) uv = vec2(q.y, 1.0 - q.x);
+	vec4 img = texture(sTD2DInputs[0], uv) * inside;
+	vec4 bg = vec4(uBg.rgb * uBg.a, uBg.a);
+	fragColor = TDOutputSwizzle(img + bg * (1.0 - img.a));
+}
+</pre></details><details class="fold src" id="src-parexec_fit"><summary><code>parexec_fit</code> <small>python · 20 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python">def onValueChange(par, prev):
+	return
+
+def onPulse(par):
+	if par.name == &#x27;Resetframing&#x27;:
+		op(&#x27;util&#x27;).module.reset_framing(parent())
+	return
+
+def onExpressionChange(par, val, prev):
+	return
+
+def onExportChange(par, val, prev):
+	return
+
+def onEnableChange(par, val, prev):
+	return
+
+def onModeChange(par, val, prev):
+	return
+</pre></details><details class="fold src" id="src-tile_shader"><summary><code>tile_shader</code> <small>glsl · 42 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="glsl">// videoinGEN: tile. Entrada 0 = la salida (null_out), 1 = los textos (Text TOP, blanco sobre transparente).
+uniform vec4 uS;    // x: estado (0 off / sin fuente, 2 conectando / esperando, 3 live, 4 perdida), y: fase del parpadeo
+uniform vec4 uB;    // x, y: bordes de la etiqueta del tipo (px); z: x donde empieza la palabra de estado
+out vec4 fragColor;
+#define HEAD 44.0
+#define FOOT 36.0
+void main() {
+	vec2 R = uTDOutputInfo.res.zw;
+	vec2 p = vUV.st * R;
+	float st = uS.x;
+	vec3 col = st &gt; 3.5 ? vec3(0.95, 0.12, 0.1) : st &gt; 2.5 ? vec3(0.2, 0.85, 0.38) : st &gt; 1.5 ? vec3(1.0, 0.68, 0.0) : vec3(0.42);
+	vec3 c = vec3(0.0);
+	// preview de la salida, encajada entera en la zona del medio; cuadros donde es transparente
+	if (p.y &gt;= FOOT &amp;&amp; p.y &lt; R.y - HEAD) {
+		vec2 b0 = vec2(0.0, FOOT), bs = vec2(R.x, R.y - HEAD - FOOT);
+		vec2 S = uTD2DInfos[0].res.zw;
+		vec2 D = S * min(bs.x / S.x, bs.y / S.y);
+		vec2 q = (p - (b0 + bs * 0.5)) / D + 0.5;
+		vec2 e = (0.5 - abs(q - 0.5)) * D;
+		float inside = clamp(min(e.x, e.y) + 0.5, 0.0, 1.0);
+		vec2 cell = floor(p / 12.0);
+		float chk = mod(cell.x + cell.y, 2.0) &lt; 0.5 ? 0.16 : 0.24;
+		vec4 img = texture(sTD2DInputs[0], clamp(q, 0.0, 1.0));
+		c = mix(vec3(0.05), vec3(chk) * (1.0 - img.a) + img.rgb, inside);
+	}
+	// LED (parpadea mientras conecta o espera)
+	float blink = (st &gt; 1.5 &amp;&amp; st &lt; 2.5) ? (uS.y &lt; 0.5 ? 1.0 : 0.25) : 1.0;
+	float d = length(p - vec2(22.0, R.y - HEAD * 0.5));
+	c = mix(c, col * blink, clamp(8.0 - d, 0.0, 1.0));
+	// etiqueta del tipo en flúor
+	bool badge = p.y &gt; R.y - HEAD + 10.0 &amp;&amp; p.y &lt; R.y - 10.0 &amp;&amp; p.x &gt; uB.x &amp;&amp; p.x &lt; uB.y;
+	if (badge) c = vec3(0.8627, 1.0, 0.1804);
+	// textos: negro en la etiqueta, blanco arriba, gris abajo, la palabra de estado en su color
+	vec4 tx = texture(sTD2DInputs[1], vUV.st);
+	vec3 ink = vec3(1.0);
+	if (badge) ink = vec3(0.0);
+	else if (p.y &lt; FOOT) ink = p.x &gt;= uB.z ? col : vec3(0.62);
+	else if (p.y &lt; R.y - HEAD) ink = vec3(0.85);
+	c = mix(c, ink, tx.a);
+	fragColor = TDOutputSwizzle(vec4(c, 1.0));
+}
+</pre></details></div>
+<div><p class="esn"><span data-l="ca" lang="ca">Aquesta part és en castellà.</span><span data-l="es" lang="es"></span><span data-l="en" lang="en">This part is in Spanish.</span></p>
+<details class="fold "><summary>Decisiones de diseño</summary><div class="in md"><ul><li><b>Una sola fuente a la vez, en un solo menú</b> con el tipo delante y filtro Show: elegir es un gesto, no tres operadores. Las entradas que no se usan se apagan (<code>active</code>) o no cocinan (Switch): no ocupan la cámara ni la red.</li><li><b>La fuente se guarda por su nombre</b> (la etiqueta, no el nombre interno de Windows, que lleva un índice que cambia al reconectar): si falta, sigue en el menú como &quot;(not found)&quot;, Status = Waiting, y se abre sola al volver.</li><li><b>Señal perdida = congelar el último frame</b> por defecto (lo menos llamativo en directo); Black y Transparent como opciones. Lost After 1 s para cámaras y NDI (un hipo no corta); Spout al momento (su entrada pasa a negro en el acto).</li><li><b>Signal Format Auto</b>: el formato que abre TD por defecto en la HD Webcam era 720p a 10 Hz; Auto elige la mayor resolución con fps fluidos y los más cercanos a los del proyecto.</li><li><b>DirectShow por defecto</b>: Media Foundation no lista las cámaras virtuales de OBS.</li><li><b>Encaje en un GLSL de una pasada</b> (giro, espejo, Fit, Scale, Position, fondo y modo de pérdida): sin cadena de Transform / Fit / Crop, y el lienzo siempre tiene el tamaño elegido aunque no haya fuente.</li><li><b>Position en fracción del recorrido</b>: con Fill, −1 / +1 enseñan justo un borde u otro de la imagen sea cual sea la proporción (en canvas-unidades una cámara 16:9 en un lienzo 9:16 necesitaría ±2,2). <b>Lock to Edges</b> On por defecto.</li><li><b>Giro antes del Fit</b>: una cámara montada en vertical se encaja como imagen vertical.</li><li><b>Fondo negro opaco</b> por defecto (letterbox de una cámara); alfa 0 para componer.</li><li><b>Tile</b> con la salida, no con la fuente en bruto (lo que de verdad sale), cuadros donde es transparente, y el estado en color y en palabras; sin marcos (el autor, #416).</li><li>El audio de NDI y de las capturadoras HDMI queda fuera (el de HDMI entra por <a href="setupCTRL.html"><code>setupCTRL</code></a>).</li></ul></div></details>
+<details class="fold "><summary>Lo que falló y cómo se arregló</summary><div class="in md"><div class="table-wrap"><table><thead><tr><th>Síntoma</th><th>Causa</th><th>Solución</th></tr></thead><tbody><tr><td>La webcam se quedaba en &quot;Initializing...&quot; en la prueba</td><td>Nadie pedía la imagen: un TOP sin espectadores no cocina</td><td>En el módulo, el Info CHOP de la fuente elegida y el tile la piden; en pruebas, <code>cook(force=True)</code> cada frame</td></tr><tr><td>El NDI In no da la lista de fuentes</td><td>Solo rellena su menú estando activo</td><td>NDI DAT <code>ndi_list</code> (lista sin conectarse a ninguna)</td></tr><tr><td>El Spout seguía en Live con la imagen en negro 128 × 128</td><td>El Spout In no tiene contador de frames; al irse el emisor da 128 × 128 transparente y <code>sender_fps</code> se queda con el último valor</td><td>Vivo = emisor en la lista (leída cada frame) y no 128 × 128; congelar al momento</td></tr><tr><td>La imagen congelada podía ser el negro</td><td>La pérdida se detecta 1–2 frames tarde y el Cache ya lo ha grabado</td><td><code>outputindex = −2</code> al congelar (verificado: frame real 640 × 360, alfa 1)</td></tr><tr><td>4 ms cada 2 s escaneando</td><td>Cada lectura de <code>menuNames</code> / <code>menuLabels</code> del dispositivo recorre el sistema (~2 ms), también sin pulsar <code>refreshdevices</code></td><td>Nombres una vez por escaneo y etiquetas solo si cambian: ~2,2 ms</td></tr><tr><td>Una copia del módulo no aplicaba la fuente elegida (Status &quot;No source&quot;)</td><td>El Parameter Execute no avisa de lo cambiado antes de su primer cook (#315)</td><td>Red de seguridad en <code>watch</code>: si Source / Active no coinciden con lo aplicado, se aplica</td></tr><tr><td>La copia daba &quot;Device is already in use&quot;</td><td>La instancia original tenía la misma webcam abierta</td><td>Una cámara solo la puede abrir un operador: Reopen Device cuando la libera el otro</td></tr><tr><td>El primer <code>.tox</code> llevaba la tabla <code>sources</code> con los dispositivos de esta máquina</td><td>El onCreate del Execute recién creado escaneó dentro de la misma llamada que creaba el COMP</td><td>build4 en una llamada aparte, guardar en la misma que build4, y build4 comprueba las tablas</td></tr><tr><td>El Cache de una prueba daba transparente</td><td>El Cache TOP graba uno por frame, no con <code>cook(force=True)</code> en la misma llamada</td><td>En pruebas, grabar durante unos frames y congelar antes de medir</td></tr></tbody></table></div></div></details>
+<details class="fold "><summary>Cuánto cuesta</summary><div class="in md"><p>Medido a 1280 × 720, 60 fps (TouchDesigner 2025.33230):</p>
+<div class="table-wrap"><table><thead><tr><th>Pieza</th><th>Coste</th></tr></thead><tbody><tr><td><code>watch</code> por frame (estado de la fuente elegida, formato)</td><td>~0,03–0,05 ms de CPU</td></tr><tr><td>Escaneo (dispositivos + NDI + Spout)</td><td>~2,2 ms por lectura, cada Scan Every con Autoscan (Off por defecto: al cargar y con Refresh)</td></tr><tr><td>Entradas no elegidas</td><td>0 cooks</td></tr><tr><td><code>fit</code> (encaje)</td><td>0,2 ms de CPU (expresiones de los uniforms) y 0,04 ms de GPU</td></tr><tr><td>Tile a la vista</td><td><code>tile_glsl</code> 0,06 ms de CPU y 0,03 de GPU; <code>tile_text</code> 0 cooks en 120 frames con la fuente estable</td></tr><tr><td>Hold (Cache de 3 frames)</td><td>3 × 3,7 MB de memoria a 1280 × 720 rgba8</td></tr></tbody></table></div></div></details>
+</div>
+</div></section>
+<div class="pn"><a class="r-src" href="faceTrackGEN.html">← faceTrackGEN</a><a class="r-src" href="shape3D.html">shape3D →</a></div></div></div></div>
+<script type="application/json" id="mod-data">{"name":"videoinGEN","ver":"1.0.0","pages":[{"page":"Source","pars":[{"n":"Active","l":"Active","s":"Toggle","t":"Active","d":true},{"n":"Source","l":"Source","s":"StrMenu","t":"Source","d":"none","m":["None"],"mn":["none"]},{"n":"Show","l":"Show","s":"Menu","t":"Show","d":"all","m":["All","Cameras / Capture","NDI","Spout"],"mn":["all","dev","ndi","spout"]},{"n":"Refresh","l":"Refresh","s":"Pulse","t":"Refresh"},{"n":"Autoscan","l":"Autoscan","s":"Toggle","t":"Autoscan","d":false},{"n":"Scanevery","l":"Scan Every (s)","s":"Float","t":"Scanevery","d":2.0,"r":[0.5,10.0]},{"n":"Onloss","l":"On Signal Loss","s":"Menu","t":"Onloss","d":"hold","m":["Hold Last Frame","Black","Transparent"],"mn":["hold","black","transparent"]},{"n":"Losttime","l":"Lost After (s)","s":"Float","t":"Losttime","d":1.0,"r":[0.2,5.0]},{"n":"Status","l":"Status","s":"Str","t":"Status","ro":1,"d":"No source"},{"n":"Sourceinfo","l":"Source Info","s":"Str","t":"Sourceinfo","ro":1,"d":""}]},{"page":"Fit","pars":[{"n":"Outres","l":"Canvas","s":"Menu","t":"Outres","d":"project","m":["Project","Custom"],"mn":["project","custom"]},{"n":"Outsize1","l":"Custom Size","s":"Int","t":"Outsize","d":1280,"r":[16.0,1920.0]},{"n":"Outsize2","l":"Custom Size","s":"Int","t":"Outsize","d":720,"r":[16.0,1920.0]},{"n":"Fit","l":"Fit","s":"Menu","t":"Fit","d":"fill","m":["Fit (whole image)","Fill (crop)","Stretch","Native (1:1 px)","Fit Width","Fit Height"],"mn":["fit","fill","stretch","native","fitw","fith"]},{"n":"Scale","l":"Scale","s":"Float","t":"Scale","d":1.0,"r":[0.25,4.0]},{"n":"Posx","l":"Position X","s":"Float","t":"Posx","d":0.0,"r":[-1.0,1.0]},{"n":"Posy","l":"Position Y","s":"Float","t":"Posy","d":0.0,"r":[-1.0,1.0]},{"n":"Lock","l":"Lock to Edges","s":"Toggle","t":"Lock","d":true},{"n":"Rotate","l":"Rotate","s":"Menu","t":"Rotate","d":"r0","m":["0","90 CW","180","90 CCW"],"mn":["r0","r90","r180","r270"]},{"n":"Flipx","l":"Flip X","s":"Toggle","t":"Flipx","d":false},{"n":"Flipy","l":"Flip Y","s":"Toggle","t":"Flipy","d":false},{"n":"Bgcolorr","l":"Background","s":"RGBA","t":"Bgcolor","d":0.0,"r":[0.0,1.0]},{"n":"Bgcolorg","l":"Background","s":"RGBA","t":"Bgcolor","d":0.0,"r":[0.0,1.0]},{"n":"Bgcolorb","l":"Background","s":"RGBA","t":"Bgcolor","d":0.0,"r":[0.0,1.0]},{"n":"Bgcolora","l":"Background","s":"RGBA","t":"Bgcolor","d":1.0,"r":[0.0,1.0]},{"n":"Resetframing","l":"Reset Framing","s":"Pulse","t":"Resetframing"}]},{"page":"Device","pars":[{"n":"Driver","l":"Driver","s":"Menu","t":"Driver","d":"directshow","m":["DirectShow (webcams, USB capture)","Media Foundation","Blackmagic","AJA","Datapath","Deltacast","BlueFish444"],"mn":["directshow","mediafoundation","blackmagic","aja","datapath","deltacast","bluefish444"]},{"n":"Format","l":"Signal Format","s":"StrMenu","t":"Format","d":"auto","m":["Auto (best)"],"mn":["auto"]},{"n":"Deinterlace","l":"Deinterlace","s":"Menu","t":"Deinterlace","d":"off","m":["Off","Even","Odd","Bob"],"mn":["off","even","odd","bob"]},{"n":"Reopen","l":"Reopen Device","s":"Pulse","t":"Reopen"}]},{"page":"NDI","pars":[{"n":"Extraips","l":"Extra Search IPs","s":"Str","t":"Extraips","d":"127.0.0.1"},{"n":"Bandwidth","l":"Bandwidth","s":"Menu","t":"Bandwidth","d":"high","m":["High","Low"],"mn":["high","low"]}]},{"page":"About","pars":[{"n":"Version","l":"Version","s":"Str","t":"Version","ro":1,"d":"1.0.0"},{"n":"Module","l":"Module","s":"Str","t":"Module","ro":1,"d":"videoinGEN · Módulo 49 · GEN"},{"n":"Docs","l":"Docs","s":"Str","t":"Docs","ro":1,"d":"docs/modulos/videoinGEN_documentacion.md"},{"n":"Author","l":"Author","s":"Str","t":"Author","ro":1,"sec":1,"d":"l1vmet3s.av"},{"n":"License","l":"License","s":"Str","t":"License","ro":1,"d":"CC BY 4.0 · Creative Commons Attribution 4.0 International"},{"n":"Attribution","l":"Attribution","s":"Str","t":"Attribution","ro":1,"d":"videoinGEN 1.0.0 by l1vmet3s.av, CC BY 4.0"},{"n":"Licenseurl","l":"License URL","s":"Str","t":"Licenseurl","ro":1,"d":"https://creativecommons.org/licenses/by/4.0/"}]}],"net":[{"n":"fit","ty":"glslTOP","f":"TOP","x":525,"y":150,"w":130,"h":90,"i":["hold"],"e":[["vec0valuex","['fit', 'fill', 'stretch', 'native', 'fitw', 'fith'].index(parent().par.Fit.eval())"],["vec0valuey","parent().par.Scale"],["vec0valuez","parent().par.Posx"],["vec0valuew","parent().par.Posy"],["resolutionw","mod('util').canvas(parent())[0]"],["resolutionh","mod('util').canvas(parent())[1]"],["vec1valuex","['r0', 'r90', 'r180', 'r270'].index(parent().par.Rotate.eval())"],["vec1valuey","parent().par.Flipx"],["vec1valuez","parent().par.Flipy"],["vec1valuew","parent().par.Lock"],["vec2valuex","parent().par.Bgcolorr"],["vec2valuey","parent().par.Bgcolorg"]],"rf":["fit_shader"]},{"n":"src","ty":"switchTOP","f":"TOP","x":175,"y":150,"w":130,"h":90,"i":["dev_in","ndi_in","sp_in","empty"]},{"n":"exec","ty":"executeDAT","f":"DAT","x":350,"y":-450,"w":130,"h":90,"e":[["fromop","parent()"]]},{"n":"hold","ty":"cacheTOP","f":"TOP","x":350,"y":150,"w":130,"h":90,"i":["src"]},{"n":"out1","ty":"outTOP","f":"TOP","x":875,"y":150,"w":130,"h":90,"i":["null_out"]},{"n":"out2","ty":"outCHOP","f":"CHOP","x":525,"y":-250,"w":130,"h":90,"i":["null_state"],"e":[["autoexportroot","parent()"]]},{"n":"util","ty":"textDAT","f":"DAT","x":0,"y":-450,"w":130,"h":90},{"n":"empty","ty":"constantTOP","f":"TOP","x":0,"y":-150,"w":130,"h":90},{"n":"sp_in","ty":"syphonspoutinTOP","f":"TOP","x":0,"y":0,"w":130,"h":90},{"n":"state","ty":"constantCHOP","f":"CHOP","x":175,"y":-250,"w":130,"h":90,"e":[["rate","me.time.rate"],["autoexportroot","parent()"]]},{"n":"dev_in","ty":"videodeviceinTOP","f":"TOP","x":0,"y":300,"w":130,"h":90},{"n":"ndi_in","ty":"ndiinTOP","f":"TOP","x":0,"y":150,"w":130,"h":90,"rf":["ndi_in_grouptable"]},{"n":"outmode","ty":"constantCHOP","f":"CHOP","x":700,"y":300,"w":130,"h":90,"e":[["rate","me.time.rate"],["autoexportroot","parent()"]]},{"n":"parexec","ty":"parameterexecuteDAT","f":"DAT","x":175,"y":-450,"w":130,"h":90,"e":[["fromop","parent()"]],"rf":[".."]},{"n":"sources","ty":"tableDAT","f":"DAT","x":875,"y":-450,"w":130,"h":90},{"n":"sp_info","ty":"infoCHOP","f":"CHOP","x":-175,"y":0,"w":130,"h":90,"e":[["autoexportroot","parent()"]],"rf":["sp_in"]},{"n":"dev_info","ty":"infoCHOP","f":"CHOP","x":-175,"y":300,"w":130,"h":90,"e":[["autoexportroot","parent()"]],"rf":["dev_in"]},{"n":"ndi_info","ty":"infoCHOP","f":"CHOP","x":-175,"y":150,"w":130,"h":90,"e":[["autoexportroot","parent()"]],"rf":["ndi_in"]},{"n":"ndi_list","ty":"ndiDAT","f":"DAT","x":700,"y":-450,"w":130,"h":90},{"n":"null_out","ty":"nullTOP","f":"TOP","x":700,"y":150,"w":130,"h":90,"i":["fit"]},{"n":"scan_dev","ty":"videodeviceinTOP","f":"TOP","x":525,"y":-450,"w":130,"h":90},{"n":"null_tile","ty":"nullTOP","f":"TOP","x":1225,"y":0,"w":130,"h":90,"i":["tile_glsl"]},{"n":"tile_glsl","ty":"glslTOP","f":"TOP","x":1050,"y":0,"w":130,"h":90,"i":["null_out","tile_text"],"e":[["vec0valuex","3 * op('null_state')['live'] + 4 * op('null_state')['lost'] + 2 * op('null_state')['connecting']"],["vec0valuey","(absTime.frame % 40) / 40.0"],["vec0valuez","0"],["vec0valuew","0"],["vec1valuex","op('tile_badge')['badge0']"],["vec1valuey","op('tile_badge')['badge1']"],["vec1valuez","op('tile_badge')['status0']"],["vec1valuew","0"]],"rf":["tile_shader"]},{"n":"tile_spec","ty":"tableDAT","f":"DAT","x":875,"y":-150,"w":130,"h":90},{"n":"tile_text","ty":"textTOP","f":"TOP","x":875,"y":0,"w":130,"h":90,"rf":["tile_spec"]},{"n":"fit_shader","ty":"textDAT","f":"DAT","x":525,"y":300,"w":130,"h":90,"dk":"fit"},{"n":"null_state","ty":"nullCHOP","f":"CHOP","x":350,"y":-250,"w":130,"h":90,"i":["state"],"e":[["autoexportroot","parent()"]]},{"n":"tile_badge","ty":"constantCHOP","f":"CHOP","x":1050,"y":-150,"w":130,"h":90,"e":[["rate","me.time.rate"],["autoexportroot","parent()"]]},{"n":"parexec_fit","ty":"parameterexecuteDAT","f":"DAT","x":175,"y":-600,"w":130,"h":90,"e":[["fromop","parent()"]],"rf":[".."]},{"n":"tile_shader","ty":"textDAT","f":"DAT","x":1225,"y":150,"w":130,"h":90,"dk":"tile_glsl"},{"n":"ndi_in_grouptable","ty":"tableDAT","f":"DAT","x":0,"y":-120,"w":130,"h":90,"dk":"ndi_in"}],"notes":{"Active":"Off = todas las entradas apagadas (no ocupa la cámara ni la red)","Source":"Todas las fuentes con el tipo delante: <code>CAM · HD Webcam<\/code>, <code>NDI · MSI (Arena)<\/code>, <code>SPOUT · Resolume<\/code>. Se guarda por el nombre: si falta, sigue en el menú como &quot;(not found)&quot; y se reconecta al volver","Show":"All · Cameras / Capture · NDI · Spout (filtra el menú)","Refresh":"Vuelve a leer las listas al momento","Autoscan":"Lee las listas cada Scan Every (≈ 2 ms por lectura)","Scanevery":"0,5–10; atenuado sin Autoscan","Losttime":"Tiempo sin frames nuevos para dar la señal por perdida (Spout: al momento)","Status":"Off · No source · Waiting (source not found) · Connecting... · Live · Signal lost · …","Sourceinfo":"<code>NDI · MSI (Arena) · 1280 × 720 · 60 fps<\/code>; en cámaras, también el formato","Outres":"Project (la resolución del proyecto, como el resto de la librería) · Custom","Outsize1":"Con Canvas Custom","Outsize2":"Con Canvas Custom","Scale":"Sobre el encaje (1 = tal cual); 0,25–4","Posx":"−1…1 = recorrido hasta que el borde de la imagen toca el del lienzo; +X mueve la imagen a la derecha (se ve la parte izquierda), +Y hacia arriba","Posy":"−1…1 = recorrido hasta que el borde de la imagen toca el del lienzo; +X mueve la imagen a la derecha (se ve la parte izquierda), +Y hacia arriba","Lock":"Limita Position a ±1: con Fill o Scale &gt; 1 nunca se ve el fondo","Rotate":"0 · 90 CW · 180 · 90 CCW (antes del Fit; p. ej. una cámara en vertical)","Flipx":"Espejo, como se ve","Flipy":"Espejo, como se ve","Bgcolorr":"Lo que queda fuera de la imagen; alfa 0 = transparente","Bgcolorg":"Lo que queda fuera de la imagen; alfa 0 = transparente","Bgcolorb":"Lo que queda fuera de la imagen; alfa 0 = transparente","Bgcolora":"Lo que queda fuera de la imagen; alfa 0 = transparente","Resetframing":"Scale 1, Position 0, Rotate 0, Flip Off","Driver":"DirectShow (webcams, USB, capturadoras UVC y cámaras virtuales de OBS) · Media Foundation · Blackmagic · AJA · Datapath · Deltacast · BlueFish444","Format":"Auto (best) = mayor resolución con fps ≥ 24 y los más cercanos al proyecto; o un formato del dispositivo abierto","Deinterlace":"Off · Even · Odd · Bob (señales entrelazadas de capturadora)","Reopen":"Cierra y abre el dispositivo (3 frames)","Extraips":"Con <code>127.0.0.1<\/code> se ven también las fuentes de este ordenador","Bandwidth":"High · Low (el menú del NDI In de esta build)","Version":"Versión del módulo","Module":"Nombre original del módulo","Docs":"Solo lectura","Author":"Firma","License":"Puedes usarlo, cambiarlo y compartirlo citando a l1vmet3s.av","Attribution":"Texto para citar","Licenseurl":"La licencia entera"},"types":{"cacheTOP":["Guarda els últims frames.","Guarda los últimos frames.","Keeps the last frames."],"constantCHOP":["Números fixos o calculats amb una expressió.","Números fijos o calculados con una expresión.","Fixed numbers, or numbers computed by an expression."],"constantTOP":["Un color pla, o una imatge buida d'un píxel que no costa res.","Un color plano, o una imagen vacía que no cuesta nada.","A flat colour, or an empty image that costs nothing."],"executeDAT":["Executa Python al començament o al final de cada frame, o en carregar.","Ejecuta Python al principio o al final de cada frame, o al cargar.","Runs Python at the start or end of each frame, or on load."],"glslTOP":["Un shader: un petit programa que s'executa per a cada píxel a la GPU.","Un shader: un pequeño programa que se ejecuta para cada píxel en la GPU.","A shader: a small program run for every pixel on the GPU."],"infoCHOP":["Dades d'un altre operador com a canals.","Datos de otro operador como canales.","Another operator's data as channels."],"ndiDAT":["Llista les fonts NDI de la xarxa.","Lista las fuentes NDI de la red.","Lists the NDI sources on the network."],"ndiinTOP":["Rep vídeo per xarxa (NDI).","Recibe vídeo por red (NDI).","Receives video over the network (NDI)."],"nullCHOP":["No fa res: és el punt net d'on llegeixen els altres.","No hace nada: es el punto limpio de donde leen los demás.","Does nothing: it's the clean point others read from."],"nullTOP":["No fa res: el punt net d'on llegeixen els altres.","No hace nada: el punto limpio de donde leen los demás.","Does nothing: the clean point others read from."],"outCHOP":["Sortida de números del mòdul.","Salida de números del módulo.","The module's number output."],"outTOP":["Sortida d'imatge del mòdul.","Salida de imagen del módulo.","The module's image output."],"parameterexecuteDAT":["Executa Python quan canvia un paràmetre del panell.","Ejecuta Python cuando cambia un parámetro del panel.","Runs Python when a panel parameter changes."],"switchTOP":["Tria una imatge. La que no es tria no es calcula.","Elige una imagen. La que no se elige no se calcula.","Picks an image. The one not picked isn't computed."],"syphonspoutinTOP":["Rep la imatge d'un altre programa (Spout).","Recibe la imagen de otro programa (Spout).","Receives another program's image (Spout)."],"tableDAT":["Una taula de files i columnes.","Una tabla de filas y columnas.","A table of rows and columns."],"textDAT":["Text: codi Python, un shader o una nota.","Texto: código Python, un shader o una nota.","Text: Python code, a shader or a note."],"textTOP":["Dibuixa text com a imatge.","Dibuja texto como imagen.","Draws text as an image."],"videodeviceinTOP":["Càmera o capturadora.","Cámara o capturadora.","Camera or capture card."]}}</script>
+</main>
+<div class="wrap"><footer><span>l1vmet3s.av · <a href="https://github.com/l1vmet3s/touchdesigner">GitHub</a></span><span class="cc"><b>CC BY 4.0</b> <span data-l="ca" lang="ca"><a href="https://creativecommons.org/licenses/by/4.0/deed.ca">Creative Commons Reconeixement 4.0</a></span><span data-l="es" lang="es"><a href="https://creativecommons.org/licenses/by/4.0/deed.es">Creative Commons Reconocimiento 4.0</a></span><span data-l="en" lang="en"><a href="https://creativecommons.org/licenses/by/4.0/deed.en">Creative Commons Attribution 4.0</a></span></span></footer></div>
+<script src="docs.js"></script>
+</body>
+</html>

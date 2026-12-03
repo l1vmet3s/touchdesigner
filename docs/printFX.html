@@ -1,0 +1,701 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>printFX · l1vmet3s.av</title>
+<meta name="description" content="Reprints the image as a risograph or screen print with up to six inks, with screens, misregistration and paper.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Redaction+35:ital,wght@0,400;0,700;1,400&family=Datatype:wdth,wght@50..100,100..900&display=swap">
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+<div class="top"><div class="wrap"><a class="brand" href="index.html">l1vmet3s<span>.av</span></a><nav><a href="index.html" aria-current="page"><span data-l="ca" lang="ca">Mòduls</span><span data-l="es" lang="es">Módulos</span><span data-l="en" lang="en">Modules</span></a><a href="news.html"><span data-l="ca" lang="ca">Novetats</span><span data-l="es" lang="es">Novedades</span><span data-l="en" lang="en">News</span></a><a href="start.html"><span data-l="ca" lang="ca">Començar</span><span data-l="es" lang="es">Empezar</span><span data-l="en" lang="en">Start</span></a><a href="concepts.html"><span data-l="ca" lang="ca">Idees</span><span data-l="es" lang="es">Ideas</span><span data-l="en" lang="en">Ideas</span></a><a href="method.html"><span data-l="ca" lang="ca">Taller</span><span data-l="es" lang="es">Taller</span><span data-l="en" lang="en">Workshop</span></a></nav>
+<div class="langs" role="group" aria-label="Idioma"><button data-lang="ca">CA</button><button data-lang="es">ES</button><button data-lang="en">EN</button></div></div></div>
+<main>
+<div class="r-fx"><header class="wrap mh"><div class="crumb"><a href="index.html"><span data-l="ca" lang="ca">Mòduls</span><span data-l="es" lang="es">Módulos</span><span data-l="en" lang="en">Modules</span></a><span>/</span><a href="index.html?fam=FX#moduls">FX</a></div>
+<h1>print<i>FX</i></h1><p class="lead"><span data-l="ca" lang="ca">Reimprimeix la imatge com una risografia o una serigrafia de fins a sis tintes, amb trama, desregistre i paper.</span><span data-l="es" lang="es">Reimprime la imagen como una risografía o una serigrafía de hasta seis tintas, con trama, desregistro y papel.</span><span data-l="en" lang="en">Reprints the image as a risograph or screen print with up to six inks, with screens, misregistration and paper.</span></p>
+<div class="facts"><span>v<b>1.1.1</b></span><span><b>179</b> <span data-l="ca" lang="ca">controls</span><span data-l="es" lang="es">controles</span><span data-l="en" lang="en">controls</span></span><span><b>45</b> <span data-l="ca" lang="ca">operadors</span><span data-l="es" lang="es">operadores</span><span data-l="en" lang="en">operators</span></span><span><b>634</b> <span data-l="ca" lang="ca">línies de codi</span><span data-l="es" lang="es">líneas de código</span><span data-l="en" lang="en">lines of code</span></span><span><b>61</b> KB</span></div><div class="getbar"><a class="btn primary" href="../tox/FX/printFX.tox" download><span data-l="ca" lang="ca">Baixa</span><span data-l="es" lang="es">Descargar</span><span data-l="en" lang="en">Download</span> printFX.tox</a><a class="btn" href="news.html#city3D-1.1.1"><span data-l="ca" lang="ca">Què hi ha de nou</span><span data-l="es" lang="es">Qué hay de nuevo</span><span data-l="en" lang="en">What's new</span></a></div></header>
+<div class="wrap mbody"><aside class="rail"><ol><li><a href="#look"><span data-l="ca" lang="ca">Mirar</span><span data-l="es" lang="es">Mirar</span><span data-l="en" lang="en">Look</span></a></li><li><a href="#use"><span data-l="ca" lang="ca">Usar</span><span data-l="es" lang="es">Usar</span><span data-l="en" lang="en">Use</span></a></li><li><a href="#pars"><span data-l="ca" lang="ca">Paràmetres</span><span data-l="es" lang="es">Parámetros</span><span data-l="en" lang="en">Parameters</span></a></li><li><a href="#understand"><span data-l="ca" lang="ca">Entendre</span><span data-l="es" lang="es">Entender</span><span data-l="en" lang="en">Understand</span></a></li><li><a href="#inside"><span data-l="ca" lang="ca">Per dins</span><span data-l="es" lang="es">Por dentro</span><span data-l="en" lang="en">Inside</span></a></li><li><a href="#workshop"><span data-l="ca" lang="ca">Taller</span><span data-l="es" lang="es">Taller</span><span data-l="en" lang="en">Workshop</span></a></li></ol></aside><div>
+<section id="look" aria-label="Look">
+<div class="mimg"><img src="img/printFX.webp" width="1120" height="630" alt="printFX"></div>
+<div class="ports"><ul><li><b>in1</b><span class="fm">TOP</span></li><li><b>in2</b><span class="fm">CHOP</span><em>audio</em></li></ul><div class="bx">printFX</div><ul class="o"><li><b>out1</b><span class="fm">TOP</span><em>print</em></li></ul></div></section>
+<section id="use"><div class="sec-head"><h2><span data-l="ca" lang="ca">Usar</span><span data-l="es" lang="es">Usar</span><span data-l="en" lang="en">Use</span></h2></div><div class="stackv">
+<div class="try"><b><span data-l="ca" lang="ca">Prova això</span><span data-l="es" lang="es">Prueba esto</span><span data-l="en" lang="en">Try this</span></b><p><span data-l="ca" lang="ca">Mou <code>Pass</code> de 0 a 1: les tintes entren una a una, com passades d&#x27;impremta.</span><span data-l="es" lang="es">Mueve <code>Pass</code> de 0 a 1: las tintas entran una a una, como pasadas de imprenta.</span><span data-l="en" lang="en">Move <code>Pass</code> from 0 to 1: the inks come in one by one, like passes through a press.</span></p></div>
+<p class="esn"><span data-l="ca" lang="ca">Aquesta part és en castellà.</span><span data-l="es" lang="es"></span><span data-l="en" lang="en">This part is in Spanish.</span></p>
+<div class="md" lang="es"><ol><li>Arrastrar <code>tox/FX/printFX.tox</code> y cablear la imagen a <code>in1</code>; la salida mantiene resolución y alpha.</li><li><b>Load Look</b> para empezar, o Print Mode Inks + nº de tintas y en Inks color (o Swatch), Source y Range de cada una. Mode Opaque para que tape; Screen para la trama de cada tinta.</li><li><b>Screen Cell</b> (&gt; 0) activa las tramas; Screen Type la de las tintas en Global.</li><li><b>Defects</b> para el carácter de impresora; <b>Load Paper</b> para el soporte.</li><li><b>Pass</b> a un fader del controlador para &quot;imprimir&quot; la imagen tinta a tinta.</li><li><b>Looks propios</b>: escribir un nombre en Looks → Save Look; salen en Load Look con ★. Open Folder para copiarlos a otro ordenador (la carpeta por defecto es <code>Documentos\printFX_looks</code>).</li><li>A tempo: Reroll Print Every (o on Audio Hit). Audio: un CHOP de nivel o audio en bruto en <code>in2</code>, Enable y los Level → X.</li></ol></div>
+<h3><span data-l="ca" lang="ca">Va bé amb</span><span data-l="es" lang="es">Va bien con</span><span data-l="en" lang="en">Goes well with</span></h3><div class="mate"><a class="r-fx" href="analogFX.html">analogFX</a><a class="r-ctrl" href="audioCTRL.html">audioCTRL</a><a class="r-ctrl" href="midiCTRL.html">midiCTRL</a><a class="r-src" href="gradientGEN.html">gradientGEN</a><a class="r-src" href="clipjumpGEN.html">clipjumpGEN</a><a class="r-fx" href="bwFX.html">bwFX</a></div>
+</div></section>
+<section id="pars"><div class="sec-head"><h2><span data-l="ca" lang="ca">Paràmetres</span><span data-l="es" lang="es">Parámetros</span><span data-l="en" lang="en">Parameters</span></h2></div><p class="hint" style="margin-bottom:16px"><span data-l="ca" lang="ca">El panell real del mòdul amb els seus valors per defecte. Prem una fila per saber què fa; les notes són en castellà.</span><span data-l="es" lang="es">El panel real del módulo con sus valores por defecto. Pulsa una fila para saber qué hace.</span><span data-l="en" lang="en">The module's real panel with its default values. Press a row to see what it does; notes are in Spanish.</span></p><div class="pp" id="panel"></div></section>
+<section id="understand"><div class="sec-head"><h2><span data-l="ca" lang="ca">Entendre</span><span data-l="es" lang="es">Entender</span><span data-l="en" lang="en">Understand</span></h2></div><div class="stackv"><p class="big"><span data-l="ca" lang="ca">Cada tinta treu la seva planxa d&#x27;una part de la imatge (foscos, un to, un color), la converteix en trama i s&#x27;imprimeix una mica moguda sobre l&#x27;anterior.</span><span data-l="es" lang="es">Cada tinta saca su plancha de una parte de la imagen (oscuros, un tono, un color), la convierte en trama y se imprime un poco movida sobre la anterior.</span><span data-l="en" lang="en">Each ink takes its plate from one part of the image (darks, a hue, a colour), turns it into a screen and prints slightly shifted over the previous one.</span></p>
+<p class="esn"><span data-l="ca" lang="ca">Aquesta part és en castellà.</span><span data-l="es" lang="es"></span><span data-l="en" lang="en">This part is in Spanish.</span></p><div class="cards" lang="es"><div class="card"><h3>Con más detalle</h3><p>Un solo shader de una pasada; los datos de las tintas viajan en una textura diminuta que solo se reescribe al tocar una tinta (la mitad de CPU que la impresión de analogFX 1.1). Tintas reales de riso para elegir, papeles, looks de fábrica (riso, CMYK, póster, periódico, neón) y looks propios que se guardan y se cargan desde un menú mapeable al controlador.</p></div><div class="card"><h3>La idea</h3><p>La impresión de analogFX convertida en un módulo propio y más completo, con los looks del autor guardados para cualquier proyecto.</p></div></div>
+<h3><span data-l="ca" lang="ca">Les idees que hi ha a sota</span><span data-l="es" lang="es">Las ideas que hay debajo</span><span data-l="en" lang="en">The ideas underneath</span></h3><div class="mate"><a href="concepts.html#rellotge"><span data-l="ca" lang="ca">Un sol rellotge</span><span data-l="es" lang="es">Un solo reloj</span><span data-l="en" lang="en">One clock</span></a><a href="concepts.html#modular"><span data-l="ca" lang="ca">El so mou un control</span><span data-l="es" lang="es">El sonido mueve un control</span><span data-l="en" lang="en">Sound moves a control</span></a><a href="concepts.html#textures"><span data-l="ca" lang="ca">Imatges com a dades</span><span data-l="es" lang="es">Imágenes como datos</span><span data-l="en" lang="en">Images as data</span></a><a href="concepts.html#atzar"><span data-l="ca" lang="ca">Atzar repetible</span><span data-l="es" lang="es">Azar repetible</span><span data-l="en" lang="en">Repeatable randomness</span></a></div>
+</div></section>
+<section id="inside"><div class="sec-head"><h2><span data-l="ca" lang="ca">Per dins</span><span data-l="es" lang="es">Por dentro</span><span data-l="en" lang="en">Inside</span></h2></div><div class="netbar" id="netbar"></div><div class="inside"><div class="net" id="net"></div><aside class="info" id="netinfo" aria-live="polite"></aside></div>
+<div style="margin-top:24px"><p class="esn"><span data-l="ca" lang="ca">Aquesta part és en castellà.</span><span data-l="es" lang="es"></span><span data-l="en" lang="en">This part is in Spanish.</span></p>
+<details class="fold "><summary>El recorrido de la señal <small>esquema en texto</small></summary><div class="in md"><pre class="code">in1 ─┬→ soft_down (¼ res, mipmap, 16f) → soft_blur → soft_sw (Switch: none_1px sin Softness ni Bleed) ─┐
+     │   noise_tex (GLSL 256², un valor al azar por texel y canal; se cocina una vez) ──────────────────┤
+     │   ink_table (Table DAT, una fila por tinta) → ink_chop (DAT to CHOP) → ink_tex (CHOP to TOP 6 × 4, 32f)┤
+     └─────────────────────────────────────────────────────────────────────────── print (GLSL Multi, 1 pasada)
+print → null_fx → cross1 (Dry/Wet) → switch1 (Bypass) → out1
+
+param_exec (Parameter Execute: Resync, Save / Open / Refresh Looks; Look, Paper, Swatch y pars de las tintas → util)
+exec_start (Execute: onStart / onCreate → relee los looks propios)
+beat_rate → beat_speed ┐
+beat_lib (libclock) ───┴→ beat_src (Switch por Sync) → null_beats
+in2 → audio_select → audio_mono → audio_lowpass / audio_band → audio_rms → audio_gain → null_audio
+audio_level (util.gated) → audio_lag → null_level · hit_sub → hit_logic → null_hit (Cook Always) → exec_hit → hit
+util · libclock</pre>
+<p>Entradas del shader <code>print</code>: 0 = imagen, 1 = suave (¼ res), 2 = ruido 256², 3 = datos de las tintas.</p>
+<p><b>Datos de las tintas</b> (<code>ink_tex</code>, una columna por tinta, 4 filas de RGBA):</p>
+<div class="table-wrap"><table><thead><tr><th>Fila</th><th>R</th><th>G</th><th>B</th><th>A</th></tr></thead><tbody><tr><td>0</td><td>color r</td><td>color g</td><td>color b</td><td>densidad</td></tr><tr><td>1</td><td>fuente (índice)</td><td>modo (0 multiply, 1 opaque, 2 add)</td><td>trama (−1 maciza, 0 dots, 1 lines, 2 cross, 3 grain)</td><td>ángulo (rad)</td></tr><tr><td>2</td><td>Range Low</td><td>Range High</td><td>tamaño de la trama (×)</td><td>—</td></tr><tr><td>3</td><td>key r</td><td>key g</td><td>key b</td><td>—</td></tr></tbody></table></div></div></details>
+<details class="fold "><summary>Operador a operador <small>configuración clave</small></summary><div class="in md"><div class="table-wrap"><table><thead><tr><th>Operador</th><th>Configuración clave</th></tr></thead><tbody><tr><td><code>soft_down</code> / <code>soft_blur</code></td><td>Resolution TOP quarter (mipmap, 16f) → Blur gaussiano de Softness Size; los usan Source Softness y Ink Bleed</td></tr><tr><td><code>soft_sw</code></td><td>Switch a <code>none_1px</code> (Constant 1 × 1 transparente) sin Softness ni Bleed: la cadena no cocina</td></tr><tr><td><code>noise_tex</code></td><td>GLSL 256 × 256 rgba8, sin entradas: cocina una vez</td></tr><tr><td><code>ink_table</code> → <code>ink_chop</code> → <code>ink_tex</code></td><td>Table DAT (cabecera + 6 filas, 16 columnas) → DAT to CHOP <code>chanpercol</code>, <code>firstrow = names</code> → CHOP to TOP <code>dataformat = rgba</code>, rgba32float (6 × 4). Lo escribe <code>util.write_inks</code> <b>solo cuando cambia un par de las tintas</b></td></tr><tr><td><code>print</code></td><td><b>GLSL Multi</b> (4 entradas), Extend de las entradas = <b>Hold</b>; uniforms <code>uPrint</code> (modo, nº de tintas, dureza, celda), <code>uSrc</code> (Softness), <code>uMis</code> (fuera de registro, semilla, rugosidad), <code>uEdge</code> (escala, erosión, bleed, poros), <code>uPaper</code> / <code>uPaper2</code>, <code>uScr</code> (trama global), <code>uDef</code>–<code>uDef4</code> (defectos, Pass), <code>uTone</code>, <code>uFadeCol</code>, <code>uTint</code></td></tr><tr><td><code>param_exec</code></td><td>Parameter Execute sobre <code>..</code>, <code>pars = Resync Savelook Openlooks Refreshlooks Look Paperpick Printmode Inkcount Ink* Halftone Screentype</code>, On Pulse y On Value Change → <code>util.params_changed</code>. <b><code>cook(force=True)</code> al construirlo</b> (ver §7)</td></tr><tr><td><code>exec_start</code></td><td>Execute DAT onStart / onCreate → <code>util.refresh_menu</code> (la lista de looks propios de la carpeta)</td></tr><tr><td><code>beat_*</code> / <code>null_beats</code></td><td>Speed CHOP del tempo o reloj común (<code>libclock.held</code>) según Sync</td></tr><tr><td><code>audio_*</code> / <code>null_hit</code> / <code>exec_hit</code></td><td>Como en el resto de módulos: Raw → mono → paso bajo 120 Hz (o Full) → RMS → gain; nivel con Gate y Smooth; golpe = nivel − Hit Level → Logic → CHOP Execute (mín. 0,12 s)</td></tr></tbody></table></div></div></details>
+</div>
+</section>
+<section id="workshop"><div class="sec-head"><h2><span data-l="ca" lang="ca">Taller</span><span data-l="es" lang="es">Taller</span><span data-l="en" lang="en">Workshop</span></h2></div><div class="stackv">
+<h3><span data-l="ca" lang="ca">El codi</span><span data-l="es" lang="es">El código</span><span data-l="en" lang="en">The code</span></h3><div><details class="fold src" id="src-util"><summary><code>util</code> <small>python · 322 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python"># util: tempo, Reroll del fuera de registro, audio, datos de las tintas, swatches y looks.
+# Python en expresiones de uniforms (unas pocas funciones por frame) y al cambiar un par de las tintas.
+import json
+import os
+import re
+
+NINK = 6
+SRC = [&#x27;dark&#x27;, &#x27;mid&#x27;, &#x27;light&#x27;, &#x27;red&#x27;, &#x27;green&#x27;, &#x27;blue&#x27;, &#x27;cyan&#x27;, &#x27;magenta&#x27;, &#x27;yellow&#x27;, &#x27;reds&#x27;, &#x27;yellows&#x27;, &#x27;greens&#x27;, &#x27;cyans&#x27;, &#x27;blues&#x27;, &#x27;magentas&#x27;, &#x27;key&#x27;]
+SCREENS = [&#x27;dots&#x27;, &#x27;lines&#x27;, &#x27;cross&#x27;, &#x27;grain&#x27;]
+MODES = [&#x27;multiply&#x27;, &#x27;opaque&#x27;, &#x27;add&#x27;]
+HEX = {
+	&#x27;black&#x27;: &#x27;#000000&#x27;, &#x27;burgundy&#x27;: &#x27;#914E72&#x27;, &#x27;blue&#x27;: &#x27;#0078BF&#x27;, &#x27;green&#x27;: &#x27;#00A95C&#x27;, &#x27;medium_blue&#x27;: &#x27;#3255A4&#x27;,
+	&#x27;bright_red&#x27;: &#x27;#F15060&#x27;, &#x27;federal_blue&#x27;: &#x27;#3D5588&#x27;, &#x27;purple&#x27;: &#x27;#765BA7&#x27;, &#x27;teal&#x27;: &#x27;#00838A&#x27;,
+	&#x27;hunter_green&#x27;: &#x27;#407060&#x27;, &#x27;red&#x27;: &#x27;#FF665E&#x27;, &#x27;brown&#x27;: &#x27;#925F52&#x27;, &#x27;yellow&#x27;: &#x27;#FFE800&#x27;, &#x27;sunflower&#x27;: &#x27;#FFB511&#x27;,
+	&#x27;orange&#x27;: &#x27;#FF6C2F&#x27;, &#x27;fluorescent_pink&#x27;: &#x27;#FF48B0&#x27;, &#x27;light_gray&#x27;: &#x27;#88898A&#x27;, &#x27;mint&#x27;: &#x27;#82D8D5&#x27;,
+	&#x27;cornflower&#x27;: &#x27;#62A8E5&#x27;, &#x27;cyan&#x27;: &#x27;#00AEEF&#x27;, &#x27;magenta&#x27;: &#x27;#EC008C&#x27;,
+}
+PAPERS = {&#x27;plain&#x27;: (&#x27;#F6F4EE&#x27;, 0.15, 1.0), &#x27;cream&#x27;: (&#x27;#F4EFE3&#x27;, 0.3, 1.0), &#x27;recycled&#x27;: (&#x27;#E9E3D3&#x27;, 0.55, 1.0),
+		  &#x27;kraft&#x27;: (&#x27;#B9946A&#x27;, 0.5, 1.0), &#x27;newsprint&#x27;: (&#x27;#D9D4C3&#x27;, 0.6, 1.0), &#x27;black&#x27;: (&#x27;#0B0B0B&#x27;, 0.0, 1.0),
+		  &#x27;transparent&#x27;: (&#x27;#F6F4EE&#x27;, 0.0, 0.0)}
+LOOK_LABELS = [(&#x27;riso2&#x27;, &#x27;Riso: Pink + Blue&#x27;), (&#x27;riso3&#x27;, &#x27;Riso: 3 inks&#x27;), (&#x27;cmyk&#x27;, &#x27;CMYK offset&#x27;),
+			   (&#x27;poster&#x27;, &#x27;Screen-print poster&#x27;), (&#x27;newspaper&#x27;, &#x27;Newspaper&#x27;), (&#x27;neon&#x27;, &#x27;Neon on black (add)&#x27;)]
+# páginas cuyo contenido define un look propio (sin Pass, swatches ni menús de carga)
+LOOK_PAGES = (&#x27;Print&#x27;, &#x27;Inks&#x27;, &#x27;Screen&#x27;, &#x27;Defects&#x27;, &#x27;Paper&#x27;, &#x27;Tone&#x27;)
+LOOK_SKIP = (&#x27;Look&#x27;, &#x27;Pass&#x27;, &#x27;Passslip&#x27;, &#x27;Paperpick&#x27;)
+# looks: nº de tintas, tintas (swatch, fuente, densidad, modo, trama, ángulo, rango), ajustes globales y defectos
+LOOKS = {
+	&#x27;riso2&#x27;: dict(count=2, paper=&#x27;#F4EFE3&#x27;, halftone=1.3, screentype=&#x27;grain&#x27;, hard=1.5, erosion=0.4, texture=0.3, misreg=4.0, band=0.2, specks=0.15,
+				  inks=[(&#x27;fluorescent_pink&#x27;, &#x27;mid&#x27;, 0.9, &#x27;multiply&#x27;, &#x27;global&#x27;, None, (0.0, 1.0)),
+						(&#x27;blue&#x27;, &#x27;dark&#x27;, 1.0, &#x27;multiply&#x27;, &#x27;global&#x27;, None, (0.0, 1.0))]),
+	&#x27;riso3&#x27;: dict(count=3, paper=&#x27;#F4EFE3&#x27;, halftone=1.3, screentype=&#x27;grain&#x27;, hard=1.5, erosion=0.4, texture=0.3, misreg=4.0, band=0.2, specks=0.15,
+				  inks=[(&#x27;teal&#x27;, &#x27;dark&#x27;, 1.0, &#x27;multiply&#x27;, &#x27;global&#x27;, None, (0.0, 0.55)),
+						(&#x27;fluorescent_pink&#x27;, &#x27;mid&#x27;, 0.9, &#x27;multiply&#x27;, &#x27;global&#x27;, None, (0.0, 1.0)),
+						(&#x27;sunflower&#x27;, &#x27;yellows&#x27;, 0.9, &#x27;multiply&#x27;, &#x27;global&#x27;, None, (0.0, 1.0))]),
+	&#x27;cmyk&#x27;: dict(count=4, paper=&#x27;#F7F5EE&#x27;, halftone=6.0, screentype=&#x27;dots&#x27;, hard=1.2, erosion=0.1, texture=0.1, misreg=2.0,
+				 inks=[(&#x27;black&#x27;, &#x27;dark&#x27;, 0.55, &#x27;multiply&#x27;, &#x27;global&#x27;, 45.0, (0.0, 0.5)),
+					   (&#x27;cyan&#x27;, &#x27;cyan&#x27;, 0.9, &#x27;multiply&#x27;, &#x27;global&#x27;, 15.0, (0.0, 1.0)),
+					   (&#x27;magenta&#x27;, &#x27;magenta&#x27;, 0.9, &#x27;multiply&#x27;, &#x27;global&#x27;, 75.0, (0.0, 1.0)),
+					   (&#x27;yellow&#x27;, &#x27;yellow&#x27;, 0.9, &#x27;multiply&#x27;, &#x27;global&#x27;, 0.0, (0.0, 1.0))]),
+	&#x27;poster&#x27;: dict(count=3, paper=&#x27;#F2E8D5&#x27;, halftone=0.0, screentype=&#x27;dots&#x27;, hard=3.0, erosion=0.3, texture=0.3, misreg=5.0, band=0.12, specks=0.1,
+				   inks=[(&#x27;black&#x27;, &#x27;dark&#x27;, 1.0, &#x27;opaque&#x27;, &#x27;none&#x27;, None, (0.0, 0.3)),
+						 (&#x27;orange&#x27;, &#x27;mid&#x27;, 1.0, &#x27;opaque&#x27;, &#x27;none&#x27;, None, (0.2, 0.75)),
+						 (&#x27;teal&#x27;, &#x27;light&#x27;, 1.0, &#x27;opaque&#x27;, &#x27;none&#x27;, None, (0.4, 1.0))]),
+	&#x27;newspaper&#x27;: dict(count=2, paper=&#x27;#D9D4C3&#x27;, halftone=4.5, screentype=&#x27;dots&#x27;, hard=1.3, erosion=0.2, texture=0.2, misreg=1.5,
+					  inks=[(&#x27;black&#x27;, &#x27;dark&#x27;, 1.0, &#x27;multiply&#x27;, &#x27;global&#x27;, 45.0, (0.0, 0.85)),
+							(&#x27;light_gray&#x27;, &#x27;mid&#x27;, 0.8, &#x27;multiply&#x27;, &#x27;global&#x27;, 15.0, (0.0, 1.0))]),
+	&#x27;neon&#x27;: dict(count=3, paper=&#x27;#000000&#x27;, halftone=0.0, screentype=&#x27;dots&#x27;, hard=1.0, erosion=0.1, texture=0.0, misreg=3.0,
+				 inks=[(&#x27;fluorescent_pink&#x27;, &#x27;reds&#x27;, 1.0, &#x27;add&#x27;, &#x27;global&#x27;, None, (0.0, 1.0)),
+					   (&#x27;cyan&#x27;, &#x27;blues&#x27;, 1.0, &#x27;add&#x27;, &#x27;global&#x27;, None, (0.0, 1.0)),
+					   (&#x27;yellow&#x27;, &#x27;greens&#x27;, 1.0, &#x27;add&#x27;, &#x27;global&#x27;, None, (0.0, 1.0))]),
+}
+
+
+def rgb01(h):
+	h = h.lstrip(&#x27;#&#x27;)
+	return [int(h[i:i + 2], 16) / 255.0 for i in (0, 2, 4)]
+
+
+def tempo(comp):
+	p = comp.par
+	mode = p.Sync.eval()
+	if mode == &#x27;manual&#x27;:
+		return max(p.Bpm.eval(), 1.0)
+	if mode == &#x27;free&#x27;:
+		return 60.0
+	t = op(&#x27;/local/time&#x27;)
+	try:
+		return float(t.par.tempo.eval())
+	except Exception:
+		return 120.0
+
+
+def rate(comp):
+	return tempo(comp) / 60.0
+
+
+def beats(comp):
+	n = comp.op(&#x27;null_beats&#x27;)
+	return float(n[0].eval()) if n is not None and n.numChans else 0.0
+
+
+def resync(comp):
+	lc = comp.op(&#x27;libclock&#x27;)
+	if comp.par.Sync.eval() == &#x27;timeline&#x27; and lc is not None:
+		lc.module.resync()
+	else:
+		comp.op(&#x27;beat_speed&#x27;).par.resetpulse.pulse()
+
+
+def am(comp):
+	return comp.op(&#x27;audiomod&#x27;).module
+
+
+def val(comp, name):
+	&quot;&quot;&quot;El par tal cual, o su Modulate (lo resuelve audiomod).&quot;&quot;&quot;
+	return am(comp).val(comp, name)
+
+
+def hits(comp):
+	return am(comp).hit_count(comp) if comp.par.Audio.eval() else 0
+
+
+# ---- Reroll del fuera de registro ----
+def mis_seed(comp):
+	p = comp.par
+	s = int(p.Misseed.eval())
+	ev = float(p.Misevery.eval())
+	if ev &gt; 0:
+		s += int(beats(comp) // ev) * 7
+	if p.Misonhit.eval():
+		s += hits(comp) * 13
+	return s % 65536
+
+
+# ---- datos de las tintas (ink_table → ink_chop → ink_tex) ----
+def ink_rows(comp):
+	&quot;&quot;&quot;Una fila por tinta: r g b dens | src mode screen angle(rad) | lo hi size · | keyr keyg keyb ·&quot;&quot;&quot;
+	p = comp.par
+	gt = SCREENS.index(p.Screentype.eval())
+	rows = []
+	for i in range(1, NINK + 1):
+		g = lambda s: getattr(p, &#x27;Ink%d%s&#x27; % (i, s))
+		scr = g(&#x27;screen&#x27;).eval()
+		si = gt if scr == &#x27;global&#x27; else (-1 if scr == &#x27;none&#x27; else SCREENS.index(scr))
+		rows.append([g(&#x27;r&#x27;).eval(), g(&#x27;g&#x27;).eval(), g(&#x27;b&#x27;).eval(), g(&#x27;dens&#x27;).eval(),
+					 SRC.index(g(&#x27;src&#x27;).eval()), MODES.index(g(&#x27;mode&#x27;).eval()), si, g(&#x27;angle&#x27;).eval() * 0.017453292519943295,
+					 g(&#x27;range1&#x27;).eval(), g(&#x27;range2&#x27;).eval(), g(&#x27;size&#x27;).eval(), 0.0,
+					 g(&#x27;keyr&#x27;).eval(), g(&#x27;keyg&#x27;).eval(), g(&#x27;keyb&#x27;).eval(), 0.0])
+	return rows
+
+
+def write_inks(comp):
+	t = comp.op(&#x27;ink_table&#x27;)
+	if t is None:
+		return
+	rows = ink_rows(comp)
+	if t.numRows != NINK + 1:
+		t.clear()
+		t.appendRow([&#x27;r&#x27;, &#x27;g&#x27;, &#x27;b&#x27;, &#x27;dens&#x27;, &#x27;src&#x27;, &#x27;mode&#x27;, &#x27;screen&#x27;, &#x27;angle&#x27;, &#x27;lo&#x27;, &#x27;hi&#x27;, &#x27;size&#x27;, &#x27;x1&#x27;, &#x27;keyr&#x27;, &#x27;keyg&#x27;, &#x27;keyb&#x27;, &#x27;x2&#x27;])
+		for _ in range(NINK):
+			t.appendRow([0] * 16)
+	for i, r in enumerate(rows):
+		t.replaceRow(i + 1, [str(round(v, 6)) for v in r])
+
+
+def apply_swatch(comp, i, name):
+	if name == &#x27;pick&#x27; or name not in HEX:
+		return
+	for s, v in zip(&#x27;rgb&#x27;, rgb01(HEX[name])):
+		getattr(comp.par, &#x27;Ink%d%s&#x27; % (i, s)).val = v
+	getattr(comp.par, &#x27;Ink%dswatch&#x27; % i).val = &#x27;pick&#x27;
+
+
+def pass_eff(comp):
+	&quot;&quot;&quot;Pass (o su Modulate), recortado a 0..1.&quot;&quot;&quot;
+	return min(max(val(comp, &#x27;Pass&#x27;), 0.0), 1.0)
+
+
+def drift_t(comp):
+	&quot;&quot;&quot;Tiempo del Registration Drift en beats × velocidad (0 con Drift = 0: sin dependencia del reloj).&quot;&quot;&quot;
+	p = comp.par
+	if val(comp, &#x27;Drift&#x27;) &lt;= 0.0:
+		return 0.0
+	return (beats(comp) * val(comp, &#x27;Driftspeed&#x27;)) % 1000.0
+
+
+def apply_paper(comp, name):
+	if name not in PAPERS:
+		return
+	h, tex, alpha = PAPERS[name]
+	for s, v in zip(&#x27;rgb&#x27;, rgb01(h)):
+		getattr(comp.par, &#x27;Paper&#x27; + s).val = v
+	comp.par.Papertexture.val = tex
+	comp.par.Paperalpha.val = alpha
+	comp.par.Paperpick.val = &#x27;pick&#x27;
+
+
+def apply_look(comp, name):
+	L = LOOKS.get(name)
+	if L is None:
+		return
+	p = comp.par
+	p.Printmode.val = &#x27;inks&#x27;
+	p.Inkcount.val = str(L[&#x27;count&#x27;])
+	p.Halftone.val = L[&#x27;halftone&#x27;]
+	p.Screentype.val = L[&#x27;screentype&#x27;]
+	p.Inkhard.val = L[&#x27;hard&#x27;]
+	p.Erosion.val = L[&#x27;erosion&#x27;]
+	p.Inktexture.val = L[&#x27;texture&#x27;]
+	p.Misreg.val = L[&#x27;misreg&#x27;]
+	for s, v in zip(&#x27;rgb&#x27;, rgb01(L[&#x27;paper&#x27;])):
+		getattr(p, &#x27;Paper&#x27; + s).val = v
+	p.Paperalpha.val = 1.0
+	p.Papertexture.val = 0.0 if L[&#x27;paper&#x27;] == &#x27;#000000&#x27; else 0.3
+	p.Banding.val = L.get(&#x27;band&#x27;, 0.0)
+	p.Specks.val = L.get(&#x27;specks&#x27;, 0.0)
+	p.Ghost.val = L.get(&#x27;ghost&#x27;, 0.0)
+	p.Strayink.val = L.get(&#x27;stray&#x27;, 0.0)
+	angs = [15.0, 75.0, 0.0, 45.0, 30.0, 60.0]
+	for i, (sw, src, dens, mode, scr, ang, rg) in enumerate(L[&#x27;inks&#x27;], 1):
+		for s, v in zip(&#x27;rgb&#x27;, rgb01(HEX[sw])):
+			getattr(p, &#x27;Ink%d%s&#x27; % (i, s)).val = v
+		getattr(p, &#x27;Ink%dsrc&#x27; % i).val = src
+		getattr(p, &#x27;Ink%ddens&#x27; % i).val = dens
+		getattr(p, &#x27;Ink%dmode&#x27; % i).val = mode
+		getattr(p, &#x27;Ink%dscreen&#x27; % i).val = scr
+		getattr(p, &#x27;Ink%dangle&#x27; % i).val = angs[i - 1] if ang is None else ang
+		getattr(p, &#x27;Ink%dsize&#x27; % i).val = 1.0
+		getattr(p, &#x27;Ink%drange1&#x27; % i).val = rg[0]
+		getattr(p, &#x27;Ink%drange2&#x27; % i).val = rg[1]
+	p.Look.val = &#x27;pick&#x27;
+
+
+# ---- looks propios (.json en una carpeta, fuera del proyecto) ----
+def looks_dir(comp):
+	d = comp.par.Looksfolder.eval().strip()
+	return d if d else os.path.join(os.path.expanduser(&#x27;~&#x27;), &#x27;Documents&#x27;, &#x27;printFX_looks&#x27;)
+
+
+def user_looks(comp):
+	d = looks_dir(comp)
+	if not os.path.isdir(d):
+		return []
+	return sorted(os.path.splitext(f)[0] for f in os.listdir(d) if f.lower().endswith(&#x27;.json&#x27;))
+
+
+def refresh_menu(comp):
+	&quot;&quot;&quot;Look = los de fábrica y, detrás, los .json de la carpeta (token u_&lt;nombre&gt;).&quot;&quot;&quot;
+	p = comp.par.Look
+	cur = p.eval()
+	us = user_looks(comp)
+	names = [&#x27;pick&#x27;] + [n for n, _ in LOOK_LABELS] + [&#x27;u_&#x27; + s for s in us]
+	labels = [&#x27;Load Look…&#x27;] + [l for _, l in LOOK_LABELS] + [&#x27;★ &#x27; + s for s in us]
+	p.menuNames, p.menuLabels = names, labels
+	p.val = cur if cur in names else &#x27;pick&#x27;
+	return len(us)
+
+
+def look_pars(comp):
+	out = []
+	for pg in comp.customPages:
+		if pg.name in LOOK_PAGES:
+			for q in pg.pars:
+				if q.readOnly or q.style in (&#x27;Pulse&#x27;, &#x27;Momentary&#x27;) or q.name in LOOK_SKIP or q.name.endswith(&#x27;swatch&#x27;):
+					continue
+				out.append(q)
+	return out
+
+
+def save_look(comp):
+	name = &#x27;&#x27;.join(ch for ch in comp.par.Lookname.eval() if ch.isalnum() or ch in &#x27; -_&#x27;).strip()
+	if not name:
+		comp.par.Lookinfo.val = &#x27;Type a Look Name first&#x27;
+		return
+	d = looks_dir(comp)
+	try:
+		os.makedirs(d, exist_ok=True)
+		path = os.path.join(d, name + &#x27;.json&#x27;)
+		existed = os.path.exists(path)
+		data = {&#x27;module&#x27;: &#x27;printFX&#x27;, &#x27;version&#x27;: 1, &#x27;name&#x27;: name,
+				&#x27;pars&#x27;: {q.name: q.eval() for q in look_pars(comp) if q.mode == ParMode.CONSTANT}}
+		with open(path, &#x27;w&#x27;, encoding=&#x27;utf-8&#x27;) as f:
+			json.dump(data, f, indent=1, ensure_ascii=False)
+	except Exception as e:
+		comp.par.Lookinfo.val = &#x27;Save error: %s&#x27; % e
+		return
+	n = refresh_menu(comp)
+	comp.par.Lookinfo.val = &#x27;%s %s (%d own looks)&#x27; % (&#x27;Overwrote&#x27; if existed else &#x27;Saved&#x27;, name, n)
+
+
+def load_user_look(comp, stem):
+	path = os.path.join(looks_dir(comp), stem + &#x27;.json&#x27;)
+	try:
+		with open(path, &#x27;r&#x27;, encoding=&#x27;utf-8&#x27;) as f:
+			data = json.load(f)
+	except Exception as e:
+		comp.par.Lookinfo.val = &#x27;Load error: %s&#x27; % e
+		return
+	n = skipped = 0
+	for k, v in data.get(&#x27;pars&#x27;, {}).items():
+		q = getattr(comp.par, k, None)
+		if q is None or q.readOnly or k in LOOK_SKIP:
+			skipped += 1
+			continue
+		try:
+			if q.isMenu and str(v) not in q.menuNames:
+				skipped += 1
+				continue
+			q.val = v
+			n += 1
+		except Exception:
+			skipped += 1
+	comp.par.Look.val = &#x27;pick&#x27;
+	comp.par.Lookinfo.val = &#x27;Loaded %s (%d values%s)&#x27; % (stem, n, (&#x27;, %d skipped&#x27; % skipped) if skipped else &#x27;&#x27;)
+
+
+def open_looks(comp):
+	d = looks_dir(comp)
+	try:
+		os.makedirs(d, exist_ok=True)
+		os.startfile(d)
+	except Exception as e:
+		comp.par.Lookinfo.val = &#x27;Cannot open the folder: %s&#x27; % e
+
+
+def params_changed(comp, par):
+	&quot;&quot;&quot;Desde el Parameter Execute: Look y Swatch se aplican; cualquier par de las tintas reescribe la tabla.&quot;&quot;&quot;
+	n = par.name
+	v = par.eval()
+	if n == &#x27;Look&#x27;:
+		if v.startswith(&#x27;u_&#x27;):
+			load_user_look(comp, v[2:])
+		else:
+			apply_look(comp, v)
+	elif n == &#x27;Paperpick&#x27;:
+		apply_paper(comp, v)
+	else:
+		m = re.match(r&#x27;^Ink(\d)swatch$&#x27;, n)
+		if m:
+			apply_swatch(comp, int(m.group(1)), v)
+	write_inks(comp)
+</pre></details><details class="fold src" id="src-exec_start"><summary><code>exec_start</code> <small>python · 29 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python">def onStart():
+	op(&#x27;util&#x27;).module.refresh_menu(parent())
+	return
+
+def onCreate():
+	op(&#x27;util&#x27;).module.refresh_menu(parent())
+	return
+
+def onExit():
+	return
+
+def onFrameStart(frame):
+	return
+
+def onFrameEnd(frame):
+	return
+
+def onPlayStateChange(state):
+	return
+
+def onDeviceChange():
+	return
+
+def onProjectPreSave():
+	return
+
+def onProjectPostSave():
+	return
+</pre></details><details class="fold src" id="src-param_exec"><summary><code>param_exec</code> <small>python · 32 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python">def onValueChange(par, prev):
+	op(&#x27;util&#x27;).module.params_changed(parent(), par)
+	return
+
+def onValuesChanged(changes):
+	return
+
+def onPulse(par):
+	u = op(&#x27;util&#x27;).module
+	if par.name == &#x27;Resync&#x27;:
+		u.resync(parent())
+	elif par.name == &#x27;Savelook&#x27;:
+		u.save_look(parent())
+	elif par.name == &#x27;Openlooks&#x27;:
+		u.open_looks(parent())
+	elif par.name == &#x27;Refreshlooks&#x27;:
+		n = u.refresh_menu(parent())
+		parent().par.Lookinfo.val = &#x27;%d own looks in %s&#x27; % (n, u.looks_dir(parent()))
+	return
+
+def onExpressionChange(par, val, prev):
+	return
+
+def onExportChange(par, val, prev):
+	return
+
+def onEnableChange(par, val, prev):
+	return
+
+def onModeChange(par, val, prev):
+	return
+</pre></details><details class="fold src" id="src-noise_shader"><summary><code>noise_shader</code> <small>glsl · 13 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="glsl">// noise_tex: un valor al azar por texel y canal (se cocina una vez); lo usa vn2 en el shader principal
+out vec4 fragColor;
+uint hashu(uint x){
+	x ^= x &gt;&gt; 16; x *= 0x7feb352du;
+	x ^= x &gt;&gt; 15; x *= 0x846ca68bu;
+	x ^= x &gt;&gt; 16; return x;
+}
+float h(uvec2 q, uint c){ return float(hashu(q.x * 1973u + q.y * 9277u + c * 26699u + 1u) &amp; 0x00ffffffu) / 16777216.0; }
+void main() {
+	uvec2 q = uvec2(gl_FragCoord.xy);
+	fragColor = vec4(h(q, 0u), h(q, 1u), h(q, 2u), h(q, 3u));
+}
+</pre></details><details class="fold src" id="src-print_shader"><summary><code>print_shader</code> <small>glsl · 238 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="glsl">// print: impresión riso / serigrafía en una pasada.
+// Entradas: 0 = imagen, 1 = suave (¼ res), 2 = ruido 256², 3 = datos de las tintas (6 × 4, 32f)
+out vec4 fragColor;
+uniform vec4 uPrint;   // x = modo (1 channels, 2 inks), y = nº de tintas, z = dureza, w = celda de la trama (px, 0 = sin trama)
+uniform vec4 uSrc;     // x = Softness Amount de la fuente (0 = apagado)
+uniform vec4 uMis;     // x = desplazamiento px, y = giro (grados), z = semilla, w = rugosidad px
+uniform vec4 uEdge;    // x = escala de la rugosidad px, y = erosión, z = Ink Bleed, w = textura de la tinta
+uniform vec4 uPaper;   // rgb = papel, w = opacidad del papel
+uniform vec4 uPaper2;  // x = textura del papel, y = Texture Scale
+uniform vec4 uScr;     // x = tipo de trama global (0 puntos, 1 líneas, 2 cruz, 3 grano)
+uniform vec4 uDef;     // x = Banding, y = ancho de banda px, z = dirección (0 franjas verticales, 1 horizontales), w = Ghosting
+uniform vec4 uDef2;    // xy = desplazamiento del ghost px, z = Specks, w = separación de las motas px
+uniform vec4 uDef3;    // x = Stray Ink, y = Drift px, z = tiempo del drift (beats × velocidad), w = Pass 0..1
+uniform vec4 uDef4;    // x = Pass Slip px
+uniform vec4 uTone;    // x = Fade, y = Contrast, z = Saturation, w = Tint Amount
+uniform vec4 uFadeCol;
+uniform vec4 uTint;
+
+uint hashu(uint x){
+	x ^= x &gt;&gt; 16; x *= 0x7feb352du;
+	x ^= x &gt;&gt; 15; x *= 0x846ca68bu;
+	x ^= x &gt;&gt; 16; return x;
+}
+float h1(uint a, uint b){ return float(hashu(a * 747796405u + b * 2891336453u + 1u) &amp; 0x00ffffffu) / 16777216.0; }
+
+vec4 Unpre(vec4 c) { return vec4(c.a &gt; 0.0 ? c.rgb / c.a : vec3(0.0), c.a); }
+float vnoise1(float t, uint s){                // ruido 1D suave −1..1 (drift del registro)
+	float i = floor(t), f = fract(t);
+	float u = f * f * (3.0 - 2.0 * f);
+	return mix(h1(uint(int(i) + 100000), s), h1(uint(int(i) + 100001), s), u) * 2.0 - 1.0;
+}
+// mota redonda por celda de `scale` px: una como mucho por celda, con probabilidad prob (0..1 de cobertura)
+float Spot(vec2 p, float scale, float prob, uint s) {
+	float sc = max(scale, 2.0);
+	vec2 q = p / sc;
+	ivec2 g = ivec2(floor(q)) + ivec2(40000);
+	vec2 f = fract(q);
+	uint k = uint(g.x) * 73856093u ^ uint(g.y) * 19349663u;
+	if (h1(k, s) &gt; prob) return 0.0;
+	vec2 c = vec2(0.25 + 0.5 * h1(k, s + 1u), 0.25 + 0.5 * h1(k, s + 2u));
+	float r = 0.07 + 0.13 * h1(k, s + 3u);
+	return clamp((r - length(f - c)) * sc + 0.5, 0.0, 1.0);
+}
+
+// ruido de valor 2D (0..1) desde noise_tex (entrada 2): 4 lecturas con el envolvente a mano (texelFetch);
+// la semilla elige canal y desfase
+float N(ivec2 q, int ch) { return texelFetch(sTD2DInputs[2], q &amp; 255, 0)[ch]; }
+float vn2(vec2 p, uint s) {
+	vec2 i = floor(p), f = fract(p);
+	vec2 u = f * f * (3.0 - 2.0 * f);
+	ivec2 q = ivec2(i) + ivec2(int(s) * 37, int(s) * 91);
+	int ch = int(s % 4u);
+	return mix(mix(N(q, ch), N(q + ivec2(1, 0), ch), u.x), mix(N(q + ivec2(0, 1), ch), N(q + ivec2(1, 1), ch), u.x), u.y);
+}
+vec2 Rot(vec2 v, float a) { float c = cos(a), s = sin(a); return vec2(c * v.x - s * v.y, s * v.x + c * v.y); }
+float Hue(vec3 c, float t) {                  // parecido del tono a t (0 rojo, 1 amarillo … 5 magenta) × croma
+	float mx = max(c.r, max(c.g, c.b)), ch = mx - min(c.r, min(c.g, c.b));
+	if (ch &lt; 1e-4) return 0.0;                    // blancos, grises y negros: nada
+	float h = mx == c.r ? mod((c.g - c.b) / ch, 6.0) : mx == c.g ? (c.b - c.r) / ch + 2.0 : (c.r - c.g) / ch + 4.0;
+	float d = abs(mod(h - t + 3.0, 6.0) - 3.0);   // distancia en sextos de vuelta
+	return ch * (1.0 - smoothstep(0.25, 1.0, d)); // lleno a ±15°, nada a ±60° (el tono vecino)
+}
+// cuánta tinta pide la imagen (1 = toda); rg = Range Low / High
+float Source(vec3 rgb, int k, vec2 rg, vec3 key) {
+	float l = dot(rgb, vec3(0.299, 0.587, 0.114));
+	float w = max(rg.y - rg.x, 1e-3);
+	if (k == 0) return clamp((rg.y - l) / w, 0.0, 1.0);
+	if (k == 1) return 1.0 - smoothstep(0.0, w * 0.5, abs(l - (rg.x + rg.y) * 0.5));
+	if (k == 2) return clamp((l - rg.x) / w, 0.0, 1.0);
+	float s = k == 3 ? rgb.r : k == 4 ? rgb.g : k == 5 ? rgb.b
+			: k == 6 ? 1.0 - rgb.r : k == 7 ? 1.0 - rgb.g : k == 8 ? 1.0 - rgb.b
+			: k &lt; 15 ? Hue(rgb, float(k - 9)) : 1.0 - clamp(length(rgb - key) / 0.6, 0.0, 1.0);
+	return clamp((s - rg.x) / w, 0.0, 1.0);
+}
+
+// ---- tramas: el área de tinta = la cobertura pedida ----
+float Dots(float cov, vec2 p, float cell, float ang) {
+	vec2 q = Rot(p, ang) / cell;
+	vec2 g = fract(q) - 0.5;
+	float c = clamp(cov, 0.0, 1.0);
+	// al 100 % el punto crece hasta las esquinas de la celda (si no, quedan huecos y asoma lo de debajo)
+	float r = mix(sqrt(c / 3.14159265), 0.7072, smoothstep(0.75, 1.0, c)) * cell;
+	// con r &lt; ½ px el borde suave dejaba medio punto aunque no hubiera tinta: se escala con r
+	return clamp(r - length(g) * cell + 0.5, 0.0, 1.0) * clamp(r * 2.0, 0.0, 1.0);
+}
+float Lines(float cov, vec2 p, float cell, float ang) {
+	float c = clamp(cov, 0.0, 1.0);
+	float g = fract(Rot(p, ang).y / cell) - 0.5;
+	return clamp(0.5 * c * cell - abs(g) * cell + 0.5, 0.0, 1.0) * clamp(c * cell, 0.0, 1.0);
+}
+float Cross(float cov, vec2 p, float cell, float ang) {
+	float w = 1.0 - sqrt(1.0 - clamp(cov, 0.0, 1.0));          // dos juegos de líneas: área = 1 − (1 − w)²
+	float a = Lines(w, p, cell, ang), b = Lines(w, p, cell, ang + 1.5707963);
+	return 1.0 - (1.0 - a) * (1.0 - b);
+}
+float GrainAt(float c, vec2 q, float cell) {
+	ivec2 g = ivec2(floor(q / cell)) + ivec2(40000);
+	float n = h1(uint(g.x) * 73856093u ^ uint(g.y) * 19349663u, 17u);
+	return clamp((c - n) / 0.12 + 0.5, 0.0, 1.0);             // lineal: la media de celdas = la cobertura
+}
+float Grain(float cov, vec2 p, float cell) {                    // trama estocástica (el grano de la riso)
+	if (cov &gt;= 0.995) return 1.0;                                // sin esto, el borde suave deja puntos sueltos al 0 / 100 %
+	if (cov &lt;= 0.005) return 0.0;
+	// grumos: la tinta no cae pareja, hay zonas algo más cargadas (ruido suave a ~6 celdas; la media no cambia)
+	float c = clamp(cov * (1.0 + 0.5 * (vn2(p / (cell * 6.0), 113u) - 0.5)), 0.0, 1.0);
+	if (cell &gt;= 2.0) return GrainAt(c, p, cell);
+	// celda de menos de 2 px: 4 muestras por píxel (si no, el grano parpadea en bloques y se ve basto)
+	return 0.25 * (GrainAt(c, p + vec2(-0.25, -0.25), cell) + GrainAt(c, p + vec2(0.25, -0.25), cell)
+				 + GrainAt(c, p + vec2(-0.25, 0.25), cell) + GrainAt(c, p + vec2(0.25, 0.25), cell));
+}
+float Screen(float cov, vec2 p, int type, float cell, float ang) {
+	return type == 0 ? Dots(cov, p, cell, ang) : type == 1 ? Lines(cov, p, cell, ang)
+		 : type == 2 ? Cross(cov, p, cell, ang) : Grain(cov, p, cell);
+}
+
+// color premultiplicado de la impresión en uv (todo en px del cuadro)
+vec4 Print(vec2 uv, vec2 res) {
+	int mode = int(uPrint.x + 0.5);
+	int n = mode == 1 ? 3 : int(uPrint.y + 0.5);
+	vec2 pc = (uv - 0.5) * res;
+	float ts = max(uPaper2.y, 0.1);           // Texture Scale
+	// papel: ruido isotrópico en 3 escalas (manchas grandes, grano medio, fino), centrado en 0
+	float pm = 0.0;
+	if (uPaper2.x &gt; 0.0)
+		pm = (vn2(pc / (48.0 * ts), 91u) * 0.5 + vn2(pc / (12.0 * ts), 93u) * 0.3 + vn2(pc / (4.0 * ts), 97u) * 0.2) * 2.0 - 1.0;
+	// capas premultiplicadas sobre el papel (Paper Opacity 0 = sobre transparente: sin tinta no hay nada)
+	vec3 paper = uPaper.rgb * (1.0 + uPaper2.x * 0.06 * pm);
+	vec4 C = vec4(paper * uPaper.w, uPaper.w);
+	uint seed = uint(uMis.z) * 7919u + 3u;
+	for (int j = 0; j &lt; 6; j++) {               // se imprime de la última a la 1: la Ink 1 queda encima
+		if (j &gt;= n) break;
+		int i = n - 1 - j;
+		// Pass: la tinta j (la primera en imprimirse = j 0) entra cuando Pass llega a j / n y se desliza hasta el registro
+		float amt = clamp(uDef3.w * float(n) - float(j), 0.0, 1.0);
+		if (amt &lt;= 0.0) continue;
+		// fuera de registro: cada capa con su desplazamiento y su giro (sorteados con la semilla)
+		uint li = uint(i);
+		float a = (h1(seed, li * 3u) - 0.5) * 2.0 * radians(uMis.y);
+		vec2 rnd = vec2(h1(seed, li * 3u + 1u), h1(seed, li * 3u + 2u)) - 0.5;
+		vec2 off = rnd * 2.0 * (uMis.x + uDef4.x * (1.0 - amt));
+		if (uDef3.y &gt; 0.0)                      // deriva lenta del registro
+			off += vec2(vnoise1(uDef3.z, 41u + li), vnoise1(uDef3.z + 7.3, 53u + li)) * uDef3.y;
+		vec2 p = Rot(pc, a) + off;
+		// bordes rugosos: la capa se muestrea con un desplazamiento de ruido
+		if (uMis.w &gt; 0.0) {
+			vec2 rp = p / max(uEdge.x, 1.0);
+			p += (vec2(vn2(rp, 11u + li), vn2(rp + 37.0, 29u + li)) * 2.0 - 1.0) * uMis.w;
+		}
+		vec2 uvi = p / res + 0.5;
+		vec3 col, key = vec3(0.0);
+		int src, blend = 0, scr;
+		float dens = 1.0, ang, cell;
+		vec2 rg = vec2(0.0, 1.0);
+		if (mode == 1) {                        // Channels: separación CMY
+			col = i == 0 ? vec3(0.0, 1.0, 1.0) : i == 1 ? vec3(1.0, 0.0, 1.0) : vec3(1.0, 1.0, 0.0);
+			src = 6 + i;
+			scr = int(uScr.x + 0.5);
+			ang = radians(i == 0 ? 15.0 : i == 1 ? 75.0 : 0.0);
+			cell = uPrint.w;
+		} else {                                // Inks: datos de la textura (fila 0..3 de la tinta i)
+			vec4 d0 = texelFetch(sTD2DInputs[3], ivec2(i, 0), 0);
+			vec4 d1 = texelFetch(sTD2DInputs[3], ivec2(i, 1), 0);
+			vec4 d2 = texelFetch(sTD2DInputs[3], ivec2(i, 2), 0);
+			vec4 d3 = texelFetch(sTD2DInputs[3], ivec2(i, 3), 0);
+			col = d0.rgb; dens = d0.w;
+			src = int(d1.x + 0.5); blend = int(d1.y + 0.5); scr = int(d1.z + 0.5); ang = d1.w;
+			rg = d2.xy; cell = uPrint.w * d2.z;
+			key = d3.rgb;
+		}
+		dens *= amt;
+		bool screened = cell &gt; 0.0 &amp;&amp; scr &gt;= 0;
+		vec4 sp = Unpre(texture(sTD2DInputs[0], uvi));
+		if (uSrc.x &gt; 0.0) sp = mix(sp, Unpre(texture(sTD2DInputs[1], uvi)), uSrc.x);
+		float cov = Source(sp.rgb, src, rg, key) * dens * sp.a;
+		// Ink Bleed: la tinta se corre (versión desenfocada de la propia capa)
+		if (uEdge.z &gt; 0.0) {
+			vec4 sb = Unpre(texture(sTD2DInputs[1], uvi));
+			cov = mix(cov, max(cov, Source(sb.rgb, src, rg, key) * dens * sb.a), uEdge.z);
+		}
+		cov = clamp((cov - 0.5) * uPrint.z + 0.5, 0.0, 1.0);          // dureza de la tinta
+		// ghosting: una segunda imagen tenue, desplazada
+		if (uDef.w &gt; 0.0) {
+			vec4 gs = Unpre(texture(sTD2DInputs[0], (p + uDef2.xy) / res + 0.5));
+			float gc = clamp((Source(gs.rgb, src, rg, key) * dens * gs.a - 0.5) * uPrint.z + 0.5, 0.0, 1.0);
+			cov = max(cov, uDef.w * gc);
+		}
+		// erosión: el ruido se come los bordes y las zonas de poca tinta
+		if (uEdge.y &gt; 0.0) {
+			vec2 ep = p / (max(uEdge.x, 2.0) * ts);
+			float er = vn2(ep, 51u + li) * 0.7 + vn2(ep * 2.5, 53u + li) * 0.3;
+			cov = clamp(cov - uEdge.y * er * (1.0 - cov * cov) * 1.5, 0.0, 1.0);
+		}
+		// textura: poros donde la tinta no agarra (dos escalas, suaves)
+		if (uEdge.w &gt; 0.0) {
+			float pore = vn2(p / (4.0 * ts), 71u + li) * 0.65 + vn2(p / (1.8 * ts), 73u + li) * 0.35;
+			cov *= 1.0 - uEdge.w * smoothstep(0.45, 0.85, pore);
+		}
+		// la tinta agarra de forma desigual siguiendo la textura del papel
+		if (uPaper2.x &gt; 0.0)
+			cov = clamp(cov * (1.0 - uPaper2.x * 0.35 * max(pm, 0.0)), 0.0, 1.0);
+		// defectos del rodillo: franjas de tinta desigual, motas sin imprimir y tinta suelta
+		if (uDef.x &gt; 0.0) {
+			float b = vn2(vec2((uDef.z &gt; 0.5 ? p.y : p.x) / max(uDef.y, 1.0), 0.37), 131u + li);
+			cov = clamp(cov * (1.0 + uDef.x * (0.35 - 1.1 * smoothstep(0.3, 0.85, b))), 0.0, 1.0);
+		}
+		if (uDef2.z &gt; 0.0) cov *= 1.0 - Spot(p, uDef2.w, uDef2.z * 0.5, 211u + li);
+		if (uDef3.x &gt; 0.0) cov = max(cov, Spot(p, uDef2.w * 1.7, uDef3.x * 0.4, 227u + li) * dens);
+		float cc = cov;                       // cobertura continua, antes de la trama
+		if (screened)
+			cov = Screen(cov, p, scr, cell, ang);
+		if (blend == 1) {                     // opaca: tapa lo de debajo
+			// con trama, además lo reserva en toda su zona: entre sus puntos queda papel, no las otras tintas
+			if (screened) C = mix(C, vec4(paper * uPaper.w, uPaper.w), cc);
+			C.rgb = col * cov + C.rgb * (1.0 - cov);
+		}
+		else if (blend == 2)                  // suma: luz sobre lo de debajo (pantalla)
+			C.rgb = C.rgb + col * cov * (1.0 - C.rgb);
+		else                                  // transparente: multiplica lo de debajo (sobre vacío, su color)
+			C.rgb = col * cov * (1.0 - C.a) + C.rgb * (1.0 - cov + cov * col);
+		C.a = cov + C.a * (1.0 - cov);
+	}
+	return C;
+}
+
+void main() {
+	vec2 res = uTDOutputInfo.res.zw;
+	vec4 u = Unpre(Print(vUV.st, res));
+	vec3 rgb = u.rgb;
+	// tono: contraste, saturación, tinte, negros levantados
+	rgb = (rgb - 0.5) * uTone.y + 0.5;
+	float l = dot(rgb, vec3(0.299, 0.587, 0.114));
+	rgb = mix(vec3(l), rgb, uTone.z);
+	rgb = mix(rgb, rgb * uTint.rgb, uTone.w);
+	rgb = mix(uFadeCol.rgb, vec3(1.0), clamp(rgb, 0.0, 1.0)) * uTone.x + rgb * (1.0 - uTone.x);
+	rgb = clamp(rgb, 0.0, 1.0);
+	fragColor = TDOutputSwizzle(vec4(rgb * u.a, u.a));
+}
+</pre></details></div>
+<div><p class="esn"><span data-l="ca" lang="ca">Aquesta part és en castellà.</span><span data-l="es" lang="es"></span><span data-l="en" lang="en">This part is in Spanish.</span></p>
+<details class="fold "><summary>Decisiones de diseño</summary><div class="in md"><ul><li><b>Partir analogFX en dos</b> (el autor): película y tubo por un lado, impresión por otro. printFX conserva los nombres de parámetro del Print (migrar = copiar valores) salvo Ink N Opaque, que pasa a Ink N Mode.</li><li><b>Tone se queda en printFX</b>: El autor lo usaba sobre la impresión (Contrast, Saturation).</li><li><b>Datos de las tintas por textura</b>, escrita solo cuando cambia un par (#289): 6 tintas × 16 valores por expresión serían ~100 evaluaciones por cook. CPU 0,18 ms frente a 0,37 de analogFX 1.1 con 4 tintas.</li><li><b>Trama por tinta</b> además de la global (Global / tipo propio / None): una tinta maciza encima de otras tramadas, o cada una con su ángulo.</li><li><b>Grain estocástico</b> como trama de la riso (petición: &quot;el ruido lo veo demasiado burdo&quot; → celda más fina, 4 muestras por píxel y grumos).</li><li><b>Pass</b> como fader: a 1 no cambia nada (diferencia 0), así que añadirlo no altera ningún look existente.</li><li><b>Menús que cargan</b> (Look, Swatch, Paper): aplican valores y vuelven a &quot;Load…/Pick…&quot;; se pueden mapear a un pad (midiCTRL, Menu).</li><li><b>Looks propios fuera del proyecto</b> (carpeta, <code>.json</code>): valen en cualquier proyecto y se copian con la carpeta; sin botón de borrar (se borra el archivo), mismo nombre = sobrescribe.</li><li><b>Defectos con semilla común</b>: el Reroll mueve a la vez el registro, las bandas y las motas.</li></ul></div></details>
+<details class="fold "><summary>Lo que falló y cómo se arregló</summary><div class="in md"><div class="table-wrap"><table><thead><tr><th>Síntoma</th><th>Causa</th><th>Solución</th></tr></thead><tbody><tr><td>Cambiar un par de tinta y leer la tabla en la misma llamada daba el valor viejo</td><td>El Parameter Execute avisa <b>un frame después</b></td><td>En pruebas, cambiar y leer en llamadas distintas (o <code>run(delayFrames)</code>)</td></tr><tr><td>Tras crear / copiar el módulo y cambiar pars en la misma llamada, la tabla de tintas no se enteraba nunca</td><td>Un Parameter Execute <b>no avisa de los cambios hechos antes de su primer cook</b></td><td><code>pe.cook(force=True)</code> al final de build1; en pruebas con copias, llamar a <code>util.write_inks</code> a mano</td></tr><tr><td>Comparación con analogFX 1.1: diferencias de 3/255 en 13 000 px</td><td>Del arnés: la tabla de tintas aún no tenía el último cambio</td><td>Comparar en una llamada posterior: diferencia 0</td></tr><tr><td>Grain: el área de tinta no era la cobertura (curva en S: 0,1 → 0,02)</td><td>Umbral con <code>mix(−0,15, 1,15, c)</code> × 4</td><td>Umbral lineal <code>(c − n)/0,12 + 0,5</code> con extremos exactos: ±0,01 en todo el rango</td></tr><tr><td>&quot;El ruido de la riso lo veo demasiado burdo&quot; (el autor)</td><td>Celda de 2,4 px, un valor por celda</td><td>Celda 1,3 px en los looks, 4 muestras por píxel y grumos</td></tr><tr><td>Looks Riso 3 inks y Neon: fondo inundado de amarillo / blanco</td><td>Fuentes por luminancia o canal: los fondos claros también tienen tinta</td><td>Fuentes por tono (Yellows, Reds, Blues, Greens)</td></tr><tr><td>&quot;Copiando las tintas no consigo el look del analogFX&quot; (el autor)</td><td>Valores distintos (Ink 1 Range High 0,55 frente a 1, Ink 4 Multiply frente a Opaque…); bajar Pass a 0,92 lo compensaba (la Ink 1 entraba al 68 %)</td><td>Mismos valores y Pass 1: diferencia 0 (comprobado con imágenes)</td></tr></tbody></table></div></div></details>
+<details class="fold "><summary>Cuánto cuesta</summary><div class="in md"><p>1280 × 720, misma imagen, medido en el mismo frame que analogFX 1.1 (#241):</p>
+<div class="table-wrap"><table><thead><tr><th>Caso</th><th><code>print</code> GPU</th><th><code>print</code> CPU</th></tr></thead><tbody><tr><td>4 tintas, trama 7,2 (analogFX 1.1 igual: 0,94 / 0,37 ms)</td><td>~0,91 ms</td><td>~0,18 ms</td></tr><tr><td>4 tintas sin defectos</td><td>~0,82 ms</td><td>~0,23 ms</td></tr><tr><td>6 tintas</td><td>~1,14 ms</td><td>~0,15 ms</td></tr><tr><td>6 tintas con todos los defectos</td><td>~1,44 ms</td><td>~0,24 ms</td></tr></tbody></table></div>
+<p>La cadena suave (¼ res) solo cocina con Softness o Bleed; <code>noise_tex</code> una vez; <code>ink_tex</code> al cambiar una tinta.</p></div></details>
+</div>
+</div></section>
+<div class="pn"><a class="r-fx" href="analogFX.html">← analogFX</a><a class="r-fx" href="smearFX.html">smearFX →</a></div></div></div></div>
+<script type="application/json" id="mod-data">{"name":"printFX","ver":"1.1.1","pages":[{"page":"Print","pars":[{"n":"Printmode","l":"Print Mode","s":"Menu","t":"Printmode","d":"inks","m":["Channels (CMY)","Inks (2–6)"],"mn":["channels","inks"]},{"n":"Inkcount","l":"Inks","s":"Menu","t":"Inkcount","d":"4","m":["2","3","4","5","6"],"mn":["2","3","4","5","6"]},{"n":"Look","l":"Load Look","s":"Menu","t":"Look","d":"pick","m":["Load Look…","Riso: Pink + Blue","Riso: 3 inks","CMYK offset","Screen-print poster","Newspaper","Neon on black (add)"],"mn":["pick","riso2","riso3","cmyk","poster","newspaper","neon"]},{"n":"Pass","l":"Pass (inks enter one by one)","s":"Float","t":"Pass","d":1.0,"r":[0.0,1.0]},{"n":"Passslip","l":"Pass Slip (px)","s":"Float","t":"Passslip","d":24.0,"r":[0.0,200.0]},{"n":"Inkhard","l":"Ink Hardness","s":"Float","t":"Inkhard","d":1.5,"r":[0.5,6.0]},{"n":"Misreg","l":"Misregistration (px)","s":"Float","t":"Misreg","d":4.0,"r":[0.0,30.0]},{"n":"Misrot","l":"Misregistration Rotation (deg)","s":"Float","t":"Misrot","d":0.3,"r":[0.0,3.0]},{"n":"Misseed","l":"Misregistration Seed","s":"Int","t":"Misseed","d":1,"r":[0.0,1.0]},{"n":"Rough","l":"Edge Roughness (px)","s":"Float","t":"Rough","d":1.5,"r":[0.0,8.0]},{"n":"Roughscale","l":"Roughness Scale (px)","s":"Float","t":"Roughscale","d":6.0,"r":[1.0,40.0]},{"n":"Erosion","l":"Edge Erosion","s":"Float","t":"Erosion","d":0.35,"r":[0.0,1.0]},{"n":"Bleed","l":"Ink Bleed","s":"Float","t":"Bleed","d":0.2,"r":[0.0,1.0]},{"n":"Inktexture","l":"Ink Texture","s":"Float","t":"Inktexture","d":0.25,"r":[0.0,1.0]},{"n":"Texscale","l":"Texture Scale","s":"Float","t":"Texscale","d":1.0,"r":[0.3,4.0]},{"n":"Softness","l":"Source Softness","s":"Toggle","t":"Softness","d":true},{"n":"Softamount","l":"Softness Amount","s":"Float","t":"Softamount","d":0.35,"r":[0.0,1.0]},{"n":"Softsize","l":"Softness Size","s":"Float","t":"Softsize","d":4.0,"r":[1.0,20.0]}]},{"page":"Inks","pars":[{"n":"Ink1r","l":"Ink 1 Color","s":"RGBA","t":"Ink1","sec":1,"d":0.0,"r":[0.0,1.0]},{"n":"Ink1g","l":"Ink 1 Color","s":"RGBA","t":"Ink1","sec":1,"d":0.47,"r":[0.0,1.0]},{"n":"Ink1b","l":"Ink 1 Color","s":"RGBA","t":"Ink1","sec":1,"d":0.75,"r":[0.0,1.0]},{"n":"Ink1swatch","l":"Ink 1 Swatch","s":"Menu","t":"Ink1swatch","d":"pick","m":["Pick ink…","Black","Burgundy","Blue","Green","Medium Blue","Bright Red","Federal Blue","Purple","Teal","Hunter Green","Red","Brown","Yellow","Sunflower","Orange","Fluorescent Pink","Light Gray","Mint","Cornflower","Cyan (process)","Magenta (process)"],"mn":["pick","black","burgundy","blue","green","medium_blue","bright_red","federal_blue","purple","teal","hunter_green","red","brown","yellow","sunflower","orange","fluorescent_pink","light_gray","mint","cornflower","cyan","magenta"]},{"n":"Ink1src","l":"Ink 1 Source","s":"Menu","t":"Ink1src","d":"dark","m":["Darks","Mids","Lights","Red (channel)","Green (channel)","Blue (channel)","Cyan (low red)","Magenta (low green)","Yellow (low blue)","Reds (hue)","Yellows (hue)","Greens (hue)","Cyans (hue)","Blues (hue)","Magentas (hue)","Key Color"],"mn":["dark","mid","light","red","green","blue","cyan","magenta","yellow","reds","yellows","greens","cyans","blues","magentas","key"]},{"n":"Ink1keyr","l":"Ink 1 Key Color","s":"RGBA","t":"Ink1key","d":0.9,"r":[0.0,1.0]},{"n":"Ink1keyg","l":"Ink 1 Key Color","s":"RGBA","t":"Ink1key","d":0.25,"r":[0.0,1.0]},{"n":"Ink1keyb","l":"Ink 1 Key Color","s":"RGBA","t":"Ink1key","d":0.15,"r":[0.0,1.0]},{"n":"Ink1range1","l":"Ink 1 Range (Low / High)","s":"Float","t":"Ink1range","d":0.0,"r":[0.0,1.0]},{"n":"Ink1range2","l":"Ink 1 Range (Low / High)","s":"Float","t":"Ink1range","d":1.0,"r":[0.0,1.0]},{"n":"Ink1dens","l":"Ink 1 Density","s":"Float","t":"Ink1dens","d":1.0,"r":[0.0,2.0]},{"n":"Ink1mode","l":"Ink 1 Mode","s":"Menu","t":"Ink1mode","d":"multiply","m":["Multiply","Opaque","Add"],"mn":["multiply","opaque","add"]},{"n":"Ink1screen","l":"Ink 1 Screen","s":"Menu","t":"Ink1screen","d":"global","m":["Global","Dots","Lines","Cross-hatch","Grain","None (solid)"],"mn":["global","dots","lines","cross","grain","none"]},{"n":"Ink1angle","l":"Ink 1 Screen Angle (deg)","s":"Float","t":"Ink1angle","d":15.0,"r":[-90.0,90.0]},{"n":"Ink1size","l":"Ink 1 Screen Size (×)","s":"Float","t":"Ink1size","d":1.0,"r":[0.5,3.0]},{"n":"Ink2r","l":"Ink 2 Color","s":"RGBA","t":"Ink2","sec":1,"d":1.0,"r":[0.0,1.0]},{"n":"Ink2g","l":"Ink 2 Color","s":"RGBA","t":"Ink2","sec":1,"d":0.28,"r":[0.0,1.0]},{"n":"Ink2b","l":"Ink 2 Color","s":"RGBA","t":"Ink2","sec":1,"d":0.6,"r":[0.0,1.0]},{"n":"Ink2swatch","l":"Ink 2 Swatch","s":"Menu","t":"Ink2swatch","d":"pick","m":["Pick ink…","Black","Burgundy","Blue","Green","Medium Blue","Bright Red","Federal Blue","Purple","Teal","Hunter Green","Red","Brown","Yellow","Sunflower","Orange","Fluorescent Pink","Light Gray","Mint","Cornflower","Cyan (process)","Magenta (process)"],"mn":["pick","black","burgundy","blue","green","medium_blue","bright_red","federal_blue","purple","teal","hunter_green","red","brown","yellow","sunflower","orange","fluorescent_pink","light_gray","mint","cornflower","cyan","magenta"]},{"n":"Ink2src","l":"Ink 2 Source","s":"Menu","t":"Ink2src","d":"magenta","m":["Darks","Mids","Lights","Red (channel)","Green (channel)","Blue (channel)","Cyan (low red)","Magenta (low green)","Yellow (low blue)","Reds (hue)","Yellows (hue)","Greens (hue)","Cyans (hue)","Blues (hue)","Magentas (hue)","Key Color"],"mn":["dark","mid","light","red","green","blue","cyan","magenta","yellow","reds","yellows","greens","cyans","blues","magentas","key"]},{"n":"Ink2keyr","l":"Ink 2 Key Color","s":"RGBA","t":"Ink2key","d":0.9,"r":[0.0,1.0]},{"n":"Ink2keyg","l":"Ink 2 Key Color","s":"RGBA","t":"Ink2key","d":0.25,"r":[0.0,1.0]},{"n":"Ink2keyb","l":"Ink 2 Key Color","s":"RGBA","t":"Ink2key","d":0.15,"r":[0.0,1.0]},{"n":"Ink2range1","l":"Ink 2 Range (Low / High)","s":"Float","t":"Ink2range","d":0.0,"r":[0.0,1.0]},{"n":"Ink2range2","l":"Ink 2 Range (Low / High)","s":"Float","t":"Ink2range","d":1.0,"r":[0.0,1.0]},{"n":"Ink2dens","l":"Ink 2 Density","s":"Float","t":"Ink2dens","d":0.8,"r":[0.0,2.0]},{"n":"Ink2mode","l":"Ink 2 Mode","s":"Menu","t":"Ink2mode","d":"multiply","m":["Multiply","Opaque","Add"],"mn":["multiply","opaque","add"]},{"n":"Ink2screen","l":"Ink 2 Screen","s":"Menu","t":"Ink2screen","d":"global","m":["Global","Dots","Lines","Cross-hatch","Grain","None (solid)"],"mn":["global","dots","lines","cross","grain","none"]},{"n":"Ink2angle","l":"Ink 2 Screen Angle (deg)","s":"Float","t":"Ink2angle","d":75.0,"r":[-90.0,90.0]},{"n":"Ink2size","l":"Ink 2 Screen Size (×)","s":"Float","t":"Ink2size","d":1.0,"r":[0.5,3.0]},{"n":"Ink3r","l":"Ink 3 Color","s":"RGBA","t":"Ink3","sec":1,"d":1.0,"r":[0.0,1.0]},{"n":"Ink3g","l":"Ink 3 Color","s":"RGBA","t":"Ink3","sec":1,"d":0.85,"r":[0.0,1.0]},{"n":"Ink3b","l":"Ink 3 Color","s":"RGBA","t":"Ink3","sec":1,"d":0.0,"r":[0.0,1.0]},{"n":"Ink3swatch","l":"Ink 3 Swatch","s":"Menu","t":"Ink3swatch","d":"pick","m":["Pick ink…","Black","Burgundy","Blue","Green","Medium Blue","Bright Red","Federal Blue","Purple","Teal","Hunter Green","Red","Brown","Yellow","Sunflower","Orange","Fluorescent Pink","Light Gray","Mint","Cornflower","Cyan (process)","Magenta (process)"],"mn":["pick","black","burgundy","blue","green","medium_blue","bright_red","federal_blue","purple","teal","hunter_green","red","brown","yellow","sunflower","orange","fluorescent_pink","light_gray","mint","cornflower","cyan","magenta"]},{"n":"Ink3src","l":"Ink 3 Source","s":"Menu","t":"Ink3src","d":"yellow","m":["Darks","Mids","Lights","Red (channel)","Green (channel)","Blue (channel)","Cyan (low red)","Magenta (low green)","Yellow (low blue)","Reds (hue)","Yellows (hue)","Greens (hue)","Cyans (hue)","Blues (hue)","Magentas (hue)","Key Color"],"mn":["dark","mid","light","red","green","blue","cyan","magenta","yellow","reds","yellows","greens","cyans","blues","magentas","key"]},{"n":"Ink3keyr","l":"Ink 3 Key Color","s":"RGBA","t":"Ink3key","d":0.9,"r":[0.0,1.0]},{"n":"Ink3keyg","l":"Ink 3 Key Color","s":"RGBA","t":"Ink3key","d":0.25,"r":[0.0,1.0]},{"n":"Ink3keyb","l":"Ink 3 Key Color","s":"RGBA","t":"Ink3key","d":0.15,"r":[0.0,1.0]},{"n":"Ink3range1","l":"Ink 3 Range (Low / High)","s":"Float","t":"Ink3range","d":0.0,"r":[0.0,1.0]},{"n":"Ink3range2","l":"Ink 3 Range (Low / High)","s":"Float","t":"Ink3range","d":1.0,"r":[0.0,1.0]},{"n":"Ink3dens","l":"Ink 3 Density","s":"Float","t":"Ink3dens","d":0.8,"r":[0.0,2.0]},{"n":"Ink3mode","l":"Ink 3 Mode","s":"Menu","t":"Ink3mode","d":"multiply","m":["Multiply","Opaque","Add"],"mn":["multiply","opaque","add"]},{"n":"Ink3screen","l":"Ink 3 Screen","s":"Menu","t":"Ink3screen","d":"global","m":["Global","Dots","Lines","Cross-hatch","Grain","None (solid)"],"mn":["global","dots","lines","cross","grain","none"]},{"n":"Ink3angle","l":"Ink 3 Screen Angle (deg)","s":"Float","t":"Ink3angle","d":0.0,"r":[-90.0,90.0]},{"n":"Ink3size","l":"Ink 3 Screen Size (×)","s":"Float","t":"Ink3size","d":1.0,"r":[0.5,3.0]},{"n":"Ink4r","l":"Ink 4 Color","s":"RGBA","t":"Ink4","sec":1,"d":0.1,"r":[0.0,1.0]},{"n":"Ink4g","l":"Ink 4 Color","s":"RGBA","t":"Ink4","sec":1,"d":0.1,"r":[0.0,1.0]},{"n":"Ink4b","l":"Ink 4 Color","s":"RGBA","t":"Ink4","sec":1,"d":0.1,"r":[0.0,1.0]},{"n":"Ink4swatch","l":"Ink 4 Swatch","s":"Menu","t":"Ink4swatch","d":"pick","m":["Pick ink…","Black","Burgundy","Blue","Green","Medium Blue","Bright Red","Federal Blue","Purple","Teal","Hunter Green","Red","Brown","Yellow","Sunflower","Orange","Fluorescent Pink","Light Gray","Mint","Cornflower","Cyan (process)","Magenta (process)"],"mn":["pick","black","burgundy","blue","green","medium_blue","bright_red","federal_blue","purple","teal","hunter_green","red","brown","yellow","sunflower","orange","fluorescent_pink","light_gray","mint","cornflower","cyan","magenta"]},{"n":"Ink4src","l":"Ink 4 Source","s":"Menu","t":"Ink4src","d":"dark","m":["Darks","Mids","Lights","Red (channel)","Green (channel)","Blue (channel)","Cyan (low red)","Magenta (low green)","Yellow (low blue)","Reds (hue)","Yellows (hue)","Greens (hue)","Cyans (hue)","Blues (hue)","Magentas (hue)","Key Color"],"mn":["dark","mid","light","red","green","blue","cyan","magenta","yellow","reds","yellows","greens","cyans","blues","magentas","key"]},{"n":"Ink4keyr","l":"Ink 4 Key Color","s":"RGBA","t":"Ink4key","d":0.9,"r":[0.0,1.0]},{"n":"Ink4keyg","l":"Ink 4 Key Color","s":"RGBA","t":"Ink4key","d":0.25,"r":[0.0,1.0]},{"n":"Ink4keyb","l":"Ink 4 Key Color","s":"RGBA","t":"Ink4key","d":0.15,"r":[0.0,1.0]},{"n":"Ink4range1","l":"Ink 4 Range (Low / High)","s":"Float","t":"Ink4range","d":0.0,"r":[0.0,1.0]},{"n":"Ink4range2","l":"Ink 4 Range (Low / High)","s":"Float","t":"Ink4range","d":1.0,"r":[0.0,1.0]},{"n":"Ink4dens","l":"Ink 4 Density","s":"Float","t":"Ink4dens","d":0.6,"r":[0.0,2.0]},{"n":"Ink4mode","l":"Ink 4 Mode","s":"Menu","t":"Ink4mode","d":"multiply","m":["Multiply","Opaque","Add"],"mn":["multiply","opaque","add"]},{"n":"Ink4screen","l":"Ink 4 Screen","s":"Menu","t":"Ink4screen","d":"global","m":["Global","Dots","Lines","Cross-hatch","Grain","None (solid)"],"mn":["global","dots","lines","cross","grain","none"]},{"n":"Ink4angle","l":"Ink 4 Screen Angle (deg)","s":"Float","t":"Ink4angle","d":45.0,"r":[-90.0,90.0]},{"n":"Ink4size","l":"Ink 4 Screen Size (×)","s":"Float","t":"Ink4size","d":1.0,"r":[0.5,3.0]},{"n":"Ink5r","l":"Ink 5 Color","s":"RGBA","t":"Ink5","sec":1,"d":0.0,"r":[0.0,1.0]},{"n":"Ink5g","l":"Ink 5 Color","s":"RGBA","t":"Ink5","sec":1,"d":0.66,"r":[0.0,1.0]},{"n":"Ink5b","l":"Ink 5 Color","s":"RGBA","t":"Ink5","sec":1,"d":0.36,"r":[0.0,1.0]},{"n":"Ink5swatch","l":"Ink 5 Swatch","s":"Menu","t":"Ink5swatch","d":"pick","m":["Pick ink…","Black","Burgundy","Blue","Green","Medium Blue","Bright Red","Federal Blue","Purple","Teal","Hunter Green","Red","Brown","Yellow","Sunflower","Orange","Fluorescent Pink","Light Gray","Mint","Cornflower","Cyan (process)","Magenta (process)"],"mn":["pick","black","burgundy","blue","green","medium_blue","bright_red","federal_blue","purple","teal","hunter_green","red","brown","yellow","sunflower","orange","fluorescent_pink","light_gray","mint","cornflower","cyan","magenta"]},{"n":"Ink5src","l":"Ink 5 Source","s":"Menu","t":"Ink5src","d":"greens","m":["Darks","Mids","Lights","Red (channel)","Green (channel)","Blue (channel)","Cyan (low red)","Magenta (low green)","Yellow (low blue)","Reds (hue)","Yellows (hue)","Greens (hue)","Cyans (hue)","Blues (hue)","Magentas (hue)","Key Color"],"mn":["dark","mid","light","red","green","blue","cyan","magenta","yellow","reds","yellows","greens","cyans","blues","magentas","key"]},{"n":"Ink5keyr","l":"Ink 5 Key Color","s":"RGBA","t":"Ink5key","d":0.9,"r":[0.0,1.0]},{"n":"Ink5keyg","l":"Ink 5 Key Color","s":"RGBA","t":"Ink5key","d":0.25,"r":[0.0,1.0]},{"n":"Ink5keyb","l":"Ink 5 Key Color","s":"RGBA","t":"Ink5key","d":0.15,"r":[0.0,1.0]},{"n":"Ink5range1","l":"Ink 5 Range (Low / High)","s":"Float","t":"Ink5range","d":0.0,"r":[0.0,1.0]},{"n":"Ink5range2","l":"Ink 5 Range (Low / High)","s":"Float","t":"Ink5range","d":1.0,"r":[0.0,1.0]},{"n":"Ink5dens","l":"Ink 5 Density","s":"Float","t":"Ink5dens","d":0.8,"r":[0.0,2.0]},{"n":"Ink5mode","l":"Ink 5 Mode","s":"Menu","t":"Ink5mode","d":"multiply","m":["Multiply","Opaque","Add"],"mn":["multiply","opaque","add"]},{"n":"Ink5screen","l":"Ink 5 Screen","s":"Menu","t":"Ink5screen","d":"global","m":["Global","Dots","Lines","Cross-hatch","Grain","None (solid)"],"mn":["global","dots","lines","cross","grain","none"]},{"n":"Ink5angle","l":"Ink 5 Screen Angle (deg)","s":"Float","t":"Ink5angle","d":30.0,"r":[-90.0,90.0]},{"n":"Ink5size","l":"Ink 5 Screen Size (×)","s":"Float","t":"Ink5size","d":1.0,"r":[0.5,3.0]},{"n":"Ink6r","l":"Ink 6 Color","s":"RGBA","t":"Ink6","sec":1,"d":1.0,"r":[0.0,1.0]},{"n":"Ink6g","l":"Ink 6 Color","s":"RGBA","t":"Ink6","sec":1,"d":0.42,"r":[0.0,1.0]},{"n":"Ink6b","l":"Ink 6 Color","s":"RGBA","t":"Ink6","sec":1,"d":0.18,"r":[0.0,1.0]},{"n":"Ink6swatch","l":"Ink 6 Swatch","s":"Menu","t":"Ink6swatch","d":"pick","m":["Pick ink…","Black","Burgundy","Blue","Green","Medium Blue","Bright Red","Federal Blue","Purple","Teal","Hunter Green","Red","Brown","Yellow","Sunflower","Orange","Fluorescent Pink","Light Gray","Mint","Cornflower","Cyan (process)","Magenta (process)"],"mn":["pick","black","burgundy","blue","green","medium_blue","bright_red","federal_blue","purple","teal","hunter_green","red","brown","yellow","sunflower","orange","fluorescent_pink","light_gray","mint","cornflower","cyan","magenta"]},{"n":"Ink6src","l":"Ink 6 Source","s":"Menu","t":"Ink6src","d":"reds","m":["Darks","Mids","Lights","Red (channel)","Green (channel)","Blue (channel)","Cyan (low red)","Magenta (low green)","Yellow (low blue)","Reds (hue)","Yellows (hue)","Greens (hue)","Cyans (hue)","Blues (hue)","Magentas (hue)","Key Color"],"mn":["dark","mid","light","red","green","blue","cyan","magenta","yellow","reds","yellows","greens","cyans","blues","magentas","key"]},{"n":"Ink6keyr","l":"Ink 6 Key Color","s":"RGBA","t":"Ink6key","d":0.9,"r":[0.0,1.0]},{"n":"Ink6keyg","l":"Ink 6 Key Color","s":"RGBA","t":"Ink6key","d":0.25,"r":[0.0,1.0]},{"n":"Ink6keyb","l":"Ink 6 Key Color","s":"RGBA","t":"Ink6key","d":0.15,"r":[0.0,1.0]},{"n":"Ink6range1","l":"Ink 6 Range (Low / High)","s":"Float","t":"Ink6range","d":0.0,"r":[0.0,1.0]},{"n":"Ink6range2","l":"Ink 6 Range (Low / High)","s":"Float","t":"Ink6range","d":1.0,"r":[0.0,1.0]},{"n":"Ink6dens","l":"Ink 6 Density","s":"Float","t":"Ink6dens","d":0.8,"r":[0.0,2.0]},{"n":"Ink6mode","l":"Ink 6 Mode","s":"Menu","t":"Ink6mode","d":"multiply","m":["Multiply","Opaque","Add"],"mn":["multiply","opaque","add"]},{"n":"Ink6screen","l":"Ink 6 Screen","s":"Menu","t":"Ink6screen","d":"global","m":["Global","Dots","Lines","Cross-hatch","Grain","None (solid)"],"mn":["global","dots","lines","cross","grain","none"]},{"n":"Ink6angle","l":"Ink 6 Screen Angle (deg)","s":"Float","t":"Ink6angle","d":60.0,"r":[-90.0,90.0]},{"n":"Ink6size","l":"Ink 6 Screen Size (×)","s":"Float","t":"Ink6size","d":1.0,"r":[0.5,3.0]}]},{"page":"Screen","pars":[{"n":"Halftone","l":"Screen Cell (px, 0 = off)","s":"Float","t":"Halftone","d":0.0,"r":[0.0,30.0]},{"n":"Screentype","l":"Screen Type","s":"Menu","t":"Screentype","d":"dots","m":["Dots","Lines","Cross-hatch","Grain (stochastic)"],"mn":["dots","lines","cross","grain"]}]},{"page":"Defects","pars":[{"n":"Banding","l":"Drum Banding","s":"Float","t":"Banding","d":0.0,"r":[0.0,1.0]},{"n":"Bandwidth","l":"Band Width (px)","s":"Float","t":"Bandwidth","d":40.0,"r":[4.0,200.0]},{"n":"Banddir","l":"Band Direction","s":"Menu","t":"Banddir","d":"vertical","m":["Vertical streaks","Horizontal bands"],"mn":["vertical","horizontal"]},{"n":"Ghost","l":"Ghosting","s":"Float","t":"Ghost","d":0.0,"r":[0.0,1.0]},{"n":"Ghostoff1","l":"Ghost Offset (px)","s":"Float","t":"Ghostoff","d":6.0,"r":[-40.0,40.0]},{"n":"Ghostoff2","l":"Ghost Offset (px)","s":"Float","t":"Ghostoff","d":-4.0,"r":[-40.0,40.0]},{"n":"Specks","l":"Unprinted Specks","s":"Float","t":"Specks","d":0.0,"r":[0.0,1.0]},{"n":"Strayink","l":"Stray Ink Specks","s":"Float","t":"Strayink","d":0.0,"r":[0.0,1.0]},{"n":"Speckscale","l":"Speck Spacing (px)","s":"Float","t":"Speckscale","d":20.0,"r":[4.0,100.0]},{"n":"Drift","l":"Registration Drift (px)","s":"Float","t":"Drift","d":0.0,"r":[0.0,40.0]},{"n":"Driftspeed","l":"Drift Speed (per beat)","s":"Float","t":"Driftspeed","d":0.25,"r":[0.0,4.0]}]},{"page":"Paper","pars":[{"n":"Paperpick","l":"Load Paper","s":"Menu","t":"Paperpick","d":"pick","m":["Load Paper…","Smooth white","Cream","Recycled","Kraft","Newsprint","Black","Transparent (no paper)"],"mn":["pick","plain","cream","recycled","kraft","newsprint","black","transparent"]},{"n":"Paperr","l":"Paper Color","s":"RGBA","t":"Paper","d":0.96,"r":[0.0,1.0]},{"n":"Paperg","l":"Paper Color","s":"RGBA","t":"Paper","d":0.94,"r":[0.0,1.0]},{"n":"Paperb","l":"Paper Color","s":"RGBA","t":"Paper","d":0.89,"r":[0.0,1.0]},{"n":"Paperalpha","l":"Paper Opacity","s":"Float","t":"Paperalpha","d":1.0,"r":[0.0,1.0]},{"n":"Papertexture","l":"Paper Texture","s":"Float","t":"Papertexture","d":0.3,"r":[0.0,1.0]}]},{"page":"Tone","pars":[{"n":"Fade","l":"Fade (lift blacks)","s":"Float","t":"Fade","d":0.0,"r":[0.0,0.5]},{"n":"Fadecolorr","l":"Fade Color","s":"RGBA","t":"Fadecolor","d":0.12,"r":[0.0,1.0]},{"n":"Fadecolorg","l":"Fade Color","s":"RGBA","t":"Fadecolor","d":0.1,"r":[0.0,1.0]},{"n":"Fadecolorb","l":"Fade Color","s":"RGBA","t":"Fadecolor","d":0.13,"r":[0.0,1.0]},{"n":"Contrast","l":"Contrast","s":"Float","t":"Contrast","d":1.0,"r":[0.5,1.5]},{"n":"Saturation","l":"Saturation","s":"Float","t":"Saturation","d":1.0,"r":[0.0,2.0]},{"n":"Tintr","l":"Tint","s":"RGBA","t":"Tint","d":1.0,"r":[0.0,1.0]},{"n":"Tintg","l":"Tint","s":"RGBA","t":"Tint","d":0.96,"r":[0.0,1.0]},{"n":"Tintb","l":"Tint","s":"RGBA","t":"Tint","d":0.88,"r":[0.0,1.0]},{"n":"Tintamount","l":"Tint Amount","s":"Float","t":"Tintamount","d":0.0,"r":[0.0,1.0]}]},{"page":"Looks","pars":[{"n":"Lookname","l":"Look Name","s":"Str","t":"Lookname","d":""},{"n":"Savelook","l":"Save Look","s":"Pulse","t":"Savelook"},{"n":"Looksfolder","l":"Looks Folder (empty = Documents/printFX_looks)","s":"Folder","t":"Looksfolder","d":""},{"n":"Openlooks","l":"Open Folder","s":"Pulse","t":"Openlooks"},{"n":"Refreshlooks","l":"Refresh List","s":"Pulse","t":"Refreshlooks"},{"n":"Lookinfo","l":"Info","s":"Str","t":"Lookinfo","ro":1,"d":""}]},{"page":"Tempo","pars":[{"n":"Sync","l":"Tempo Sync","s":"Menu","t":"Sync","d":"timeline","m":["Timeline Tempo","Manual BPM","Free (1 beat = 1 s)"],"mn":["timeline","manual","free"]},{"n":"Bpm","l":"Manual BPM","s":"Float","t":"Bpm","d":124.0,"r":[40.0,200.0]},{"n":"Resync","l":"Resync (beat = now)","s":"Pulse","t":"Resync"},{"n":"Misevery","l":"Reroll Print Every (beats)","s":"Menu","t":"Misevery","d":"0","m":["Off","1/4","1/2","1","2","4","8","16","32"],"mn":["0","0.25","0.5","1","2","4","8","16","32"]},{"n":"Misonhit","l":"Reroll Print on Audio Hit","s":"Toggle","t":"Misonhit","d":false}]},{"page":"Audio","pars":[{"n":"Audio","l":"Enable","s":"Toggle","t":"Audio","d":false},{"n":"Audiosource","l":"Source","s":"Menu","t":"Audiosource","sec":1,"d":"ctrl","m":["Input (in2)","audioCTRL (no cable)"],"mn":["input","ctrl"]},{"n":"Audioctrl","l":"audioCTRL (empty = first found)","s":"StrMenu","t":"Audioctrl","d":"","m":["audioCTRL"],"mn":["audioCTRL"]},{"n":"Audioinput","l":"Input Type","s":"Menu","t":"Audioinput","d":"auto","m":["Auto","Level (0-1)","Raw Audio"],"mn":["auto","level","raw"]},{"n":"Audiochan","l":"Channel (empty = all / level)","s":"Str","t":"Audiochan","d":""},{"n":"Lowsplit","l":"Low / Mid Split (Hz)","s":"Float","t":"Lowsplit","sec":1,"d":200.0,"r":[40.0,1000.0]},{"n":"Highsplit","l":"Mid / High Split (Hz)","s":"Float","t":"Highsplit","d":2500.0,"r":[500.0,12000.0]},{"n":"Audiogain","l":"Gain (raw)","s":"Float","t":"Audiogain","d":4.0,"r":[0.0,20.0]},{"n":"Lowtrim","l":"Low Trim","s":"Float","t":"Lowtrim","sec":1,"d":1.0,"r":[0.0,4.0]},{"n":"Midtrim","l":"Mid Trim","s":"Float","t":"Midtrim","d":1.0,"r":[0.0,4.0]},{"n":"Hightrim","l":"High Trim","s":"Float","t":"Hightrim","d":1.0,"r":[0.0,4.0]},{"n":"Audiogate","l":"Gate","s":"Float","t":"Audiogate","d":0.02,"r":[0.0,0.5]},{"n":"Audiolag","l":"Smooth (s)","s":"Float","t":"Audiolag","d":0.08,"r":[0.0,1.0]},{"n":"Hitband","l":"Hit Band","s":"Menu","t":"Hitband","sec":1,"d":"low","m":["Low","Mid","High","Full"],"mn":["low","mid","high","full"]},{"n":"Hitlevel","l":"Hit Level","s":"Float","t":"Hitlevel","d":0.5,"r":[0.0,1.0]},{"n":"Levellow","l":"Level Low","s":"Float","t":"Levellow","ro":1,"sec":1,"e":1,"r":[0.0,1.0]},{"n":"Levelmid","l":"Level Mid","s":"Float","t":"Levelmid","ro":1,"e":1,"r":[0.0,1.0]},{"n":"Levelhigh","l":"Level High","s":"Float","t":"Levelhigh","ro":1,"e":1,"r":[0.0,1.0]},{"n":"Levelfull","l":"Level Full","s":"Float","t":"Levelfull","ro":1,"e":1,"r":[0.0,1.0]},{"n":"Hits","l":"Hits","s":"Int","t":"Hits","ro":1,"d":0,"r":[0.0,1.0]}]},{"page":"Modulate","pars":[{"n":"M1target","l":"Mod 1 Target","s":"Menu","t":"M1target","d":"misreg"},{"n":"M1src","l":"Mod 1 Source","s":"Menu","t":"M1src","d":"low","m":["Off","Audio Low","Audio Mid","Audio High","Audio Full","Beat Pulse","Beat Random","LFO","Ramp"],"mn":["off","low","mid","high","full","pulse","random","lfo","ramp"]},{"n":"M1min","l":"Mod 1 Min","s":"Float","t":"M1min","d":0.0,"r":[0.0,30.0]},{"n":"M1max","l":"Mod 1 Max","s":"Float","t":"M1max","d":30.0,"r":[0.0,30.0]},{"n":"M1every","l":"Mod 1 Every (beats)","s":"Menu","t":"M1every","d":"1","m":["1/4","1/2","1","2","4","8","16","32"],"mn":["0.25","0.5","1","2","4","8","16","32"]},{"n":"M1steps","l":"Mod 1 Steps (0 = smooth)","s":"Int","t":"M1steps","d":0,"r":[0.0,16.0]},{"n":"M2target","l":"Mod 2 Target","s":"Menu","t":"M2target","sec":1,"d":"ghost"},{"n":"M2src","l":"Mod 2 Source","s":"Menu","t":"M2src","d":"high","m":["Off","Audio Low","Audio Mid","Audio High","Audio Full","Beat Pulse","Beat Random","LFO","Ramp"],"mn":["off","low","mid","high","full","pulse","random","lfo","ramp"]},{"n":"M2min","l":"Mod 2 Min","s":"Float","t":"M2min","d":0.0,"r":[0.0,1.0]},{"n":"M2max","l":"Mod 2 Max","s":"Float","t":"M2max","d":1.0,"r":[0.0,1.0]},{"n":"M2every","l":"Mod 2 Every (beats)","s":"Menu","t":"M2every","d":"1","m":["1/4","1/2","1","2","4","8","16","32"],"mn":["0.25","0.5","1","2","4","8","16","32"]},{"n":"M2steps","l":"Mod 2 Steps (0 = smooth)","s":"Int","t":"M2steps","d":0,"r":[0.0,16.0]},{"n":"M3target","l":"Mod 3 Target","s":"Menu","t":"M3target","sec":1,"d":"banding"},{"n":"M3src","l":"Mod 3 Source","s":"Menu","t":"M3src","d":"off","m":["Off","Audio Low","Audio Mid","Audio High","Audio Full","Beat Pulse","Beat Random","LFO","Ramp"],"mn":["off","low","mid","high","full","pulse","random","lfo","ramp"]},{"n":"M3min","l":"Mod 3 Min","s":"Float","t":"M3min","d":0.0,"r":[0.0,1.0]},{"n":"M3max","l":"Mod 3 Max","s":"Float","t":"M3max","d":1.0,"r":[0.0,1.0]},{"n":"M3every","l":"Mod 3 Every (beats)","s":"Menu","t":"M3every","d":"1","m":["1/4","1/2","1","2","4","8","16","32"],"mn":["0.25","0.5","1","2","4","8","16","32"]},{"n":"M3steps","l":"Mod 3 Steps (0 = smooth)","s":"Int","t":"M3steps","d":0,"r":[0.0,16.0]},{"n":"M4target","l":"Mod 4 Target","s":"Menu","t":"M4target","sec":1,"d":"pass"},{"n":"M4src","l":"Mod 4 Source","s":"Menu","t":"M4src","d":"off","m":["Off","Audio Low","Audio Mid","Audio High","Audio Full","Beat Pulse","Beat Random","LFO","Ramp"],"mn":["off","low","mid","high","full","pulse","random","lfo","ramp"]},{"n":"M4min","l":"Mod 4 Min","s":"Float","t":"M4min","d":0.0,"r":[0.0,1.0]},{"n":"M4max","l":"Mod 4 Max","s":"Float","t":"M4max","d":1.0,"r":[0.0,1.0]},{"n":"M4every","l":"Mod 4 Every (beats)","s":"Menu","t":"M4every","d":"1","m":["1/4","1/2","1","2","4","8","16","32"],"mn":["0.25","0.5","1","2","4","8","16","32"]},{"n":"M4steps","l":"Mod 4 Steps (0 = smooth)","s":"Int","t":"M4steps","d":0,"r":[0.0,16.0]},{"n":"M5target","l":"Mod 5 Target","s":"Menu","t":"M5target","sec":1,"d":"bleed"},{"n":"M5src","l":"Mod 5 Source","s":"Menu","t":"M5src","d":"off","m":["Off","Audio Low","Audio Mid","Audio High","Audio Full","Beat Pulse","Beat Random","LFO","Ramp"],"mn":["off","low","mid","high","full","pulse","random","lfo","ramp"]},{"n":"M5min","l":"Mod 5 Min","s":"Float","t":"M5min","d":0.0,"r":[0.0,1.0]},{"n":"M5max","l":"Mod 5 Max","s":"Float","t":"M5max","d":1.0,"r":[0.0,1.0]},{"n":"M5every","l":"Mod 5 Every (beats)","s":"Menu","t":"M5every","d":"1","m":["1/4","1/2","1","2","4","8","16","32"],"mn":["0.25","0.5","1","2","4","8","16","32"]},{"n":"M5steps","l":"Mod 5 Steps (0 = smooth)","s":"Int","t":"M5steps","d":0,"r":[0.0,16.0]},{"n":"M6target","l":"Mod 6 Target","s":"Menu","t":"M6target","sec":1,"d":"specks"},{"n":"M6src","l":"Mod 6 Source","s":"Menu","t":"M6src","d":"off","m":["Off","Audio Low","Audio Mid","Audio High","Audio Full","Beat Pulse","Beat Random","LFO","Ramp"],"mn":["off","low","mid","high","full","pulse","random","lfo","ramp"]},{"n":"M6min","l":"Mod 6 Min","s":"Float","t":"M6min","d":0.0,"r":[0.0,1.0]},{"n":"M6max","l":"Mod 6 Max","s":"Float","t":"M6max","d":1.0,"r":[0.0,1.0]},{"n":"M6every","l":"Mod 6 Every (beats)","s":"Menu","t":"M6every","d":"1","m":["1/4","1/2","1","2","4","8","16","32"],"mn":["0.25","0.5","1","2","4","8","16","32"]},{"n":"M6steps","l":"Mod 6 Steps (0 = smooth)","s":"Int","t":"M6steps","d":0,"r":[0.0,16.0]},{"n":"Modtrigger","l":"Pulse / Random Trigger","s":"Menu","t":"Modtrigger","sec":1,"d":"beat","m":["Beats","Audio Hit"],"mn":["beat","hit"]},{"n":"Moddecay","l":"Pulse Decay (of interval)","s":"Float","t":"Moddecay","d":1.0,"r":[0.05,1.0]},{"n":"Modglide","l":"Random Glide (of interval)","s":"Float","t":"Modglide","d":0.0,"r":[0.0,1.0]}]},{"page":"FX","pars":[{"n":"Drywet","l":"Dry/Wet","s":"Float","t":"Drywet","d":1.0,"r":[0.0,1.0]},{"n":"Bypass","l":"Bypass","s":"Toggle","t":"Bypass","d":false}]},{"page":"About","pars":[{"n":"Version","l":"Version","s":"Str","t":"Version","ro":1,"d":"1.1.1"},{"n":"Module","l":"Module","s":"Str","t":"Module","ro":1,"d":"printFX · Módulo 37 · FX"},{"n":"Docs","l":"Docs","s":"Str","t":"Docs","ro":1,"d":"docs/modulos/printFX_documentacion.md"},{"n":"Author","l":"Author","s":"Str","t":"Author","ro":1,"sec":1,"d":"l1vmet3s.av"},{"n":"License","l":"License","s":"Str","t":"License","ro":1,"d":"CC BY 4.0 · Creative Commons Attribution 4.0 International"},{"n":"Attribution","l":"Attribution","s":"Str","t":"Attribution","ro":1,"d":"printFX 1.1.1 by l1vmet3s.av, CC BY 4.0"},{"n":"Licenseurl","l":"License URL","s":"Str","t":"Licenseurl","ro":1,"d":"https://creativecommons.org/licenses/by/4.0/"}]}],"net":[{"n":"hit","ty":"constantCHOP","f":"CHOP","x":100,"y":1300,"w":130,"h":90,"e":[["rate","me.time.rate"],["autoexportroot","parent()"]]},{"n":"in1","ty":"inTOP","f":"TOP","x":-600,"y":0,"w":130,"h":90},{"n":"in2","ty":"inCHOP","f":"CHOP","x":-600,"y":950,"w":130,"h":90,"e":[["autoexportroot","parent()"]]},{"n":"out1","ty":"outTOP","f":"TOP","x":1000,"y":0,"w":130,"h":90,"i":["switch1"]},{"n":"util","ty":"textDAT","f":"DAT","x":-600,"y":450,"w":130,"h":90},{"n":"print","ty":"glslmultiTOP","f":"TOP","x":300,"y":0,"w":130,"h":90,"i":["in1","soft_sw","noise_tex","ink_tex"],"e":[["vec0valuex","['channels', 'inks'].index(parent().par.Printmode.eval()) + 1"],["vec0valuey","int(parent().par.Inkcount.eval())"],["vec0valuez","parent().par.Inkhard"],["vec0valuew","parent().par.Halftone"],["vec1valuex","(parent().par.Softamount.eval() if parent().par.Softness.eval() else 0)"],["vec2valuex","parent().op('audiomod').module.val(parent(), 'Misreg')"],["vec2valuey","parent().par.Misrot"],["vec2valuez","op('util').module.mis_seed(parent())"],["vec2valuew","parent().par.Rough"],["vec3valuex","parent().par.Roughscale"],["vec3valuey","parent().par.Erosion"],["vec3valuez","parent().par.Bleed"]],"rf":["print_shader"]},{"n":"am_cfg","ty":"tableDAT","f":"DAT","x":100,"y":1150,"w":130,"h":90},{"n":"am_lag","ty":"lagCHOP","f":"CHOP","x":-425,"y":1150,"w":130,"h":90,"i":["am_levels"],"e":[["lag1","parent().par.Audiolag"],["lag2","parent().par.Audiolag"],["autoexportroot","parent()"]]},{"n":"am_low","ty":"audiofilterCHOP","f":"CHOP","x":-75,"y":1050,"w":130,"h":90,"i":["am_mono"],"e":[["cutofffrequency","parent().par.Lowsplit"],["autoexportroot","parent()"]]},{"n":"am_mid","ty":"audiofilterCHOP","f":"CHOP","x":100,"y":950,"w":130,"h":90,"i":["am_midhp"],"e":[["cutofffrequency","parent().par.Highsplit"],["autoexportroot","parent()"]]},{"n":"am_rms","ty":"analyzeCHOP","f":"CHOP","x":450,"y":950,"w":130,"h":90,"i":["am_merge"],"e":[["autoexportroot","parent()"]]},{"n":"cross1","ty":"crossTOP","f":"TOP","x":650,"y":0,"w":130,"h":90,"i":["in1","null_fx"],"e":[["cross","parent().par.Drywet"]]},{"n":"am_high","ty":"audiofilterCHOP","f":"CHOP","x":-75,"y":850,"w":130,"h":90,"i":["am_mono"],"e":[["cutofffrequency","parent().par.Highsplit"],["autoexportroot","parent()"]]},{"n":"am_mono","ty":"mathCHOP","f":"CHOP","x":-250,"y":950,"w":130,"h":90,"i":["am_select"],"e":[["autoexportroot","parent()"]]},{"n":"ink_tex","ty":"choptoTOP","f":"TOP","x":-75,"y":-500,"w":130,"h":90,"rf":["ink_chop"]},{"n":"null_fx","ty":"nullTOP","f":"TOP","x":475,"y":0,"w":130,"h":90,"i":["print"]},{"n":"soft_sw","ty":"switchTOP","f":"TOP","x":-75,"y":-200,"w":130,"h":90,"i":["none_1px","soft_blur"],"e":[["index","int((parent().par.Softness.eval() and parent().par.Softamount.eval() > 0) or parent().par.Bleed.eval() > 0)"]]},{"n":"switch1","ty":"switchTOP","f":"TOP","x":825,"y":0,"w":130,"h":90,"i":["cross1","in1"],"e":[["index","int(parent().par.Bypass)"]]},{"n":"am_hitin","ty":"constantCHOP","f":"CHOP","x":-600,"y":1300,"w":130,"h":90,"e":[["const0value","op('audiomod').module.hit_in(parent())"],["rate","me.time.rate"],["autoexportroot","parent()"]]},{"n":"am_level","ty":"nullCHOP","f":"CHOP","x":-250,"y":1150,"w":130,"h":90,"i":["am_lag"],"e":[["autoexportroot","parent()"]]},{"n":"am_merge","ty":"mergeCHOP","f":"CHOP","x":275,"y":950,"w":130,"h":90,"i":["am_low","am_mid","am_high","am_mono"],"e":[["autoexportroot","parent()"]]},{"n":"am_midhp","ty":"audiofilterCHOP","f":"CHOP","x":-75,"y":950,"w":130,"h":90,"i":["am_mono"],"e":[["cutofffrequency","parent().par.Lowsplit"],["autoexportroot","parent()"]]},{"n":"audiomod","ty":"textDAT","f":"DAT","x":-250,"y":1450,"w":130,"h":90},{"n":"beat_lib","ty":"constantCHOP","f":"CHOP","x":-600,"y":860,"w":130,"h":90,"e":[["const0value","op('libclock').module.held(parent(), True)"],["rate","me.time.rate"],["autoexportroot","parent()"]]},{"n":"beat_src","ty":"switchCHOP","f":"CHOP","x":-250,"y":760,"w":130,"h":90,"i":["beat_speed","beat_lib"],"e":[["index","1 if parent().par.Sync.eval() == 'timeline' else 0"],["autoexportroot","parent()"]]},{"n":"ink_chop","ty":"dattoCHOP","f":"CHOP","x":-250,"y":-500,"w":130,"h":90,"e":[["rowindexend","me.inputTable.numRows - 1"],["rowexpr","re.match('.*',me.inputCell.val) != None"],["colindexend","me.inputTable.numCols - 1"],["colexpr","re.match('.*',me.inputCell.val) != None"],["autoexportroot","parent()"]],"rf":["ink_table"]},{"n":"libclock","ty":"textDAT","f":"DAT","x":-400,"y":450,"w":130,"h":90},{"n":"none_1px","ty":"constantTOP","f":"TOP","x":-250,"y":-350,"w":130,"h":90},{"n":"am_levels","ty":"constantCHOP","f":"CHOP","x":-600,"y":1150,"w":130,"h":90,"e":[["const0value","op('audiomod').module.gated(parent(), 0)"],["rate","me.time.rate"],["autoexportroot","parent()"],["const1value","op('audiomod').module.gated(parent(), 1)"],["const2value","op('audiomod').module.gated(parent(), 2)"],["const3value","op('audiomod').module.gated(parent(), 3)"]]},{"n":"am_select","ty":"selectCHOP","f":"CHOP","x":-425,"y":950,"w":130,"h":90,"i":["in2"],"e":[["channames","parent().par.Audiochan.eval().strip() or '*'"],["autoexportroot","parent()"]]},{"n":"beat_rate","ty":"constantCHOP","f":"CHOP","x":-600,"y":760,"w":130,"h":90,"e":[["const0value","op('util').module.rate(parent())"],["rate","me.time.rate"],["autoexportroot","parent()"]]},{"n":"ink_table","ty":"tableDAT","f":"DAT","x":-425,"y":-500,"w":130,"h":90},{"n":"noise_tex","ty":"glslTOP","f":"TOP","x":100,"y":-500,"w":130,"h":90,"rf":["noise_shader"]},{"n":"soft_blur","ty":"blurTOP","f":"TOP","x":-250,"y":-200,"w":130,"h":90,"i":["soft_down"],"e":[["size","parent().par.Softsize"]]},{"n":"soft_down","ty":"resolutionTOP","f":"TOP","x":-425,"y":-200,"w":130,"h":90,"i":["in1"]},{"n":"am_hitnull","ty":"nullCHOP","f":"CHOP","x":-250,"y":1300,"w":130,"h":90,"i":["am_hitlogic"],"e":[["cooktype","'always' if parent().par.Audio else 'selective'"],["autoexportroot","parent()"]]},{"n":"beat_speed","ty":"speedCHOP","f":"CHOP","x":-425,"y":760,"w":130,"h":90,"i":["beat_rate"],"e":[["autoexportroot","parent()"]]},{"n":"exec_start","ty":"executeDAT","f":"DAT","x":-200,"y":600,"w":130,"h":90,"e":[["fromop","parent()"]]},{"n":"null_beats","ty":"nullCHOP","f":"CHOP","x":-75,"y":760,"w":130,"h":90,"i":["beat_src"],"e":[["autoexportroot","parent()"]]},{"n":"param_exec","ty":"parameterexecuteDAT","f":"DAT","x":-200,"y":450,"w":130,"h":90,"e":[["fromop","parent()"]],"rf":[".."]},{"n":"am_exec_hit","ty":"chopexecuteDAT","f":"DAT","x":-75,"y":1300,"w":130,"h":90,"e":[["fromop","parent()"]],"rf":["am_hitnull"]},{"n":"am_hitlogic","ty":"logicCHOP","f":"CHOP","x":-425,"y":1300,"w":130,"h":90,"i":["am_hitin"],"e":[["autoexportroot","parent()"]]},{"n":"noise_shader","ty":"textDAT","f":"DAT","x":100,"y":-650,"w":130,"h":90},{"n":"print_shader","ty":"textDAT","f":"DAT","x":300,"y":175,"w":130,"h":90},{"n":"am_param_exec","ty":"parameterexecuteDAT","f":"DAT","x":-75,"y":1150,"w":130,"h":90,"e":[["fromop","parent()"]],"rf":[".."]}],"notes":{"Printmode":"Channels: separación CMY (3 capas fijas); Inks: las tintas de la página Inks","Inkcount":"Tintas activas en Inks (la Ink 1 queda encima)","Look":"Carga un look de fábrica o uno propio (★) y vuelve a &quot;Load Look…&quot;","Pass":"0–1. Fader de entrada de tintas: 0 = solo papel, 1 = todas. Mapeable","Passslip":"0–200. Cuánto empiezan desplazadas las tintas que van entrando","Inkhard":"0,5–6. Aprieta la cobertura hacia lleno / vacío","Misreg":"0–30. Desplazamiento y giro por capa (sorteado con la semilla)","Misrot":"0–3","Misseed":"0–1. Semilla del fuera de registro, las bandas y las motas","Rough":"0–8. Bordes rugosos","Roughscale":"1–40","Erosion":"0–1. Se come bordes y zonas con poca tinta","Bleed":"0–1. La tinta se corre (versión desenfocada)","Inktexture":"0–1. Poros donde la tinta no agarra","Texscale":"0,3–4. Tamaño de poros, erosión y moteado del papel","Softness":"Suaviza la imagen ANTES de separar en tintas (zonas de color menos ruidosas)","Softamount":"0–1","Softsize":"1–20","Ink1swatch":"Carga el color de una tinta de riso / imprenta (vuelve a &quot;Pick ink…&quot;)","Ink1src":"De qué parte de la imagen sale la tinta (Darks, Mids, Lights, canales, tonos, Key Color)","Ink1dens":"0–2. Multiplica la cobertura (0–2)","Ink1mode":"Multiply (transparente), Opaque (tapa; con trama reserva su zona), Add (suma luz)","Ink1screen":"Global usa Screen Type; None = maciza","Ink1angle":"-90–90. Ángulo de la trama","Ink1size":"0,5–3. Multiplica la celda global","Ink2swatch":"Carga el color de una tinta de riso / imprenta (vuelve a &quot;Pick ink…&quot;)","Ink2src":"De qué parte de la imagen sale la tinta (Darks, Mids, Lights, canales, tonos, Key Color)","Ink2dens":"0–2. Multiplica la cobertura (0–2)","Ink2mode":"Multiply (transparente), Opaque (tapa; con trama reserva su zona), Add (suma luz)","Ink2screen":"Global usa Screen Type; None = maciza","Ink2angle":"-90–90. Ángulo de la trama","Ink2size":"0,5–3. Multiplica la celda global","Ink3swatch":"Carga el color de una tinta de riso / imprenta (vuelve a &quot;Pick ink…&quot;)","Ink3src":"De qué parte de la imagen sale la tinta (Darks, Mids, Lights, canales, tonos, Key Color)","Ink3dens":"0–2. Multiplica la cobertura (0–2)","Ink3mode":"Multiply (transparente), Opaque (tapa; con trama reserva su zona), Add (suma luz)","Ink3screen":"Global usa Screen Type; None = maciza","Ink3angle":"-90–90. Ángulo de la trama","Ink3size":"0,5–3. Multiplica la celda global","Ink4swatch":"Carga el color de una tinta de riso / imprenta (vuelve a &quot;Pick ink…&quot;)","Ink4src":"De qué parte de la imagen sale la tinta (Darks, Mids, Lights, canales, tonos, Key Color)","Ink4dens":"0–2. Multiplica la cobertura (0–2)","Ink4mode":"Multiply (transparente), Opaque (tapa; con trama reserva su zona), Add (suma luz)","Ink4screen":"Global usa Screen Type; None = maciza","Ink4angle":"-90–90. Ángulo de la trama","Ink4size":"0,5–3. Multiplica la celda global","Ink5swatch":"Carga el color de una tinta de riso / imprenta (vuelve a &quot;Pick ink…&quot;)","Ink5src":"De qué parte de la imagen sale la tinta (Darks, Mids, Lights, canales, tonos, Key Color)","Ink5dens":"0–2. Multiplica la cobertura (0–2)","Ink5mode":"Multiply (transparente), Opaque (tapa; con trama reserva su zona), Add (suma luz)","Ink5screen":"Global usa Screen Type; None = maciza","Ink5angle":"-90–90. Ángulo de la trama","Ink5size":"0,5–3. Multiplica la celda global","Ink6swatch":"Carga el color de una tinta de riso / imprenta (vuelve a &quot;Pick ink…&quot;)","Ink6src":"De qué parte de la imagen sale la tinta (Darks, Mids, Lights, canales, tonos, Key Color)","Ink6dens":"0–2. Multiplica la cobertura (0–2)","Ink6mode":"Multiply (transparente), Opaque (tapa; con trama reserva su zona), Add (suma luz)","Ink6screen":"Global usa Screen Type; None = maciza","Ink6angle":"-90–90. Ángulo de la trama","Ink6size":"0,5–3. Multiplica la celda global","Halftone":"0–30. Celda de la trama en px (0 = sin trama)","Screentype":"Tipo de trama de las tintas con Screen = Global","Banding":"0–1. Franjas de tinta desigual del rodillo","Bandwidth":"4–200","Banddir":"Franjas verticales (como la alimentación del papel) u horizontales","Ghost":"0–1. Segunda imagen tenue desplazada","Specks":"0–1. Motas sin imprimir","Strayink":"0–1. Motas de tinta donde no toca","Speckscale":"4–100. Separación entre motas","Drift":"0–40. El registro se mueve despacio (a beats × velocidad)","Driftspeed":"0–4","Paperpick":"Carga un papel (color, textura y opacidad)","Paperr":"Papel en Custom; con alpha 0 e Invert, letras caladas","Paperg":"Papel en Custom; con alpha 0 e Invert, letras caladas","Paperb":"Papel en Custom; con alpha 0 e Invert, letras caladas","Paperalpha":"0–1. 0 = tintas sobre transparente","Papertexture":"0–1. Moteado isotrópico en 3 escalas; la tinta agarra peor en las zonas claras","Fade":"0–0,5. Negros levantados hacia Fade Color","Contrast":"0,5–1,5","Saturation":"0–2","Tintr":"Crece con la edad del eco","Tintg":"Crece con la edad del eco","Tintb":"Crece con la edad del eco","Tintamount":"0–1","Savelook":"Guarda la impresión actual como <code>&lt;Look Name&gt;.json<\/code>","Looksfolder":"Vacío = <code>Documentos\\printFX_looks<\/code>","Openlooks":"Abre la carpeta en el Explorador","Refreshlooks":"Relee la lista de looks propios","Lookinfo":"Último resultado de guardar / cargar","Sync":"Timeline = reloj común de la librería (libclock)","Bpm":"40–200","Resync":"Vuelve a poner el contador en fase: el siguiente golpe cae donde lo pulses","Misevery":"Reroll de semilla (fuera de registro, bandas, motas) cada N beats","Misonhit":"Reroll con cada golpe de audio","Audio":"Off: los slots de audio dejan el par tal cual; los modos de golpe vuelven a beats","Audiosource":"Input (in N) / audioCTRL (no cable)","Audioctrl":"Menú vivo: hermanos primero, después el resto del proyecto","Audioinput":"Auto (Raw si &gt; 1 kHz) / Level (0-1) / Raw Audio","Audiochan":"Con Level: canal del nivel; <code>band1..3<\/code> se usan si existen","Lowsplit":"Solo Raw","Highsplit":"Solo Raw","Audiogain":"Solo Raw; × compensación interna por banda (1 / 2,5 / 10 / 1)","Lowtrim":"Por banda, también con audioCTRL","Midtrim":"Por banda, también con audioCTRL","Hightrim":"Por banda, también con audioCTRL","Audiogate":"Por debajo, 0; encima se reescala a 0..1","Audiolag":"Lag de subida y bajada","Hitlevel":"Umbral del golpe (mínimo 0,12 s entre golpes)","Levellow":"Lectura","Levelmid":"Lectura","Levelhigh":"Lectura","Levelfull":"Lectura","Hits":"Nº de golpes","M1target":"Destinos del módulo; al cambiar, Min / Max al rango del par","M1src":"Off / Audio Low / Mid / High / Full / Beat Pulse / Beat Random / LFO / Ramp","M1min":"Sin tope (el par sí recorta si su clampMax lo hace)","M1max":"Sin tope (el par sí recorta si su clampMax lo hace)","M1every":"1/4 … 32; solo Pulse / Random / LFO / Ramp","M1steps":"Cuantiza la salida en N pasos","M2target":"Destinos del módulo; al cambiar, Min / Max al rango del par","M2src":"Off / Audio Low / Mid / High / Full / Beat Pulse / Beat Random / LFO / Ramp","M2min":"Sin tope (el par sí recorta si su clampMax lo hace)","M2max":"Sin tope (el par sí recorta si su clampMax lo hace)","M2every":"1/4 … 32; solo Pulse / Random / LFO / Ramp","M2steps":"Cuantiza la salida en N pasos","M3target":"Destinos del módulo; al cambiar, Min / Max al rango del par","M3src":"Off / Audio Low / Mid / High / Full / Beat Pulse / Beat Random / LFO / Ramp","M3min":"Sin tope (el par sí recorta si su clampMax lo hace)","M3max":"Sin tope (el par sí recorta si su clampMax lo hace)","M3every":"1/4 … 32; solo Pulse / Random / LFO / Ramp","M3steps":"Cuantiza la salida en N pasos","M4target":"Destinos del módulo; al cambiar, Min / Max al rango del par","M4src":"Off / Audio Low / Mid / High / Full / Beat Pulse / Beat Random / LFO / Ramp","M4min":"Sin tope (el par sí recorta si su clampMax lo hace)","M4max":"Sin tope (el par sí recorta si su clampMax lo hace)","M4every":"1/4 … 32; solo Pulse / Random / LFO / Ramp","M4steps":"Cuantiza la salida en N pasos","M5target":"Destinos del módulo; al cambiar, Min / Max al rango del par","M5src":"Off / Audio Low / Mid / High / Full / Beat Pulse / Beat Random / LFO / Ramp","M5min":"Sin tope (el par sí recorta si su clampMax lo hace)","M5max":"Sin tope (el par sí recorta si su clampMax lo hace)","M5every":"1/4 … 32; solo Pulse / Random / LFO / Ramp","M5steps":"Cuantiza la salida en N pasos","M6target":"Destinos del módulo; al cambiar, Min / Max al rango del par","M6src":"Off / Audio Low / Mid / High / Full / Beat Pulse / Beat Random / LFO / Ramp","M6min":"Sin tope (el par sí recorta si su clampMax lo hace)","M6max":"Sin tope (el par sí recorta si su clampMax lo hace)","M6every":"1/4 … 32; solo Pulse / Random / LFO / Ramp","M6steps":"Cuantiza la salida en N pasos","Modtrigger":"Beats / Audio Hit (sin golpes posibles, beats)","Moddecay":"Beat Pulse = (1 − fase / Decay)²","Modglide":"Fundido entre el valor anterior y el nuevo","Drywet":"0–1","Bypass":"Deja pasar la entrada tal cual: el efecto no se procesa","Version":"Versión del módulo","Module":"Nombre original del módulo","Docs":"Solo lectura","Author":"Firma","License":"Puedes usarlo, cambiarlo y compartirlo citando a l1vmet3s.av","Attribution":"Texto para citar","Licenseurl":"La licencia entera"},"types":{"analyzeCHOP":["Resumeix molts valors en un: mitjana, màxim, potència.","Resume muchos valores en uno: media, máximo, potencia.","Sums up many values into one: average, maximum, power."],"audiofilterCHOP":["Deixa passar una part del so: greus, mitjos o aguts.","Deja pasar una parte del sonido: graves, medios o agudos.","Lets part of the sound through: lows, mids or highs."],"blurTOP":["Desenfoca.","Desenfoca.","Blurs."],"chopexecuteDAT":["Executa Python quan canvia un canal: el cop d'un beat, per exemple.","Ejecuta Python cuando cambia un canal: el golpe de un beat, por ejemplo.","Runs Python when a channel changes: a beat hit, for instance."],"choptoTOP":["Converteix canals en una textura perquè un shader els llegeixi.","Convierte canales en una textura para que un shader los lea.","Turns channels into a texture so a shader can read them."],"constantCHOP":["Números fixos o calculats amb una expressió.","Números fijos o calculados con una expresión.","Fixed numbers, or numbers computed by an expression."],"constantTOP":["Un color pla, o una imatge buida d'un píxel que no costa res.","Un color plano, o una imagen vacía que no cuesta nada.","A flat colour, or an empty image that costs nothing."],"crossTOP":["Fos entre dues imatges: el Dry/Wet.","Fundido entre dos imágenes: el Dry/Wet.","Crossfades two images: the Dry/Wet."],"dattoCHOP":["Converteix una taula en canals.","Convierte una tabla en canales.","Turns a table into channels."],"executeDAT":["Executa Python al començament o al final de cada frame, o en carregar.","Ejecuta Python al principio o al final de cada frame, o al cargar.","Runs Python at the start or end of each frame, or on load."],"glslTOP":["Un shader: un petit programa que s'executa per a cada píxel a la GPU.","Un shader: un pequeño programa que se ejecuta para cada píxel en la GPU.","A shader: a small program run for every pixel on the GPU."],"glslmultiTOP":["Un shader amb moltes entrades o diverses sortides.","Un shader con muchas entradas o varias salidas.","A shader with many inputs or several outputs."],"inCHOP":["Entrada de números del mòdul.","Entrada de números del módulo.","The module's number input."],"inTOP":["Entrada d'imatge del mòdul.","Entrada de imagen del módulo.","The module's image input."],"lagCHOP":["Suavitza un senyal: atac i caiguda.","Suaviza una señal: ataque y caída.","Smooths a signal: attack and release."],"logicCHOP":["Converteix un valor en 0 o 1 segons un llindar.","Convierte un valor en 0 o 1 según un umbral.","Turns a value into 0 or 1 by a threshold."],"mathCHOP":["Opera amb canals: multiplica, suma, canvia de rang.","Opera con canales: multiplica, suma, cambia de rango.","Operates on channels: multiplies, adds, remaps."],"mergeCHOP":["Ajunta canals de diversos CHOP.","Junta canales de varios CHOP.","Joins channels from several CHOPs."],"nullCHOP":["No fa res: és el punt net d'on llegeixen els altres.","No hace nada: es el punto limpio de donde leen los demás.","Does nothing: it's the clean point others read from."],"nullTOP":["No fa res: el punt net d'on llegeixen els altres.","No hace nada: el punto limpio de donde leen los demás.","Does nothing: the clean point others read from."],"outTOP":["Sortida d'imatge del mòdul.","Salida de imagen del módulo.","The module's image output."],"parameterexecuteDAT":["Executa Python quan canvia un paràmetre del panell.","Ejecuta Python cuando cambia un parámetro del panel.","Runs Python when a panel parameter changes."],"resolutionTOP":["Canvia la mida de la imatge.","Cambia el tamaño de la imagen.","Changes the image size."],"selectCHOP":["Tria canals d'un altre CHOP.","Elige canales de otro CHOP.","Picks channels from another CHOP."],"speedCHOP":["Suma amb el temps: converteix velocitat en posició. Així es compten els beats.","Suma con el tiempo: convierte velocidad en posición. Así se cuentan los beats.","Adds up over time: turns speed into position. That's how beats are counted."],"switchCHOP":["Tria una de les entrades.","Elige una de las entradas.","Picks one of its inputs."],"switchTOP":["Tria una imatge. La que no es tria no es calcula.","Elige una imagen. La que no se elige no se calcula.","Picks an image. The one not picked isn't computed."],"tableDAT":["Una taula de files i columnes.","Una tabla de filas y columnas.","A table of rows and columns."],"textDAT":["Text: codi Python, un shader o una nota.","Texto: código Python, un shader o una nota.","Text: Python code, a shader or a note."]}}</script>
+</main>
+<div class="wrap"><footer><span>l1vmet3s.av · <a href="https://github.com/l1vmet3s/touchdesigner">GitHub</a></span><span class="cc"><b>CC BY 4.0</b> <span data-l="ca" lang="ca"><a href="https://creativecommons.org/licenses/by/4.0/deed.ca">Creative Commons Reconeixement 4.0</a></span><span data-l="es" lang="es"><a href="https://creativecommons.org/licenses/by/4.0/deed.es">Creative Commons Reconocimiento 4.0</a></span><span data-l="en" lang="en"><a href="https://creativecommons.org/licenses/by/4.0/deed.en">Creative Commons Attribution 4.0</a></span></span></footer></div>
+<script src="docs.js"></script>
+</body>
+</html>

@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>stepseqCTRL · l1vmet3s.av</title>
+<meta name="description" content="A four-slot sequencer, one per beat: number, integer, toggle or colour.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Redaction+35:ital,wght@0,400;0,700;1,400&family=Datatype:wdth,wght@50..100,100..900&display=swap">
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+<div class="top"><div class="wrap"><a class="brand" href="index.html">l1vmet3s<span>.av</span></a><nav><a href="index.html" aria-current="page"><span data-l="ca" lang="ca">Mòduls</span><span data-l="es" lang="es">Módulos</span><span data-l="en" lang="en">Modules</span></a><a href="news.html"><span data-l="ca" lang="ca">Novetats</span><span data-l="es" lang="es">Novedades</span><span data-l="en" lang="en">News</span></a><a href="start.html"><span data-l="ca" lang="ca">Començar</span><span data-l="es" lang="es">Empezar</span><span data-l="en" lang="en">Start</span></a><a href="concepts.html"><span data-l="ca" lang="ca">Idees</span><span data-l="es" lang="es">Ideas</span><span data-l="en" lang="en">Ideas</span></a><a href="method.html"><span data-l="ca" lang="ca">Taller</span><span data-l="es" lang="es">Taller</span><span data-l="en" lang="en">Workshop</span></a></nav>
+<div class="langs" role="group" aria-label="Idioma"><button data-lang="ca">CA</button><button data-lang="es">ES</button><button data-lang="en">EN</button></div></div></div>
+<main>
+<div class="r-ctrl"><header class="wrap mh"><div class="crumb"><a href="index.html"><span data-l="ca" lang="ca">Mòduls</span><span data-l="es" lang="es">Módulos</span><span data-l="en" lang="en">Modules</span></a><span>/</span><a href="index.html?fam=CTRL#moduls">CTRL</a></div>
+<h1>stepseq<i>CTRL</i></h1><p class="lead"><span data-l="ca" lang="ca">Seqüenciador de quatre caselles, una per cop: número, enter, interruptor o color.</span><span data-l="es" lang="es">Secuenciador de cuatro casillas, una por golpe: número, entero, interruptor o color.</span><span data-l="en" lang="en">A four-slot sequencer, one per beat: number, integer, toggle or colour.</span></p>
+<div class="facts"><span>v<b>2.0.0</b></span><span><b>30</b> <span data-l="ca" lang="ca">controls</span><span data-l="es" lang="es">controles</span><span data-l="en" lang="en">controls</span></span><span><b>29</b> <span data-l="ca" lang="ca">operadors</span><span data-l="es" lang="es">operadores</span><span data-l="en" lang="en">operators</span></span><span><b>265</b> <span data-l="ca" lang="ca">línies de codi</span><span data-l="es" lang="es">líneas de código</span><span data-l="en" lang="en">lines of code</span></span><span><b>11</b> KB</span></div><div class="getbar"><a class="btn primary" href="../tox/CTRL/stepseqCTRL.tox" download><span data-l="ca" lang="ca">Baixa</span><span data-l="es" lang="es">Descargar</span><span data-l="en" lang="en">Download</span> stepseqCTRL.tox</a></div></header>
+<div class="wrap mbody"><aside class="rail"><ol><li><a href="#look"><span data-l="ca" lang="ca">Mirar</span><span data-l="es" lang="es">Mirar</span><span data-l="en" lang="en">Look</span></a></li><li><a href="#use"><span data-l="ca" lang="ca">Usar</span><span data-l="es" lang="es">Usar</span><span data-l="en" lang="en">Use</span></a></li><li><a href="#pars"><span data-l="ca" lang="ca">Paràmetres</span><span data-l="es" lang="es">Parámetros</span><span data-l="en" lang="en">Parameters</span></a></li><li><a href="#understand"><span data-l="ca" lang="ca">Entendre</span><span data-l="es" lang="es">Entender</span><span data-l="en" lang="en">Understand</span></a></li><li><a href="#inside"><span data-l="ca" lang="ca">Per dins</span><span data-l="es" lang="es">Por dentro</span><span data-l="en" lang="en">Inside</span></a></li><li><a href="#workshop"><span data-l="ca" lang="ca">Taller</span><span data-l="es" lang="es">Taller</span><span data-l="en" lang="en">Workshop</span></a></li></ol></aside><div>
+<section id="look" aria-label="Look">
+<div class="mimg tile"><img src="img/stepseqCTRL.webp" width="320" height="120" alt="stepseqCTRL"></div>
+<div class="ports"><ul><li><em><span data-l="ca" lang="ca">sense entrades</span><span data-l="es" lang="es">sin entradas</span><span data-l="en" lang="en">no inputs</span></em></li></ul><div class="bx">stepseqCTRL</div><ul class="o"><li><b>out1</b><span class="fm">CHOP</span><em>value</em></li><li><b>out2</b><span class="fm">CHOP</span><em>pulse</em></li><li><b>out3</b><span class="fm">CHOP</span><em>step</em></li><li><b>out4</b><span class="fm">CHOP</span><em>all</em></li></ul></div></section>
+<section id="use"><div class="sec-head"><h2><span data-l="ca" lang="ca">Usar</span><span data-l="es" lang="es">Usar</span><span data-l="en" lang="en">Use</span></h2></div><div class="stackv">
+<div class="try"><b><span data-l="ca" lang="ca">Prova això</span><span data-l="es" lang="es">Prueba esto</span><span data-l="en" lang="en">Try this</span></b><p><span data-l="ca" lang="ca">Posa <code>Type</code> en Color i porta la sortida al color d&#x27;un altre mòdul: quatre colors a tempo.</span><span data-l="es" lang="es">Pon <code>Type</code> en Color y lleva la salida al color de otro módulo: cuatro colores a tempo.</span><span data-l="en" lang="en">Set <code>Type</code> to Color and send the output to another module&#x27;s colour: four colours in tempo.</span></p></div>
+<p class="esn"><span data-l="ca" lang="ca">Aquesta part és en castellà.</span><span data-l="es" lang="es"></span><span data-l="en" lang="en">This part is in Spanish.</span></p>
+<div class="md" lang="es"><ol><li>Arrastrar <code>tox/CTRL/stepseqCTRL.tox</code> al proyecto.</li><li>Escribir los 4 valores (o colores), elegir Steps Used y Step Length, y cablear <code>out1</code> al parámetro (o <code>op(&#x27;stepseqCTRL/out4&#x27;)[&#x27;value&#x27;]</code>); <code>out2</code> para disparar algo en cada cambio.</li><li>Contratiempo: Offset ½. Rotar la secuencia: Start Step.</li><li>Alinear con el tema: Resync en el primer tiempo (en Timeline realinea todos los módulos), o Tap Tempo si no hay tempo.</li></ol></div>
+<h3><span data-l="ca" lang="ca">Va bé amb</span><span data-l="es" lang="es">Va bien con</span><span data-l="en" lang="en">Goes well with</span></h3><div class="mate"><a class="r-ctrl" href="beatCTRL.html">beatCTRL</a><a class="r-src" href="mediaGEN.html">mediaGEN</a><a class="r-src" href="clipjumpGEN.html">clipjumpGEN</a></div>
+</div></section>
+<section id="pars"><div class="sec-head"><h2><span data-l="ca" lang="ca">Paràmetres</span><span data-l="es" lang="es">Parámetros</span><span data-l="en" lang="en">Parameters</span></h2></div><p class="hint" style="margin-bottom:16px"><span data-l="ca" lang="ca">El panell real del mòdul amb els seus valors per defecte. Prem una fila per saber què fa; les notes són en castellà.</span><span data-l="es" lang="es">El panel real del módulo con sus valores por defecto. Pulsa una fila para saber qué hace.</span><span data-l="en" lang="en">The module's real panel with its default values. Press a row to see what it does; notes are in Spanish.</span></p><div class="pp" id="panel"></div></section>
+<section id="understand"><div class="sec-head"><h2><span data-l="ca" lang="ca">Entendre</span><span data-l="es" lang="es">Entender</span><span data-l="en" lang="en">Understand</span></h2></div><div class="stackv"><p class="big"><span data-l="ca" lang="ca">La casella activa no és un comptador que avança: surt de la posició del rellotge a cada frame. Encara que el projecte s&#x27;encalli, no perd mai el pas.</span><span data-l="es" lang="es">La casilla activa no es un contador que avanza: sale de la posición del reloj en cada frame. Aunque el proyecto se atasque, nunca pierde el paso.</span><span data-l="en" lang="en">The active slot isn&#x27;t a counter moving forward: it comes from the clock&#x27;s position every frame. Even if the project stalls, it never loses its step.</span></p>
+<p class="esn"><span data-l="ca" lang="ca">Aquesta part és en castellà.</span><span data-l="es" lang="es"></span><span data-l="en" lang="en">This part is in Spanish.</span></p><div class="cards" lang="es"><div class="card"><h3>Con más detalle</h3><p>La casilla actual sale de la posición del reloj común en cada frame: nunca se salta un paso. Tile con el valor de cada casilla.</p></div><div class="card"><h3>La idea</h3><p>Mandar un valor distinto a un parámetro en cada golpe sin programar nada.</p></div></div>
+<h3><span data-l="ca" lang="ca">Les idees que hi ha a sota</span><span data-l="es" lang="es">Las ideas que hay debajo</span><span data-l="en" lang="en">The ideas underneath</span></h3><div class="mate"><a href="concepts.html#rellotge"><span data-l="ca" lang="ca">Un sol rellotge</span><span data-l="es" lang="es">Un solo reloj</span><span data-l="en" lang="en">One clock</span></a></div>
+</div></section>
+<section id="inside"><div class="sec-head"><h2><span data-l="ca" lang="ca">Per dins</span><span data-l="es" lang="es">Por dentro</span><span data-l="en" lang="en">Inside</span></h2></div><div class="netbar" id="netbar"></div><div class="inside"><div class="net" id="net"></div><aside class="info" id="netinfo" aria-live="polite"></aside></div>
+<div style="margin-top:24px"><p class="esn"><span data-l="ca" lang="ca">Aquesta part és en castellà.</span><span data-l="es" lang="es"></span><span data-l="en" lang="en">This part is in Spanish.</span></p>
+<details class="fold "><summary>El recorrido de la señal <small>esquema en texto</small></summary><div class="in md"><pre class="code">beat_rate (beats/s por expresión) → beat_speed (Speed CHOP) → null_beats   (Manual / Free)
+libclock (reloj común, Timeline) ─┐
+                                  └→ util.beats() → pos → index / slot / phase
+clock (index por expresión) → null_clock (Cook Always) → exec_clock (index cambia → pulso)
+param_exec: Resync · Tap
+state (pulse) + live (value, r, g, b, step por expresión) → merge_all → null_all (Cook Always)
+null_all → sel_value → out1 · sel_pulse → out2 · sel_step → out3 · null_all → out4
+panel_bg (GLSL) + panel_val1…4 + panel_info (Text TOP) → panel_comp → null_panel  (tile)</pre>
+<h3>Salidas (orden de los conectores)</h3>
+<div class="table-wrap"><table><thead><tr><th>#</th><th>Canal</th><th>Qué es</th></tr></thead><tbody><tr><td>1</td><td><code>value</code> (o <code>r g b</code>)</td><td>Valor de la casilla actual (con Glide); en Type Color, 3 canales</td></tr><tr><td>2</td><td><code>pulse</code></td><td>1 durante un frame en cada cambio de casilla</td></tr><tr><td>3</td><td><code>step</code></td><td>Casilla actual (1–4)</td></tr><tr><td>4</td><td><code>all</code></td><td>Todos los canales (para <code>op(&#x27;stepseqCTRL/out4&#x27;)[&#x27;value&#x27;]</code>)</td></tr></tbody></table></div></div></details>
+<details class="fold "><summary>Operador a operador <small>configuración clave</small></summary><div class="in md"><div class="table-wrap"><table><thead><tr><th>Operador</th><th>Configuración clave</th></tr></thead><tbody><tr><td><code>libclock</code></td><td>Text DAT (Python) con el reloj común; mismo texto en todos los módulos a tempo</td></tr><tr><td><code>beat_rate</code> → <code>beat_speed</code> → <code>null_beats</code></td><td>Contador propio para Manual / Free (Speed CHOP integra: sin saltos al cambiar el tempo)</td></tr><tr><td><code>clock</code> → <code>null_clock</code> → <code>exec_clock</code></td><td><code>index = int(pos // 1)</code>; Null <b>Cook Always</b>; valueChange → <code>on_step</code> (pulso)</td></tr><tr><td><code>state</code></td><td>Constant CHOP <code>pulse</code>; 1 en el cambio y <code>run(…= 0, delayFrames=1)</code></td></tr><tr><td><code>live</code></td><td>Constant CHOP por expresión: <code>value</code>, <code>r</code>, <code>g</code>, <code>b</code>, <code>step</code> (de la casilla actual: nunca se salta)</td></tr><tr><td><code>sel_value</code></td><td><code>channames</code> por expresión: <code>r g b</code> en Color, <code>value</code> en el resto</td></tr><tr><td><code>out1…out4</code></td><td>Out CHOP con <code>label</code> = nombre del canal</td></tr><tr><td><code>panel_bg</code></td><td>GLSL 320 × 120: casillas con barra de nivel (o su color), marco en la actual, barra de fase. Uniforms <code>uS</code> (casillas, actual, fase, tipo), <code>uV</code> (valores normalizados), <code>uC0…uC3</code></td></tr><tr><td><code>panel_val1…4</code></td><td>Text TOP con <code>label(k)</code> centrado en cada casilla; solo cocinan cuando cambia un Step o el Type</td></tr><tr><td><code>panel_info</code></td><td>Text TOP: BPM, Step Length, Offset, &quot;stopped&quot;; Fit If Too Big</td></tr><tr><td>COMP</td><td><code>opviewer</code> = <code>null_panel</code> (Panel on) o <code>out4</code>; Current / Tempo con <code>me.op(&#x27;util&#x27;)</code></td></tr></tbody></table></div></div></details>
+</div>
+</section>
+<section id="workshop"><div class="sec-head"><h2><span data-l="ca" lang="ca">Taller</span><span data-l="es" lang="es">Taller</span><span data-l="en" lang="en">Workshop</span></h2></div><div class="stackv">
+<h3><span data-l="ca" lang="ca">El codi</span><span data-l="es" lang="es">El código</span><span data-l="en" lang="en">The code</span></h3><div><details class="fold src" id="src-util"><summary><code>util</code> <small>python · 183 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python"># util: reloj integrado, casilla actual y valores (Python solo en el cambio de casilla para el
+# pulso; el valor se calcula por expresión desde la casilla actual, así nunca se salta).
+# Estado en comp.storage: ss_origin (beats del Resync), ss_prev (casilla anterior), ss_taps.
+
+
+def rate(comp):
+	&quot;&quot;&quot;Beats por segundo (0 con Play off); lo integra beat_speed.&quot;&quot;&quot;
+	p = comp.par
+	if not p.Play.eval():
+		return 0.0
+	mode = p.Sync.eval()
+	if mode == &#x27;manual&#x27;:
+		return max(p.Bpm.eval(), 1.0) / 60.0
+	if mode == &#x27;free&#x27;:
+		return 1.0
+	t = op(&#x27;/local/time&#x27;)
+	try:
+		return float(t.par.tempo.eval()) / 60.0 if t is not None else float(comp.time.tempo) / 60.0
+	except Exception:
+		return 2.0
+
+
+def tempo(comp):
+	p = comp.par
+	mode = p.Sync.eval()
+	if mode == &#x27;manual&#x27;:
+		return round(max(p.Bpm.eval(), 1.0), 2)
+	if mode == &#x27;free&#x27;:
+		return 60.0
+	t = op(&#x27;/local/time&#x27;)
+	try:
+		return round(float(t.par.tempo.eval()), 2) if t is not None else round(float(comp.time.tempo), 2)
+	except Exception:
+		return 120.0
+
+
+def beats(comp):
+	&quot;&quot;&quot;Timeline: el reloj común de la librería (libclock), alineado con los demás módulos; congelado
+	con Play off. Manual / Free: el contador propio (beat_speed).&quot;&quot;&quot;
+	lc = comp.op(&#x27;libclock&#x27;)
+	if comp.par.Sync.eval() == &#x27;timeline&#x27; and lc is not None:
+		if comp.par.Play.eval():
+			b = lc.module.beats()
+			comp.store(&#x27;ss_frozen&#x27;, b)
+			return b
+		return comp.fetch(&#x27;ss_frozen&#x27;, 0.0, search=False)
+	n = comp.op(&#x27;null_beats&#x27;)
+	return float(n[0].eval()) if n is not None and n.numChans else 0.0
+
+
+def origin(comp):
+	&quot;&quot;&quot;Origen: en Timeline el del reloj común (Resync global); si no, el propio.&quot;&quot;&quot;
+	return 0.0 if comp.par.Sync.eval() == &#x27;timeline&#x27; else comp.fetch(&#x27;ss_origin&#x27;, 0.0, search=False)
+
+
+def nsteps(comp):
+	return int(comp.par.Steps.eval())
+
+
+def length(comp):
+	return float(comp.par.Steplength.eval())
+
+
+def pos(comp):
+	&quot;&quot;&quot;Posición en casillas desde el Resync, con Offset (fracción de beat).&quot;&quot;&quot;
+	return (beats(comp) - origin(comp) - float(comp.par.Offset.eval())) / length(comp)
+
+
+def index(comp):
+	&quot;&quot;&quot;Índice absoluto de casilla (sube 1 en cada cambio).&quot;&quot;&quot;
+	return int(pos(comp) // 1)
+
+
+def slot(comp, i=None):
+	&quot;&quot;&quot;Casilla 0..Steps-1 para el índice i (por defecto el actual), con Start Step.&quot;&quot;&quot;
+	if i is None:
+		i = index(comp)
+	n = nsteps(comp)
+	return (i + int(comp.par.Startstep.eval()) - 1) % n
+
+
+def phase(comp):
+	x = pos(comp)
+	return x - int(x // 1)
+
+
+def raw(comp, k):
+	&quot;&quot;&quot;Valor de la casilla k (0..3) según Type: escalar o (r, g, b).&quot;&quot;&quot;
+	p = comp.par
+	t = p.Type.eval()
+	if t == &#x27;color&#x27;:
+		return tuple(getattr(p, &#x27;Color%d%s&#x27; % (k + 1, c)).eval() for c in &#x27;rgb&#x27;)
+	v = getattr(p, &#x27;Step%d&#x27; % (k + 1)).eval()
+	if t == &#x27;int&#x27;:
+		return float(round(v))
+	if t == &#x27;toggle&#x27;:
+		return 1.0 if v &gt;= 0.5 else 0.0
+	return v
+
+
+def value(comp):
+	&quot;&quot;&quot;Valor actual con Glide: de la casilla anterior a la actual en Glide × paso (lineal).
+	Int y Toggle no se deslizan.&quot;&quot;&quot;
+	i = index(comp)
+	cur = raw(comp, slot(comp, i))
+	g = comp.par.Glide.eval()
+	if g &lt;= 0.0 or comp.par.Type.eval() in (&#x27;int&#x27;, &#x27;toggle&#x27;):
+		return cur
+	prev = raw(comp, slot(comp, i - 1))
+	t = min(phase(comp) / g, 1.0)
+	if isinstance(cur, tuple):
+		return tuple(a + (b - a) * t for a, b in zip(prev, cur))
+	return prev + (cur - prev) * t
+
+
+def scalar(comp):
+	v = value(comp)
+	return sum(v) / 3.0 if isinstance(v, tuple) else v
+
+
+def channel(comp, c):
+	v = value(comp)
+	if not isinstance(v, tuple):
+		return v
+	return v[&#x27;rgb&#x27;.index(c)]
+
+
+def on_step(comp):
+	&quot;&quot;&quot;Desde exec_clock (cambió el índice de casilla): pulso de un frame.&quot;&quot;&quot;
+	st = comp.op(&#x27;state&#x27;)
+	if st is None or not comp.par.Play.eval():
+		return
+	st.par.const0value = 1.0
+	run(&quot;args[0].op(&#x27;state&#x27;).par.const0value = 0.0&quot;, comp, delayFrames=1)
+
+
+def resync(comp):
+	&quot;&quot;&quot;Step 1 (Start Step) empieza ahora. En Timeline es GLOBAL: mueve el reloj común y realinea
+	todos los módulos de la librería a la vez.&quot;&quot;&quot;
+	lc = comp.op(&#x27;libclock&#x27;)
+	if comp.par.Sync.eval() == &#x27;timeline&#x27; and lc is not None:
+		lc.module.resync()
+	else:
+		comp.store(&#x27;ss_origin&#x27;, beats(comp))
+
+
+def tap(comp):
+	&quot;&quot;&quot;Tap Tempo: 2+ toques (&lt; 2 s) → BPM medio de los últimos, Manual BPM y Resync en el último.&quot;&quot;&quot;
+	now = absTime.seconds
+	taps = [t for t in comp.fetch(&#x27;ss_taps&#x27;, [], search=False) if now - t &lt; 8.0]
+	if taps and now - taps[-1] &gt; 2.0:
+		taps = []
+	taps = (taps + [now])[-5:]
+	comp.store(&#x27;ss_taps&#x27;, taps)
+	if len(taps) &gt;= 2:
+		gaps = [b - a for a, b in zip(taps, taps[1:])]
+		p = comp.par
+		p.Bpm = round(min(max(60.0 / (sum(gaps) / len(gaps)), 40.0), 300.0), 2)
+		p.Sync = &#x27;manual&#x27;
+		resync(comp)
+
+
+def label(comp, k):
+	&quot;&quot;&quot;Texto de la casilla k en el tile.&quot;&quot;&quot;
+	if k &gt;= nsteps(comp):
+		return &#x27;&#x27;
+	t = comp.par.Type.eval()
+	if t == &#x27;color&#x27;:
+		return &#x27;&#x27;
+	v = raw(comp, k)
+	if t == &#x27;toggle&#x27;:
+		return &#x27;ON&#x27; if v &gt; 0.5 else &#x27;OFF&#x27;
+	if t == &#x27;int&#x27;:
+		return &#x27;%d&#x27; % v
+	return &#x27;%.2f&#x27; % v
+
+
+def info(comp):
+	p = comp.par
+	off = {&#x27;0&#x27;: &#x27;&#x27;, &#x27;0.25&#x27;: &#x27;  ·  offset 1/4&#x27;, &#x27;0.5&#x27;: &#x27;  ·  off-beat&#x27;, &#x27;0.75&#x27;: &#x27;  ·  offset 3/4&#x27;}[p.Offset.eval()]
+	ln = {&#x27;0.25&#x27;: &#x27;1/4&#x27;, &#x27;0.5&#x27;: &#x27;1/2&#x27;}.get(p.Steplength.eval(), p.Steplength.eval())
+	return &#x27;%.1f BPM  ·  step %s%s%s&#x27; % (tempo(comp), ln, off, &#x27;&#x27; if p.Play.eval() else &#x27;  ·  stopped&#x27;)
+</pre></details><details class="fold src" id="src-exec_clock"><summary><code>exec_clock</code> <small>python · 16 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python">def onOffToOn(channel, sampleIndex, val, prev):
+	return
+
+def whileOn(channel, sampleIndex, val, prev):
+	return
+
+def onOnToOff(channel, sampleIndex, val, prev):
+	return
+
+def whileOff(channel, sampleIndex, val, prev):
+	return
+
+def onValueChange(channel, sampleIndex, val, prev):
+	op(&#x27;util&#x27;).module.on_step(parent())
+	return
+</pre></details><details class="fold src" id="src-param_exec"><summary><code>param_exec</code> <small>python · 26 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python">def onValueChange(par, prev):
+	return
+
+def onValuesChanged(changes):
+	return
+
+def onPulse(par):
+	u = op(&#x27;util&#x27;).module
+	if par.name == &#x27;Resync&#x27;:
+		u.resync(parent())
+	elif par.name == &#x27;Tap&#x27;:
+		u.tap(parent())
+	return
+
+def onExpressionChange(par, val, prev):
+	return
+
+def onExportChange(par, val, prev):
+	return
+
+def onEnableChange(par, val, prev):
+	return
+
+def onModeChange(par, val, prev):
+	return
+</pre></details><details class="fold src" id="src-panel_shader"><summary><code>panel_shader</code> <small>glsl · 40 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="glsl">// panel: casillas (valor como barra o color), la actual con marco claro, barra de fase abajo
+uniform vec4 uS;     // x = casillas usadas, y = casilla actual (0..3), z = fase en la casilla, w = tipo (3 = color)
+uniform vec4 uV;     // valores de las 4 casillas normalizados 0..1 (barra)
+uniform vec4 uC0, uC1, uC2, uC3;   // colores (tipo Color)
+out vec4 fragColor;
+void main() {
+	vec2 uv = vUV.st;
+	vec2 px = uv * uTDOutputInfo.res.zw;
+	vec3 col = vec3(0.06);
+	int n = int(uS.x + 0.5);
+	int cur = int(uS.y + 0.5);
+	const float TOP = 0.78, BOT = 0.16;                 // zona de casillas (arriba: texto de estado)
+	if (uv.y &gt; BOT &amp;&amp; uv.y &lt; TOP) {
+		float w = 1.0 / float(n);
+		int k = int(uv.x / w);
+		float lx = uv.x - float(k) * w;
+		float gap = 3.0 / uTDOutputInfo.res.z;
+		if (k &lt; n &amp;&amp; lx &gt; gap &amp;&amp; lx &lt; w - gap) {
+			vec3 c = (k == 0) ? uC0.rgb : (k == 1) ? uC1.rgb : (k == 2) ? uC2.rgb : uC3.rgb;
+			float v = (k == 0) ? uV.x : (k == 1) ? uV.y : (k == 2) ? uV.z : uV.w;
+			bool on = (k == cur);
+			if (uS.w &gt; 2.5) col = c * (on ? 1.0 : 0.45);
+			else {
+				col = on ? vec3(0.22, 0.2, 0.12) : vec3(0.13);
+				float ly = (uv.y - BOT) / (TOP - BOT);
+				if (ly &lt; v) col = on ? vec3(0.95, 0.6, 0.2) : vec3(0.35, 0.3, 0.25);
+			}
+			float ex = min(lx - gap, w - gap - lx) * uTDOutputInfo.res.z;
+			float ey = min(uv.y - BOT, TOP - uv.y) * uTDOutputInfo.res.w;
+			if (on &amp;&amp; min(ex, ey) &lt; 2.5) col = vec3(1.0);   // marco de la casilla actual
+		}
+	}
+	if (uv.y &lt; 0.06) {                                     // fase dentro de la casilla
+		col = vec3(0.16);
+		float w = 1.0 / float(n);
+		if (uv.x &lt; (float(cur) + uS.z) * w) col = vec3(0.3, 0.8, 0.45);
+	}
+	fragColor = TDOutputSwizzle(vec4(col, 1.0));
+}
+</pre></details></div>
+<div><p class="esn"><span data-l="ca" lang="ca">Aquesta part és en castellà.</span><span data-l="es" lang="es"></span><span data-l="en" lang="en">This part is in Spanish.</span></p>
+<details class="fold "><summary>Decisiones de diseño</summary><div class="in md"><ul><li><b>4 casillas, una por golpe</b> (con el autor): descartado el patrón escrito por letras, farragoso en directo. Steps Used 2–4, Step Length y Offset cubren el contratiempo y los ritmos lentos.</li><li><b>Valor por expresión desde la casilla actual</b>: la casilla sale de la posición del reloj en cada frame, así un frame largo no se come un paso (en la v1 se saltaban). El pulso es lo único que va por CHOP Execute.</li><li><b>Glide lineal</b> como fracción del paso; Int y Toggle no se deslizan.</li><li><b>Reloj común (libclock)</b> en vez de un contador por módulo: dos módulos con el mismo tempo pero creados en momentos distintos tenían fases distintas (0,05 frente a 0,82). Un solo contador que integra el tempo: coinciden y no saltan al cambiar el BPM. Resync en Timeline es global.</li><li><b>Manual / Free</b> conservan su contador propio: un módulo con BPM propio no debe mover al resto.</li><li><b>Tile con el valor de cada casilla</b> (el autor): barra de nivel o color, valor escrito, actual con marco, fase abajo.</li><li><b>Salidas limpias</b>, como beatCTRL: una por canal y <code>all</code>.</li></ul></div></details>
+<details class="fold "><summary>Lo que falló y cómo se arregló</summary><div class="in md"><div class="table-wrap"><table><thead><tr><th>Síntoma</th><th>Causa</th><th>Solución</th></tr></thead><tbody><tr><td>v1 se saltaba pasos a según qué tempos</td><td><code>beats = absTime.seconds × BPM / 60</code>: con TD abierto 2,8 h, +0,1 BPM saltaba 16,8 beats; un frame largo se comía un paso</td><td>Beats integrados; casilla calculada por expresión desde la posición</td></tr><tr><td>Al lado de beatCTRL &quot;no coinciden los golpes&quot;</td><td>Cada módulo integraba su contador desde que se creó (fase 0,05 vs 0,82)</td><td>libclock: un contador común en el storage de <code>/</code></td></tr><tr><td>Beats de los CHOPs ~0,0008 por detrás del reloj</td><td>El contador partía de absTime × tempo (23 000 beats tras horas); los CHOPs guardan float32 (pasos de 0,002)</td><td>Arranca en 0</td></tr><tr><td>Avisos &quot;File not found&quot; al cargar mediaGEN / clipjumpGEN sin carpeta</td><td>Al cargar con el reloj ya avanzado, el beat salta de 0 al común en el primer frame y dispara un cambio; <code>warm</code> / <code>jump</code> hacían cocinar el Movie File In vacío</td><td>Sin archivo no se fuerza el cook ni el cuepulse</td></tr><tr><td>Nuevos nodos solapados en 4 módulos</td><td>Posición relativa fija a <code>null_beats</code></td><td>Desplazamiento elegido por módulo (comprobado sin solapes)</td></tr></tbody></table></div></div></details>
+<details class="fold "><summary>Cuánto cuesta</summary><div class="in md"><p>RTX 3060 laptop: lógica ~0,2 ms de CPU por frame (<code>live</code> 0,16 ms, <code>clock</code> 0,03 ms); <code>value()</code> 0,025 ms. Panel (solo con el tile visible): fondo GLSL ~0,2 ms por frame; los Text TOP solo cocinan al cambiar un Step, el Type o el tempo (0,03–0,06 ms). libclock: un diccionario en el storage, coste despreciable aunque lo lean muchos módulos.</p></div></details>
+</div>
+</div></section>
+<div class="pn"><a class="r-ctrl" href="setupCTRL.html">← setupCTRL</a><a class="r-ctrl" href="textbankCTRL.html">textbankCTRL →</a></div></div></div></div>
+<script type="application/json" id="mod-data">{"name":"stepseqCTRL","ver":"2.0.0","pages":[{"page":"Steps","pars":[{"n":"Type","l":"Type","s":"Menu","t":"Type","d":"color","m":["Float","Int","Toggle","Color"],"mn":["float","int","toggle","color"]},{"n":"Step1","l":"Step 1","s":"Float","t":"Step1","d":1.0,"r":[0.0,1.0]},{"n":"Step2","l":"Step 2","s":"Float","t":"Step2","d":0.0,"r":[0.0,1.0]},{"n":"Step3","l":"Step 3","s":"Float","t":"Step3","d":0.0,"r":[0.0,1.0]},{"n":"Step4","l":"Step 4","s":"Float","t":"Step4","d":1.0,"r":[0.0,1.0]},{"n":"Color1r","l":"Color 1","s":"RGBA","t":"Color1","d":0.7067,"r":[0.0,1.0]},{"n":"Color1g","l":"Color 1","s":"RGBA","t":"Color1","d":1.0,"r":[0.0,1.0]},{"n":"Color1b","l":"Color 1","s":"RGBA","t":"Color1","d":0.2,"r":[0.0,1.0]},{"n":"Color2r","l":"Color 2","s":"RGBA","t":"Color2","d":1.0,"r":[0.0,1.0]},{"n":"Color2g","l":"Color 2","s":"RGBA","t":"Color2","d":0.28,"r":[0.0,1.0]},{"n":"Color2b","l":"Color 2","s":"RGBA","t":"Color2","d":0.2,"r":[0.0,1.0]},{"n":"Color3r","l":"Color 3","s":"RGBA","t":"Color3","d":0.2,"r":[0.0,1.0]},{"n":"Color3g","l":"Color 3","s":"RGBA","t":"Color3","d":0.7467,"r":[0.0,1.0]},{"n":"Color3b","l":"Color 3","s":"RGBA","t":"Color3","d":1.0,"r":[0.0,1.0]},{"n":"Color4r","l":"Color 4","s":"RGBA","t":"Color4","d":1.0,"r":[0.0,1.0]},{"n":"Color4g","l":"Color 4","s":"RGBA","t":"Color4","d":0.7083,"r":[0.0,1.0]},{"n":"Color4b","l":"Color 4","s":"RGBA","t":"Color4","d":0.3,"r":[0.0,1.0]},{"n":"Steps","l":"Steps Used","s":"Menu","t":"Steps","d":"4","m":["2","3","4"],"mn":["2","3","4"]},{"n":"Steplength","l":"Step Length (beats)","s":"Menu","t":"Steplength","d":"1","m":["1/4","1/2","1","2","4"],"mn":["0.25","0.5","1","2","4"]},{"n":"Offset","l":"Offset (beat)","s":"Menu","t":"Offset","d":"0","m":["0","1/4","1/2 (off-beat)","3/4"],"mn":["0","0.25","0.5","0.75"]},{"n":"Startstep","l":"Start Step","s":"Int","t":"Startstep","d":1,"r":[1.0,4.0]},{"n":"Glide","l":"Glide (fraction of step)","s":"Float","t":"Glide","d":0.0,"r":[0.0,1.0]},{"n":"Current","l":"Current Step","s":"Int","t":"Current","ro":1,"e":1,"r":[0.0,1.0]}]},{"page":"Clock","pars":[{"n":"Play","l":"Play","s":"Toggle","t":"Play","d":true},{"n":"Sync","l":"Tempo Sync","s":"Menu","t":"Sync","d":"timeline","m":["Timeline Tempo","Manual BPM","Free (1 beat = 1 s)"],"mn":["timeline","manual","free"]},{"n":"Bpm","l":"Manual BPM","s":"Float","t":"Bpm","d":124.0,"r":[40.0,200.0]},{"n":"Resync","l":"Resync (Step 1 = now)","s":"Pulse","t":"Resync"},{"n":"Tap","l":"Tap Tempo","s":"Pulse","t":"Tap"},{"n":"Tempo","l":"Tempo (BPM, in)","s":"Float","t":"Tempo","ro":1,"e":1,"r":[0.0,1.0]}]},{"page":"View","pars":[{"n":"Panel","l":"Panel in Node Tile","s":"Toggle","t":"Panel","d":true}]},{"page":"About","pars":[{"n":"Version","l":"Version","s":"Str","t":"Version","ro":1,"d":"2.0.0"},{"n":"Module","l":"Module","s":"Str","t":"Module","ro":1,"d":"stepseqCTRL v2 · Módulo 11 · CTRL"},{"n":"Replaces","l":"Replaces","s":"Str","t":"Replaces","ro":1,"d":"stepseqCTRL v1 (16 steps)"},{"n":"Docs","l":"Docs","s":"Str","t":"Docs","ro":1,"d":"docs/modulos/stepseqCTRL_documentacion.md"},{"n":"Author","l":"Author","s":"Str","t":"Author","ro":1,"sec":1,"d":"l1vmet3s.av"},{"n":"License","l":"License","s":"Str","t":"License","ro":1,"d":"CC BY 4.0 · Creative Commons Attribution 4.0 International"},{"n":"Attribution","l":"Attribution","s":"Str","t":"Attribution","ro":1,"d":"stepseqCTRL 2.0.0 by l1vmet3s.av, CC BY 4.0"},{"n":"Licenseurl","l":"License URL","s":"Str","t":"Licenseurl","ro":1,"d":"https://creativecommons.org/licenses/by/4.0/"}]}],"net":[{"n":"live","ty":"constantCHOP","f":"CHOP","x":0,"y":-350,"w":130,"h":90,"e":[["const0value","op('util').module.scalar(parent())"],["rate","me.time.rate"],["autoexportroot","parent()"],["const1value","op('util').module.channel(parent(), 'r')"],["const2value","op('util').module.channel(parent(), 'g')"],["const3value","op('util').module.channel(parent(), 'b')"],["const4value","op('util').module.slot(parent()) + 1"]]},{"n":"out1","ty":"outCHOP","f":"CHOP","x":800,"y":-200,"w":130,"h":90,"i":["sel_value"],"e":[["autoexportroot","parent()"]]},{"n":"out2","ty":"outCHOP","f":"CHOP","x":800,"y":-320,"w":130,"h":90,"i":["sel_pulse"],"e":[["autoexportroot","parent()"]]},{"n":"out3","ty":"outCHOP","f":"CHOP","x":800,"y":-440,"w":130,"h":90,"i":["sel_step"],"e":[["autoexportroot","parent()"]]},{"n":"out4","ty":"outCHOP","f":"CHOP","x":800,"y":-560,"w":130,"h":90,"i":["null_all"],"e":[["autoexportroot","parent()"]]},{"n":"util","ty":"textDAT","f":"DAT","x":0,"y":400,"w":130,"h":90},{"n":"clock","ty":"constantCHOP","f":"CHOP","x":0,"y":0,"w":130,"h":90,"e":[["const0value","op('util').module.index(parent())"],["rate","me.time.rate"],["autoexportroot","parent()"]]},{"n":"state","ty":"constantCHOP","f":"CHOP","x":0,"y":-200,"w":130,"h":90,"e":[["rate","me.time.rate"],["autoexportroot","parent()"]]},{"n":"libclock","ty":"textDAT","f":"DAT","x":200,"y":400,"w":130,"h":90},{"n":"null_all","ty":"nullCHOP","f":"CHOP","x":400,"y":-275,"w":130,"h":90,"i":["merge_all"],"e":[["autoexportroot","parent()"]]},{"n":"panel_bg","ty":"glslTOP","f":"TOP","x":1000,"y":0,"w":130,"h":90,"e":[["vec0valuex","float(parent().par.Steps.eval())"],["vec0valuey","op('util').module.slot(parent())"],["vec0valuez","op('util').module.phase(parent())"],["vec0valuew","['float', 'int', 'toggle', 'color'].index(parent().par.Type.eval())"],["vec1valuex","(lambda v, lo, hi: 1.0 if hi - lo < 1e-6 else (v - lo) / (hi - lo))([parent().par.Step1.eval(), parent().par.Step2.eval(), parent().par.Step3.eval(), parent().par.Step4.eval()][0], min(min([parent().par.Step1.eval(), parent().par.Step2.eval(), parent().par.Step3.eval(), parent().par.Step4.eval()]), 0.0), max([parent().par.Step1.eval(), parent().par.Step2.eval(), parent().par.Step3.eval(), parent().par.Step4.eval()]))"],["vec1valuey","(lambda v, lo, hi: 1.0 if hi - lo < 1e-6 else (v - lo) / (hi - lo))([parent().par.Step1.eval(), parent().par.Step2.eval(), parent().par.Step3.eval(), parent().par.Step4.eval()][1], min(min([parent().par.Step1.eval(), parent().par.Step2.eval(), parent().par.Step3.eval(), parent().par.Step4.eval()]), 0.0), max([parent().par.Step1.eval(), parent().par.Step2.eval(), parent().par.Step3.eval(), parent().par.Step4.eval()]))"],["vec1valuez","(lambda v, lo, hi: 1.0 if hi - lo < 1e-6 else (v - lo) / (hi - lo))([parent().par.Step1.eval(), parent().par.Step2.eval(), parent().par.Step3.eval(), parent().par.Step4.eval()][2], min(min([parent().par.Step1.eval(), parent().par.Step2.eval(), parent().par.Step3.eval(), parent().par.Step4.eval()]), 0.0), max([parent().par.Step1.eval(), parent().par.Step2.eval(), parent().par.Step3.eval(), parent().par.Step4.eval()]))"],["vec1valuew","(lambda v, lo, hi: 1.0 if hi - lo < 1e-6 else (v - lo) / (hi - lo))([parent().par.Step1.eval(), parent().par.Step2.eval(), parent().par.Step3.eval(), parent().par.Step4.eval()][3], min(min([parent().par.Step1.eval(), parent().par.Step2.eval(), parent().par.Step3.eval(), parent().par.Step4.eval()]), 0.0), max([parent().par.Step1.eval(), parent().par.Step2.eval(), parent().par.Step3.eval(), parent().par.Step4.eval()]))"],["vec2valuex","parent().par.Color1r"],["vec2valuey","parent().par.Color1g"],["vec2valuez","parent().par.Color1b"],["vec2valuew","1"]],"rf":["panel_shader"]},{"n":"sel_step","ty":"selectCHOP","f":"CHOP","x":600,"y":-440,"w":130,"h":90,"i":["null_all"],"e":[["autoexportroot","parent()"]]},{"n":"beat_rate","ty":"constantCHOP","f":"CHOP","x":0,"y":200,"w":130,"h":90,"e":[["const0value","op('util').module.rate(parent())"],["rate","me.time.rate"],["autoexportroot","parent()"]]},{"n":"merge_all","ty":"mergeCHOP","f":"CHOP","x":200,"y":-275,"w":130,"h":90,"i":["state","live"],"e":[["autoexportroot","parent()"]]},{"n":"sel_pulse","ty":"selectCHOP","f":"CHOP","x":600,"y":-320,"w":130,"h":90,"i":["null_all"],"e":[["autoexportroot","parent()"]]},{"n":"sel_value","ty":"selectCHOP","f":"CHOP","x":600,"y":-200,"w":130,"h":90,"i":["null_all"],"e":[["channames","'r g b' if parent().par.Type.eval() == 'color' else 'value'"],["autoexportroot","parent()"]]},{"n":"beat_speed","ty":"speedCHOP","f":"CHOP","x":200,"y":200,"w":130,"h":90,"i":["beat_rate"],"e":[["autoexportroot","parent()"]]},{"n":"exec_clock","ty":"chopexecuteDAT","f":"DAT","x":400,"y":0,"w":130,"h":90,"e":[["fromop","parent()"]],"rf":["null_clock"]},{"n":"null_beats","ty":"nullCHOP","f":"CHOP","x":400,"y":200,"w":130,"h":90,"i":["beat_speed"],"e":[["autoexportroot","parent()"]]},{"n":"null_clock","ty":"nullCHOP","f":"CHOP","x":200,"y":0,"w":130,"h":90,"i":["clock"],"e":[["autoexportroot","parent()"]]},{"n":"null_panel","ty":"nullTOP","f":"TOP","x":1400,"y":0,"w":130,"h":90,"i":["panel_comp"]},{"n":"panel_comp","ty":"compositeTOP","f":"TOP","x":1200,"y":0,"w":130,"h":90,"i":["panel_val1","panel_val2","panel_val3","panel_val4","panel_info","panel_bg"]},{"n":"panel_info","ty":"textTOP","f":"TOP","x":1600,"y":-300,"w":130,"h":90,"e":[["text","op('util').module.info(parent())"]]},{"n":"panel_val1","ty":"textTOP","f":"TOP","x":1000,"y":-300,"w":130,"h":90,"e":[["text","op('util').module.label(parent(), 0)"],["positionx","(0 + 0.5) * 320 / float(parent().par.Steps.eval()) - 160"]]},{"n":"panel_val2","ty":"textTOP","f":"TOP","x":1150,"y":-300,"w":130,"h":90,"e":[["text","op('util').module.label(parent(), 1)"],["positionx","(1 + 0.5) * 320 / float(parent().par.Steps.eval()) - 160"]]},{"n":"panel_val3","ty":"textTOP","f":"TOP","x":1300,"y":-300,"w":130,"h":90,"e":[["text","op('util').module.label(parent(), 2)"],["positionx","(2 + 0.5) * 320 / float(parent().par.Steps.eval()) - 160"]]},{"n":"panel_val4","ty":"textTOP","f":"TOP","x":1450,"y":-300,"w":130,"h":90,"e":[["text","op('util').module.label(parent(), 3)"],["positionx","(3 + 0.5) * 320 / float(parent().par.Steps.eval()) - 160"]]},{"n":"param_exec","ty":"parameterexecuteDAT","f":"DAT","x":600,"y":0,"w":130,"h":90,"e":[["fromop","parent()"]],"rf":[".."]},{"n":"panel_shader","ty":"textDAT","f":"DAT","x":1000,"y":200,"w":130,"h":90}],"notes":{"Type":"Float / Int (redondea) / Toggle (≥ 0,5 = 1) / Color","Step1":"Sin límite (slider 0–1); desactivados en Type Color","Step2":"Sin límite (slider 0–1); desactivados en Type Color","Step3":"Sin límite (slider 0–1); desactivados en Type Color","Step4":"Sin límite (slider 0–1); desactivados en Type Color","Color1r":"Solo en Type Color","Color1g":"Solo en Type Color","Color1b":"Solo en Type Color","Color2r":"Solo en Type Color","Color2g":"Solo en Type Color","Color2b":"Solo en Type Color","Color3r":"Solo en Type Color","Color3g":"Solo en Type Color","Color3b":"Solo en Type Color","Color4r":"Solo en Type Color","Color4g":"Solo en Type Color","Color4b":"Solo en Type Color","Offset":"0 / ¼ / ½ (contratiempo) / ¾ de beat","Startstep":"Casilla por la que empieza la secuencia (la rota)","Glide":"0 = corte; 1 = rampa lineal durante todo el paso (no en Int / Toggle)","Current":"Solo lectura","Play":"Off = congelado en la casilla actual, sin pulsos","Sync":"Timeline (reloj común) / Manual BPM / Free (1 beat = 1 s)","Bpm":"Lo pone también Tap Tempo","Resync":"En Timeline es <b>global<\/b>: realinea todos los módulos al siguiente múltiplo de 16 beats","Tap":"2+ toques &lt; 2 s → BPM medio, Sync = Manual y Resync en el último toque","Tempo":"Solo lectura","Version":"Versión del módulo","Module":"Nombre original del módulo","Docs":"Solo lectura","Author":"Firma","License":"Puedes usarlo, cambiarlo y compartirlo citando a l1vmet3s.av","Attribution":"Texto para citar","Licenseurl":"La licencia entera"},"types":{"chopexecuteDAT":["Executa Python quan canvia un canal: el cop d'un beat, per exemple.","Ejecuta Python cuando cambia un canal: el golpe de un beat, por ejemplo.","Runs Python when a channel changes: a beat hit, for instance."],"compositeTOP":["Barreja dues imatges amb un mode (Over, Add, Multiply…).","Mezcla dos imágenes con un modo (Over, Add, Multiply…).","Blends two images with a mode (Over, Add, Multiply…)."],"constantCHOP":["Números fixos o calculats amb una expressió.","Números fijos o calculados con una expresión.","Fixed numbers, or numbers computed by an expression."],"glslTOP":["Un shader: un petit programa que s'executa per a cada píxel a la GPU.","Un shader: un pequeño programa que se ejecuta para cada píxel en la GPU.","A shader: a small program run for every pixel on the GPU."],"mergeCHOP":["Ajunta canals de diversos CHOP.","Junta canales de varios CHOP.","Joins channels from several CHOPs."],"nullCHOP":["No fa res: és el punt net d'on llegeixen els altres.","No hace nada: es el punto limpio de donde leen los demás.","Does nothing: it's the clean point others read from."],"nullTOP":["No fa res: el punt net d'on llegeixen els altres.","No hace nada: el punto limpio de donde leen los demás.","Does nothing: the clean point others read from."],"outCHOP":["Sortida de números del mòdul.","Salida de números del módulo.","The module's number output."],"parameterexecuteDAT":["Executa Python quan canvia un paràmetre del panell.","Ejecuta Python cuando cambia un parámetro del panel.","Runs Python when a panel parameter changes."],"selectCHOP":["Tria canals d'un altre CHOP.","Elige canales de otro CHOP.","Picks channels from another CHOP."],"speedCHOP":["Suma amb el temps: converteix velocitat en posició. Així es compten els beats.","Suma con el tiempo: convierte velocidad en posición. Así se cuentan los beats.","Adds up over time: turns speed into position. That's how beats are counted."],"textDAT":["Text: codi Python, un shader o una nota.","Texto: código Python, un shader o una nota.","Text: Python code, a shader or a note."],"textTOP":["Dibuixa text com a imatge.","Dibuja texto como imagen.","Draws text as an image."]}}</script>
+</main>
+<div class="wrap"><footer><span>l1vmet3s.av · <a href="https://github.com/l1vmet3s/touchdesigner">GitHub</a></span><span class="cc"><b>CC BY 4.0</b> <span data-l="ca" lang="ca"><a href="https://creativecommons.org/licenses/by/4.0/deed.ca">Creative Commons Reconeixement 4.0</a></span><span data-l="es" lang="es"><a href="https://creativecommons.org/licenses/by/4.0/deed.es">Creative Commons Reconocimiento 4.0</a></span><span data-l="en" lang="en"><a href="https://creativecommons.org/licenses/by/4.0/deed.en">Creative Commons Attribution 4.0</a></span></span></footer></div>
+<script src="docs.js"></script>
+</body>
+</html>

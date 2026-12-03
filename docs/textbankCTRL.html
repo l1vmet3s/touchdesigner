@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>textbankCTRL · l1vmet3s.av</title>
+<meta name="description" content="An editable bank of texts that feeds the modules with text: next, previous, random or automatic in tempo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Redaction+35:ital,wght@0,400;0,700;1,400&family=Datatype:wdth,wght@50..100,100..900&display=swap">
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+<div class="top"><div class="wrap"><a class="brand" href="index.html">l1vmet3s<span>.av</span></a><nav><a href="index.html" aria-current="page"><span data-l="ca" lang="ca">Mòduls</span><span data-l="es" lang="es">Módulos</span><span data-l="en" lang="en">Modules</span></a><a href="news.html"><span data-l="ca" lang="ca">Novetats</span><span data-l="es" lang="es">Novedades</span><span data-l="en" lang="en">News</span></a><a href="start.html"><span data-l="ca" lang="ca">Començar</span><span data-l="es" lang="es">Empezar</span><span data-l="en" lang="en">Start</span></a><a href="concepts.html"><span data-l="ca" lang="ca">Idees</span><span data-l="es" lang="es">Ideas</span><span data-l="en" lang="en">Ideas</span></a><a href="method.html"><span data-l="ca" lang="ca">Taller</span><span data-l="es" lang="es">Taller</span><span data-l="en" lang="en">Workshop</span></a></nav>
+<div class="langs" role="group" aria-label="Idioma"><button data-lang="ca">CA</button><button data-lang="es">ES</button><button data-lang="en">EN</button></div></div></div>
+<main>
+<div class="r-ctrl"><header class="wrap mh"><div class="crumb"><a href="index.html"><span data-l="ca" lang="ca">Mòduls</span><span data-l="es" lang="es">Módulos</span><span data-l="en" lang="en">Modules</span></a><span>/</span><a href="index.html?fam=CTRL#moduls">CTRL</a></div>
+<h1>textbank<i>CTRL</i></h1><p class="lead"><span data-l="ca" lang="ca">Un banc de textos editable que alimenta els mòduls amb text: següent, anterior, a l&#x27;atzar o sol a tempo.</span><span data-l="es" lang="es">Un banco de textos editable que alimenta los módulos con texto: siguiente, anterior, al azar o solo a tempo.</span><span data-l="en" lang="en">An editable bank of texts that feeds the modules with text: next, previous, random or automatic in tempo.</span></p>
+<div class="facts"><span>v<b>1.0.1</b></span><span><b>22</b> <span data-l="ca" lang="ca">controls</span><span data-l="es" lang="es">controles</span><span data-l="en" lang="en">controls</span></span><span><b>5</b> <span data-l="ca" lang="ca">operadors</span><span data-l="es" lang="es">operadores</span><span data-l="en" lang="en">operators</span></span><span><b>205</b> <span data-l="ca" lang="ca">línies de codi</span><span data-l="es" lang="es">líneas de código</span><span data-l="en" lang="en">lines of code</span></span><span><b>5</b> KB</span></div><div class="getbar"><a class="btn primary" href="../tox/CTRL/textbankCTRL.tox" download><span data-l="ca" lang="ca">Baixa</span><span data-l="es" lang="es">Descargar</span><span data-l="en" lang="en">Download</span> textbankCTRL.tox</a></div></header>
+<div class="wrap mbody"><aside class="rail"><ol><li><a href="#look"><span data-l="ca" lang="ca">Mirar</span><span data-l="es" lang="es">Mirar</span><span data-l="en" lang="en">Look</span></a></li><li><a href="#use"><span data-l="ca" lang="ca">Usar</span><span data-l="es" lang="es">Usar</span><span data-l="en" lang="en">Use</span></a></li><li><a href="#pars"><span data-l="ca" lang="ca">Paràmetres</span><span data-l="es" lang="es">Parámetros</span><span data-l="en" lang="en">Parameters</span></a></li><li><a href="#understand"><span data-l="ca" lang="ca">Entendre</span><span data-l="es" lang="es">Entender</span><span data-l="en" lang="en">Understand</span></a></li><li><a href="#inside"><span data-l="ca" lang="ca">Per dins</span><span data-l="es" lang="es">Por dentro</span><span data-l="en" lang="en">Inside</span></a></li><li><a href="#workshop"><span data-l="ca" lang="ca">Taller</span><span data-l="es" lang="es">Taller</span><span data-l="en" lang="en">Workshop</span></a></li></ol></aside><div>
+<section id="look" aria-label="Look">
+<div class="ports"><ul><li><em><span data-l="ca" lang="ca">sense entrades</span><span data-l="es" lang="es">sin entradas</span><span data-l="en" lang="en">no inputs</span></em></li></ul><div class="bx">textbankCTRL</div><ul class="o"><li><b>out1</b><span class="fm">CHOP</span></li></ul></div></section>
+<section id="use"><div class="sec-head"><h2><span data-l="ca" lang="ca">Usar</span><span data-l="es" lang="es">Usar</span><span data-l="en" lang="en">Use</span></h2></div><div class="stackv">
+<div class="try"><b><span data-l="ca" lang="ca">Prova això</span><span data-l="es" lang="es">Prueba esto</span><span data-l="en" lang="en">Try this</span></b><p><span data-l="ca" lang="ca">Dona pesos molt diferents a dues frases i prem <code>Random</code> unes quantes vegades.</span><span data-l="es" lang="es">Da pesos muy distintos a dos frases y pulsa <code>Random</code> unas cuantas veces.</span><span data-l="en" lang="en">Give two phrases very different weights and press <code>Random</code> a few times.</span></p></div>
+<p class="esn"><span data-l="ca" lang="ca">Aquesta part és en castellà.</span><span data-l="es" lang="es"></span><span data-l="en" lang="en">This part is in Spanish.</span></p>
+<div class="md" lang="es"><ol><li>Arrastrar <code>tox/CTRL/textbankCTRL.tox</code> al proyecto, al lado del liquidtypeGEN.</li><li><b>Target</b>: si el liquidtypeGEN se llama distinto o hay varios, arrastrar el que toca. Con <b>blobtrackFX</b>: Target = <a href="blobtrackFX.html"><code>blobtrackFX</code></a> y, en él, Labels = Text o ID + Text y Text DAT vacío. Para controlar dos liquidtypeGEN, dos textbankCTRL.</li><li><b>Texts</b>: un bloque por texto (+ para añadir): Name, Weight, Text con frases separadas por <code>|</code>.</li><li>Lanzar con el Load de cada bloque, el menú Preset, Next / Prev o Random.</li><li><b>Auto</b> para rotar cada N beats (Next o Random ponderado).</li><li><code>out1</code> (<code>index</code>, <code>count</code>) para encadenar otros módulos al texto cargado.</li></ol></div>
+<h3><span data-l="ca" lang="ca">Va bé amb</span><span data-l="es" lang="es">Va bien con</span><span data-l="en" lang="en">Goes well with</span></h3><div class="mate"><a class="r-src" href="liquidtypeGEN.html">liquidtypeGEN</a><a class="r-fx" href="blobtrackFX.html">blobtrackFX</a><a class="r-src" href="typeGEN.html">typeGEN</a><a class="r-src" href="faceTrackGEN.html">faceTrackGEN</a><a class="r-ctrl" href="sceneCTRL.html">sceneCTRL</a></div>
+</div></section>
+<section id="pars"><div class="sec-head"><h2><span data-l="ca" lang="ca">Paràmetres</span><span data-l="es" lang="es">Parámetros</span><span data-l="en" lang="en">Parameters</span></h2></div><p class="hint" style="margin-bottom:16px"><span data-l="ca" lang="ca">El panell real del mòdul amb els seus valors per defecte. Prem una fila per saber què fa; les notes són en castellà.</span><span data-l="es" lang="es">El panel real del módulo con sus valores por defecto. Pulsa una fila para saber qué hace.</span><span data-l="en" lang="en">The module's real panel with its default values. Press a row to see what it does; notes are in Spanish.</span></p><div class="pp" id="panel"></div></section>
+<section id="understand"><div class="sec-head"><h2><span data-l="ca" lang="ca">Entendre</span><span data-l="es" lang="es">Entender</span><span data-l="en" lang="en">Understand</span></h2></div><div class="stackv"><p class="big"><span data-l="ca" lang="ca">Escriu la frase al paràmetre del mòdul de destí i llegeix el seu mateix rellotge, així el canvi cau exactament al seu pols.</span><span data-l="es" lang="es">Escribe la frase en el parámetro del módulo de destino y lee su mismo reloj, así el cambio cae exactamente en su pulso.</span><span data-l="en" lang="en">It writes the phrase into the target module&#x27;s parameter and reads that module&#x27;s clock, so the change lands exactly on its pulse.</span></p>
+<p class="esn"><span data-l="ca" lang="ca">Aquesta part és en castellà.</span><span data-l="es" lang="es"></span><span data-l="en" lang="en">This part is in Spanish.</span></p><div class="cards" lang="es"><div class="card"><h3>Con más detalle</h3><p>Lista de parámetros por bloques (nombre, peso, texto); escribe el texto en liquidtypeGEN y usa su mismo reloj para cambiar en el pulso.</p></div><div class="card"><h3>La idea</h3><p>Preparar antes de la sesión los textos de cada momento y lanzarlos con un clic, por MIDI o solos.</p></div></div>
+</div></section>
+<section id="inside"><div class="sec-head"><h2><span data-l="ca" lang="ca">Per dins</span><span data-l="es" lang="es">Por dentro</span><span data-l="en" lang="en">Inside</span></h2></div><div class="netbar" id="netbar"></div><div class="inside"><div class="net" id="net"></div><aside class="info" id="netinfo" aria-live="polite"></aside></div>
+<div style="margin-top:24px"><p class="esn"><span data-l="ca" lang="ca">Aquesta part és en castellà.</span><span data-l="es" lang="es"></span><span data-l="en" lang="en">This part is in Spanish.</span></p>
+<details class="fold "><summary>El recorrido de la señal <small>esquema en texto</small></summary><div class="in md"><pre class="code">build1 (Text DAT: construye todo el módulo; copia en builds/textbankCTRL/build1.py)
+
+bank (Text DAT, módulo Python: lista de textos, load / step / pick_random / auto_step / refresh_menu)
+parexec_bank (Parameter Execute, OP = .., Pars = *) → bank      pulsos, menú Preset, edición de bloques
+exec_auto (Execute, Frame Start) → bank                         Auto cada N beats + refresco del menú
+
+const_state (Constant CHOP: index, count) → out1 (Out CHOP)
+
+bank.load() ──escribe──→ Target.par.Text   (liquidtypeGEN o blobtrackFX; referencia por parámetro, sin cable)</pre>
+<p>No hay cables hacia liquidtypeGEN: la línea de puntos que dibuja TD entre los dos nodos es la referencia del par Target.</p></div></details>
+<details class="fold "><summary>Operador a operador <small>configuración clave</small></summary><div class="in md"><div class="table-wrap"><table><thead><tr><th>Operador</th><th>Configuración clave</th></tr></thead><tbody><tr><td><code>bank</code></td><td>Text DAT <code>language = python</code>, usado como módulo (<code>op(&#x27;bank&#x27;).module</code>)</td></tr><tr><td><code>parexec_bank</code></td><td>OP = <code>..</code>, Pars = <code>*</code>, Custom On, Built-In Off, Value Change On, On Pulse On</td></tr><tr><td><code>exec_auto</code></td><td>Frame Start On; llama a <code>refresh_menu</code> y <code>auto_step</code> (~27 µs por frame)</td></tr><tr><td><code>const_state</code></td><td>2 canales: <code>const0name = index</code>, <code>const1name = count</code>; los valores los escribe <code>bank</code></td></tr><tr><td><code>out1</code></td><td>Out CHOP ← <code>const_state</code>; <code>opviewer</code> del COMP = <code>./out1</code></td></tr><tr><td>COMP</td><td><code>showCustomOnly = True</code>; páginas Bank, Texts, About</td></tr></tbody></table></div>
+<p>Estado en <code>comp.storage</code>: <code>tb_index</code> (texto cargado), <code>tb_turn</code> (último turno de Auto), <code>tb_quiet</code> (testigo de un frame para que mover el menú desde código no vuelva a cargar).</p></div></details>
+</div>
+</section>
+<section id="workshop"><div class="sec-head"><h2><span data-l="ca" lang="ca">Taller</span><span data-l="es" lang="es">Taller</span><span data-l="en" lang="en">Workshop</span></h2></div><div class="stackv">
+<h3><span data-l="ca" lang="ca">El codi</span><span data-l="es" lang="es">El código</span><span data-l="en" lang="en">The code</span></h3><div><details class="fold src" id="src-bank"><summary><code>bank</code> <small>python · 131 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python"># bank: banco de textos para liquidtypeGEN. Cada bloque de la secuencia Texts (página Texts) es un texto:
+#   Name   = nombre que sale en el menú Preset
+#   Weight = prioridad en Random (0 = nunca sale en Random, 1 = normal, 3 = el triple de probable)
+#   Text   = frases separadas por | (máx. 8, igual que el par Text de liquidtypeGEN)
+#   Load   = carga ese bloque
+# Cargar = escribir el texto en Target.par.Text. Estado en comp.storage:
+#   tb_index (texto cargado) · tb_turn (último turno de Auto) · tb_quiet (evita recargar al mover el menú)
+# El índice de un texto es el de su bloque: Next/Prev/Preset recorren los bloques en orden y
+# los bloques con Text vacío se saltan. const_state lleva index/count hacia out1.
+import random
+
+MAX_PHR = 8
+
+
+def entries(comp):
+	&quot;&quot;&quot;Un (name, weight, text) por bloque de Texts; text vacío = bloque que no se carga.&quot;&quot;&quot;
+	out = []
+	for k, b in enumerate(comp.seq.Texts.blocks):
+		name = b.par.Name.eval().strip()
+		text = b.par.Text.eval().strip()
+		out.append((name or &#x27;text %d&#x27; % (k + 1), max(b.par.Weight.eval(), 0.0), text))
+	return out
+
+
+def set_state(comp, name, val):
+	c = comp.op(&#x27;const_state&#x27;)
+	if c is None:
+		return
+	for k in range(c.seq.const.numBlocks):
+		if getattr(c.par, &#x27;const%dname&#x27; % k).eval() == name:
+			p = getattr(c.par, &#x27;const%dvalue&#x27; % k)
+			if p.eval() != val:
+				p.val = val
+			return
+
+
+def refresh_menu(comp):
+	&quot;&quot;&quot;Rellena el menú Preset con los nombres de los bloques (desde parexec_bank y exec_auto).&quot;&quot;&quot;
+	items = entries(comp)
+	set_state(comp, &#x27;count&#x27;, len(items))
+	p = comp.par.Preset
+	names = [&#x27;%d&#x27; % k for k in range(len(items))] or [&#x27;none&#x27;]
+	labels = [it[0] for it in items] or [&#x27;(sin textos)&#x27;]
+	if list(p.menuNames) == names and list(p.menuLabels) == labels:
+		return
+	keep = p.menuIndex or 0
+	comp.store(&#x27;tb_quiet&#x27;, True)
+	p.menuNames, p.menuLabels = names, labels
+	p.menuIndex = min(keep, len(names) - 1)
+	if &#x27;tb_quiet&#x27; in comp.storage:
+		comp.unstore(&#x27;tb_quiet&#x27;)
+
+
+def current(comp):
+	return int(comp.fetch(&#x27;tb_index&#x27;, comp.par.Preset.menuIndex or 0, search=False))
+
+
+def load(comp, i):
+	&quot;&quot;&quot;Carga el texto i en el Target y deja el menú Preset apuntando a él.&quot;&quot;&quot;
+	items = entries(comp)
+	tgt = comp.par.Target.eval()
+	if not items or tgt is None:
+		print(&#x27;textbankCTRL: sin textos o sin Target&#x27;)
+		return
+	if getattr(tgt.par, &#x27;Text&#x27;, None) is None:
+		print(&#x27;textbankCTRL: %s no tiene par Text (¿es un liquidtypeGEN o un blobtrackFX?)&#x27; % tgt.path)
+		return
+	i %= len(items)
+	name, _, text = items[i]
+	if not text:
+		print(&#x27;textbankCTRL: %r está vacío&#x27; % name)
+		return
+	if len([s for s in text.split(&#x27;|&#x27;) if s.strip()]) &gt; MAX_PHR:
+		print(&#x27;textbankCTRL: %r tiene más de %d frases; liquidtypeGEN usa las %d primeras&#x27; % (name, MAX_PHR, MAX_PHR))
+	if getattr(tgt.par, &#x27;Textdat&#x27;, None) is not None and tgt.par.Textdat.eval() is not None:
+		print(&#x27;textbankCTRL: %s tiene Text DAT puesto, que manda sobre Text&#x27; % tgt.name)
+	tgt.par.Text = text
+	comp.store(&#x27;tb_index&#x27;, i)
+	comp.par.Current = name
+	set_state(comp, &#x27;index&#x27;, i)
+	if comp.par.Preset.menuIndex != i:
+		comp.store(&#x27;tb_quiet&#x27;, True)
+		comp.par.Preset.menuIndex = i
+
+
+def step(comp, d):
+	&quot;&quot;&quot;Siguiente (d=1) o anterior (d=-1) bloque con texto, dando la vuelta.&quot;&quot;&quot;
+	items = entries(comp)
+	n = len(items)
+	for k in range(1, n + 1):
+		i = (current(comp) + d * k) % n
+		if items[i][2]:
+			load(comp, i)
+			return
+
+
+def pick_random(comp):
+	&quot;&quot;&quot;Aleatorio ponderado por weight, sin repetir el actual si hay alternativa.&quot;&quot;&quot;
+	items = entries(comp)
+	if not items:
+		return
+	cur = current(comp)
+	w = [it[1] if it[2] and k != cur else 0.0 for k, it in enumerate(items)]
+	if sum(w) &lt;= 0:
+		w = [it[1] if it[2] else 0.0 for it in items]
+	if sum(w) &lt;= 0:
+		return
+	load(comp, random.choices(range(len(items)), weights=w)[0])
+
+
+def auto_step(comp):
+	&quot;&quot;&quot;Desde exec_auto cada frame: cambia de texto cada Everybeats beats del reloj de liquidtypeGEN.&quot;&quot;&quot;
+	p = comp.par
+	tgt = p.Target.eval()
+	if not p.Auto.eval() or tgt is None:
+		return
+	beats = tgt.fetch(&#x27;lg_beats&#x27;, None, search=False)
+	if beats is None:
+		return
+	turn = int(beats // max(int(p.Everybeats.eval()), 1))
+	last = comp.fetch(&#x27;tb_turn&#x27;, None, search=False)
+	if last == turn:
+		return
+	comp.store(&#x27;tb_turn&#x27;, turn)
+	if last is None:                       # recién activado: espera al siguiente turno
+		return
+	if p.Automode.eval() == &#x27;random&#x27;:
+		pick_random(comp)
+	else:
+		step(comp, 1)
+</pre></details><details class="fold src" id="src-exec_auto"><summary><code>exec_auto</code> <small>python · 30 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python">def onStart():
+	return
+
+def onCreate():
+	return
+
+def onExit():
+	return
+
+def onFrameStart(frame):
+	bank = op(&#x27;bank&#x27;).module
+	bank.refresh_menu(parent())   # red de seguridad: bloques recién añadidos no siempre avisan a parexec_bank
+	bank.auto_step(parent())
+	return
+
+def onFrameEnd(frame):
+	return
+
+def onPlayStateChange(state):
+	return
+
+def onDeviceChange():
+	return
+
+def onProjectPreSave():
+	return
+
+def onProjectPostSave():
+	return
+</pre></details><details class="fold src" id="src-parexec_bank"><summary><code>parexec_bank</code> <small>python · 44 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python">def onValueChange(par, prev):
+	comp = par.owner
+	bank = op(&#x27;bank&#x27;).module
+	if par.sequence is not None or par.name == &#x27;Texts&#x27;:   # bloques añadidos, quitados o editados
+		bank.refresh_menu(comp)
+	elif par.name == &#x27;Preset&#x27;:
+		if comp.fetch(&#x27;tb_quiet&#x27;, False, search=False):
+			comp.unstore(&#x27;tb_quiet&#x27;)
+		elif comp.par.Loadonselect.eval():
+			bank.load(comp, par.menuIndex)
+	elif par.name in (&#x27;Auto&#x27;, &#x27;Everybeats&#x27;):
+		comp.unstore(&#x27;tb_turn&#x27;)
+	return
+
+def onPulse(par):
+	comp = par.owner
+	bank = op(&#x27;bank&#x27;).module
+	if par.sequenceBlock is not None:                     # Load de un bloque de Texts
+		bank.load(comp, par.sequenceBlock.index)
+	elif par.name == &#x27;Load&#x27;:
+		bank.load(comp, comp.par.Preset.menuIndex or 0)
+	elif par.name == &#x27;Next&#x27;:
+		bank.step(comp, 1)
+	elif par.name == &#x27;Prev&#x27;:
+		bank.step(comp, -1)
+	elif par.name == &#x27;Random&#x27;:
+		bank.pick_random(comp)
+	return
+
+def onValuesChanged(changes):
+	return
+
+def onExpressionChange(par, val, prev):
+	return
+
+def onExportChange(par, val, prev):
+	return
+
+def onEnableChange(par, val, prev):
+	return
+
+def onModeChange(par, val, prev):
+	return
+</pre></details></div>
+<div><p class="esn"><span data-l="ca" lang="ca">Aquesta part és en castellà.</span><span data-l="es" lang="es"></span><span data-l="en" lang="en">This part is in Spanish.</span></p>
+<details class="fold "><summary>Decisiones de diseño</summary><div class="in md"><ul><li><b>Escribir el par Text en vez de un Text DAT</b>: liquidtypeGEN ya separa por <code>|</code> y re-renderiza solo las frases que cambian (una por frame), así que basta con un string; no hace falta tocar el módulo destino.</li><li><b>Textos como secuencia de parámetros</b> (no tabla): se editan en el panel, cada uno con su botón Load, y viajan dentro del <code>.tox</code> como parámetros. Una tabla obligaba a entrar en el COMP.</li><li><b>Prioridad = Weight continuo</b>: más flexible que un toggle &quot;prioritario&quot; (0 excluye de Random).</li><li><b>Random sin repetir el actual</b>: con pocos textos, repetir se lee como &quot;no ha pasado nada&quot;.</li><li><b>Auto sincronizado con el reloj de liquidtypeGEN</b> (<code>lg_beats</code> en su storage): el cambio de texto cae en el mismo pulso que la rejilla, con el mismo BPM y Animate. Si el Target no está animando, Auto se queda quieto.</li><li><b>Menú por índice + etiqueta</b>: nombres repetidos o con espacios no rompen el menú.</li></ul></div></details>
+<details class="fold "><summary>Lo que falló y cómo se arregló</summary><div class="in md"><div class="table-wrap"><table><thead><tr><th>Síntoma</th><th>Causa</th><th>Solución</th></tr></thead><tbody><tr><td>Error en el COMP (<code>menusource: Preset … table argument must be a non-empty DAT</code>) tras quitar la tabla de la 1.ª versión</td><td>El error de script del <code>menuSource</code> (<code>tdu.TableMenu(op(&#x27;table_texts&#x27;))</code>) queda registrado aunque luego se vacíe el par</td><td>Vaciar <code>menuSource</code> y <code>comp.clearScriptErrors(recurse=True)</code>; el <code>.tox</code> se exportó desde una carga limpia, sin el error</td></tr><tr><td>El menú Preset no se actualizaba al añadir bloques desde código</td><td>El Parameter Execute no avisó de los cambios en pars de bloques recién creados en ese mismo frame</td><td><code>refresh_menu</code> también en <code>exec_auto</code> (compara listas antes de escribir: coste despreciable)</td></tr><tr><td>&quot;No carga en liquidtypeGEN&quot;</td><td>Se lanzaba el texto que ya estaba puesto, y liquidtypeGEN repinta las frases de una en una y solo en las celdas de texto</td><td>Probar con un texto distinto; el campo Loaded confirma qué texto se cargó</td></tr></tbody></table></div></div></details>
+<details class="fold "><summary>Cuánto cuesta</summary><div class="in md"><p>Solo Python en Frame Start: <code>refresh_menu</code> + <code>auto_step</code> ≈ <b>27 µs por frame</b> (3 bloques, medido con 1000 llamadas). Cargar un texto es escribir un par; el coste real es el re-render de liquidtypeGEN (un slot de frase por frame).</p></div></details>
+</div>
+</div></section>
+<div class="pn"><a class="r-ctrl" href="stepseqCTRL.html">← stepseqCTRL</a><a class="r-out" href="videoOUT.html">videoOUT →</a></div></div></div></div>
+<script type="application/json" id="mod-data">{"name":"textbankCTRL","ver":"1.0.1","pages":[{"page":"Bank","pars":[{"n":"Target","l":"Target","s":"COMP","t":"Target","d":""},{"n":"Preset","l":"Preset","s":"Menu","t":"Preset","sec":1,"d":"0","m":["llumetes","intro","peak"],"mn":["0","1","2"]},{"n":"Loadonselect","l":"Load on Select","s":"Toggle","t":"Loadonselect","d":true},{"n":"Load","l":"Load","s":"Pulse","t":"Load"},{"n":"Prev","l":"Prev","s":"Pulse","t":"Prev","sec":1},{"n":"Next","l":"Next","s":"Pulse","t":"Next"},{"n":"Random","l":"Random (weighted)","s":"Pulse","t":"Random"},{"n":"Auto","l":"Auto","s":"Toggle","t":"Auto","sec":1,"d":false},{"n":"Automode","l":"Auto Mode","s":"Menu","t":"Automode","d":"next","m":["Next","Random (weighted)"],"mn":["next","random"]},{"n":"Everybeats","l":"Every N Beats","s":"Int","t":"Everybeats","d":8,"r":[1.0,32.0]},{"n":"Current","l":"Loaded","s":"Str","t":"Current","ro":1,"sec":1,"d":""}]},{"page":"Texts","pars":[{"n":"Texts","l":"Texts","s":"Sequence","t":"Texts"},{"n":"Texts0name","l":"Name","s":"Str","t":"Texts0name","blk":1,"d":"llumetes"},{"n":"Texts0weight","l":"Weight (Random)","s":"Float","t":"Texts0weight","blk":1,"d":1.0,"r":[0.0,5.0]},{"n":"Texts0text","l":"Text ( frase|frase )","s":"Str","t":"Texts0text","blk":1,"d":"Smile|Dance|llumetes|repeat"},{"n":"Texts0play","l":"Load","s":"Pulse","t":"Texts0play","blk":1}]},{"page":"About","pars":[{"n":"Version","l":"Version","s":"Str","t":"Version","ro":1,"d":"1.0.1"},{"n":"Module","l":"Module","s":"Str","t":"Module","ro":1,"d":"textbankCTRL · Módulo 19 · CTRL"},{"n":"Author","l":"Author","s":"Str","t":"Author","ro":1,"sec":1,"d":"l1vmet3s.av"},{"n":"License","l":"License","s":"Str","t":"License","ro":1,"d":"CC BY 4.0 · Creative Commons Attribution 4.0 International"},{"n":"Attribution","l":"Attribution","s":"Str","t":"Attribution","ro":1,"d":"textbankCTRL 1.0.1 by l1vmet3s.av, CC BY 4.0"},{"n":"Licenseurl","l":"License URL","s":"Str","t":"Licenseurl","ro":1,"d":"https://creativecommons.org/licenses/by/4.0/"}]}],"net":[{"n":"bank","ty":"textDAT","f":"DAT","x":175,"y":0,"w":130,"h":90},{"n":"out1","ty":"outCHOP","f":"CHOP","x":350,"y":-175,"w":130,"h":90,"i":["const_state"],"e":[["autoexportroot","parent()"]]},{"n":"exec_auto","ty":"executeDAT","f":"DAT","x":525,"y":0,"w":130,"h":90,"e":[["fromop","parent()"]]},{"n":"const_state","ty":"constantCHOP","f":"CHOP","x":175,"y":-175,"w":130,"h":90,"e":[["rate","me.time.rate"],["autoexportroot","parent()"]]},{"n":"parexec_bank","ty":"parameterexecuteDAT","f":"DAT","x":350,"y":0,"w":130,"h":90,"e":[["fromop","parent()"]],"rf":[".."]}],"notes":{"Target":"Hermano por nombre pelado: se engancha solo si se carga junto a un <a href=\"liquidtypeGEN.html\"><code>liquidtypeGEN<\/code><\/a>. Arrastrar otro (o escribir su nombre, p. ej. <a href=\"blobtrackFX.html\"><code>blobtrackFX<\/code><\/a>) para cambiarlo","Preset":"Opciones = Name de cada bloque (names internos = índice, así se admiten nombres repetidos)","Loadonselect":"Elegir en el menú carga al momento","Load":"Carga el texto del menú Preset","Prev":"Bloque anterior / siguiente con texto, dando la vuelta","Next":"Bloque anterior / siguiente con texto, dando la vuelta","Random":"Al azar ponderado por Weight, nunca el mismo que está cargado (si hay otro)","Auto":"Cambia solo cada Every N Beats","Everybeats":"Mín. 1, slider hasta 32 sin techo","Current":"Solo lectura: nombre del texto cargado","Texts0name":"Nombre en el menú; vacío → &quot;text N&quot;","Texts0weight":"0 = nunca sale en Random; 3 = el triple de probable. Slider 0–5 sin techo","Texts0play":"Carga el texto del menú Preset","Version":"Versión del módulo","Module":"Nombre original del módulo","Author":"Firma","License":"Puedes usarlo, cambiarlo y compartirlo citando a l1vmet3s.av","Attribution":"Texto para citar","Licenseurl":"La licencia entera"},"types":{"constantCHOP":["Números fixos o calculats amb una expressió.","Números fijos o calculados con una expresión.","Fixed numbers, or numbers computed by an expression."],"executeDAT":["Executa Python al començament o al final de cada frame, o en carregar.","Ejecuta Python al principio o al final de cada frame, o al cargar.","Runs Python at the start or end of each frame, or on load."],"outCHOP":["Sortida de números del mòdul.","Salida de números del módulo.","The module's number output."],"parameterexecuteDAT":["Executa Python quan canvia un paràmetre del panell.","Ejecuta Python cuando cambia un parámetro del panel.","Runs Python when a panel parameter changes."],"textDAT":["Text: codi Python, un shader o una nota.","Texto: código Python, un shader o una nota.","Text: Python code, a shader or a note."]}}</script>
+</main>
+<div class="wrap"><footer><span>l1vmet3s.av · <a href="https://github.com/l1vmet3s/touchdesigner">GitHub</a></span><span class="cc"><b>CC BY 4.0</b> <span data-l="ca" lang="ca"><a href="https://creativecommons.org/licenses/by/4.0/deed.ca">Creative Commons Reconeixement 4.0</a></span><span data-l="es" lang="es"><a href="https://creativecommons.org/licenses/by/4.0/deed.es">Creative Commons Reconocimiento 4.0</a></span><span data-l="en" lang="en"><a href="https://creativecommons.org/licenses/by/4.0/deed.en">Creative Commons Attribution 4.0</a></span></span></footer></div>
+<script src="docs.js"></script>
+</body>
+</html>

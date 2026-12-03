@@ -1,0 +1,852 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>gradientGEN · l1vmet3s.av</title>
+<meta name="description" content="Six outputs with different gradient patterns sharing one 2–4 colour palette, from soft blend to hard cut.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Redaction+35:ital,wght@0,400;0,700;1,400&family=Datatype:wdth,wght@50..100,100..900&display=swap">
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+<div class="top"><div class="wrap"><a class="brand" href="index.html">l1vmet3s<span>.av</span></a><nav><a href="index.html" aria-current="page"><span data-l="ca" lang="ca">Mòduls</span><span data-l="es" lang="es">Módulos</span><span data-l="en" lang="en">Modules</span></a><a href="news.html"><span data-l="ca" lang="ca">Novetats</span><span data-l="es" lang="es">Novedades</span><span data-l="en" lang="en">News</span></a><a href="start.html"><span data-l="ca" lang="ca">Començar</span><span data-l="es" lang="es">Empezar</span><span data-l="en" lang="en">Start</span></a><a href="concepts.html"><span data-l="ca" lang="ca">Idees</span><span data-l="es" lang="es">Ideas</span><span data-l="en" lang="en">Ideas</span></a><a href="method.html"><span data-l="ca" lang="ca">Taller</span><span data-l="es" lang="es">Taller</span><span data-l="en" lang="en">Workshop</span></a></nav>
+<div class="langs" role="group" aria-label="Idioma"><button data-lang="ca">CA</button><button data-lang="es">ES</button><button data-lang="en">EN</button></div></div></div>
+<main>
+<div class="r-src"><header class="wrap mh"><div class="crumb"><a href="index.html"><span data-l="ca" lang="ca">Mòduls</span><span data-l="es" lang="es">Módulos</span><span data-l="en" lang="en">Modules</span></a><span>/</span><a href="index.html?fam=GEN#moduls">GEN</a></div>
+<h1>gradient<i>GEN</i></h1><p class="lead"><span data-l="ca" lang="ca">Sis sortides amb patrons de degradats diferents que comparteixen una mateixa paleta de 2 a 4 colors, del degradat suau al tall net.</span><span data-l="es" lang="es">Seis salidas con patrones de degradados distintos que comparten una misma paleta de 2 a 4 colores, del degradado suave al corte limpio.</span><span data-l="en" lang="en">Six outputs with different gradient patterns sharing one 2–4 colour palette, from soft blend to hard cut.</span></p>
+<div class="facts"><span>v<b>1.1.1</b></span><span><b>281</b> <span data-l="ca" lang="ca">controls</span><span data-l="es" lang="es">controles</span><span data-l="en" lang="en">controls</span></span><span><b>84</b> <span data-l="ca" lang="ca">operadors</span><span data-l="es" lang="es">operadores</span><span data-l="en" lang="en">operators</span></span><span><b>790</b> <span data-l="ca" lang="ca">línies de codi</span><span data-l="es" lang="es">líneas de código</span><span data-l="en" lang="en">lines of code</span></span><span><b>94</b> KB</span></div><div class="getbar"><a class="btn primary" href="../tox/GEN/gradientGEN.tox" download><span data-l="ca" lang="ca">Baixa</span><span data-l="es" lang="es">Descargar</span><span data-l="en" lang="en">Download</span> gradientGEN.tox</a><a class="btn" href="news.html#city3D-1.1.1"><span data-l="ca" lang="ca">Què hi ha de nou</span><span data-l="es" lang="es">Qué hay de nuevo</span><span data-l="en" lang="en">What's new</span></a></div></header>
+<div class="wrap mbody"><aside class="rail"><ol><li><a href="#look"><span data-l="ca" lang="ca">Mirar</span><span data-l="es" lang="es">Mirar</span><span data-l="en" lang="en">Look</span></a></li><li><a href="#use"><span data-l="ca" lang="ca">Usar</span><span data-l="es" lang="es">Usar</span><span data-l="en" lang="en">Use</span></a></li><li><a href="#pars"><span data-l="ca" lang="ca">Paràmetres</span><span data-l="es" lang="es">Parámetros</span><span data-l="en" lang="en">Parameters</span></a></li><li><a href="#understand"><span data-l="ca" lang="ca">Entendre</span><span data-l="es" lang="es">Entender</span><span data-l="en" lang="en">Understand</span></a></li><li><a href="#inside"><span data-l="ca" lang="ca">Per dins</span><span data-l="es" lang="es">Por dentro</span><span data-l="en" lang="en">Inside</span></a></li><li><a href="#workshop"><span data-l="ca" lang="ca">Taller</span><span data-l="es" lang="es">Taller</span><span data-l="en" lang="en">Workshop</span></a></li></ol></aside><div>
+<section id="look" aria-label="Look">
+<div class="mimg"><img src="img/gradientGEN.webp" width="1120" height="630" alt="gradientGEN"></div>
+<div class="ports"><ul><li><b>in1</b><span class="fm">CHOP</span><em>audio</em></li></ul><div class="bx">gradientGEN</div><ul class="o"><li><b>out1</b><span class="fm">TOP</span><em>Pattern 1</em></li><li><b>out2</b><span class="fm">TOP</span><em>Pattern 2</em></li><li><b>out3</b><span class="fm">TOP</span><em>Pattern 3</em></li><li><b>out4</b><span class="fm">TOP</span><em>Pattern 4</em></li><li><b>out5</b><span class="fm">TOP</span><em>Pattern 5</em></li><li><b>out6</b><span class="fm">TOP</span><em>Pattern 6</em></li></ul></div></section>
+<section id="use"><div class="sec-head"><h2><span data-l="ca" lang="ca">Usar</span><span data-l="es" lang="es">Usar</span><span data-l="en" lang="en">Use</span></h2></div><div class="stackv">
+<div class="try"><b><span data-l="ca" lang="ca">Prova això</span><span data-l="es" lang="es">Prueba esto</span><span data-l="en" lang="en">Try this</span></b><p><span data-l="ca" lang="ca">Baixa <code>Softness</code> a 0 i torna-la a pujar: és el mateix dibuix passant de bandes planes a degradat.</span><span data-l="es" lang="es">Baja <code>Softness</code> a 0 y vuelve a subirla: es el mismo dibujo pasando de bandas planas a degradado.</span><span data-l="en" lang="en">Drop <code>Softness</code> to 0 and bring it back: the same drawing goes from flat bands to gradient.</span></p></div>
+<p class="esn"><span data-l="ca" lang="ca">Aquesta part és en castellà.</span><span data-l="es" lang="es"></span><span data-l="en" lang="en">This part is in Spanish.</span></p>
+<div class="md" lang="es"><ol><li>Arrastrar <code>tox/GEN/gradientGEN.tox</code>; las 6 salidas a <code>in1…in6</code> de liquidgridGEN / stackGEN (o donde haga falta). Audio opcional a <code>in1</code> (CHOP).</li><li>Palette: Colors y Color 1–4 o una paleta del menú (Presets); Order, Softness (0 = corte), Steps, Mix Space.</li><li>Out k: Enable, Randomize para empezar y ajustar Shape, Layout, Cell Offset… Flow mueve las rampas.</li><li>Motion: Cell Wave, Breathe, Palette Cycle, Softness Pulse, Reroll Every + Glide. Animate off lo para todo.</li><li>Paletas propias: Palette Name + Save Palette (<code>Documentos/gradientGEN_palettes</code> o la carpeta elegida); salen con ★ en el menú. Prev / Next Palette a dos pads.</li></ol></div>
+<h3><span data-l="ca" lang="ca">Va bé amb</span><span data-l="es" lang="es">Va bien con</span><span data-l="en" lang="en">Goes well with</span></h3><div class="mate"><a class="r-src" href="liquidgridGEN.html">liquidgridGEN</a><a class="r-src" href="stackGEN.html">stackGEN</a><a class="r-ctrl" href="audioCTRL.html">audioCTRL</a><a class="r-fx" href="printFX.html">printFX</a><a class="r-ctrl" href="midiCTRL.html">midiCTRL</a></div>
+</div></section>
+<section id="pars"><div class="sec-head"><h2><span data-l="ca" lang="ca">Paràmetres</span><span data-l="es" lang="es">Parámetros</span><span data-l="en" lang="en">Parameters</span></h2></div><p class="hint" style="margin-bottom:16px"><span data-l="ca" lang="ca">El panell real del mòdul amb els seus valors per defecte. Prem una fila per saber què fa; les notes són en castellà.</span><span data-l="es" lang="es">El panel real del módulo con sus valores por defecto. Pulsa una fila para saber qué hace.</span><span data-l="en" lang="en">The module's real panel with its default values. Press a row to see what it does; notes are in Spanish.</span></p><div class="pp" id="panel"></div></section>
+<section id="understand"><div class="sec-head"><h2><span data-l="ca" lang="ca">Entendre</span><span data-l="es" lang="es">Entender</span><span data-l="en" lang="en">Understand</span></h2></div><div class="stackv"><p class="big"><span data-l="ca" lang="ca">Un sol shader pinta les sis imatges alhora. Tots els paràmetres viatgen en una textura diminuta que només es reescriu quan toques alguna cosa; si res no es mou, no gasta.</span><span data-l="es" lang="es">Un solo shader pinta las seis imágenes a la vez. Todos los parámetros viajan en una textura diminuta que solo se reescribe cuando tocas algo; si nada se mueve, no gasta.</span><span data-l="en" lang="en">One shader paints all six images at once. Every parameter travels in a tiny texture that is only rewritten when you touch something; if nothing moves, it costs nothing.</span></p>
+<p class="esn"><span data-l="ca" lang="ca">Aquesta part és en castellà.</span><span data-l="es" lang="es"></span><span data-l="en" lang="en">This part is in Spanish.</span></p><div class="cards" lang="es"><div class="card"><h3>Con más detalle</h3><p>Un solo shader pinta las 6 salidas; los ajustes viajan en una textura que solo cambia al tocar algo y, si nada se mueve, no gasta. Los cortes salen limpios sin multiplicar el trabajo (solo los bordes se calculan con más detalle): 0,2–0,6 ms de GPU por salida activa. 12 paletas de fábrica, paletas propias guardadas en archivos y un botón Randomize por salida.</p></div><div class="card"><h3>La idea</h3><p>Fondos y piezas de color vivos y coherentes entre sí para llenar las celdas de liquidgridGEN o las piezas de stackGEN.</p></div></div>
+<h3><span data-l="ca" lang="ca">Les idees que hi ha a sota</span><span data-l="es" lang="es">Las ideas que hay debajo</span><span data-l="en" lang="en">The ideas underneath</span></h3><div class="mate"><a href="concepts.html#rellotge"><span data-l="ca" lang="ca">Un sol rellotge</span><span data-l="es" lang="es">Un solo reloj</span><span data-l="en" lang="en">One clock</span></a><a href="concepts.html#modular"><span data-l="ca" lang="ca">El so mou un control</span><span data-l="es" lang="es">El sonido mueve un control</span><span data-l="en" lang="en">Sound moves a control</span></a><a href="concepts.html#cost"><span data-l="ca" lang="ca">El que no es veu no gasta</span><span data-l="es" lang="es">Lo que no se ve no gasta</span><span data-l="en" lang="en">What isn't seen costs nothing</span></a><a href="concepts.html#textures"><span data-l="ca" lang="ca">Imatges com a dades</span><span data-l="es" lang="es">Imágenes como datos</span><span data-l="en" lang="en">Images as data</span></a><a href="concepts.html#atzar"><span data-l="ca" lang="ca">Atzar repetible</span><span data-l="es" lang="es">Azar repetible</span><span data-l="en" lang="en">Repeatable randomness</span></a></div>
+</div></section>
+<section id="inside"><div class="sec-head"><h2><span data-l="ca" lang="ca">Per dins</span><span data-l="es" lang="es">Por dentro</span><span data-l="en" lang="en">Inside</span></h2></div><div class="netbar" id="netbar"></div><div class="inside"><div class="net" id="net"></div><aside class="info" id="netinfo" aria-live="polite"></aside></div>
+<div style="margin-top:24px"><p class="esn"><span data-l="ca" lang="ca">Aquesta part és en castellà.</span><span data-l="es" lang="es"></span><span data-l="en" lang="en">This part is in Spanish.</span></p>
+<details class="fold "><summary>El recorrido de la señal <small>esquema en texto</small></summary><div class="in md"><pre class="code">params (Script TOP 12 × 7, 32f: fila 0 = paleta en OKLab, acabado y movimiento común; fila k = salida k)
+   ← util.params (lee los pars durante su cook: solo cocina cuando cambia uno)
+   → grad_glsl (GLSL Multi: un color buffer por salida, 16f; las apagadas no gastan)
+       + arrays uClock[1] (null_clock: beats, nivel, pasos de paleta, rerolls) y uHit[1] (hit_hb)
+   → por salida k: sel_k (Render Select k − 1) → blur_k / bsw_k (Blur 0: directo) → fin_k (grano + dither, 8 bits)
+                   → osw_k (Enable off: vacío 16 × 16) → out_k
+   → tile_glsl (las salidas activas en rejilla) → null_tile (visor del nodo)
+tempo: beat_rate → beat_speed / beat_lib (libclock) → beat_src → null_beats
+reloj: clock_live (Constant: 4 expresiones) / clock_still (ceros) → clock_sw (¿algo se mueve?) → null_clock
+audio: in1 → audio_select → audio_mono → audio_lowpass / audio_band → audio_rms → audio_gain → null_audio
+       audio_level (util.gated) → audio_lag → null_level · hit_sub → hit_logic → null_hit → exec_hit → util.on_hit
+       hit (pal, rer, hb) → hit_pal → hit_pal_lag · hit_rer · hit_hb
+param_exec (Reroll Now, Resync) · param_presets (Palette, Prev / Next, Save, Open, Refresh, Randomize)
+start_exec (onStart / onCreate: relee las paletas propias)</pre></div></details>
+<details class="fold "><summary>Operador a operador <small>configuración clave</small></summary><div class="in md"><div class="table-wrap"><table><thead><tr><th>Operador</th><th>Configuración clave</th></tr></thead><tbody><tr><td><code>params</code></td><td>Script TOP, callbacks <code>params_callbacks</code>, <code>rgba32float</code>; <code>copyNumpyArray(util.params(comp))</code> (7 filas × 12 texels). Al leer los pars durante su cook crea la dependencia: no cocina si nada cambia (0 cooks en 10 frames)</td></tr><tr><td><code>grad_glsl</code></td><td>GLSL Multi, <code>pixeldat = grad_glsl_shader</code> (acoplado), <code>numcolorbufs = 6</code>, resolución <code>util.canvas()</code>, <code>rgba16float</code>, <code>inputfiltertype = nearest</code>; página Arrays: <code>uClock</code> (vec4, uniformarray, <code>null_clock</code>) y <code>uHit</code> (float, <code>hit_hb</code>)</td></tr><tr><td><code>sel_k</code></td><td>Render Select, <code>top = grad_glsl</code>, <code>bufferindex = k − 1</code></td></tr><tr><td><code>blur_k</code> / <code>bsw_k</code></td><td>Blur gaussiano, <code>size = Blur</code>, extend mirror; el Switch lo salta con Blur 0</td></tr><tr><td><code>fin_k</code></td><td>GLSL <code>fin_shader</code>, <code>rgba8fixed</code>; <code>uG</code> = (Grain, Grain Size, frame si Animate Grain, k)</td></tr><tr><td><code>osw_k</code></td><td>Switch: <code>util.out_on(k)</code> → <code>fin_k</code>, si no → <code>blank</code> (16 × 16 transparente, no cocina nada detrás)</td></tr><tr><td><code>clock_live</code></td><td>Constant CHOP con <code>op(&#x27;null_beats&#x27;)[0]</code>, <code>null_level</code>, <code>hit_pal_lag</code>, <code>hit_rer</code> (siempre 1 muestra)</td></tr><tr><td><code>clock_sw</code></td><td><code>util.moving()</code>: sin Flow, Cell Wave, Breathe, Palette Cycle, Softness Pulse, Reroll ni Audio → <code>clock_still</code> (ceros) y el shader no recocina</td></tr><tr><td><code>null_hit</code></td><td>Cook Always solo con Audio on (el CHOP Execute no tira de su CHOP, #167)</td></tr><tr><td><code>tile_glsl</code></td><td>GLSL Multi con <code>osw_1…6</code>; <code>uE0</code> / <code>uE1</code> = Enable 1–6, nº activas, columnas ⌈√n⌉; 960 px de ancho con la proporción del lienzo</td></tr></tbody></table></div></div></details>
+</div>
+</section>
+<section id="workshop"><div class="sec-head"><h2><span data-l="ca" lang="ca">Taller</span><span data-l="es" lang="es">Taller</span><span data-l="en" lang="en">Workshop</span></h2></div><div class="stackv">
+<h3><span data-l="ca" lang="ca">El codi</span><span data-l="es" lang="es">El código</span><span data-l="en" lang="en">The code</span></h3><div><details class="fold src" id="src-util"><summary><code>util</code> <small>python · 410 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python"># util de gradientGEN: lienzo y textura de parámetros (fila 0 = paleta y acabado, fila k = salida k).
+# La lee el Script TOP params: al leer los pars aquí durante su cook, solo recocina cuando cambia uno.
+import math
+
+import numpy as np
+
+NOUT = 6
+SHAPES = [&#x27;linear&#x27;, &#x27;radial&#x27;, &#x27;halfcircle&#x27;, &#x27;capsule&#x27;, &#x27;box&#x27;, &#x27;diamond&#x27;, &#x27;angular&#x27;, &#x27;wave&#x27;]
+LAYOUTS = [&#x27;full&#x27;, &#x27;columns&#x27;, &#x27;rows&#x27;, &#x27;grid&#x27;, &#x27;blocks&#x27;]
+OFFM = [&#x27;step&#x27;, &#x27;mirror&#x27;, &#x27;random&#x27;, &#x27;wave&#x27;]
+ORDERS = [&#x27;ramp&#x27;, &#x27;mirror&#x27;, &#x27;cycle&#x27;]
+
+
+def pv(comp, name, default):
+	p = getattr(comp.par, name, None)
+	return p.eval() if p is not None else default
+
+
+def ix(comp, name, opts, default=0):
+	v = pv(comp, name, None)
+	return opts.index(v) if v in opts else default
+
+
+def canvas(comp):
+	if comp.par.Outres.eval() == &#x27;custom&#x27;:
+		return int(comp.par.Outsize1.eval()), int(comp.par.Outsize2.eval())
+	win = op(&#x27;/perform&#x27;)
+	c = win.par.winop.eval() if win is not None else None
+	if c is not None and hasattr(c.par, &#x27;w&#x27;):
+		return int(c.par.w.eval()), int(c.par.h.eval())
+	return 1920, 1080
+
+
+def has_out(comp, k):
+	return getattr(comp.par, &#x27;O%denable&#x27; % k, None) is not None
+
+
+def out_on(comp, k):
+	return bool(pv(comp, &#x27;O%denable&#x27; % k, False))
+
+
+def params(comp):
+	a = np.zeros((1 + NOUT, 12, 4), dtype=np.float32)
+	ok = pv(comp, &#x27;Mixspace&#x27;, &#x27;oklab&#x27;) == &#x27;oklab&#x27;
+	for i in range(4):
+		c = [pv(comp, &#x27;Color%d%s&#x27; % (i + 1, ch), 0) for ch in &#x27;rgb&#x27;]
+		a[0, i] = tuple(oklab(c) if ok else c) + (1,)       # ya en el espacio de mezcla (el shader no convierte)
+	a[0, 4] = (int(pv(comp, &#x27;Colors&#x27;, &#x27;3&#x27;)), ix(comp, &#x27;Paletteorder&#x27;, ORDERS, 1), pv(comp, &#x27;Softness&#x27;, 1.0), pv(comp, &#x27;Steps&#x27;, 0))
+	a[0, 5] = (pv(comp, &#x27;Bias&#x27;, 0.0), float(pv(comp, &#x27;Mixspace&#x27;, &#x27;oklab&#x27;) == &#x27;oklab&#x27;), pv(comp, &#x27;Pixelate&#x27;, 0), pv(comp, &#x27;Grain&#x27;, 0.0))
+	a[0, 6] = (pv(comp, &#x27;Grainsize&#x27;, 1), 0, 0, 0)
+	a[0, 8:12] = motion_globals(comp)
+	for k in range(1, NOUT + 1):
+		if not has_out(comp, k):
+			continue
+		P = &#x27;O%d&#x27; % k
+		v = lambda n, d=0.0: pv(comp, P + n, d)
+		a[k, 0] = (float(v(&#x27;enable&#x27;)), ix(comp, P + &#x27;shape&#x27;, SHAPES), math.radians(v(&#x27;angle&#x27;)), v(&#x27;scale&#x27;, 1.0))
+		a[k, 1] = (v(&#x27;centerx&#x27;), v(&#x27;centery&#x27;), v(&#x27;repeat&#x27;, 1.0), v(&#x27;chirp&#x27;))
+		a[k, 2] = (v(&#x27;phase&#x27;), ix(comp, P + &#x27;layout&#x27;, LAYOUTS), v(&#x27;cellsx&#x27;, 1), v(&#x27;cellsy&#x27;, 1))
+		a[k, 3] = (v(&#x27;depth&#x27;, 4), v(&#x27;seed&#x27;, 0), v(&#x27;offset&#x27;), ix(comp, P + &#x27;offsetmode&#x27;, OFFM))
+		a[k, 4] = (v(&#x27;repeatvar&#x27;), v(&#x27;softsweep&#x27;), float(v(&#x27;flip&#x27;)), float(v(&#x27;mirrorx&#x27;)))
+		a[k, 5] = (float(v(&#x27;mirrory&#x27;)), v(&#x27;palshift&#x27;), float(v(&#x27;invert&#x27;)), float(v(&#x27;extend&#x27;, &#x27;repeat&#x27;) == &#x27;hold&#x27;))
+		a[k, 6] = (v(&#x27;waveamount&#x27;, 0.5), v(&#x27;wavefreq&#x27;, 2.0), 0, 0)
+		a[k, 7] = motion_row(comp, k)
+	return a
+
+
+def oklab(c):
+	c = np.clip(np.array(c, dtype=np.float64), 0, 1)
+	lin = np.where(c &lt;= 0.04045, c / 12.92, ((c + 0.055) / 1.055) ** 2.4)
+	M1 = np.array([[0.4122214708, 0.5363325363, 0.0514459929], [0.2119034982, 0.6806995451, 0.1073969566],
+				   [0.0883024619, 0.2817188376, 0.6299787005]])
+	M2 = np.array([[0.2104542553, 0.7936177850, -0.0040720468], [1.9779984951, -2.4285922050, 0.4505937099],
+				   [0.0259040371, 0.7827717662, -0.8086757660]])
+	return list(M2 @ np.cbrt(M1 @ lin))
+
+
+def motion_row(comp, k):
+	&quot;&quot;&quot;Texel 7 de cada salida: Flow (ciclos de la rampa por compás de 4 beats).&quot;&quot;&quot;
+	return (pv(comp, &#x27;O%dflow&#x27; % k, 0.0), 0.0, 0.0, 0.0)
+
+
+def motion_globals(comp):
+	&quot;&quot;&quot;Texels 8–11 de la fila 0: movimiento común y audio (build2 la redefine). Sin build2: quieto.&quot;&quot;&quot;
+	return np.zeros((4, 4), dtype=np.float32)
+
+# ---- build2: movimiento, tempo y audio ----
+
+STATE = {}
+
+
+def st_of(comp):
+	return STATE.setdefault(comp.path, {&#x27;hits&#x27;: 0, &#x27;hit_t&#x27;: -1e9, &#x27;pal&#x27;: 0, &#x27;rer&#x27;: 0, &#x27;hb&#x27;: -1e6})
+
+
+def ev(comp, name):
+	&quot;&quot;&quot;Menú de beats (&#x27;off&#x27;, &#x27;0.25&#x27; … &#x27;64&#x27;) → número (0 = off).&quot;&quot;&quot;
+	v = pv(comp, name, &#x27;off&#x27;)
+	return 0.0 if v == &#x27;off&#x27; else float(v)
+
+
+def rate(comp):
+	&quot;&quot;&quot;Beats por segundo; 0 con Animate off (el reloj se queda quieto).&quot;&quot;&quot;
+	if not pv(comp, &#x27;Animate&#x27;, True):
+		return 0.0
+	p = comp.par
+	mode = p.Sync.eval()
+	if mode == &#x27;manual&#x27;:
+		return max(p.Bpm.eval(), 1.0) / 60.0
+	if mode == &#x27;free&#x27;:
+		return 1.0
+	t = op(&#x27;/local/time&#x27;)
+	try:
+		return float(t.par.tempo.eval()) / 60.0 if t is not None else float(comp.time.tempo) / 60.0
+	except Exception:
+		return 2.0
+
+
+def moving(comp):
+	&quot;&quot;&quot;¿Algo usa el reloj? Si no, uClock queda a 0 y el shader no recocina cada frame (#240).&quot;&quot;&quot;
+	if pv(comp, &#x27;Audio&#x27;, False):
+		return True
+	if any(val(comp, &#x27;M%dsrc&#x27; % i) != &#x27;off&#x27; for i in range(1, 7) if hasattr(comp.par, &#x27;M%dsrc&#x27; % i)):
+		return True                                  # algo lleva Modulate: el valor cambia con el tiempo
+	if not pv(comp, &#x27;Animate&#x27;, True):
+		return False
+	if any(out_on(comp, k) and pv(comp, &#x27;O%dflow&#x27; % k, 0.0) != 0 for k in range(1, NOUT + 1)):
+		return True
+	if pv(comp, &#x27;Cellwave&#x27;, 0.0) &gt; 0 or pv(comp, &#x27;Breathe&#x27;, 0.0) &gt; 0 or pv(comp, &#x27;Softpulse&#x27;, 0.0) != 0:
+		return True
+	return ev(comp, &#x27;Palettecycle&#x27;) &gt; 0 or ev(comp, &#x27;Rerollevery&#x27;) &gt; 0
+
+
+def motion_globals(comp):
+	a = np.zeros((4, 4), dtype=np.float32)
+	a[0] = (val(comp, &#x27;Cellwave&#x27;), ev(comp, &#x27;Cellwaveevery&#x27;), val(comp, &#x27;Breathe&#x27;), ev(comp, &#x27;Breatheevery&#x27;))
+	a[1] = (ev(comp, &#x27;Palettecycle&#x27;), val(comp, &#x27;Softpulse&#x27;), ev(comp, &#x27;Softpulseevery&#x27;),
+			float(bool(pv(comp, &#x27;Audio&#x27;, False) and pv(comp, &#x27;Hitpulse&#x27;, False))))
+	a[2] = (ev(comp, &#x27;Rerollevery&#x27;), pv(comp, &#x27;Glide&#x27;, 0.5), 0, 0)
+	a[3] = (val(comp, &#x27;Phasepush&#x27;), val(comp, &#x27;Softpush&#x27;), val(comp, &#x27;Offsetpush&#x27;), 0)   # × uClock.y = 1 en el shader
+	return a
+
+
+def tile_res(comp):
+	n = max(1, sum(out_on(comp, k) for k in range(1, NOUT + 1)))
+	cols = int(math.ceil(math.sqrt(n)))
+	rows = int(math.ceil(n / cols))
+	w, h = canvas(comp)
+	tw = 960
+	return tw, max(16, int(round(tw * rows * h / (cols * w))))
+
+
+def val(comp, name):
+	&quot;&quot;&quot;El par tal cual, o su Modulate (audiomod). Sin audiomod (build1 solo), el par.&quot;&quot;&quot;
+	a = comp.op(&#x27;audiomod&#x27;)
+	return a.module.val(comp, name) if a is not None else pv(comp, name, 0.0)
+
+
+def write_hit(comp, st):
+	h = comp.op(&#x27;gg_hit&#x27;)
+	h.par.const0value = st[&#x27;pal&#x27;]
+	h.par.const1value = st[&#x27;rer&#x27;]
+	h.par.const2value = st[&#x27;hb&#x27;]
+
+
+def reroll(comp):
+	&quot;&quot;&quot;Reroll Now: semilla nueva en todas las salidas (sin Glide: es un corte).&quot;&quot;&quot;
+	st = st_of(comp)
+	st[&#x27;rer&#x27;] += 1
+	write_hit(comp, st)
+
+
+def on_hit_extra(comp):
+	&quot;&quot;&quot;audiomod.on_hit lo llama en cada golpe: cada Every N Hits, Reroll / Palette Step / Softness Pulse.&quot;&quot;&quot;
+	if not pv(comp, &#x27;Audio&#x27;, False):
+		return
+	st = st_of(comp)
+	st[&#x27;hits&#x27;] += 1
+	if st[&#x27;hits&#x27;] % max(1, int(comp.par.Hitevery.eval())):
+		return
+	if comp.par.Hitreroll.eval():
+		st[&#x27;rer&#x27;] += 1
+	if comp.par.Hitpalette.eval():
+		st[&#x27;pal&#x27;] += 1
+	if comp.par.Hitpulse.eval():
+		nb = comp.op(&#x27;null_beats&#x27;)
+		st[&#x27;hb&#x27;] = float(nb[0].eval()) if nb is not None and nb.numChans else 0.0
+	write_hit(comp, st)
+
+
+# ---- audiomod: pv por val ----
+def pv(comp, name, default=None):
+	p = getattr(comp.par, name, None)
+	return default if p is None else val(comp, name)
+
+# ---- build3: paletas y Randomize ----
+
+import json
+import os
+import random
+
+# Paletas de fábrica (sRGB en hex): nombre, etiqueta, nº de colores, colores (los de más se guardan igual).
+PALETTES = [
+	(&#x27;roseforest&#x27;, &#x27;Rose Forest&#x27;, 3, [&#x27;ff3d99&#x27;, &#x27;096b2e&#x27;, &#x27;130a3d&#x27;, &#x27;faeddb&#x27;]),
+	(&#x27;mintberry&#x27;, &#x27;Mint Berry&#x27;, 4, [&#x27;032417&#x27;, &#x27;0f7a24&#x27;, &#x27;ff94c8&#x27;, &#x27;6a2052&#x27;]),
+	(&#x27;sunsetstripe&#x27;, &#x27;Sunset Stripe&#x27;, 4, [&#x27;1e3cff&#x27;, &#x27;22051a&#x27;, &#x27;ff7a00&#x27;, &#x27;a8bdea&#x27;]),
+	(&#x27;risopop&#x27;, &#x27;Riso Pop&#x27;, 4, [&#x27;3d0a7a&#x27;, &#x27;ff1040&#x27;, &#x27;ff62b2&#x27;, &#x27;ffc400&#x27;]),
+	(&#x27;bluefire&#x27;, &#x27;Blue Fire&#x27;, 4, [&#x27;f0ece4&#x27;, &#x27;1a6ee0&#x27;, &#x27;ff3a10&#x27;, &#x27;0b0b0b&#x27;]),
+	(&#x27;electric&#x27;, &#x27;Electric Blue&#x27;, 3, [&#x27;2414ff&#x27;, &#x27;ff2ee6&#x27;, &#x27;ffffff&#x27;, &#x27;6a20ff&#x27;]),
+	(&#x27;limelagoon&#x27;, &#x27;Lime Lagoon&#x27;, 4, [&#x27;eaff62&#x27;, &#x27;1282d2&#x27;, &#x27;0a5a2a&#x27;, &#x27;101810&#x27;]),
+	(&#x27;peachfuzz&#x27;, &#x27;Peach Fuzz&#x27;, 4, [&#x27;ff5a10&#x27;, &#x27;ff42ff&#x27;, &#x27;ff9a70&#x27;, &#x27;c870f0&#x27;]),
+	(&#x27;neonnight&#x27;, &#x27;Neon Night&#x27;, 4, [&#x27;200a22&#x27;, &#x27;6020c0&#x27;, &#x27;ff90ff&#x27;, &#x27;ff6020&#x27;]),
+	(&#x27;desert&#x27;, &#x27;Desert&#x27;, 4, [&#x27;4a0000&#x27;, &#x27;f06010&#x27;, &#x27;e0b020&#x27;, &#x27;c8b0e8&#x27;]),
+	(&#x27;redlilac&#x27;, &#x27;Red Lilac&#x27;, 2, [&#x27;e22424&#x27;, &#x27;9c82f2&#x27;, &#x27;ffffff&#x27;, &#x27;000000&#x27;]),
+	(&#x27;mono&#x27;, &#x27;Mono&#x27;, 2, [&#x27;0b0b0b&#x27;, &#x27;f2f2ee&#x27;, &#x27;808080&#x27;, &#x27;ffffff&#x27;]),
+]
+PST = {}
+
+
+def ps(comp):
+	return PST.setdefault(comp.path, {&#x27;pi&#x27;: -1})
+
+
+def rgb01(h):
+	return [int(h[i:i + 2], 16) / 255.0 for i in (0, 2, 4)]
+
+
+def info(comp, msg):
+	p = comp.par.Paletteinfo
+	p.readOnly = False
+	p.val = msg
+	p.readOnly = True
+
+
+def pal_dir(comp):
+	d = comp.par.Palettefolder.eval().strip()
+	return d if d else os.path.join(os.path.expanduser(&#x27;~&#x27;), &#x27;Documents&#x27;, &#x27;gradientGEN_palettes&#x27;)
+
+
+def user_palettes(comp):
+	d = pal_dir(comp)
+	if not os.path.isdir(d):
+		return []
+	return sorted(os.path.splitext(f)[0] for f in os.listdir(d) if f.lower().endswith(&#x27;.json&#x27;))
+
+
+def refresh_palettes(comp):
+	&quot;&quot;&quot;Palette = Load… + las de fábrica + las .json de la carpeta (token u_&lt;nombre&gt;, etiqueta con ★).&quot;&quot;&quot;
+	p = comp.par.Palette
+	us = user_palettes(comp)
+	p.menuNames = [&#x27;pick&#x27;] + [n for n, _, _, _ in PALETTES] + [&#x27;u_&#x27; + s for s in us]
+	p.menuLabels = [&#x27;Load Palette…&#x27;] + [l for _, l, _, _ in PALETTES] + [&#x27;★ &#x27; + s for s in us]
+	if p.eval() != &#x27;pick&#x27;:
+		p.val = &#x27;pick&#x27;
+	return len(us)
+
+
+def all_palettes(comp):
+	return [n for n, _, _, _ in PALETTES] + [&#x27;u_&#x27; + s for s in user_palettes(comp)]
+
+
+def set_colors(comp, n, cols):
+	comp.par.Colors.val = str(max(2, min(4, int(n))))
+	for i, c in enumerate(cols[:4]):
+		for ch, v in zip(&#x27;rgb&#x27;, c):
+			getattr(comp.par, &#x27;Color%d%s&#x27; % (i + 1, ch)).val = float(v)
+
+
+def apply_palette(comp, token):
+	&quot;&quot;&quot;Aplica una paleta (de fábrica o u_&lt;nombre&gt;) a Colors y Color 1–4; los pars siguen editables.&quot;&quot;&quot;
+	if token.startswith(&#x27;u_&#x27;):
+		path = os.path.join(pal_dir(comp), token[2:] + &#x27;.json&#x27;)
+		try:
+			with open(path, &#x27;r&#x27;, encoding=&#x27;utf-8&#x27;) as f:
+				data = json.load(f)
+			cols = data[&#x27;colors&#x27;]
+			set_colors(comp, data.get(&#x27;count&#x27;, len(cols)), cols + [cols[-1]] * (4 - len(cols)))
+		except Exception as e:
+			info(comp, &#x27;Load error: %s&#x27; % e)
+			return False
+		info(comp, &#x27;Palette: ★ &#x27; + token[2:])
+	else:
+		for n, label, cnt, hx in PALETTES:
+			if n == token:
+				set_colors(comp, cnt, [rgb01(h) for h in hx])
+				info(comp, &#x27;Palette: &#x27; + label)
+				break
+		else:
+			return False
+	lst = all_palettes(comp)
+	if token in lst:
+		ps(comp)[&#x27;pi&#x27;] = lst.index(token)
+	return True
+
+
+def step_palette(comp, d):
+	lst = all_palettes(comp)
+	if not lst:
+		return
+	st = ps(comp)
+	st[&#x27;pi&#x27;] = (st[&#x27;pi&#x27;] + d) % len(lst) if st[&#x27;pi&#x27;] &gt;= 0 else (0 if d &gt; 0 else len(lst) - 1)
+	apply_palette(comp, lst[st[&#x27;pi&#x27;]])
+
+
+def save_palette(comp):
+	name = &#x27;&#x27;.join(ch for ch in comp.par.Palettename.eval() if ch.isalnum() or ch in &#x27; -_&#x27;).strip()
+	if not name:
+		info(comp, &#x27;Type a Palette Name first&#x27;)
+		return
+	d = pal_dir(comp)
+	n = int(comp.par.Colors.eval())
+	cols = [[round(getattr(comp.par, &#x27;Color%d%s&#x27; % (i, ch)).eval(), 5) for ch in &#x27;rgb&#x27;] for i in range(1, 5)]
+	try:
+		os.makedirs(d, exist_ok=True)
+		path = os.path.join(d, name + &#x27;.json&#x27;)
+		existed = os.path.exists(path)
+		with open(path, &#x27;w&#x27;, encoding=&#x27;utf-8&#x27;) as f:
+			json.dump({&#x27;module&#x27;: &#x27;gradientGEN&#x27;, &#x27;version&#x27;: 1, &#x27;name&#x27;: name, &#x27;count&#x27;: n, &#x27;colors&#x27;: cols}, f, indent=1)
+	except Exception as e:
+		info(comp, &#x27;Save error: %s&#x27; % e)
+		return
+	k = refresh_palettes(comp)
+	info(comp, &#x27;%s %s (%d own palettes)&#x27; % (&#x27;Overwrote&#x27; if existed else &#x27;Saved&#x27;, name, k))
+
+
+def open_folder(comp):
+	d = pal_dir(comp)
+	try:
+		os.makedirs(d, exist_ok=True)
+		os.startfile(d)
+	except Exception as e:
+		info(comp, &#x27;Cannot open the folder: %s&#x27; % e)
+
+
+def presets_changed(comp, par):
+	if par.name == &#x27;Palette&#x27;:
+		v = par.eval()
+		if v != &#x27;pick&#x27;:
+			apply_palette(comp, v)
+			run(&quot;args[0].par.Palette.val = &#x27;pick&#x27;&quot;, comp, delayFrames=1)
+
+
+def presets_pulse(comp, par):
+	n = par.name
+	if n == &#x27;Prevpalette&#x27;:
+		step_palette(comp, -1)
+	elif n == &#x27;Nextpalette&#x27;:
+		step_palette(comp, 1)
+	elif n == &#x27;Savepalette&#x27;:
+		save_palette(comp)
+	elif n == &#x27;Openfolder&#x27;:
+		open_folder(comp)
+	elif n == &#x27;Refreshpalettes&#x27;:
+		info(comp, &#x27;%d own palettes&#x27; % refresh_palettes(comp))
+	elif n.startswith(&#x27;O&#x27;) and n.endswith(&#x27;randomize&#x27;):
+		randomize(comp, int(n[1:-len(&#x27;randomize&#x27;)]))
+
+
+def _pick(r, items):
+	&quot;&quot;&quot;Elección con pesos: items = [(valor, peso)].&quot;&quot;&quot;
+	tot = sum(w for _, w in items)
+	x = r.random() * tot
+	for v, w in items:
+		x -= w
+		if x &lt;= 0:
+			return v
+	return items[-1][0]
+
+
+def randomize(comp, k):
+	&quot;&quot;&quot;Sortea el patrón de la salida k (forma, layout, celdas, repeticiones, variación) con pesos que dan
+	resultados en la línea de las referencias. No toca la paleta, Enable, Flow, Palette Shift ni Invert.&quot;&quot;&quot;
+	r = random.Random()
+	P = &#x27;O%d&#x27; % k
+	v = {}
+	shape = _pick(r, [(&#x27;linear&#x27;, 5), (&#x27;wave&#x27;, 1), (&#x27;radial&#x27;, 1), (&#x27;halfcircle&#x27;, 1), (&#x27;capsule&#x27;, 1), (&#x27;box&#x27;, 1),
+					  (&#x27;diamond&#x27;, 0.6), (&#x27;angular&#x27;, 0.4)])
+	v[&#x27;shape&#x27;] = shape
+	if shape in (&#x27;linear&#x27;, &#x27;wave&#x27;):
+		v[&#x27;angle&#x27;] = _pick(r, [(90.0, 4), (0.0, 2), (45.0, 1), (-45.0, 1), (30.0, 0.5), (60.0, 0.5)])
+	elif shape == &#x27;halfcircle&#x27;:
+		v[&#x27;angle&#x27;] = r.choice([90.0, -90.0, 0.0, 180.0])
+	else:
+		v[&#x27;angle&#x27;] = 90.0
+	lay = _pick(r, [(&#x27;columns&#x27;, 4), (&#x27;rows&#x27;, 2), (&#x27;grid&#x27;, 1.5), (&#x27;blocks&#x27;, 2), (&#x27;full&#x27;, 1)])
+	v[&#x27;layout&#x27;] = lay
+	v[&#x27;cellsx&#x27;] = r.randint(3, 16) if lay == &#x27;columns&#x27; else r.randint(2, 7)
+	v[&#x27;cellsy&#x27;] = r.randint(2, 8) if lay == &#x27;rows&#x27; else r.randint(2, 5)
+	v[&#x27;depth&#x27;] = r.randint(3, 6)
+	v[&#x27;seed&#x27;] = r.randint(0, 999)
+	v[&#x27;repeat&#x27;] = _pick(r, [(1.0, 4), (2.0, 2), (3.0, 1), (4.0, 1), (6.0, 0.5)])
+	v[&#x27;chirp&#x27;] = 0.0 if r.random() &lt; 0.6 else round(r.choice([-1, 1]) * r.uniform(0.3, 0.8), 2)
+	v[&#x27;offset&#x27;] = 0.0 if (lay == &#x27;full&#x27; or r.random() &lt; 0.2) else round(r.choice([-1, 1]) * r.uniform(0.04, 0.35), 3)
+	v[&#x27;offsetmode&#x27;] = _pick(r, [(&#x27;step&#x27;, 3), (&#x27;mirror&#x27;, 3), (&#x27;random&#x27;, 1), (&#x27;wave&#x27;, 1)])
+	v[&#x27;repeatvar&#x27;] = 0.0 if r.random() &lt; 0.7 else round(r.uniform(0.3, 0.8), 2)
+	v[&#x27;softsweep&#x27;] = 0.0 if r.random() &lt; 0.75 else round(r.choice([-1, 1]) * r.uniform(0.5, 1.0), 2)
+	v[&#x27;flip&#x27;] = r.random() &lt; 0.2
+	v[&#x27;mirrorx&#x27;] = r.random() &lt; 0.2
+	v[&#x27;mirrory&#x27;] = r.random() &lt; 0.15
+	v[&#x27;extend&#x27;] = &#x27;hold&#x27; if shape in (&#x27;radial&#x27;, &#x27;halfcircle&#x27;, &#x27;capsule&#x27;) and r.random() &lt; 0.5 else &#x27;repeat&#x27;
+	v[&#x27;scale&#x27;] = round(r.uniform(0.8, 1.6), 2) if shape in (&#x27;radial&#x27;, &#x27;halfcircle&#x27;) else 1.0
+	v[&#x27;centerx&#x27;] = 0.0
+	v[&#x27;centery&#x27;] = 0.0
+	v[&#x27;waveamount&#x27;] = round(r.uniform(0.3, 0.8), 2)
+	v[&#x27;wavefreq&#x27;] = round(r.uniform(1.0, 4.0), 1)
+	for n, x in v.items():
+		q = getattr(comp.par, P + n, None)
+		if q is not None:
+			q.val = x
+</pre></details><details class="fold src" id="src-fin_shader"><summary><code>fin_shader</code> <small>glsl · 20 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="glsl">// gradientGEN: acabado por salida. Grano (luminancia, a su tamaño en px) + dither de 1/255 (sin bandas en 8 bits).
+uniform vec4 uG;    // grano, tamaño (px), semilla, salida
+out vec4 fragColor;
+uint pcg(uint v) {
+	uint s = v * 747796405u + 2891336453u;
+	uint w = ((s &gt;&gt; ((s &gt;&gt; 28u) + 4u)) ^ s) * 277803737u;
+	return (w &gt;&gt; 22u) ^ w;
+}
+float h01(uint v) { return float(pcg(v)) * (1.0 / 4294967295.0); }
+void main() {
+	vec4 c = texture(sTD2DInputs[0], vUV.st);
+	uvec2 g = uvec2(floor(gl_FragCoord.xy / max(uG.y, 1.0)));
+	uint base = uint(uG.z) * 2654435761u + uint(uG.w) * 97u;
+	float n = h01(g.x * 73856093u ^ g.y * 19349663u ^ base) - 0.5;
+	uvec2 p = uvec2(gl_FragCoord.xy);
+	float dt = h01(p.x * 83492791u ^ p.y * 2971215073u ^ base ^ 0x5bd1e995u) - h01(p.x * 1597334677u ^ p.y * 3812015801u ^ base);
+	c.rgb += n * uG.x * 0.35 + dt / 255.0;
+	fragColor = TDOutputSwizzle(vec4(clamp(c.rgb, 0.0, 1.0), 1.0));
+}
+</pre></details><details class="fold src" id="src-param_exec"><summary><code>param_exec</code> <small>python · 28 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python">def onPulse(par):
+	if par.name == &#x27;Reroll&#x27;:
+		op(&#x27;util&#x27;).module.reroll(parent())
+	elif par.name == &#x27;Resync&#x27;:
+		if parent().par.Sync.eval() == &#x27;timeline&#x27;:
+			op(&#x27;libclock&#x27;).module.resync()
+		else:
+			op(&#x27;beat_speed&#x27;).par.resetpulse.pulse()
+	return
+
+def onValueChange(par, prev):
+	return
+
+def onValuesChanged(changes):
+	return
+
+def onExpressionChange(par, val, prev):
+	return
+
+def onExportChange(par, val, prev):
+	return
+
+def onEnableChange(par, val, prev):
+	return
+
+def onModeChange(par, val, prev):
+	return
+</pre></details><details class="fold src" id="src-start_exec"><summary><code>start_exec</code> <small>python · 29 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python">def onStart():
+	op(&#x27;util&#x27;).module.refresh_palettes(parent())
+	return
+
+def onCreate():
+	op(&#x27;util&#x27;).module.refresh_palettes(parent())
+	return
+
+def onExit():
+	return
+
+def onFrameStart(frame):
+	return
+
+def onFrameEnd(frame):
+	return
+
+def onPlayStateChange(state):
+	return
+
+def onDeviceChange():
+	return
+
+def onProjectPreSave():
+	return
+
+def onProjectPostSave():
+	return
+</pre></details><details class="fold src" id="src-tile_shader"><summary><code>tile_shader</code> <small>glsl · 31 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="glsl">// gradientGEN: vista previa del tile. Entradas 0–5 = osw_1…6; solo las activas, en rejilla (cols = ⌈√n⌉).
+uniform vec4 uE0;   // Enable 1–4
+uniform vec4 uE1;   // Enable 5–6, n, cols
+out vec4 fragColor;
+vec4 samp(int i, vec2 uv) {
+	if (i == 0) return texture(sTD2DInputs[0], uv);
+	if (i == 1) return texture(sTD2DInputs[1], uv);
+	if (i == 2) return texture(sTD2DInputs[2], uv);
+	if (i == 3) return texture(sTD2DInputs[3], uv);
+	if (i == 4) return texture(sTD2DInputs[4], uv);
+	return texture(sTD2DInputs[5], uv);
+}
+void main() {
+	float e[6] = float[](uE0.x, uE0.y, uE0.z, uE0.w, uE1.x, uE1.y);
+	int n = int(uE1.z + 0.5), cols = max(1, int(uE1.w + 0.5));
+	vec4 c = vec4(0.04, 0.04, 0.04, 1.0);
+	if (n &gt; 0) {
+		int rows = (n + cols - 1) / cols;
+		vec2 g = vUV.st * vec2(cols, rows);
+		int cx = min(int(g.x), cols - 1), cy = rows - 1 - min(int(g.y), rows - 1);
+		int slot = cy * cols + cx, idx = -1, k = 0;
+		for (int i = 0; i &lt; 6; i++) if (e[i] &gt; 0.5) { if (k == slot) idx = i; k++; }
+		vec2 l = fract(g);
+		vec2 px = l * uTDOutputInfo.res.zw / vec2(cols, rows);
+		vec2 cell = uTDOutputInfo.res.zw / vec2(cols, rows);
+		bool gap = px.x &lt; 1.0 || px.y &lt; 1.0 || px.x &gt; cell.x - 1.0 || px.y &gt; cell.y - 1.0;
+		if (idx &gt;= 0 &amp;&amp; !gap) c = samp(idx, l);
+	}
+	fragColor = TDOutputSwizzle(c);
+}
+</pre></details><details class="fold src" id="src-param_presets"><summary><code>param_presets</code> <small>python · 23 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python">def onValueChange(par, prev):
+	op(&#x27;util&#x27;).module.presets_changed(parent(), par)
+	return
+
+def onPulse(par):
+	op(&#x27;util&#x27;).module.presets_pulse(parent(), par)
+	return
+
+def onValuesChanged(changes):
+	return
+
+def onExpressionChange(par, val, prev):
+	return
+
+def onExportChange(par, val, prev):
+	return
+
+def onEnableChange(par, val, prev):
+	return
+
+def onModeChange(par, val, prev):
+	return
+</pre></details><details class="fold src" id="src-grad_glsl_shader"><summary><code>grad_glsl_shader</code> <small>glsl · 235 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="glsl">// gradientGEN: patrones de degradados. Entrada 0 = params (texelFetch(texel, fila); fila 0 = paleta, k = salida k).
+// Por píxel y salida: celda (layout) → coordenada de la forma t → chirp, repeticiones, desfase de la celda → posición
+// en la paleta u (Ramp / Mirror / Cycle, Invert, Bias, Steps) → color (mezcla con Softness en OKLab o RGB).
+// 1 muestra por píxel (los cortes se suavizan lo justo con el ancho del píxel) y 4 solo donde la posición en la
+// paleta salta (bordes de celda, vuelta de la rampa, Steps, rayas finas); con Pixelate, una por bloque.
+#define PI 3.14159265
+// &lt;&lt;uniforms
+uniform vec4 uClock[1];    // beats, nivel del audio, pasos de paleta (suavizados), rerolls (golpes / Reroll Now)
+uniform float uHit[1];     // beats del último golpe (Hit → Softness Pulse)
+// uniforms&gt;&gt;
+
+vec4 P(int t, int row) { return texelFetch(sTD2DInputs[0], ivec2(t, row), 0); }
+
+uint pcg(uint v) {
+	uint s = v * 747796405u + 2891336453u;
+	uint w = ((s &gt;&gt; ((s &gt;&gt; 28u) + 4u)) ^ s) * 277803737u;
+	return (w &gt;&gt; 22u) ^ w;
+}
+float h01(uint v) { return float(pcg(v)) * (1.0 / 4294967295.0); }
+
+vec3 lin2srgb(vec3 c) { c = max(c, 0.0); return mix(c * 12.92, 1.055 * pow(c, vec3(1.0 / 2.4)) - 0.055, step(0.0031308, c)); }
+vec3 oklab2lin(vec3 c) {
+	vec3 lms = vec3(c.x + 0.3963377774 * c.y + 0.2158037573 * c.z,
+					c.x - 0.1055613458 * c.y - 0.0638541728 * c.z,
+					c.x - 0.0894841775 * c.y - 1.2914855480 * c.z);
+	lms = lms * lms * lms;
+	return vec3( 4.0767416621 * lms.x - 3.3077115913 * lms.y + 0.2309699292 * lms.z,
+				-1.2684380046 * lms.x + 2.6097574011 * lms.y - 0.3413193965 * lms.z,
+				-0.0041960863 * lms.x - 0.7034186147 * lms.y + 1.7076147010 * lms.z);
+}
+
+// Bloques: subdivisión guillotina por hash (cada nodo decide con su propio hash: coherente en todo el bloque).
+void blocks(vec2 uv, vec2 vres, float depth, float seed, out vec2 lo, out vec2 hi, out uint id) {
+	lo = vec2(0.0); hi = vec2(1.0);
+	uint h = pcg(uint(seed) + 12345u);
+	int D = int(depth + 0.5);
+	for (int l = 0; l &lt; 8; l++) {
+		if (l &gt;= D) break;
+		if (l &gt;= 2 &amp;&amp; h01(h ^ 0x9e3779b9u) &lt; 0.22) break;     // algunos bloques se quedan grandes
+		vec2 sz = (hi - lo) * vres;
+		bool sx = sz.x &gt; sz.y;
+		if (h01(h + 0x51u) &lt; 0.25) sx = !sx;
+		float m = mix(0.3, 0.7, h01(h * 3u + 0x7fu));
+		uint child;
+		if (sx) { float c = mix(lo.x, hi.x, m); if (uv.x &lt; c) { hi.x = c; child = 0u; } else { lo.x = c; child = 1u; } }
+		else    { float c = mix(lo.y, hi.y, m); if (uv.y &lt; c) { hi.y = c; child = 0u; } else { lo.y = c; child = 1u; } }
+		h = pcg(h * 2u + child + 1u);
+	}
+	id = h;
+}
+
+// Datos comunes, leídos una vez por píxel en main (las funciones de movimiento de build2 también los usan).
+vec3 gC[4];        // paleta en el espacio de mezcla
+int gN, gOrd;      // nº de colores, Order
+float gShift;      // Palette Shift + Palette Cycle de la salida que se está pintando (en colores)
+vec4 gPal, gFin, gG8, gG9, gG10, gG11;
+
+vec3 palCyc(float x) {
+	float fx = floor(x);
+	int j0 = ((int(fx) % gN) + gN) % gN;
+	return mix(gC[j0], gC[(j0 + 1) % gN], x - fx);
+}
+
+// Posición en el camino de la paleta X (tramo i0 = floor(X), f = fract(X)) y suavidad sc → color. El tramo se
+// recorre por la paleta cíclica desplazada gShift colores: al rotar, cada punto pasa de un color al siguiente (como
+// mucho 2 colores mezclados). w = ancho de un píxel en X: suaviza el corte lo justo para que no tenga dientes.
+vec3 colAt(vec2 v, float w) {
+	float i0 = floor(v.x), f = v.x - i0;
+	f = clamp((f - 0.5 + 1e-4) / max(v.y, w) + 0.5, 0.0, 1.0);    // empate exacto (Steps) → el siguiente color
+	return palCyc(i0 + f + gShift);
+}
+
+// &lt;&lt;motion   (build2: movimiento a tempo y audio; datos en la fila 0, texels 8–11, y en el texel 7 de cada salida)
+float B() { return uClock[0].x; }
+float flowPhase(int o, vec4 m) { return B() * m.x * 0.25 + uClock[0].y * gG11.x; }
+float cellMotion(int o, float kv, float kn) {
+	vec4 g8 = gG8;
+	float w = g8.y &gt; 0.0 ? g8.x * 0.5 * sin(2.0 * PI * (B() / g8.y - kv / max(kn, 1.0))) : 0.0;
+	return w + uClock[0].y * gG11.z * kv / max(kn, 1.0) * 2.0;
+}
+float repMotion(int o) { vec4 g8 = gG8; return g8.w &gt; 0.0 ? 1.0 + g8.z * 0.5 * sin(2.0 * PI * B() / g8.w) : 1.0; }
+float palMotion(int o, vec4 m) {
+	vec4 g9 = gG9;
+	return (g9.x &gt; 0.0 ? B() / g9.x : 0.0) + uClock[0].z / float(gN);
+}
+float softMotion(int o, vec4 m) {
+	vec4 g9 = gG9;
+	float e = 0.0;
+	if (g9.z &gt; 0.0) e = pow(1.0 - fract(B() / g9.z), 3.0);
+	if (g9.w &gt; 0.5) e = max(e, exp(-max(B() - uHit[0], 0.0) * 4.0));
+	return g9.y * e + uClock[0].y * gG11.y;
+}
+float waveMotion(int o, vec4 m) { return B() * m.x * 0.25; }
+float rerollSeed(int o, out float gm) {
+	vec4 g10 = gG10;
+	float s = uClock[0].w;
+	gm = 1.0;
+	if (g10.x &gt; 0.0) {
+		float k = B() / g10.x, fk = floor(k);
+		s += fk;
+		if (g10.y &gt; 0.0 &amp;&amp; fk &gt;= 1.0) gm = smoothstep(0.0, 1.0, clamp((k - fk) * g10.x / g10.y, 0.0, 1.0));
+	}
+	return s;
+}
+// motion&gt;&gt;
+
+struct OutP { vec4 a0, a1, a2, a3, a4, a5, a6, a7; };
+
+// Una muestra: (X, suavidad de la celda). X = posición continua en el camino de la paleta (0 … N − 1; Cycle: 0 … N).
+vec2 sampleOut(int o, vec2 px, vec2 res, OutP p) {
+	vec4 a0 = p.a0, a1 = p.a1, a2 = p.a2, a3 = p.a3, a4 = p.a4, a5 = p.a5, a6 = p.a6, a7 = p.a7;
+	vec2 uv = px / res;
+	vec2 vres = res;
+	if (a4.w &gt; 0.5) { uv.x = abs(uv.x - 0.5) * 2.0; vres.x *= 0.5; }
+	if (a5.x &gt; 0.5) { uv.y = abs(uv.y - 0.5) * 2.0; vres.y *= 0.5; }
+	int lay = int(a2.y + 0.5);
+	float seed = a3.y;
+	float nx = 1.0, ny = 1.0, ci = 0.0, cj = 0.0;
+	vec2 lo = vec2(0.0), hi = vec2(1.0);
+	if (lay == 1 || lay == 3) { nx = max(1.0, floor(a2.z + 0.5)); ci = clamp(floor(uv.x * nx), 0.0, nx - 1.0); lo.x = ci / nx; hi.x = (ci + 1.0) / nx; }
+	if (lay == 2 || lay == 3) { ny = max(1.0, floor(a2.w + 0.5)); cj = clamp(floor(uv.y * ny), 0.0, ny - 1.0); lo.y = cj / ny; hi.y = (cj + 1.0) / ny; }
+	uint cid = uint(ci) + uint(cj) * 1031u + uint(seed) * 7919u;
+	float kv = ci + cj, kn = nx + ny - 1.0;
+	float km = abs(ci - (nx - 1.0) * 0.5) + abs(cj - (ny - 1.0) * 0.5);
+	float knorm = kn &gt; 1.0 ? kv / (kn - 1.0) : 0.5;
+	float par = mod(ci + cj, 2.0);
+	if (lay == 4) {
+		blocks(uv, vres, a3.x, seed, lo, hi, cid);
+		vec2 cc = (lo + hi) * 0.5;
+		float nb = exp2(floor(a3.x * 0.5));
+		kv = (cc.x + cc.y) * nb; kn = 2.0 * nb;
+		km = (abs(cc.x - 0.5) + abs(cc.y - 0.5)) * 2.0 * nb;
+		knorm = (cc.x + cc.y) * 0.5;
+		par = float(cid &amp; 1u);
+	}
+	// variación por celda
+	int om = int(a3.w + 0.5);
+	float kk = om == 0 ? kv : om == 1 ? km : om == 2 ? h01(cid * 3u + 11u) * kn : sin(kv / max(kn, 1.0) * 2.0 * PI) * kn / (2.0 * PI);
+	float ph = a2.x + a3.z * kk + flowPhase(o, a7) + cellMotion(o, kv, kn);
+	float rep = max(a1.z, 0.01) * repMotion(o);
+	if (a4.x &gt; 0.0) rep *= exp2(floor(h01(cid * 5u + 7u) * (1.0 + 4.0 * a4.x)));
+	float sc = clamp(gPal.z + softMotion(o, a7) + a4.y * (knorm * 2.0 - 1.0), 0.0, 1.0);
+	bool flip = a4.z &gt; 0.5 &amp;&amp; par &gt; 0.5;
+	// forma en px de la celda
+	vec2 csz = (hi - lo) * vres;
+	vec2 cen = lo + (hi - lo) * (0.5 + 0.5 * a1.xy);
+	vec2 q = (uv - cen) * vres;
+	vec2 d = vec2(cos(a0.z), sin(a0.z)), n = vec2(-d.y, d.x);
+	float s = max(a0.w, 0.01);
+	float L = abs(d.x) * csz.x + abs(d.y) * csz.y, Lp = abs(n.x) * csz.x + abs(n.y) * csz.y;
+	vec2 qr = vec2(dot(q, d), dot(q, n));
+	int sh = int(a0.y + 0.5);
+	float t;
+	if (sh == 0) t = qr.x / (L * s) + 0.5;
+	else if (sh == 1) t = length(q) / (0.5 * min(csz.x, csz.y) * s);
+	else if (sh == 2) t = length(q + d * L * 0.5) / (L * s);
+	else if (sh == 3) { float R = 0.5 * Lp; float hl = max(0.0, 0.5 * L - R); t = length(q - d * clamp(qr.x, -hl, hl)) / (R * s); }
+	else if (sh == 4) t = max(abs(qr.x) / (0.5 * csz.x), abs(qr.y) / (0.5 * csz.y)) / s;
+	else if (sh == 5) t = (abs(qr.x) / (0.5 * csz.x) + abs(qr.y) / (0.5 * csz.y)) / s;
+	else if (sh == 6) t = fract(atan(qr.y, qr.x) / (2.0 * PI) + 0.5);
+	else t = qr.x / (L * s) + 0.5 + a6.x * 0.25 * sin(2.0 * PI * (a6.y * qr.y / Lp + waveMotion(o, a7)));
+	if (flip) t = 1.0 - t;
+	// chirp (las repeticiones se aprietan hacia un extremo), repeticiones y desfase
+	float c = a1.w, tc = t;
+	if (c &gt; 0.0) tc = sign(t) * pow(abs(t), 1.0 + 4.0 * c);
+	else if (c &lt; 0.0) tc = 1.0 - sign(1.0 - t) * pow(abs(1.0 - t), 1.0 - 4.0 * c);
+	if (a5.w &gt; 0.5) tc = clamp(tc, 0.0, 0.99999);
+	float g = tc * rep + ph;
+	float u = gOrd == 1 ? 1.0 - abs(fract(g) * 2.0 - 1.0) : fract(g);
+	if (a5.z &gt; 0.5) u = 1.0 - u;
+	u = clamp(u, 0.0, 1.0);
+	if (gFin.x != 0.0) u = pow(u, exp2(gFin.x * 1.5));
+	if (gPal.w &gt;= 2.0) u = min(floor(u * gPal.w) / (gPal.w - 1.0), 1.0);
+	return vec2(u * float(gOrd == 2 ? gN : gN - 1), sc);
+}
+
+// Color de una submuestra (sin suavizado de píxel); con Reroll + Glide funde el patrón anterior (semilla − 1).
+vec3 sub(int o, vec2 px, vec2 res, OutP q, OutP q0, float gm) {
+	vec3 c = colAt(sampleOut(o, px, res, q), 0.0);
+	if (gm &lt; 1.0) c = mix(colAt(sampleOut(o, px, res, q0), 0.0), c, gm);
+	return c;
+}
+
+vec4 render(int o) {
+	vec2 res = uTDOutputInfo.res.zw;
+	OutP p = OutP(P(0, o), P(1, o), P(2, o), P(3, o), P(4, o), P(5, o), P(6, o), P(7, o));
+	if (p.a0.x &lt; 0.5) return vec4(0.0, 0.0, 0.0, 1.0);
+	gShift = (p.a5.y + palMotion(o, p.a7)) * float(gN);
+	vec2 px = vUV.st * res;
+	float pix = gFin.z;
+	bool pixel = pix &gt;= 1.5;
+	if (pixel) px = (floor(px / pix) + 0.5) * pix;
+	float gm;
+	float so = rerollSeed(o, gm);
+	OutP q = p, q0 = p;
+	q.a3.y += so;
+	q0.a3.y += so - 1.0;
+	vec2 v = sampleOut(o, px, res, q);
+	vec2 v0 = gm &lt; 1.0 ? sampleOut(o, px, res, q0) : v;
+	// ancho de un píxel en X: en un degradado o un corte suave es pequeño (se suaviza el corte lo justo); &gt; 0,5 = salto
+	// (borde de celda, vuelta de la rampa, Steps, rayas más finas que un píxel) → 4 muestras solo ahí.
+	float w = pixel ? 0.0 : fwidth(v.x), w0 = pixel ? 0.0 : fwidth(v0.x);
+	vec3 col;
+	if (max(w, w0) &gt; 0.5) {
+		col = 0.25 * (sub(o, px + vec2( 0.375,  0.125), res, q, q0, gm) + sub(o, px + vec2(-0.125,  0.375), res, q, q0, gm)
+					+ sub(o, px + vec2(-0.375, -0.125), res, q, q0, gm) + sub(o, px + vec2( 0.125, -0.375), res, q, q0, gm));
+	} else {
+		col = colAt(v, w);
+		if (gm &lt; 1.0) col = mix(colAt(v0, w0), col, gm);
+	}
+	if (gFin.y &gt; 0.5) col = lin2srgb(oklab2lin(col));
+	return vec4(clamp(col, 0.0, 1.0), 1.0);
+}
+
+// Una salida por color buffer (las apagadas salen al momento: no gastan).
+layout(location = 0) out vec4 fragColor;
+layout(location = 1) out vec4 fragColor1;
+layout(location = 2) out vec4 fragColor2;
+layout(location = 3) out vec4 fragColor3;
+layout(location = 4) out vec4 fragColor4;
+layout(location = 5) out vec4 fragColor5;
+void main() {
+	gPal = P(4, 0); gFin = P(5, 0);
+	gG8 = P(8, 0); gG9 = P(9, 0); gG10 = P(10, 0); gG11 = P(11, 0);
+	gN = clamp(int(gPal.x + 0.5), 2, 4);
+	gOrd = int(gPal.y + 0.5);
+	for (int i = 0; i &lt; 4; i++) gC[i] = P(i, 0).rgb;     // ya en el espacio de mezcla (util.params)
+	fragColor  = TDOutputSwizzle(render(1));
+	fragColor1 = TDOutputSwizzle(render(2));
+	fragColor2 = TDOutputSwizzle(render(3));
+	fragColor3 = TDOutputSwizzle(render(4));
+	fragColor4 = TDOutputSwizzle(render(5));
+	fragColor5 = TDOutputSwizzle(render(6));
+}
+</pre></details><details class="fold src" id="src-params_callbacks"><summary><code>params_callbacks</code> <small>python · 14 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python"># params (Script TOP): textura de parámetros desde util.params (solo cocina al cambiar un par que lee).
+def onSetupParameters(scriptOp):
+	return
+
+
+def onPulse(par):
+	return
+
+
+def onCook(scriptOp):
+	comp = scriptOp.parent()
+	scriptOp.copyNumpyArray(comp.op(&#x27;util&#x27;).module.params(comp))
+	return
+</pre></details></div>
+<div><p class="esn"><span data-l="ca" lang="ca">Aquesta part és en castellà.</span><span data-l="es" lang="es"></span><span data-l="en" lang="en">This part is in Spanish.</span></p>
+<details class="fold "><summary>Decisiones de diseño</summary><div class="in md"><ul><li><b>Una coordenada por forma y una paleta</b>: cada píxel calcula t (posición en la forma), le aplica chirp, repeticiones y el desfase de su celda, y lo convierte en una posición X en el camino de la paleta. Así cualquier forma, layout y variación combinan con cualquier paleta, Order, Softness y Steps.</li><li><b>Mezcla en OKLab</b> por defecto (el paso entre complementarios no se ensucia de gris); la paleta se convierte en numpy al cambiar, el shader solo vuelve a sRGB una vez por píxel.</li><li><b>Palette Shift / Cycle recorren la paleta cíclica</b>: cada punto pasa de un color al siguiente (como mucho 2 colores mezclados); desplazar las paradas y mezclarlas entre sí daba tonos turbios.</li><li><b>Antialias analítico</b>: con el ancho de un píxel en X (<code>fwidth</code>), el corte se suaviza lo justo; 4 muestras solo donde X salta (bordes de celda, vuelta de la rampa, Steps, rayas más finas que un píxel).</li><li><b>Bloques sin tabla</b>: subdivisión guillotina por hash en el shader (cada nodo decide con su propio hash); Reroll cambia la semilla y, con Glide, funde el patrón anterior con el nuevo.</li><li><b>6 salidas en un solo GLSL</b> (un buffer por salida, #288); la paleta, el acabado y el reloj son comunes.</li><li><b>Quieto = no cocina</b>: los datos en una textura que solo cambia con los pars y el reloj a 0 si nada se mueve.</li><li>Paletas como printFX (#318, #319): menú que carga y vuelve a Load…, Prev / Next para pads, <code>.json</code> fuera del proyecto. Randomize con pesos tirando a lo que se ve en las referencias.</li><li>Sin margen / papel (el autor): para eso, otros módulos.</li></ul></div></details>
+<details class="fold "><summary>Lo que falló y cómo se arregló</summary><div class="in md"><div class="table-wrap"><table><thead><tr><th>Síntoma</th><th>Causa</th><th>Solución</th></tr></thead><tbody><tr><td>Steps + Softness 0 sacaba colores intermedios</td><td>Empate exacto a mitad de tramo (f = 0,5)</td><td>El empate va al color siguiente (<code>+ 1e-4</code>)</td></tr><tr><td>Palette Cycle con tonos turbios</td><td>Paradas ya mezcladas y mezcladas otra vez: hasta 3 colores</td><td>Recorrer la paleta cíclica desplazada (<code>palCyc(i0 + f + shift)</code>)</td></tr><tr><td>6 salidas: 3–4,5 ms de GPU</td><td>4 muestras donde el color cambiaba &gt; 0,015 por píxel: en degradados rápidos (cajas con Repeat 3), casi todos</td><td>Antialias por <code>fwidth(X)</code> y 4 muestras solo donde X salta; datos comunes una vez por píxel; paleta en OKLab desde numpy</td></tr><tr><td>Riesgo de varias muestras en el array del reloj</td><td>Merge de CHOPs por tiempo (frames perdidos)</td><td>Constant CHOP con 4 expresiones: siempre una muestra</td></tr><tr><td><code>param_presets</code> encima de <code>clock_still</code></td><td>Misma posición</td><td>Movido (lo detecta build4)</td></tr></tbody></table></div></div></details>
+<details class="fold "><summary>Cuánto cuesta</summary><div class="in md"><p>1280 × 720 (licencia no comercial), GPU a reloj alto (un pase trivial = 0,026 ms):</p>
+<div class="table-wrap"><table><thead><tr><th>Pieza</th><th>Coste</th></tr></thead><tbody><tr><td><code>grad_glsl</code> por salida activa</td><td>0,2–0,6 ms GPU según el patrón (bordes, rayas finas, Glide)</td></tr><tr><td><code>grad_glsl</code> CPU</td><td>0,14–0,16 ms (una vez para las 6)</td></tr><tr><td><code>fin_k</code></td><td>~0,06 ms CPU · 0,026 ms GPU por salida</td></tr><tr><td><code>params</code></td><td>solo al cambiar un par</td></tr><tr><td>Todo quieto</td><td>0 cooks del shader (30 frames medidos)</td></tr></tbody></table></div>
+<p>Las salidas que no se usan, con Enable off: no cuestan nada. Blur suma un Blur TOP por salida.</p></div></details>
+</div>
+</div></section>
+<div class="pn"><a class="r-src" href="patternGEN.html">← patternGEN</a><a class="r-src" href="liquidgridGEN.html">liquidgridGEN →</a></div></div></div></div>
+<script type="application/json" id="mod-data">{"name":"gradientGEN","ver":"1.1.1","pages":[{"page":"Palette","pars":[{"n":"Colors","l":"Colors","s":"Menu","t":"Colors","d":"4","m":["2","3","4"],"mn":["2","3","4"]},{"n":"Color1r","l":"Color 1","s":"RGBA","t":"Color1","d":0.1255,"r":[0.0,1.0]},{"n":"Color1g","l":"Color 1","s":"RGBA","t":"Color1","d":0.0392,"r":[0.0,1.0]},{"n":"Color1b","l":"Color 1","s":"RGBA","t":"Color1","d":0.1333,"r":[0.0,1.0]},{"n":"Color2r","l":"Color 2","s":"RGBA","t":"Color2","d":0.3765,"r":[0.0,1.0]},{"n":"Color2g","l":"Color 2","s":"RGBA","t":"Color2","d":0.1255,"r":[0.0,1.0]},{"n":"Color2b","l":"Color 2","s":"RGBA","t":"Color2","d":0.7529,"r":[0.0,1.0]},{"n":"Color3r","l":"Color 3","s":"RGBA","t":"Color3","d":1.0,"r":[0.0,1.0]},{"n":"Color3g","l":"Color 3","s":"RGBA","t":"Color3","d":0.5647,"r":[0.0,1.0]},{"n":"Color3b","l":"Color 3","s":"RGBA","t":"Color3","d":1.0,"r":[0.0,1.0]},{"n":"Color4r","l":"Color 4","s":"RGBA","t":"Color4","d":1.0,"r":[0.0,1.0]},{"n":"Color4g","l":"Color 4","s":"RGBA","t":"Color4","d":0.3765,"r":[0.0,1.0]},{"n":"Color4b","l":"Color 4","s":"RGBA","t":"Color4","d":0.1255,"r":[0.0,1.0]},{"n":"Paletteorder","l":"Order","s":"Menu","t":"Paletteorder","d":"mirror","m":["Ramp 1→N (cut back to 1)","Mirror 1→N→1","Cycle 1→N→1 (all colors equal)"],"mn":["ramp","mirror","cycle"]},{"n":"Softness","l":"Softness (0 = cut)","s":"Float","t":"Softness","d":1.0,"r":[0.0,1.0]},{"n":"Steps","l":"Steps (0 = continuous)","s":"Int","t":"Steps","d":0,"r":[0.0,16.0]},{"n":"Bias","l":"Bias","s":"Float","t":"Bias","d":0.017,"r":[-1.0,1.0]},{"n":"Mixspace","l":"Mix Space","s":"Menu","t":"Mixspace","d":"oklab","m":["OKLab (vivid)","RGB"],"mn":["oklab","rgb"]}]},{"page":"Presets","pars":[{"n":"Palette","l":"Palette","s":"Menu","t":"Palette","d":"pick","m":["Load Palette…","Rose Forest","Mint Berry","Sunset Stripe","Riso Pop","Blue Fire","Electric Blue","Lime Lagoon","Peach Fuzz","Neon Night","Desert","Red Lilac","Mono"],"mn":["pick","roseforest","mintberry","sunsetstripe","risopop","bluefire","electric","limelagoon","peachfuzz","neonnight","desert","redlilac","mono"]},{"n":"Prevpalette","l":"Prev Palette","s":"Pulse","t":"Prevpalette"},{"n":"Nextpalette","l":"Next Palette","s":"Pulse","t":"Nextpalette"},{"n":"Palettename","l":"Palette Name","s":"Str","t":"Palettename","sec":1,"d":""},{"n":"Savepalette","l":"Save Palette","s":"Pulse","t":"Savepalette"},{"n":"Palettefolder","l":"Palettes Folder (empty = Documents/gradientGEN_palettes)","s":"Folder","t":"Palettefolder","d":""},{"n":"Openfolder","l":"Open Folder","s":"Pulse","t":"Openfolder"},{"n":"Refreshpalettes","l":"Refresh List","s":"Pulse","t":"Refreshpalettes"},{"n":"Paletteinfo","l":"Info","s":"Str","t":"Paletteinfo","ro":1,"d":""}]},{"page":"Out 1","pars":[{"n":"O1enable","l":"Enable","s":"Toggle","t":"O1enable","d":true},{"n":"O1randomize","l":"Randomize","s":"Pulse","t":"O1randomize"},{"n":"O1shape","l":"Shape","s":"Menu","t":"O1shape","d":"linear","m":["Linear","Radial","Half Circle","Capsule","Box","Diamond","Angular","Wave"],"mn":["linear","radial","halfcircle","capsule","box","diamond","angular","wave"]},{"n":"O1angle","l":"Angle","s":"Float","t":"O1angle","d":90.0,"r":[-180.0,180.0]},{"n":"O1centerx","l":"Center X","s":"Float","t":"O1centerx","d":0.0,"r":[-1.0,1.0]},{"n":"O1centery","l":"Center Y","s":"Float","t":"O1centery","d":0.0,"r":[-1.0,1.0]},{"n":"O1scale","l":"Scale","s":"Float","t":"O1scale","d":1.0,"r":[0.05,4.0]},{"n":"O1repeat","l":"Repeat","s":"Float","t":"O1repeat","d":1.0,"r":[0.1,16.0]},{"n":"O1chirp","l":"Chirp","s":"Float","t":"O1chirp","d":0.0,"r":[-1.0,1.0]},{"n":"O1phase","l":"Phase","s":"Float","t":"O1phase","d":0.0,"r":[0.0,1.0]},{"n":"O1flow","l":"Flow (cycles per bar)","s":"Float","t":"O1flow","d":0.25,"r":[-4.0,4.0]},{"n":"O1extend","l":"Outside the Shape","s":"Menu","t":"O1extend","d":"repeat","m":["Repeat","Hold End Colors"],"mn":["repeat","hold"]},{"n":"O1waveamount","l":"Wave Amount","s":"Float","t":"O1waveamount","d":0.5,"r":[0.0,1.0]},{"n":"O1wavefreq","l":"Wave Frequency","s":"Float","t":"O1wavefreq","d":2.0,"r":[0.25,16.0]},{"n":"O1layout","l":"Layout","s":"Menu","t":"O1layout","d":"columns","m":["Full","Columns","Rows","Grid","Blocks"],"mn":["full","columns","rows","grid","blocks"]},{"n":"O1cellsx","l":"Columns","s":"Int","t":"O1cellsx","d":14,"r":[1.0,64.0]},{"n":"O1cellsy","l":"Rows","s":"Int","t":"O1cellsy","d":6,"r":[1.0,64.0]},{"n":"O1depth","l":"Block Depth","s":"Int","t":"O1depth","d":4,"r":[1.0,8.0]},{"n":"O1seed","l":"Seed","s":"Int","t":"O1seed","d":1,"r":[0.0,999.0]},{"n":"O1offset","l":"Cell Offset","s":"Float","t":"O1offset","d":0.07,"r":[-1.0,1.0]},{"n":"O1offsetmode","l":"Offset Mode","s":"Menu","t":"O1offsetmode","d":"mirror","m":["Step","Mirror from Center","Random","Wave"],"mn":["step","mirror","random","wave"]},{"n":"O1repeatvar","l":"Repeat Variation","s":"Float","t":"O1repeatvar","d":0.0,"r":[0.0,1.0]},{"n":"O1softsweep","l":"Softness Sweep","s":"Float","t":"O1softsweep","d":0.0,"r":[-1.0,1.0]},{"n":"O1flip","l":"Flip Alternate","s":"Toggle","t":"O1flip","d":false},{"n":"O1mirrorx","l":"Mirror X","s":"Toggle","t":"O1mirrorx","d":false},{"n":"O1mirrory","l":"Mirror Y","s":"Toggle","t":"O1mirrory","d":false},{"n":"O1palshift","l":"Palette Shift","s":"Float","t":"O1palshift","d":0.134,"r":[0.0,1.0]},{"n":"O1invert","l":"Invert","s":"Toggle","t":"O1invert","d":false}]},{"page":"Out 2","pars":[{"n":"O2enable","l":"Enable","s":"Toggle","t":"O2enable","d":true},{"n":"O2randomize","l":"Randomize","s":"Pulse","t":"O2randomize"},{"n":"O2shape","l":"Shape","s":"Menu","t":"O2shape","d":"linear","m":["Linear","Radial","Half Circle","Capsule","Box","Diamond","Angular","Wave"],"mn":["linear","radial","halfcircle","capsule","box","diamond","angular","wave"]},{"n":"O2angle","l":"Angle","s":"Float","t":"O2angle","d":90.0,"r":[-180.0,180.0]},{"n":"O2centerx","l":"Center X","s":"Float","t":"O2centerx","d":0.0,"r":[-1.0,1.0]},{"n":"O2centery","l":"Center Y","s":"Float","t":"O2centery","d":0.0,"r":[-1.0,1.0]},{"n":"O2scale","l":"Scale","s":"Float","t":"O2scale","d":1.0,"r":[0.05,4.0]},{"n":"O2repeat","l":"Repeat","s":"Float","t":"O2repeat","d":4.0,"r":[0.1,16.0]},{"n":"O2chirp","l":"Chirp","s":"Float","t":"O2chirp","d":0.6,"r":[-1.0,1.0]},{"n":"O2phase","l":"Phase","s":"Float","t":"O2phase","d":0.0,"r":[0.0,1.0]},{"n":"O2flow","l":"Flow (cycles per bar)","s":"Float","t":"O2flow","d":0.0,"r":[-4.0,4.0]},{"n":"O2extend","l":"Outside the Shape","s":"Menu","t":"O2extend","d":"repeat","m":["Repeat","Hold End Colors"],"mn":["repeat","hold"]},{"n":"O2waveamount","l":"Wave Amount","s":"Float","t":"O2waveamount","d":0.5,"r":[0.0,1.0]},{"n":"O2wavefreq","l":"Wave Frequency","s":"Float","t":"O2wavefreq","d":2.0,"r":[0.25,16.0]},{"n":"O2layout","l":"Layout","s":"Menu","t":"O2layout","d":"blocks","m":["Full","Columns","Rows","Grid","Blocks"],"mn":["full","columns","rows","grid","blocks"]},{"n":"O2cellsx","l":"Columns","s":"Int","t":"O2cellsx","d":14,"r":[1.0,64.0]},{"n":"O2cellsy","l":"Rows","s":"Int","t":"O2cellsy","d":6,"r":[1.0,64.0]},{"n":"O2depth","l":"Block Depth","s":"Int","t":"O2depth","d":4,"r":[1.0,8.0]},{"n":"O2seed","l":"Seed","s":"Int","t":"O2seed","d":3,"r":[0.0,999.0]},{"n":"O2offset","l":"Cell Offset","s":"Float","t":"O2offset","d":0.0,"r":[-1.0,1.0]},{"n":"O2offsetmode","l":"Offset Mode","s":"Menu","t":"O2offsetmode","d":"mirror","m":["Step","Mirror from Center","Random","Wave"],"mn":["step","mirror","random","wave"]},{"n":"O2repeatvar","l":"Repeat Variation","s":"Float","t":"O2repeatvar","d":0.0,"r":[0.0,1.0]},{"n":"O2softsweep","l":"Softness Sweep","s":"Float","t":"O2softsweep","d":0.0,"r":[-1.0,1.0]},{"n":"O2flip","l":"Flip Alternate","s":"Toggle","t":"O2flip","d":false},{"n":"O2mirrorx","l":"Mirror X","s":"Toggle","t":"O2mirrorx","d":false},{"n":"O2mirrory","l":"Mirror Y","s":"Toggle","t":"O2mirrory","d":false},{"n":"O2palshift","l":"Palette Shift","s":"Float","t":"O2palshift","d":0.0,"r":[0.0,1.0]},{"n":"O2invert","l":"Invert","s":"Toggle","t":"O2invert","d":false}]},{"page":"Out 3","pars":[{"n":"O3enable","l":"Enable","s":"Toggle","t":"O3enable","d":true},{"n":"O3randomize","l":"Randomize","s":"Pulse","t":"O3randomize"},{"n":"O3shape","l":"Shape","s":"Menu","t":"O3shape","d":"capsule","m":["Linear","Radial","Half Circle","Capsule","Box","Diamond","Angular","Wave"],"mn":["linear","radial","halfcircle","capsule","box","diamond","angular","wave"]},{"n":"O3angle","l":"Angle","s":"Float","t":"O3angle","d":90.0,"r":[-180.0,180.0]},{"n":"O3centerx","l":"Center X","s":"Float","t":"O3centerx","d":0.0,"r":[-1.0,1.0]},{"n":"O3centery","l":"Center Y","s":"Float","t":"O3centery","d":0.0,"r":[-1.0,1.0]},{"n":"O3scale","l":"Scale","s":"Float","t":"O3scale","d":1.0,"r":[0.05,4.0]},{"n":"O3repeat","l":"Repeat","s":"Float","t":"O3repeat","d":1.0,"r":[0.1,16.0]},{"n":"O3chirp","l":"Chirp","s":"Float","t":"O3chirp","d":0.0,"r":[-1.0,1.0]},{"n":"O3phase","l":"Phase","s":"Float","t":"O3phase","d":0.0,"r":[0.0,1.0]},{"n":"O3flow","l":"Flow (cycles per bar)","s":"Float","t":"O3flow","d":-0.25,"r":[-4.0,4.0]},{"n":"O3extend","l":"Outside the Shape","s":"Menu","t":"O3extend","d":"hold","m":["Repeat","Hold End Colors"],"mn":["repeat","hold"]},{"n":"O3waveamount","l":"Wave Amount","s":"Float","t":"O3waveamount","d":0.5,"r":[0.0,1.0]},{"n":"O3wavefreq","l":"Wave Frequency","s":"Float","t":"O3wavefreq","d":2.0,"r":[0.25,16.0]},{"n":"O3layout","l":"Layout","s":"Menu","t":"O3layout","d":"columns","m":["Full","Columns","Rows","Grid","Blocks"],"mn":["full","columns","rows","grid","blocks"]},{"n":"O3cellsx","l":"Columns","s":"Int","t":"O3cellsx","d":3,"r":[1.0,64.0]},{"n":"O3cellsy","l":"Rows","s":"Int","t":"O3cellsy","d":6,"r":[1.0,64.0]},{"n":"O3depth","l":"Block Depth","s":"Int","t":"O3depth","d":4,"r":[1.0,8.0]},{"n":"O3seed","l":"Seed","s":"Int","t":"O3seed","d":1,"r":[0.0,999.0]},{"n":"O3offset","l":"Cell Offset","s":"Float","t":"O3offset","d":0.33,"r":[-1.0,1.0]},{"n":"O3offsetmode","l":"Offset Mode","s":"Menu","t":"O3offsetmode","d":"step","m":["Step","Mirror from Center","Random","Wave"],"mn":["step","mirror","random","wave"]},{"n":"O3repeatvar","l":"Repeat Variation","s":"Float","t":"O3repeatvar","d":0.0,"r":[0.0,1.0]},{"n":"O3softsweep","l":"Softness Sweep","s":"Float","t":"O3softsweep","d":0.0,"r":[-1.0,1.0]},{"n":"O3flip","l":"Flip Alternate","s":"Toggle","t":"O3flip","d":false},{"n":"O3mirrorx","l":"Mirror X","s":"Toggle","t":"O3mirrorx","d":false},{"n":"O3mirrory","l":"Mirror Y","s":"Toggle","t":"O3mirrory","d":false},{"n":"O3palshift","l":"Palette Shift","s":"Float","t":"O3palshift","d":0.0,"r":[0.0,1.0]},{"n":"O3invert","l":"Invert","s":"Toggle","t":"O3invert","d":false}]},{"page":"Out 4","pars":[{"n":"O4enable","l":"Enable","s":"Toggle","t":"O4enable","d":true},{"n":"O4randomize","l":"Randomize","s":"Pulse","t":"O4randomize"},{"n":"O4shape","l":"Shape","s":"Menu","t":"O4shape","d":"halfcircle","m":["Linear","Radial","Half Circle","Capsule","Box","Diamond","Angular","Wave"],"mn":["linear","radial","halfcircle","capsule","box","diamond","angular","wave"]},{"n":"O4angle","l":"Angle","s":"Float","t":"O4angle","d":-90.0,"r":[-180.0,180.0]},{"n":"O4centerx","l":"Center X","s":"Float","t":"O4centerx","d":0.0,"r":[-1.0,1.0]},{"n":"O4centery","l":"Center Y","s":"Float","t":"O4centery","d":0.0,"r":[-1.0,1.0]},{"n":"O4scale","l":"Scale","s":"Float","t":"O4scale","d":4.0,"r":[0.05,4.0]},{"n":"O4repeat","l":"Repeat","s":"Float","t":"O4repeat","d":1.0,"r":[0.1,16.0]},{"n":"O4chirp","l":"Chirp","s":"Float","t":"O4chirp","d":0.0,"r":[-1.0,1.0]},{"n":"O4phase","l":"Phase","s":"Float","t":"O4phase","d":0.0,"r":[0.0,1.0]},{"n":"O4flow","l":"Flow (cycles per bar)","s":"Float","t":"O4flow","d":-0.85,"r":[-4.0,4.0]},{"n":"O4extend","l":"Outside the Shape","s":"Menu","t":"O4extend","d":"hold","m":["Repeat","Hold End Colors"],"mn":["repeat","hold"]},{"n":"O4waveamount","l":"Wave Amount","s":"Float","t":"O4waveamount","d":0.5,"r":[0.0,1.0]},{"n":"O4wavefreq","l":"Wave Frequency","s":"Float","t":"O4wavefreq","d":2.0,"r":[0.25,16.0]},{"n":"O4layout","l":"Layout","s":"Menu","t":"O4layout","d":"rows","m":["Full","Columns","Rows","Grid","Blocks"],"mn":["full","columns","rows","grid","blocks"]},{"n":"O4cellsx","l":"Columns","s":"Int","t":"O4cellsx","d":14,"r":[1.0,64.0]},{"n":"O4cellsy","l":"Rows","s":"Int","t":"O4cellsy","d":4,"r":[1.0,64.0]},{"n":"O4depth","l":"Block Depth","s":"Int","t":"O4depth","d":4,"r":[1.0,8.0]},{"n":"O4seed","l":"Seed","s":"Int","t":"O4seed","d":1,"r":[0.0,999.0]},{"n":"O4offset","l":"Cell Offset","s":"Float","t":"O4offset","d":0.0,"r":[-1.0,1.0]},{"n":"O4offsetmode","l":"Offset Mode","s":"Menu","t":"O4offsetmode","d":"mirror","m":["Step","Mirror from Center","Random","Wave"],"mn":["step","mirror","random","wave"]},{"n":"O4repeatvar","l":"Repeat Variation","s":"Float","t":"O4repeatvar","d":0.0,"r":[0.0,1.0]},{"n":"O4softsweep","l":"Softness Sweep","s":"Float","t":"O4softsweep","d":0.0,"r":[-1.0,1.0]},{"n":"O4flip","l":"Flip Alternate","s":"Toggle","t":"O4flip","d":false},{"n":"O4mirrorx","l":"Mirror X","s":"Toggle","t":"O4mirrorx","d":false},{"n":"O4mirrory","l":"Mirror Y","s":"Toggle","t":"O4mirrory","d":false},{"n":"O4palshift","l":"Palette Shift","s":"Float","t":"O4palshift","d":0.34,"r":[0.0,1.0]},{"n":"O4invert","l":"Invert","s":"Toggle","t":"O4invert","d":false}]},{"page":"Out 5","pars":[{"n":"O5enable","l":"Enable","s":"Toggle","t":"O5enable","d":true},{"n":"O5randomize","l":"Randomize","s":"Pulse","t":"O5randomize"},{"n":"O5shape","l":"Shape","s":"Menu","t":"O5shape","d":"radial","m":["Linear","Radial","Half Circle","Capsule","Box","Diamond","Angular","Wave"],"mn":["linear","radial","halfcircle","capsule","box","diamond","angular","wave"]},{"n":"O5angle","l":"Angle","s":"Float","t":"O5angle","d":90.0,"r":[-180.0,180.0]},{"n":"O5centerx","l":"Center X","s":"Float","t":"O5centerx","d":0.0,"r":[-1.0,1.0]},{"n":"O5centery","l":"Center Y","s":"Float","t":"O5centery","d":0.0,"r":[-1.0,1.0]},{"n":"O5scale","l":"Scale","s":"Float","t":"O5scale","d":1.0,"r":[0.05,4.0]},{"n":"O5repeat","l":"Repeat","s":"Float","t":"O5repeat","d":1.63,"r":[0.1,16.0]},{"n":"O5chirp","l":"Chirp","s":"Float","t":"O5chirp","d":0.0,"r":[-1.0,1.0]},{"n":"O5phase","l":"Phase","s":"Float","t":"O5phase","d":0.0,"r":[0.0,1.0]},{"n":"O5flow","l":"Flow (cycles per bar)","s":"Float","t":"O5flow","d":0.125,"r":[-4.0,4.0]},{"n":"O5extend","l":"Outside the Shape","s":"Menu","t":"O5extend","d":"repeat","m":["Repeat","Hold End Colors"],"mn":["repeat","hold"]},{"n":"O5waveamount","l":"Wave Amount","s":"Float","t":"O5waveamount","d":0.5,"r":[0.0,1.0]},{"n":"O5wavefreq","l":"Wave Frequency","s":"Float","t":"O5wavefreq","d":2.0,"r":[0.25,16.0]},{"n":"O5layout","l":"Layout","s":"Menu","t":"O5layout","d":"full","m":["Full","Columns","Rows","Grid","Blocks"],"mn":["full","columns","rows","grid","blocks"]},{"n":"O5cellsx","l":"Columns","s":"Int","t":"O5cellsx","d":1,"r":[1.0,64.0]},{"n":"O5cellsy","l":"Rows","s":"Int","t":"O5cellsy","d":2,"r":[1.0,64.0]},{"n":"O5depth","l":"Block Depth","s":"Int","t":"O5depth","d":4,"r":[1.0,8.0]},{"n":"O5seed","l":"Seed","s":"Int","t":"O5seed","d":0,"r":[0.0,999.0]},{"n":"O5offset","l":"Cell Offset","s":"Float","t":"O5offset","d":0.0,"r":[-1.0,1.0]},{"n":"O5offsetmode","l":"Offset Mode","s":"Menu","t":"O5offsetmode","d":"mirror","m":["Step","Mirror from Center","Random","Wave"],"mn":["step","mirror","random","wave"]},{"n":"O5repeatvar","l":"Repeat Variation","s":"Float","t":"O5repeatvar","d":0.0,"r":[0.0,1.0]},{"n":"O5softsweep","l":"Softness Sweep","s":"Float","t":"O5softsweep","d":0.0,"r":[-1.0,1.0]},{"n":"O5flip","l":"Flip Alternate","s":"Toggle","t":"O5flip","d":false},{"n":"O5mirrorx","l":"Mirror X","s":"Toggle","t":"O5mirrorx","d":false},{"n":"O5mirrory","l":"Mirror Y","s":"Toggle","t":"O5mirrory","d":false},{"n":"O5palshift","l":"Palette Shift","s":"Float","t":"O5palshift","d":0.0,"r":[0.0,1.0]},{"n":"O5invert","l":"Invert","s":"Toggle","t":"O5invert","d":false}]},{"page":"Out 6","pars":[{"n":"O6enable","l":"Enable","s":"Toggle","t":"O6enable","d":true},{"n":"O6randomize","l":"Randomize","s":"Pulse","t":"O6randomize"},{"n":"O6shape","l":"Shape","s":"Menu","t":"O6shape","d":"linear","m":["Linear","Radial","Half Circle","Capsule","Box","Diamond","Angular","Wave"],"mn":["linear","radial","halfcircle","capsule","box","diamond","angular","wave"]},{"n":"O6angle","l":"Angle","s":"Float","t":"O6angle","d":90.0,"r":[-180.0,180.0]},{"n":"O6centerx","l":"Center X","s":"Float","t":"O6centerx","d":0.0,"r":[-1.0,1.0]},{"n":"O6centery","l":"Center Y","s":"Float","t":"O6centery","d":0.0,"r":[-1.0,1.0]},{"n":"O6scale","l":"Scale","s":"Float","t":"O6scale","d":1.0,"r":[0.05,4.0]},{"n":"O6repeat","l":"Repeat","s":"Float","t":"O6repeat","d":2.0,"r":[0.1,16.0]},{"n":"O6chirp","l":"Chirp","s":"Float","t":"O6chirp","d":0.5,"r":[-1.0,1.0]},{"n":"O6phase","l":"Phase","s":"Float","t":"O6phase","d":0.0,"r":[0.0,1.0]},{"n":"O6flow","l":"Flow (cycles per bar)","s":"Float","t":"O6flow","d":0.5,"r":[-4.0,4.0]},{"n":"O6extend","l":"Outside the Shape","s":"Menu","t":"O6extend","d":"repeat","m":["Repeat","Hold End Colors"],"mn":["repeat","hold"]},{"n":"O6waveamount","l":"Wave Amount","s":"Float","t":"O6waveamount","d":0.5,"r":[0.0,1.0]},{"n":"O6wavefreq","l":"Wave Frequency","s":"Float","t":"O6wavefreq","d":2.0,"r":[0.25,16.0]},{"n":"O6layout","l":"Layout","s":"Menu","t":"O6layout","d":"columns","m":["Full","Columns","Rows","Grid","Blocks"],"mn":["full","columns","rows","grid","blocks"]},{"n":"O6cellsx","l":"Columns","s":"Int","t":"O6cellsx","d":9,"r":[1.0,64.0]},{"n":"O6cellsy","l":"Rows","s":"Int","t":"O6cellsy","d":6,"r":[1.0,64.0]},{"n":"O6depth","l":"Block Depth","s":"Int","t":"O6depth","d":4,"r":[1.0,8.0]},{"n":"O6seed","l":"Seed","s":"Int","t":"O6seed","d":1,"r":[0.0,999.0]},{"n":"O6offset","l":"Cell Offset","s":"Float","t":"O6offset","d":0.1,"r":[-1.0,1.0]},{"n":"O6offsetmode","l":"Offset Mode","s":"Menu","t":"O6offsetmode","d":"step","m":["Step","Mirror from Center","Random","Wave"],"mn":["step","mirror","random","wave"]},{"n":"O6repeatvar","l":"Repeat Variation","s":"Float","t":"O6repeatvar","d":0.0,"r":[0.0,1.0]},{"n":"O6softsweep","l":"Softness Sweep","s":"Float","t":"O6softsweep","d":0.0,"r":[-1.0,1.0]},{"n":"O6flip","l":"Flip Alternate","s":"Toggle","t":"O6flip","d":false},{"n":"O6mirrorx","l":"Mirror X","s":"Toggle","t":"O6mirrorx","d":false},{"n":"O6mirrory","l":"Mirror Y","s":"Toggle","t":"O6mirrory","d":false},{"n":"O6palshift","l":"Palette Shift","s":"Float","t":"O6palshift","d":0.67,"r":[0.0,1.0]},{"n":"O6invert","l":"Invert","s":"Toggle","t":"O6invert","d":false}]},{"page":"Motion","pars":[{"n":"Animate","l":"Animate","s":"Toggle","t":"Animate","d":true},{"n":"Cellwave","l":"Cell Wave","s":"Float","t":"Cellwave","sec":1,"d":0.0,"r":[0.0,1.0]},{"n":"Cellwaveevery","l":"Cell Wave Every (beats)","s":"Menu","t":"Cellwaveevery","d":"8","m":["1/4","1/2","1","2","4","8","16","32","64"],"mn":["0.25","0.5","1","2","4","8","16","32","64"]},{"n":"Breathe","l":"Breathe (Repeat)","s":"Float","t":"Breathe","sec":1,"d":0.0,"r":[0.0,1.0]},{"n":"Breatheevery","l":"Breathe Every (beats)","s":"Menu","t":"Breatheevery","d":"8","m":["1/4","1/2","1","2","4","8","16","32","64"],"mn":["0.25","0.5","1","2","4","8","16","32","64"]},{"n":"Palettecycle","l":"Palette Cycle Every (beats)","s":"Menu","t":"Palettecycle","sec":1,"d":"off","m":["Off","1/4","1/2","1","2","4","8","16","32","64"],"mn":["off","0.25","0.5","1","2","4","8","16","32","64"]},{"n":"Softpulse","l":"Softness Pulse","s":"Float","t":"Softpulse","sec":1,"d":0.0,"r":[-1.0,1.0]},{"n":"Softpulseevery","l":"Softness Pulse Every (beats)","s":"Menu","t":"Softpulseevery","d":"1","m":["Off","1/4","1/2","1","2","4","8","16","32","64"],"mn":["off","0.25","0.5","1","2","4","8","16","32","64"]},{"n":"Rerollevery","l":"Reroll Every (beats)","s":"Menu","t":"Rerollevery","sec":1,"d":"off","m":["Off","1/4","1/2","1","2","4","8","16","32","64"],"mn":["off","0.25","0.5","1","2","4","8","16","32","64"]},{"n":"Glide","l":"Glide (beats)","s":"Float","t":"Glide","d":0.5,"r":[0.0,8.0]},{"n":"Reroll","l":"Reroll Now","s":"Pulse","t":"Reroll"},{"n":"Phasepush","l":"Phase Push","s":"Float","t":"Phasepush","sec":1,"d":0.0,"r":[-1.0,1.0]},{"n":"Softpush","l":"Softness Push","s":"Float","t":"Softpush","d":0.0,"r":[-1.0,1.0]},{"n":"Offsetpush","l":"Cell Offset Push","s":"Float","t":"Offsetpush","d":0.0,"r":[-1.0,1.0]}]},{"page":"Audio","pars":[{"n":"Audio","l":"Enable","s":"Toggle","t":"Audio","d":false},{"n":"Audiosource","l":"Source","s":"Menu","t":"Audiosource","sec":1,"d":"ctrl","m":["Input (in1)","audioCTRL (no cable)"],"mn":["input","ctrl"]},{"n":"Audioctrl","l":"audioCTRL (empty = first found)","s":"StrMenu","t":"Audioctrl","d":"","m":["audioCTRL"],"mn":["audioCTRL"]},{"n":"Audioinput","l":"Input Type","s":"Menu","t":"Audioinput","d":"auto","m":["Auto","Level (0-1)","Raw Audio"],"mn":["auto","level","raw"]},{"n":"Audiochan","l":"Channel (empty = all / level)","s":"Str","t":"Audiochan","d":""},{"n":"Lowsplit","l":"Low / Mid Split (Hz)","s":"Float","t":"Lowsplit","sec":1,"d":200.0,"r":[40.0,1000.0]},{"n":"Highsplit","l":"Mid / High Split (Hz)","s":"Float","t":"Highsplit","d":2500.0,"r":[500.0,12000.0]},{"n":"Audiogain","l":"Gain (raw)","s":"Float","t":"Audiogain","d":4.0,"r":[0.0,20.0]},{"n":"Lowtrim","l":"Low Trim","s":"Float","t":"Lowtrim","sec":1,"d":1.0,"r":[0.0,4.0]},{"n":"Midtrim","l":"Mid Trim","s":"Float","t":"Midtrim","d":1.0,"r":[0.0,4.0]},{"n":"Hightrim","l":"High Trim","s":"Float","t":"Hightrim","d":1.0,"r":[0.0,4.0]},{"n":"Audiogate","l":"Gate","s":"Float","t":"Audiogate","d":0.02,"r":[0.0,0.5]},{"n":"Audiolag","l":"Smooth (s)","s":"Float","t":"Audiolag","d":0.08,"r":[0.0,1.0]},{"n":"Hitband","l":"Hit Band","s":"Menu","t":"Hitband","sec":1,"d":"low","m":["Low","Mid","High","Full"],"mn":["low","mid","high","full"]},{"n":"Hitlevel","l":"Hit Level","s":"Float","t":"Hitlevel","d":0.5,"r":[0.0,1.0]},{"n":"Hitevery","l":"Every N Hits","s":"Int","t":"Hitevery","sec":1,"d":1,"r":[1.0,32.0]},{"n":"Hitreroll","l":"Hit → Reroll","s":"Toggle","t":"Hitreroll","d":true},{"n":"Hitpalette","l":"Hit → Palette Step","s":"Toggle","t":"Hitpalette","d":false},{"n":"Hitpulse","l":"Hit → Softness Pulse","s":"Toggle","t":"Hitpulse","d":false},{"n":"Levellow","l":"Level Low","s":"Float","t":"Levellow","ro":1,"sec":1,"e":1,"r":[0.0,1.0]},{"n":"Levelmid","l":"Level Mid","s":"Float","t":"Levelmid","ro":1,"e":1,"r":[0.0,1.0]},{"n":"Levelhigh","l":"Level High","s":"Float","t":"Levelhigh","ro":1,"e":1,"r":[0.0,1.0]},{"n":"Levelfull","l":"Level Full","s":"Float","t":"Levelfull","ro":1,"e":1,"r":[0.0,1.0]},{"n":"Hits","l":"Hits","s":"Int","t":"Hits","ro":1,"d":0,"r":[0.0,1.0]}]},{"page":"Modulate","pars":[{"n":"M1target","l":"Mod 1 Target","s":"Menu","t":"M1target","d":"cellwave"},{"n":"M1src","l":"Mod 1 Source","s":"Menu","t":"M1src","d":"low","m":["Off","Audio Low","Audio Mid","Audio High","Audio Full","Beat Pulse","Beat Random","LFO","Ramp"],"mn":["off","low","mid","high","full","pulse","random","lfo","ramp"]},{"n":"M1min","l":"Mod 1 Min","s":"Float","t":"M1min","d":0.0,"r":[0.0,1.0]},{"n":"M1max","l":"Mod 1 Max","s":"Float","t":"M1max","d":1.0,"r":[0.0,1.0]},{"n":"M1every","l":"Mod 1 Every (beats)","s":"Menu","t":"M1every","d":"1","m":["1/4","1/2","1","2","4","8","16","32"],"mn":["0.25","0.5","1","2","4","8","16","32"]},{"n":"M1steps","l":"Mod 1 Steps (0 = smooth)","s":"Int","t":"M1steps","d":0,"r":[0.0,16.0]},{"n":"M2target","l":"Mod 2 Target","s":"Menu","t":"M2target","sec":1,"d":"softpush"},{"n":"M2src","l":"Mod 2 Source","s":"Menu","t":"M2src","d":"off","m":["Off","Audio Low","Audio Mid","Audio High","Audio Full","Beat Pulse","Beat Random","LFO","Ramp"],"mn":["off","low","mid","high","full","pulse","random","lfo","ramp"]},{"n":"M2min","l":"Mod 2 Min","s":"Float","t":"M2min","d":-1.0,"r":[-1.0,1.0]},{"n":"M2max","l":"Mod 2 Max","s":"Float","t":"M2max","d":1.0,"r":[-1.0,1.0]},{"n":"M2every","l":"Mod 2 Every (beats)","s":"Menu","t":"M2every","d":"1","m":["1/4","1/2","1","2","4","8","16","32"],"mn":["0.25","0.5","1","2","4","8","16","32"]},{"n":"M2steps","l":"Mod 2 Steps (0 = smooth)","s":"Int","t":"M2steps","d":0,"r":[0.0,16.0]},{"n":"M3target","l":"Mod 3 Target","s":"Menu","t":"M3target","sec":1,"d":"offsetpush"},{"n":"M3src","l":"Mod 3 Source","s":"Menu","t":"M3src","d":"off","m":["Off","Audio Low","Audio Mid","Audio High","Audio Full","Beat Pulse","Beat Random","LFO","Ramp"],"mn":["off","low","mid","high","full","pulse","random","lfo","ramp"]},{"n":"M3min","l":"Mod 3 Min","s":"Float","t":"M3min","d":-1.0,"r":[-1.0,1.0]},{"n":"M3max","l":"Mod 3 Max","s":"Float","t":"M3max","d":1.0,"r":[-1.0,1.0]},{"n":"M3every","l":"Mod 3 Every (beats)","s":"Menu","t":"M3every","d":"1","m":["1/4","1/2","1","2","4","8","16","32"],"mn":["0.25","0.5","1","2","4","8","16","32"]},{"n":"M3steps","l":"Mod 3 Steps (0 = smooth)","s":"Int","t":"M3steps","d":0,"r":[0.0,16.0]},{"n":"M4target","l":"Mod 4 Target","s":"Menu","t":"M4target","sec":1,"d":"cellwave"},{"n":"M4src","l":"Mod 4 Source","s":"Menu","t":"M4src","d":"off","m":["Off","Audio Low","Audio Mid","Audio High","Audio Full","Beat Pulse","Beat Random","LFO","Ramp"],"mn":["off","low","mid","high","full","pulse","random","lfo","ramp"]},{"n":"M4min","l":"Mod 4 Min","s":"Float","t":"M4min","d":0.0,"r":[0.0,1.0]},{"n":"M4max","l":"Mod 4 Max","s":"Float","t":"M4max","d":1.0,"r":[0.0,1.0]},{"n":"M4every","l":"Mod 4 Every (beats)","s":"Menu","t":"M4every","d":"1","m":["1/4","1/2","1","2","4","8","16","32"],"mn":["0.25","0.5","1","2","4","8","16","32"]},{"n":"M4steps","l":"Mod 4 Steps (0 = smooth)","s":"Int","t":"M4steps","d":0,"r":[0.0,16.0]},{"n":"M5target","l":"Mod 5 Target","s":"Menu","t":"M5target","sec":1,"d":"breathe"},{"n":"M5src","l":"Mod 5 Source","s":"Menu","t":"M5src","d":"off","m":["Off","Audio Low","Audio Mid","Audio High","Audio Full","Beat Pulse","Beat Random","LFO","Ramp"],"mn":["off","low","mid","high","full","pulse","random","lfo","ramp"]},{"n":"M5min","l":"Mod 5 Min","s":"Float","t":"M5min","d":0.0,"r":[0.0,1.0]},{"n":"M5max","l":"Mod 5 Max","s":"Float","t":"M5max","d":1.0,"r":[0.0,1.0]},{"n":"M5every","l":"Mod 5 Every (beats)","s":"Menu","t":"M5every","d":"1","m":["1/4","1/2","1","2","4","8","16","32"],"mn":["0.25","0.5","1","2","4","8","16","32"]},{"n":"M5steps","l":"Mod 5 Steps (0 = smooth)","s":"Int","t":"M5steps","d":0,"r":[0.0,16.0]},{"n":"M6target","l":"Mod 6 Target","s":"Menu","t":"M6target","sec":1,"d":"softpulse"},{"n":"M6src","l":"Mod 6 Source","s":"Menu","t":"M6src","d":"off","m":["Off","Audio Low","Audio Mid","Audio High","Audio Full","Beat Pulse","Beat Random","LFO","Ramp"],"mn":["off","low","mid","high","full","pulse","random","lfo","ramp"]},{"n":"M6min","l":"Mod 6 Min","s":"Float","t":"M6min","d":-1.0,"r":[-1.0,1.0]},{"n":"M6max","l":"Mod 6 Max","s":"Float","t":"M6max","d":1.0,"r":[-1.0,1.0]},{"n":"M6every","l":"Mod 6 Every (beats)","s":"Menu","t":"M6every","d":"1","m":["1/4","1/2","1","2","4","8","16","32"],"mn":["0.25","0.5","1","2","4","8","16","32"]},{"n":"M6steps","l":"Mod 6 Steps (0 = smooth)","s":"Int","t":"M6steps","d":0,"r":[0.0,16.0]},{"n":"Modtrigger","l":"Pulse / Random Trigger","s":"Menu","t":"Modtrigger","sec":1,"d":"beat","m":["Beats","Audio Hit"],"mn":["beat","hit"]},{"n":"Moddecay","l":"Pulse Decay (of interval)","s":"Float","t":"Moddecay","d":1.0,"r":[0.05,1.0]},{"n":"Modglide","l":"Random Glide (of interval)","s":"Float","t":"Modglide","d":0.0,"r":[0.0,1.0]}]},{"page":"Tempo","pars":[{"n":"Sync","l":"Tempo Sync","s":"Menu","t":"Sync","d":"timeline","m":["Timeline Tempo","Manual BPM","Free (1 beat = 1 s)"],"mn":["timeline","manual","free"]},{"n":"Bpm","l":"Manual BPM","s":"Float","t":"Bpm","d":120.0,"r":[40.0,200.0]},{"n":"Resync","l":"Resync (Timeline: all modules)","s":"Pulse","t":"Resync"}]},{"page":"Finish","pars":[{"n":"Pixelate","l":"Pixelate (px, 0 = off)","s":"Int","t":"Pixelate","d":0,"r":[0.0,64.0]},{"n":"Blur","l":"Blur (px)","s":"Float","t":"Blur","d":0.0,"r":[0.0,64.0]},{"n":"Grain","l":"Grain","s":"Float","t":"Grain","d":0.15,"r":[0.0,1.0]},{"n":"Grainsize","l":"Grain Size (px)","s":"Int","t":"Grainsize","d":1,"r":[1.0,8.0]},{"n":"Grainanimate","l":"Animate Grain","s":"Toggle","t":"Grainanimate","d":true}]},{"page":"Output","pars":[{"n":"Outres","l":"Output Resolution","s":"Menu","t":"Outres","d":"project","m":["Project","Custom"],"mn":["project","custom"]},{"n":"Outsize1","l":"Custom Size","s":"Int","t":"Outsize","d":1920,"r":[16.0,3840.0]},{"n":"Outsize2","l":"Custom Size","s":"Int","t":"Outsize","d":1080,"r":[16.0,3840.0]}]},{"page":"About","pars":[{"n":"Version","l":"Version","s":"Str","t":"Version","ro":1,"d":"1.1.1"},{"n":"Module","l":"Module","s":"Str","t":"Module","ro":1,"d":"gradientGEN · Módulo 41 · GEN"},{"n":"Docs","l":"Docs","s":"Str","t":"Docs","ro":1,"d":"docs/modulos/gradientGEN_documentacion.md"},{"n":"Author","l":"Author","s":"Str","t":"Author","ro":1,"sec":1,"d":"l1vmet3s.av"},{"n":"License","l":"License","s":"Str","t":"License","ro":1,"d":"CC BY 4.0 · Creative Commons Attribution 4.0 International"},{"n":"Attribution","l":"Attribution","s":"Str","t":"Attribution","ro":1,"d":"gradientGEN 1.1.1 by l1vmet3s.av, CC BY 4.0"},{"n":"Licenseurl","l":"License URL","s":"Str","t":"Licenseurl","ro":1,"d":"https://creativecommons.org/licenses/by/4.0/"}]}],"net":[{"n":"hit","ty":"constantCHOP","f":"CHOP","x":700,"y":-1200,"w":130,"h":90,"e":[["rate","me.time.rate"],["autoexportroot","parent()"]]},{"n":"in1","ty":"inCHOP","f":"CHOP","x":0,"y":-1550,"w":130,"h":90,"e":[["autoexportroot","parent()"]]},{"n":"out1","ty":"outTOP","f":"TOP","x":1400,"y":0,"w":130,"h":90,"i":["osw_1"]},{"n":"out2","ty":"outTOP","f":"TOP","x":1400,"y":-150,"w":130,"h":90,"i":["osw_2"]},{"n":"out3","ty":"outTOP","f":"TOP","x":1400,"y":-300,"w":130,"h":90,"i":["osw_3"]},{"n":"out4","ty":"outTOP","f":"TOP","x":1400,"y":-450,"w":130,"h":90,"i":["osw_4"]},{"n":"out5","ty":"outTOP","f":"TOP","x":1400,"y":-600,"w":130,"h":90,"i":["osw_5"]},{"n":"out6","ty":"outTOP","f":"TOP","x":1400,"y":-750,"w":130,"h":90,"i":["osw_6"]},{"n":"util","ty":"textDAT","f":"DAT","x":0,"y":300,"w":130,"h":90},{"n":"blank","ty":"constantTOP","f":"TOP","x":1225,"y":150,"w":130,"h":90},{"n":"bsw_1","ty":"switchTOP","f":"TOP","x":875,"y":0,"w":130,"h":90,"i":["sel_1","blur_1"],"e":[["index","1 if parent().par.Blur > 0 else 0"]]},{"n":"bsw_2","ty":"switchTOP","f":"TOP","x":875,"y":-150,"w":130,"h":90,"i":["sel_2","blur_2"],"e":[["index","1 if parent().par.Blur > 0 else 0"]]},{"n":"bsw_3","ty":"switchTOP","f":"TOP","x":875,"y":-300,"w":130,"h":90,"i":["sel_3","blur_3"],"e":[["index","1 if parent().par.Blur > 0 else 0"]]},{"n":"bsw_4","ty":"switchTOP","f":"TOP","x":875,"y":-450,"w":130,"h":90,"i":["sel_4","blur_4"],"e":[["index","1 if parent().par.Blur > 0 else 0"]]},{"n":"bsw_5","ty":"switchTOP","f":"TOP","x":875,"y":-600,"w":130,"h":90,"i":["sel_5","blur_5"],"e":[["index","1 if parent().par.Blur > 0 else 0"]]},{"n":"bsw_6","ty":"switchTOP","f":"TOP","x":875,"y":-750,"w":130,"h":90,"i":["sel_6","blur_6"],"e":[["index","1 if parent().par.Blur > 0 else 0"]]},{"n":"fin_1","ty":"glslTOP","f":"TOP","x":1050,"y":0,"w":130,"h":90,"i":["bsw_1"],"e":[["vec0valuex","parent().par.Grain"],["vec0valuey","parent().par.Grainsize"],["vec0valuez","absTime.frame % 100000 if (parent().par.Grainanimate and parent().par.Animate and parent().par.Grain > 0) else 0"],["vec0valuew","1"]],"rf":["fin_shader"]},{"n":"fin_2","ty":"glslTOP","f":"TOP","x":1050,"y":-150,"w":130,"h":90,"i":["bsw_2"],"e":[["vec0valuex","parent().par.Grain"],["vec0valuey","parent().par.Grainsize"],["vec0valuez","absTime.frame % 100000 if (parent().par.Grainanimate and parent().par.Animate and parent().par.Grain > 0) else 0"],["vec0valuew","2"]],"rf":["fin_shader"]},{"n":"fin_3","ty":"glslTOP","f":"TOP","x":1050,"y":-300,"w":130,"h":90,"i":["bsw_3"],"e":[["vec0valuex","parent().par.Grain"],["vec0valuey","parent().par.Grainsize"],["vec0valuez","absTime.frame % 100000 if (parent().par.Grainanimate and parent().par.Animate and parent().par.Grain > 0) else 0"],["vec0valuew","3"]],"rf":["fin_shader"]},{"n":"fin_4","ty":"glslTOP","f":"TOP","x":1050,"y":-450,"w":130,"h":90,"i":["bsw_4"],"e":[["vec0valuex","parent().par.Grain"],["vec0valuey","parent().par.Grainsize"],["vec0valuez","absTime.frame % 100000 if (parent().par.Grainanimate and parent().par.Animate and parent().par.Grain > 0) else 0"],["vec0valuew","4"]],"rf":["fin_shader"]},{"n":"fin_5","ty":"glslTOP","f":"TOP","x":1050,"y":-600,"w":130,"h":90,"i":["bsw_5"],"e":[["vec0valuex","parent().par.Grain"],["vec0valuey","parent().par.Grainsize"],["vec0valuez","absTime.frame % 100000 if (parent().par.Grainanimate and parent().par.Animate and parent().par.Grain > 0) else 0"],["vec0valuew","5"]],"rf":["fin_shader"]},{"n":"fin_6","ty":"glslTOP","f":"TOP","x":1050,"y":-750,"w":130,"h":90,"i":["bsw_6"],"e":[["vec0valuex","parent().par.Grain"],["vec0valuey","parent().par.Grainsize"],["vec0valuez","absTime.frame % 100000 if (parent().par.Grainanimate and parent().par.Animate and parent().par.Grain > 0) else 0"],["vec0valuew","6"]],"rf":["fin_shader"]},{"n":"osw_1","ty":"switchTOP","f":"TOP","x":1225,"y":0,"w":130,"h":90,"i":["blank","fin_1"],"e":[["index","1 if op('util').module.out_on(parent(), 1) else 0"]]},{"n":"osw_2","ty":"switchTOP","f":"TOP","x":1225,"y":-150,"w":130,"h":90,"i":["blank","fin_2"],"e":[["index","1 if op('util').module.out_on(parent(), 2) else 0"]]},{"n":"osw_3","ty":"switchTOP","f":"TOP","x":1225,"y":-300,"w":130,"h":90,"i":["blank","fin_3"],"e":[["index","1 if op('util').module.out_on(parent(), 3) else 0"]]},{"n":"osw_4","ty":"switchTOP","f":"TOP","x":1225,"y":-450,"w":130,"h":90,"i":["blank","fin_4"],"e":[["index","1 if op('util').module.out_on(parent(), 4) else 0"]]},{"n":"osw_5","ty":"switchTOP","f":"TOP","x":1225,"y":-600,"w":130,"h":90,"i":["blank","fin_5"],"e":[["index","1 if op('util').module.out_on(parent(), 5) else 0"]]},{"n":"osw_6","ty":"switchTOP","f":"TOP","x":1225,"y":-750,"w":130,"h":90,"i":["blank","fin_6"],"e":[["index","1 if op('util').module.out_on(parent(), 6) else 0"]]},{"n":"sel_1","ty":"renderselectTOP","f":"TOP","x":525,"y":0,"w":130,"h":90,"rf":["grad_glsl"]},{"n":"sel_2","ty":"renderselectTOP","f":"TOP","x":525,"y":-150,"w":130,"h":90,"rf":["grad_glsl"]},{"n":"sel_3","ty":"renderselectTOP","f":"TOP","x":525,"y":-300,"w":130,"h":90,"rf":["grad_glsl"]},{"n":"sel_4","ty":"renderselectTOP","f":"TOP","x":525,"y":-450,"w":130,"h":90,"rf":["grad_glsl"]},{"n":"sel_5","ty":"renderselectTOP","f":"TOP","x":525,"y":-600,"w":130,"h":90,"rf":["grad_glsl"]},{"n":"sel_6","ty":"renderselectTOP","f":"TOP","x":525,"y":-750,"w":130,"h":90,"rf":["grad_glsl"]},{"n":"am_cfg","ty":"tableDAT","f":"DAT","x":700,"y":-1350,"w":130,"h":90},{"n":"am_lag","ty":"lagCHOP","f":"CHOP","x":175,"y":-1350,"w":130,"h":90,"i":["am_levels"],"e":[["lag1","parent().par.Audiolag"],["lag2","parent().par.Audiolag"],["autoexportroot","parent()"]]},{"n":"am_low","ty":"audiofilterCHOP","f":"CHOP","x":525,"y":-1450,"w":130,"h":90,"i":["am_mono"],"e":[["cutofffrequency","parent().par.Lowsplit"],["autoexportroot","parent()"]]},{"n":"am_mid","ty":"audiofilterCHOP","f":"CHOP","x":700,"y":-1550,"w":130,"h":90,"i":["am_midhp"],"e":[["cutofffrequency","parent().par.Highsplit"],["autoexportroot","parent()"]]},{"n":"am_rms","ty":"analyzeCHOP","f":"CHOP","x":1050,"y":-1550,"w":130,"h":90,"i":["am_merge"],"e":[["autoexportroot","parent()"]]},{"n":"blur_1","ty":"blurTOP","f":"TOP","x":700,"y":0,"w":130,"h":90,"i":["sel_1"],"e":[["size","parent().par.Blur"]]},{"n":"blur_2","ty":"blurTOP","f":"TOP","x":700,"y":-150,"w":130,"h":90,"i":["sel_2"],"e":[["size","parent().par.Blur"]]},{"n":"blur_3","ty":"blurTOP","f":"TOP","x":700,"y":-300,"w":130,"h":90,"i":["sel_3"],"e":[["size","parent().par.Blur"]]},{"n":"blur_4","ty":"blurTOP","f":"TOP","x":700,"y":-450,"w":130,"h":90,"i":["sel_4"],"e":[["size","parent().par.Blur"]]},{"n":"blur_5","ty":"blurTOP","f":"TOP","x":700,"y":-600,"w":130,"h":90,"i":["sel_5"],"e":[["size","parent().par.Blur"]]},{"n":"blur_6","ty":"blurTOP","f":"TOP","x":700,"y":-750,"w":130,"h":90,"i":["sel_6"],"e":[["size","parent().par.Blur"]]},{"n":"gg_hit","ty":"constantCHOP","f":"CHOP","x":0,"y":-1850,"w":130,"h":90,"e":[["rate","me.time.rate"],["autoexportroot","parent()"]]},{"n":"hit_hb","ty":"selectCHOP","f":"CHOP","x":175,"y":-2150,"w":130,"h":90,"i":["gg_hit"],"e":[["autoexportroot","parent()"]]},{"n":"params","ty":"scriptTOP","f":"TOP","x":0,"y":0,"w":130,"h":90,"rf":["params_callbacks"]},{"n":"am_high","ty":"audiofilterCHOP","f":"CHOP","x":525,"y":-1650,"w":130,"h":90,"i":["am_mono"],"e":[["cutofffrequency","parent().par.Highsplit"],["autoexportroot","parent()"]]},{"n":"am_mono","ty":"mathCHOP","f":"CHOP","x":350,"y":-1550,"w":130,"h":90,"i":["am_select"],"e":[["autoexportroot","parent()"]]},{"n":"hit_pal","ty":"selectCHOP","f":"CHOP","x":175,"y":-1850,"w":130,"h":90,"i":["gg_hit"],"e":[["autoexportroot","parent()"]]},{"n":"hit_rer","ty":"selectCHOP","f":"CHOP","x":175,"y":-2000,"w":130,"h":90,"i":["gg_hit"],"e":[["autoexportroot","parent()"]]},{"n":"am_hitin","ty":"constantCHOP","f":"CHOP","x":0,"y":-1200,"w":130,"h":90,"e":[["const0value","op('audiomod').module.hit_in(parent())"],["rate","me.time.rate"],["autoexportroot","parent()"]]},{"n":"am_level","ty":"nullCHOP","f":"CHOP","x":350,"y":-1350,"w":130,"h":90,"i":["am_lag"],"e":[["autoexportroot","parent()"]]},{"n":"am_merge","ty":"mergeCHOP","f":"CHOP","x":875,"y":-1550,"w":130,"h":90,"i":["am_low","am_mid","am_high","am_mono"],"e":[["autoexportroot","parent()"]]},{"n":"am_midhp","ty":"audiofilterCHOP","f":"CHOP","x":525,"y":-1550,"w":130,"h":90,"i":["am_mono"],"e":[["cutofffrequency","parent().par.Lowsplit"],["autoexportroot","parent()"]]},{"n":"audiomod","ty":"textDAT","f":"DAT","x":1225,"y":-1850,"w":130,"h":90},{"n":"beat_lib","ty":"constantCHOP","f":"CHOP","x":175,"y":-950,"w":130,"h":90,"e":[["const0value","op('libclock').module.held(parent(), op('beat_rate')[0].eval() > 0)"],["rate","me.time.rate"],["autoexportroot","parent()"]]},{"n":"beat_src","ty":"switchCHOP","f":"CHOP","x":350,"y":-1100,"w":130,"h":90,"i":["beat_speed","beat_lib"],"e":[["index","1 if parent().par.Sync.eval() == 'timeline' else 0"],["autoexportroot","parent()"]]},{"n":"clock_sw","ty":"switchCHOP","f":"CHOP","x":1050,"y":-1100,"w":130,"h":90,"i":["clock_still","clock_live"],"e":[["index","1 if op('util').module.moving(parent()) else 0"],["autoexportroot","parent()"]]},{"n":"libclock","ty":"textDAT","f":"DAT","x":525,"y":-950,"w":130,"h":90},{"n":"am_levels","ty":"constantCHOP","f":"CHOP","x":0,"y":-1350,"w":130,"h":90,"e":[["const0value","op('audiomod').module.gated(parent(), 0)"],["rate","me.time.rate"],["autoexportroot","parent()"],["const1value","op('audiomod').module.gated(parent(), 1)"],["const2value","op('audiomod').module.gated(parent(), 2)"],["const3value","op('audiomod').module.gated(parent(), 3)"]]},{"n":"am_select","ty":"selectCHOP","f":"CHOP","x":175,"y":-1550,"w":130,"h":90,"i":["in1"],"e":[["channames","parent().par.Audiochan.eval().strip() or '*'"],["autoexportroot","parent()"]]},{"n":"beat_rate","ty":"constantCHOP","f":"CHOP","x":0,"y":-1100,"w":130,"h":90,"e":[["const0value","op('util').module.rate(parent())"],["rate","me.time.rate"],["autoexportroot","parent()"]]},{"n":"grad_glsl","ty":"glslmultiTOP","f":"TOP","x":350,"y":0,"w":130,"h":90,"i":["params"],"e":[["resolutionw","op('util').module.canvas(parent())[0]"],["resolutionh","op('util').module.canvas(parent())[1]"]],"rf":["grad_glsl_shader","null_clock","hit_hb"]},{"n":"null_tile","ty":"nullTOP","f":"TOP","x":1750,"y":150,"w":130,"h":90,"i":["tile_glsl"]},{"n":"tile_glsl","ty":"glslmultiTOP","f":"TOP","x":1575,"y":150,"w":130,"h":90,"i":["osw_1","osw_2","osw_3","osw_4","osw_5","osw_6"],"e":[["vec0valuex","float(op('util').module.out_on(parent(), 1))"],["vec0valuey","float(op('util').module.out_on(parent(), 2))"],["vec0valuez","float(op('util').module.out_on(parent(), 3))"],["vec0valuew","float(op('util').module.out_on(parent(), 4))"],["resolutionw","op('util').module.tile_res(parent())[0]"],["resolutionh","op('util').module.tile_res(parent())[1]"],["vec1valuex","float(op('util').module.out_on(parent(), 5))"],["vec1valuey","float(op('util').module.out_on(parent(), 6))"],["vec1valuez","sum(op('util').module.out_on(parent(), k) for k in range(1, 7))"],["vec1valuew","math.ceil(math.sqrt(max(1, sum(op('util').module.out_on(parent(), k) for k in range(1, 7)))))"]],"rf":["tile_shader"]},{"n":"am_hitnull","ty":"nullCHOP","f":"CHOP","x":350,"y":-1200,"w":130,"h":90,"i":["am_hitlogic"],"e":[["cooktype","'always' if parent().par.Audio else 'selective'"],["autoexportroot","parent()"]]},{"n":"beat_speed","ty":"speedCHOP","f":"CHOP","x":175,"y":-1100,"w":130,"h":90,"i":["beat_rate"],"e":[["autoexportroot","parent()"]]},{"n":"clock_live","ty":"constantCHOP","f":"CHOP","x":875,"y":-1100,"w":130,"h":90,"e":[["const0value","op('null_beats')[0].eval()"],["rate","me.time.rate"],["autoexportroot","parent()"],["const2value","op('hit_pal_lag')[0].eval()"],["const3value","op('hit_rer')[0].eval()"]]},{"n":"fin_shader","ty":"textDAT","f":"DAT","x":1050,"y":300,"w":130,"h":90},{"n":"null_beats","ty":"nullCHOP","f":"CHOP","x":525,"y":-1100,"w":130,"h":90,"i":["beat_src"],"e":[["autoexportroot","parent()"]]},{"n":"null_clock","ty":"nullCHOP","f":"CHOP","x":1225,"y":-1100,"w":130,"h":90,"i":["clock_sw"],"e":[["autoexportroot","parent()"]]},{"n":"param_exec","ty":"parameterexecuteDAT","f":"DAT","x":700,"y":-950,"w":130,"h":90,"e":[["fromop","parent()"]],"rf":[".."]},{"n":"start_exec","ty":"executeDAT","f":"DAT","x":1050,"y":-950,"w":130,"h":90,"e":[["fromop","parent()"]]},{"n":"am_exec_hit","ty":"chopexecuteDAT","f":"DAT","x":525,"y":-1200,"w":130,"h":90,"e":[["fromop","parent()"]],"rf":["am_hitnull"]},{"n":"am_hitlogic","ty":"logicCHOP","f":"CHOP","x":175,"y":-1200,"w":130,"h":90,"i":["am_hitin"],"e":[["autoexportroot","parent()"]]},{"n":"clock_still","ty":"constantCHOP","f":"CHOP","x":875,"y":-950,"w":130,"h":90,"e":[["rate","me.time.rate"],["autoexportroot","parent()"]]},{"n":"hit_pal_lag","ty":"lagCHOP","f":"CHOP","x":350,"y":-1850,"w":130,"h":90,"i":["hit_pal"],"e":[["autoexportroot","parent()"]]},{"n":"tile_shader","ty":"textDAT","f":"DAT","x":1575,"y":300,"w":130,"h":90,"dk":"tile_glsl"},{"n":"am_param_exec","ty":"parameterexecuteDAT","f":"DAT","x":525,"y":-1350,"w":130,"h":90,"e":[["fromop","parent()"]],"rf":[".."]},{"n":"param_presets","ty":"parameterexecuteDAT","f":"DAT","x":1225,"y":-950,"w":130,"h":90,"e":[["fromop","parent()"]],"rf":[".."]},{"n":"grad_glsl_shader","ty":"textDAT","f":"DAT","x":350,"y":150,"w":130,"h":90,"dk":"grad_glsl"},{"n":"params_callbacks","ty":"textDAT","f":"DAT","x":0,"y":150,"w":130,"h":90}],"notes":{"Colors":"Nº de colores de la paleta","Color1r":"Lit: Color 3 = brillo y borde","Color1g":"Lit: Color 3 = brillo y borde","Color1b":"Lit: Color 3 = brillo y borde","Color2r":"Lit: Color 3 = brillo y borde","Color2g":"Lit: Color 3 = brillo y borde","Color2b":"Lit: Color 3 = brillo y borde","Color3r":"Lit: Color 3 = brillo y borde","Color3g":"Lit: Color 3 = brillo y borde","Color3b":"Lit: Color 3 = brillo y borde","Color4r":"Las luces, solo con 4 colores","Color4g":"Las luces, solo con 4 colores","Color4b":"Las luces, solo con 4 colores","Paletteorder":"Ramp: 1→N y corte; Mirror: 1→N→1; Cycle: 1→N→1 con todos iguales","Softness":"Mezcla entre colores: 0 = corte, 1 = degradado","Steps":"Bandas planas (0 = continuo)","Bias":"Aprieta la rampa hacia un extremo","Mixspace":"OKLab: degradados vivos; RGB: mezcla directa","Palette":"Carga una paleta y vuelve a Load… (mapeable)","Prevpalette":"Paleta anterior (fábrica + propias)","Nextpalette":"Paleta siguiente","Palettename":"Nombre para Save","Savepalette":"Guarda Colors y Color 1–4 en .json","Palettefolder":"Vacía = Documentos/gradientGEN_palettes","Openfolder":"Abre la carpeta","Refreshpalettes":"Relee la carpeta","Paletteinfo":"Estado","O1enable":"Off: la salida no gasta (sale vacía)","O1randomize":"Sortea el patrón (no toca paleta, Enable, Flow, Shift, Invert)","O1shape":"Forma de la rampa dentro de cada celda","O1angle":"Dirección (Linear, Wave, Half Circle; giro en Box / Diamond / Angular)","O1centerx":"Centro de la forma en la celda (−1…1)","O1centery":"-1–1","O1scale":"Tamaño de la forma (1 = la celda)","O1repeat":"Veces que se repite la rampa","O1chirp":"Las repeticiones se aprietan hacia un extremo","O1phase":"Desplazamiento de la rampa (0–1 = un ciclo)","O1flow":"La rampa se desplaza: ciclos por compás de 4 beats","O1extend":"Hold: fuera de la forma, los colores del extremo","O1waveamount":"Solo Wave","O1wavefreq":"Solo Wave","O1layout":"Estructura de celdas","O1cellsx":"Columns / Grid","O1cellsy":"Rows / Grid","O1depth":"Blocks: niveles de subdivisión","O1seed":"Blocks, Random, Repeat Variation","O1offset":"Desfase de la rampa entre celdas","O1offsetmode":"Escalera, en espejo desde el centro, al azar o en ola","O1repeatvar":"Cada celda repite ×1…×16","O1softsweep":"Suavidad que cambia de una celda a otra","O1flip":"Una celda sí, otra no, al revés","O1mirrorx":"La mitad izquierda refleja la derecha","O1mirrory":"La mitad de abajo refleja la de arriba","O1palshift":"Rota la paleta en esta salida","O1invert":"Rampa al revés","O2enable":"Off: la salida no gasta (sale vacía)","O2randomize":"Sortea el patrón (no toca paleta, Enable, Flow, Shift, Invert)","O2shape":"Forma de la rampa dentro de cada celda","O2angle":"Dirección (Linear, Wave, Half Circle; giro en Box / Diamond / Angular)","O2centerx":"Centro de la forma en la celda (−1…1)","O2centery":"-1–1","O2scale":"Tamaño de la forma (1 = la celda)","O2repeat":"Veces que se repite la rampa","O2chirp":"Las repeticiones se aprietan hacia un extremo","O2phase":"Desplazamiento de la rampa (0–1 = un ciclo)","O2flow":"La rampa se desplaza: ciclos por compás de 4 beats","O2extend":"Hold: fuera de la forma, los colores del extremo","O2waveamount":"Solo Wave","O2wavefreq":"Solo Wave","O2layout":"Estructura de celdas","O2cellsx":"Columns / Grid","O2cellsy":"Rows / Grid","O2depth":"Blocks: niveles de subdivisión","O2seed":"Blocks, Random, Repeat Variation","O2offset":"Desfase de la rampa entre celdas","O2offsetmode":"Escalera, en espejo desde el centro, al azar o en ola","O2repeatvar":"Cada celda repite ×1…×16","O2softsweep":"Suavidad que cambia de una celda a otra","O2flip":"Una celda sí, otra no, al revés","O2mirrorx":"La mitad izquierda refleja la derecha","O2mirrory":"La mitad de abajo refleja la de arriba","O2palshift":"Rota la paleta en esta salida","O2invert":"Rampa al revés","O3enable":"Off: la salida no gasta (sale vacía)","O3randomize":"Sortea el patrón (no toca paleta, Enable, Flow, Shift, Invert)","O3shape":"Forma de la rampa dentro de cada celda","O3angle":"Dirección (Linear, Wave, Half Circle; giro en Box / Diamond / Angular)","O3centerx":"Centro de la forma en la celda (−1…1)","O3centery":"-1–1","O3scale":"Tamaño de la forma (1 = la celda)","O3repeat":"Veces que se repite la rampa","O3chirp":"Las repeticiones se aprietan hacia un extremo","O3phase":"Desplazamiento de la rampa (0–1 = un ciclo)","O3flow":"La rampa se desplaza: ciclos por compás de 4 beats","O3extend":"Hold: fuera de la forma, los colores del extremo","O3waveamount":"Solo Wave","O3wavefreq":"Solo Wave","O3layout":"Estructura de celdas","O3cellsx":"Columns / Grid","O3cellsy":"Rows / Grid","O3depth":"Blocks: niveles de subdivisión","O3seed":"Blocks, Random, Repeat Variation","O3offset":"Desfase de la rampa entre celdas","O3offsetmode":"Escalera, en espejo desde el centro, al azar o en ola","O3repeatvar":"Cada celda repite ×1…×16","O3softsweep":"Suavidad que cambia de una celda a otra","O3flip":"Una celda sí, otra no, al revés","O3mirrorx":"La mitad izquierda refleja la derecha","O3mirrory":"La mitad de abajo refleja la de arriba","O3palshift":"Rota la paleta en esta salida","O3invert":"Rampa al revés","O4enable":"Off: la salida no gasta (sale vacía)","O4randomize":"Sortea el patrón (no toca paleta, Enable, Flow, Shift, Invert)","O4shape":"Forma de la rampa dentro de cada celda","O4angle":"Dirección (Linear, Wave, Half Circle; giro en Box / Diamond / Angular)","O4centerx":"Centro de la forma en la celda (−1…1)","O4centery":"-1–1","O4scale":"Tamaño de la forma (1 = la celda)","O4repeat":"Veces que se repite la rampa","O4chirp":"Las repeticiones se aprietan hacia un extremo","O4phase":"Desplazamiento de la rampa (0–1 = un ciclo)","O4flow":"La rampa se desplaza: ciclos por compás de 4 beats","O4extend":"Hold: fuera de la forma, los colores del extremo","O4waveamount":"Solo Wave","O4wavefreq":"Solo Wave","O4layout":"Estructura de celdas","O4cellsx":"Columns / Grid","O4cellsy":"Rows / Grid","O4depth":"Blocks: niveles de subdivisión","O4seed":"Blocks, Random, Repeat Variation","O4offset":"Desfase de la rampa entre celdas","O4offsetmode":"Escalera, en espejo desde el centro, al azar o en ola","O4repeatvar":"Cada celda repite ×1…×16","O4softsweep":"Suavidad que cambia de una celda a otra","O4flip":"Una celda sí, otra no, al revés","O4mirrorx":"La mitad izquierda refleja la derecha","O4mirrory":"La mitad de abajo refleja la de arriba","O4palshift":"Rota la paleta en esta salida","O4invert":"Rampa al revés","O5enable":"Off: la salida no gasta (sale vacía)","O5randomize":"Sortea el patrón (no toca paleta, Enable, Flow, Shift, Invert)","O5shape":"Forma de la rampa dentro de cada celda","O5angle":"Dirección (Linear, Wave, Half Circle; giro en Box / Diamond / Angular)","O5centerx":"Centro de la forma en la celda (−1…1)","O5centery":"-1–1","O5scale":"Tamaño de la forma (1 = la celda)","O5repeat":"Veces que se repite la rampa","O5chirp":"Las repeticiones se aprietan hacia un extremo","O5phase":"Desplazamiento de la rampa (0–1 = un ciclo)","O5flow":"La rampa se desplaza: ciclos por compás de 4 beats","O5extend":"Hold: fuera de la forma, los colores del extremo","O5waveamount":"Solo Wave","O5wavefreq":"Solo Wave","O5layout":"Estructura de celdas","O5cellsx":"Columns / Grid","O5cellsy":"Rows / Grid","O5depth":"Blocks: niveles de subdivisión","O5seed":"Blocks, Random, Repeat Variation","O5offset":"Desfase de la rampa entre celdas","O5offsetmode":"Escalera, en espejo desde el centro, al azar o en ola","O5repeatvar":"Cada celda repite ×1…×16","O5softsweep":"Suavidad que cambia de una celda a otra","O5flip":"Una celda sí, otra no, al revés","O5mirrorx":"La mitad izquierda refleja la derecha","O5mirrory":"La mitad de abajo refleja la de arriba","O5palshift":"Rota la paleta en esta salida","O5invert":"Rampa al revés","O6enable":"Off: la salida no gasta (sale vacía)","O6randomize":"Sortea el patrón (no toca paleta, Enable, Flow, Shift, Invert)","O6shape":"Forma de la rampa dentro de cada celda","O6angle":"Dirección (Linear, Wave, Half Circle; giro en Box / Diamond / Angular)","O6centerx":"Centro de la forma en la celda (−1…1)","O6centery":"-1–1","O6scale":"Tamaño de la forma (1 = la celda)","O6repeat":"Veces que se repite la rampa","O6chirp":"Las repeticiones se aprietan hacia un extremo","O6phase":"Desplazamiento de la rampa (0–1 = un ciclo)","O6flow":"La rampa se desplaza: ciclos por compás de 4 beats","O6extend":"Hold: fuera de la forma, los colores del extremo","O6waveamount":"Solo Wave","O6wavefreq":"Solo Wave","O6layout":"Estructura de celdas","O6cellsx":"Columns / Grid","O6cellsy":"Rows / Grid","O6depth":"Blocks: niveles de subdivisión","O6seed":"Blocks, Random, Repeat Variation","O6offset":"Desfase de la rampa entre celdas","O6offsetmode":"Escalera, en espejo desde el centro, al azar o en ola","O6repeatvar":"Cada celda repite ×1…×16","O6softsweep":"Suavidad que cambia de una celda a otra","O6flip":"Una celda sí, otra no, al revés","O6mirrorx":"La mitad izquierda refleja la derecha","O6mirrory":"La mitad de abajo refleja la de arriba","O6palshift":"Rota la paleta en esta salida","O6invert":"Rampa al revés","Animate":"Off: todo quieto","Cellwave":"El desfase entre celdas ondula (ola)","Breathe":"Repeat respira","Palettecycle":"Los colores rotan una vuelta cada N beats","Softpulse":"De corte a degradado (o al revés) y vuelta","Rerollevery":"Bloques y azar nuevos cada N beats","Glide":"Fundido del Reroll","Reroll":"Reroll ya (sin fundido)","Audio":"Off: los slots de audio dejan el par tal cual; los modos de golpe vuelven a beats","Audiosource":"Input (in N) / audioCTRL (no cable)","Audioctrl":"Menú vivo: hermanos primero, después el resto del proyecto","Audioinput":"Auto (Raw si &gt; 1 kHz) / Level (0-1) / Raw Audio","Audiochan":"Con Level: canal del nivel; <code>band1..3<\/code> se usan si existen","Lowsplit":"Solo Raw","Highsplit":"Solo Raw","Audiogain":"Solo Raw; × compensación interna por banda (1 / 2,5 / 10 / 1)","Lowtrim":"Por banda, también con audioCTRL","Midtrim":"Por banda, también con audioCTRL","Hightrim":"Por banda, también con audioCTRL","Audiogate":"Por debajo, 0; encima se reescala a 0..1","Audiolag":"Lag de subida y bajada","Hitlevel":"Umbral del golpe (mínimo 0,12 s entre golpes)","Hitevery":"1–32","Hitreroll":"Cada golpe: Reroll","Hitpalette":"Cada golpe: la paleta avanza un color","Hitpulse":"Cada golpe: Softness Pulse","Levellow":"Lectura","Levelmid":"Lectura","Levelhigh":"Lectura","Levelfull":"Lectura","Hits":"Nº de golpes","M1target":"Destinos del módulo; al cambiar, Min / Max al rango del par","M1src":"Off / Audio Low / Mid / High / Full / Beat Pulse / Beat Random / LFO / Ramp","M1min":"Sin tope (el par sí recorta si su clampMax lo hace)","M1max":"Sin tope (el par sí recorta si su clampMax lo hace)","M1every":"1/4 … 32; solo Pulse / Random / LFO / Ramp","M1steps":"Bandas planas (0 = continuo)","M2target":"Destinos del módulo; al cambiar, Min / Max al rango del par","M2src":"Off / Audio Low / Mid / High / Full / Beat Pulse / Beat Random / LFO / Ramp","M2min":"Sin tope (el par sí recorta si su clampMax lo hace)","M2max":"Sin tope (el par sí recorta si su clampMax lo hace)","M2every":"1/4 … 32; solo Pulse / Random / LFO / Ramp","M2steps":"Bandas planas (0 = continuo)","M3target":"Destinos del módulo; al cambiar, Min / Max al rango del par","M3src":"Off / Audio Low / Mid / High / Full / Beat Pulse / Beat Random / LFO / Ramp","M3min":"Sin tope (el par sí recorta si su clampMax lo hace)","M3max":"Sin tope (el par sí recorta si su clampMax lo hace)","M3every":"1/4 … 32; solo Pulse / Random / LFO / Ramp","M3steps":"Bandas planas (0 = continuo)","M4target":"Destinos del módulo; al cambiar, Min / Max al rango del par","M4src":"Off / Audio Low / Mid / High / Full / Beat Pulse / Beat Random / LFO / Ramp","M4min":"Sin tope (el par sí recorta si su clampMax lo hace)","M4max":"Sin tope (el par sí recorta si su clampMax lo hace)","M4every":"1/4 … 32; solo Pulse / Random / LFO / Ramp","M4steps":"Bandas planas (0 = continuo)","M5target":"Destinos del módulo; al cambiar, Min / Max al rango del par","M5src":"Off / Audio Low / Mid / High / Full / Beat Pulse / Beat Random / LFO / Ramp","M5min":"Sin tope (el par sí recorta si su clampMax lo hace)","M5max":"Sin tope (el par sí recorta si su clampMax lo hace)","M5every":"1/4 … 32; solo Pulse / Random / LFO / Ramp","M5steps":"Bandas planas (0 = continuo)","M6target":"Destinos del módulo; al cambiar, Min / Max al rango del par","M6src":"Off / Audio Low / Mid / High / Full / Beat Pulse / Beat Random / LFO / Ramp","M6min":"Sin tope (el par sí recorta si su clampMax lo hace)","M6max":"Sin tope (el par sí recorta si su clampMax lo hace)","M6every":"1/4 … 32; solo Pulse / Random / LFO / Ramp","M6steps":"Bandas planas (0 = continuo)","Modtrigger":"Beats / Audio Hit (sin golpes posibles, beats)","Moddecay":"Beat Pulse = (1 − fase / Decay)²","Modglide":"Fundido entre el valor anterior y el nuevo","Sync":"Timeline = reloj común (libclock)","Bpm":"40–200","Resync":"Fase 0 ahora (en Timeline, todos los módulos)","Pixelate":"Bloques de N px","Blur":"Desenfoque (px)","Grain":"Grano de luminancia","Grainsize":"1–8","Grainanimate":"Con Animate","Outsize1":"Con Canvas Custom","Outsize2":"Con Canvas Custom","Version":"Versión del módulo","Module":"Nombre original del módulo","Docs":"Solo lectura","Author":"Firma","License":"Puedes usarlo, cambiarlo y compartirlo citando a l1vmet3s.av","Attribution":"Texto para citar","Licenseurl":"La licencia entera"},"types":{"analyzeCHOP":["Resumeix molts valors en un: mitjana, màxim, potència.","Resume muchos valores en uno: media, máximo, potencia.","Sums up many values into one: average, maximum, power."],"audiofilterCHOP":["Deixa passar una part del so: greus, mitjos o aguts.","Deja pasar una parte del sonido: graves, medios o agudos.","Lets part of the sound through: lows, mids or highs."],"blurTOP":["Desenfoca.","Desenfoca.","Blurs."],"chopexecuteDAT":["Executa Python quan canvia un canal: el cop d'un beat, per exemple.","Ejecuta Python cuando cambia un canal: el golpe de un beat, por ejemplo.","Runs Python when a channel changes: a beat hit, for instance."],"constantCHOP":["Números fixos o calculats amb una expressió.","Números fijos o calculados con una expresión.","Fixed numbers, or numbers computed by an expression."],"constantTOP":["Un color pla, o una imatge buida d'un píxel que no costa res.","Un color plano, o una imagen vacía que no cuesta nada.","A flat colour, or an empty image that costs nothing."],"executeDAT":["Executa Python al començament o al final de cada frame, o en carregar.","Ejecuta Python al principio o al final de cada frame, o al cargar.","Runs Python at the start or end of each frame, or on load."],"glslTOP":["Un shader: un petit programa que s'executa per a cada píxel a la GPU.","Un shader: un pequeño programa que se ejecuta para cada píxel en la GPU.","A shader: a small program run for every pixel on the GPU."],"glslmultiTOP":["Un shader amb moltes entrades o diverses sortides.","Un shader con muchas entradas o varias salidas.","A shader with many inputs or several outputs."],"inCHOP":["Entrada de números del mòdul.","Entrada de números del módulo.","The module's number input."],"lagCHOP":["Suavitza un senyal: atac i caiguda.","Suaviza una señal: ataque y caída.","Smooths a signal: attack and release."],"logicCHOP":["Converteix un valor en 0 o 1 segons un llindar.","Convierte un valor en 0 o 1 según un umbral.","Turns a value into 0 or 1 by a threshold."],"mathCHOP":["Opera amb canals: multiplica, suma, canvia de rang.","Opera con canales: multiplica, suma, cambia de rango.","Operates on channels: multiplies, adds, remaps."],"mergeCHOP":["Ajunta canals de diversos CHOP.","Junta canales de varios CHOP.","Joins channels from several CHOPs."],"nullCHOP":["No fa res: és el punt net d'on llegeixen els altres.","No hace nada: es el punto limpio de donde leen los demás.","Does nothing: it's the clean point others read from."],"nullTOP":["No fa res: el punt net d'on llegeixen els altres.","No hace nada: el punto limpio de donde leen los demás.","Does nothing: the clean point others read from."],"outTOP":["Sortida d'imatge del mòdul.","Salida de imagen del módulo.","The module's image output."],"parameterexecuteDAT":["Executa Python quan canvia un paràmetre del panell.","Ejecuta Python cuando cambia un parámetro del panel.","Runs Python when a panel parameter changes."],"renderselectTOP":["Agafa una altra de les imatges que va deixar un render o un shader.","Coge otra de las imágenes que dejó un render o un shader.","Takes another of the images left by a render or shader."],"scriptTOP":["Una imatge calculada amb numpy: gairebé sempre dades.","Una imagen calculada con numpy: casi siempre datos.","An image computed with numpy: nearly always data."],"selectCHOP":["Tria canals d'un altre CHOP.","Elige canales de otro CHOP.","Picks channels from another CHOP."],"speedCHOP":["Suma amb el temps: converteix velocitat en posició. Així es compten els beats.","Suma con el tiempo: convierte velocidad en posición. Así se cuentan los beats.","Adds up over time: turns speed into position. That's how beats are counted."],"switchCHOP":["Tria una de les entrades.","Elige una de las entradas.","Picks one of its inputs."],"switchTOP":["Tria una imatge. La que no es tria no es calcula.","Elige una imagen. La que no se elige no se calcula.","Picks an image. The one not picked isn't computed."],"tableDAT":["Una taula de files i columnes.","Una tabla de filas y columnas.","A table of rows and columns."],"textDAT":["Text: codi Python, un shader o una nota.","Texto: código Python, un shader o una nota.","Text: Python code, a shader or a note."]}}</script>
+</main>
+<div class="wrap"><footer><span>l1vmet3s.av · <a href="https://github.com/l1vmet3s/touchdesigner">GitHub</a></span><span class="cc"><b>CC BY 4.0</b> <span data-l="ca" lang="ca"><a href="https://creativecommons.org/licenses/by/4.0/deed.ca">Creative Commons Reconeixement 4.0</a></span><span data-l="es" lang="es"><a href="https://creativecommons.org/licenses/by/4.0/deed.es">Creative Commons Reconocimiento 4.0</a></span><span data-l="en" lang="en"><a href="https://creativecommons.org/licenses/by/4.0/deed.en">Creative Commons Attribution 4.0</a></span></span></footer></div>
+<script src="docs.js"></script>
+</body>
+</html>

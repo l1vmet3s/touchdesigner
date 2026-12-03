@@ -1,0 +1,1052 @@
+{
+ "touchdesigner": "2025.3x",
+ "license": "CC BY 4.0",
+ "modules": [
+  {
+   "name": "gridGEN",
+   "cat": "GEN",
+   "version": "2.1.1",
+   "file": "tox/GEN/gridGEN.tox",
+   "size": 69886,
+   "sha256": "8b076da2a71aa647b3e88dd30aba665634ac0d3429ba3c131f9e469a0016e5a7",
+   "what": {
+    "ca": "Una graella líquida de fins a 256 cel·les, cadascuna amb un farciment diferent: llis, ratlles, codi de barres, punts o trama, en 2–4 colors.",
+    "es": "Una rejilla líquida de hasta 256 celdas, cada una con un relleno distinto: liso, rayas, código de barras, puntos o trama, en 2–4 colores.",
+    "en": "A liquid grid of up to 256 cells, each with its own fill: solid, lines, barcode, dots or dither, in 2–4 colours."
+   },
+   "date": "2026-12-03",
+   "news": {
+    "ca": "Els mòduls que escolten el so gasten menys quan no hi ha cap audioCTRL al projecte, el troben sols quan n'afegeixes un i ja no dibuixen línies entre ells a la xarxa.",
+    "es": "Los módulos que escuchan el sonido gastan menos cuando no hay ningún audioCTRL en el proyecto, lo encuentran solos cuando añades uno y ya no dibujan líneas entre ellos en la red.",
+    "en": "Modules that listen to sound use less when there is no audioCTRL in the project, find it on their own once you add one, and no longer draw lines between each other in the network."
+   },
+   "note": {
+    "ca": "Tots surten amb l'àudio apagat. Canvia'ls tots alhora al projecte: la millora es nota quan no en queda cap d'antic.",
+    "es": "Todos salen con el audio apagado. Cámbialos todos a la vez en el proyecto: la mejora se nota cuando no queda ninguno antiguo.",
+    "en": "They all ship with audio off. Replace them all at once in your project: the gain shows when no old one is left."
+   }
+  },
+  {
+   "name": "patternGEN",
+   "cat": "GEN",
+   "version": "1.1.1",
+   "file": "tox/GEN/patternGEN.tox",
+   "size": 44798,
+   "sha256": "a54fecd64ff1e440c5c05cfcd82f7e7efd795fd5be4af037139e8c6e45728705",
+   "what": {
+    "ca": "Patrons geomètrics en dos colors o amb fons transparent: 10 formes, 4 graelles, ones, gir i pols a tempo.",
+    "es": "Patrones geométricos en dos colores o con fondo transparente: 10 formas, 4 rejillas, ondas, giro y pulso a tempo.",
+    "en": "Geometric patterns in two colours or on transparent: 10 shapes, 4 grids, waves, spin and pulse in tempo."
+   },
+   "date": "2026-12-03",
+   "news": {
+    "ca": "Els mòduls que escolten el so gasten menys quan no hi ha cap audioCTRL al projecte, el troben sols quan n'afegeixes un i ja no dibuixen línies entre ells a la xarxa.",
+    "es": "Los módulos que escuchan el sonido gastan menos cuando no hay ningún audioCTRL en el proyecto, lo encuentran solos cuando añades uno y ya no dibujan líneas entre ellos en la red.",
+    "en": "Modules that listen to sound use less when there is no audioCTRL in the project, find it on their own once you add one, and no longer draw lines between each other in the network."
+   },
+   "note": {
+    "ca": "Tots surten amb l'àudio apagat. Canvia'ls tots alhora al projecte: la millora es nota quan no en queda cap d'antic.",
+    "es": "Todos salen con el audio apagado. Cámbialos todos a la vez en el proyecto: la mejora se nota cuando no queda ninguno antiguo.",
+    "en": "They all ship with audio off. Replace them all at once in your project: the gain shows when no old one is left."
+   }
+  },
+  {
+   "name": "gradientGEN",
+   "cat": "GEN",
+   "version": "1.1.1",
+   "file": "tox/GEN/gradientGEN.tox",
+   "size": 96550,
+   "sha256": "a7f54e567b6a5235d3e549cdcf149bee1002d0a84e909e313d7a01c9c3d266e2",
+   "what": {
+    "ca": "Sis sortides amb patrons de degradats diferents que comparteixen una mateixa paleta de 2 a 4 colors, del degradat suau al tall net.",
+    "es": "Seis salidas con patrones de degradados distintos que comparten una misma paleta de 2 a 4 colores, del degradado suave al corte limpio.",
+    "en": "Six outputs with different gradient patterns sharing one 2–4 colour palette, from soft blend to hard cut."
+   },
+   "date": "2026-12-03",
+   "news": {
+    "ca": "Els mòduls que escolten el so gasten menys quan no hi ha cap audioCTRL al projecte, el troben sols quan n'afegeixes un i ja no dibuixen línies entre ells a la xarxa.",
+    "es": "Los módulos que escuchan el sonido gastan menos cuando no hay ningún audioCTRL en el proyecto, lo encuentran solos cuando añades uno y ya no dibujan líneas entre ellos en la red.",
+    "en": "Modules that listen to sound use less when there is no audioCTRL in the project, find it on their own once you add one, and no longer draw lines between each other in the network."
+   },
+   "note": {
+    "ca": "Tots surten amb l'àudio apagat. Canvia'ls tots alhora al projecte: la millora es nota quan no en queda cap d'antic.",
+    "es": "Todos salen con el audio apagado. Cámbialos todos a la vez en el proyecto: la mejora se nota cuando no queda ninguno antiguo.",
+    "en": "They all ship with audio off. Replace them all at once in your project: the gain shows when no old one is left."
+   }
+  },
+  {
+   "name": "liquidgridGEN",
+   "cat": "GEN",
+   "version": "1.2.2",
+   "file": "tox/GEN/liquidgridGEN.tox",
+   "size": 59774,
+   "sha256": "b7c7a49c77b0b192fb91a3598769df6d9357318b7627650320f32d18366392a9",
+   "what": {
+    "ca": "Un llenç partit en cel·les que sempre l'omplen; cada cel·la mostra una de fins a sis fonts i les parets respiren amb el tempo.",
+    "es": "Un lienzo partido en celdas que siempre lo llenan; cada celda muestra una de hasta seis fuentes y las paredes respiran con el tempo.",
+    "en": "A canvas split into cells that always fill it; each cell shows one of up to six sources and the walls breathe with the tempo."
+   },
+   "date": "2026-12-03",
+   "news": {
+    "ca": "Els mòduls que escolten el so gasten menys quan no hi ha cap audioCTRL al projecte, el troben sols quan n'afegeixes un i ja no dibuixen línies entre ells a la xarxa.",
+    "es": "Los módulos que escuchan el sonido gastan menos cuando no hay ningún audioCTRL en el proyecto, lo encuentran solos cuando añades uno y ya no dibujan líneas entre ellos en la red.",
+    "en": "Modules that listen to sound use less when there is no audioCTRL in the project, find it on their own once you add one, and no longer draw lines between each other in the network."
+   },
+   "note": {
+    "ca": "Tots surten amb l'àudio apagat. Canvia'ls tots alhora al projecte: la millora es nota quan no en queda cap d'antic.",
+    "es": "Todos salen con el audio apagado. Cámbialos todos a la vez en el proyecto: la mejora se nota cuando no queda ninguno antiguo.",
+    "en": "They all ship with audio off. Replace them all at once in your project: the gain shows when no old one is left."
+   }
+  },
+  {
+   "name": "liquidtypeGEN",
+   "cat": "GEN",
+   "version": "1.2.2",
+   "file": "tox/GEN/liquidtypeGEN.tox",
+   "size": 77446,
+   "sha256": "a9e515e047f189a13c3d429980d66ecffa66093ab7e069634d5922ae1f35def4",
+   "what": {
+    "ca": "El mateix llenç líquid amb frases senceres dins de cada cel·la, estirades fins a tocar les vores.",
+    "es": "El mismo lienzo líquido con frases enteras dentro de cada celda, estiradas hasta tocar los bordes.",
+    "en": "The same liquid canvas with whole phrases inside each cell, stretched until they touch the edges."
+   },
+   "date": "2026-12-03",
+   "news": {
+    "ca": "Els mòduls que escolten el so gasten menys quan no hi ha cap audioCTRL al projecte, el troben sols quan n'afegeixes un i ja no dibuixen línies entre ells a la xarxa.",
+    "es": "Los módulos que escuchan el sonido gastan menos cuando no hay ningún audioCTRL en el proyecto, lo encuentran solos cuando añades uno y ya no dibujan líneas entre ellos en la red.",
+    "en": "Modules that listen to sound use less when there is no audioCTRL in the project, find it on their own once you add one, and no longer draw lines between each other in the network."
+   },
+   "note": {
+    "ca": "Tots surten amb l'àudio apagat. Canvia'ls tots alhora al projecte: la millora es nota quan no en queda cap d'antic.",
+    "es": "Todos salen con el audio apagado. Cámbialos todos a la vez en el proyecto: la mejora se nota cuando no queda ninguno antiguo.",
+    "en": "They all ship with audio off. Replace them all at once in your project: the gain shows when no old one is left."
+   }
+  },
+  {
+   "name": "particleGEN",
+   "cat": "GEN",
+   "version": "2.2.1",
+   "file": "tox/GEN/particleGEN.tox",
+   "size": 88598,
+   "sha256": "4968b2ce6f2dd19f1e974e5b72de937f61143a086b717f2b58b6d12fe124c19b",
+   "what": {
+    "ca": "Fins a 262 000 partícules 2D a la GPU amb forces, atractor, esteles i tandes que neixen en el beat.",
+    "es": "Hasta 262 000 partículas 2D en la GPU con fuerzas, atractor, estelas y tandas que nacen en el beat.",
+    "en": "Up to 262,000 2D particles on the GPU with forces, an attractor, trails and bursts born on the beat."
+   },
+   "date": "2026-12-03",
+   "news": {
+    "ca": "Els mòduls que escolten el so gasten menys quan no hi ha cap audioCTRL al projecte, el troben sols quan n'afegeixes un i ja no dibuixen línies entre ells a la xarxa.",
+    "es": "Los módulos que escuchan el sonido gastan menos cuando no hay ningún audioCTRL en el proyecto, lo encuentran solos cuando añades uno y ya no dibujan líneas entre ellos en la red.",
+    "en": "Modules that listen to sound use less when there is no audioCTRL in the project, find it on their own once you add one, and no longer draw lines between each other in the network."
+   },
+   "note": {
+    "ca": "Tots surten amb l'àudio apagat. Canvia'ls tots alhora al projecte: la millora es nota quan no en queda cap d'antic.",
+    "es": "Todos salen con el audio apagado. Cámbialos todos a la vez en el proyecto: la mejora se nota cuando no queda ninguno antiguo.",
+    "en": "They all ship with audio off. Replace them all at once in your project: the gain shows when no old one is left."
+   }
+  },
+  {
+   "name": "plexusGEN",
+   "cat": "GEN",
+   "version": "2.1.1",
+   "file": "tox/GEN/plexusGEN.tox",
+   "size": 83478,
+   "sha256": "9f0499ba6d21c1866871b978571ec84455b74efed00cfbac64d87c20a3f6adea",
+   "what": {
+    "ca": "Un núvol 3D de fins a 2 048 punts units als seus veïns amb línies fines, discontínues o corbes.",
+    "es": "Una nube 3D de hasta 2 048 puntos unidos a sus vecinos con líneas finas, discontinuas o curvas.",
+    "en": "A 3D cloud of up to 2,048 points joined to their neighbours with thin, dashed or curved lines."
+   },
+   "date": "2026-12-03",
+   "news": {
+    "ca": "Els mòduls que escolten el so gasten menys quan no hi ha cap audioCTRL al projecte, el troben sols quan n'afegeixes un i ja no dibuixen línies entre ells a la xarxa.",
+    "es": "Los módulos que escuchan el sonido gastan menos cuando no hay ningún audioCTRL en el proyecto, lo encuentran solos cuando añades uno y ya no dibujan líneas entre ellos en la red.",
+    "en": "Modules that listen to sound use less when there is no audioCTRL in the project, find it on their own once you add one, and no longer draw lines between each other in the network."
+   },
+   "note": {
+    "ca": "Tots surten amb l'àudio apagat. Canvia'ls tots alhora al projecte: la millora es nota quan no en queda cap d'antic.",
+    "es": "Todos salen con el audio apagado. Cámbialos todos a la vez en el proyecto: la mejora se nota cuando no queda ninguno antiguo.",
+    "en": "They all ship with audio off. Replace them all at once in your project: the gain shows when no old one is left."
+   }
+  },
+  {
+   "name": "typeGEN",
+   "cat": "GEN",
+   "version": "1.2.1",
+   "file": "tox/GEN/typeGEN.tox",
+   "size": 109342,
+   "sha256": "191a62d2834ff9570dad0f7d3a7a453174d9fee04dff57e625c73ffde201399b",
+   "what": {
+    "ca": "Composicions tipogràfiques sobre fons transparent: 10 maquetes, text que recorre formes, paraules destacades i graelles de text.",
+    "es": "Composiciones tipográficas sobre fondo transparente: 10 maquetas, texto que recorre formas, palabras destacadas y rejillas de texto.",
+    "en": "Typographic compositions on transparent: 10 layouts, text running along shapes, highlighted words and text grids."
+   },
+   "date": "2026-12-03",
+   "news": {
+    "ca": "Els mòduls que escolten el so gasten menys quan no hi ha cap audioCTRL al projecte, el troben sols quan n'afegeixes un i ja no dibuixen línies entre ells a la xarxa.",
+    "es": "Los módulos que escuchan el sonido gastan menos cuando no hay ningún audioCTRL en el proyecto, lo encuentran solos cuando añades uno y ya no dibujan líneas entre ellos en la red.",
+    "en": "Modules that listen to sound use less when there is no audioCTRL in the project, find it on their own once you add one, and no longer draw lines between each other in the network."
+   },
+   "note": {
+    "ca": "Tots surten amb l'àudio apagat. Canvia'ls tots alhora al projecte: la millora es nota quan no en queda cap d'antic.",
+    "es": "Todos salen con el audio apagado. Cámbialos todos a la vez en el proyecto: la mejora se nota cuando no queda ninguno antiguo.",
+    "en": "They all ship with audio off. Replace them all at once in your project: the gain shows when no old one is left."
+   }
+  },
+  {
+   "name": "carouselGEN",
+   "cat": "GEN",
+   "version": "1.0.0",
+   "file": "tox/GEN/carouselGEN.tox",
+   "size": 51374,
+   "sha256": "0ef851f061c8e5dbcf1fa7103a3f72d27a2862e295597f2e42e564909218edfd",
+   "what": {
+    "ca": "Rètols del directe en bucle sobre fons transparent: els logos d'una carpeta i fins a tres textos, un darrere l'altre a tempo.",
+    "es": "Rótulos del directo en bucle sobre fondo transparente: los logos de una carpeta y hasta tres textos, uno tras otro a tempo.",
+    "en": "Looping live signage on transparent: the logos in a folder and up to three texts, one after another in tempo."
+   }
+  },
+  {
+   "name": "stackGEN",
+   "cat": "GEN",
+   "version": "1.1.1",
+   "file": "tox/GEN/stackGEN.tox",
+   "size": 48718,
+   "sha256": "6266cdfa17c45317c2dc03316d617689ae39589617e4f0e07a84e59cb5883822",
+   "what": {
+    "ca": "Apila fins a sis imatges sense retallar-les ni deformar-les i les repeteix fins a omplir; es recol·loquen a tempo.",
+    "es": "Apila hasta seis imágenes sin recortarlas ni deformarlas y las repite hasta llenar; se recolocan a tempo.",
+    "en": "Stacks up to six images without cropping or distorting them and repeats them until full; they rearrange in tempo."
+   },
+   "date": "2026-12-03",
+   "news": {
+    "ca": "Els mòduls que escolten el so gasten menys quan no hi ha cap audioCTRL al projecte, el troben sols quan n'afegeixes un i ja no dibuixen línies entre ells a la xarxa.",
+    "es": "Los módulos que escuchan el sonido gastan menos cuando no hay ningún audioCTRL en el proyecto, lo encuentran solos cuando añades uno y ya no dibujan líneas entre ellos en la red.",
+    "en": "Modules that listen to sound use less when there is no audioCTRL in the project, find it on their own once you add one, and no longer draw lines between each other in the network."
+   },
+   "note": {
+    "ca": "Tots surten amb l'àudio apagat. Canvia'ls tots alhora al projecte: la millora es nota quan no en queda cap d'antic.",
+    "es": "Todos salen con el audio apagado. Cámbialos todos a la vez en el proyecto: la mejora se nota cuando no queda ninguno antiguo.",
+    "en": "They all ship with audio off. Replace them all at once in your project: the gain shows when no old one is left."
+   }
+  },
+  {
+   "name": "mediaGEN",
+   "cat": "GEN",
+   "version": "1.3.1",
+   "file": "tox/GEN/mediaGEN.tox",
+   "size": 58750,
+   "sha256": "503c91b62caa31483903be87202225cbc5692927b1fa1a2fcdf27d8012d1878c",
+   "what": {
+    "ca": "Una carpeta de GIF, imatges o vídeo que canvia a tempo o amb els cops de l'àudio, amb fins a sis sortides diferents.",
+    "es": "Una carpeta de GIF, imágenes o vídeo que cambia a tempo o con los golpes del audio, con hasta seis salidas distintas.",
+    "en": "A folder of GIFs, images or video that changes in tempo or with audio hits, with up to six different outputs."
+   },
+   "date": "2026-12-03",
+   "news": {
+    "ca": "Els mòduls que escolten el so gasten menys quan no hi ha cap audioCTRL al projecte, el troben sols quan n'afegeixes un i ja no dibuixen línies entre ells a la xarxa.",
+    "es": "Los módulos que escuchan el sonido gastan menos cuando no hay ningún audioCTRL en el proyecto, lo encuentran solos cuando añades uno y ya no dibujan líneas entre ellos en la red.",
+    "en": "Modules that listen to sound use less when there is no audioCTRL in the project, find it on their own once you add one, and no longer draw lines between each other in the network."
+   },
+   "note": {
+    "ca": "Tots surten amb l'àudio apagat. Canvia'ls tots alhora al projecte: la millora es nota quan no en queda cap d'antic.",
+    "es": "Todos salen con el audio apagado. Cámbialos todos a la vez en el proyecto: la mejora se nota cuando no queda ninguno antiguo.",
+    "en": "They all ship with audio off. Replace them all at once in your project: the gain shows when no old one is left."
+   }
+  },
+  {
+   "name": "clipjumpGEN",
+   "cat": "GEN",
+   "version": "1.3.1",
+   "file": "tox/GEN/clipjumpGEN.tox",
+   "size": 58926,
+   "sha256": "179eeafa07db5835ae840c41fe8ce25c2856305630fcb31e37d78c363d455c99",
+   "what": {
+    "ca": "Clips de vídeo d'una carpeta que canvien i salten de punt al ritme o amb el bombo, en fins a sis sortides.",
+    "es": "Clips de vídeo de una carpeta que cambian y saltan de punto al ritmo o con el bombo, en hasta seis salidas.",
+    "en": "Video clips from a folder that change and jump to new points on the beat or with the kick, on up to six outputs."
+   },
+   "date": "2026-12-03",
+   "news": {
+    "ca": "Els mòduls que escolten el so gasten menys quan no hi ha cap audioCTRL al projecte, el troben sols quan n'afegeixes un i ja no dibuixen línies entre ells a la xarxa.",
+    "es": "Los módulos que escuchan el sonido gastan menos cuando no hay ningún audioCTRL en el proyecto, lo encuentran solos cuando añades uno y ya no dibujan líneas entre ellos en la red.",
+    "en": "Modules that listen to sound use less when there is no audioCTRL in the project, find it on their own once you add one, and no longer draw lines between each other in the network."
+   },
+   "note": {
+    "ca": "Tots surten amb l'àudio apagat. Canvia'ls tots alhora al projecte: la millora es nota quan no en queda cap d'antic.",
+    "es": "Todos salen con el audio apagado. Cámbialos todos a la vez en el proyecto: la mejora se nota cuando no queda ninguno antiguo.",
+    "en": "They all ship with audio off. Replace them all at once in your project: the gain shows when no old one is left."
+   }
+  },
+  {
+   "name": "scopeGEN",
+   "cat": "GEN",
+   "version": "1.0.0",
+   "file": "tox/GEN/scopeGEN.tox",
+   "size": 47918,
+   "sha256": "c257265383fd38ad1088daa21c00421fd728e2c8d99386c8810501126e6c9366",
+   "what": {
+    "ca": "El so i el tempo dibuixats com a panells d'un programa d'àudio: forma d'ona, oscil·loscopi, espectre, BPM, agulla i compassos.",
+    "es": "El sonido y el tempo dibujados como paneles de un programa de audio: forma de onda, osciloscopio, espectro, BPM, aguja y compases.",
+    "en": "Sound and tempo drawn like the panels of an audio program: waveform, oscilloscope, spectrum, BPM, needle and bars."
+   }
+  },
+  {
+   "name": "faceTrackGEN",
+   "cat": "GEN",
+   "version": "2.2.1",
+   "file": "tox/GEN/faceTrackGEN.tox",
+   "size": 121750,
+   "sha256": "9aa0b759e21dfe073991ba2568149fc481adfb5e02c753844e3e3b5f0c63d837",
+   "what": {
+    "ca": "Detecta cares, cossos o caps del públic i compon retalls, marcs, línies, etiquetes i un mosaic que s'omple amb ells.",
+    "es": "Detecta caras, cuerpos o cabezas del público y compone recortes, marcos, líneas, etiquetas y un mosaico que se llena con ellos.",
+    "en": "Detects faces, bodies or heads in the crowd and composes cut-outs, frames, lines, labels and a mosaic filled with them."
+   },
+   "date": "2026-12-03",
+   "news": {
+    "ca": "Els mòduls que escolten el so gasten menys quan no hi ha cap audioCTRL al projecte, el troben sols quan n'afegeixes un i ja no dibuixen línies entre ells a la xarxa.",
+    "es": "Los módulos que escuchan el sonido gastan menos cuando no hay ningún audioCTRL en el proyecto, lo encuentran solos cuando añades uno y ya no dibujan líneas entre ellos en la red.",
+    "en": "Modules that listen to sound use less when there is no audioCTRL in the project, find it on their own once you add one, and no longer draw lines between each other in the network."
+   },
+   "note": {
+    "ca": "Tots surten amb l'àudio apagat. Canvia'ls tots alhora al projecte: la millora es nota quan no en queda cap d'antic.",
+    "es": "Todos salen con el audio apagado. Cámbialos todos a la vez en el proyecto: la mejora se nota cuando no queda ninguno antiguo.",
+    "en": "They all ship with audio off. Replace them all at once in your project: the gain shows when no old one is left."
+   }
+  },
+  {
+   "name": "videoinGEN",
+   "cat": "GEN",
+   "version": "1.0.0",
+   "file": "tox/GEN/videoinGEN.tox",
+   "size": 18558,
+   "sha256": "2e96d5897568727b4720dfcc2ca88a53d7dc23b8e77d57e0ec7178d9d74cd40f",
+   "what": {
+    "ca": "L'entrada de vídeo del projecte: webcam, capturadora, NDI o Spout triats en un sol menú, amb enquadrament i protecció si es perd el senyal.",
+    "es": "La entrada de vídeo del proyecto: webcam, capturadora, NDI o Spout elegidos en un solo menú, con encuadre y protección si se pierde la señal.",
+    "en": "The project's video input: webcam, capture card, NDI or Spout from one menu, with framing and protection if the signal drops."
+   }
+  },
+  {
+   "name": "shape3D",
+   "cat": "3D",
+   "version": "1.2.1",
+   "file": "tox/3D/shape3D.tox",
+   "size": 107518,
+   "sha256": "b24ca75684fc79f079128cd228ad91b59b596d435dadb67644180c86d61716ac",
+   "what": {
+    "ca": "Una figura 3D bàsica dibuixada com a gràfica plana: farciment, línies, corbes de nivell i punts que es combinen i giren a tempo.",
+    "es": "Una figura 3D básica dibujada como gráfica plana: relleno, líneas, curvas de nivel y puntos que se combinan y giran a tempo.",
+    "en": "A basic 3D figure drawn as flat graphics: fill, lines, contour lines and points that combine and spin in tempo."
+   },
+   "date": "2026-12-03",
+   "news": {
+    "ca": "Els mòduls que escolten el so gasten menys quan no hi ha cap audioCTRL al projecte, el troben sols quan n'afegeixes un i ja no dibuixen línies entre ells a la xarxa.",
+    "es": "Los módulos que escuchan el sonido gastan menos cuando no hay ningún audioCTRL en el proyecto, lo encuentran solos cuando añades uno y ya no dibujan líneas entre ellos en la red.",
+    "en": "Modules that listen to sound use less when there is no audioCTRL in the project, find it on their own once you add one, and no longer draw lines between each other in the network."
+   },
+   "note": {
+    "ca": "Tots surten amb l'àudio apagat. Canvia'ls tots alhora al projecte: la millora es nota quan no en queda cap d'antic.",
+    "es": "Todos salen con el audio apagado. Cámbialos todos a la vez en el proyecto: la mejora se nota cuando no queda ninguno antiguo.",
+    "en": "They all ship with audio off. Replace them all at once in your project: the gain shows when no old one is left."
+   }
+  },
+  {
+   "name": "terrain3D",
+   "cat": "3D",
+   "version": "1.1.1",
+   "file": "tox/3D/terrain3D.tox",
+   "size": 81838,
+   "sha256": "533e63e8a6c6b55a7439a47638d7097d04f0ff629c5690ab04730b253b5a7900",
+   "what": {
+    "ca": "Un paisatge que s'aixeca amb soroll, amb l'espectre de la música o amb una imatge, i pel qual la càmera vola.",
+    "es": "Un paisaje que se levanta con ruido, con el espectro de la música o con una imagen, y por el que la cámara vuela.",
+    "en": "A landscape raised by noise, by the music's spectrum or by an image, with the camera flying through it."
+   },
+   "date": "2026-12-03",
+   "news": {
+    "ca": "Els mòduls que escolten el so gasten menys quan no hi ha cap audioCTRL al projecte, el troben sols quan n'afegeixes un i ja no dibuixen línies entre ells a la xarxa.",
+    "es": "Los módulos que escuchan el sonido gastan menos cuando no hay ningún audioCTRL en el proyecto, lo encuentran solos cuando añades uno y ya no dibujan líneas entre ellos en la red.",
+    "en": "Modules that listen to sound use less when there is no audioCTRL in the project, find it on their own once you add one, and no longer draw lines between each other in the network."
+   },
+   "note": {
+    "ca": "Tots surten amb l'àudio apagat. Canvia'ls tots alhora al projecte: la millora es nota quan no en queda cap d'antic.",
+    "es": "Todos salen con el audio apagado. Cámbialos todos a la vez en el proyecto: la mejora se nota cuando no queda ninguno antiguo.",
+    "en": "They all ship with audio off. Replace them all at once in your project: the gain shows when no old one is left."
+   }
+  },
+  {
+   "name": "city3D",
+   "cat": "3D",
+   "version": "1.1.1",
+   "file": "tox/3D/city3D.tox",
+   "size": 187118,
+   "sha256": "b8fc9cc67642eb9b81ef6da8a6cd2c293ed0d4fd2cebef8794d6a56ced9eb32d",
+   "what": {
+    "ca": "Una ciutat que es genera sola, en isomètrica, com a skyline o en perspectiva: torres rectes i corbes, parcs i avingudes, finestres que s'encenen i edificis que creixen amb el ritme.",
+    "es": "Una ciudad que se genera sola, en isométrica, como skyline o en perspectiva: torres rectas y curvas, parques y avenidas, ventanas que se encienden y edificios que crecen con el ritmo.",
+    "en": "A self-generating city in isometric, skyline or perspective view: straight and curved towers, parks and avenues, windows that light up and buildings that grow to the rhythm."
+   },
+   "date": "2026-12-03",
+   "news": {
+    "ca": "Els mòduls que escolten el so gasten menys quan no hi ha cap audioCTRL al projecte, el troben sols quan n'afegeixes un i ja no dibuixen línies entre ells a la xarxa.",
+    "es": "Los módulos que escuchan el sonido gastan menos cuando no hay ningún audioCTRL en el proyecto, lo encuentran solos cuando añades uno y ya no dibujan líneas entre ellos en la red.",
+    "en": "Modules that listen to sound use less when there is no audioCTRL in the project, find it on their own once you add one, and no longer draw lines between each other in the network."
+   },
+   "note": {
+    "ca": "Tots surten amb l'àudio apagat. Canvia'ls tots alhora al projecte: la millora es nota quan no en queda cap d'antic.",
+    "es": "Todos salen con el audio apagado. Cámbialos todos a la vez en el proyecto: la mejora se nota cuando no queda ninguno antiguo.",
+    "en": "They all ship with audio off. Replace them all at once in your project: the gain shows when no old one is left."
+   }
+  },
+  {
+   "name": "HueRotateFX",
+   "cat": "FX",
+   "version": "1.0.0",
+   "file": "tox/FX/HueRotateFX.tox",
+   "size": 2078,
+   "sha256": "f771e42fcf3f9262389496b652888489573bb5e9f29dff202aad403479ae42a8",
+   "what": {
+    "ca": "Gira el to de la imatge i n'ajusta la saturació i el contrast.",
+    "es": "Gira el tono de la imagen y ajusta su saturación y contraste.",
+    "en": "Rotates the image's hue and adjusts its saturation and contrast."
+   }
+  },
+  {
+   "name": "bwFX",
+   "cat": "FX",
+   "version": "1.0.0",
+   "file": "tox/FX/bwFX.tox",
+   "size": 1878,
+   "sha256": "1f3a18b22e2210d1aad0ff9a0d76971783dfea5c809cb27300ec734ea8f58433",
+   "what": {
+    "ca": "Blanc i negre amb contrast i control de quant s'aixequen els negres i es baixen els blancs.",
+    "es": "Blanco y negro con contraste y control de cuánto se levantan los negros y se bajan los blancos.",
+    "en": "Black and white with contrast and control over lifted blacks and lowered whites."
+   }
+  },
+  {
+   "name": "gradmapFX",
+   "cat": "FX",
+   "version": "1.0.0",
+   "file": "tox/FX/gradmapFX.tox",
+   "size": 2198,
+   "sha256": "36ff58f354d09cceaf67d91d3a9d94a56f11f0e26fdb80750a17f95233a677cb",
+   "what": {
+    "ca": "Substitueix els tons de la imatge, de fosc a clar, per una paleta de fins a quatre colors.",
+    "es": "Sustituye los tonos de la imagen, de oscuro a claro, por una paleta de hasta cuatro colores.",
+    "en": "Replaces the image's tones, dark to light, with a palette of up to four colours."
+   }
+  },
+  {
+   "name": "chromaFX",
+   "cat": "FX",
+   "version": "1.0.0",
+   "file": "tox/FX/chromaFX.tox",
+   "size": 2118,
+   "sha256": "d0f008968f782d735bfb5da83def1c136e5326451a8ac329b9f65892c79a02b7",
+   "what": {
+    "ca": "Aberració cromàtica: separa el vermell i el blau des d'un centre o en una direcció.",
+    "es": "Aberración cromática: separa el rojo y el azul desde un centro o en una dirección.",
+    "en": "Chromatic aberration: splits red and blue from a centre or along a direction."
+   }
+  },
+  {
+   "name": "sliceRadialFX",
+   "cat": "FX",
+   "version": "1.0.0",
+   "file": "tox/FX/sliceRadialFX.tox",
+   "size": 3334,
+   "sha256": "fde3bb27ce66a2cae5f9e09a36ab8b4a224298a69ec1ac5a030ec2e8131f316e",
+   "what": {
+    "ca": "Trosseja la imatge en anells i sectors i els baralla com un trencaclosques rodó.",
+    "es": "Trocea la imagen en anillos y sectores y los baraja como un rompecabezas redondo.",
+    "en": "Cuts the image into rings and sectors and shuffles them like a round jigsaw."
+   }
+  },
+  {
+   "name": "ditherFX",
+   "cat": "FX",
+   "version": "2.0.0",
+   "file": "tox/FX/ditherFX.tox",
+   "size": 8286,
+   "sha256": "e7904895abe388db16af909066040eb8130033522d1a9121c0f7fcd6f146afb5",
+   "what": {
+    "ca": "Redueix la imatge a pocs colors amb vuit trames: Bayer, soroll, punts d'impressió, línies i crosshatch.",
+    "es": "Reduce la imagen a pocos colores con ocho tramas: Bayer, ruido, puntos de impresión, líneas y crosshatch.",
+    "en": "Reduces the image to a few colours with eight patterns: Bayer, noise, halftone dots, lines and crosshatch."
+   }
+  },
+  {
+   "name": "decayFX",
+   "cat": "FX",
+   "version": "1.2.1",
+   "file": "tox/FX/decayFX.tox",
+   "size": 70782,
+   "sha256": "3cce3997ad047099ceddd0eebc326c2b5f360347cc32a04740179a8556eda8d4",
+   "what": {
+    "ca": "Desintegra la imatge amb un sol fader: píxels ordenats per brillantor, regalims, blocs, pols i glitch.",
+    "es": "Desintegra la imagen con un solo fader: píxeles ordenados por brillo, chorreones, bloques, polvo y glitch.",
+    "en": "Disintegrates the image with one fader: pixels sorted by brightness, drips, blocks, dust and glitch."
+   },
+   "date": "2026-12-03",
+   "news": {
+    "ca": "Els mòduls que escolten el so gasten menys quan no hi ha cap audioCTRL al projecte, el troben sols quan n'afegeixes un i ja no dibuixen línies entre ells a la xarxa.",
+    "es": "Los módulos que escuchan el sonido gastan menos cuando no hay ningún audioCTRL en el proyecto, lo encuentran solos cuando añades uno y ya no dibujan líneas entre ellos en la red.",
+    "en": "Modules that listen to sound use less when there is no audioCTRL in the project, find it on their own once you add one, and no longer draw lines between each other in the network."
+   },
+   "note": {
+    "ca": "Tots surten amb l'àudio apagat. Canvia'ls tots alhora al projecte: la millora es nota quan no en queda cap d'antic.",
+    "es": "Todos salen con el audio apagado. Cámbialos todos a la vez en el proyecto: la mejora se nota cuando no queda ninguno antiguo.",
+    "en": "They all ship with audio off. Replace them all at once in your project: the gain shows when no old one is left."
+   }
+  },
+  {
+   "name": "analogFX",
+   "cat": "FX",
+   "version": "2.1.1",
+   "file": "tox/FX/analogFX.tox",
+   "size": 60166,
+   "sha256": "48e2d46cad42d634e367a44aa2d5263f483aa9d13acad1bddf182c3ebfc84698",
+   "what": {
+    "ca": "Acabat analògic en tres famílies que es combinen: pel·lícula, cinta VHS i tub CRT.",
+    "es": "Acabado analógico en tres familias que se combinan: película, cinta VHS y tubo CRT.",
+    "en": "Analogue finish in three families that combine: film, VHS tape and CRT tube."
+   },
+   "date": "2026-12-03",
+   "news": {
+    "ca": "Els mòduls que escolten el so gasten menys quan no hi ha cap audioCTRL al projecte, el troben sols quan n'afegeixes un i ja no dibuixen línies entre ells a la xarxa.",
+    "es": "Los módulos que escuchan el sonido gastan menos cuando no hay ningún audioCTRL en el proyecto, lo encuentran solos cuando añades uno y ya no dibujan líneas entre ellos en la red.",
+    "en": "Modules that listen to sound use less when there is no audioCTRL in the project, find it on their own once you add one, and no longer draw lines between each other in the network."
+   },
+   "note": {
+    "ca": "Tots surten amb l'àudio apagat. Canvia'ls tots alhora al projecte: la millora es nota quan no en queda cap d'antic.",
+    "es": "Todos salen con el audio apagado. Cámbialos todos a la vez en el proyecto: la mejora se nota cuando no queda ninguno antiguo.",
+    "en": "They all ship with audio off. Replace them all at once in your project: the gain shows when no old one is left."
+   }
+  },
+  {
+   "name": "printFX",
+   "cat": "FX",
+   "version": "1.1.1",
+   "file": "tox/FX/printFX.tox",
+   "size": 63142,
+   "sha256": "657916f8da0aceff0d6c98d2ba03da9068113bf246a881a4e14f14f5cfc9d702",
+   "what": {
+    "ca": "Reimprimeix la imatge com una risografia o una serigrafia de fins a sis tintes, amb trama, desregistre i paper.",
+    "es": "Reimprime la imagen como una risografía o una serigrafía de hasta seis tintas, con trama, desregistro y papel.",
+    "en": "Reprints the image as a risograph or screen print with up to six inks, with screens, misregistration and paper."
+   },
+   "date": "2026-12-03",
+   "news": {
+    "ca": "Els mòduls que escolten el so gasten menys quan no hi ha cap audioCTRL al projecte, el troben sols quan n'afegeixes un i ja no dibuixen línies entre ells a la xarxa.",
+    "es": "Los módulos que escuchan el sonido gastan menos cuando no hay ningún audioCTRL en el proyecto, lo encuentran solos cuando añades uno y ya no dibujan líneas entre ellos en la red.",
+    "en": "Modules that listen to sound use less when there is no audioCTRL in the project, find it on their own once you add one, and no longer draw lines between each other in the network."
+   },
+   "note": {
+    "ca": "Tots surten amb l'àudio apagat. Canvia'ls tots alhora al projecte: la millora es nota quan no en queda cap d'antic.",
+    "es": "Todos salen con el audio apagado. Cámbialos todos a la vez en el proyecto: la mejora se nota cuando no queda ninguno antiguo.",
+    "en": "They all ship with audio off. Replace them all at once in your project: the gain shows when no old one is left."
+   }
+  },
+  {
+   "name": "smearFX",
+   "cat": "FX",
+   "version": "1.1.1",
+   "file": "tox/FX/smearFX.tox",
+   "size": 56862,
+   "sha256": "7ba80cb3c5b43867f07e78792c11b1d706beda7671ad5c3d4235accda2f9d80c",
+   "what": {
+    "ca": "Deforma la imatge com un escàner arrossegat: columnes estirades, ones, líquid i tires desplaçades, en bandes o per cara.",
+    "es": "Deforma la imagen como un escáner arrastrado: columnas estiradas, ondas, líquido y tiras desplazadas, en bandas o por cara.",
+    "en": "Warps the image like a dragged scanner: stretched columns, waves, liquify and shifted strips, in bands or per face."
+   },
+   "date": "2026-12-03",
+   "news": {
+    "ca": "Els mòduls que escolten el so gasten menys quan no hi ha cap audioCTRL al projecte, el troben sols quan n'afegeixes un i ja no dibuixen línies entre ells a la xarxa.",
+    "es": "Los módulos que escuchan el sonido gastan menos cuando no hay ningún audioCTRL en el proyecto, lo encuentran solos cuando añades uno y ya no dibujan líneas entre ellos en la red.",
+    "en": "Modules that listen to sound use less when there is no audioCTRL in the project, find it on their own once you add one, and no longer draw lines between each other in the network."
+   },
+   "note": {
+    "ca": "Tots surten amb l'àudio apagat. Canvia'ls tots alhora al projecte: la millora es nota quan no en queda cap d'antic.",
+    "es": "Todos salen con el audio apagado. Cámbialos todos a la vez en el proyecto: la mejora se nota cuando no queda ninguno antiguo.",
+    "en": "They all ship with audio off. Replace them all at once in your project: the gain shows when no old one is left."
+   }
+  },
+  {
+   "name": "tiledeformFX",
+   "cat": "FX",
+   "version": "1.1.1",
+   "file": "tox/FX/tiledeformFX.tox",
+   "size": 53278,
+   "sha256": "aa538cc4731ce7911e0d69e9b1615b50e301f932167a9dd4f3fbfd754f93edea",
+   "what": {
+    "ca": "Trosseja la imatge en cel·les que copien altres cel·les, amplien el seu tros o es deformen, i tendeixen a repetir-se per zones.",
+    "es": "Trocea la imagen en celdas que copian otras celdas, amplían su trozo o se deforman, y tienden a repetirse por zonas.",
+    "en": "Cuts the image into cells that copy other cells, enlarge their piece or deform, and tend to repeat by zones."
+   },
+   "date": "2026-12-03",
+   "news": {
+    "ca": "Els mòduls que escolten el so gasten menys quan no hi ha cap audioCTRL al projecte, el troben sols quan n'afegeixes un i ja no dibuixen línies entre ells a la xarxa.",
+    "es": "Los módulos que escuchan el sonido gastan menos cuando no hay ningún audioCTRL en el proyecto, lo encuentran solos cuando añades uno y ya no dibujan líneas entre ellos en la red.",
+    "en": "Modules that listen to sound use less when there is no audioCTRL in the project, find it on their own once you add one, and no longer draw lines between each other in the network."
+   },
+   "note": {
+    "ca": "Tots surten amb l'àudio apagat. Canvia'ls tots alhora al projecte: la millora es nota quan no en queda cap d'antic.",
+    "es": "Todos salen con el audio apagado. Cámbialos todos a la vez en el proyecto: la mejora se nota cuando no queda ninguno antiguo.",
+    "en": "They all ship with audio off. Replace them all at once in your project: the gain shows when no old one is left."
+   }
+  },
+  {
+   "name": "liquidwarpFX",
+   "cat": "FX",
+   "version": "1.2.1",
+   "file": "tox/FX/liquidwarpFX.tox",
+   "size": 64766,
+   "sha256": "7790d6d9902bdc3cedd28bd96c69bd0765053d6c87734b931ed5ee459c837c62",
+   "what": {
+    "ca": "Trenca la imatge en el llenç líquid i deforma cada tros: zoom, estirat, gir, mirall, pixelat, smear.",
+    "es": "Rompe la imagen en el lienzo líquido y deforma cada trozo: zoom, estirado, giro, espejo, pixelado, smear.",
+    "en": "Breaks the image over the liquid canvas and warps each piece: zoom, stretch, rotate, mirror, pixelate, smear."
+   },
+   "date": "2026-12-03",
+   "news": {
+    "ca": "Els mòduls que escolten el so gasten menys quan no hi ha cap audioCTRL al projecte, el troben sols quan n'afegeixes un i ja no dibuixen línies entre ells a la xarxa.",
+    "es": "Los módulos que escuchan el sonido gastan menos cuando no hay ningún audioCTRL en el proyecto, lo encuentran solos cuando añades uno y ya no dibujan líneas entre ellos en la red.",
+    "en": "Modules that listen to sound use less when there is no audioCTRL in the project, find it on their own once you add one, and no longer draw lines between each other in the network."
+   },
+   "note": {
+    "ca": "Tots surten amb l'àudio apagat. Canvia'ls tots alhora al projecte: la millora es nota quan no en queda cap d'antic.",
+    "es": "Todos salen con el audio apagado. Cámbialos todos a la vez en el proyecto: la mejora se nota cuando no queda ninguno antiguo.",
+    "en": "They all ship with audio off. Replace them all at once in your project: the gain shows when no old one is left."
+   }
+  },
+  {
+   "name": "gridmaskFX",
+   "cat": "FX",
+   "version": "1.1.3",
+   "file": "tox/FX/gridmaskFX.tox",
+   "size": 69782,
+   "sha256": "ebbc794696545554d66f41396dd6b4715d383a891e1f7ba1fb2214a24f4debce",
+   "what": {
+    "ca": "La imatge només es veu en algunes cel·les d'una graella, amb la forma que triïs, i canvia a tempo o amb cada cop.",
+    "es": "La imagen solo se ve en algunas celdas de una rejilla, con la forma que elijas, y cambia a tempo o con cada golpe.",
+    "en": "The image only shows in some cells of a grid, with the shape you choose, changing in tempo or with each hit."
+   },
+   "date": "2026-12-03",
+   "news": {
+    "ca": "Els mòduls que escolten el so gasten menys quan no hi ha cap audioCTRL al projecte, el troben sols quan n'afegeixes un i ja no dibuixen línies entre ells a la xarxa.",
+    "es": "Los módulos que escuchan el sonido gastan menos cuando no hay ningún audioCTRL en el proyecto, lo encuentran solos cuando añades uno y ya no dibujan líneas entre ellos en la red.",
+    "en": "Modules that listen to sound use less when there is no audioCTRL in the project, find it on their own once you add one, and no longer draw lines between each other in the network."
+   },
+   "note": {
+    "ca": "Tots surten amb l'àudio apagat. Canvia'ls tots alhora al projecte: la millora es nota quan no en queda cap d'antic.",
+    "es": "Todos salen con el audio apagado. Cámbialos todos a la vez en el proyecto: la mejora se nota cuando no queda ninguno antiguo.",
+    "en": "They all ship with audio off. Replace them all at once in your project: the gain shows when no old one is left."
+   }
+  },
+  {
+   "name": "blobtrackFX",
+   "cat": "FX",
+   "version": "1.1.1",
+   "file": "tox/FX/blobtrackFX.tox",
+   "size": 75902,
+   "sha256": "6986ce0173f808eb60c5c8972a85c382f6abf749f0bced13b26325aafa27967a",
+   "what": {
+    "ca": "Detecta i segueix taques de la imatge i hi dibuixa un visor: caixes, connexions, esteles i etiquetes.",
+    "es": "Detecta y sigue manchas de la imagen y dibuja encima un visor: cajas, conexiones, estelas y etiquetas.",
+    "en": "Detects and follows blobs in the image and draws a viewfinder over them: boxes, links, trails and labels."
+   },
+   "date": "2026-12-03",
+   "news": {
+    "ca": "Els mòduls que escolten el so gasten menys quan no hi ha cap audioCTRL al projecte, el troben sols quan n'afegeixes un i ja no dibuixen línies entre ells a la xarxa.",
+    "es": "Los módulos que escuchan el sonido gastan menos cuando no hay ningún audioCTRL en el proyecto, lo encuentran solos cuando añades uno y ya no dibujan líneas entre ellos en la red.",
+    "en": "Modules that listen to sound use less when there is no audioCTRL in the project, find it on their own once you add one, and no longer draw lines between each other in the network."
+   },
+   "note": {
+    "ca": "Tots surten amb l'àudio apagat. Canvia'ls tots alhora al projecte: la millora es nota quan no en queda cap d'antic.",
+    "es": "Todos salen con el audio apagado. Cámbialos todos a la vez en el proyecto: la mejora se nota cuando no queda ninguno antiguo.",
+    "en": "They all ship with audio off. Replace them all at once in your project: the gain shows when no old one is left."
+   }
+  },
+  {
+   "name": "timeMachineFX",
+   "cat": "FX",
+   "version": "1.1.1",
+   "file": "tox/FX/timeMachineFX.tox",
+   "size": 69710,
+   "sha256": "2e288be3d9136d53e9f3582c919cc4f2e5b27af31848c3965caea608df106cea",
+   "what": {
+    "ca": "Efectes sobre el temps que es combinen: stop motion, stutter, una graella amb un retard per cel·la, ecos i esteles.",
+    "es": "Efectos sobre el tiempo que se combinan: stop motion, stutter, una rejilla con un retraso por celda, ecos y estelas.",
+    "en": "Time effects that combine: stop motion, stutter, a grid with one delay per cell, echoes and trails."
+   },
+   "date": "2026-12-03",
+   "news": {
+    "ca": "Els mòduls que escolten el so gasten menys quan no hi ha cap audioCTRL al projecte, el troben sols quan n'afegeixes un i ja no dibuixen línies entre ells a la xarxa.",
+    "es": "Los módulos que escuchan el sonido gastan menos cuando no hay ningún audioCTRL en el proyecto, lo encuentran solos cuando añades uno y ya no dibujan líneas entre ellos en la red.",
+    "en": "Modules that listen to sound use less when there is no audioCTRL in the project, find it on their own once you add one, and no longer draw lines between each other in the network."
+   },
+   "note": {
+    "ca": "Tots surten amb l'àudio apagat. Canvia'ls tots alhora al projecte: la millora es nota quan no en queda cap d'antic.",
+    "es": "Todos salen con el audio apagado. Cámbialos todos a la vez en el proyecto: la mejora se nota cuando no queda ninguno antiguo.",
+    "en": "They all ship with audio off. Replace them all at once in your project: the gain shows when no old one is left."
+   }
+  },
+  {
+   "name": "strobeFX",
+   "cat": "FX",
+   "version": "1.1.1",
+   "file": "tox/FX/strobeFX.tox",
+   "size": 47934,
+   "sha256": "f4b4a5a9347522ff33a7854a146d9f2949715831898941174e006fb85ada6ffe",
+   "what": {
+    "ca": "Un estrobo a tempo o en Hz amb un fader que el porta d'apagat al màxim, per a build-ups que sempre cauen al beat.",
+    "es": "Un strobo a tempo o en Hz con un fader que lo lleva de apagado al máximo, para build-ups que siempre caen en el beat.",
+    "en": "A strobe in tempo or in Hz with a fader from off to maximum, for build-ups that always land on the beat."
+   },
+   "date": "2026-12-03",
+   "news": {
+    "ca": "Els mòduls que escolten el so gasten menys quan no hi ha cap audioCTRL al projecte, el troben sols quan n'afegeixes un i ja no dibuixen línies entre ells a la xarxa.",
+    "es": "Los módulos que escuchan el sonido gastan menos cuando no hay ningún audioCTRL en el proyecto, lo encuentran solos cuando añades uno y ya no dibujan líneas entre ellos en la red.",
+    "en": "Modules that listen to sound use less when there is no audioCTRL in the project, find it on their own once you add one, and no longer draw lines between each other in the network."
+   },
+   "note": {
+    "ca": "Tots surten amb l'àudio apagat. Canvia'ls tots alhora al projecte: la millora es nota quan no en queda cap d'antic.",
+    "es": "Todos salen con el audio apagado. Cámbialos todos a la vez en el proyecto: la mejora se nota cuando no queda ninguno antiguo.",
+    "en": "They all ship with audio off. Replace them all at once in your project: the gain shows when no old one is left."
+   }
+  },
+  {
+   "name": "loopFX",
+   "cat": "FX",
+   "version": "1.1.1",
+   "file": "tox/FX/loopFX.tox",
+   "size": 38806,
+   "sha256": "93a12e26b8fbf6369a81c9f58b58329fcb17684de676921610db16bde7cab11e",
+   "what": {
+    "ca": "Un looper de la imatge a tempo: repeteix el que acaba de passar, al revés, a trossos, amb frenada de cinta o amb scratch.",
+    "es": "Un looper de la imagen a tempo: repite lo que acaba de pasar, al revés, a trozos, con frenazo de cinta o con scratch.",
+    "en": "An image looper in tempo: repeats what just happened, reversed, sliced, with a tape stop or scratched."
+   },
+   "date": "2026-12-03",
+   "news": {
+    "ca": "Els mòduls que escolten el so gasten menys quan no hi ha cap audioCTRL al projecte, el troben sols quan n'afegeixes un i ja no dibuixen línies entre ells a la xarxa.",
+    "es": "Los módulos que escuchan el sonido gastan menos cuando no hay ningún audioCTRL en el proyecto, lo encuentran solos cuando añades uno y ya no dibujan líneas entre ellos en la red.",
+    "en": "Modules that listen to sound use less when there is no audioCTRL in the project, find it on their own once you add one, and no longer draw lines between each other in the network."
+   },
+   "note": {
+    "ca": "Tots surten amb l'àudio apagat. Canvia'ls tots alhora al projecte: la millora es nota quan no en queda cap d'antic.",
+    "es": "Todos salen con el audio apagado. Cámbialos todos a la vez en el proyecto: la mejora se nota cuando no queda ninguno antiguo.",
+    "en": "They all ship with audio off. Replace them all at once in your project: the gain shows when no old one is left."
+   }
+  },
+  {
+   "name": "stackFX",
+   "cat": "FX",
+   "version": "1.0.0",
+   "file": "tox/FX/stackFX.tox",
+   "size": 19502,
+   "sha256": "29e776081025569953aec6681a16222c5603047476c5c48afd972799900df83e",
+   "what": {
+    "ca": "Un rack de quatre efectes en cadena amb l'ordre que vulguis: color, gradmap, dither, chroma, mirall, esteles i temps.",
+    "es": "Un rack de cuatro efectos en cadena con el orden que quieras: color, gradmap, dither, chroma, espejo, estelas y tiempo.",
+    "en": "A rack of four effects in a chain, in any order: colour, gradmap, dither, chroma, mirror, trails and time."
+   }
+  },
+  {
+   "name": "composeMIX",
+   "cat": "MIX",
+   "version": "1.1.0",
+   "file": "tox/MIX/composeMIX.tox",
+   "size": 12190,
+   "sha256": "31975dd5a82c82f3d264974704c7d60817abdda093af733368a4cb7502a81cd3",
+   "what": {
+    "ca": "Compon quatre capes a la seva mida original sobre un llenç: posició, gir, escala, retall, ordre, opacitat i barreja.",
+    "es": "Compone cuatro capas a su tamaño original sobre un lienzo: posición, giro, escala, recorte, orden, opacidad y mezcla.",
+    "en": "Composes four layers at native size on a canvas: position, rotation, scale, crop, order, opacity and blending."
+   }
+  },
+  {
+   "name": "mixer6MIX",
+   "cat": "MIX",
+   "version": "1.1.0",
+   "file": "tox/MIX/mixer6MIX.tox",
+   "size": 13462,
+   "sha256": "dfac56fc53462393d7e8fb9c53549567725442f7dc215863c47b9b42b4e70c0d",
+   "what": {
+    "ca": "Mesclador de sis canals amb mode i opacitat per canal, Solo, Mute, Flash, Master, Blackout i multiview.",
+    "es": "Mezclador de seis canales con modo y opacidad por canal, Solo, Mute, Flash, Master, Blackout y multiview.",
+    "en": "Six-channel mixer with mode and opacity per channel, Solo, Mute, Flash, Master, Blackout and multiview."
+   }
+  },
+  {
+   "name": "switcherMIX",
+   "cat": "MIX",
+   "version": "1.2.1",
+   "file": "tox/MIX/switcherMIX.tox",
+   "size": 44526,
+   "sha256": "cd044f1cd007f35c68611663b497477999248c8648d34bd00ff897d2656ada7e",
+   "what": {
+    "ca": "Sis escenes i una sola a la sortida: a mà, amb pads, a tempo, amb el bombo, per tall o per fos.",
+    "es": "Seis escenas y una sola a la salida: a mano, con pads, a tempo, con el bombo, por corte o por fundido.",
+    "en": "Six scenes and only one at the output: by hand, with pads, in tempo, with the kick, by cut or by fade."
+   },
+   "date": "2026-12-03",
+   "news": {
+    "ca": "Els mòduls que escolten el so gasten menys quan no hi ha cap audioCTRL al projecte, el troben sols quan n'afegeixes un i ja no dibuixen línies entre ells a la xarxa.",
+    "es": "Los módulos que escuchan el sonido gastan menos cuando no hay ningún audioCTRL en el proyecto, lo encuentran solos cuando añades uno y ya no dibujan líneas entre ellos en la red.",
+    "en": "Modules that listen to sound use less when there is no audioCTRL in the project, find it on their own once you add one, and no longer draw lines between each other in the network."
+   },
+   "note": {
+    "ca": "Tots surten amb l'àudio apagat. Canvia'ls tots alhora al projecte: la millora es nota quan no en queda cap d'antic.",
+    "es": "Todos salen con el audio apagado. Cámbialos todos a la vez en el proyecto: la mejora se nota cuando no queda ninguno antiguo.",
+    "en": "They all ship with audio off. Replace them all at once in your project: the gain shows when no old one is left."
+   }
+  },
+  {
+   "name": "audioCTRL",
+   "cat": "CTRL",
+   "version": "2.1.0",
+   "file": "tox/CTRL/audioCTRL.tox",
+   "size": 18470,
+   "sha256": "e00afef7e67231167a7637ca51ea07aefc9df766efb7c66cd3b120cc2e521919",
+   "what": {
+    "ca": "Converteix l'àudio en senyals nets de 0 a 1: tres bandes dibuixades sobre l'espectre, cop de bombo i nivell general.",
+    "es": "Convierte el audio en señales limpias de 0 a 1: tres bandas dibujadas sobre el espectro, golpe de bombo y nivel general.",
+    "en": "Turns audio into clean 0–1 signals: three bands drawn on the spectrum, a kick hit and the overall level."
+   }
+  },
+  {
+   "name": "beatCTRL",
+   "cat": "CTRL",
+   "version": "1.0.0",
+   "file": "tox/CTRL/beatCTRL.tox",
+   "size": 20790,
+   "sha256": "4a643efc33e53e22b8c4f6fd17805a6698fdf2bd548b712044fb570d5a2f8f3c",
+   "what": {
+    "ca": "Un rellotge a tempo amb una sortida per senyal: pols, gate, rampa, envolupant, comptador i valors a l'atzar.",
+    "es": "Un reloj a tempo con una salida por señal: pulso, gate, rampa, envolvente, contador y valores al azar.",
+    "en": "A clock in tempo with one output per signal: pulse, gate, ramp, envelope, counter and random values."
+   }
+  },
+  {
+   "name": "beatsyncCTRL",
+   "cat": "CTRL",
+   "version": "1.1.0",
+   "file": "tox/CTRL/beatsyncCTRL.tox",
+   "size": 36894,
+   "sha256": "1756934ce06e4a29de767538775be96bdc90c7013a4bbc74028f15a4eb43aad9",
+   "what": {
+    "ca": "Detecta el BPM de la música i el converteix en el tempo del projecte, en fase amb els cops, i el pot publicar per Ableton Link.",
+    "es": "Detecta el BPM de la música y lo convierte en el tempo del proyecto, en fase con los golpes, y lo puede publicar por Ableton Link.",
+    "en": "Detects the music's BPM and makes it the project's tempo, in phase with the hits, and can publish it over Ableton Link."
+   }
+  },
+  {
+   "name": "consoleCTRL",
+   "cat": "CTRL",
+   "version": "1.1.0",
+   "file": "tox/CTRL/consoleCTRL.tox",
+   "size": 54934,
+   "sha256": "8cf52dd72c62ee82c76c68eca1ee945d595fdb0a93a318a80a36b40c1c0f4995",
+   "what": {
+    "ca": "Una consola per a qui opera una instal·lació: només els controls que tu tries, amb el teu disseny, en una finestra pròpia.",
+    "es": "Una consola para quien opera una instalación: solo los controles que tú eliges, con tu diseño, en una ventana propia.",
+    "en": "A console for whoever runs an installation: only the controls you choose, with your design, in its own window."
+   },
+   "date": "2026-12-03",
+   "news": {
+    "ca": "Learn agafa qualsevol paràmetre editable: també textos, fonts, mides, fitxers i operadors. Les llistes llargues s'obren en dos tocs.",
+    "es": "Learn coge cualquier parámetro editable: también textos, fuentes, tamaños, archivos y operadores. Las listas largas se abren en dos toques.",
+    "en": "Learn picks up any editable parameter: texts, fonts, sizes, files and operators too. Long lists open in two taps."
+   }
+  },
+  {
+   "name": "midiCTRL",
+   "cat": "CTRL",
+   "version": "1.2.1",
+   "file": "tox/CTRL/midiCTRL.tox",
+   "size": 28526,
+   "sha256": "c07d117f38eebbe3771d911baa4ca35660c155759a53dece7b7c9f87923e5b4e",
+   "what": {
+    "ca": "MIDI learn en segons: mous un paràmetre de qualsevol mòdul, mous un control, i queden enllaçats, amb bancs i LED.",
+    "es": "MIDI learn en segundos: mueves un parámetro de cualquier módulo, mueves un control, y quedan enlazados, con bancos y LED.",
+    "en": "MIDI learn in seconds: move any module's parameter, move a control, and they're linked, with banks and LEDs."
+   },
+   "date": "2026-12-03",
+   "news": {
+    "ca": "Learn reconeix paràmetres amb símbols o accents al nom i mòduls afegits al projecte amb Learn ja activat.",
+    "es": "Learn reconoce parámetros con símbolos o tildes en el nombre y módulos añadidos al proyecto con Learn ya encendido.",
+    "en": "Learn recognises parameters with symbols or accents in their name, and modules added to the project while Learn is already on."
+   }
+  },
+  {
+   "name": "perfmonCTRL",
+   "cat": "CTRL",
+   "version": "1.0.0",
+   "file": "tox/CTRL/perfmonCTRL.tox",
+   "size": 15126,
+   "sha256": "2c07452c955c26ed568aa36ce2bb8d4d7187959a130b2e3114d6c2774f52fe1d",
+   "what": {
+    "ca": "El rendiment de l'ordinador al mateix node: FPS, CPU, RAM i GPU amb valor, barra i gràfica.",
+    "es": "El rendimiento del ordenador en el propio nodo: FPS, CPU, RAM y GPU con valor, barra y gráfica.",
+    "en": "The computer's performance on the node itself: FPS, CPU, RAM and GPU with value, bar and graph."
+   }
+  },
+  {
+   "name": "powerCTRL",
+   "cat": "CTRL",
+   "version": "1.1.0",
+   "file": "tox/CTRL/powerCTRL.tox",
+   "size": 27846,
+   "sha256": "20d5e679d83da746fc49f75d86945ae2d53d53abf7811f3e209ab1630b9a794c",
+   "what": {
+    "ca": "Adorm i desperta mòduls a mà o per escenes perquè el que no es veu no gasti, i diu quant costa cadascun.",
+    "es": "Duerme y despierta módulos a mano o por escenas para que lo que no se ve no gaste, y dice cuánto cuesta cada uno.",
+    "en": "Puts modules to sleep and wakes them, by hand or by scenes, so what isn't seen costs nothing, and tells you what each one costs."
+   }
+  },
+  {
+   "name": "pulsesyncCTRL",
+   "cat": "CTRL",
+   "version": "1.0.1",
+   "file": "tox/CTRL/pulsesyncCTRL.tox",
+   "size": 12046,
+   "sha256": "83de50eef7a7850c60402d2f249e9e20b428e6339d9bcb9f524fd5936959ef44",
+   "what": {
+    "ca": "Rep per OSC el BPM que detecta el programa Pulse i hi ajusta el tempo i la fase del projecte sense tremolors.",
+    "es": "Recibe por OSC el BPM que detecta el programa Pulse y ajusta el tempo y la fase del proyecto sin temblores.",
+    "en": "Receives over OSC the BPM detected by the Pulse app and steers the project's tempo and phase without jitter."
+   }
+  },
+  {
+   "name": "sceneCTRL",
+   "cat": "CTRL",
+   "version": "1.0.1",
+   "file": "tox/CTRL/sceneCTRL.tox",
+   "size": 70478,
+   "sha256": "3e37a92ac051193ebbbbd2137c261fbfe2d08103b68ec7955e23a41eb47f5d96",
+   "what": {
+    "ca": "Desa els ajustos d'un altre mòdul com a escenes amb miniatura i salta de l'una a l'altra: amb un pad, un clic, a beat o amb el cop de l'àudio.",
+    "es": "Guarda los ajustes de otro módulo como escenas con miniatura y salta de una a otra: con un pad, un clic, a beat o con el golpe del audio.",
+    "en": "Stores another module's settings as scenes with a thumbnail and jumps between them: with a pad, a click, on the beat or on an audio hit."
+   },
+   "date": "2026-12-03",
+   "news": {
+    "ca": "Els mòduls que escolten el so gasten menys quan no hi ha cap audioCTRL al projecte, el troben sols quan n'afegeixes un i ja no dibuixen línies entre ells a la xarxa.",
+    "es": "Los módulos que escuchan el sonido gastan menos cuando no hay ningún audioCTRL en el proyecto, lo encuentran solos cuando añades uno y ya no dibujan líneas entre ellos en la red.",
+    "en": "Modules that listen to sound use less when there is no audioCTRL in the project, find it on their own once you add one, and no longer draw lines between each other in the network."
+   },
+   "note": {
+    "ca": "Tots surten amb l'àudio apagat. Canvia'ls tots alhora al projecte: la millora es nota quan no en queda cap d'antic.",
+    "es": "Todos salen con el audio apagado. Cámbialos todos a la vez en el proyecto: la mejora se nota cuando no queda ninguno antiguo.",
+    "en": "They all ship with audio off. Replace them all at once in your project: the gain shows when no old one is left."
+   }
+  },
+  {
+   "name": "setupCTRL",
+   "cat": "CTRL",
+   "version": "1.0.0",
+   "file": "tox/CTRL/setupCTRL.tox",
+   "size": 13606,
+   "sha256": "608ed7f2c18b4cefb47a5cb98cb6e03819879a9f7a4bc08c7f55bf42c6f2576d",
+   "what": {
+    "ca": "Els ajustos d'entrada del projecte en un node: resolució, FPS i l'única entrada d'àudio, amb medidor.",
+    "es": "Los ajustes de entrada del proyecto en un nodo: resolución, FPS y la única entrada de audio, con medidor.",
+    "en": "The project's starting settings in one node: resolution, FPS and the single audio input, with a meter."
+   }
+  },
+  {
+   "name": "stepseqCTRL",
+   "cat": "CTRL",
+   "version": "2.0.0",
+   "file": "tox/CTRL/stepseqCTRL.tox",
+   "size": 11422,
+   "sha256": "cc35768a188bf582d6f150eb7c86301c02fdfde1af1e235d58972181d9cf4847",
+   "what": {
+    "ca": "Seqüenciador de quatre caselles, una per cop: número, enter, interruptor o color.",
+    "es": "Secuenciador de cuatro casillas, una por golpe: número, entero, interruptor o color.",
+    "en": "A four-slot sequencer, one per beat: number, integer, toggle or colour."
+   }
+  },
+  {
+   "name": "textbankCTRL",
+   "cat": "CTRL",
+   "version": "1.0.1",
+   "file": "tox/CTRL/textbankCTRL.tox",
+   "size": 5878,
+   "sha256": "7064c98914836091150cd0d8b08246cbc2975be79b9e5200eec7b6817c7c4ed9",
+   "what": {
+    "ca": "Un banc de textos editable que alimenta els mòduls amb text: següent, anterior, a l'atzar o sol a tempo.",
+    "es": "Un banco de textos editable que alimenta los módulos con texto: siguiente, anterior, al azar o solo a tempo.",
+    "en": "An editable bank of texts that feeds the modules with text: next, previous, random or automatic in tempo."
+   }
+  },
+  {
+   "name": "videoOUT",
+   "cat": "OUT",
+   "version": "1.0.1",
+   "file": "tox/OUT/videoOUT.tox",
+   "size": 14758,
+   "sha256": "59f670538ca673af41826f0b96fce9f91d163abcd5ff2e8542d3a33d42f3fa05",
+   "what": {
+    "ca": "Les sortides del projecte en un node: NDI, Spout i pantalla completa, per zona o en finestra.",
+    "es": "Las salidas del proyecto en un nodo: NDI, Spout y pantalla completa, por zona o en ventana.",
+    "en": "The project's outputs in one node: NDI, Spout and display, full screen, by area or in a window."
+   }
+  },
+  {
+   "name": "ledOUT",
+   "cat": "OUT",
+   "version": "1.1.1",
+   "file": "tox/OUT/ledOUT.tox",
+   "size": 68630,
+   "sha256": "8b955d4cb3f0dda9a634e463391dde9ee38db34426b9768e0b565337b2291598",
+   "what": {
+    "ca": "Tires LED de píxels per xarxa (Art-Net o sACN): una llista de tires, quatre patrons a tempo i la llum de desallotjament en un botó.",
+    "es": "Tiras LED de píxeles por red (Art-Net o sACN): una lista de tiras, cuatro patrones a tempo y la luz de desalojo en un botón.",
+    "en": "Pixel LED strips over the network (Art-Net or sACN): a list of strips, four patterns in tempo and the house lights on one button."
+   },
+   "date": "2026-12-03",
+   "news": {
+    "ca": "Els mòduls que escolten el so gasten menys quan no hi ha cap audioCTRL al projecte, el troben sols quan n'afegeixes un i ja no dibuixen línies entre ells a la xarxa.",
+    "es": "Los módulos que escuchan el sonido gastan menos cuando no hay ningún audioCTRL en el proyecto, lo encuentran solos cuando añades uno y ya no dibujan líneas entre ellos en la red.",
+    "en": "Modules that listen to sound use less when there is no audioCTRL in the project, find it on their own once you add one, and no longer draw lines between each other in the network."
+   },
+   "note": {
+    "ca": "Tots surten amb l'àudio apagat. Canvia'ls tots alhora al projecte: la millora es nota quan no en queda cap d'antic.",
+    "es": "Todos salen con el audio apagado. Cámbialos todos a la vez en el proyecto: la mejora se nota cuando no queda ninguno antiguo.",
+    "en": "They all ship with audio off. Replace them all at once in your project: the gain shows when no old one is left."
+   }
+  },
+  {
+   "name": "recXPORT",
+   "cat": "XPORT",
+   "version": "1.0.0",
+   "file": "tox/XPORT/recXPORT.tox",
+   "size": 16814,
+   "sha256": "347916a41a0d54b59d8f9579573802f2f81f205e874a8b2a16fe27e465a0fb50",
+   "what": {
+    "ca": "Grava el show en vídeo amb el seu àudio sense frenar el directe, en compassos exactes que fan loop net.",
+    "es": "Graba el show en vídeo con su audio sin frenar el directo, en compases exactos que hacen loop limpio.",
+    "en": "Records the show to video with its audio without slowing the set down, in exact bars that loop cleanly."
+   }
+  },
+  {
+   "name": "stillXPORT",
+   "cat": "XPORT",
+   "version": "1.0.0",
+   "file": "tox/XPORT/stillXPORT.tox",
+   "size": 14174,
+   "sha256": "c39742e6f3cb7c9944aa5cb6a58b6381904434abf9e4fb11dd6e5866635ff4df",
+   "what": {
+    "ca": "Fotos del show sense frenar el directe: una al cop, una ràfega a tempo o una cada tants compassos.",
+    "es": "Fotos del show sin frenar el directo: una en el golpe, una ráfaga a tempo o una cada tantos compases.",
+    "en": "Stills of the show without slowing it down: one on the hit, a burst in tempo or one every few bars."
+   }
+  }
+ ]
+}

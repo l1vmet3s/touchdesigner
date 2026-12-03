@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>audioCTRL · l1vmet3s.av</title>
+<meta name="description" content="Turns audio into clean 0–1 signals: three bands drawn on the spectrum, a kick hit and the overall level.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Redaction+35:ital,wght@0,400;0,700;1,400&family=Datatype:wdth,wght@50..100,100..900&display=swap">
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+<div class="top"><div class="wrap"><a class="brand" href="index.html">l1vmet3s<span>.av</span></a><nav><a href="index.html" aria-current="page"><span data-l="ca" lang="ca">Mòduls</span><span data-l="es" lang="es">Módulos</span><span data-l="en" lang="en">Modules</span></a><a href="news.html"><span data-l="ca" lang="ca">Novetats</span><span data-l="es" lang="es">Novedades</span><span data-l="en" lang="en">News</span></a><a href="start.html"><span data-l="ca" lang="ca">Començar</span><span data-l="es" lang="es">Empezar</span><span data-l="en" lang="en">Start</span></a><a href="concepts.html"><span data-l="ca" lang="ca">Idees</span><span data-l="es" lang="es">Ideas</span><span data-l="en" lang="en">Ideas</span></a><a href="method.html"><span data-l="ca" lang="ca">Taller</span><span data-l="es" lang="es">Taller</span><span data-l="en" lang="en">Workshop</span></a></nav>
+<div class="langs" role="group" aria-label="Idioma"><button data-lang="ca">CA</button><button data-lang="es">ES</button><button data-lang="en">EN</button></div></div></div>
+<main>
+<div class="r-ctrl"><header class="wrap mh"><div class="crumb"><a href="index.html"><span data-l="ca" lang="ca">Mòduls</span><span data-l="es" lang="es">Módulos</span><span data-l="en" lang="en">Modules</span></a><span>/</span><a href="index.html?fam=CTRL#moduls">CTRL</a></div>
+<h1>audio<i>CTRL</i></h1><p class="lead"><span data-l="ca" lang="ca">Converteix l&#x27;àudio en senyals nets de 0 a 1: tres bandes dibuixades sobre l&#x27;espectre, cop de bombo i nivell general.</span><span data-l="es" lang="es">Convierte el audio en señales limpias de 0 a 1: tres bandas dibujadas sobre el espectro, golpe de bombo y nivel general.</span><span data-l="en" lang="en">Turns audio into clean 0–1 signals: three bands drawn on the spectrum, a kick hit and the overall level.</span></p>
+<div class="facts"><span>v<b>2.1.0</b></span><span><b>68</b> <span data-l="ca" lang="ca">controls</span><span data-l="es" lang="es">controles</span><span data-l="en" lang="en">controls</span></span><span><b>57</b> <span data-l="ca" lang="ca">operadors</span><span data-l="es" lang="es">operadores</span><span data-l="en" lang="en">operators</span></span><span><b>329</b> <span data-l="ca" lang="ca">línies de codi</span><span data-l="es" lang="es">líneas de código</span><span data-l="en" lang="en">lines of code</span></span><span><b>18</b> KB</span></div><div class="getbar"><a class="btn primary" href="../tox/CTRL/audioCTRL.tox" download><span data-l="ca" lang="ca">Baixa</span><span data-l="es" lang="es">Descargar</span><span data-l="en" lang="en">Download</span> audioCTRL.tox</a></div></header>
+<div class="wrap mbody"><aside class="rail"><ol><li><a href="#look"><span data-l="ca" lang="ca">Mirar</span><span data-l="es" lang="es">Mirar</span><span data-l="en" lang="en">Look</span></a></li><li><a href="#use"><span data-l="ca" lang="ca">Usar</span><span data-l="es" lang="es">Usar</span><span data-l="en" lang="en">Use</span></a></li><li><a href="#pars"><span data-l="ca" lang="ca">Paràmetres</span><span data-l="es" lang="es">Parámetros</span><span data-l="en" lang="en">Parameters</span></a></li><li><a href="#understand"><span data-l="ca" lang="ca">Entendre</span><span data-l="es" lang="es">Entender</span><span data-l="en" lang="en">Understand</span></a></li><li><a href="#inside"><span data-l="ca" lang="ca">Per dins</span><span data-l="es" lang="es">Por dentro</span><span data-l="en" lang="en">Inside</span></a></li><li><a href="#workshop"><span data-l="ca" lang="ca">Taller</span><span data-l="es" lang="es">Taller</span><span data-l="en" lang="en">Workshop</span></a></li></ol></aside><div>
+<section id="look" aria-label="Look">
+<div class="mimg tile"><img src="img/audioCTRL.webp" width="1024" height="256" alt="audioCTRL"></div>
+<div class="ports"><ul><li><b>in1</b><span class="fm">CHOP</span></li></ul><div class="bx">audioCTRL</div><ul class="o"><li><b>out1</b><span class="fm">CHOP</span><em>Band 1</em></li><li><b>out2</b><span class="fm">CHOP</span><em>Band 2</em></li><li><b>out3</b><span class="fm">CHOP</span><em>Band 3</em></li><li><b>out4</b><span class="fm">CHOP</span><em>Audio Thru</em></li><li><b>out5</b><span class="fm">CHOP</span><em>Kick</em></li><li><b>out6</b><span class="fm">CHOP</span><em>Level</em></li><li><b>out7</b><span class="fm">CHOP</span><em>Band 1 Audio</em></li><li><b>out8</b><span class="fm">CHOP</span><em>Band 2 Audio</em></li><li><b>out9</b><span class="fm">CHOP</span><em>Band 3 Audio</em></li></ul></div></section>
+<section id="use"><div class="sec-head"><h2><span data-l="ca" lang="ca">Usar</span><span data-l="es" lang="es">Usar</span><span data-l="en" lang="en">Use</span></h2></div><div class="stackv">
+<div class="try"><b><span data-l="ca" lang="ca">Prova això</span><span data-l="es" lang="es">Prueba esto</span><span data-l="en" lang="en">Try this</span></b><p><span data-l="ca" lang="ca">Dibuixa una banda estreta sobre el bombo i una altra sobre els plats, i mira com les dues sortides ballen per separat.</span><span data-l="es" lang="es">Dibuja una banda estrecha sobre el bombo y otra sobre los platos, y mira cómo las dos salidas bailan por separado.</span><span data-l="en" lang="en">Draw a narrow band over the kick and another over the hats, and watch the two outputs dance on their own.</span></p></div>
+<p class="esn"><span data-l="ca" lang="ca">Aquesta part és en castellà.</span><span data-l="es" lang="es"></span><span data-l="en" lang="en">This part is in Spanish.</span></p>
+<div class="md" lang="es"><ol><li>Arrastrar <code>tox/CTRL/audioCTRL.tox</code>.</li><li><b>Un solo dispositivo para todo</b>: Audio Device In en el proyecto → <code>in1</code> de audioCTRL (Source Auto o Input), y <code>out4</code> (Audio Thru) → Audio CHOP de los demás módulos. Sin cable: Source Device y elegir el dispositivo en el menú.</li><li>Bandas: elegir Active Band y arrastrar sobre el panel; Gain / Min / Max en Output.</li><li><code>out5</code> Kick para disparar cambios; <code>out6</code> Level para intensidades generales.</li><li><b>Audio de una banda</b> a otro módulo: <code>out7</code> / <code>out8</code> / <code>out9</code> → su <code>in2</code> (Audio CHOP). La banda es la del display; en <b>Band Audio</b>, Slope para lo limpio del corte (48 casi no deja pasar nada de fuera), Gain en dB y Gate Threshold para que solo pase lo que supera el umbral (la etiqueta Bk del panel se colorea con el gate abierto). Para oírla: <code>out7</code> → Audio Device Out.</li><li><b>Migrar desde audioReact</b>: cambiar las referencias <code>op(&#x27;audioReact&#x27;)</code> por <code>op(&#x27;audioCTRL&#x27;)</code>; los canales <code>band1..3</code> y <code>out1..3</code> no cambian.</li></ol></div>
+<h3><span data-l="ca" lang="ca">Va bé amb</span><span data-l="es" lang="es">Va bien con</span><span data-l="en" lang="en">Goes well with</span></h3><div class="mate"><a class="r-src" href="patternGEN.html">patternGEN</a><a class="r-fx" href="switcherMIX.html">switcherMIX</a><a class="r-src" href="particleGEN.html">particleGEN</a><a class="r-src" href="mediaGEN.html">mediaGEN</a><a class="r-ctrl" href="sceneCTRL.html">sceneCTRL</a><a class="r-src" href="gridGEN.html">gridGEN</a></div>
+</div></section>
+<section id="pars"><div class="sec-head"><h2><span data-l="ca" lang="ca">Paràmetres</span><span data-l="es" lang="es">Parámetros</span><span data-l="en" lang="en">Parameters</span></h2></div><p class="hint" style="margin-bottom:16px"><span data-l="ca" lang="ca">El panell real del mòdul amb els seus valors per defecte. Prem una fila per saber què fa; les notes són en castellà.</span><span data-l="es" lang="es">El panel real del módulo con sus valores por defecto. Pulsa una fila para saber qué hace.</span><span data-l="en" lang="en">The module's real panel with its default values. Press a row to see what it does; notes are in Spanish.</span></p><div class="pp" id="panel"></div></section>
+<section id="understand"><div class="sec-head"><h2><span data-l="ca" lang="ca">Entendre</span><span data-l="es" lang="es">Entender</span><span data-l="en" lang="en">Understand</span></h2></div><div class="stackv"><p class="big"><span data-l="ca" lang="ca">Una FFT separa el so en freqüències; cada banda en mira un tros, el suavitza i l&#x27;escala. La targeta de so s&#x27;obre un sol cop i l&#x27;àudio continua per cable cap a la resta.</span><span data-l="es" lang="es">Una FFT separa el sonido en frecuencias; cada banda mira un trozo, lo suaviza y lo escala. La tarjeta de sonido se abre una sola vez y el audio sigue por cable hacia el resto.</span><span data-l="en" lang="en">An FFT splits the sound into frequencies; each band watches a slice, smooths it and scales it. The sound card is opened once and the audio carries on by cable to everyone else.</span></p>
+<p class="esn"><span data-l="ca" lang="ca">Aquesta part és en castellà.</span><span data-l="es" lang="es"></span><span data-l="en" lang="en">This part is in Spanish.</span></p><div class="cards" lang="es"><div class="card"><h3>Con más detalle</h3><p>FFT con rango, suavizado y escala por banda; panel interactivo en el nodo. El dispositivo se abre una sola vez y el audio sigue por cable (Audio Thru). El audio por banda pasa por un Butterworth exacto (12 / 24 / 48 dB/oct) aplicado por FFT, sin latencia añadida, y un gate en rampa sin clics; la etiqueta de la banda se colorea en el panel con el gate abierto.</p></div><div class="card"><h3>La idea</h3><p>Una sola fuente de audio para toda la sesión y señales listas para cablear, también audio filtrado a la banda que interese.</p></div></div>
+<h3><span data-l="ca" lang="ca">Les idees que hi ha a sota</span><span data-l="es" lang="es">Las ideas que hay debajo</span><span data-l="en" lang="en">The ideas underneath</span></h3><div class="mate"><a href="concepts.html#textures"><span data-l="ca" lang="ca">Imatges com a dades</span><span data-l="es" lang="es">Imágenes como datos</span><span data-l="en" lang="en">Images as data</span></a></div>
+</div></section>
+<section id="inside"><div class="sec-head"><h2><span data-l="ca" lang="ca">Per dins</span><span data-l="es" lang="es">Por dentro</span><span data-l="en" lang="en">Inside</span></h2></div><div class="netbar" id="netbar"></div><div class="inside"><div class="net" id="net"></div><aside class="info" id="netinfo" aria-live="polite"></aside></div>
+<div style="margin-top:24px"><p class="esn"><span data-l="ca" lang="ca">Aquesta part és en castellà.</span><span data-l="es" lang="es"></span><span data-l="en" lang="en">This part is in Spanish.</span></p>
+<details class="fold "><summary>El recorrido de la señal <small>esquema en texto</small></summary><div class="in md"><pre class="code">in1 (In CHOP) ─────────────────────────────┐
+audioIn (Audio Device In, active por expr.) ┴→ src (Switch: Source) ─┬→ out4 Audio Thru
+                                                                       └→ toMono (avg × In Gain)
+toMono → spectrum (FFT 4096, lineal) → bandsRaw (Script, numpy) ─┬→ selB1..3 → lagB1..3 → mergeBands
+                                                                  │    → shape (Script) → bandsOut → sel1..3 → out1..3
+                                                                  └→ kick_sel → kick_trig (Trigger) → kick_name → out5 Kick
+toMono → level_rms (Analyze RMS) → level_gain → level_lag → level_clamp → level_name → out6 Level
+spectrum → specTex (CHOP to TOP) → viz (GLSL) ┐
+readout (Text TOP) ───────────────────────────┴→ display (Over) → panel (tile del COMP) ← panelExec
+src ─→ bband1..3 (Script, numpy: Butterworth por FFT + Gain + gate en rampa) → out7..9 Band k Audio
+bandsRaw → gate_det (Script: abierto / cerrado por banda) → bband1..3
+                   └→ gate_state (Table DAT, solo cambia con el gate) → readout_g1..3 (Text TOP)
+readout_g1..3 + readout → readout_all (Composite) → display
+util (Source / Device) · build1, build2, build3</pre></div></details>
+<details class="fold "><summary>Operador a operador <small>configuración clave</small></summary><div class="in md"><div class="table-wrap"><table><thead><tr><th>Operador</th><th>Configuración clave</th></tr></thead><tbody><tr><td><code>audioIn</code></td><td><code>device</code> = <code>parent().par.Device.eval()</code>; <code>active</code> = <code>not util.use_input(parent(), op(&#x27;in1&#x27;).numChans)</code> → con la entrada en uso el dispositivo no se abre</td></tr><tr><td><code>src</code></td><td>Switch CHOP, index = <code>util.src_index(parent(), op(&#x27;in1&#x27;).numChans)</code> (0 = in1, 1 = dispositivo); <code>numChans</code> hace que Auto reaccione al conectar/desconectar</td></tr><tr><td><code>Device</code> (par)</td><td><code>menuSource = &quot;me.op(&#x27;audioIn&#x27;).par.device&quot;</code>, puesto al <b>final</b> del build</td></tr><tr><td><code>spectrum</code></td><td>FFT 4096, Logarithmic Scaling 0, High Freq Boost 0 (bins lineales, #63)</td></tr><tr><td><code>bandsRaw</code></td><td>Script CHOP: <code>numpyArray()[0]</code>, rangos de bins cacheados por (nº bins, rate, límites); pico × gain</td></tr><tr><td><code>lagB1..3</code></td><td>lag1 = Attack, lag2 = Release</td></tr><tr><td><code>shape</code></td><td>Script CHOP: clamp 0..1 → [Min, Max] → round si Int</td></tr><tr><td><code>level_rms</code> → <code>level_clamp</code></td><td>Analyze <code>rmspower</code> del trozo de cada frame → Math × Levelgain → Lag → Limit clamp 0..1</td></tr><tr><td><code>kick_trig</code></td><td>Trigger CHOP sobre la banda sin suavizar: Threshold = Kickthreshold (Release = Trigger Threshold On), attack 0, peak 1, <b>decay = Kicklength</b>, sustain 0, release 0</td></tr><tr><td><code>viz</code></td><td>GLSL TOP 1024×256, <b>format rgba8fixed</b> (su entrada es mono), uniforms como audioReact; <code>uNyq = op(&#x27;toMono&#x27;).rate / 2</code></td></tr><tr><td><code>readout</code></td><td>B1/B2/B3/LV y &quot;KICK&quot; con <code>chr(10)</code> (sin barras invertidas)</td></tr><tr><td><code>bband1..3</code></td><td>Script CHOP sobre <code>src</code> (callbacks <code>band_audio_callbacks</code>): historia de N muestras por canal, <code>irfft(rfft(historia) × H)</code> y las últimas n; H = respuesta compleja de la cascada de biquads RBJ (prewarp) en los bins, cacheada por (N, rate, Low, High, Slope); N = potencia de 2 ≥ bloque + 11,5 τ del polo más lento (τ = Q / (π f)), entre 1 024 y 131 072. Después Gain (dB) y gate en rampa</td></tr><tr><td><code>gate_det</code></td><td>Script CHOP sobre <code>bandsRaw</code>: <code>gate1..3</code> (0 / 1) con histéresis del 90 %; escribe <code>gate_state</code> solo si cambia</td></tr><tr><td><code>gate_state</code></td><td>Table DAT 3 × 1: &#x27;1&#x27; = gate con umbral y abierto</td></tr><tr><td><code>readout_g1..3</code></td><td>Text TOP con los pars de fuente y alineación de <code>readout</code>; <code>text</code> = <code>chr(10) * (k − 1) + (&#x27;Bk&#x27; si gate_state[k − 1, 0] == &#x27;1&#x27;)</code>; color = Band k Color. Solo cocinan cuando cambia <code>gate_state</code></td></tr><tr><td><code>readout_all</code></td><td>Composite Over: <code>readout_g1..3</code> encima de <code>readout</code> → entrada 0 de <code>display</code>. <code>readout</code> añade a su texto <code>(&#x27;&#x27; if op(&#x27;gate_det&#x27;).numChans else &#x27;&#x27;)</code>: con el panel a la vista, <code>gate_det</code> cocina aunque nadie use <code>out7..9</code></td></tr><tr><td><code>panel</code></td><td>Container 1024×256, Top = <code>display</code>, Fit Horizontal; <code>opviewer</code> del COMP = <code>./panel</code></td></tr></tbody></table></div></div></details>
+</div>
+</section>
+<section id="workshop"><div class="sec-head"><h2><span data-l="ca" lang="ca">Taller</span><span data-l="es" lang="es">Taller</span><span data-l="en" lang="en">Workshop</span></h2></div><div class="stackv">
+<h3><span data-l="ca" lang="ca">El codi</span><span data-l="es" lang="es">El código</span><span data-l="en" lang="en">The code</span></h3><div><details class="fold src" id="src-util"><summary><code>util</code> <small>python · 14 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python"># util: fuente de audio (lo usan src.index y audioIn.active).
+def use_input(comp, in_chans):
+	# Auto = la entrada si trae canales; si no, el dispositivo. in_chans crea la dependencia
+	# (op(&#x27;in1&#x27;).numChans cambia al conectar o desconectar el cable).
+	mode = comp.par.Source.eval()
+	if mode == &#x27;input&#x27;:
+		return True
+	if mode == &#x27;device&#x27;:
+		return False
+	return in_chans &gt; 0
+
+def src_index(comp, in_chans):
+	return 0 if use_input(comp, in_chans) else 1
+</pre></details><details class="fold src" id="src-panelExec"><summary><code>panelExec</code> <small>python · 34 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python"># panelExec: arrastrar en el panel fija Low/High de la banda activa (eje X logarítmico Fmin..Fmax).
+def _uToHz(u):
+	u = min(1.0, max(0.0, u))
+	fmin = parent().par.Fmin.eval()
+	fmax = parent().par.Fmax.eval()
+	return fmin * (fmax / fmin) ** u
+
+def _apply(a, b):
+	lo, hi = (a, b) if a &lt;= b else (b, a)
+	band = int(parent().par.Activeband.eval())
+	setattr(parent().par, &#x27;B%dlo&#x27; % band, lo)
+	setattr(parent().par, &#x27;B%dhi&#x27; % band, hi)
+
+def onOffToOn(panelValue):
+	hz = _uToHz(float(op(&#x27;panel&#x27;).panel.u))
+	me.store(&#x27;dragStart&#x27;, hz)
+	_apply(hz, hz)
+	return
+
+def whileOn(panelValue):
+	u = float(op(&#x27;panel&#x27;).panel.u)
+	start = me.fetch(&#x27;dragStart&#x27;, _uToHz(u))
+	_apply(start, _uToHz(u))
+	return
+
+def onOnToOff(panelValue):
+	return
+
+def whileOff(panelValue):
+	return
+
+def onValueChange(panelValue, prev):
+	return
+</pre></details><details class="fold src" id="src-viz_pixel"><summary><code>viz_pixel</code> <small>glsl · 90 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="glsl">out vec4 fragColor;
+
+uniform vec2 uB1;
+uniform vec2 uB2;
+uniform vec2 uB3;
+uniform float uNyq;
+uniform float uAmp;
+uniform float uGamma;
+uniform float uFloor;
+uniform float uFmin;
+uniform float uFmax;
+uniform float uEdgeW;
+uniform float uBars;
+uniform float uGap;
+uniform float uBandW;
+uniform float uNeedleW;
+uniform float uLomid;    // corte graves/medios (Hz)
+uniform float uMidhi;    // corte medios/agudos (Hz)
+uniform vec3  uCol1;     // color graves
+uniform vec3  uCol2;     // color medios
+uniform vec3  uCol3;     // color agudos
+uniform vec3  uLvl;
+
+float xToFreq(float x){ return uFmin * pow(uFmax/uFmin, x); }
+float freqToX(float f){ return log(f/uFmin) / log(uFmax/uFmin); }
+
+float barEnergy(float xL, float xR){
+	float fL = xToFreq(xL);
+	float fR = xToFreq(xR);
+	const int STEPS = 24;
+	float mag = 0.0;
+	for(int i=0; i&lt;STEPS; i++){
+		float t   = float(i) / float(STEPS-1);
+		float f   = mix(fL, fR, t);
+		float bin = clamp(f / uNyq, 0.0, 1.0);
+		mag = max(mag, texture(sTD2DInputs[0], vec2(bin, 0.5)).r);
+	}
+	float m = max(0.0, mag - uFloor);
+	return clamp(pow(m * uAmp, uGamma), 0.0, 1.0);
+}
+
+void main(){
+	vec2 uv = vUV.st;
+
+	float barF   = uv.x * uBars;
+	float barIdx = floor(barF);
+	float barFr  = barF - barIdx;
+	float xL = barIdx / uBars;
+	float xR = (barIdx + 1.0) / uBars;
+	float h = barEnergy(xL, xR);
+
+	float f = xToFreq(uv.x);
+
+	// color fijo por rango, con mezcla suave en los cortes
+	float xLM = freqToX(uLomid);
+	float xMH = freqToX(uMidhi);
+	float bl  = 0.04;
+	vec3 rangeCol = uCol1;
+	rangeCol = mix(rangeCol, uCol2, smoothstep(xLM-bl, xLM+bl, uv.x));
+	rangeCol = mix(rangeCol, uCol3, smoothstep(xMH-bl, xMH+bl, uv.x));
+
+	// selección del usuario (bandas B1/B2/B3)
+	float sel = 0.0;
+	if(f &gt;= uB1.x &amp;&amp; f &lt;= uB1.y) sel = 1.0;
+	if(f &gt;= uB2.x &amp;&amp; f &lt;= uB2.y) sel = 1.0;
+	if(f &gt;= uB3.x &amp;&amp; f &lt;= uB3.y) sel = 1.0;
+	float inten = mix(0.45, 1.0, sel);
+
+	vec3 col = vec3(0.06 + 0.06*sel);
+
+	vec3 lvl = clamp(uLvl, 0.0, 1.0);
+	bool inBar = (barFr &gt; uGap*0.5) &amp;&amp; (barFr &lt; 1.0 - uGap*0.5);
+	if(inBar){
+		if(uv.y &lt; h) col = mix(col, rangeCol*inten, 0.85);
+		if(h &gt; 0.002 &amp;&amp; abs(uv.y - h) &lt; uEdgeW) col = clamp(rangeCol*inten*1.5, 0.0, 1.0);
+	}
+
+	// agujas de nivel (blanco)
+	if(f &gt;= uB1.x &amp;&amp; f &lt;= uB1.y &amp;&amp; abs(uv.y - lvl.x) &lt; uNeedleW) col = vec3(0.95);
+	if(f &gt;= uB2.x &amp;&amp; f &lt;= uB2.y &amp;&amp; abs(uv.y - lvl.y) &lt; uNeedleW) col = vec3(0.95);
+	if(f &gt;= uB3.x &amp;&amp; f &lt;= uB3.y &amp;&amp; abs(uv.y - lvl.z) &lt; uNeedleW) col = vec3(0.95);
+
+	// líneas de corte de la selección (blanco)
+	if(abs(uv.x - freqToX(uB1.x)) &lt; uBandW || abs(uv.x - freqToX(uB1.y)) &lt; uBandW) col = vec3(1.0);
+	if(abs(uv.x - freqToX(uB2.x)) &lt; uBandW || abs(uv.x - freqToX(uB2.y)) &lt; uBandW) col = vec3(1.0);
+	if(abs(uv.x - freqToX(uB3.x)) &lt; uBandW || abs(uv.x - freqToX(uB3.y)) &lt; uBandW) col = vec3(1.0);
+
+	fragColor = TDOutputSwizzle(vec4(col, 1.0));
+}
+</pre></details><details class="fold src" id="src-bands_callbacks"><summary><code>bands_callbacks</code> <small>python · 37 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python"># bandsRaw: energía por banda = pico de los bins FFT en [low, high] × gain.
+# numpy directo del CHOP y rangos de bins cacheados (se recalculan solo si cambian los límites,
+# el nº de bins o la frecuencia de muestreo de la fuente).
+import numpy as np
+
+_cache = {}
+
+def onCook(scriptOp):
+	scriptOp.clear()
+	names = (&#x27;band1&#x27;, &#x27;band2&#x27;, &#x27;band3&#x27;)
+	spec = scriptOp.inputs[0] if scriptOp.inputs else None
+	if spec is None or spec.numChans == 0 or spec.numSamples == 0:
+		for n in names:
+			scriptOp.appendChan(n)[0] = 0.0
+		return
+	mag = spec.numpyArray()[0]
+	N = mag.shape[0]
+	sr = float(op(&#x27;toMono&#x27;).rate)
+	p = parent().par
+	bands = [(p.B1lo.eval(), p.B1hi.eval(), p.B1gain.eval()),
+			 (p.B2lo.eval(), p.B2hi.eval(), p.B2gain.eval()),
+			 (p.B3lo.eval(), p.B3hi.eval(), p.B3gain.eval())]
+	key = (N, sr) + tuple((b[0], b[1]) for b in bands)
+	if _cache.get(&#x27;key&#x27;) != key:
+		freqs = np.linspace(0.0, sr / 2.0, N)
+		rngs = []
+		for lo, hi, g in bands:
+			lo, hi = min(lo, hi), max(lo, hi)
+			sel = np.nonzero((freqs &gt;= lo) &amp; (freqs &lt;= hi))[0]
+			rngs.append((int(sel[0]), int(sel[-1]) + 1) if len(sel) else None)
+		_cache[&#x27;key&#x27;] = key
+		_cache[&#x27;rngs&#x27;] = rngs
+	for n, r, b in zip(names, _cache[&#x27;rngs&#x27;], bands):
+		v = float(mag[r[0]:r[1]].max()) if r else 0.0
+		scriptOp.appendChan(n)[0] = v * b[2]
+	return
+</pre></details><details class="fold src" id="src-shape_callbacks"><summary><code>shape_callbacks</code> <small>python · 21 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python"># shape: clamp 0..1 (el Gain define la sensibilidad), remapeo a [Min, Max] e INT opcional, por banda.
+# Todas las muestras: los Lag son time-sliced y con frames perdidos llegan varias (2.0.0 solo
+# tocaba la primera y la salida, que lee la última, salía sin clamp).
+import numpy as np
+
+def onCook(scriptOp):
+	src = scriptOp.inputs[0] if scriptOp.inputs else None
+	scriptOp.clear()
+	if src is None or src.numChans == 0:
+		return
+	scriptOp.copy(src)
+	p = parent().par
+	cfg = {&#x27;band1&#x27;: (p.B1min.eval(), p.B1max.eval(), p.B1int.eval()),
+		   &#x27;band2&#x27;: (p.B2min.eval(), p.B2max.eval(), p.B2int.eval()),
+		   &#x27;band3&#x27;: (p.B3min.eval(), p.B3max.eval(), p.B3int.eval())}
+	for ch in scriptOp.chans():
+		lo, hi, asint = cfg.get(ch.name, (0.0, 1.0, False))
+		v = lo + (hi - lo) * np.clip(ch.numpyArray(), 0.0, 1.0)
+		ch.copyNumpyArray((np.round(v) if asint else v).astype(np.float32))
+	return
+</pre></details><details class="fold src" id="src-gate_det_callbacks"><summary><code>gate_det_callbacks</code> <small>python · 30 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python"># gate_det: por frame, gate abierto (1) o cerrado (0) por banda, con el valor de bandsRaw
+# (energía × Gain de Output, antes del suavizado). Abre al llegar al umbral y cierra al bajar del
+# 90 % (histéresis: no tiembla en el borde). Umbral 0 = siempre abierto.
+# gate_state (Table DAT) solo se reescribe al cambiar: lo leen las etiquetas del panel.
+HYST = 0.9
+_open = {}
+
+def onCook(scriptOp):
+	scriptOp.clear()
+	comp = parent()
+	raw = op(&#x27;bandsRaw&#x27;)
+	st = op(&#x27;gate_state&#x27;)
+	for k in (1, 2, 3):
+		thr = float(getattr(comp.par, &#x27;Gatethresh%d&#x27; % k).eval())
+		v = float(raw[&#x27;band%d&#x27; % k]) if raw is not None and raw[&#x27;band%d&#x27; % k] is not None else 0.0
+		key = (comp.path, k)
+		was = _open.get(key, False)
+		if thr &lt;= 0.0:
+			on = True
+		elif was:
+			on = v &gt;= thr * HYST
+		else:
+			on = v &gt;= thr
+		_open[key] = on
+		scriptOp.appendChan(&#x27;gate%d&#x27; % k)[0] = 1.0 if on else 0.0
+		tag = &#x27;1&#x27; if (on and thr &gt; 0.0) else &#x27;0&#x27;
+		if st is not None and st.numRows &gt;= k and st[k - 1, 0].val != tag:
+			st[k - 1, 0] = tag
+	return
+</pre></details><details class="fold src" id="src-band_audio_callbacks"><summary><code>band_audio_callbacks</code> <small>python · 103 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python"># bband1..3: audio de la banda = Butterworth (paso alto en Low, paso bajo en High) × Gain (dB) × gate.
+#
+# Filtro: sin scipy, por FFT. Se guarda la historia de N muestras por canal; en cada bloque,
+# y = irfft(rfft(historia) × H) y se quedan las últimas n (overlap-save). H es la respuesta en
+# frecuencia exacta de la cascada de biquads Butterworth (RBJ, con prewarp: −3 dB justo en el corte),
+# causal: misma fase que el filtro IIR y sin latencia añadida. N = potencia de 2 que cubre el bloque
+# más lo que tarda en apagarse la respuesta (~100 dB): una banda grave y estrecha necesita más.
+#
+# Gate: el objetivo (0 / 1) llega de gate_det una vez por frame; la ganancia se mueve hacia él a
+# ritmo lineal (1 / Attack al abrir, 1 / Release al cerrar) y dentro del bloque va en rampa lineal
+# desde el valor del bloque anterior: sin saltos en la onda.
+import math
+import numpy as np
+
+QS = {&#x27;12&#x27;: (0.70711,), &#x27;24&#x27;: (0.54120, 1.30656), &#x27;48&#x27;: (0.50980, 0.60134, 0.89998, 2.56292)}
+_g = {}
+_hist = {}
+_H = {}
+
+def _biquad(kind, fc, q, sr, zinv):
+	w0 = 2.0 * math.pi * fc / sr
+	cs, al = math.cos(w0), math.sin(w0) / (2.0 * q)
+	if kind == &#x27;hp&#x27;:
+		b = ((1.0 + cs) / 2.0, -(1.0 + cs), (1.0 + cs) / 2.0)
+	else:
+		b = ((1.0 - cs) / 2.0, 1.0 - cs, (1.0 - cs) / 2.0)
+	a = (1.0 + al, -2.0 * cs, 1.0 - al)
+	z1, z2 = zinv, zinv * zinv
+	return (b[0] + b[1] * z1 + b[2] * z2) / (a[0] + a[1] * z1 + a[2] * z2)
+
+def _length(lo, hi, slope, sr):
+	# muestras hasta ~−100 dB: 11,5 constantes de tiempo del polo más lento (τ = Q / (π f))
+	qmax = max(QS[slope])
+	f = lo if lo &gt; 10.0 else max(hi, 10.0)
+	return int(11.5 * qmax / (math.pi * f) * sr)
+
+def response(N, sr, lo, hi, slope):
+	key = (N, sr, lo, hi, slope)
+	H = _H.get(key)
+	if H is None:
+		zinv = np.exp(-2j * np.pi * np.arange(N // 2 + 1) / N)
+		H = np.ones(N // 2 + 1, dtype=np.complex128)
+		for q in QS[slope]:
+			if lo &gt; 10.0:
+				H *= _biquad(&#x27;hp&#x27;, lo, q, sr, zinv)
+			if hi &lt; sr * 0.45:
+				H *= _biquad(&#x27;lp&#x27;, hi, q, sr, zinv)
+		H = H.astype(np.complex64)
+		if len(_H) &gt; 24:
+			_H.clear()
+		_H[key] = H
+	return H
+
+def onCook(scriptOp):
+	scriptOp.clear()
+	src = scriptOp.inputs[0] if scriptOp.inputs else None
+	if src is None or src.numChans == 0 or src.numSamples == 0:
+		return
+	scriptOp.copy(src)
+	comp = parent()
+	k = int(scriptOp.name[-1])
+	key = scriptOp.path
+	sr = float(src.rate)
+	n = src.numSamples
+	a = src.numpyArray()
+	lo = float(getattr(comp.par, &#x27;B%dlo&#x27; % k).eval())
+	hi = float(getattr(comp.par, &#x27;B%dhi&#x27; % k).eval())
+	lo, hi = min(lo, hi), max(lo, hi)
+	slope = comp.par.Slope.eval()
+	N = 1 &lt;&lt; int(math.ceil(math.log2(n + _length(lo, hi, slope, sr) + 1)))
+	N = max(1024, min(N, 1 &lt;&lt; 17))
+	h = _hist.get(key)
+	if h is None or h.shape[0] != a.shape[0]:
+		h = np.zeros((a.shape[0], N), dtype=np.float32)
+	elif h.shape[1] != N:                      # cambió el tamaño: conservar lo más reciente
+		nh = np.zeros((a.shape[0], N), dtype=np.float32)
+		m = min(N, h.shape[1])
+		nh[:, N - m:] = h[:, h.shape[1] - m:]
+		h = nh
+	h = np.concatenate((h[:, n:], a), axis=1) if n &lt; N else a[:, -N:].copy()
+	_hist[key] = h
+	y = np.fft.irfft(np.fft.rfft(h, axis=1) * response(N, sr, lo, hi, slope), n=N, axis=1)[:, -n:]
+
+	det = op(&#x27;gate_det&#x27;)
+	target = float(det[&#x27;gate%d&#x27; % k]) if det is not None and det[&#x27;gate%d&#x27; % k] is not None else 1.0
+	dt = n / sr
+	g0 = _g.get(key, target)
+	if target &gt; g0:
+		t = float(getattr(comp.par, &#x27;Gateattack%d&#x27; % k).eval()) / 1000.0
+	else:
+		t = float(getattr(comp.par, &#x27;Gaterelease%d&#x27; % k).eval()) / 1000.0
+	step = 1.0 if t &lt;= 0.0 else dt / t
+	g1 = min(target, g0 + step) if target &gt; g0 else max(target, g0 - step)
+	_g[key] = g1
+	amp = 10.0 ** (float(getattr(comp.par, &#x27;Audiogain%d&#x27; % k).eval()) / 20.0)
+	if g0 == g1:
+		env = np.float32(g1 * amp)
+	else:
+		env = (np.linspace(g0, g1, n + 1, dtype=np.float32)[1:] * amp).astype(np.float32)
+	for i, ch in enumerate(scriptOp.chans()):
+		ch.copyNumpyArray((y[i] * env).astype(np.float32))
+	return
+</pre></details></div>
+<div><p class="esn"><span data-l="ca" lang="ca">Aquesta part és en castellà.</span><span data-l="es" lang="es"></span><span data-l="en" lang="en">This part is in Spanish.</span></p>
+<details class="fold "><summary>Decisiones de diseño</summary><div class="in md"><ul><li><b>Entrada + Audio Thru</b> en vez de un Audio Device In por módulo: el dispositivo se abre una vez; el resto de módulos (liquid*, patternGEN…) reciben el audio en bruto por cable.</li><li><b>Auto por canales de la entrada</b> (<code>op(&#x27;in1&#x27;).numChans</code>), no por &quot;hay cable&quot;: además de detectar la conexión crea la dependencia para que la expresión se re-evalúe.</li><li><b>Device por <code>menuSource</code></b> al menú del Audio Device In: siempre los dispositivos de la máquina donde se abre, con <code>default</code> como valor portable.</li><li><b>Salidas compatibles</b> con audioReact (out1–3) y <b>una salida por señal nueva</b> (el autor pidió separar kick de level).</li><li><b>Kick sobre la banda sin suavizar</b>: el Release de la banda retrasaría y suavizaría el golpe.</li><li><b>Audio por banda: una salida por banda</b> (<code>out7..9</code>): los módulos que reciben audio promedian todos los canales de <code>in2</code>; con las tres bandas en un CHOP se volverían a mezclar.</li><li><b>Los cortes siguen al display</b>: lo que se ve seleccionado es lo que suena.</li><li><b>Butterworth propio por FFT, no el Audio Filter CHOP</b>: el de TD da −9,7 dB en el corte (a 24 dB/oct), +2 dB en la banda de paso y no pasa de 24 dB/oct; con una banda estrecha (40–58 Hz) el centro salía a −13 dB. No hay scipy en el Python de TD: la respuesta exacta de los biquads se evalúa con numpy en los bins y se aplica por overlap-save. Es causal (la misma fase que el IIR), así que no añade latencia; el N de la FFT se ajusta a lo que tarda en apagarse el filtro.</li><li><b>Gate con el valor de la banda</b>, la misma escala que el Kick y que el readout: el umbral se ajusta mirando el panel. Histéresis del 90 % para que no tiemble en el borde.</li><li><b>Rampa por bloque</b>: la decisión es por frame, pero la ganancia va en rampa lineal dentro del bloque de audio desde el valor anterior: ningún salto en la onda (comprobado).</li><li><b>Etiqueta del gate sin coste</b>: Text TOPs que solo cambian con el gate (celda de un Table DAT que se reescribe solo al cambiar), encima del readout. Umbral 0 = sin etiqueta.</li><li><b>Sin defaults fijos nuevos</b>: Band Audio por defecto es neutro (0 dB, gates abiertos, 24 dB/oct), así que el export pone todos los pars en su default.</li></ul></div></details>
+<details class="fold "><summary>Lo que falló y cómo se arregló</summary><div class="in md"><div class="table-wrap"><table><thead><tr><th>Síntoma</th><th>Causa</th><th>Solución</th></tr></thead><tbody><tr><td><code>bandsRaw</code> 1,14 ms de CPU por frame</td><td><code>spec[0].vals</code> convierte 22 050 bins a lista Python cada frame</td><td><code>numpyArray()</code> + rangos de bins cacheados → <b>0,058 ms</b></td></tr><tr><td><code>build1</code> lanzaba excepción al final (<code>menusource: Device … NoneType</code>)</td><td>El <code>menuSource</code> se evaluó antes de crear <code>audioIn</code></td><td>Poner <code>menuSource</code> al final del build (#99)</td></tr><tr><td>Visor en gris</td><td>El GLSL TOP heredaba el formato de su entrada (CHOP to TOP de 1 canal = mono)</td><td><code>format = rgba8fixed</code></td></tr><tr><td>Kick de un solo frame</td><td>Con la señal por encima del umbral el Trigger CHOP pasa a sustain (0) y no aplica el release</td><td>Decay = Kick Length, sustain 0, release 0</td></tr><tr><td><code>out5</code> traía <code>level</code> además de <code>kick</code></td><td>Iban juntos en un Merge</td><td><code>out5</code> = kick, <code>out6</code> = level</td></tr><tr><td>DATs <code>bandsRaw_callbacks</code> / <code>shape_callbacks1</code> sobrantes</td><td>El Script CHOP crea y acopla su propio callbacks DAT</td><td>Destruir los acoplados tras asignar <code>callbacks</code></td></tr><tr><td>2.1.0: con el Audio Filter CHOP las bandas salían 7–13 dB bajas y los agudos de fuera de la Banda 3 pasaban (−16 dB a 9 kHz)</td><td>El Audio Filter de TD no es un Butterworth: −9,7 dB en el corte con 24 dB/oct, −3,5 con 12, +2 dB por encima; Roll-Off máx. 24</td><td>Filtro propio: biquads RBJ evaluados en los bins y aplicados por FFT (overlap-save)</td></tr><tr><td>2.1.0: <code>band2</code> = 51 en el readout con Min / Max 0–1</td><td><code>shape</code> solo procesaba <code>ch[0]</code>; los Lag son time-sliced y con frames perdidos llegan varias muestras: la salida (la última) quedaba sin clamp (fallo de la 2.0.0)</td><td>Procesar el canal entero con numpy (<code>ch.numpyArray()</code> → <code>copyNumpyArray</code>)</td></tr><tr><td>2.1.0: en la medida de la respuesta, ±2 dB y colas de −50 dB fuera de la banda</td><td>El tono anterior todavía se apagaba en la historia del filtro, y a 20–40 Hz un bloque no tiene un ciclo entero</td><td>Medir tras el tiempo de caída (último frame de cada tono); el error a 40 Hz es de la medida</td></tr></tbody></table></div></div></details>
+<details class="fold "><summary>Cuánto cuesta</summary><div class="in md"><p>CPU por frame (máquina del autor, 44,1 kHz, FFT 4096): <code>bandsRaw</code> <b>0,058 ms</b> (antes 1,14 ms), <code>shape</code> 0,024 ms. GPU: el visor solo cocina si alguien mira el panel.</p>
+<p>Audio por banda (2.1.0, tono de prueba mono a 44,1 kHz, bandas por defecto, mediana de 25 frames): <code>bband1</code> 0,29 ms (0,46 con Slope 48: la banda más grave necesita la FFT más larga), <code>bband2</code> 0,14 ms, <code>bband3</code> 0,11 ms, <code>gate_det</code> 0,04 ms. Solo cocinan si alguien usa <code>out7..9</code> (o el panel está a la vista, <code>gate_det</code>). En estéreo, algo menos del doble en las FFT.</p></div></details>
+</div>
+</div></section>
+<div class="pn"><a class="r-fx" href="switcherMIX.html">← switcherMIX</a><a class="r-ctrl" href="beatCTRL.html">beatCTRL →</a></div></div></div></div>
+<script type="application/json" id="mod-data">{"name":"audioCTRL","ver":"2.1.0","pages":[{"page":"Source","pars":[{"n":"Source","l":"Source","s":"Menu","t":"Source","d":"auto","m":["Auto (Input if wired, else Device)","Input (in1)","Device"],"mn":["auto","input","device"]},{"n":"Device","l":"Device","s":"StrMenu","t":"Device","d":"default","m":["default","Webcam 4 (NDI Webcam Audio)","VoiceMeeter Output (VB-Audio VoiceMeeter VAIO)","Webcam 1 (NDI Webcam Audio)","Webcam 3 (NDI Webcam Audio)","Microphone Array (Realtek(R) Audio)","Webcam 2 (NDI Webcam Audio)"],"mn":["default","{0.0.1.00000000}.{e70a0150-8827-4b1b-bf61-ab6df18a023a}||Webcam_4_(NDI_Webcam_Audio)||1","{0.0.1.00000000}.{08c997f4-7a84-4b99-b15a-6913b3c5d38f}||VoiceMeeter_Output_(VB-Audio_VoiceMeeter_VAIO)||2","{0.0.1.00000000}.{6eff1bdd-fcd4-45e8-9bf5-daa569640752}||Webcam_1_(NDI_Webcam_Audio)||3","{0.0.1.00000000}.{b0f96de0-4019-4ab5-95ff-040efa426300}||Webcam_3_(NDI_Webcam_Audio)||4","{0.0.1.00000000}.{c1c71e01-ac44-4466-bbe7-4f5f001b27b7}||Microphone_Array_(Realtek(R)_Audio)||5","{0.0.1.00000000}.{f2b6ea65-ead2-4a33-8307-6272a41e2910}||Webcam_2_(NDI_Webcam_Audio)||6"]},{"n":"Ingain","l":"In Gain","s":"Float","t":"Ingain","d":0.3,"r":[0.0,20.0]},{"n":"Activeband","l":"Active Band (drag on panel)","s":"Menu","t":"Activeband","d":"1","m":["Band 1","Band 2","Band 3"],"mn":["1","2","3"]}]},{"page":"Bands","pars":[{"n":"B1lo","l":"Band 1 Low (Hz)","s":"Float","t":"B1lo","d":40.0,"r":[20.0,20000.0]},{"n":"B1hi","l":"Band 1 High (Hz)","s":"Float","t":"B1hi","d":58.3636,"r":[20.0,20000.0]},{"n":"B2lo","l":"Band 2 Low (Hz)","s":"Float","t":"B2lo","d":299.49,"r":[20.0,20000.0]},{"n":"B2hi","l":"Band 2 High (Hz)","s":"Float","t":"B2hi","d":627.356,"r":[20.0,20000.0]},{"n":"B3lo","l":"Band 3 Low (Hz)","s":"Float","t":"B3lo","d":5038.58,"r":[20.0,20000.0]},{"n":"B3hi","l":"Band 3 High (Hz)","s":"Float","t":"B3hi","d":6707.21,"r":[20.0,20000.0]}]},{"page":"Smoothing","pars":[{"n":"Attack1","l":"Band 1 Attack (s)","s":"Float","t":"Attack1","d":0.0,"r":[0.0,1.0]},{"n":"Release1","l":"Band 1 Release (s)","s":"Float","t":"Release1","d":0.08,"r":[0.0,2.0]},{"n":"Attack2","l":"Band 2 Attack (s)","s":"Float","t":"Attack2","sec":1,"d":0.0,"r":[0.0,1.0]},{"n":"Release2","l":"Band 2 Release (s)","s":"Float","t":"Release2","d":0.59,"r":[0.0,2.0]},{"n":"Attack3","l":"Band 3 Attack (s)","s":"Float","t":"Attack3","sec":1,"d":0.0,"r":[0.0,1.0]},{"n":"Release3","l":"Band 3 Release (s)","s":"Float","t":"Release3","d":0.64,"r":[0.0,2.0]}]},{"page":"Output","pars":[{"n":"B1gain","l":"Band 1 Gain","s":"Float","t":"B1gain","d":6.0,"r":[0.0,200.0]},{"n":"B1min","l":"Band 1 Min","s":"Float","t":"B1min","d":0.0,"r":[0.0,1.0]},{"n":"B1max","l":"Band 1 Max","s":"Float","t":"B1max","d":1.0,"r":[0.0,1.0]},{"n":"B1int","l":"Band 1 Integer","s":"Toggle","t":"B1int","d":false},{"n":"B2gain","l":"Band 2 Gain","s":"Float","t":"B2gain","sec":1,"d":41.0,"r":[0.0,200.0]},{"n":"B2min","l":"Band 2 Min","s":"Float","t":"B2min","d":0.0,"r":[0.0,1.0]},{"n":"B2max","l":"Band 2 Max","s":"Float","t":"B2max","d":1.0,"r":[0.0,1.0]},{"n":"B2int","l":"Band 2 Integer","s":"Toggle","t":"B2int","d":false},{"n":"B3gain","l":"Band 3 Gain","s":"Float","t":"B3gain","sec":1,"d":29.0,"r":[0.0,200.0]},{"n":"B3min","l":"Band 3 Min","s":"Float","t":"B3min","d":0.0,"r":[0.0,1.0]},{"n":"B3max","l":"Band 3 Max","s":"Float","t":"B3max","d":1.0,"r":[0.0,1.0]},{"n":"B3int","l":"Band 3 Integer","s":"Toggle","t":"B3int","d":false}]},{"page":"Band Audio","pars":[{"n":"Slope","l":"Filter Slope (dB/oct)","s":"Menu","t":"Slope","d":"24","m":["12 dB/oct","24 dB/oct","48 dB/oct"],"mn":["12","24","48"]},{"n":"Audiogain1","l":"Band 1 Audio Gain (dB)","s":"Float","t":"Audiogain1","sec":1,"d":0.0,"r":[-24.0,24.0]},{"n":"Gatethresh1","l":"Band 1 Gate Threshold (0 = open)","s":"Float","t":"Gatethresh1","d":0.0,"r":[0.0,1.0]},{"n":"Gateattack1","l":"Band 1 Gate Attack (ms)","s":"Float","t":"Gateattack1","d":2.0,"r":[0.0,50.0]},{"n":"Gaterelease1","l":"Band 1 Gate Release (ms)","s":"Float","t":"Gaterelease1","d":80.0,"r":[0.0,500.0]},{"n":"Audiogain2","l":"Band 2 Audio Gain (dB)","s":"Float","t":"Audiogain2","sec":1,"d":0.0,"r":[-24.0,24.0]},{"n":"Gatethresh2","l":"Band 2 Gate Threshold (0 = open)","s":"Float","t":"Gatethresh2","d":0.0,"r":[0.0,1.0]},{"n":"Gateattack2","l":"Band 2 Gate Attack (ms)","s":"Float","t":"Gateattack2","d":2.0,"r":[0.0,50.0]},{"n":"Gaterelease2","l":"Band 2 Gate Release (ms)","s":"Float","t":"Gaterelease2","d":80.0,"r":[0.0,500.0]},{"n":"Audiogain3","l":"Band 3 Audio Gain (dB)","s":"Float","t":"Audiogain3","sec":1,"d":0.0,"r":[-24.0,24.0]},{"n":"Gatethresh3","l":"Band 3 Gate Threshold (0 = open)","s":"Float","t":"Gatethresh3","d":0.0,"r":[0.0,1.0]},{"n":"Gateattack3","l":"Band 3 Gate Attack (ms)","s":"Float","t":"Gateattack3","d":2.0,"r":[0.0,50.0]},{"n":"Gaterelease3","l":"Band 3 Gate Release (ms)","s":"Float","t":"Gaterelease3","d":80.0,"r":[0.0,500.0]}]},{"page":"Kick","pars":[{"n":"Kickband","l":"Kick Band","s":"Menu","t":"Kickband","d":"1","m":["Band 1","Band 2","Band 3"],"mn":["1","2","3"]},{"n":"Kickthreshold","l":"Kick Threshold (band, before smoothing)","s":"Float","t":"Kickthreshold","d":0.5,"r":[0.0,2.0]},{"n":"Kicklength","l":"Kick Length (s, decay to 0)","s":"Float","t":"Kicklength","d":0.15,"r":[0.0,1.0]}]},{"page":"Level","pars":[{"n":"Levelgain","l":"Level Gain","s":"Float","t":"Levelgain","d":10.0,"r":[0.0,100.0]},{"n":"Levellag","l":"Level Lag (s)","s":"Float","t":"Levellag","d":0.1,"r":[0.0,1.0]}]},{"page":"Viewer","pars":[{"n":"Fmin","l":"Fmin (Hz)","s":"Float","t":"Fmin","d":40.0,"r":[20.0,20000.0]},{"n":"Fmax","l":"Fmax (Hz)","s":"Float","t":"Fmax","d":10000.0,"r":[20.0,20000.0]},{"n":"Amp","l":"Viewer Gain","s":"Float","t":"Amp","d":3.7,"r":[0.0,20.0]},{"n":"Floor","l":"Noise Floor","s":"Float","t":"Floor","d":0.0003,"r":[0.0,0.01]},{"n":"Gamma","l":"Gamma","s":"Float","t":"Gamma","d":0.576,"r":[0.2,1.5]},{"n":"Bars","l":"Bars","s":"Int","t":"Bars","sec":1,"d":128,"r":[8.0,128.0]},{"n":"Gap","l":"Gap","s":"Float","t":"Gap","d":0.0,"r":[0.0,0.6]},{"n":"Edgew","l":"Bar Cap Width","s":"Float","t":"Edgew","d":0.0045,"r":[0.0,0.05]},{"n":"Bandlinew","l":"Band Line Width","s":"Float","t":"Bandlinew","d":0.0,"r":[0.0,0.02]},{"n":"Needlew","l":"Level Needle Width","s":"Float","t":"Needlew","d":0.0072,"r":[0.0,0.03]},{"n":"Lomid","l":"Low/Mid Color Split (Hz)","s":"Float","t":"Lomid","sec":1,"d":250.0,"r":[20.0,20000.0]},{"n":"Midhi","l":"Mid/High Color Split (Hz)","s":"Float","t":"Midhi","d":4000.0,"r":[20.0,20000.0]},{"n":"Band1colr","l":"Low Color","s":"RGBA","t":"Band1col","d":1.0,"r":[0.0,1.0]},{"n":"Band1colg","l":"Low Color","s":"RGBA","t":"Band1col","d":0.574,"r":[0.0,1.0]},{"n":"Band1colb","l":"Low Color","s":"RGBA","t":"Band1col","d":0.0,"r":[0.0,1.0]},{"n":"Band2colr","l":"Mid Color","s":"RGBA","t":"Band2col","d":0.0,"r":[0.0,1.0]},{"n":"Band2colg","l":"Mid Color","s":"RGBA","t":"Band2col","d":1.0,"r":[0.0,1.0]},{"n":"Band2colb","l":"Mid Color","s":"RGBA","t":"Band2col","d":0.85,"r":[0.0,1.0]},{"n":"Band3colr","l":"High Color","s":"RGBA","t":"Band3col","d":1.0,"r":[0.0,1.0]},{"n":"Band3colg","l":"High Color","s":"RGBA","t":"Band3col","d":0.554,"r":[0.0,1.0]},{"n":"Band3colb","l":"High Color","s":"RGBA","t":"Band3col","d":0.9405,"r":[0.0,1.0]}]},{"page":"About","pars":[{"n":"Version","l":"Version","s":"Str","t":"Version","ro":1,"d":"2.1.0"},{"n":"Module","l":"Module","s":"Str","t":"Module","ro":1,"d":"audioCTRL · Módulo 10 · CTRL (antes audioReact)"},{"n":"Docs","l":"Docs","s":"Str","t":"Docs","ro":1,"d":"docs/modulos/audioCTRL_documentacion.md"},{"n":"Author","l":"Author","s":"Str","t":"Author","ro":1,"sec":1,"d":"l1vmet3s.av"},{"n":"License","l":"License","s":"Str","t":"License","ro":1,"d":"CC BY 4.0 · Creative Commons Attribution 4.0 International"},{"n":"Attribution","l":"Attribution","s":"Str","t":"Attribution","ro":1,"d":"audioCTRL 2.1.0 by l1vmet3s.av, CC BY 4.0"},{"n":"Licenseurl","l":"License URL","s":"Str","t":"Licenseurl","ro":1,"d":"https://creativecommons.org/licenses/by/4.0/"}]}],"net":[{"n":"in1","ty":"inCHOP","f":"CHOP","x":0,"y":0,"w":130,"h":90,"e":[["autoexportroot","parent()"]]},{"n":"src","ty":"switchCHOP","f":"CHOP","x":175,"y":-75,"w":130,"h":90,"i":["in1","audioIn"],"e":[["index","mod('util').src_index(parent(), op('in1').numChans)"],["autoexportroot","parent()"]]},{"n":"viz","ty":"glslTOP","f":"TOP","x":875,"y":-850,"w":130,"h":90,"i":["specTex"],"e":[["vec0valuex","parent().par.B1lo"],["vec0valuey","parent().par.B1hi"],["vec1valuex","parent().par.B2lo"],["vec1valuey","parent().par.B2hi"],["vec2valuex","parent().par.B3lo"],["vec2valuey","parent().par.B3hi"],["vec3valuex","op('toMono').rate / 2"],["vec4valuex","parent().par.Amp"],["vec5valuex","parent().par.Gamma"],["vec6valuex","parent().par.Fmin"],["vec7valuex","parent().par.Fmax"],["vec8valuex","op('mergeBands')['band1']"]],"rf":["viz_pixel"]},{"n":"out1","ty":"outCHOP","f":"CHOP","x":1925,"y":50,"w":130,"h":90,"i":["sel1"],"e":[["autoexportroot","parent()"]]},{"n":"out2","ty":"outCHOP","f":"CHOP","x":1925,"y":-75,"w":130,"h":90,"i":["sel2"],"e":[["autoexportroot","parent()"]]},{"n":"out3","ty":"outCHOP","f":"CHOP","x":1925,"y":-200,"w":130,"h":90,"i":["sel3"],"e":[["autoexportroot","parent()"]]},{"n":"out4","ty":"outCHOP","f":"CHOP","x":350,"y":-250,"w":130,"h":90,"i":["src"],"e":[["autoexportroot","parent()"]]},{"n":"out5","ty":"outCHOP","f":"CHOP","x":1400,"y":-600,"w":130,"h":90,"i":["kick_name"],"e":[["autoexportroot","parent()"]]},{"n":"out6","ty":"outCHOP","f":"CHOP","x":1400,"y":-450,"w":130,"h":90,"i":["level_name"],"e":[["autoexportroot","parent()"]]},{"n":"out7","ty":"outCHOP","f":"CHOP","x":700,"y":-1600,"w":130,"h":90,"i":["bband1"],"e":[["autoexportroot","parent()"]]},{"n":"out8","ty":"outCHOP","f":"CHOP","x":700,"y":-1750,"w":130,"h":90,"i":["bband2"],"e":[["autoexportroot","parent()"]]},{"n":"out9","ty":"outCHOP","f":"CHOP","x":700,"y":-1900,"w":130,"h":90,"i":["bband3"],"e":[["autoexportroot","parent()"]]},{"n":"sel1","ty":"selectCHOP","f":"CHOP","x":1750,"y":50,"w":130,"h":90,"i":["bandsOut"],"e":[["autoexportroot","parent()"]]},{"n":"sel2","ty":"selectCHOP","f":"CHOP","x":1750,"y":-75,"w":130,"h":90,"i":["bandsOut"],"e":[["autoexportroot","parent()"]]},{"n":"sel3","ty":"selectCHOP","f":"CHOP","x":1750,"y":-200,"w":130,"h":90,"i":["bandsOut"],"e":[["autoexportroot","parent()"]]},{"n":"util","ty":"textDAT","f":"DAT","x":0,"y":350,"w":130,"h":90},{"n":"lagB1","ty":"lagCHOP","f":"CHOP","x":1050,"y":50,"w":130,"h":90,"i":["selB1"],"e":[["lag1","parent().par.Attack1"],["lag2","parent().par.Release1"],["autoexportroot","parent()"]]},{"n":"lagB2","ty":"lagCHOP","f":"CHOP","x":1050,"y":-75,"w":130,"h":90,"i":["selB2"],"e":[["lag1","parent().par.Attack2"],["lag2","parent().par.Release2"],["autoexportroot","parent()"]]},{"n":"lagB3","ty":"lagCHOP","f":"CHOP","x":1050,"y":-200,"w":130,"h":90,"i":["selB3"],"e":[["lag1","parent().par.Attack3"],["lag2","parent().par.Release3"],["autoexportroot","parent()"]]},{"n":"panel","ty":"containerCOMP","f":"COMP","x":1225,"y":-925,"w":160,"h":130,"e":[["resizecomp","me"],["repocomp","me"]],"rf":["display","/sys/drag","/sys/drop","./out1"]},{"n":"selB1","ty":"selectCHOP","f":"CHOP","x":875,"y":50,"w":130,"h":90,"i":["bandsRaw"],"e":[["autoexportroot","parent()"]]},{"n":"selB2","ty":"selectCHOP","f":"CHOP","x":875,"y":-75,"w":130,"h":90,"i":["bandsRaw"],"e":[["autoexportroot","parent()"]]},{"n":"selB3","ty":"selectCHOP","f":"CHOP","x":875,"y":-200,"w":130,"h":90,"i":["bandsRaw"],"e":[["autoexportroot","parent()"]]},{"n":"shape","ty":"scriptCHOP","f":"CHOP","x":1400,"y":-75,"w":130,"h":90,"i":["mergeBands"],"e":[["autoexportroot","parent()"]],"rf":["shape_callbacks"]},{"n":"bband1","ty":"scriptCHOP","f":"CHOP","x":525,"y":-1600,"w":130,"h":90,"i":["src"],"e":[["autoexportroot","parent()"]],"rf":["band_audio_callbacks"]},{"n":"bband2","ty":"scriptCHOP","f":"CHOP","x":525,"y":-1750,"w":130,"h":90,"i":["src"],"e":[["autoexportroot","parent()"]],"rf":["band_audio_callbacks"]},{"n":"bband3","ty":"scriptCHOP","f":"CHOP","x":525,"y":-1900,"w":130,"h":90,"i":["src"],"e":[["autoexportroot","parent()"]],"rf":["band_audio_callbacks"]},{"n":"toMono","ty":"mathCHOP","f":"CHOP","x":350,"y":-75,"w":130,"h":90,"i":["src"],"e":[["gain","parent().par.Ingain"],["autoexportroot","parent()"]]},{"n":"audioIn","ty":"audiodeviceinCHOP","f":"CHOP","x":0,"y":-150,"w":130,"h":90,"e":[["active","not mod('util').use_input(parent(), op('in1').numChans)"],["device","parent().par.Device.eval()"],["autoexportroot","parent()"]]},{"n":"display","ty":"overTOP","f":"TOP","x":1050,"y":-925,"w":130,"h":90,"i":["readout_all","viz"]},{"n":"readout","ty":"textTOP","f":"TOP","x":875,"y":-1000,"w":130,"h":90,"e":[["text","('B1  %.2f' % op('bandsOut')['band1']) + chr(10) + ('B2  %.2f' % op('bandsOut')['band2']) + chr(10) + ('B3  %.2f' % op('bandsOut')['band3']) + chr(10) + ('LV  %.2f' % op('level_name')['level']) + chr(10) + ('KICK' if op('kick_name')['kick'] > 0.5 else '') + ('' if op('gate_det').numChans else '')"]]},{"n":"specTex","ty":"choptoTOP","f":"TOP","x":700,"y":-850,"w":130,"h":90,"rf":["spectrum"]},{"n":"bandsOut","ty":"nullCHOP","f":"CHOP","x":1575,"y":-75,"w":130,"h":90,"i":["shape"],"e":[["autoexportroot","parent()"]]},{"n":"bandsRaw","ty":"scriptCHOP","f":"CHOP","x":700,"y":-75,"w":130,"h":90,"i":["spectrum"],"e":[["autoexportroot","parent()"]],"rf":["bands_callbacks"]},{"n":"gate_det","ty":"scriptCHOP","f":"CHOP","x":875,"y":-1450,"w":130,"h":90,"i":["bandsRaw"],"e":[["autoexportroot","parent()"]],"rf":["gate_det_callbacks"]},{"n":"kick_sel","ty":"selectCHOP","f":"CHOP","x":875,"y":-600,"w":130,"h":90,"i":["bandsRaw"],"e":[["channames","'band' + parent().par.Kickband.eval()"],["autoexportroot","parent()"]]},{"n":"spectrum","ty":"audiospectrumCHOP","f":"CHOP","x":525,"y":-75,"w":130,"h":90,"i":["toMono"],"e":[["autoexportroot","parent()"]]},{"n":"viz_info","ty":"infoDAT","f":"DAT","x":1050,"y":-700,"w":130,"h":90,"rf":["viz"]},{"n":"kick_name","ty":"renameCHOP","f":"CHOP","x":1225,"y":-600,"w":130,"h":90,"i":["kick_trig"],"e":[["autoexportroot","parent()"]]},{"n":"kick_trig","ty":"triggerCHOP","f":"CHOP","x":1050,"y":-600,"w":130,"h":90,"i":["kick_sel"],"e":[["threshup","parent().par.Kickthreshold"],["decay","parent().par.Kicklength"],["rate","me.time.rate"],["autoexportroot","parent()"]]},{"n":"level_lag","ty":"lagCHOP","f":"CHOP","x":875,"y":-450,"w":130,"h":90,"i":["level_gain"],"e":[["lag1","parent().par.Levellag"],["lag2","parent().par.Levellag"],["autoexportroot","parent()"]]},{"n":"level_rms","ty":"analyzeCHOP","f":"CHOP","x":525,"y":-450,"w":130,"h":90,"i":["toMono"],"e":[["autoexportroot","parent()"]]},{"n":"panelExec","ty":"panelexecuteDAT","f":"DAT","x":1400,"y":-925,"w":130,"h":90,"e":[["fromop","parent()"]],"rf":["panel"]},{"n":"viz_pixel","ty":"textDAT","f":"DAT","x":875,"y":-700,"w":130,"h":90},{"n":"gate_state","ty":"tableDAT","f":"DAT","x":1050,"y":-1450,"w":130,"h":90},{"n":"level_gain","ty":"mathCHOP","f":"CHOP","x":700,"y":-450,"w":130,"h":90,"i":["level_rms"],"e":[["gain","parent().par.Levelgain"],["autoexportroot","parent()"]]},{"n":"level_name","ty":"renameCHOP","f":"CHOP","x":1225,"y":-450,"w":130,"h":90,"i":["level_clamp"],"e":[["autoexportroot","parent()"]]},{"n":"mergeBands","ty":"mergeCHOP","f":"CHOP","x":1225,"y":-75,"w":130,"h":90,"i":["lagB1","lagB2","lagB3"],"e":[["autoexportroot","parent()"]]},{"n":"readout_g1","ty":"textTOP","f":"TOP","x":700,"y":-1125,"w":130,"h":90,"e":[["text","chr(10) * 0 + ('B1' if op('gate_state')[0, 0] == '1' else '')"],["fontcolorr","parent().par.Band1colr"],["fontcolorg","parent().par.Band1colg"],["fontcolorb","parent().par.Band1colb"]]},{"n":"readout_g2","ty":"textTOP","f":"TOP","x":700,"y":-1250,"w":130,"h":90,"e":[["text","chr(10) * 1 + ('B2' if op('gate_state')[1, 0] == '1' else '')"],["fontcolorr","parent().par.Band2colr"],["fontcolorg","parent().par.Band2colg"],["fontcolorb","parent().par.Band2colb"]]},{"n":"readout_g3","ty":"textTOP","f":"TOP","x":700,"y":-1375,"w":130,"h":90,"e":[["text","chr(10) * 2 + ('B3' if op('gate_state')[2, 0] == '1' else '')"],["fontcolorr","parent().par.Band3colr"],["fontcolorg","parent().par.Band3colg"],["fontcolorb","parent().par.Band3colb"]]},{"n":"level_clamp","ty":"limitCHOP","f":"CHOP","x":1050,"y":-450,"w":130,"h":90,"i":["level_lag"],"e":[["autoexportroot","parent()"]]},{"n":"readout_all","ty":"compositeTOP","f":"TOP","x":875,"y":-1125,"w":130,"h":90,"i":["readout_g1","readout_g2","readout_g3","readout"]},{"n":"bands_callbacks","ty":"textDAT","f":"DAT","x":700,"y":100,"w":130,"h":90},{"n":"shape_callbacks","ty":"textDAT","f":"DAT","x":1400,"y":100,"w":130,"h":90},{"n":"gate_det_callbacks","ty":"textDAT","f":"DAT","x":1225,"y":-1450,"w":130,"h":90},{"n":"band_audio_callbacks","ty":"textDAT","f":"DAT","x":1400,"y":-1450,"w":130,"h":90}],"notes":{"Source":"Auto (la entrada si trae canales; si no, el dispositivo) / Input (in1) / Device","Device":"Menú = el del Audio Device In (dispositivos de la máquina). Solo se abre si se usa","Ingain":"Antes de la FFT","Activeband":"Qué banda fija el arrastre en el panel","B1lo":"40 / 58,36","B1hi":"40 / 58,36","B2lo":"299,5 / 627,4","B2hi":"299,5 / 627,4","B3lo":"5038,6 / 6707,2","B3hi":"5038,6 / 6707,2","Slope":"12 / 24 / 48: Butterworth de orden 2 / 4 / 8 a cada lado (paso alto en Band k Low, paso bajo en Band k High)","Audiogain1":"Slider −24…+24 (límites −60 / +40)","Gatethresh1":"En la escala de la banda: energía × Gain de Output, antes del suavizado (como el Kick). Abre al llegar y cierra al bajar del 90 %","Gateattack1":"Lo que tarda en abrir","Gaterelease1":"Lo que tarda en cerrar","Audiogain2":"Slider −24…+24 (límites −60 / +40)","Gatethresh2":"En la escala de la banda: energía × Gain de Output, antes del suavizado (como el Kick). Abre al llegar y cierra al bajar del 90 %","Gateattack2":"Lo que tarda en abrir","Gaterelease2":"Lo que tarda en cerrar","Audiogain3":"Slider −24…+24 (límites −60 / +40)","Gatethresh3":"En la escala de la banda: energía × Gain de Output, antes del suavizado (como el Kick). Abre al llegar y cierra al bajar del 90 %","Gateattack3":"Lo que tarda en abrir","Gaterelease3":"Lo que tarda en cerrar","Kickband":"Banda que dispara","Kickthreshold":"Sobre la energía × gain, sin Attack/Release","Kicklength":"El pulso vale 1 en el golpe y cae a 0 en ese tiempo","Gamma":"0,2–3","Bars":"Duración exacta en frames: loops limpios","Gap":"Grosor de las líneas entre celdas","Version":"Versión del módulo","Module":"Nombre original del módulo","Docs":"Solo lectura","Author":"Firma","License":"Puedes usarlo, cambiarlo y compartirlo citando a l1vmet3s.av","Attribution":"Texto para citar","Licenseurl":"La licencia entera"},"types":{"analyzeCHOP":["Resumeix molts valors en un: mitjana, màxim, potència.","Resume muchos valores en uno: media, máximo, potencia.","Sums up many values into one: average, maximum, power."],"audiodeviceinCHOP":["L'entrada de la targeta de so.","La entrada de la tarjeta de sonido.","The sound card's input."],"audiospectrumCHOP":["Separa el so en freqüències.","Separa el sonido en frecuencias.","Splits the sound into frequencies."],"choptoTOP":["Converteix canals en una textura perquè un shader els llegeixi.","Convierte canales en una textura para que un shader los lea.","Turns channels into a texture so a shader can read them."],"compositeTOP":["Barreja dues imatges amb un mode (Over, Add, Multiply…).","Mezcla dos imágenes con un modo (Over, Add, Multiply…).","Blends two images with a mode (Over, Add, Multiply…)."],"containerCOMP":["Un tros d'interfície.","Un trozo de interfaz.","A piece of interface."],"glslTOP":["Un shader: un petit programa que s'executa per a cada píxel a la GPU.","Un shader: un pequeño programa que se ejecuta para cada píxel en la GPU.","A shader: a small program run for every pixel on the GPU."],"inCHOP":["Entrada de números del mòdul.","Entrada de números del módulo.","The module's number input."],"infoDAT":["Informa d'un altre operador: aquí, els errors de compilació del shader.","Informa de otro operador: aquí, los errores de compilación del shader.","Reports on another operator: here, the shader's compile errors."],"lagCHOP":["Suavitza un senyal: atac i caiguda.","Suaviza una señal: ataque y caída.","Smooths a signal: attack and release."],"limitCHOP":["Limita o arrodoneix un valor.","Limita o redondea un valor.","Clamps or rounds a value."],"mathCHOP":["Opera amb canals: multiplica, suma, canvia de rang.","Opera con canales: multiplica, suma, cambia de rango.","Operates on channels: multiplies, adds, remaps."],"mergeCHOP":["Ajunta canals de diversos CHOP.","Junta canales de varios CHOP.","Joins channels from several CHOPs."],"nullCHOP":["No fa res: és el punt net d'on llegeixen els altres.","No hace nada: es el punto limpio de donde leen los demás.","Does nothing: it's the clean point others read from."],"outCHOP":["Sortida de números del mòdul.","Salida de números del módulo.","The module's number output."],"overTOP":["Posa una imatge damunt d'una altra.","Pone una imagen encima de otra.","Places one image over another."],"panelexecuteDAT":["Executa Python quan es toca una interfície.","Ejecuta Python cuando se toca una interfaz.","Runs Python when an interface is touched."],"renameCHOP":["Canvia el nom dels canals.","Cambia el nombre de los canales.","Renames channels."],"scriptCHOP":["Canals calculats amb Python i numpy.","Canales calculados con Python y numpy.","Channels computed with Python and numpy."],"selectCHOP":["Tria canals d'un altre CHOP.","Elige canales de otro CHOP.","Picks channels from another CHOP."],"switchCHOP":["Tria una de les entrades.","Elige una de las entradas.","Picks one of its inputs."],"tableDAT":["Una taula de files i columnes.","Una tabla de filas y columnas.","A table of rows and columns."],"textDAT":["Text: codi Python, un shader o una nota.","Texto: código Python, un shader o una nota.","Text: Python code, a shader or a note."],"textTOP":["Dibuixa text com a imatge.","Dibuja texto como imagen.","Draws text as an image."],"triggerCHOP":["Converteix un cop en una envolupant que cau.","Convierte un golpe en una envolvente que cae.","Turns a hit into a falling envelope."]}}</script>
+</main>
+<div class="wrap"><footer><span>l1vmet3s.av · <a href="https://github.com/l1vmet3s/touchdesigner">GitHub</a></span><span class="cc"><b>CC BY 4.0</b> <span data-l="ca" lang="ca"><a href="https://creativecommons.org/licenses/by/4.0/deed.ca">Creative Commons Reconeixement 4.0</a></span><span data-l="es" lang="es"><a href="https://creativecommons.org/licenses/by/4.0/deed.es">Creative Commons Reconocimiento 4.0</a></span><span data-l="en" lang="en"><a href="https://creativecommons.org/licenses/by/4.0/deed.en">Creative Commons Attribution 4.0</a></span></span></footer></div>
+<script src="docs.js"></script>
+</body>
+</html>

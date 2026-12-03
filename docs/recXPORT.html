@@ -1,0 +1,551 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>recXPORT · l1vmet3s.av</title>
+<meta name="description" content="Records the show to video with its audio without slowing the set down, in exact bars that loop cleanly.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Redaction+35:ital,wght@0,400;0,700;1,400&family=Datatype:wdth,wght@50..100,100..900&display=swap">
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+<div class="top"><div class="wrap"><a class="brand" href="index.html">l1vmet3s<span>.av</span></a><nav><a href="index.html" aria-current="page"><span data-l="ca" lang="ca">Mòduls</span><span data-l="es" lang="es">Módulos</span><span data-l="en" lang="en">Modules</span></a><a href="news.html"><span data-l="ca" lang="ca">Novetats</span><span data-l="es" lang="es">Novedades</span><span data-l="en" lang="en">News</span></a><a href="start.html"><span data-l="ca" lang="ca">Començar</span><span data-l="es" lang="es">Empezar</span><span data-l="en" lang="en">Start</span></a><a href="concepts.html"><span data-l="ca" lang="ca">Idees</span><span data-l="es" lang="es">Ideas</span><span data-l="en" lang="en">Ideas</span></a><a href="method.html"><span data-l="ca" lang="ca">Taller</span><span data-l="es" lang="es">Taller</span><span data-l="en" lang="en">Workshop</span></a></nav>
+<div class="langs" role="group" aria-label="Idioma"><button data-lang="ca">CA</button><button data-lang="es">ES</button><button data-lang="en">EN</button></div></div></div>
+<main>
+<div class="r-out"><header class="wrap mh"><div class="crumb"><a href="index.html"><span data-l="ca" lang="ca">Mòduls</span><span data-l="es" lang="es">Módulos</span><span data-l="en" lang="en">Modules</span></a><span>/</span><a href="index.html?fam=XPORT#moduls">XPORT</a></div>
+<h1>rec<i>XPORT</i></h1><p class="lead"><span data-l="ca" lang="ca">Grava el show en vídeo amb el seu àudio sense frenar el directe, en compassos exactes que fan loop net.</span><span data-l="es" lang="es">Graba el show en vídeo con su audio sin frenar el directo, en compases exactos que hacen loop limpio.</span><span data-l="en" lang="en">Records the show to video with its audio without slowing the set down, in exact bars that loop cleanly.</span></p>
+<div class="facts"><span>v<b>1.0.0</b></span><span><b>38</b> <span data-l="ca" lang="ca">controls</span><span data-l="es" lang="es">controles</span><span data-l="en" lang="en">controls</span></span><span><b>28</b> <span data-l="ca" lang="ca">operadors</span><span data-l="es" lang="es">operadores</span><span data-l="en" lang="en">operators</span></span><span><b>490</b> <span data-l="ca" lang="ca">línies de codi</span><span data-l="es" lang="es">líneas de código</span><span data-l="en" lang="en">lines of code</span></span><span><b>16</b> KB</span></div><div class="getbar"><a class="btn primary" href="../tox/XPORT/recXPORT.tox" download><span data-l="ca" lang="ca">Baixa</span><span data-l="es" lang="es">Descargar</span><span data-l="en" lang="en">Download</span> recXPORT.tox</a></div></header>
+<div class="wrap mbody"><aside class="rail"><ol><li><a href="#look"><span data-l="ca" lang="ca">Mirar</span><span data-l="es" lang="es">Mirar</span><span data-l="en" lang="en">Look</span></a></li><li><a href="#use"><span data-l="ca" lang="ca">Usar</span><span data-l="es" lang="es">Usar</span><span data-l="en" lang="en">Use</span></a></li><li><a href="#pars"><span data-l="ca" lang="ca">Paràmetres</span><span data-l="es" lang="es">Parámetros</span><span data-l="en" lang="en">Parameters</span></a></li><li><a href="#understand"><span data-l="ca" lang="ca">Entendre</span><span data-l="es" lang="es">Entender</span><span data-l="en" lang="en">Understand</span></a></li><li><a href="#inside"><span data-l="ca" lang="ca">Per dins</span><span data-l="es" lang="es">Por dentro</span><span data-l="en" lang="en">Inside</span></a></li><li><a href="#workshop"><span data-l="ca" lang="ca">Taller</span><span data-l="es" lang="es">Taller</span><span data-l="en" lang="en">Workshop</span></a></li></ol></aside><div>
+<section id="look" aria-label="Look">
+<div class="mimg tile"><img src="img/recXPORT.webp" width="640" height="360" alt="recXPORT"></div>
+<div class="ports"><ul><li><b>in1</b><span class="fm">TOP</span><em>image</em></li><li><b>in2</b><span class="fm">CHOP</span><em>audio</em></li></ul><div class="bx">recXPORT</div><ul class="o"><li><b>out1</b><span class="fm">TOP</span><em>image (thru)</em></li><li><b>out2</b><span class="fm">CHOP</span><em>state</em></li></ul></div></section>
+<section id="use"><div class="sec-head"><h2><span data-l="ca" lang="ca">Usar</span><span data-l="es" lang="es">Usar</span><span data-l="en" lang="en">Use</span></h2></div><div class="stackv">
+<div class="try"><b><span data-l="ca" lang="ca">Prova això</span><span data-l="es" lang="es">Prueba esto</span><span data-l="en" lang="en">Try this</span></b><p><span data-l="ca" lang="ca">Grava 4 compassos amb <code>Start</code> en Next Bar i posa el fitxer en bucle: no es nota la costura.</span><span data-l="es" lang="es">Graba 4 compases con <code>Start</code> en Next Bar y pon el archivo en bucle: no se nota la costura.</span><span data-l="en" lang="en">Record 4 bars with <code>Start</code> on Next Bar and loop the file: you won&#x27;t notice the seam.</span></p></div>
+<p class="esn"><span data-l="ca" lang="ca">Aquesta part és en castellà.</span><span data-l="es" lang="es"></span><span data-l="en" lang="en">This part is in Spanish.</span></p>
+<div class="md" lang="es"><ol><li>Arrastrar <code>tox/XPORT/recXPORT.tox</code>; la imagen a <code>in1</code> (o en mitad de la cadena: <code>out1</code> la deja pasar) y, para grabar audio, audio en bruto a <code>in2</code> (p. ej. el Audio Thru de audioCTRL).</li><li>Record: Start (Next Bar), Length (Bars 1–32 / Seconds / Free). Record a un pad: arma, cancela o para.</li><li>File: Title y Naming (fecha y hora / número); la carpeta vacía = Documentos/recXPORT; Open Folder.</li><li>Format: ProRes 422 Proxy. Si se quiere el clip en mediaGEN / clipjumpGEN sin tirones al reproducir, pasarlo a HAP después con <code>tools/convert_to_hap</code>. HAP directo solo en tomas cortas o con Size Half.</li><li>Status: State, progreso, Slow Frames, Data Rate medido (HEAVY = cambiar a Proxy o Half), disco libre, último archivo. LEDs: <code>out2</code> (armed, recording, saved).</li></ol></div>
+<h3><span data-l="ca" lang="ca">Va bé amb</span><span data-l="es" lang="es">Va bien con</span><span data-l="en" lang="en">Goes well with</span></h3><div class="mate"><a class="r-src" href="mediaGEN.html">mediaGEN</a><a class="r-src" href="clipjumpGEN.html">clipjumpGEN</a><a class="r-fx" href="printFX.html">printFX</a><a class="r-ctrl" href="audioCTRL.html">audioCTRL</a><a class="r-out" href="stillXPORT.html">stillXPORT</a></div>
+</div></section>
+<section id="pars"><div class="sec-head"><h2><span data-l="ca" lang="ca">Paràmetres</span><span data-l="es" lang="es">Parámetros</span><span data-l="en" lang="en">Parameters</span></h2></div><p class="hint" style="margin-bottom:16px"><span data-l="ca" lang="ca">El panell real del mòdul amb els seus valors per defecte. Prem una fila per saber què fa; les notes són en castellà.</span><span data-l="es" lang="es">El panel real del módulo con sus valores por defecto. Pulsa una fila para saber qué hace.</span><span data-l="en" lang="en">The module's real panel with its default values. Press a row to see what it does; notes are in Spanish.</span></p><div class="pp" id="panel"></div></section>
+<section id="understand"><div class="sec-head"><h2><span data-l="ca" lang="ca">Entendre</span><span data-l="es" lang="es">Entender</span><span data-l="en" lang="en">Understand</span></h2></div><div class="stackv"><p class="big"><span data-l="ca" lang="ca">S&#x27;arma i espera el primer temps del compàs per començar a l&#x27;inici d&#x27;un frame. El límit és el pes de les dades al disc, i per això el mesura i avisa.</span><span data-l="es" lang="es">Se arma y espera al primer tiempo del compás para empezar al inicio de un frame. El límite es el peso de los datos en el disco, y por eso lo mide y avisa.</span><span data-l="en" lang="en">It arms and waits for the first beat of the bar to start at the top of a frame. The limit is how much data hits the disk, so it measures it and warns you.</span></p>
+<p class="esn"><span data-l="ca" lang="ca">Aquesta part és en castellà.</span><span data-l="es" lang="es"></span><span data-l="en" lang="en">This part is in Spanish.</span></p><div class="cards" lang="es"><div class="card"><h3>Con más detalle</h3><p>Graba en ProRes 422 Proxy, que pesa poco aunque la imagen tenga mucho grano: por encima de ~10 MB/s el grabador de TouchDesigner da tirones en tomas largas, así que mide cuánto pesa cada toma y avisa si se pasa. Grabando cuesta menos de 0,3 ms por frame; quieto, nada. Con frames lentos el archivo los repite, así que vídeo y audio duran lo justo.</p></div><div class="card"><h3>La idea</h3><p>Guardar momentos del show para reutilizarlos (clips para mediaGEN o clipjumpGEN, redes, archivo) con un solo pad de la Maschine.</p></div></div>
+<h3><span data-l="ca" lang="ca">Les idees que hi ha a sota</span><span data-l="es" lang="es">Las ideas que hay debajo</span><span data-l="en" lang="en">The ideas underneath</span></h3><div class="mate"><a href="concepts.html#rellotge"><span data-l="ca" lang="ca">Un sol rellotge</span><span data-l="es" lang="es">Un solo reloj</span><span data-l="en" lang="en">One clock</span></a></div>
+</div></section>
+<section id="inside"><div class="sec-head"><h2><span data-l="ca" lang="ca">Per dins</span><span data-l="es" lang="es">Por dentro</span><span data-l="en" lang="en">Inside</span></h2></div><div class="netbar" id="netbar"></div><div class="inside"><div class="net" id="net"></div><aside class="info" id="netinfo" aria-live="polite"></aside></div>
+<div style="margin-top:24px"><p class="esn"><span data-l="ca" lang="ca">Aquesta part és en castellà.</span><span data-l="es" lang="es"></span><span data-l="en" lang="en">This part is in Spanish.</span></p>
+<details class="fold "><summary>El recorrido de la señal <small>esquema en texto</small></summary><div class="in md"><pre class="code">in1 → out1 (paso directo: se puede poner en mitad de una cadena sin coste)
+in1 → rec_size (Resolution: Input / Half / Custom) → null_rec → mfo (Movie File Out: el archivo .mov)
+in2 → aud_sel (Channels) → null_aud → audio del mfo (solo con Record Audio y si hay audio)
+                                     → aud_rms → null_audlevel → medidor del tile
+tempo: beat_rate → beat_speed / beat_lib (libclock) → beat_src → null_beats
+tick_exec (Execute, onFrameStart) → util.tick: en reposo sale al momento; armado / grabando decide el frame de
+   inicio y de fin, mide los MB/s y escribe el estado
+rec_exec (Parameter Execute) → Record / Stop / Open Folder
+state (Constant: armed, recording, progress, takes, saved, arming) → null_state → out2
+tile_label (texto) → tile_text · in1 → tile_src → tile_glsl (+ null_state, beats, nivel) → null_tile (visor)</pre></div></details>
+<details class="fold "><summary>Operador a operador <small>configuración clave</small></summary><div class="in md"><div class="table-wrap"><table><thead><tr><th>Operador</th><th>Configuración clave</th></tr></thead><tbody><tr><td><code>mfo</code></td><td>Movie File Out, <code>type = movie</code>, contenedor <code>mov</code>, <code>fps = project.cookRate</code>, <code>stallforopen</code> On (ver §6); <code>videocodec</code> / <code>videocodectype</code>, <code>file</code>, <code>audiochop</code> y <code>audiocodec</code> los pone <code>util</code> al empezar cada toma; <code>record</code> lo activa / desactiva <code>tick</code> al inicio de un frame</td></tr><tr><td><code>rec_size</code></td><td>Resolution TOP, custom por expresión (<code>util.rec_size</code>: entrada / mitad / custom). La rama de grabación no cocina en reposo (0 cooks en 60 frames)</td></tr><tr><td><code>tick_exec</code></td><td>Execute DAT, Frame Start → <code>util.tick</code>. En reposo: 0,45 µs</td></tr><tr><td><code>beat_*</code></td><td>Reloj común (libclock) para Start al golpe y la duración en compases</td></tr><tr><td><code>null_aud</code></td><td>Audio en bruto (CHOP a frecuencia de audio); <code>util.audio_ok</code> exige ≥ 8 kHz y canales</td></tr><tr><td><code>state</code></td><td>Constant CHOP; <code>saved</code> = 1 durante 3 s tras guardar (un token por toma)</td></tr><tr><td><code>tile_glsl</code></td><td>GLSL: miniatura + marco / punto / barra / medidor según el estado; <code>uS</code> / <code>uA</code> / <code>uM</code> desde <code>null_state</code>, <code>null_beats</code> y <code>null_audlevel</code>. Solo cocina cuando se ve</td></tr><tr><td><code>tile_text</code></td><td>Text TOP con <code>dat = tile_label</code>, <code>text = &#x27;&#x27;</code>: la tabla se reescribe solo si cambia el texto (#253)</td></tr></tbody></table></div></div></details>
+</div>
+</section>
+<section id="workshop"><div class="sec-head"><h2><span data-l="ca" lang="ca">Taller</span><span data-l="es" lang="es">Taller</span><span data-l="en" lang="en">Workshop</span></h2></div><div class="stackv">
+<h3><span data-l="ca" lang="ca">El codi</span><span data-l="es" lang="es">El código</span><span data-l="en" lang="en">The code</span></h3><div><details class="fold src" id="src-util"><summary><code>util</code> <small>python · 385 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python"># util de recXPORT: reloj, nombre único y máquina de estados (idle → armed → recording → idle).
+# tick() corre en cada frame desde tick_exec pero en reposo sale al momento. El frame de inicio es el primero en
+# el que el reloj pasa el golpe elegido; el de fin, cuando han pasado los frames de la duración (tiempo real: con
+# frames lentos el Movie File Out repite el anterior: el archivo dura lo justo y el audio sigue en sincronía;
+# se cuentan en Dropped).
+import datetime
+import time
+import math
+import os
+import re
+import shutil
+
+STATE = {}
+CODEC = {&#x27;hap&#x27;: (&#x27;hap&#x27;, &#x27;hap&#x27;), &#x27;hapq&#x27;: (&#x27;hap&#x27;, &#x27;hapq&#x27;), &#x27;hapr&#x27;: (&#x27;hap&#x27;, &#x27;hapr&#x27;), &#x27;prores422&#x27;: (&#x27;prores&#x27;, &#x27;prores422&#x27;),
+		 &#x27;prores422proxy&#x27;: (&#x27;prores&#x27;, &#x27;prores422proxy&#x27;), &#x27;prores4444&#x27;: (&#x27;prores&#x27;, &#x27;prores4444&#x27;), &#x27;notchlc&#x27;: (&#x27;notchlc&#x27;, &#x27;&#x27;),
+		 &#x27;mjpa&#x27;: (&#x27;mjpa&#x27;, &#x27;&#x27;), &#x27;h264&#x27;: (&#x27;h264&#x27;, &#x27;&#x27;)}
+# Bytes por píxel y frame con una imagen con mucho grano (el peor caso real: printFX), medidos a 1280 × 720 a 60 fps;
+# HAP Q / R, 4444 y NotchLC estimados. Con imágenes limpias Motion JPEG pesa mucho menos (~4 MB/s).
+BPP = {&#x27;mjpa&#x27;: 0.7, &#x27;prores422proxy&#x27;: 0.105, &#x27;hap&#x27;: 0.48, &#x27;hapq&#x27;: 0.96, &#x27;hapr&#x27;: 0.96, &#x27;prores422&#x27;: 0.45,
+	   &#x27;prores4444&#x27;: 0.9, &#x27;notchlc&#x27;: 1.25, &#x27;h264&#x27;: 0.03}
+SAFE_MBS = 10.0                                    # por encima, tirones medidos en tomas largas
+
+
+def data_rate(comp):
+	w, h = rec_size(comp)
+	return w * h * project.cookRate * BPP.get(comp.par.Codec.eval(), 0.5) / 1e6
+
+
+def data_rate_text(comp):
+	if not comp.inputConnectors[0].connections:
+		return &#x27;no image on in1&#x27;
+	r = data_rate(comp)
+	return &#x27;up to ≈ %.0f MB/s%s&#x27; % (r, &#x27;  ·  heavy: long takes may stutter&#x27; if r &gt; SAFE_MBS else &#x27;&#x27;)
+
+
+def measure_rate(comp, st):
+	&quot;&quot;&quot;Durante la toma, cada 2 s: cuánto crece el archivo (MB/s). Por encima de SAFE_MBS, aviso HEAVY.&quot;&quot;&quot;
+	try:
+		sz = os.path.getsize(st[&#x27;file&#x27;])
+	except Exception:
+		return
+	now = time.perf_counter()
+	if st.get(&#x27;rt&#x27;) is not None and now &gt; st[&#x27;rt&#x27;]:
+		mbs = (sz - st[&#x27;rsz&#x27;]) / 1e6 / (now - st[&#x27;rt&#x27;])
+		st[&#x27;mbs&#x27;] = mbs
+		set_ro(comp, &#x27;Measuredrate&#x27;, &#x27;%.1f MB/s%s&#x27; % (mbs, &#x27;  ·  HEAVY: may stutter (try ProRes Proxy or Size Half)&#x27; if mbs &gt; SAFE_MBS else &#x27;&#x27;))
+	st[&#x27;rt&#x27;], st[&#x27;rsz&#x27;] = now, sz
+
+
+def st_of(comp):
+	return STATE.setdefault(comp.path, {&#x27;mode&#x27;: &#x27;idle&#x27;, &#x27;target&#x27;: 0.0, &#x27;f0&#x27;: 0, &#x27;ticks&#x27;: 0, &#x27;nframes&#x27;: 0,
+										&#x27;stopbeat&#x27;: None, &#x27;b0&#x27;: 0.0, &#x27;file&#x27;: &#x27;&#x27;, &#x27;last_ui&#x27;: None, &#x27;disk_t&#x27;: -1e9})
+
+
+def rate(comp):
+	&quot;&quot;&quot;Beats por segundo (lo integra beat_speed).&quot;&quot;&quot;
+	p = comp.par
+	mode = p.Sync.eval()
+	if mode == &#x27;manual&#x27;:
+		return max(p.Bpm.eval(), 1.0) / 60.0
+	if mode == &#x27;free&#x27;:
+		return 1.0
+	t = op(&#x27;/local/time&#x27;)
+	try:
+		return float(t.par.tempo.eval()) / 60.0 if t is not None else float(comp.time.tempo) / 60.0
+	except Exception:
+		return 2.0
+
+
+def beats(comp):
+	n = comp.op(&#x27;null_beats&#x27;)
+	return float(n[0].eval()) if n is not None and n.numChans else 0.0
+
+
+def bpb(comp):
+	return max(1, int(comp.par.Beatsperbar.eval()))
+
+
+def rec_dir(comp):
+	d = comp.par.Folder.eval().strip()
+	return d if d else os.path.join(os.path.expanduser(&#x27;~&#x27;), &#x27;Documents&#x27;, &#x27;recXPORT&#x27;)
+
+
+def clean(s):
+	s = &#x27;&#x27;.join(ch if (ch.isalnum() or ch in &#x27; -_&#x27;) else &#x27;_&#x27; for ch in s).strip().replace(&#x27; &#x27;, &#x27;_&#x27;)
+	return s or &#x27;rec&#x27;
+
+
+def length_tag(comp):
+	L = comp.par.Length.eval()
+	bpm = rate(comp) * 60.0
+	if L == &#x27;bars&#x27;:
+		n = int(comp.par.Bars.eval())
+		return &#x27;%dbar%s_%gbpm&#x27; % (n, &#x27;&#x27; if n == 1 else &#x27;s&#x27;, round(bpm, 1))
+	if L == &#x27;seconds&#x27;:
+		return &#x27;%gs_%gbpm&#x27; % (round(comp.par.Seconds.eval(), 2), round(bpm, 1))
+	return &#x27;%gbpm&#x27; % round(bpm, 1)
+
+
+def new_file(comp):
+	&quot;&quot;&quot;Ruta única: Title_fecha_hora o Title_NNN (siguiente número libre de ese título); nunca sobrescribe.&quot;&quot;&quot;
+	d = rec_dir(comp)
+	os.makedirs(d, exist_ok=True)
+	title = clean(comp.par.Title.eval())
+	info = (&#x27;_&#x27; + length_tag(comp)) if comp.par.Addinfo.eval() else &#x27;&#x27;
+	if comp.par.Naming.eval() == &#x27;number&#x27;:
+		pat = re.compile(r&#x27;^&#x27; + re.escape(title) + r&#x27;_(\d+)(_|\.)&#x27;, re.IGNORECASE)
+		used = [int(m.group(1)) for f in os.listdir(d) for m in [pat.match(f)] if m]
+		base = &#x27;%s_%03d%s&#x27; % (title, (max(used) + 1) if used else 1, info)
+	else:
+		base = &#x27;%s_%s%s&#x27; % (title, datetime.datetime.now().strftime(&#x27;%Y-%m-%d_%H%M%S&#x27;), info)
+	path = os.path.join(d, base + &#x27;.mov&#x27;)
+	k = 2
+	while os.path.exists(path):
+		path = os.path.join(d, &#x27;%s_%d.mov&#x27; % (base, k))
+		k += 1
+	return path
+
+
+def disk_free(comp):
+	try:
+		d = rec_dir(comp)
+		while d and not os.path.isdir(d):
+			d = os.path.dirname(d)
+		return shutil.disk_usage(d).free / 1e9
+	except Exception:
+		return -1.0
+
+
+def set_ro(comp, name, v):
+	p = getattr(comp.par, name)
+	if p.eval() != v:
+		p.readOnly = False
+		p.val = v
+		p.readOnly = True
+
+
+def write_state(comp, armed, rec, prog, arming=0.0):
+	&quot;&quot;&quot;out2 y el tile: armed, recording, progress, takes, (saved lo pone finish), arming (0–1 hasta el arranque).&quot;&quot;&quot;
+	s = comp.op(&#x27;state&#x27;)
+	for i, v in ((0, armed), (1, rec), (2, prog), (3, comp.par.Takes.eval()), (5, arming)):
+		q = getattr(s.par, &#x27;const%dvalue&#x27; % i)
+		if q.eval() != v:
+			q.val = v
+
+
+def label(comp, s):
+	&quot;&quot;&quot;Texto del tile (tabla tile_label): se reescribe solo si cambia, así su Text TOP no cocina cada frame.&quot;&quot;&quot;
+	d = comp.op(&#x27;tile_label&#x27;)
+	if d is not None and d[0, 0].val != s:
+		d[0, 0] = s
+
+
+def saved_off(comp, token):
+	&quot;&quot;&quot;A los 3 s de guardar: fuera el verde (si no ha empezado otra toma).&quot;&quot;&quot;
+	st = st_of(comp)
+	if st.get(&#x27;token&#x27;) == token and st[&#x27;mode&#x27;] == &#x27;idle&#x27;:
+		comp.op(&#x27;state&#x27;).par.const4value = 0
+		label(comp, &#x27;READY&#x27;)
+
+
+def audio_setup(comp, m):
+	&quot;&quot;&quot;Audio de la toma (build3 la redefine). Sin build3: sin audio.&quot;&quot;&quot;
+	m.par.audiochop = &#x27;&#x27;
+
+
+def setup_mfo(comp):
+	m = comp.op(&#x27;mfo&#x27;)
+	codec, typ = CODEC.get(comp.par.Codec.eval(), (&#x27;hap&#x27;, &#x27;hap&#x27;))
+	m.par.videocodec = codec
+	if typ and typ in m.par.videocodectype.menuNames:
+		m.par.videocodectype = typ
+	m.par.fps = project.cookRate
+	return m
+
+
+def arm(comp):
+	&quot;&quot;&quot;Record: arma (o empieza ya con Start = Now).&quot;&quot;&quot;
+	st = st_of(comp)
+	start = comp.par.Start.eval()
+	b = beats(comp)
+	unit = {&#x27;now&#x27;: 0, &#x27;beat&#x27;: 1, &#x27;bar&#x27;: bpb(comp), &#x27;phrase&#x27;: 4 * bpb(comp)}[start]
+	gb = disk_free(comp)
+	set_ro(comp, &#x27;Diskfree&#x27;, (&#x27;%.1f GB&#x27; % gb) if gb &gt;= 0 else &#x27;?&#x27;)
+	if gb &gt;= 0 and gb &lt; 2.0:
+		set_ro(comp, &#x27;State&#x27;, &#x27;Low disk space (%.1f GB): not recording&#x27; % gb)
+		label(comp, &#x27;LOW DISK SPACE&#x27;)
+		return
+	st[&#x27;mode&#x27;] = &#x27;armed&#x27;
+	st[&#x27;barm&#x27;] = b
+	st[&#x27;token&#x27;] = st.get(&#x27;token&#x27;, 0) + 1
+	comp.op(&#x27;state&#x27;).par.const4value = 0
+	label(comp, &#x27;ARMED&#x27;)
+	# Now: empieza en el inicio del frame siguiente (como los demás: así la duración en frames es exacta)
+	st[&#x27;target&#x27;] = -1e12 if unit == 0 else (math.floor(b / unit + 1e-6) + 1) * unit
+
+
+def begin(comp, b):
+	st = st_of(comp)
+	m = setup_mfo(comp)
+	try:
+		path = new_file(comp)
+	except Exception as e:
+		st[&#x27;mode&#x27;] = &#x27;idle&#x27;
+		set_ro(comp, &#x27;State&#x27;, &#x27;Folder error: %s&#x27; % e)
+		label(comp, &#x27;FOLDER ERROR&#x27;)
+		write_state(comp, 0, 0, 0)
+		return
+	m.par.file = path
+	audio_setup(comp, m)
+	m.par.record = True
+	L = comp.par.Length.eval()
+	fps = project.cookRate
+	if L == &#x27;bars&#x27;:
+		st[&#x27;nframes&#x27;] = int(round(int(comp.par.Bars.eval()) * bpb(comp) / max(rate(comp), 1e-6) * fps))
+	elif L == &#x27;seconds&#x27;:
+		st[&#x27;nframes&#x27;] = int(round(comp.par.Seconds.eval() * fps))
+	else:
+		st[&#x27;nframes&#x27;] = 0
+	st.update({&#x27;mode&#x27;: &#x27;recording&#x27;, &#x27;f0&#x27;: absTime.frame, &#x27;ticks&#x27;: 0, &#x27;stopbeat&#x27;: None, &#x27;b0&#x27;: b, &#x27;file&#x27;: path,
+			   &#x27;rt&#x27;: None, &#x27;rsz&#x27;: 0, &#x27;mbs&#x27;: 0.0})
+	set_ro(comp, &#x27;Measuredrate&#x27;, &#x27;…&#x27;)
+	set_ro(comp, &#x27;Dropped&#x27;, 0)
+	set_ro(comp, &#x27;Lastfile&#x27;, path)
+
+
+def finish(comp):
+	st = st_of(comp)
+	comp.op(&#x27;mfo&#x27;).par.record = False
+	st[&#x27;mode&#x27;] = &#x27;idle&#x27;
+	set_ro(comp, &#x27;Takes&#x27;, comp.par.Takes.eval() + 1)
+	n = absTime.frame - st[&#x27;f0&#x27;]                    # frames del archivo (el Movie File Out rellena los lentos)
+	set_ro(comp, &#x27;State&#x27;, &#x27;Saved %s (%d frames, %.2f s)&#x27; % (os.path.basename(st[&#x27;file&#x27;]), n, n / project.cookRate))
+	set_ro(comp, &#x27;Progress&#x27;, 0.0)
+	write_state(comp, 0, 0, 0)
+	comp.op(&#x27;state&#x27;).par.const4value = 1
+	label(comp, &#x27;SAVED  &#x27; + os.path.basename(st[&#x27;file&#x27;]))
+	run(&quot;args[0].op(&#x27;util&#x27;).module.saved_off(args[0], args[1])&quot;, comp, st[&#x27;token&#x27;], delayFrames=int(project.cookRate * 3))
+
+
+def cancel(comp):
+	st = st_of(comp)
+	st[&#x27;mode&#x27;] = &#x27;idle&#x27;
+	set_ro(comp, &#x27;State&#x27;, &#x27;Cancelled&#x27;)
+	label(comp, &#x27;READY&#x27;)
+	write_state(comp, 0, 0, 0)
+
+
+def stop(comp):
+	&quot;&quot;&quot;Stop: armado → cancela; grabando → para ya, o (Free + Stop at Bar End) al final del compás.&quot;&quot;&quot;
+	st = st_of(comp)
+	if st[&#x27;mode&#x27;] == &#x27;armed&#x27;:
+		cancel(comp)
+	elif st[&#x27;mode&#x27;] == &#x27;recording&#x27;:
+		if comp.par.Length.eval() == &#x27;free&#x27; and comp.par.Stopatbar.eval():
+			u = bpb(comp)
+			b = beats(comp)
+			st[&#x27;stopbeat&#x27;] = (math.floor(b / u + 1e-6) + 1) * u
+		else:
+			finish(comp)
+
+
+def record_pulse(comp):
+	&quot;&quot;&quot;Record en un solo pad: reposo → arma; armado → cancela; grabando → Stop.&quot;&quot;&quot;
+	mode = st_of(comp)[&#x27;mode&#x27;]
+	if mode == &#x27;idle&#x27;:
+		arm(comp)
+	else:
+		stop(comp)
+
+
+def tick(comp):
+	st = STATE.get(comp.path)
+	if st is None or st[&#x27;mode&#x27;] == &#x27;idle&#x27;:
+		return
+	if st[&#x27;mode&#x27;] == &#x27;armed&#x27;:
+		b = beats(comp)
+		if b &gt;= st[&#x27;target&#x27;] - 1e-6:
+			begin(comp, b)
+		else:
+			left = (st[&#x27;target&#x27;] - b) / max(rate(comp), 1e-6)
+			set_ro(comp, &#x27;State&#x27;, &#x27;Armed: starts in %.1f s&#x27; % left)
+			span = st[&#x27;target&#x27;] - st[&#x27;barm&#x27;]
+			write_state(comp, 1, 0, 0, round(min(1.0, max(0.0, (b - st[&#x27;barm&#x27;]) / span)), 3) if span &gt; 0 else 0.0)
+			label(comp, &#x27;ARMED  ·  %d&#x27; % int(math.ceil(st[&#x27;target&#x27;] - b - 1e-6)))
+			return
+	# grabando: este frame se escribe (record ya está activo cuando el Movie File Out cocina)
+	el = absTime.frame - st[&#x27;f0&#x27;]                  # frames de tiempo real ya escritos o perdidos antes de este
+	# Fin por frames del timeline: el Movie File Out escribe un frame por frame del timeline (los lentos los
+	# rellena repitiendo) y el audio sigue al mismo reloj; tras un parón de 0,9 s el reloj de pared daba 210
+	# frames en un archivo de 240 esperados, y el timeline, los 240 exactos.
+	if st[&#x27;nframes&#x27;] and el &gt;= st[&#x27;nframes&#x27;]:
+		finish(comp)
+		return
+	if st[&#x27;stopbeat&#x27;] is not None and beats(comp) &gt;= st[&#x27;stopbeat&#x27;] - 1e-6:
+		finish(comp)
+		return
+	st[&#x27;ticks&#x27;] += 1
+	set_ro(comp, &#x27;Dropped&#x27;, max(0, el + 1 - st[&#x27;ticks&#x27;]))
+	prog = min(1.0, (el + 1) / st[&#x27;nframes&#x27;]) if st[&#x27;nframes&#x27;] else 0.0
+	set_ro(comp, &#x27;Elapsed&#x27;, round((el + 1) / project.cookRate, 2))
+	set_ro(comp, &#x27;Progress&#x27;, round(prog, 3))
+	if comp.par.Length.eval() == &#x27;bars&#x27;:
+		bars = (el + 1) / project.cookRate * rate(comp) / bpb(comp)
+		set_ro(comp, &#x27;State&#x27;, &#x27;Recording %.1f / %s bars&#x27; % (bars, comp.par.Bars.eval()))
+		label(comp, &#x27;REC  %d / %s BARS%s&#x27; % (min(int(bars) + 1, int(comp.par.Bars.eval())), comp.par.Bars.eval(), heavy_tag(st)))
+	elif st[&#x27;nframes&#x27;]:
+		set_ro(comp, &#x27;State&#x27;, &#x27;Recording %.1f / %g s&#x27; % ((el + 1) / project.cookRate, comp.par.Seconds.eval()))
+		label(comp, &#x27;REC  %d / %g S%s&#x27; % (int((el + 1) / project.cookRate), comp.par.Seconds.eval(), heavy_tag(st)))
+	else:
+		set_ro(comp, &#x27;State&#x27;, &#x27;Recording %.1f s%s&#x27; % ((el + 1) / project.cookRate, &#x27; (stops at bar end)&#x27; if st[&#x27;stopbeat&#x27;] else &#x27;&#x27;))
+		label(comp, &#x27;REC  %d S%s%s&#x27; % (int((el + 1) / project.cookRate), &#x27;  ·  STOPPING&#x27; if st[&#x27;stopbeat&#x27;] else &#x27;&#x27;, heavy_tag(st)))
+	write_state(comp, 0, 1, prog)
+	if absTime.seconds - st[&#x27;disk_t&#x27;] &gt; 2.0:
+		st[&#x27;disk_t&#x27;] = absTime.seconds
+		measure_rate(comp, st)
+		gb = disk_free(comp)
+		set_ro(comp, &#x27;Diskfree&#x27;, (&#x27;%.1f GB&#x27; % gb) if gb &gt;= 0 else &#x27;?&#x27;)
+		if 0 &lt;= gb &lt; 0.5:
+			finish(comp)
+			set_ro(comp, &#x27;State&#x27;, &#x27;Stopped: disk almost full&#x27;)
+			label(comp, &#x27;STOPPED: DISK FULL&#x27;)
+
+
+def heavy_tag(st):
+	return &#x27;  ·  HEAVY %.0f MB/s&#x27; % st[&#x27;mbs&#x27;] if st.get(&#x27;mbs&#x27;, 0.0) &gt; SAFE_MBS else &#x27;&#x27;
+
+
+def open_folder(comp):
+	d = rec_dir(comp)
+	try:
+		os.makedirs(d, exist_ok=True)
+		os.startfile(d)
+	except Exception as e:
+		set_ro(comp, &#x27;State&#x27;, &#x27;Cannot open the folder: %s&#x27; % e)
+
+
+def rec_size(comp):
+	&quot;&quot;&quot;Resolución de la grabación (la licencia no comercial no pasa de 1280 px por lado).&quot;&quot;&quot;
+	s = comp.par.Size.eval()
+	i = comp.op(&#x27;in1&#x27;)
+	w, h = (i.width, i.height) if i is not None and i.width &gt; 1 else (1280, 720)
+	if s == &#x27;half&#x27;:
+		return max(16, w // 2), max(16, h // 2)
+	if s == &#x27;custom&#x27;:
+		return int(comp.par.Customsize1.eval()), int(comp.par.Customsize2.eval())
+	return w, h
+
+# ---- build2: tile ----
+
+def tile_res(comp):
+	i = comp.op(&#x27;in1&#x27;)
+	w, h = (i.width, i.height) if i is not None and i.width &gt; 1 else (16, 9)
+	return 640, max(120, int(round(640 * h / w)))
+
+# ---- build3: audio ----
+
+def audio_ok(comp):
+	&quot;&quot;&quot;¿Hay audio de verdad en in2? (CHOP a frecuencia de audio con canales).&quot;&quot;&quot;
+	n = comp.op(&#x27;null_aud&#x27;)
+	return n is not None and n.numChans &gt; 0 and n.rate &gt;= 8000
+
+
+def audio_on(comp):
+	return bool(comp.par.Recordaudio.eval()) and audio_ok(comp)
+
+
+def audio_info(comp):
+	i = comp.op(&#x27;in2&#x27;)
+	if i is None or not i.numChans:
+		return &#x27;No audio on in2&#x27;
+	if i.rate &lt; 8000:
+		return &#x27;in2 is not audio (%g Hz): connect raw audio&#x27; % i.rate
+	n = comp.op(&#x27;null_aud&#x27;)
+	return &#x27;%d ch · %g Hz&#x27; % (n.numChans if n is not None else i.numChans, i.rate)
+
+
+def audio_setup(comp, m):
+	&quot;&quot;&quot;Al empezar una toma: el audio de in2 al Movie File Out, si se graba audio y lo hay.&quot;&quot;&quot;
+	if audio_on(comp):
+		m.par.audiochop = &#x27;null_aud&#x27;
+		m.par.audiocodec = comp.par.Audiocodec.eval()
+	else:
+		m.par.audiochop = &#x27;&#x27;
+</pre></details><details class="fold src" id="src-rec_exec"><summary><code>rec_exec</code> <small>python · 28 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python">def onPulse(par):
+	u = op(&#x27;util&#x27;).module
+	if par.name == &#x27;Record&#x27;:
+		u.record_pulse(parent())
+	elif par.name == &#x27;Stop&#x27;:
+		u.stop(parent())
+	elif par.name == &#x27;Openfolder&#x27;:
+		u.open_folder(parent())
+	return
+
+def onValueChange(par, prev):
+	return
+
+def onValuesChanged(changes):
+	return
+
+def onExpressionChange(par, val, prev):
+	return
+
+def onExportChange(par, val, prev):
+	return
+
+def onEnableChange(par, val, prev):
+	return
+
+def onModeChange(par, val, prev):
+	return
+</pre></details><details class="fold src" id="src-tick_exec"><summary><code>tick_exec</code> <small>python · 28 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python">def onFrameStart(frame):
+	op(&#x27;util&#x27;).module.tick(parent())
+	return
+
+def onStart():
+	return
+
+def onCreate():
+	return
+
+def onExit():
+	return
+
+def onFrameEnd(frame):
+	return
+
+def onPlayStateChange(state):
+	return
+
+def onDeviceChange():
+	return
+
+def onProjectPreSave():
+	return
+
+def onProjectPostSave():
+	return
+</pre></details><details class="fold src" id="src-tile_shader"><summary><code>tile_shader</code> <small>glsl · 49 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="glsl">// recXPORT: tile. Entrada 0 = lo que entra (pequeño), 1 = el texto (banda de arriba).
+uniform vec4 uS;    // armed, recording, progress, saved
+uniform vec4 uA;    // arming (0–1 hasta el arranque), fase del beat, Free, segundos
+uniform vec4 uM;    // nivel RMS del audio, ¿se graba audio? (build3)
+out vec4 fragColor;
+#define BAND 44.0
+void main() {
+	vec2 res = uTDOutputInfo.res.zw;
+	vec2 px = vUV.st * res;
+	vec3 c = texture(sTD2DInputs[0], vUV.st).rgb;
+	bool armed = uS.x &gt; 0.5, rec = uS.y &gt; 0.5, saved = uS.w &gt; 0.5;
+	float ph = uA.y;
+	vec3 col = rec ? vec3(0.95, 0.12, 0.1) : armed ? vec3(1.0, 0.68, 0.0) : saved ? vec3(0.2, 0.85, 0.38) : vec3(0.42);
+	float blink = armed ? (ph &lt; 0.5 ? 1.0 : 0.3) : 1.0;
+	// banda oscura arriba para el texto
+	if (px.y &gt; res.y - BAND) c *= 0.3;
+	// marco
+	float bw = (rec || armed) ? 8.0 : (saved ? 6.0 : 3.0);
+	float e = min(min(px.x, res.x - px.x), min(px.y, res.y - px.y));
+	if (e &lt; bw) c = mix(c, col, blink);
+	// punto: REC late con el beat, ARMED parpadea (aro), reposo / guardado: punto quieto
+	float d = length(px - vec2(bw + 20.0, res.y - BAND * 0.5));
+	float dotA = clamp(11.0 - d, 0.0, 1.0);
+	if (armed) dotA = clamp(1.5 - abs(d - 9.0), 0.0, 1.0) * blink;
+	if (rec) dotA *= 0.55 + 0.45 * cos(6.2831853 * ph);
+	c = mix(c, col, dotA);
+	// barra de abajo: progreso (grabando) o cuenta hasta el arranque (armado)
+	if ((rec || armed) &amp;&amp; px.y &gt; bw + 2.0 &amp;&amp; px.y &lt; bw + 14.0 &amp;&amp; px.x &gt; bw + 2.0 &amp;&amp; px.x &lt; res.x - bw - 2.0) {
+		float x = (px.x - bw - 2.0) / (res.x - 2.0 * bw - 4.0);
+		float f = rec ? uS.z : uA.x;
+		bool on = x &lt; f;
+		if (rec &amp;&amp; uA.z &gt; 0.5) on = fract((px.x - uA.w * 60.0) / 24.0) &lt; 0.5;     // Free: rayas que avanzan
+		c = mix(c * 0.25, col, on ? 1.0 : 0.0);
+	}
+	// medidor de audio (arriba a la derecha): solo si la toma lleva audio
+	if (uM.y &gt; 0.5 &amp;&amp; px.y &gt; res.y - BAND * 0.5 - 5.0 &amp;&amp; px.y &lt; res.y - BAND * 0.5 + 5.0 &amp;&amp; px.x &gt; res.x - bw - 112.0 &amp;&amp; px.x &lt; res.x - bw - 12.0) {
+		float x = (px.x - (res.x - bw - 112.0)) / 100.0;
+		float lv = clamp((20.0 * log(max(uM.x, 1e-6)) / log(10.0) + 60.0) / 60.0, 0.0, 1.0);
+		vec3 mc = x &lt; 0.7 ? vec3(0.2, 0.85, 0.38) : x &lt; 0.9 ? vec3(1.0, 0.68, 0.0) : vec3(0.95, 0.12, 0.1);
+		c = x &lt; lv ? mc : vec3(0.12);
+	}
+	// texto (blanco, premultiplicado)
+	if (px.y &gt; res.y - BAND) {
+		vec4 tx = texture(sTD2DInputs[1], vec2(vUV.s, (px.y - (res.y - BAND)) / BAND));
+		c = c * (1.0 - tx.a) + tx.rgb;
+	}
+	fragColor = TDOutputSwizzle(vec4(c, 1.0));
+}
+</pre></details></div>
+<div><p class="esn"><span data-l="ca" lang="ca">Aquesta part és en castellà.</span><span data-l="es" lang="es"></span><span data-l="en" lang="en">This part is in Spanish.</span></p>
+<details class="fold "><summary>Decisiones de diseño</summary><div class="in md"><ul><li><b>Categoría nueva XPORT</b>: no es un CTRL (no saca canales para mover a otros) sino un sumidero que escribe en disco. <code>out1</code> deja pasar la imagen para ponerlo en mitad de una cadena; <code>out2</code> da el estado para los LEDs.</li><li><b>El peso de los datos manda</b>: por encima de ~10 MB/s el Movie File Out bloquea el frame a ratos en tomas largas (a partir de ~10 s). Con la escena del autor (printFX, mucho grano): Motion JPEG 39 MB/s, HAP 26,5, <b>ProRes 422 Proxy 5,8</b>. Proxy es el de por defecto; los pesados avisan en el menú; <b>Data Rate (this take, measured)</b> mide cuánto crece el archivo cada 2 s y avisa HEAVY (también en el tile). H.264 / H.265 por GPU (1–3 MB/s) pide licencia comercial.</li><li><b>Todo empieza al inicio de un frame</b> (también Start = Now): así la toma tiene exactamente N frames.</li><li><b>Fin por frames del timeline</b>: el Movie File Out escribe un frame por frame del timeline y rellena los lentos repitiendo el anterior, y el audio sigue al mismo reloj: vídeo y audio duran lo mismo aunque TD vaya a tirones.</li><li><b>Stall for Open On</b>: un frame de 26–64 ms al pulsar Record (abrir el archivo); con Off desaparece pero el archivo pierde el primer frame y los compases dejan de ser exactos.</li><li><b>Un pad basta</b>: Record arma; pulsado otra vez cancela (armado) o para (grabando). Free + Stop at Bar End termina el compás en curso.</li><li><b>Nombres únicos</b>: Title + fecha y hora, o Title + número (siguiente libre de ese título); nunca sobrescribe.</li><li><b>Sin espacio</b>: no arma con menos de 2 GB libres y para con menos de 0,5 GB.</li><li>Sin Instant Replay (el autor).</li></ul></div></details>
+<details class="fold "><summary>Lo que falló y cómo se arregló</summary><div class="in md"><div class="table-wrap"><table><thead><tr><th>Síntoma</th><th>Causa</th><th>Solución</th></tr></thead><tbody><tr><td>Start = Now grababa 91 frames en 1,5 s</td><td>Empezaba en el callback del pulso, a mitad de frame</td><td>Todo arranca en <code>onFrameStart</code> (Now = armado con objetivo inmediato)</td></tr><tr><td>&quot;No sé cuándo está grabando&quot; (el autor)</td><td>Solo el texto de Status</td><td>Tile con estado por colores, cuenta atrás, progreso y SAVED; <code>out2.saved</code></td></tr><tr><td>Una toma de 251 frames en vez de 240 (vídeo y audio iguales)</td><td>No se pudo repetir en 7 tomas más</td><td>Fin por frames del timeline (el de reloj de pared daba 210 tras un parón): vigilar</td></tr><tr><td>Tirones en tomas de 32 compases con HAP</td><td>HAP escribe ~28 MB/s y el Movie File Out se bloquea</td><td>Por debajo de ~10 MB/s: 0 tirones medidos</td></tr><tr><td>Seguían con Motion JPEG en la escena del autor</td><td>Su grano: Motion JPEG pesa 39 MB/s (con ruido suave, 4)</td><td>ProRes 422 Proxy por defecto (5,8 MB/s) + Data Rate medido con aviso HEAVY</td></tr><tr><td>La primera ronda de pruebas no grababa</td><td>Movie File Out en otro COMP que la fuente: no conecta y no avisa (#306)</td><td>Fuente y grabador en la misma red; comprobar conexiones y archivos</td></tr><tr><td>Record pulsado al cargar el <code>.tox</code> no hacía nada</td><td>El Parameter Execute aún no había cocinado (#315)</td><td>Solo en pruebas (misma llamada); a mano funciona</td></tr></tbody></table></div></div></details>
+<details class="fold "><summary>Cuánto cuesta</summary><div class="in md"><p>1280 × 720 a 60 fps (licencia no comercial):</p>
+<div class="table-wrap"><table><thead><tr><th>Pieza</th><th>Coste</th></tr></thead><tbody><tr><td>En reposo</td><td><code>tick</code> 0,45 µs; la rama de grabación no cocina</td></tr><tr><td>Grabando</td><td><code>tick</code> ~0,08 ms; Movie File Out 0,13–0,18 ms de CPU por frame (codificación en hilos aparte); audio 0,003 ms</td></tr><tr><td>Inicio de toma</td><td>un frame de 26–64 ms (abrir el archivo)</td></tr><tr><td>Escena del autor, 32 compases, ProRes Proxy</td><td>3840 frames, 0 tirones durante la toma, 5,9 MB/s</td></tr><tr><td>Peso por minuto (escena con grano)</td><td>Proxy ~350 MB · HAP ~1,6 GB · Motion JPEG ~2,3 GB</td></tr></tbody></table></div></div></details>
+</div>
+</div></section>
+<div class="pn"><a class="r-out" href="ledOUT.html">← ledOUT</a><a class="r-out" href="stillXPORT.html">stillXPORT →</a></div></div></div></div>
+<script type="application/json" id="mod-data">{"name":"recXPORT","ver":"1.0.0","pages":[{"page":"Record","pars":[{"n":"Record","l":"Record (arm / cancel / stop)","s":"Pulse","t":"Record"},{"n":"Stop","l":"Stop","s":"Pulse","t":"Stop"},{"n":"Start","l":"Start","s":"Menu","t":"Start","sec":1,"d":"bar","m":["Now","Next Beat","Next Bar","Next 4 Bars"],"mn":["now","beat","bar","phrase"]},{"n":"Length","l":"Length","s":"Menu","t":"Length","d":"bars","m":["Free (until Stop)","Seconds","Bars"],"mn":["free","seconds","bars"]},{"n":"Seconds","l":"Seconds","s":"Float","t":"Seconds","d":10.0,"r":[0.5,120.0]},{"n":"Bars","l":"Bars","s":"Menu","t":"Bars","d":"4","m":["1","2","4","8","16","32"],"mn":["1","2","4","8","16","32"]},{"n":"Stopatbar","l":"Stop at Bar End (Free)","s":"Toggle","t":"Stopatbar","d":true}]},{"page":"File","pars":[{"n":"Folder","l":"Folder (empty = Documents/recXPORT)","s":"Folder","t":"Folder","d":""},{"n":"Title","l":"Title","s":"Str","t":"Title","d":"show"},{"n":"Naming","l":"Naming","s":"Menu","t":"Naming","d":"date","m":["Title + Date and Time","Title + Number"],"mn":["date","number"]},{"n":"Addinfo","l":"Add Length and BPM","s":"Toggle","t":"Addinfo","d":false},{"n":"Openfolder","l":"Open Folder","s":"Pulse","t":"Openfolder"}]},{"page":"Format","pars":[{"n":"Codec","l":"Codec","s":"Menu","t":"Codec","d":"prores422proxy","m":["ProRes 422 Proxy (light, recommended)","Motion JPEG (light on clean images, very heavy on grain)","HAP (heavy: use Size Half for long takes)","HAP Q (heavy)","HAP R (alpha, heavy)","ProRes 422 (heavy)","ProRes 4444 (alpha, heavy)","NotchLC (very heavy)","H.264 NVIDIA (Commercial license only)"],"mn":["prores422proxy","mjpa","hap","hapq","hapr","prores422","prores4444","notchlc","h264"]},{"n":"Size","l":"Size","s":"Menu","t":"Size","d":"input","m":["Input","Half","Custom"],"mn":["input","half","custom"]},{"n":"Customsize1","l":"Custom Size","s":"Int","t":"Customsize","d":1280,"r":[16.0,3840.0]},{"n":"Customsize2","l":"Custom Size","s":"Int","t":"Customsize","d":720,"r":[16.0,3840.0]}]},{"page":"Audio","pars":[{"n":"Recordaudio","l":"Record Audio (in2)","s":"Toggle","t":"Recordaudio","d":true},{"n":"Audiochan","l":"Channels (empty = all)","s":"Str","t":"Audiochan","d":""},{"n":"Audiocodec","l":"Audio Codec","s":"Menu","t":"Audiocodec","d":"pcm24","m":["PCM 24 bit (lossless)","PCM 16 bit","AAC (light)"],"mn":["pcm24","pcm16","aac"]},{"n":"Audioinfo","l":"Audio In","s":"Str","t":"Audioinfo","ro":1,"e":1}]},{"page":"Tempo","pars":[{"n":"Sync","l":"Tempo Sync","s":"Menu","t":"Sync","d":"timeline","m":["Timeline Tempo","Manual BPM","Free (1 beat = 1 s)"],"mn":["timeline","manual","free"]},{"n":"Bpm","l":"Manual BPM","s":"Float","t":"Bpm","d":120.0,"r":[40.0,200.0]},{"n":"Beatsperbar","l":"Beats per Bar","s":"Int","t":"Beatsperbar","d":4,"r":[1.0,16.0]}]},{"page":"Status","pars":[{"n":"State","l":"State","s":"Str","t":"State","ro":1,"d":"Idle"},{"n":"Progress","l":"Progress","s":"Float","t":"Progress","ro":1,"d":0.0,"r":[0.0,1.0]},{"n":"Elapsed","l":"Elapsed (s)","s":"Float","t":"Elapsed","ro":1,"d":0.0,"r":[0.0,60.0]},{"n":"Dropped","l":"Slow Frames (filled, this take)","s":"Int","t":"Dropped","ro":1,"d":0,"r":[0.0,10.0]},{"n":"Takes","l":"Takes","s":"Int","t":"Takes","ro":1,"d":0,"r":[0.0,10.0]},{"n":"Lastfile","l":"Last File","s":"Str","t":"Lastfile","ro":1,"d":""},{"n":"Diskfree","l":"Disk Free","s":"Str","t":"Diskfree","ro":1,"d":""},{"n":"Measuredrate","l":"Data Rate (this take, measured)","s":"Str","t":"Measuredrate","ro":1,"d":""},{"n":"Datarate","l":"Data Rate (estimate, grainy image)","s":"Str","t":"Datarate","ro":1,"e":1}]},{"page":"About","pars":[{"n":"Version","l":"Version","s":"Str","t":"Version","ro":1,"d":"1.0.0"},{"n":"Module","l":"Module","s":"Str","t":"Module","ro":1,"d":"recXPORT · Módulo 42 · XPORT"},{"n":"Docs","l":"Docs","s":"Str","t":"Docs","ro":1,"d":"docs/modulos/recXPORT_documentacion.md"},{"n":"Author","l":"Author","s":"Str","t":"Author","ro":1,"sec":1,"d":"l1vmet3s.av"},{"n":"License","l":"License","s":"Str","t":"License","ro":1,"d":"CC BY 4.0 · Creative Commons Attribution 4.0 International"},{"n":"Attribution","l":"Attribution","s":"Str","t":"Attribution","ro":1,"d":"recXPORT 1.0.0 by l1vmet3s.av, CC BY 4.0"},{"n":"Licenseurl","l":"License URL","s":"Str","t":"Licenseurl","ro":1,"d":"https://creativecommons.org/licenses/by/4.0/"}]}],"net":[{"n":"in1","ty":"inTOP","f":"TOP","x":0,"y":0,"w":130,"h":90},{"n":"in2","ty":"inCHOP","f":"CHOP","x":0,"y":-1000,"w":130,"h":90,"e":[["autoexportroot","parent()"]]},{"n":"mfo","ty":"moviefileoutTOP","f":"TOP","x":525,"y":0,"w":130,"h":90,"i":["null_rec"],"e":[["fps","project.cookRate"]]},{"n":"out1","ty":"outTOP","f":"TOP","x":875,"y":150,"w":130,"h":90,"i":["in1"]},{"n":"out2","ty":"outCHOP","f":"CHOP","x":350,"y":-650,"w":130,"h":90,"i":["null_state"],"e":[["autoexportroot","parent()"]]},{"n":"util","ty":"textDAT","f":"DAT","x":0,"y":300,"w":130,"h":90},{"n":"state","ty":"constantCHOP","f":"CHOP","x":0,"y":-650,"w":130,"h":90,"e":[["rate","me.time.rate"],["autoexportroot","parent()"]]},{"n":"aud_rms","ty":"analyzeCHOP","f":"CHOP","x":525,"y":-1000,"w":130,"h":90,"i":["null_aud"],"e":[["autoexportroot","parent()"]]},{"n":"aud_sel","ty":"selectCHOP","f":"CHOP","x":175,"y":-1000,"w":130,"h":90,"i":["in2"],"e":[["channames","parent().par.Audiochan.eval().strip() or '*'"],["autoexportroot","parent()"]]},{"n":"beat_lib","ty":"constantCHOP","f":"CHOP","x":175,"y":-450,"w":130,"h":90,"e":[["const0value","op('libclock').module.held(parent(), op('beat_rate')[0].eval() > 0)"],["rate","me.time.rate"],["autoexportroot","parent()"]]},{"n":"beat_src","ty":"switchCHOP","f":"CHOP","x":350,"y":-300,"w":130,"h":90,"i":["beat_speed","beat_lib"],"e":[["index","1 if parent().par.Sync.eval() == 'timeline' else 0"],["autoexportroot","parent()"]]},{"n":"libclock","ty":"textDAT","f":"DAT","x":525,"y":-150,"w":130,"h":90},{"n":"null_aud","ty":"nullCHOP","f":"CHOP","x":350,"y":-1000,"w":130,"h":90,"i":["aud_sel"],"e":[["autoexportroot","parent()"]]},{"n":"null_rec","ty":"nullTOP","f":"TOP","x":350,"y":0,"w":130,"h":90,"i":["rec_size"]},{"n":"rec_exec","ty":"parameterexecuteDAT","f":"DAT","x":700,"y":-450,"w":130,"h":90,"e":[["fromop","parent()"]],"rf":[".."]},{"n":"rec_size","ty":"resolutionTOP","f":"TOP","x":175,"y":0,"w":130,"h":90,"i":["in1"],"e":[["resolutionw","op('util').module.rec_size(parent())[0]"],["resolutionh","op('util').module.rec_size(parent())[1]"]]},{"n":"tile_src","ty":"resolutionTOP","f":"TOP","x":1050,"y":0,"w":130,"h":90,"i":["in1"],"e":[["resolutionw","op('util').module.tile_res(parent())[0]"],["resolutionh","op('util').module.tile_res(parent())[1]"]]},{"n":"beat_rate","ty":"constantCHOP","f":"CHOP","x":0,"y":-300,"w":130,"h":90,"e":[["const0value","op('util').module.rate(parent())"],["rate","me.time.rate"],["autoexportroot","parent()"]]},{"n":"null_tile","ty":"nullTOP","f":"TOP","x":1400,"y":0,"w":130,"h":90,"i":["tile_glsl"]},{"n":"tick_exec","ty":"executeDAT","f":"DAT","x":700,"y":-300,"w":130,"h":90,"e":[["fromop","parent()"]]},{"n":"tile_glsl","ty":"glslTOP","f":"TOP","x":1225,"y":0,"w":130,"h":90,"i":["tile_src","tile_text"],"e":[["vec0valuex","op('null_state')['armed']"],["vec0valuey","op('null_state')['recording']"],["vec0valuez","op('null_state')['progress']"],["vec0valuew","op('null_state')['saved']"],["vec1valuex","op('null_state')['arming']"],["vec1valuey","op('null_beats')[0] % 1"],["vec1valuez","float(parent().par.Length.eval() == 'free')"],["vec1valuew","absTime.seconds % 1000"],["vec2valuex","op('null_audlevel')[0] if op('null_audlevel').numChans else 0"],["vec2valuey","float(op('util').module.audio_on(parent()))"]],"rf":["tile_shader"]},{"n":"tile_text","ty":"textTOP","f":"TOP","x":1050,"y":-150,"w":130,"h":90,"e":[["resolutionw","op('util').module.tile_res(parent())[0]"]],"rf":["tile_label"]},{"n":"beat_speed","ty":"speedCHOP","f":"CHOP","x":175,"y":-300,"w":130,"h":90,"i":["beat_rate"],"e":[["autoexportroot","parent()"]]},{"n":"null_beats","ty":"nullCHOP","f":"CHOP","x":525,"y":-300,"w":130,"h":90,"i":["beat_src"],"e":[["autoexportroot","parent()"]]},{"n":"null_state","ty":"nullCHOP","f":"CHOP","x":175,"y":-650,"w":130,"h":90,"i":["state"],"e":[["autoexportroot","parent()"]]},{"n":"tile_label","ty":"tableDAT","f":"DAT","x":0,"y":-800,"w":130,"h":90},{"n":"tile_shader","ty":"textDAT","f":"DAT","x":1225,"y":150,"w":130,"h":90,"dk":"tile_glsl"},{"n":"null_audlevel","ty":"nullCHOP","f":"CHOP","x":700,"y":-1000,"w":130,"h":90,"i":["aud_rms"],"e":[["autoexportroot","parent()"]]}],"notes":{"Record":"Reposo → arma; armado → cancela; grabando → para (un pad)","Stop":"Armado: cancela; grabando: para (o al final del compás)","Start":"Espera al golpe del reloj común","Length":"Free / Seconds / Bars","Bars":"Duración exacta en frames: loops limpios","Stopatbar":"En Free, Stop termina el compás en curso","Folder":"Vacía = Documentos/recXPORT","Title":"Se limpia de caracteres raros","Naming":"Título + fecha y hora / título + número (siguiente libre)","Addinfo":"Añade p. ej. _4bars_128bpm","Openfolder":"Abre la carpeta","Codec":"Proxy: ligero (por defecto); los pesados avisan","Size":"Half = la cuarta parte de datos","Customsize1":"Con Size Custom","Customsize2":"Con Size Custom","Recordaudio":"Solo si in2 trae audio en bruto","Audiochan":"Con Level: canal del nivel; <code>band1..3<\/code> se usan si existen","Audiocodec":"PCM 24 / 16 / AAC","Audioinfo":"Qué entra por in2","Sync":"Timeline = reloj común (libclock)","Bpm":"Tempo propio, solo con Sync = Manual","Beatsperbar":"Para Next Bar y Bars","State":"Idle / Armed / Recording / Saved","Progress":"0–1 de la toma","Elapsed":"Segundos grabados","Dropped":"Frames lentos (el archivo los repite)","Takes":"Tomas guardadas","Lastfile":"Ruta del último archivo","Diskfree":"Libre en el disco de la carpeta","Measuredrate":"Cuánto crece el archivo (MB/s); HEAVY &gt; 10","Datarate":"Estimación con imagen con grano","Version":"Versión del módulo","Module":"Nombre original del módulo","Docs":"Solo lectura","Author":"Firma","License":"Puedes usarlo, cambiarlo y compartirlo citando a l1vmet3s.av","Attribution":"Texto para citar","Licenseurl":"La licencia entera"},"types":{"analyzeCHOP":["Resumeix molts valors en un: mitjana, màxim, potència.","Resume muchos valores en uno: media, máximo, potencia.","Sums up many values into one: average, maximum, power."],"constantCHOP":["Números fixos o calculats amb una expressió.","Números fijos o calculados con una expresión.","Fixed numbers, or numbers computed by an expression."],"executeDAT":["Executa Python al començament o al final de cada frame, o en carregar.","Ejecuta Python al principio o al final de cada frame, o al cargar.","Runs Python at the start or end of each frame, or on load."],"glslTOP":["Un shader: un petit programa que s'executa per a cada píxel a la GPU.","Un shader: un pequeño programa que se ejecuta para cada píxel en la GPU.","A shader: a small program run for every pixel on the GPU."],"inCHOP":["Entrada de números del mòdul.","Entrada de números del módulo.","The module's number input."],"inTOP":["Entrada d'imatge del mòdul.","Entrada de imagen del módulo.","The module's image input."],"moviefileoutTOP":["Grava vídeo o imatges al disc.","Graba vídeo o imágenes en el disco.","Records video or images to disk."],"nullCHOP":["No fa res: és el punt net d'on llegeixen els altres.","No hace nada: es el punto limpio de donde leen los demás.","Does nothing: it's the clean point others read from."],"nullTOP":["No fa res: el punt net d'on llegeixen els altres.","No hace nada: el punto limpio de donde leen los demás.","Does nothing: the clean point others read from."],"outCHOP":["Sortida de números del mòdul.","Salida de números del módulo.","The module's number output."],"outTOP":["Sortida d'imatge del mòdul.","Salida de imagen del módulo.","The module's image output."],"parameterexecuteDAT":["Executa Python quan canvia un paràmetre del panell.","Ejecuta Python cuando cambia un parámetro del panel.","Runs Python when a panel parameter changes."],"resolutionTOP":["Canvia la mida de la imatge.","Cambia el tamaño de la imagen.","Changes the image size."],"selectCHOP":["Tria canals d'un altre CHOP.","Elige canales de otro CHOP.","Picks channels from another CHOP."],"speedCHOP":["Suma amb el temps: converteix velocitat en posició. Així es compten els beats.","Suma con el tiempo: convierte velocidad en posición. Así se cuentan los beats.","Adds up over time: turns speed into position. That's how beats are counted."],"switchCHOP":["Tria una de les entrades.","Elige una de las entradas.","Picks one of its inputs."],"tableDAT":["Una taula de files i columnes.","Una tabla de filas y columnas.","A table of rows and columns."],"textDAT":["Text: codi Python, un shader o una nota.","Texto: código Python, un shader o una nota.","Text: Python code, a shader or a note."],"textTOP":["Dibuixa text com a imatge.","Dibuja texto como imagen.","Draws text as an image."]}}</script>
+</main>
+<div class="wrap"><footer><span>l1vmet3s.av · <a href="https://github.com/l1vmet3s/touchdesigner">GitHub</a></span><span class="cc"><b>CC BY 4.0</b> <span data-l="ca" lang="ca"><a href="https://creativecommons.org/licenses/by/4.0/deed.ca">Creative Commons Reconeixement 4.0</a></span><span data-l="es" lang="es"><a href="https://creativecommons.org/licenses/by/4.0/deed.es">Creative Commons Reconocimiento 4.0</a></span><span data-l="en" lang="en"><a href="https://creativecommons.org/licenses/by/4.0/deed.en">Creative Commons Attribution 4.0</a></span></span></footer></div>
+<script src="docs.js"></script>
+</body>
+</html>

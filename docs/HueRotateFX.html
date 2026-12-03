@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HueRotateFX · l1vmet3s.av</title>
+<meta name="description" content="Rotates the image&#x27;s hue and adjusts its saturation and contrast.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Redaction+35:ital,wght@0,400;0,700;1,400&family=Datatype:wdth,wght@50..100,100..900&display=swap">
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+<div class="top"><div class="wrap"><a class="brand" href="index.html">l1vmet3s<span>.av</span></a><nav><a href="index.html" aria-current="page"><span data-l="ca" lang="ca">Mòduls</span><span data-l="es" lang="es">Módulos</span><span data-l="en" lang="en">Modules</span></a><a href="news.html"><span data-l="ca" lang="ca">Novetats</span><span data-l="es" lang="es">Novedades</span><span data-l="en" lang="en">News</span></a><a href="start.html"><span data-l="ca" lang="ca">Començar</span><span data-l="es" lang="es">Empezar</span><span data-l="en" lang="en">Start</span></a><a href="concepts.html"><span data-l="ca" lang="ca">Idees</span><span data-l="es" lang="es">Ideas</span><span data-l="en" lang="en">Ideas</span></a><a href="method.html"><span data-l="ca" lang="ca">Taller</span><span data-l="es" lang="es">Taller</span><span data-l="en" lang="en">Workshop</span></a></nav>
+<div class="langs" role="group" aria-label="Idioma"><button data-lang="ca">CA</button><button data-lang="es">ES</button><button data-lang="en">EN</button></div></div></div>
+<main>
+<div class="r-fx"><header class="wrap mh"><div class="crumb"><a href="index.html"><span data-l="ca" lang="ca">Mòduls</span><span data-l="es" lang="es">Módulos</span><span data-l="en" lang="en">Modules</span></a><span>/</span><a href="index.html?fam=FX#moduls">FX</a></div>
+<h1>HueRotate<i>FX</i></h1><p class="lead"><span data-l="ca" lang="ca">Gira el to de la imatge i n&#x27;ajusta la saturació i el contrast.</span><span data-l="es" lang="es">Gira el tono de la imagen y ajusta su saturación y contraste.</span><span data-l="en" lang="en">Rotates the image&#x27;s hue and adjusts its saturation and contrast.</span></p>
+<div class="facts"><span>v<b>1.0.0</b></span><span><b>11</b> <span data-l="ca" lang="ca">controls</span><span data-l="es" lang="es">controles</span><span data-l="en" lang="en">controls</span></span><span><b>8</b> <span data-l="ca" lang="ca">operadors</span><span data-l="es" lang="es">operadores</span><span data-l="en" lang="en">operators</span></span><span><b>40</b> <span data-l="ca" lang="ca">línies de codi</span><span data-l="es" lang="es">líneas de código</span><span data-l="en" lang="en">lines of code</span></span><span><b>2</b> KB</span></div><div class="getbar"><a class="btn primary" href="../tox/FX/HueRotateFX.tox" download><span data-l="ca" lang="ca">Baixa</span><span data-l="es" lang="es">Descargar</span><span data-l="en" lang="en">Download</span> HueRotateFX.tox</a></div></header>
+<div class="wrap mbody"><aside class="rail"><ol><li><a href="#look"><span data-l="ca" lang="ca">Mirar</span><span data-l="es" lang="es">Mirar</span><span data-l="en" lang="en">Look</span></a></li><li><a href="#use"><span data-l="ca" lang="ca">Usar</span><span data-l="es" lang="es">Usar</span><span data-l="en" lang="en">Use</span></a></li><li><a href="#pars"><span data-l="ca" lang="ca">Paràmetres</span><span data-l="es" lang="es">Parámetros</span><span data-l="en" lang="en">Parameters</span></a></li><li><a href="#understand"><span data-l="ca" lang="ca">Entendre</span><span data-l="es" lang="es">Entender</span><span data-l="en" lang="en">Understand</span></a></li><li><a href="#inside"><span data-l="ca" lang="ca">Per dins</span><span data-l="es" lang="es">Por dentro</span><span data-l="en" lang="en">Inside</span></a></li><li><a href="#workshop"><span data-l="ca" lang="ca">Taller</span><span data-l="es" lang="es">Taller</span><span data-l="en" lang="en">Workshop</span></a></li></ol></aside><div>
+<section id="look" aria-label="Look">
+<div class="mimg"><img src="img/HueRotateFX.webp" width="1120" height="630" alt="HueRotateFX"></div>
+<div class="ports"><ul><li><b>in1</b><span class="fm">TOP</span></li></ul><div class="bx">HueRotateFX</div><ul class="o"><li><b>out1</b><span class="fm">TOP</span></li></ul></div></section>
+<section id="use"><div class="sec-head"><h2><span data-l="ca" lang="ca">Usar</span><span data-l="es" lang="es">Usar</span><span data-l="en" lang="en">Use</span></h2></div><div class="stackv">
+<div class="try"><b><span data-l="ca" lang="ca">Prova això</span><span data-l="es" lang="es">Prueba esto</span><span data-l="en" lang="en">Try this</span></b><p><span data-l="ca" lang="ca">Mou <code>Hue</code> de punta a punta sobre una imatge amb blanc i negre purs: aquells píxels no canvien.</span><span data-l="es" lang="es">Mueve <code>Hue</code> de punta a punta sobre una imagen con blanco y negro puros: esos píxeles no cambian.</span><span data-l="en" lang="en">Sweep <code>Hue</code> end to end on an image with pure black and white: those pixels don&#x27;t change.</span></p></div>
+<p class="esn"><span data-l="ca" lang="ca">Aquesta part és en castellà.</span><span data-l="es" lang="es"></span><span data-l="en" lang="en">This part is in Spanish.</span></p>
+<div class="md" lang="es"><ol><li>Conecta la imagen a <code>in1</code> y sube o baja Hue.</li><li>Para un cambio de color a tempo, mueve Hue con <a href="beatCTRL.html"><code>beatCTRL</code></a> (canal <code>ramp</code> × 360 − 180): el giro es continuo.</li><li>Si necesitas varios ajustes de color en cadena, <a href="stackFX.html"><code>stackFX</code></a> lleva este mismo bloque (Color) en cada hueco.</li></ol></div>
+<h3><span data-l="ca" lang="ca">Va bé amb</span><span data-l="es" lang="es">Va bien con</span><span data-l="en" lang="en">Goes well with</span></h3><div class="mate"><a class="r-fx" href="stackFX.html">stackFX</a><a class="r-ctrl" href="beatCTRL.html">beatCTRL</a></div>
+</div></section>
+<section id="pars"><div class="sec-head"><h2><span data-l="ca" lang="ca">Paràmetres</span><span data-l="es" lang="es">Parámetros</span><span data-l="en" lang="en">Parameters</span></h2></div><p class="hint" style="margin-bottom:16px"><span data-l="ca" lang="ca">El panell real del mòdul amb els seus valors per defecte. Prem una fila per saber què fa; les notes són en castellà.</span><span data-l="es" lang="es">El panel real del módulo con sus valores por defecto. Pulsa una fila para saber qué hace.</span><span data-l="en" lang="en">The module's real panel with its default values. Press a row to see what it does; notes are in Spanish.</span></p><div class="pp" id="panel"></div></section>
+<section id="understand"><div class="sec-head"><h2><span data-l="ca" lang="ca">Entendre</span><span data-l="es" lang="es">Entender</span><span data-l="en" lang="en">Understand</span></h2></div><div class="stackv"><p class="big"><span data-l="ca" lang="ca">El color es gira al voltant de l&#x27;eix dels grisos, com una roda: els grisos no es mouen i tota la resta canvia de to alhora.</span><span data-l="es" lang="es">El color se gira alrededor del eje de los grises, como una rueda: los grises no se mueven y todo lo demás cambia de tono a la vez.</span><span data-l="en" lang="en">Colour is rotated around the grey axis like a wheel: greys stay put and everything else changes hue together.</span></p>
+</div></section>
+<section id="inside"><div class="sec-head"><h2><span data-l="ca" lang="ca">Per dins</span><span data-l="es" lang="es">Por dentro</span><span data-l="en" lang="en">Inside</span></h2></div><div class="netbar" id="netbar"></div><div class="inside"><div class="net" id="net"></div><aside class="info" id="netinfo" aria-live="polite"></aside></div>
+<div style="margin-top:24px"><p class="esn"><span data-l="ca" lang="ca">Aquesta part és en castellà.</span><span data-l="es" lang="es"></span><span data-l="en" lang="en">This part is in Spanish.</span></p>
+<details class="fold "><summary>El recorrido de la señal <small>esquema en texto</small></summary><div class="in md"><pre class="code">in1 ──┬── glsl1 (glsl1_pixel) ── cross1 ── switch1 ── out1
+      ├──────────────────────────┘ (0 = original)  │
+      └────────────────────────────────────────────┘ (Bypass)</pre></div></details>
+<details class="fold "><summary>Operador a operador <small>configuración clave</small></summary><div class="in md"><ul><li><b>glsl1</b>: tres pasos en orden. Pasa a HSV y suma el giro al tono (<code>fract</code> da la vuelta al llegar a 1); mezcla con la luminancia para la saturación; separa del gris medio para el contraste.</li><li>Los tres controles llegan como uniforms de la página Vectors, cada uno con su expresión <code>parent().par.X</code>.</li><li><b>cross1</b>: <code>cross = parent().par.Drywet</code> (0 = original, 1 = efecto).</li><li><b>switch1</b>: <code>index = parent().par.Bypass</code> (0 = <code>cross1</code>, 1 = <code>in1</code>). Con Bypass On nadie pide el shader y no se procesa.</li></ul></div></details>
+</div>
+</section>
+<section id="workshop"><div class="sec-head"><h2><span data-l="ca" lang="ca">Taller</span><span data-l="es" lang="es">Taller</span><span data-l="en" lang="en">Workshop</span></h2></div><div class="stackv">
+<h3><span data-l="ca" lang="ca">El codi</span><span data-l="es" lang="es">El código</span><span data-l="en" lang="en">The code</span></h3><div><details class="fold src" id="src-glsl1_pixel"><summary><code>glsl1_pixel</code> <small>glsl · 40 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="glsl">out vec4 fragColor;
+
+uniform float uHue;         // grados (-180..180)
+uniform float uSaturation;  // 1 = original
+uniform float uContrast;    // 1 = original
+
+vec3 rgb2hsv(vec3 c) {
+    vec4 K = vec4(0.0, -1.0/3.0, 2.0/3.0, -1.0);
+    vec4 p = mix(vec4(c.bg, K.wz), vec4(c.gb, K.xy), step(c.b, c.g));
+    vec4 q = mix(vec4(p.xyw, c.r), vec4(c.r, p.yzx), step(p.x, c.r));
+    float d = q.x - min(q.w, q.y);
+    float e = 1.0e-10;
+    return vec3(abs(q.z + (q.w - q.y) / (6.0 * d + e)), d / (q.x + e), q.x);
+}
+
+vec3 hsv2rgb(vec3 c) {
+    vec4 K = vec4(1.0, 2.0/3.0, 1.0/3.0, 3.0);
+    vec3 p = abs(fract(c.xxx + K.xyz) * 6.0 - K.www);
+    return c.z * mix(K.xxx, clamp(p - K.xxx, 0.0, 1.0), c.y);
+}
+
+void main() {
+    vec4 col = texture(sTD2DInputs[0], vUV.st);
+    vec3 rgb = col.rgb;
+
+    // 1) Hue: rotar el tono en espacio HSV
+    vec3 hsv = rgb2hsv(rgb);
+    hsv.x = fract(hsv.x + uHue / 360.0);
+    rgb = hsv2rgb(hsv);
+
+    // 2) Saturación: interpolar entre luminancia (gris) y color
+    float luma = dot(rgb, vec3(0.299, 0.587, 0.114));
+    rgb = mix(vec3(luma), rgb, uSaturation);
+
+    // 3) Contraste: expandir/comprimir alrededor de 0.5
+    rgb = (rgb - 0.5) * uContrast + 0.5;
+
+    rgb = clamp(rgb, 0.0, 1.0);
+    fragColor = TDOutputSwizzle(vec4(rgb, col.a));
+}</pre></details></div>
+<div><p class="esn"><span data-l="ca" lang="ca">Aquesta part és en castellà.</span><span data-l="es" lang="es"></span><span data-l="en" lang="en">This part is in Spanish.</span></p>
+<details class="fold "><summary>Decisiones de diseño</summary><div class="in md"><ul><li>El tono se gira en HSV: un gris no tiene tono, así que blancos, grises y negros no cambian.</li><li>La saturación usa la luminancia perceptual (0,299 / 0,587 / 0,114) y no la media, para que al quitar color no cambie el brillo aparente.</li><li>El contraste va al final: si fuera antes, la saturación volvería a empujar los canales fuera de rango.</li></ul></div></details>
+<details class="fold "><summary>Lo que falló y cómo se arregló</summary><div class="in md"><div class="table-wrap"><table><thead><tr><th>Síntoma</th><th>Causa</th><th>Solución</th></tr></thead><tbody><tr><td>Los colores muy saturados se aplanan</td><td>El resultado se recorta a 0–1</td><td>Bajar Saturation o Contrast; es el límite de una salida de 8 bits</td></tr></tbody></table></div></div></details>
+<details class="fold "><summary>Cuánto cuesta</summary><div class="in md"><p>Un solo shader de una pasada con una lectura de la imagen por píxel. No hay nada que se recalcule si la imagen y los controles no cambian. Sin medida de tiempo propia.</p></div></details>
+</div>
+</div></section>
+<div class="pn"><a class="r-src" href="city3D.html">← city3D</a><a class="r-fx" href="bwFX.html">bwFX →</a></div></div></div></div>
+<script type="application/json" id="mod-data">{"name":"HueRotateFX","ver":"1.0.0","pages":[{"page":"Color","pars":[{"n":"Hue","l":"Hue","s":"Float","t":"Hue","d":-35.0,"r":[-180.0,180.0]},{"n":"Saturation","l":"Saturation","s":"Float","t":"Saturation","d":2.0,"r":[0.0,2.0]},{"n":"Contrast","l":"Contrast","s":"Float","t":"Contrast","d":1.05,"r":[0.0,2.0]},{"n":"Drywet","l":"Drywet","s":"Float","t":"Drywet","d":1.0,"r":[0.0,1.0]},{"n":"Bypass","l":"Bypass","s":"Toggle","t":"Bypass","d":false}]},{"page":"About","pars":[{"n":"Version","l":"Version","s":"Str","t":"Version","ro":1,"d":"1.0.0"},{"n":"Module","l":"Module","s":"Str","t":"Module","ro":1,"d":"HueRotateFX · Módulo 3 · FX"},{"n":"Author","l":"Author","s":"Str","t":"Author","ro":1,"sec":1,"d":"l1vmet3s.av"},{"n":"License","l":"License","s":"Str","t":"License","ro":1,"d":"CC BY 4.0 · Creative Commons Attribution 4.0 International"},{"n":"Attribution","l":"Attribution","s":"Str","t":"Attribution","ro":1,"d":"HueRotateFX 1.0.0 by l1vmet3s.av, CC BY 4.0"},{"n":"Licenseurl","l":"License URL","s":"Str","t":"Licenseurl","ro":1,"d":"https://creativecommons.org/licenses/by/4.0/"}]}],"net":[{"n":"in1","ty":"inTOP","f":"TOP","x":-625,"y":100,"w":130,"h":90},{"n":"out1","ty":"outTOP","f":"TOP","x":300,"y":0,"w":130,"h":90,"i":["switch1"]},{"n":"glsl1","ty":"glslTOP","f":"TOP","x":-400,"y":0,"w":130,"h":90,"i":["in1"],"e":[["vec0valuex","parent().par.Hue"],["vec1valuex","parent().par.Saturation"],["vec2valuex","parent().par.Contrast"]],"rf":["glsl1_pixel","glsl1_compute"]},{"n":"cross1","ty":"crossTOP","f":"TOP","x":-100,"y":125,"w":130,"h":90,"i":["in1","glsl1"],"e":[["cross","parent().par.Drywet"]]},{"n":"switch1","ty":"switchTOP","f":"TOP","x":100,"y":0,"w":130,"h":90,"i":["cross1","in1"],"e":[["index","parent().par.Bypass"]]},{"n":"glsl1_info","ty":"infoDAT","f":"DAT","x":-240,"y":-120,"w":130,"h":90,"dk":"glsl1","rf":["glsl1"]},{"n":"glsl1_pixel","ty":"textDAT","f":"DAT","x":-400,"y":-120,"w":130,"h":90,"dk":"glsl1"},{"n":"glsl1_compute","ty":"textDAT","f":"DAT","x":-80,"y":-120,"w":130,"h":90,"dk":"glsl1"}],"notes":{"Hue":"Giro del tono en grados. 120 lleva el rojo al verde; ±180 da el complementario","Saturation":"0 = gris · 1 = original · 2 = el doble","Contrast":"Abre o cierra los tonos alrededor del gris medio. 1 = original","Drywet":"Mezcla entre la imagen original (0) y el efecto (1)","Bypass":"Deja pasar la entrada tal cual: el shader no se procesa","Version":"Versión del módulo","Module":"Nombre original del módulo","Author":"Firma","License":"Puedes usarlo, cambiarlo y compartirlo citando a l1vmet3s.av","Attribution":"Texto para citar","Licenseurl":"La licencia entera"},"types":{"crossTOP":["Fos entre dues imatges: el Dry/Wet.","Fundido entre dos imágenes: el Dry/Wet.","Crossfades two images: the Dry/Wet."],"glslTOP":["Un shader: un petit programa que s'executa per a cada píxel a la GPU.","Un shader: un pequeño programa que se ejecuta para cada píxel en la GPU.","A shader: a small program run for every pixel on the GPU."],"inTOP":["Entrada d'imatge del mòdul.","Entrada de imagen del módulo.","The module's image input."],"infoDAT":["Informa d'un altre operador: aquí, els errors de compilació del shader.","Informa de otro operador: aquí, los errores de compilación del shader.","Reports on another operator: here, the shader's compile errors."],"outTOP":["Sortida d'imatge del mòdul.","Salida de imagen del módulo.","The module's image output."],"switchTOP":["Tria una imatge. La que no es tria no es calcula.","Elige una imagen. La que no se elige no se calcula.","Picks an image. The one not picked isn't computed."],"textDAT":["Text: codi Python, un shader o una nota.","Texto: código Python, un shader o una nota.","Text: Python code, a shader or a note."]}}</script>
+</main>
+<div class="wrap"><footer><span>l1vmet3s.av · <a href="https://github.com/l1vmet3s/touchdesigner">GitHub</a></span><span class="cc"><b>CC BY 4.0</b> <span data-l="ca" lang="ca"><a href="https://creativecommons.org/licenses/by/4.0/deed.ca">Creative Commons Reconeixement 4.0</a></span><span data-l="es" lang="es"><a href="https://creativecommons.org/licenses/by/4.0/deed.es">Creative Commons Reconocimiento 4.0</a></span><span data-l="en" lang="en"><a href="https://creativecommons.org/licenses/by/4.0/deed.en">Creative Commons Attribution 4.0</a></span></span></footer></div>
+<script src="docs.js"></script>
+</body>
+</html>

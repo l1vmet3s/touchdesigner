@@ -1,0 +1,534 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>stillXPORT · l1vmet3s.av</title>
+<meta name="description" content="Stills of the show without slowing it down: one on the hit, a burst in tempo or one every few bars.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Redaction+35:ital,wght@0,400;0,700;1,400&family=Datatype:wdth,wght@50..100,100..900&display=swap">
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+<div class="top"><div class="wrap"><a class="brand" href="index.html">l1vmet3s<span>.av</span></a><nav><a href="index.html" aria-current="page"><span data-l="ca" lang="ca">Mòduls</span><span data-l="es" lang="es">Módulos</span><span data-l="en" lang="en">Modules</span></a><a href="news.html"><span data-l="ca" lang="ca">Novetats</span><span data-l="es" lang="es">Novedades</span><span data-l="en" lang="en">News</span></a><a href="start.html"><span data-l="ca" lang="ca">Començar</span><span data-l="es" lang="es">Empezar</span><span data-l="en" lang="en">Start</span></a><a href="concepts.html"><span data-l="ca" lang="ca">Idees</span><span data-l="es" lang="es">Ideas</span><span data-l="en" lang="en">Ideas</span></a><a href="method.html"><span data-l="ca" lang="ca">Taller</span><span data-l="es" lang="es">Taller</span><span data-l="en" lang="en">Workshop</span></a></nav>
+<div class="langs" role="group" aria-label="Idioma"><button data-lang="ca">CA</button><button data-lang="es">ES</button><button data-lang="en">EN</button></div></div></div>
+<main>
+<div class="r-out"><header class="wrap mh"><div class="crumb"><a href="index.html"><span data-l="ca" lang="ca">Mòduls</span><span data-l="es" lang="es">Módulos</span><span data-l="en" lang="en">Modules</span></a><span>/</span><a href="index.html?fam=XPORT#moduls">XPORT</a></div>
+<h1>still<i>XPORT</i></h1><p class="lead"><span data-l="ca" lang="ca">Fotos del show sense frenar el directe: una al cop, una ràfega a tempo o una cada tants compassos.</span><span data-l="es" lang="es">Fotos del show sin frenar el directo: una en el golpe, una ráfaga a tempo o una cada tantos compases.</span><span data-l="en" lang="en">Stills of the show without slowing it down: one on the hit, a burst in tempo or one every few bars.</span></p>
+<div class="facts"><span>v<b>1.0.0</b></span><span><b>32</b> <span data-l="ca" lang="ca">controls</span><span data-l="es" lang="es">controles</span><span data-l="en" lang="en">controls</span></span><span><b>27</b> <span data-l="ca" lang="ca">operadors</span><span data-l="es" lang="es">operadores</span><span data-l="en" lang="en">operators</span></span><span><b>474</b> <span data-l="ca" lang="ca">línies de codi</span><span data-l="es" lang="es">líneas de código</span><span data-l="en" lang="en">lines of code</span></span><span><b>13</b> KB</span></div><div class="getbar"><a class="btn primary" href="../tox/XPORT/stillXPORT.tox" download><span data-l="ca" lang="ca">Baixa</span><span data-l="es" lang="es">Descargar</span><span data-l="en" lang="en">Download</span> stillXPORT.tox</a></div></header>
+<div class="wrap mbody"><aside class="rail"><ol><li><a href="#look"><span data-l="ca" lang="ca">Mirar</span><span data-l="es" lang="es">Mirar</span><span data-l="en" lang="en">Look</span></a></li><li><a href="#use"><span data-l="ca" lang="ca">Usar</span><span data-l="es" lang="es">Usar</span><span data-l="en" lang="en">Use</span></a></li><li><a href="#pars"><span data-l="ca" lang="ca">Paràmetres</span><span data-l="es" lang="es">Parámetros</span><span data-l="en" lang="en">Parameters</span></a></li><li><a href="#understand"><span data-l="ca" lang="ca">Entendre</span><span data-l="es" lang="es">Entender</span><span data-l="en" lang="en">Understand</span></a></li><li><a href="#inside"><span data-l="ca" lang="ca">Per dins</span><span data-l="es" lang="es">Por dentro</span><span data-l="en" lang="en">Inside</span></a></li><li><a href="#workshop"><span data-l="ca" lang="ca">Taller</span><span data-l="es" lang="es">Taller</span><span data-l="en" lang="en">Workshop</span></a></li></ol></aside><div>
+<section id="look" aria-label="Look">
+<div class="mimg tile"><img src="img/stillXPORT.webp" width="640" height="360" alt="stillXPORT"></div>
+<div class="ports"><ul><li><b>in1</b><span class="fm">TOP</span><em>image</em></li></ul><div class="bx">stillXPORT</div><ul class="o"><li><b>out1</b><span class="fm">TOP</span><em>image (thru)</em></li><li><b>out2</b><span class="fm">CHOP</span><em>state</em></li></ul></div></section>
+<section id="use"><div class="sec-head"><h2><span data-l="ca" lang="ca">Usar</span><span data-l="es" lang="es">Usar</span><span data-l="en" lang="en">Use</span></h2></div><div class="stackv">
+<div class="try"><b><span data-l="ca" lang="ca">Prova això</span><span data-l="es" lang="es">Prueba esto</span><span data-l="en" lang="en">Try this</span></b><p><span data-l="ca" lang="ca">Fes un <code>Burst</code> de 8 fotos a un beat: surten amb el mateix nom i numerades.</span><span data-l="es" lang="es">Haz un <code>Burst</code> de 8 fotos a un beat: salen con el mismo nombre y numeradas.</span><span data-l="en" lang="en">Take a <code>Burst</code> of 8 stills one beat apart: they share a name and come out numbered.</span></p></div>
+<p class="esn"><span data-l="ca" lang="ca">Aquesta part és en castellà.</span><span data-l="es" lang="es"></span><span data-l="en" lang="en">This part is in Spanish.</span></p>
+<div class="md" lang="es"><ol><li>Arrastrar <code>tox/XPORT/stillXPORT.tox</code>; la imagen a <code>in1</code> (o en mitad de la cadena: <code>out1</code> la deja pasar).</li><li>Snap a un pad: Start (Next Bar por defecto) → foto en el golpe. Pulsado otra vez antes del golpe, cancela.</li><li>Burst a otro pad: N fotos cada X beats / segundos, desde el golpe de Start. Auto: una foto cada N compases.</li><li>File: Title y Naming; carpeta vacía = Documentos/stillXPORT; Open Folder.</li><li>Format: PNG con Keep para reutilizar con transparencia; Flatten si se quiere tal cual se ve; JPEG para redes (Quality); EXR para retoque.</li><li>LEDs: <code>out2</code> (armed, shot, auto).</li></ol></div>
+<h3><span data-l="ca" lang="ca">Va bé amb</span><span data-l="es" lang="es">Va bien con</span><span data-l="en" lang="en">Goes well with</span></h3><div class="mate"><a class="r-out" href="recXPORT.html">recXPORT</a></div>
+</div></section>
+<section id="pars"><div class="sec-head"><h2><span data-l="ca" lang="ca">Paràmetres</span><span data-l="es" lang="es">Parámetros</span><span data-l="en" lang="en">Parameters</span></h2></div><p class="hint" style="margin-bottom:16px"><span data-l="ca" lang="ca">El panell real del mòdul amb els seus valors per defecte. Prem una fila per saber què fa; les notes són en castellà.</span><span data-l="es" lang="es">El panel real del módulo con sus valores por defecto. Pulsa una fila para saber qué hace.</span><span data-l="en" lang="en">The module's real panel with its default values. Press a row to see what it does; notes are in Spanish.</span></p><div class="pp" id="panel"></div></section>
+<section id="understand"><div class="sec-head"><h2><span data-l="ca" lang="ca">Entendre</span><span data-l="es" lang="es">Entender</span><span data-l="en" lang="en">Understand</span></h2></div><div class="stackv"><p class="big"><span data-l="ca" lang="ca">Qui escriu la imatge és un altre fil del programa. Desar un PNG de la manera habitual congelava la pantalla gairebé mig segon.</span><span data-l="es" lang="es">Quien escribe la imagen es otro hilo del programa. Guardar un PNG de la forma habitual congelaba la pantalla casi medio segundo.</span><span data-l="en" lang="en">The image is written by another thread of the program. Saving a PNG the usual way froze the screen for almost half a second.</span></p>
+<p class="esn"><span data-l="ca" lang="ca">Aquesta part és en castellà.</span><span data-l="es" lang="es"></span><span data-l="en" lang="en">This part is in Spanish.</span></p><div class="cards" lang="es"><div class="card"><h3>Con más detalle</h3><p>La foto la escribe el grabador de TouchDesigner en otro hilo, así que disparar no da tirones (guardar un PNG directamente congelaba el show casi medio segundo). Siempre cae en el frame del golpe. El nodo da un destello al disparar y enseña la última foto.</p></div><div class="card"><h3>La idea</h3><p>Capturar portadas, material para redes o imágenes para reutilizar en otros módulos justo en el golpe.</p></div></div>
+<h3><span data-l="ca" lang="ca">Les idees que hi ha a sota</span><span data-l="es" lang="es">Las ideas que hay debajo</span><span data-l="en" lang="en">The ideas underneath</span></h3><div class="mate"><a href="concepts.html#rellotge"><span data-l="ca" lang="ca">Un sol rellotge</span><span data-l="es" lang="es">Un solo reloj</span><span data-l="en" lang="en">One clock</span></a><a href="concepts.html#alfa"><span data-l="ca" lang="ca">Vores netes</span><span data-l="es" lang="es">Bordes limpios</span><span data-l="en" lang="en">Clean edges</span></a></div>
+</div></section>
+<section id="inside"><div class="sec-head"><h2><span data-l="ca" lang="ca">Per dins</span><span data-l="es" lang="es">Por dentro</span><span data-l="en" lang="en">Inside</span></h2></div><div class="netbar" id="netbar"></div><div class="inside"><div class="net" id="net"></div><aside class="info" id="netinfo" aria-live="polite"></aside></div>
+<div style="margin-top:24px"><p class="esn"><span data-l="ca" lang="ca">Aquesta part és en castellà.</span><span data-l="es" lang="es"></span><span data-l="en" lang="en">This part is in Spanish.</span></p>
+<details class="fold "><summary>El recorrido de la señal <small>esquema en texto</small></summary><div class="in md"><pre class="code">in1 → out1 (paso directo)
+in1 → st_size (Resolution: Input / Half / Custom) → st_alpha (GLSL: Flatten / Keep / Opaque; 16f con EXR)
+    → null_still → mfo (Movie File Out, type image: una foto por addframe, escrita en otro hilo)
+tempo: beat_rate → beat_speed / beat_lib (libclock) → beat_src → null_beats
+tick_exec (Execute, onFrameStart) → util.tick: en reposo sale al momento; armado → dispara en el frame del golpe
+   (cola de objetivos: una foto, una ráfaga o el próximo compás de Auto)
+snap_exec (Parameter Execute) → Snap / Burst / Open Folder
+state (Constant: armed, shot, count, auto) → null_state → out2 · tile_label (texto del tile)
+tile: in1 → tile_src (640 px) → last_shot (Cache 1, activo solo al disparar) · tile_label → tile_text
+      tile_glsl (vivo, texto, última foto, destello, estado) → null_tile (visor)</pre></div></details>
+<details class="fold "><summary>Operador a operador <small>configuración clave</small></summary><div class="in md"><div class="table-wrap"><table><thead><tr><th>Operador</th><th>Configuración clave</th></tr></thead><tbody><tr><td><code>mfo</code></td><td>Movie File Out, <code>type = image</code>; <code>util.shoot</code> pone <code>imagefiletype</code>, <code>qualityscale</code> (JPEG), <code>file</code> (ruta única) y pulsa <code>addframe</code> al inicio del frame: escribe esa imagen en otro hilo</td></tr><tr><td><code>st_size</code></td><td>Resolution TOP custom por expresión (<code>util.still_size</code>)</td></tr><tr><td><code>st_alpha</code></td><td>GLSL <code>st_alpha_shader</code>: Flatten <code>rgb + fondo × (1 − a)</code>, a = 1; Keep <code>rgb / a</code> (alfa recta, la que esperan PNG / TIFF); Opaque <code>rgb</code>, a = 1. <code>format</code> 16f con EXR, 8 bits con el resto</td></tr><tr><td><code>tick_exec</code></td><td>Execute onFrameStart → <code>util.tick</code> (en reposo sale al momento)</td></tr><tr><td><code>last_shot</code></td><td>Cache TOP de 1 frame, <code>active</code> Off; <code>util.on_shot</code> lo activa, lo cocina y lo vuelve a apagar: guarda la miniatura sin coste el resto del tiempo</td></tr><tr><td><code>tile_flash</code></td><td>Constant con el <code>absTime.seconds</code> de la última foto (destello de 0,25 s en el tile)</td></tr><tr><td><code>tile_glsl</code></td><td>Solo cocina cuando el tile se ve; <code>uS</code> = (armed, segundos desde la foto, hay foto, Auto)</td></tr></tbody></table></div></div></details>
+</div>
+</section>
+<section id="workshop"><div class="sec-head"><h2><span data-l="ca" lang="ca">Taller</span><span data-l="es" lang="es">Taller</span><span data-l="en" lang="en">Workshop</span></h2></div><div class="stackv">
+<h3><span data-l="ca" lang="ca">El codi</span><span data-l="es" lang="es">El código</span><span data-l="en" lang="en">The code</span></h3><div><details class="fold src" id="src-util"><summary><code>util</code> <small>python · 363 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python"># util de stillXPORT: reloj, nombre único y disparo (idle → armed → disparo en el inicio de un frame).
+# tick() corre en cada frame desde tick_exec pero en reposo sale al momento.
+import datetime
+import math
+import os
+import re
+import shutil
+
+STATE = {}
+EXT = {&#x27;png&#x27;: &#x27;png&#x27;, &#x27;jpeg&#x27;: &#x27;jpg&#x27;, &#x27;tiff&#x27;: &#x27;tif&#x27;, &#x27;exr&#x27;: &#x27;exr&#x27;}
+
+
+def st_of(comp):
+	return STATE.setdefault(comp.path, {&#x27;mode&#x27;: &#x27;idle&#x27;, &#x27;target&#x27;: 0.0, &#x27;queue&#x27;: [], &#x27;token&#x27;: 0, &#x27;burst&#x27;: None})
+
+
+def rate(comp):
+	p = comp.par
+	mode = p.Sync.eval()
+	if mode == &#x27;manual&#x27;:
+		return max(p.Bpm.eval(), 1.0) / 60.0
+	if mode == &#x27;free&#x27;:
+		return 1.0
+	t = op(&#x27;/local/time&#x27;)
+	try:
+		return float(t.par.tempo.eval()) / 60.0 if t is not None else float(comp.time.tempo) / 60.0
+	except Exception:
+		return 2.0
+
+
+def beats(comp):
+	n = comp.op(&#x27;null_beats&#x27;)
+	return float(n[0].eval()) if n is not None and n.numChans else 0.0
+
+
+def bpb(comp):
+	return max(1, int(comp.par.Beatsperbar.eval()))
+
+
+def still_dir(comp):
+	d = comp.par.Folder.eval().strip()
+	return d if d else os.path.join(os.path.expanduser(&#x27;~&#x27;), &#x27;Documents&#x27;, &#x27;stillXPORT&#x27;)
+
+
+def clean(s):
+	s = &#x27;&#x27;.join(ch if (ch.isalnum() or ch in &#x27; -_&#x27;) else &#x27;_&#x27; for ch in s).strip().replace(&#x27; &#x27;, &#x27;_&#x27;)
+	return s or &#x27;still&#x27;
+
+
+def new_file(comp, suffix=&#x27;&#x27;):
+	&quot;&quot;&quot;Ruta única: Title_fecha_hora o Title_NNN (siguiente número libre de ese título); nunca sobrescribe.&quot;&quot;&quot;
+	d = still_dir(comp)
+	os.makedirs(d, exist_ok=True)
+	title = clean(comp.par.Title.eval())
+	ext = EXT.get(comp.par.Format.eval(), &#x27;png&#x27;)
+	if comp.par.Naming.eval() == &#x27;number&#x27;:
+		pat = re.compile(r&#x27;^&#x27; + re.escape(title) + r&#x27;_(\d+)(_|\.)&#x27;, re.IGNORECASE)
+		used = [int(m.group(1)) for f in os.listdir(d) for m in [pat.match(f)] if m]
+		base = &#x27;%s_%03d%s&#x27; % (title, (max(used) + 1) if used else 1, suffix)
+	else:
+		base = &#x27;%s_%s%s&#x27; % (title, datetime.datetime.now().strftime(&#x27;%Y-%m-%d_%H%M%S&#x27;), suffix)
+	path = os.path.join(d, base + &#x27;.&#x27; + ext)
+	k = 2
+	while os.path.exists(path):
+		path = os.path.join(d, &#x27;%s_%d.%s&#x27; % (base, k, ext))
+		k += 1
+	return path
+
+
+def disk_free(comp):
+	try:
+		d = still_dir(comp)
+		while d and not os.path.isdir(d):
+			d = os.path.dirname(d)
+		return shutil.disk_usage(d).free / 1e9
+	except Exception:
+		return -1.0
+
+
+def set_ro(comp, name, v):
+	p = getattr(comp.par, name)
+	if p.eval() != v:
+		p.readOnly = False
+		p.val = v
+		p.readOnly = True
+
+
+def label(comp, s):
+	d = comp.op(&#x27;tile_label&#x27;)
+	if d is not None and d[0, 0].val != s:
+		d[0, 0] = s
+
+
+def write_state(comp, armed=None, shot=None):
+	s = comp.op(&#x27;state&#x27;)
+	if armed is not None and s.par.const0value.eval() != armed:
+		s.par.const0value = armed
+	if shot is not None:
+		s.par.const1value = shot
+	c = comp.par.Shots.eval()
+	if s.par.const2value.eval() != c:
+		s.par.const2value = c
+
+
+def unit(comp):
+	return {&#x27;now&#x27;: 0, &#x27;beat&#x27;: 1, &#x27;bar&#x27;: bpb(comp)}[comp.par.Start.eval()]
+
+
+def next_beat(comp, u):
+	b = beats(comp)
+	return -1e12 if u == 0 else (math.floor(b / u + 1e-6) + 1) * u
+
+
+def snap_pulse(comp):
+	&quot;&quot;&quot;Snap en un pad: reposo → arma (o dispara ya con Start = Now, en el siguiente inicio de frame); armado → cancela.&quot;&quot;&quot;
+	st = st_of(comp)
+	if st[&#x27;mode&#x27;] != &#x27;idle&#x27;:
+		cancel(comp)
+		return
+	gb = disk_free(comp)
+	set_ro(comp, &#x27;Diskfree&#x27;, (&#x27;%.1f GB&#x27; % gb) if gb &gt;= 0 else &#x27;?&#x27;)
+	if 0 &lt;= gb &lt; 0.5:
+		set_ro(comp, &#x27;State&#x27;, &#x27;Low disk space (%.1f GB)&#x27; % gb)
+		label(comp, &#x27;LOW DISK SPACE&#x27;)
+		return
+	start_queue(comp, [next_beat(comp, unit(comp))])
+
+
+def start_queue(comp, targets, burst=None):
+	st = st_of(comp)
+	st[&#x27;mode&#x27;] = &#x27;armed&#x27;
+	st[&#x27;queue&#x27;] = list(targets)
+	st[&#x27;burst&#x27;] = burst
+	st[&#x27;token&#x27;] += 1
+	write_state(comp, armed=1)
+	label(comp, &#x27;ARMED&#x27;)
+
+
+def cancel(comp):
+	st = st_of(comp)
+	st[&#x27;mode&#x27;] = &#x27;idle&#x27;
+	st[&#x27;queue&#x27;] = []
+	st[&#x27;burst&#x27;] = None
+	set_ro(comp, &#x27;State&#x27;, &#x27;Cancelled&#x27;)
+	label(comp, &#x27;READY&#x27;)
+	write_state(comp, armed=0)
+
+
+def shoot(comp, suffix=&#x27;&#x27;):
+	&quot;&quot;&quot;Una foto: ruta única al Movie File Out y addframe (lo escribe en otro hilo).&quot;&quot;&quot;
+	m = comp.op(&#x27;mfo&#x27;)
+	fmt = comp.par.Format.eval()
+	try:
+		path = new_file(comp, suffix)
+	except Exception as e:
+		set_ro(comp, &#x27;State&#x27;, &#x27;Folder error: %s&#x27; % e)
+		label(comp, &#x27;FOLDER ERROR&#x27;)
+		return None
+	m.par.imagefiletype = fmt
+	m.par.qualityscale = comp.par.Quality.eval() if fmt == &#x27;jpeg&#x27; else 1.0
+	m.par.file = path
+	m.par.addframe.pulse()
+	set_ro(comp, &#x27;Shots&#x27;, comp.par.Shots.eval() + 1)
+	set_ro(comp, &#x27;Lastfile&#x27;, path)
+	write_state(comp, shot=1)
+	run(&quot;args[0].op(&#x27;state&#x27;).par.const1value = 0&quot;, comp, delayFrames=1)
+	on_shot(comp, path)
+	return path
+
+
+def on_shot(comp, path):
+	&quot;&quot;&quot;Enganche tras cada foto (la fase 2 guarda la miniatura para el tile).&quot;&quot;&quot;
+	return
+
+
+def tick(comp):
+	st = STATE.get(comp.path)
+	if st is None or st[&#x27;mode&#x27;] == &#x27;idle&#x27;:
+		return
+	b = beats(comp)
+	if not st[&#x27;queue&#x27;]:
+		st[&#x27;mode&#x27;] = &#x27;idle&#x27;
+		write_state(comp, armed=0)
+		return
+	t = st[&#x27;queue&#x27;][0]
+	if b &lt; t - 1e-6:
+		left = (t - b) / max(rate(comp), 1e-6)
+		set_ro(comp, &#x27;State&#x27;, &#x27;Armed: shot in %.1f s&#x27; % left)
+		label(comp, &#x27;ARMED  ·  %d&#x27; % int(math.ceil(t - b - 1e-6)))
+		return
+	st[&#x27;queue&#x27;].pop(0)
+	path = shoot(comp, after_shot_suffix(comp, st))
+	if path is None:
+		cancel(comp)
+		return
+	name = os.path.basename(path)
+	if st[&#x27;queue&#x27;]:
+		set_ro(comp, &#x27;State&#x27;, &#x27;Shot %s&#x27; % name)
+		return
+	st[&#x27;mode&#x27;] = &#x27;idle&#x27;
+	write_state(comp, armed=0)
+	set_ro(comp, &#x27;State&#x27;, &#x27;Saved %s&#x27; % name)
+	label(comp, &#x27;SHOT  &#x27; + name)
+	run(&quot;args[0].op(&#x27;util&#x27;).module.label_ready(args[0], args[1])&quot;, comp, st[&#x27;token&#x27;], delayFrames=int(project.cookRate * 2))
+
+
+def after_shot_suffix(comp, st):
+	&quot;&quot;&quot;Sufijo del nombre de esta foto (la fase 2 lo usa para las ráfagas: _01, _02…).&quot;&quot;&quot;
+	return &#x27;&#x27;
+
+
+def label_ready(comp, token):
+	st = st_of(comp)
+	if st[&#x27;token&#x27;] == token and st[&#x27;mode&#x27;] == &#x27;idle&#x27;:
+		label(comp, &#x27;READY&#x27;)
+
+
+def open_folder(comp):
+	d = still_dir(comp)
+	try:
+		os.makedirs(d, exist_ok=True)
+		os.startfile(d)
+	except Exception as e:
+		set_ro(comp, &#x27;State&#x27;, &#x27;Cannot open the folder: %s&#x27; % e)
+
+
+def still_size(comp):
+	s = comp.par.Size.eval()
+	i = comp.op(&#x27;in1&#x27;)
+	w, h = (i.width, i.height) if i is not None and i.width &gt; 1 else (1280, 720)
+	if s == &#x27;half&#x27;:
+		return max(16, w // 2), max(16, h // 2)
+	if s == &#x27;custom&#x27;:
+		return int(comp.par.Customsize1.eval()), int(comp.par.Customsize2.eval())
+	return w, h
+
+# ---- build2: Burst, Auto, tile ----
+
+import time
+
+_new_file_b1 = new_file
+_tick_b1 = tick
+_cancel_b1 = cancel
+
+
+def new_file(comp, suffix=&#x27;&#x27;):
+	&quot;&quot;&quot;En una ráfaga todas las fotos comparten nombre (el de la 1.ª) con sufijos _01, _02…&quot;&quot;&quot;
+	b = st_of(comp).get(&#x27;burst&#x27;)
+	if not b or not suffix:
+		return _new_file_b1(comp, suffix)
+	if b.get(&#x27;stem&#x27;) is None:
+		path = _new_file_b1(comp, suffix)
+		d, f = os.path.split(path)
+		stem, ext = os.path.splitext(f)
+		b[&#x27;stem&#x27;] = os.path.join(d, stem[:len(stem) - len(suffix)] if stem.endswith(suffix) else stem)
+		b[&#x27;ext&#x27;] = ext
+		return path
+	path = b[&#x27;stem&#x27;] + suffix + b[&#x27;ext&#x27;]
+	k = 2
+	while os.path.exists(path):
+		path = &#x27;%s%s_%d%s&#x27; % (b[&#x27;stem&#x27;], suffix, k, b[&#x27;ext&#x27;])
+		k += 1
+	return path
+
+
+def after_shot_suffix(comp, st):
+	b = st.get(&#x27;burst&#x27;)
+	if not b:
+		return &#x27;&#x27;
+	b[&#x27;i&#x27;] += 1
+	return &#x27;_%02d&#x27; % b[&#x27;i&#x27;]
+
+
+_snap_b1 = snap_pulse
+
+
+def free_auto(comp):
+	&quot;&quot;&quot;Con Auto esperando su compás, Snap / Burst disparan igual (Auto se vuelve a armar después).&quot;&quot;&quot;
+	st = st_of(comp)
+	if st.get(&#x27;auto&#x27;) and st[&#x27;mode&#x27;] == &#x27;armed&#x27;:
+		st[&#x27;auto&#x27;] = False
+		st[&#x27;mode&#x27;] = &#x27;idle&#x27;
+		st[&#x27;queue&#x27;] = []
+
+
+def snap_pulse(comp):
+	free_auto(comp)
+	_snap_b1(comp)
+
+
+def burst_pulse(comp):
+	&quot;&quot;&quot;Burst: reposo → arma N fotos (la 1.ª en el golpe de Start, luego cada intervalo); armada → cancela.&quot;&quot;&quot;
+	free_auto(comp)
+	st = st_of(comp)
+	if st[&#x27;mode&#x27;] != &#x27;idle&#x27;:
+		cancel(comp)
+		return
+	n = max(2, int(comp.par.Burstcount.eval()))
+	iv = float(comp.par.Burstinterval.eval())
+	step = iv if comp.par.Burstunit.eval() == &#x27;beats&#x27; else iv * rate(comp)
+	t0 = next_beat(comp, unit(comp))
+	if t0 &lt; -1e11:
+		t0 = beats(comp)
+	start_queue(comp, [t0 + k * step for k in range(n)], {&#x27;n&#x27;: n, &#x27;i&#x27;: 0, &#x27;stem&#x27;: None})
+
+
+def cancel(comp):
+	_cancel_b1(comp)
+
+
+def auto_target(comp):
+	u = int(comp.par.Autoevery.eval()) * bpb(comp)
+	return (math.floor(beats(comp) / u + 1e-6) + 1) * u
+
+
+def tick(comp):
+	&quot;&quot;&quot;Auto: en reposo, la siguiente foto en el próximo inicio de N compases (se arma sola).&quot;&quot;&quot;
+	st = STATE.get(comp.path)
+	if comp.par.Auto.eval():
+		st = st_of(comp)
+		if st[&#x27;mode&#x27;] == &#x27;idle&#x27;:
+			st[&#x27;mode&#x27;] = &#x27;armed&#x27;
+			st[&#x27;queue&#x27;] = [auto_target(comp)]
+			st[&#x27;burst&#x27;] = None
+			st[&#x27;auto&#x27;] = True
+		elif st.get(&#x27;auto&#x27;) and st[&#x27;queue&#x27;]:
+			left = st[&#x27;queue&#x27;][0] - beats(comp)
+			label(comp, &#x27;AUTO  ·  NEXT IN %d&#x27; % int(math.ceil(left - 1e-6)))
+			set_ro(comp, &#x27;State&#x27;, &#x27;Auto: next shot in %.1f s&#x27; % (left / max(rate(comp), 1e-6)))
+			if left &gt; 1e-6:
+				return
+	elif st is not None and st.get(&#x27;auto&#x27;):
+		st[&#x27;auto&#x27;] = False
+		if st[&#x27;mode&#x27;] == &#x27;armed&#x27;:
+			_cancel_b1(comp)
+		return
+	_tick_b1(comp)
+	st = STATE.get(comp.path)
+	if st and st.get(&#x27;burst&#x27;) and st[&#x27;mode&#x27;] != &#x27;idle&#x27;:
+		b = st[&#x27;burst&#x27;]
+		label(comp, &#x27;BURST  %d / %d&#x27; % (b[&#x27;i&#x27;], b[&#x27;n&#x27;]))
+		set_ro(comp, &#x27;State&#x27;, &#x27;Burst %d / %d&#x27; % (b[&#x27;i&#x27;], b[&#x27;n&#x27;]))
+	elif st and st[&#x27;mode&#x27;] == &#x27;idle&#x27;:
+		st[&#x27;burst&#x27;] = None
+		st[&#x27;auto&#x27;] = False
+
+
+def on_shot(comp, path):
+	&quot;&quot;&quot;Miniatura de la foto para el tile (Cache de 1 frame, activo solo en este cook) y momento del destello.&quot;&quot;&quot;
+	st_of(comp)[&#x27;shot_t&#x27;] = time.perf_counter()
+	c = comp.op(&#x27;last_shot&#x27;)
+	if c is not None:
+		c.par.active = True
+		c.cook(force=True)
+		c.par.active = False
+	comp.op(&#x27;tile_flash&#x27;).par.const0value = absTime.seconds
+
+
+def tile_res(comp):
+	i = comp.op(&#x27;in1&#x27;)
+	w, h = (i.width, i.height) if i is not None and i.width &gt; 1 else (16, 9)
+	return 640, max(120, int(round(640 * h / w)))
+</pre></details><details class="fold src" id="src-snap_exec"><summary><code>snap_exec</code> <small>python · 28 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python">def onPulse(par):
+	u = op(&#x27;util&#x27;).module
+	if par.name == &#x27;Snap&#x27;:
+		u.snap_pulse(parent())
+	elif par.name == &#x27;Burst&#x27;:
+		u.burst_pulse(parent())
+	elif par.name == &#x27;Openfolder&#x27;:
+		u.open_folder(parent())
+	return
+
+def onValueChange(par, prev):
+	return
+
+def onValuesChanged(changes):
+	return
+
+def onExpressionChange(par, val, prev):
+	return
+
+def onExportChange(par, val, prev):
+	return
+
+def onEnableChange(par, val, prev):
+	return
+
+def onModeChange(par, val, prev):
+	return
+</pre></details><details class="fold src" id="src-tick_exec"><summary><code>tick_exec</code> <small>python · 28 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python">def onFrameStart(frame):
+	op(&#x27;util&#x27;).module.tick(parent())
+	return
+
+def onStart():
+	return
+
+def onCreate():
+	return
+
+def onExit():
+	return
+
+def onFrameEnd(frame):
+	return
+
+def onPlayStateChange(state):
+	return
+
+def onDeviceChange():
+	return
+
+def onProjectPreSave():
+	return
+
+def onProjectPostSave():
+	return
+</pre></details><details class="fold src" id="src-tile_shader"><summary><code>tile_shader</code> <small>glsl · 40 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="glsl">// stillXPORT: tile. Entradas: 0 = lo que entra (pequeño), 1 = texto (banda de arriba), 2 = última foto.
+uniform vec4 uS;    // armed, segundos desde la última foto, hay foto, Auto
+out vec4 fragColor;
+#define BAND 44.0
+void main() {
+	vec2 res = uTDOutputInfo.res.zw;
+	vec2 px = vUV.st * res;
+	vec3 c = texture(sTD2DInputs[0], vUV.st).rgb;
+	bool armed = uS.x &gt; 0.5, auto_ = uS.w &gt; 0.5;
+	float age = uS.y;
+	// destello al disparar (0,25 s)
+	float fl = uS.z &gt; 0.5 ? clamp(1.0 - age / 0.25, 0.0, 1.0) : 0.0;
+	c = mix(c, vec3(1.0), fl * 0.85);
+	// última foto abajo a la derecha (30 %), con marco blanco
+	if (uS.z &gt; 0.5) {
+		vec2 sz = res * 0.3, lo = vec2(res.x - sz.x - 10.0, 10.0);
+		vec2 q = (px - lo) / sz;
+		if (all(greaterThanEqual(q, vec2(-2.0) / sz)) &amp;&amp; all(lessThanEqual(q, vec2(1.0) + vec2(2.0) / sz))) {
+			bool inner = all(greaterThanEqual(q, vec2(0.0))) &amp;&amp; all(lessThanEqual(q, vec2(1.0)));
+			c = inner ? texture(sTD2DInputs[2], q).rgb : vec3(1.0);
+		}
+	}
+	// banda oscura arriba para el texto
+	if (px.y &gt; res.y - BAND) c *= 0.3;
+	vec3 col = armed &amp;&amp; !auto_ ? vec3(1.0, 0.68, 0.0) : auto_ ? vec3(0.2, 0.85, 0.38) : vec3(0.42);
+	float bw = armed || auto_ ? 6.0 : 3.0;
+	float e = min(min(px.x, res.x - px.x), min(px.y, res.y - px.y));
+	if (e &lt; bw) c = col;
+	// punto: aro de cámara
+	float d = length(px - vec2(bw + 20.0, res.y - BAND * 0.5));
+	c = mix(c, col, clamp(1.5 - abs(d - 9.0), 0.0, 1.0));
+	c = mix(c, vec3(1.0), clamp(4.5 - d, 0.0, 1.0) * max(fl, armed ? 0.0 : 0.0));
+	// texto (blanco, premultiplicado)
+	if (px.y &gt; res.y - BAND) {
+		vec4 tx = texture(sTD2DInputs[1], vec2(vUV.s, (px.y - (res.y - BAND)) / BAND));
+		c = c * (1.0 - tx.a) + tx.rgb;
+	}
+	fragColor = TDOutputSwizzle(vec4(c, 1.0));
+}
+</pre></details><details class="fold src" id="src-st_alpha_shader"><summary><code>st_alpha_shader</code> <small>glsl · 15 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="glsl">// stillXPORT: alfa de la foto. Entrada premultiplicada (como sale de los módulos de la librería).
+//   Flatten: sobre el color de fondo, opaca (lo que se ve) · Keep: alfa recta (los PNG / TIFF guardan el color sin
+//   premultiplicar: si no, los bordes salen oscuros) · Opaque: el color tal cual, alfa 1.
+uniform vec4 uA;    // modo (0 flatten, 1 keep, 2 opaque), fondo r g b en uB
+uniform vec4 uB;
+out vec4 fragColor;
+void main() {
+	vec4 c = texture(sTD2DInputs[0], vUV.st);
+	vec4 o;
+	if (uA.x &lt; 0.5) o = vec4(c.rgb + uB.rgb * (1.0 - c.a), 1.0);
+	else if (uA.x &lt; 1.5) o = c.a &gt; 1e-5 ? vec4(c.rgb / c.a, c.a) : vec4(0.0);
+	else o = vec4(c.rgb, 1.0);
+	fragColor = TDOutputSwizzle(o);
+}
+</pre></details></div>
+<div><p class="esn"><span data-l="ca" lang="ca">Aquesta part és en castellà.</span><span data-l="es" lang="es"></span><span data-l="en" lang="en">This part is in Spanish.</span></p>
+<details class="fold "><summary>Decisiones de diseño</summary><div class="in md"><ul><li><b>Movie File Out en modo imagen, no <code>TOP.save()</code></b>: medido a 1280 × 720, guardar desde Python bloquea el frame (PNG 408–441 ms, JPEG 30–51, EXR 82); el Movie File Out escribe en otro hilo y los frames de las fotos duran 16–17 ms, como el resto.</li><li><b>La foto, siempre al inicio de un frame</b> (también Now): cae en el frame del golpe (Next Bar → beat múltiplo del compás).</li><li><b>Alfa</b>: los módulos de la librería sacan alfa premultiplicado; PNG y TIFF guardan alfa recta, así que Keep divide el color por el alfa (si no, los bordes salen oscuros). Flatten = lo que se ve sobre un color; Opaque ignora el alfa.</li><li><b>Una cola de objetivos</b> para Snap, Burst y Auto: el mismo <code>tick</code> dispara las tres.</li><li><b>Burst con un nombre</b>: todas las fotos comparten el de la primera con sufijos (con Title + número no salta al número siguiente en cada foto).</li><li><b>Auto convive con el pad</b>: Snap o Burst con Auto esperando disparan igual y Auto se vuelve a armar después.</li><li><b>Tile</b>: miniatura de la última foto con un Cache TOP que solo se activa en el disparo (no cocina el resto del tiempo) y un destello breve.</li><li>Mismo patrón XPORT que recXPORT (<code>out1</code> paso directo, <code>out2</code> estado, nombres únicos, aviso de disco).</li></ul></div></details>
+<details class="fold "><summary>Lo que falló y cómo se arregló</summary><div class="in md"><div class="table-wrap"><table><thead><tr><th>Síntoma</th><th>Causa</th><th>Solución</th></tr></thead><tbody><tr><td>Guardar una foto congela el show 0,4 s (PNG)</td><td><code>TOP.save()</code> comprime en el hilo principal</td><td>Movie File Out <code>type = image</code> + <code>addframe</code></td></tr><tr><td>(Previsto) bordes oscuros en PNG con transparencia</td><td>TD trabaja en premultiplicado y PNG guarda alfa recta</td><td>Keep divide por el alfa; verificado leyendo el archivo: (255, 128, 0) con alfa 127</td></tr><tr><td>Con Title + número, una ráfaga daría still_007_01, still_008_02…</td><td><code>new_file</code> busca el siguiente número libre en cada foto</td><td>La ráfaga guarda el nombre de la 1.ª y solo cambia el sufijo</td></tr><tr><td>Snap con Auto esperando habría cancelado Auto sin foto</td><td>Snap en estado armado = cancelar</td><td><code>free_auto</code>: con Auto esperando, Snap / Burst disparan y Auto se rearma</td></tr></tbody></table></div></div></details>
+<details class="fold "><summary>Cuánto cuesta</summary><div class="in md"><p>1280 × 720:</p>
+<div class="table-wrap"><table><thead><tr><th>Pieza</th><th>Coste</th></tr></thead><tbody><tr><td>En reposo</td><td><code>tick</code> &lt; 1 µs; nada más cocina</td></tr><tr><td>Una foto (PNG / JPEG / EXR)</td><td>frame de 16–17 ms (sin tirón); Movie File Out 0,15–1 ms de CPU</td></tr><tr><td>Tamaño (imagen con ruido)</td><td>PNG ~800 KB · JPEG ~340 KB · TIFF ~2,7 MB · EXR ~1,2 MB</td></tr><tr><td>Tile</td><td>solo cuando se ve</td></tr></tbody></table></div></div></details>
+</div>
+</div></section>
+<div class="pn"><a class="r-out" href="recXPORT.html">← recXPORT</a><a class="r-src" href="gridGEN.html">gridGEN →</a></div></div></div></div>
+<script type="application/json" id="mod-data">{"name":"stillXPORT","ver":"1.0.0","pages":[{"page":"Snap","pars":[{"n":"Snap","l":"Snap (arm / cancel)","s":"Pulse","t":"Snap"},{"n":"Start","l":"Start","s":"Menu","t":"Start","d":"bar","m":["Now","Next Beat","Next Bar"],"mn":["now","beat","bar"]},{"n":"Burst","l":"Burst (arm / cancel)","s":"Pulse","t":"Burst","sec":1},{"n":"Burstcount","l":"Burst Shots","s":"Int","t":"Burstcount","d":8,"r":[2.0,32.0]},{"n":"Burstunit","l":"Burst Interval Unit","s":"Menu","t":"Burstunit","d":"beats","m":["Beats","Seconds"],"mn":["beats","seconds"]},{"n":"Burstinterval","l":"Burst Interval","s":"Float","t":"Burstinterval","d":1.0,"r":[0.05,8.0]},{"n":"Auto","l":"Auto (one shot every N bars)","s":"Toggle","t":"Auto","sec":1,"d":false},{"n":"Autoevery","l":"Auto Every (bars)","s":"Menu","t":"Autoevery","d":"8","m":["1","2","4","8","16","32"],"mn":["1","2","4","8","16","32"]}]},{"page":"File","pars":[{"n":"Folder","l":"Folder (empty = Documents/stillXPORT)","s":"Folder","t":"Folder","d":""},{"n":"Title","l":"Title","s":"Str","t":"Title","d":"still"},{"n":"Naming","l":"Naming","s":"Menu","t":"Naming","d":"date","m":["Title + Date and Time","Title + Number"],"mn":["date","number"]},{"n":"Openfolder","l":"Open Folder","s":"Pulse","t":"Openfolder"}]},{"page":"Format","pars":[{"n":"Format","l":"Format","s":"Menu","t":"Format","d":"png","m":["PNG (lossless, alpha)","JPEG (small)","TIFF (lossless, alpha)","EXR (16-bit float, for retouching)"],"mn":["png","jpeg","tiff","exr"]},{"n":"Quality","l":"JPEG Quality","s":"Float","t":"Quality","d":0.9,"r":[0.1,1.0]},{"n":"Alpha","l":"Alpha","s":"Menu","t":"Alpha","d":"keep","m":["Flatten on Background (as seen)","Keep Transparency","Opaque (ignore alpha)"],"mn":["flatten","keep","opaque"]},{"n":"Backgroundr","l":"Background","s":"RGBA","t":"Background","d":0.0,"r":[0.0,1.0]},{"n":"Backgroundg","l":"Background","s":"RGBA","t":"Background","d":0.0,"r":[0.0,1.0]},{"n":"Backgroundb","l":"Background","s":"RGBA","t":"Background","d":0.0,"r":[0.0,1.0]},{"n":"Size","l":"Size","s":"Menu","t":"Size","d":"input","m":["Input","Half","Custom"],"mn":["input","half","custom"]},{"n":"Customsize1","l":"Custom Size","s":"Int","t":"Customsize","d":1280,"r":[16.0,3840.0]},{"n":"Customsize2","l":"Custom Size","s":"Int","t":"Customsize","d":720,"r":[16.0,3840.0]}]},{"page":"Tempo","pars":[{"n":"Sync","l":"Tempo Sync","s":"Menu","t":"Sync","d":"timeline","m":["Timeline Tempo","Manual BPM","Free (1 beat = 1 s)"],"mn":["timeline","manual","free"]},{"n":"Bpm","l":"Manual BPM","s":"Float","t":"Bpm","d":120.0,"r":[40.0,200.0]},{"n":"Beatsperbar","l":"Beats per Bar","s":"Int","t":"Beatsperbar","d":4,"r":[1.0,16.0]}]},{"page":"Status","pars":[{"n":"State","l":"State","s":"Str","t":"State","ro":1,"d":"Ready"},{"n":"Shots","l":"Shots","s":"Int","t":"Shots","ro":1,"d":0,"r":[0.0,10.0]},{"n":"Lastfile","l":"Last File","s":"Str","t":"Lastfile","ro":1,"d":""},{"n":"Diskfree","l":"Disk Free","s":"Str","t":"Diskfree","ro":1,"d":""}]},{"page":"About","pars":[{"n":"Version","l":"Version","s":"Str","t":"Version","ro":1,"d":"1.0.0"},{"n":"Module","l":"Module","s":"Str","t":"Module","ro":1,"d":"stillXPORT · Módulo 43 · XPORT"},{"n":"Docs","l":"Docs","s":"Str","t":"Docs","ro":1,"d":"docs/modulos/stillXPORT_documentacion.md"},{"n":"Author","l":"Author","s":"Str","t":"Author","ro":1,"sec":1,"d":"l1vmet3s.av"},{"n":"License","l":"License","s":"Str","t":"License","ro":1,"d":"CC BY 4.0 · Creative Commons Attribution 4.0 International"},{"n":"Attribution","l":"Attribution","s":"Str","t":"Attribution","ro":1,"d":"stillXPORT 1.0.0 by l1vmet3s.av, CC BY 4.0"},{"n":"Licenseurl","l":"License URL","s":"Str","t":"Licenseurl","ro":1,"d":"https://creativecommons.org/licenses/by/4.0/"}]}],"net":[{"n":"in1","ty":"inTOP","f":"TOP","x":0,"y":0,"w":130,"h":90},{"n":"mfo","ty":"moviefileoutTOP","f":"TOP","x":700,"y":0,"w":130,"h":90,"i":["null_still"],"e":[["fps","me.time.rate"]]},{"n":"out1","ty":"outTOP","f":"TOP","x":875,"y":150,"w":130,"h":90,"i":["in1"]},{"n":"out2","ty":"outCHOP","f":"CHOP","x":350,"y":-650,"w":130,"h":90,"i":["null_state"],"e":[["autoexportroot","parent()"]]},{"n":"util","ty":"textDAT","f":"DAT","x":0,"y":300,"w":130,"h":90},{"n":"state","ty":"constantCHOP","f":"CHOP","x":0,"y":-650,"w":130,"h":90,"e":[["rate","me.time.rate"],["autoexportroot","parent()"],["const3value","float(parent().par.Auto)"]]},{"n":"st_size","ty":"resolutionTOP","f":"TOP","x":175,"y":0,"w":130,"h":90,"i":["in1"],"e":[["resolutionw","op('util').module.still_size(parent())[0]"],["resolutionh","op('util').module.still_size(parent())[1]"]]},{"n":"beat_lib","ty":"constantCHOP","f":"CHOP","x":175,"y":-450,"w":130,"h":90,"e":[["const0value","op('libclock').module.held(parent(), op('beat_rate')[0].eval() > 0)"],["rate","me.time.rate"],["autoexportroot","parent()"]]},{"n":"beat_src","ty":"switchCHOP","f":"CHOP","x":350,"y":-300,"w":130,"h":90,"i":["beat_speed","beat_lib"],"e":[["index","1 if parent().par.Sync.eval() == 'timeline' else 0"],["autoexportroot","parent()"]]},{"n":"libclock","ty":"textDAT","f":"DAT","x":525,"y":-150,"w":130,"h":90},{"n":"st_alpha","ty":"glslTOP","f":"TOP","x":350,"y":0,"w":130,"h":90,"i":["st_size"],"e":[["vec0valuex","['flatten', 'keep', 'opaque'].index(parent().par.Alpha.eval())"],["format","'rgba16float' if parent().par.Format.eval() == 'exr' else 'rgba8fixed'"],["vec1valuex","parent().par.Backgroundr"],["vec1valuey","parent().par.Backgroundg"],["vec1valuez","parent().par.Backgroundb"]],"rf":["st_alpha_shader"]},{"n":"tile_src","ty":"resolutionTOP","f":"TOP","x":1050,"y":0,"w":130,"h":90,"i":["in1"],"e":[["resolutionw","op('util').module.tile_res(parent())[0]"],["resolutionh","op('util').module.tile_res(parent())[1]"]]},{"n":"beat_rate","ty":"constantCHOP","f":"CHOP","x":0,"y":-300,"w":130,"h":90,"e":[["const0value","op('util').module.rate(parent())"],["rate","me.time.rate"],["autoexportroot","parent()"]]},{"n":"last_shot","ty":"cacheTOP","f":"TOP","x":1050,"y":-150,"w":130,"h":90,"i":["tile_src"]},{"n":"null_tile","ty":"nullTOP","f":"TOP","x":1400,"y":0,"w":130,"h":90,"i":["tile_glsl"]},{"n":"snap_exec","ty":"parameterexecuteDAT","f":"DAT","x":700,"y":-450,"w":130,"h":90,"e":[["fromop","parent()"]],"rf":[".."]},{"n":"tick_exec","ty":"executeDAT","f":"DAT","x":700,"y":-300,"w":130,"h":90,"e":[["fromop","parent()"]]},{"n":"tile_glsl","ty":"glslTOP","f":"TOP","x":1225,"y":0,"w":130,"h":90,"i":["tile_src","tile_text","last_shot"],"e":[["vec0valuex","op('null_state')['armed']"],["vec0valuey","absTime.seconds - op('tile_flash')['t']"],["vec0valuez","float(parent().par.Shots > 0)"],["vec0valuew","float(parent().par.Auto)"]],"rf":["tile_shader"]},{"n":"tile_text","ty":"textTOP","f":"TOP","x":1050,"y":-300,"w":130,"h":90,"e":[["resolutionw","op('util').module.tile_res(parent())[0]"]],"rf":["tile_label"]},{"n":"beat_speed","ty":"speedCHOP","f":"CHOP","x":175,"y":-300,"w":130,"h":90,"i":["beat_rate"],"e":[["autoexportroot","parent()"]]},{"n":"null_beats","ty":"nullCHOP","f":"CHOP","x":525,"y":-300,"w":130,"h":90,"i":["beat_src"],"e":[["autoexportroot","parent()"]]},{"n":"null_state","ty":"nullCHOP","f":"CHOP","x":175,"y":-650,"w":130,"h":90,"i":["state"],"e":[["autoexportroot","parent()"]]},{"n":"null_still","ty":"nullTOP","f":"TOP","x":525,"y":0,"w":130,"h":90,"i":["st_alpha"]},{"n":"tile_flash","ty":"constantCHOP","f":"CHOP","x":1050,"y":-450,"w":130,"h":90,"e":[["rate","me.time.rate"],["autoexportroot","parent()"]]},{"n":"tile_label","ty":"tableDAT","f":"DAT","x":0,"y":-800,"w":130,"h":90},{"n":"tile_shader","ty":"textDAT","f":"DAT","x":1225,"y":150,"w":130,"h":90,"dk":"tile_glsl"},{"n":"st_alpha_shader","ty":"textDAT","f":"DAT","x":350,"y":150,"w":130,"h":90,"dk":"st_alpha"}],"notes":{"Snap":"Reposo → arma (o foto ya con Now); armado → cancela","Start":"La foto en el golpe del reloj común","Burst":"N fotos a tempo; armado → cancela","Burstcount":"Fotos de la ráfaga","Burstinterval":"Separación entre fotos","Auto":"Una foto en cada inicio de N compases","Autoevery":"Compases","Folder":"Vacía = Documentos/stillXPORT","Title":"Se limpia de caracteres raros","Naming":"Fecha y hora / número (siguiente libre); ráfaga: _01, _02…","Openfolder":"Abre la carpeta","Format":"PNG / JPEG / TIFF / EXR","Quality":"Solo JPEG","Alpha":"Flatten: sobre Background · Keep: alfa recta · Opaque","Backgroundr":"Con Flatten","Backgroundg":"Con Flatten","Backgroundb":"Con Flatten","Customsize1":"Con Size Custom","Customsize2":"Con Size Custom","Sync":"Timeline = reloj común (libclock)","Bpm":"Tempo propio, solo con Sync = Manual","Beatsperbar":"Para Next Bar y Auto","State":"Ready / Armed / Burst i / n / Saved","Shots":"Fotos hechas","Lastfile":"Ruta de la última","Diskfree":"Libre en el disco","Version":"Versión del módulo","Module":"Nombre original del módulo","Docs":"Solo lectura","Author":"Firma","License":"Puedes usarlo, cambiarlo y compartirlo citando a l1vmet3s.av","Attribution":"Texto para citar","Licenseurl":"La licencia entera"},"types":{"cacheTOP":["Guarda els últims frames.","Guarda los últimos frames.","Keeps the last frames."],"constantCHOP":["Números fixos o calculats amb una expressió.","Números fijos o calculados con una expresión.","Fixed numbers, or numbers computed by an expression."],"executeDAT":["Executa Python al començament o al final de cada frame, o en carregar.","Ejecuta Python al principio o al final de cada frame, o al cargar.","Runs Python at the start or end of each frame, or on load."],"glslTOP":["Un shader: un petit programa que s'executa per a cada píxel a la GPU.","Un shader: un pequeño programa que se ejecuta para cada píxel en la GPU.","A shader: a small program run for every pixel on the GPU."],"inTOP":["Entrada d'imatge del mòdul.","Entrada de imagen del módulo.","The module's image input."],"moviefileoutTOP":["Grava vídeo o imatges al disc.","Graba vídeo o imágenes en el disco.","Records video or images to disk."],"nullCHOP":["No fa res: és el punt net d'on llegeixen els altres.","No hace nada: es el punto limpio de donde leen los demás.","Does nothing: it's the clean point others read from."],"nullTOP":["No fa res: el punt net d'on llegeixen els altres.","No hace nada: el punto limpio de donde leen los demás.","Does nothing: the clean point others read from."],"outCHOP":["Sortida de números del mòdul.","Salida de números del módulo.","The module's number output."],"outTOP":["Sortida d'imatge del mòdul.","Salida de imagen del módulo.","The module's image output."],"parameterexecuteDAT":["Executa Python quan canvia un paràmetre del panell.","Ejecuta Python cuando cambia un parámetro del panel.","Runs Python when a panel parameter changes."],"resolutionTOP":["Canvia la mida de la imatge.","Cambia el tamaño de la imagen.","Changes the image size."],"speedCHOP":["Suma amb el temps: converteix velocitat en posició. Així es compten els beats.","Suma con el tiempo: convierte velocidad en posición. Así se cuentan los beats.","Adds up over time: turns speed into position. That's how beats are counted."],"switchCHOP":["Tria una de les entrades.","Elige una de las entradas.","Picks one of its inputs."],"tableDAT":["Una taula de files i columnes.","Una tabla de filas y columnas.","A table of rows and columns."],"textDAT":["Text: codi Python, un shader o una nota.","Texto: código Python, un shader o una nota.","Text: Python code, a shader or a note."],"textTOP":["Dibuixa text com a imatge.","Dibuja texto como imagen.","Draws text as an image."]}}</script>
+</main>
+<div class="wrap"><footer><span>l1vmet3s.av · <a href="https://github.com/l1vmet3s/touchdesigner">GitHub</a></span><span class="cc"><b>CC BY 4.0</b> <span data-l="ca" lang="ca"><a href="https://creativecommons.org/licenses/by/4.0/deed.ca">Creative Commons Reconeixement 4.0</a></span><span data-l="es" lang="es"><a href="https://creativecommons.org/licenses/by/4.0/deed.es">Creative Commons Reconocimiento 4.0</a></span><span data-l="en" lang="en"><a href="https://creativecommons.org/licenses/by/4.0/deed.en">Creative Commons Attribution 4.0</a></span></span></footer></div>
+<script src="docs.js"></script>
+</body>
+</html>

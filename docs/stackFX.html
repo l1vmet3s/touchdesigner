@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>stackFX · l1vmet3s.av</title>
+<meta name="description" content="A rack of four effects in a chain, in any order: colour, gradmap, dither, chroma, mirror, trails and time.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Redaction+35:ital,wght@0,400;0,700;1,400&family=Datatype:wdth,wght@50..100,100..900&display=swap">
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+<div class="top"><div class="wrap"><a class="brand" href="index.html">l1vmet3s<span>.av</span></a><nav><a href="index.html" aria-current="page"><span data-l="ca" lang="ca">Mòduls</span><span data-l="es" lang="es">Módulos</span><span data-l="en" lang="en">Modules</span></a><a href="news.html"><span data-l="ca" lang="ca">Novetats</span><span data-l="es" lang="es">Novedades</span><span data-l="en" lang="en">News</span></a><a href="start.html"><span data-l="ca" lang="ca">Començar</span><span data-l="es" lang="es">Empezar</span><span data-l="en" lang="en">Start</span></a><a href="concepts.html"><span data-l="ca" lang="ca">Idees</span><span data-l="es" lang="es">Ideas</span><span data-l="en" lang="en">Ideas</span></a><a href="method.html"><span data-l="ca" lang="ca">Taller</span><span data-l="es" lang="es">Taller</span><span data-l="en" lang="en">Workshop</span></a></nav>
+<div class="langs" role="group" aria-label="Idioma"><button data-lang="ca">CA</button><button data-lang="es">ES</button><button data-lang="en">EN</button></div></div></div>
+<main>
+<div class="r-fx"><header class="wrap mh"><div class="crumb"><a href="index.html"><span data-l="ca" lang="ca">Mòduls</span><span data-l="es" lang="es">Módulos</span><span data-l="en" lang="en">Modules</span></a><span>/</span><a href="index.html?fam=FX#moduls">FX</a></div>
+<h1>stack<i>FX</i></h1><p class="lead"><span data-l="ca" lang="ca">Un rack de quatre efectes en cadena amb l&#x27;ordre que vulguis: color, gradmap, dither, chroma, mirall, esteles i temps.</span><span data-l="es" lang="es">Un rack de cuatro efectos en cadena con el orden que quieras: color, gradmap, dither, chroma, espejo, estelas y tiempo.</span><span data-l="en" lang="en">A rack of four effects in a chain, in any order: colour, gradmap, dither, chroma, mirror, trails and time.</span></p>
+<div class="facts"><span>v<b>1.0.0</b></span><span><b>79</b> <span data-l="ca" lang="ca">controls</span><span data-l="es" lang="es">controles</span><span data-l="en" lang="en">controls</span></span><span><b>55</b> <span data-l="ca" lang="ca">operadors</span><span data-l="es" lang="es">operadores</span><span data-l="en" lang="en">operators</span></span><span><b>299</b> <span data-l="ca" lang="ca">línies de codi</span><span data-l="es" lang="es">líneas de código</span><span data-l="en" lang="en">lines of code</span></span><span><b>19</b> KB</span></div><div class="getbar"><a class="btn primary" href="../tox/FX/stackFX.tox" download><span data-l="ca" lang="ca">Baixa</span><span data-l="es" lang="es">Descargar</span><span data-l="en" lang="en">Download</span> stackFX.tox</a></div></header>
+<div class="wrap mbody"><aside class="rail"><ol><li><a href="#look"><span data-l="ca" lang="ca">Mirar</span><span data-l="es" lang="es">Mirar</span><span data-l="en" lang="en">Look</span></a></li><li><a href="#use"><span data-l="ca" lang="ca">Usar</span><span data-l="es" lang="es">Usar</span><span data-l="en" lang="en">Use</span></a></li><li><a href="#pars"><span data-l="ca" lang="ca">Paràmetres</span><span data-l="es" lang="es">Parámetros</span><span data-l="en" lang="en">Parameters</span></a></li><li><a href="#understand"><span data-l="ca" lang="ca">Entendre</span><span data-l="es" lang="es">Entender</span><span data-l="en" lang="en">Understand</span></a></li><li><a href="#inside"><span data-l="ca" lang="ca">Per dins</span><span data-l="es" lang="es">Por dentro</span><span data-l="en" lang="en">Inside</span></a></li><li><a href="#workshop"><span data-l="ca" lang="ca">Taller</span><span data-l="es" lang="es">Taller</span><span data-l="en" lang="en">Workshop</span></a></li></ol></aside><div>
+<section id="look" aria-label="Look">
+<div class="mimg"><img src="img/stackFX.webp" width="1120" height="630" alt="stackFX"></div>
+<div class="ports"><ul><li><b>in1</b><span class="fm">TOP</span></li></ul><div class="bx">stackFX</div><ul class="o"><li><b>out1</b><span class="fm">TOP</span></li></ul></div></section>
+<section id="use"><div class="sec-head"><h2><span data-l="ca" lang="ca">Usar</span><span data-l="es" lang="es">Usar</span><span data-l="en" lang="en">Use</span></h2></div><div class="stackv">
+<div class="try"><b><span data-l="ca" lang="ca">Prova això</span><span data-l="es" lang="es">Prueba esto</span><span data-l="en" lang="en">Try this</span></b><p><span data-l="ca" lang="ca">Posa Mirror i Dither i canvia&#x27;ls l&#x27;ordre: emmirallar una trama no és el mateix que tramar un mirall.</span><span data-l="es" lang="es">Pon Mirror y Dither y cambia su orden: espejar una trama no es lo mismo que tramar un espejo.</span><span data-l="en" lang="en">Load Mirror and Dither and swap them: mirroring a dither is not the same as dithering a mirror.</span></p></div>
+<p class="esn"><span data-l="ca" lang="ca">Aquesta part és en castellà.</span><span data-l="es" lang="es"></span><span data-l="en" lang="en">This part is in Spanish.</span></p>
+<div class="md" lang="es"><ol><li>Arrastrar <code>tox/FX/stackFX.tox</code> y conectar la fuente a <code>in1</code>.</li><li><b>Chain</b>: elegir el efecto de cada hueco (el 1 se aplica primero); ▲▼ para reordenar; Dry/Wet por hueco y global; Bypass para comparar.</li><li>Ajustar cada efecto en su página. Trails / Time: Reset para vaciar.</li><li>Spin del Mirror y Posterize por beats siguen el tempo (Chain → Tempo Sync).</li></ol></div>
+<h3><span data-l="ca" lang="ca">Va bé amb</span><span data-l="es" lang="es">Va bien con</span><span data-l="en" lang="en">Goes well with</span></h3><div class="mate"><a class="r-fx" href="bwFX.html">bwFX</a><a class="r-fx" href="HueRotateFX.html">HueRotateFX</a><a class="r-fx" href="gradmapFX.html">gradmapFX</a><a class="r-src" href="mediaGEN.html">mediaGEN</a></div>
+</div></section>
+<section id="pars"><div class="sec-head"><h2><span data-l="ca" lang="ca">Paràmetres</span><span data-l="es" lang="es">Parámetros</span><span data-l="en" lang="en">Parameters</span></h2></div><p class="hint" style="margin-bottom:16px"><span data-l="ca" lang="ca">El panell real del mòdul amb els seus valors per defecte. Prem una fila per saber què fa; les notes són en castellà.</span><span data-l="es" lang="es">El panel real del módulo con sus valores por defecto. Pulsa una fila para saber qué hace.</span><span data-l="en" lang="en">The module's real panel with its default values. Press a row to see what it does; notes are in Spanish.</span></p><div class="pp" id="panel"></div></section>
+<section id="understand"><div class="sec-head"><h2><span data-l="ca" lang="ca">Entendre</span><span data-l="es" lang="es">Entender</span><span data-l="en" lang="en">Understand</span></h2></div><div class="stackv"><p class="big"><span data-l="ca" lang="ca">Els quatre buits porten el mateix shader amb una branca per efecte, i un commutador davant de cadascun fa que el que no s&#x27;usa no es calculi.</span><span data-l="es" lang="es">Los cuatro huecos llevan el mismo shader con una rama por efecto, y un conmutador delante de cada uno hace que lo que no se usa no se calcule.</span><span data-l="en" lang="en">All four slots carry the same shader with one branch per effect, and a switch in front of each means unused ones aren&#x27;t computed.</span></p>
+<p class="esn"><span data-l="ca" lang="ca">Aquesta part és en castellà.</span><span data-l="es" lang="es"></span><span data-l="en" lang="en">This part is in Spanish.</span></p><div class="cards" lang="es"><div class="card"><h3>Con más detalle</h3><p>Un shader común con una rama por efecto y un Switch por hueco: lo que no se usa no cocina. Dry/Wet y Bypass por hueco y globales.</p></div><div class="card"><h3>La idea</h3><p>La cadena de efectos de una sesión en un solo nodo, reordenable sin recablear.</p></div></div>
+<h3><span data-l="ca" lang="ca">Les idees que hi ha a sota</span><span data-l="es" lang="es">Las ideas que hay debajo</span><span data-l="en" lang="en">The ideas underneath</span></h3><div class="mate"><a href="concepts.html#rellotge"><span data-l="ca" lang="ca">Un sol rellotge</span><span data-l="es" lang="es">Un solo reloj</span><span data-l="en" lang="en">One clock</span></a><a href="concepts.html#cost"><span data-l="ca" lang="ca">El que no es veu no gasta</span><span data-l="es" lang="es">Lo que no se ve no gasta</span><span data-l="en" lang="en">What isn't seen costs nothing</span></a><a href="concepts.html#memoria"><span data-l="ca" lang="ca">Recordar o no</span><span data-l="es" lang="es">Recordar o no</span><span data-l="en" lang="en">To remember or not</span></a></div>
+</div></section>
+<section id="inside"><div class="sec-head"><h2><span data-l="ca" lang="ca">Per dins</span><span data-l="es" lang="es">Por dentro</span><span data-l="en" lang="en">Inside</span></h2></div><div class="netbar" id="netbar"></div><div class="inside"><div class="net" id="net"></div><aside class="info" id="netinfo" aria-live="polite"></aside></div>
+<div style="margin-top:24px"><p class="esn"><span data-l="ca" lang="ca">Aquesta part és en castellà.</span><span data-l="es" lang="es"></span><span data-l="en" lang="en">This part is in Spanish.</span></p>
+<details class="fold "><summary>El recorrido de la señal <small>esquema en texto</small></summary><div class="in md"><pre class="code">in1 ─┬→ glsl_slot1 ┐                         (los 4 GLSL comparten slot_pixel)
+     └──────────── switch1_slot (0 = pasa, 1 = efecto) → … → switch4_slot → null_wet
+                                                                             ↓
+     in1 (dry) ───────────────────────────────────────────────→ cross1 (Drywet) → switch1 (Bypass) → out1
+
+Por hueco k, estado (fase 2):
+  entrada_k → feedback_k (Target = state_k) → fbsel_k (0 = empty, 1 = feedback) → glsl_slot_k input 1
+  glsl_slot_k buffer 1 → state_k (Render Select)
+  entrada_k → cache_k → echo_k_1..3 (Cache Select) → glsl_slot_k inputs 2..4
+
+beat_rate → beat_speed (Speed CHOP) → null_beats ─→ Spin (Mirror)
+                                   └→ limit_hold (floor a Hold) → slope_hold → null_hold ─→ Posterize por beats
+empty (16×16 transparente) · util (Text DAT) · param_exec (▲▼, Reset) · build1, build2</pre></div></details>
+<details class="fold "><summary>Operador a operador <small>configuración clave</small></summary><div class="in md"><div class="table-wrap"><table><thead><tr><th>Operador</th><th>Configuración clave</th></tr></thead><tbody><tr><td><code>glsl_slot1..4</code></td><td>GLSL Multi, <code>pixeldat = slot_pixel</code>, 2 color buffers, Input Extend UV = Mirror; <code>format</code> = <code>rgba16float</code> con Trails / Time, si no <code>useinput</code>; sin DATs acoplados</td></tr><tr><td>uniforms</td><td><code>uSlot</code> = <code>util.fx()</code> (índice del menú), Wetk · efectos: <code>uCol0/1</code>, <code>uGm0</code>, <code>uGmC1..4</code>, <code>uDt0/1</code>, <code>uDtA/B</code>, <code>uCh0/1</code>, <code>uMi0/1</code>, <code>uTr0/1</code>, <code>uTm0</code>; menús por <code>[&#x27;…&#x27;].index(par.eval())</code>; grados × 0,01745329</td></tr><tr><td><code>switchk_slot</code></td><td>Index = <code>util.on()</code>: 0 con None / Bypass / Dry/Wet 0 → el GLSL no cocina</td></tr><tr><td><code>fbsel_k</code></td><td>Index = <code>util.stateful()</code>: sin Trails ni Posterize el feedback no cocina</td></tr><tr><td><code>cache_k</code></td><td><code>cachesize</code> = Delay × Echoes + 1 con Echo (si no, 1); <code>active</code> y <code>alwayscook</code> solo con Echo; Half por <code>outputresolution</code></td></tr><tr><td><code>echo_k_i</code></td><td>Cache Select, <code>index</code> = −i × Delay (0 = más reciente)</td></tr><tr><td><code>uTm0.w</code> (tick)</td><td><code>util.tick(parent(), absTime.frame, op(&#x27;null_hold&#x27;)[0])</code></td></tr><tr><td><code>cross1</code> / <code>switch1</code></td><td>Drywet / Bypass globales (plantilla FX)</td></tr></tbody></table></div></div></details>
+</div>
+</section>
+<section id="workshop"><div class="sec-head"><h2><span data-l="ca" lang="ca">Taller</span><span data-l="es" lang="es">Taller</span><span data-l="en" lang="en">Workshop</span></h2></div><div class="stackv">
+<h3><span data-l="ca" lang="ca">El codi</span><span data-l="es" lang="es">El código</span><span data-l="en" lang="en">The code</span></h3><div><details class="fold src" id="src-util"><summary><code>util</code> <small>python · 78 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python"># util: lo usan las expresiones de los huecos y param_exec.
+N = 4
+SWAP = (&#x27;Effect&#x27;, &#x27;Wet&#x27;, &#x27;Bypass&#x27;)
+
+def on(comp, k):
+	# 1 = el hueco k procesa (su Switch muestra el GLSL); 0 = pasa la entrada sin cocinar el GLSL.
+	p = comp.par
+	return int(getattr(p, &#x27;Effect%d&#x27; % k).eval() != &#x27;none&#x27;
+			   and not getattr(p, &#x27;Bypass%d&#x27; % k).eval()
+			   and getattr(p, &#x27;Wet%d&#x27; % k).eval() &gt; 0)
+
+def fx(comp, k):
+	# id del efecto del hueco k para el shader (índice en el menú).
+	par = getattr(comp.par, &#x27;Effect%d&#x27; % k)
+	return list(par.menuNames).index(par.eval())
+
+def swap(comp, a, b):
+	# Intercambia dos huecos: efecto, Dry/Wet y Bypass.
+	if not (1 &lt;= a &lt;= N and 1 &lt;= b &lt;= N):
+		return
+	for base in SWAP:
+		pa, pb = getattr(comp.par, &#x27;%s%d&#x27; % (base, a)), getattr(comp.par, &#x27;%s%d&#x27; % (base, b))
+		va, vb = pa.eval(), pb.eval()
+		pa.val, pb.val = vb, va
+
+# ---- fase 2 ----
+STATEFUL = (&#x27;trails&#x27;, &#x27;time&#x27;)
+
+def effect(comp, k):
+	return getattr(comp.par, &#x27;Effect%d&#x27; % k).eval()
+
+def stateful(comp, k):
+	# 1 si el hueco k usa su feedback (Trails, Posterize Time) y está procesando.
+	e = effect(comp, k)
+	return int(on(comp, k) and (e == &#x27;trails&#x27; or (e == &#x27;time&#x27; and comp.par.Tmmode.eval() == &#x27;posterize&#x27;)))
+
+def echo(comp, k):
+	return int(on(comp, k) and effect(comp, k) == &#x27;time&#x27; and comp.par.Tmmode.eval() == &#x27;echo&#x27;)
+
+def cachesize(comp, k):
+	p = comp.par
+	return int(p.Tmdelay.eval()) * int(p.Tmechoes.eval()) + 1 if echo(comp, k) else 1
+
+def echoindex(comp, k, i):
+	# Cache Select: 0 = el frame más reciente, negativo = anteriores.
+	return -i * int(comp.par.Tmdelay.eval()) if echo(comp, k) else 0
+
+def rate(comp):
+	# Beats por segundo; lo integra beat_speed (los beats no saltan si cambia el tempo).
+	p = comp.par
+	mode = p.Sync.eval()
+	if mode == &#x27;manual&#x27;:
+		return max(p.Bpm.eval(), 1.0) / 60.0
+	if mode == &#x27;free&#x27;:
+		return 1.0
+	t = op(&#x27;/local/time&#x27;)
+	try:
+		return float(t.par.tempo.eval()) / 60.0 if t is not None else float(comp.time.tempo) / 60.0
+	except Exception:
+		return 2.0
+
+def tick(comp, frame, hold_slope):
+	# Posterize Time: 1 el frame en que se captura una imagen nueva, 0 mientras se mantiene.
+	# Por beats: null_hold = pendiente de los beats cuantizados a Hold (≠ 0 solo el frame del salto).
+	p = comp.par
+	if p.Tmholdunit.eval() == &#x27;beats&#x27;:
+		return int(abs(hold_slope) &gt; 1e-6)
+	return int(int(frame) % max(int(p.Tmhold.eval()), 1) == 0)
+
+def reset_feedback(comp):
+	for k in range(1, N + 1):
+		f = comp.op(&#x27;feedback%d&#x27; % k)
+		if f is not None:
+			f.par.resetpulse.pulse()
+		c = comp.op(&#x27;cache%d&#x27; % k)
+		if c is not None:
+			c.par.resetpulse.pulse()
+</pre></details><details class="fold src" id="src-param_exec"><summary><code>param_exec</code> <small>python · 31 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python">def onPulse(par):
+	n = par.name
+	if n in (&#x27;Trreset&#x27;, &#x27;Tmreset&#x27;):
+		op(&#x27;util&#x27;).module.reset_feedback(par.owner)
+		return
+	if n.startswith(&#x27;Up&#x27;):
+		k = int(n[2:])
+		op(&#x27;util&#x27;).module.swap(par.owner, k, k - 1)
+	elif n.startswith(&#x27;Down&#x27;):
+		k = int(n[4:])
+		op(&#x27;util&#x27;).module.swap(par.owner, k, k + 1)
+	return
+
+def onValueChange(par, prev):
+	return
+
+def onValuesChanged(changes):
+	return
+
+def onExpressionChange(par, val, prev):
+	return
+
+def onExportChange(par, val, prev):
+	return
+
+def onEnableChange(par, val, prev):
+	return
+
+def onModeChange(par, val, prev):
+	return
+</pre></details><details class="fold src" id="src-slot_pixel"><summary><code>slot_pixel</code> <small>glsl · 190 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="glsl">// stackFX slot: un efecto por hueco, elegido por uSlot.x; uSlot.y = Dry/Wet del hueco.
+// Alpha premultiplicado: los efectos de color des-premultiplican, operan y vuelven a multiplicar.
+uniform vec4 uSlot;     // efecto (0 none, 1 color, 2 gradmap, 3 dither, 4 chroma, 5 mirror), dry/wet
+uniform vec4 uCol0;     // hue (grados), saturación, contraste, brillo
+uniform vec4 uCol1;     // black fade, white fade, invert
+uniform vec4 uGm0;      // contraste, nº de colores, steps
+uniform vec4 uGmC1; uniform vec4 uGmC2; uniform vec4 uGmC3; uniform vec4 uGmC4;
+uniform vec4 uDt0;      // pixel size (px), pattern size, threshold, modo (0 mono, 1 rgb, 2 dos colores)
+uniform vec4 uDt1;      // invert
+uniform vec4 uDtA; uniform vec4 uDtB;
+uniform vec4 uCh0;      // amount, modo (0 radial, 1 direccional), ángulo (rad), falloff
+uniform vec4 uCh1;      // centro x, y (UV)
+uniform vec4 uMi0;      // modo (0 X, 1 Y, 2 quad, 3 kaleido), segmentos, giro (rad), zoom
+uniform vec4 uMi1;      // centro x, y (UV)
+
+layout(location = 0) out vec4 fragColor;
+
+vec4 Src(vec2 uv) { return texture(sTD2DInputs[0], uv); }
+vec3 Unpremul(vec4 c) { return c.a &gt; 0.0 ? c.rgb / c.a : vec3(0.0); }
+float Luma(vec3 c) { return dot(c, vec3(0.299, 0.587, 0.114)); }
+
+vec3 Rgb2Hsv(vec3 c) {
+	vec4 K = vec4(0.0, -1.0 / 3.0, 2.0 / 3.0, -1.0);
+	vec4 p = mix(vec4(c.bg, K.wz), vec4(c.gb, K.xy), step(c.b, c.g));
+	vec4 q = mix(vec4(p.xyw, c.r), vec4(c.r, p.yzx), step(p.x, c.r));
+	float d = q.x - min(q.w, q.y);
+	float e = 1.0e-10;
+	return vec3(abs(q.z + (q.w - q.y) / (6.0 * d + e)), d / (q.x + e), q.x);
+}
+
+vec3 Hsv2Rgb(vec3 c) {
+	vec4 K = vec4(1.0, 2.0 / 3.0, 1.0 / 3.0, 3.0);
+	vec3 p = abs(fract(c.xxx + K.xyz) * 6.0 - K.www);
+	return c.z * mix(K.xxx, clamp(p - K.xxx, 0.0, 1.0), c.y);
+}
+
+// 1 · Color: hue, saturación, contraste, brillo, fades de negros/blancos, invertir (absorbe bwFX)
+vec4 FxColor(vec4 c) {
+	vec3 rgb = Unpremul(c);
+	vec3 hsv = Rgb2Hsv(rgb);
+	hsv.x = fract(hsv.x + uCol0.x / 360.0);
+	rgb = Hsv2Rgb(hsv);
+	rgb = mix(vec3(Luma(rgb)), rgb, uCol0.y);
+	rgb = clamp((rgb - 0.5) * uCol0.z + 0.5 + uCol0.w, 0.0, 1.0);
+	rgb = uCol1.x + rgb * (1.0 - uCol1.y - uCol1.x);
+	if (uCol1.z &gt; 0.5) rgb = 1.0 - rgb;
+	return vec4(clamp(rgb, 0.0, 1.0) * c.a, c.a);
+}
+
+// 2 · Gradmap: luminancia (con contraste) → 2..4 colores, suave o por bandas
+vec4 FxGradmap(vec4 c) {
+	float lum = clamp((Luma(Unpremul(c)) - 0.5) * uGm0.x + 0.5, 0.0, 1.0);
+	vec3 cols[4] = vec3[4](uGmC1.rgb, uGmC2.rgb, uGmC3.rgb, uGmC4.rgb);
+	int n = clamp(int(uGm0.y + 0.5), 2, 4);
+	vec3 rgb;
+	if (uGm0.z &gt; 0.5) {
+		rgb = cols[clamp(int(floor(lum * float(n))), 0, n - 1)];
+	} else {
+		float s = lum * float(n - 1);
+		int idx = clamp(int(floor(s)), 0, n - 2);
+		rgb = mix(cols[idx], cols[idx + 1], s - float(idx));
+	}
+	return vec4(rgb * c.a, c.a);
+}
+
+// 3 · Dither: pixelado en el shader (centro de celda) + Bayer 8×8; mono, RGB o dos colores
+float Bayer8(ivec2 p) {
+	const float b[64] = float[64](
+		 0.0, 32.0,  8.0, 40.0,  2.0, 34.0, 10.0, 42.0,
+		48.0, 16.0, 56.0, 24.0, 50.0, 18.0, 58.0, 26.0,
+		12.0, 44.0,  4.0, 36.0, 14.0, 46.0,  6.0, 38.0,
+		60.0, 28.0, 52.0, 20.0, 62.0, 30.0, 54.0, 22.0,
+		 3.0, 35.0, 11.0, 43.0,  1.0, 33.0,  9.0, 41.0,
+		51.0, 19.0, 59.0, 27.0, 49.0, 17.0, 57.0, 25.0,
+		15.0, 47.0,  7.0, 39.0, 13.0, 45.0,  5.0, 37.0,
+		63.0, 31.0, 55.0, 23.0, 61.0, 29.0, 53.0, 21.0);
+	return b[p.y * 8 + p.x] / 64.0;
+}
+
+vec4 FxDither(vec2 uv, vec2 res) {
+	float px = max(uDt0.x, 1.0);
+	vec2 cell = floor(uv * res / px);
+	vec4 c = Src((cell + 0.5) * px / res);
+	vec3 rgb = Unpremul(c);
+	ivec2 bp = ivec2(mod(floor(cell / max(uDt0.y, 1.0)), 8.0));
+	float m = Bayer8(bp) + uDt0.z;
+	int mode = int(uDt0.w + 0.5);
+	vec3 r;
+	if (mode == 1) {
+		r = step(vec3(m), rgb);
+		if (uDt1.x &gt; 0.5) r = 1.0 - r;
+	} else {
+		float on = step(m, Luma(rgb));
+		if (uDt1.x &gt; 0.5) on = 1.0 - on;
+		r = mode == 2 ? mix(uDtB.rgb, uDtA.rgb, on) : vec3(on);
+	}
+	return vec4(r * c.a, c.a);
+}
+
+// 4 · Chroma: R y B desplazados en sentidos opuestos (radial desde el centro o en un ángulo)
+vec4 FxChroma(vec2 uv) {
+	float amt = uCh0.x * 0.1;
+	vec2 off;
+	if (uCh0.y &lt; 0.5) {
+		vec2 d = uv - uCh1.xy;
+		off = d * amt * pow(length(d) + 1e-4, max(uCh0.w, 1.0) - 1.0);
+	} else {
+		off = vec2(cos(uCh0.z), sin(uCh0.z)) * amt;
+	}
+	vec4 r = Src(uv + off), g = Src(uv), b = Src(uv - off);
+	return vec4(r.r, g.g, b.b, max(max(r.a, g.a), b.a));
+}
+
+// 5 · Mirror / Kaleido: se remapean las coordenadas (con aspecto) y se muestrea en espejo
+vec2 MirrorWrap(vec2 uv) { return 1.0 - abs(mod(uv, 2.0) - 1.0); }
+
+vec4 FxMirror(vec2 uv, vec2 res) {
+	float asp = res.x / res.y;
+	vec2 p = (uv - uMi1.xy) * vec2(asp, 1.0);
+	float cs = cos(uMi0.z), sn = sin(uMi0.z);
+	p = vec2(cs * p.x - sn * p.y, sn * p.x + cs * p.y) / max(uMi0.w, 0.01);
+	int mode = int(uMi0.x + 0.5);
+	if (mode == 0 || mode == 2) p.x = abs(p.x);
+	if (mode == 1 || mode == 2) p.y = abs(p.y);
+	if (mode == 3) {
+		float seg = 6.2831853 / max(floor(uMi0.y + 0.5), 1.0);
+		float a = mod(atan(p.y, p.x), seg);
+		a = abs(a - seg * 0.5);
+		p = length(p) * vec2(cos(a), sin(a));
+	}
+	return Src(MirrorWrap(p / vec2(asp, 1.0) + uMi1.xy));
+}
+
+// ---- fase 2 ----
+// Estado (input 1 = feedback del buffer 1 de este hueco) y ecos (inputs 2..4 = Cache Select).
+layout(location = 1) out vec4 fragState;
+uniform vec4 uTr0;      // persistencia, blend (0 over, 1 add, 2 screen, 3 max), zoom, giro (rad/frame)
+uniform vec4 uTr1;      // offset x, y (UV/frame)
+uniform vec4 uTm0;      // modo (0 echo, 1 posterize), nº de ecos, decay, tick (1 = capturar)
+
+vec4 Prev(vec2 uv) { return texture(sTD2DInputs[1], uv); }
+
+// 6 · Trails: el frame anterior (transformado, ×persistencia) mezclado con el actual
+vec4 FxTrails(vec4 c, vec2 uv, vec2 res) {
+	float asp = res.x / res.y;
+	vec2 q = (uv - 0.5) * vec2(asp, 1.0);
+	float cs = cos(uTr0.w), sn = sin(uTr0.w);
+	q = vec2(cs * q.x + sn * q.y, -sn * q.x + cs * q.y) / max(uTr0.z, 0.01);   // giro y zoom inversos
+	vec2 puv = q / vec2(asp, 1.0) + 0.5 - uTr1.xy;
+	vec4 prev = (puv.x &lt; 0.0 || puv.y &lt; 0.0 || puv.x &gt; 1.0 || puv.y &gt; 1.0) ? vec4(0.0) : Prev(puv);
+	prev *= clamp(uTr0.x, 0.0, 1.0);
+	int m = int(uTr0.y + 0.5);
+	if (m == 0) return c + prev * (1.0 - c.a);
+	if (m == 1) return min(c + prev, vec4(1.0));
+	if (m == 2) return c + prev - c * prev;
+	return max(c, prev);
+}
+
+// 7 · Time: Echo (frames de la caché con decay, en Screen) o Posterize Time (mantener el frame)
+vec4 FxTime(vec4 c, vec2 uv) {
+	if (uTm0.x &gt; 0.5) return uTm0.w &gt; 0.5 ? c : Prev(uv);
+	vec4 o = c;
+	float g = 1.0;
+	int n = int(uTm0.y + 0.5);
+	for (int i = 1; i &lt;= 3; i++) {
+		if (i &gt; n) break;
+		g *= clamp(uTm0.z, 0.0, 1.0);
+		vec4 e = (i == 1 ? texture(sTD2DInputs[2], uv) : i == 2 ? texture(sTD2DInputs[3], uv) : texture(sTD2DInputs[4], uv)) * g;
+		o = o + e - o * e;
+	}
+	return o;
+}
+
+void main() {
+	vec2 uv = vUV.st;
+	vec2 res = uTD2DInfos[0].res.zw;
+	vec4 c = Src(uv);
+	int fx = int(uSlot.x + 0.5);
+	vec4 o = c;
+	if (fx == 1)      o = FxColor(c);
+	else if (fx == 2) o = FxGradmap(c);
+	else if (fx == 3) o = FxDither(uv, res);
+	else if (fx == 4) o = FxChroma(uv);
+	else if (fx == 5) o = FxMirror(uv, res);
+	else if (fx == 6) o = FxTrails(c, uv, res);
+	else if (fx == 7) o = FxTime(c, uv);
+	fragColor = TDOutputSwizzle(mix(c, o, clamp(uSlot.y, 0.0, 1.0)));
+	fragState = TDOutputSwizzle(o);
+}
+</pre></details></div>
+<div><p class="esn"><span data-l="ca" lang="ca">Aquesta part és en castellà.</span><span data-l="es" lang="es"></span><span data-l="en" lang="en">This part is in Spanish.</span></p>
+<details class="fold "><summary>Decisiones de diseño</summary><div class="in md"><ul><li><b>Un GLSL por hueco con todos los efectos</b> (rama por uniform, coherente): 4 pasadas en vez de ~16 TOPs de los FX sueltos. Cambiar de efecto o de orden no recablea nada.</li><li><b>Lo que no se usa no cocina</b>: Switch por hueco (None / Bypass / Dry/Wet 0), Switch delante del feedback y caché activa solo con Echo.</li><li><b>Estado aparte del Dry/Wet</b>: el buffer 1 guarda el efecto puro y es lo que vuelve por el feedback; si se guardara la salida mezclada, el Dry/Wet se acumularía frame a frame.</li><li><b>16 bits float solo donde hay feedback</b> (Trails, Posterize): sin banding ni residuos (#40).</li><li><b>Alpha premultiplicado correcto</b> en todos los efectos de color (los FX sueltos no lo hacían).</li><li><b>Una página por efecto</b> (acordado): panel fijo y legible; un efecto repetido en dos huecos comparte ajustes (cada hueco tiene su propio feedback y caché).</li><li><b>Posterize por beats con CHOPs</b> (cuantizar + pendiente), no estimando el beat anterior.</li></ul></div></details>
+<details class="fold "><summary>Lo que falló y cómo se arregló</summary><div class="in md"><div class="table-wrap"><table><thead><tr><th>Síntoma</th><th>Causa</th><th>Solución</th></tr></thead><tbody><tr><td>Posterize por beats capturaba a veces 2 frames seguidos</td><td>El tick comparaba el beat actual con <code>beats − rate / cookRate</code>, y el avance real por frame no coincide</td><td><code>limit_hold</code> (floor a Hold) → <code>slope_hold</code>: la pendiente ≠ 0 solo el frame del salto</td></tr><tr><td>(prevenido) DATs <code>_pixel1</code> / <code>_compute</code> / <code>_info</code> acoplados a cada GLSL</td><td>El GLSL TOP crea los suyos</td><td>Destruidos en build1 (y revisados en build2 al pasar a 2 buffers)</td></tr></tbody></table></div></div></details>
+<details class="fold "><summary>Cuánto cuesta</summary><div class="in md"><p>Máquina del autor, 1920×1080 (noise animado), forzando el cook cada frame, mediana de ~250 frames:</p>
+<div class="table-wrap"><table><thead><tr><th>Hueco</th><th>GPU</th></tr></thead><tbody><tr><td>Color / Gradmap / Chroma</td><td>0,044–0,045 ms</td></tr><tr><td>Dither</td><td>0,05 ms</td></tr><tr><td>Mirror (Kaleido)</td><td>0,055 ms</td></tr><tr><td>Trails (16 bits)</td><td>0,09 ms</td></tr><tr><td>Time · Echo (3 ecos)</td><td>0,09 ms + ~0,1 ms de feedback/caché</td></tr><tr><td>None / Bypass</td><td>0 (no cocina)</td></tr></tbody></table></div>
+<p>Memoria de Echo: Delay 4 × 3 ecos = 13 frames 1080p ≈ <b>110 MB</b> por hueco (Half ≈ ¼). Python por frame: ninguno.</p></div></details>
+</div>
+</div></section>
+<div class="pn"><a class="r-fx" href="loopFX.html">← loopFX</a><a class="r-fx" href="composeMIX.html">composeMIX →</a></div></div></div></div>
+<script type="application/json" id="mod-data">{"name":"stackFX","ver":"1.0.0","pages":[{"page":"Chain","pars":[{"n":"Effect1","l":"Slot 1 Effect","s":"Menu","t":"Effect1","sec":1,"d":"none","m":["None","Color","Gradmap","Dither","Chroma","Mirror / Kaleido","Trails","Time (Echo / Posterize)"],"mn":["none","color","gradmap","dither","chroma","mirror","trails","time"]},{"n":"Wet1","l":"Slot 1 Dry/Wet","s":"Float","t":"Wet1","d":1.0,"r":[0.0,1.0]},{"n":"Bypass1","l":"Slot 1 Bypass","s":"Toggle","t":"Bypass1","d":false},{"n":"Down1","l":"Slot 1 ▼ (swap with 2)","s":"Pulse","t":"Down1"},{"n":"Effect2","l":"Slot 2 Effect","s":"Menu","t":"Effect2","sec":1,"d":"none","m":["None","Color","Gradmap","Dither","Chroma","Mirror / Kaleido","Trails","Time (Echo / Posterize)"],"mn":["none","color","gradmap","dither","chroma","mirror","trails","time"]},{"n":"Wet2","l":"Slot 2 Dry/Wet","s":"Float","t":"Wet2","d":1.0,"r":[0.0,1.0]},{"n":"Bypass2","l":"Slot 2 Bypass","s":"Toggle","t":"Bypass2","d":false},{"n":"Up2","l":"Slot 2 ▲ (swap with 1)","s":"Pulse","t":"Up2"},{"n":"Down2","l":"Slot 2 ▼ (swap with 3)","s":"Pulse","t":"Down2"},{"n":"Effect3","l":"Slot 3 Effect","s":"Menu","t":"Effect3","sec":1,"d":"none","m":["None","Color","Gradmap","Dither","Chroma","Mirror / Kaleido","Trails","Time (Echo / Posterize)"],"mn":["none","color","gradmap","dither","chroma","mirror","trails","time"]},{"n":"Wet3","l":"Slot 3 Dry/Wet","s":"Float","t":"Wet3","d":1.0,"r":[0.0,1.0]},{"n":"Bypass3","l":"Slot 3 Bypass","s":"Toggle","t":"Bypass3","d":false},{"n":"Up3","l":"Slot 3 ▲ (swap with 2)","s":"Pulse","t":"Up3"},{"n":"Down3","l":"Slot 3 ▼ (swap with 4)","s":"Pulse","t":"Down3"},{"n":"Effect4","l":"Slot 4 Effect","s":"Menu","t":"Effect4","sec":1,"d":"none","m":["None","Color","Gradmap","Dither","Chroma","Mirror / Kaleido","Trails","Time (Echo / Posterize)"],"mn":["none","color","gradmap","dither","chroma","mirror","trails","time"]},{"n":"Wet4","l":"Slot 4 Dry/Wet","s":"Float","t":"Wet4","d":1.0,"r":[0.0,1.0]},{"n":"Bypass4","l":"Slot 4 Bypass","s":"Toggle","t":"Bypass4","d":false},{"n":"Up4","l":"Slot 4 ▲ (swap with 3)","s":"Pulse","t":"Up4"},{"n":"Drywet","l":"Dry/Wet","s":"Float","t":"Drywet","sec":1,"d":1.0,"r":[0.0,1.0]},{"n":"Bypass","l":"Bypass","s":"Toggle","t":"Bypass","d":false},{"n":"Sync","l":"Tempo Sync","s":"Menu","t":"Sync","sec":1,"d":"timeline","m":["Timeline Tempo","Manual BPM","Free (1 beat = 1 s)"],"mn":["timeline","manual","free"]},{"n":"Bpm","l":"Manual BPM","s":"Float","t":"Bpm","d":120.0,"r":[40.0,200.0]}]},{"page":"Color","pars":[{"n":"Colhue","l":"Hue (deg)","s":"Float","t":"Colhue","d":0.0,"r":[-180.0,180.0]},{"n":"Colsat","l":"Saturation","s":"Float","t":"Colsat","d":1.0,"r":[0.0,2.0]},{"n":"Colcontrast","l":"Contrast","s":"Float","t":"Colcontrast","d":1.0,"r":[0.0,2.0]},{"n":"Colbright","l":"Brightness","s":"Float","t":"Colbright","d":0.0,"r":[-1.0,1.0]},{"n":"Colblack","l":"Black Fade","s":"Float","t":"Colblack","sec":1,"d":0.0,"r":[0.0,1.0]},{"n":"Colwhite","l":"White Fade","s":"Float","t":"Colwhite","d":0.0,"r":[0.0,1.0]},{"n":"Colinvert","l":"Invert","s":"Toggle","t":"Colinvert","d":false}]},{"page":"Gradmap","pars":[{"n":"Gmcontrast","l":"Contrast","s":"Float","t":"Gmcontrast","d":0.88,"r":[0.0,2.0]},{"n":"Gmcolors","l":"Colors","s":"Int","t":"Gmcolors","d":4,"r":[2.0,4.0]},{"n":"Gminterp","l":"Interpolation","s":"Menu","t":"Gminterp","d":"smooth","m":["Smooth","Steps"],"mn":["smooth","steps"]},{"n":"Gmcolor1r","l":"Color 1 (shadows)","s":"RGBA","t":"Gmcolor1","d":0.211,"r":[0.0,1.0]},{"n":"Gmcolor1g","l":"Color 1 (shadows)","s":"RGBA","t":"Gmcolor1","d":0.0,"r":[0.0,1.0]},{"n":"Gmcolor1b","l":"Color 1 (shadows)","s":"RGBA","t":"Gmcolor1","d":0.0,"r":[0.0,1.0]},{"n":"Gmcolor2r","l":"Color 2","s":"RGBA","t":"Gmcolor2","d":1.0,"r":[0.0,1.0]},{"n":"Gmcolor2g","l":"Color 2","s":"RGBA","t":"Gmcolor2","d":0.067,"r":[0.0,1.0]},{"n":"Gmcolor2b","l":"Color 2","s":"RGBA","t":"Gmcolor2","d":0.244,"r":[0.0,1.0]},{"n":"Gmcolor3r","l":"Color 3","s":"RGBA","t":"Gmcolor3","d":1.0,"r":[0.0,1.0]},{"n":"Gmcolor3g","l":"Color 3","s":"RGBA","t":"Gmcolor3","d":0.644,"r":[0.0,1.0]},{"n":"Gmcolor3b","l":"Color 3","s":"RGBA","t":"Gmcolor3","d":0.194,"r":[0.0,1.0]},{"n":"Gmcolor4r","l":"Color 4 (lights)","s":"RGBA","t":"Gmcolor4","d":0.0,"r":[0.0,1.0]},{"n":"Gmcolor4g","l":"Color 4 (lights)","s":"RGBA","t":"Gmcolor4","d":0.167,"r":[0.0,1.0]},{"n":"Gmcolor4b","l":"Color 4 (lights)","s":"RGBA","t":"Gmcolor4","d":1.0,"r":[0.0,1.0]}]},{"page":"Dither","pars":[{"n":"Dtpixel","l":"Pixel Size (px)","s":"Float","t":"Dtpixel","d":4.0,"r":[1.0,32.0]},{"n":"Dtpattern","l":"Pattern Size","s":"Float","t":"Dtpattern","d":1.0,"r":[1.0,8.0]},{"n":"Dtthreshold","l":"Threshold","s":"Float","t":"Dtthreshold","d":0.0,"r":[-0.5,0.5]},{"n":"Dtmode","l":"Color Mode","s":"Menu","t":"Dtmode","d":"mono","m":["Mono","RGB","Two Colors"],"mn":["mono","rgb","twocolors"]},{"n":"Dtcolorar","l":"Color A (lights)","s":"RGBA","t":"Dtcolora","d":1.0,"r":[0.0,1.0]},{"n":"Dtcolorag","l":"Color A (lights)","s":"RGBA","t":"Dtcolora","d":0.92,"r":[0.0,1.0]},{"n":"Dtcolorab","l":"Color A (lights)","s":"RGBA","t":"Dtcolora","d":0.75,"r":[0.0,1.0]},{"n":"Dtcolorbr","l":"Color B (shadows)","s":"RGBA","t":"Dtcolorb","d":0.05,"r":[0.0,1.0]},{"n":"Dtcolorbg","l":"Color B (shadows)","s":"RGBA","t":"Dtcolorb","d":0.05,"r":[0.0,1.0]},{"n":"Dtcolorbb","l":"Color B (shadows)","s":"RGBA","t":"Dtcolorb","d":0.25,"r":[0.0,1.0]},{"n":"Dtinvert","l":"Invert","s":"Toggle","t":"Dtinvert","d":false}]},{"page":"Chroma","pars":[{"n":"Chamount","l":"Amount","s":"Float","t":"Chamount","d":0.3,"r":[0.0,1.0]},{"n":"Chmode","l":"Mode","s":"Menu","t":"Chmode","d":"radial","m":["Radial","Directional"],"mn":["radial","directional"]},{"n":"Chcenterx","l":"Center X","s":"Float","t":"Chcenterx","d":0.5,"r":[0.0,1.0]},{"n":"Chcentery","l":"Center Y","s":"Float","t":"Chcentery","d":0.5,"r":[0.0,1.0]},{"n":"Changle","l":"Angle (deg, directional)","s":"Float","t":"Changle","d":0.0,"r":[-180.0,180.0]},{"n":"Chfalloff","l":"Falloff (radial)","s":"Float","t":"Chfalloff","d":2.0,"r":[1.0,5.0]}]},{"page":"Mirror","pars":[{"n":"Mimode","l":"Mode","s":"Menu","t":"Mimode","d":"kaleido","m":["Mirror X","Mirror Y","Quad","Kaleido"],"mn":["mirrorx","mirrory","quad","kaleido"]},{"n":"Misegments","l":"Segments (kaleido)","s":"Int","t":"Misegments","d":6,"r":[2.0,16.0]},{"n":"Mirotate","l":"Rotation (deg)","s":"Float","t":"Mirotate","d":0.0,"r":[-180.0,180.0]},{"n":"Mizoom","l":"Zoom","s":"Float","t":"Mizoom","d":1.0,"r":[0.25,4.0]},{"n":"Micenterx","l":"Center X","s":"Float","t":"Micenterx","d":0.5,"r":[0.0,1.0]},{"n":"Micentery","l":"Center Y","s":"Float","t":"Micentery","d":0.5,"r":[0.0,1.0]},{"n":"Mispin","l":"Spin (deg/beat)","s":"Float","t":"Mispin","d":0.0,"r":[-90.0,90.0]}]},{"page":"Trails","pars":[{"n":"Trpersist","l":"Persistence","s":"Float","t":"Trpersist","d":0.9,"r":[0.0,1.0]},{"n":"Trblend","l":"Blend","s":"Menu","t":"Trblend","d":"screen","m":["Over","Add","Screen","Max"],"mn":["over","add","screen","max"]},{"n":"Trzoom","l":"Zoom (per frame)","s":"Float","t":"Trzoom","d":1.0,"r":[0.95,1.05]},{"n":"Trrotate","l":"Rotate (deg/frame)","s":"Float","t":"Trrotate","d":0.0,"r":[-5.0,5.0]},{"n":"Troffsetx","l":"Offset X (per frame)","s":"Float","t":"Troffsetx","d":0.0,"r":[-0.02,0.02]},{"n":"Troffsety","l":"Offset Y (per frame)","s":"Float","t":"Troffsety","d":0.0,"r":[-0.02,0.02]},{"n":"Trreset","l":"Reset Trails","s":"Pulse","t":"Trreset","sec":1}]},{"page":"Time","pars":[{"n":"Tmmode","l":"Mode","s":"Menu","t":"Tmmode","d":"echo","m":["Echo","Posterize Time"],"mn":["echo","posterize"]},{"n":"Tmdelay","l":"Echo Delay (frames)","s":"Int","t":"Tmdelay","sec":1,"d":4,"r":[1.0,10.0]},{"n":"Tmechoes","l":"Echoes","s":"Int","t":"Tmechoes","d":3,"r":[1.0,3.0]},{"n":"Tmdecay","l":"Echo Decay","s":"Float","t":"Tmdecay","d":0.6,"r":[0.0,1.0]},{"n":"Tmcacheres","l":"Echo Cache Resolution","s":"Menu","t":"Tmcacheres","d":"full","m":["Full","Half"],"mn":["full","half"]},{"n":"Tmholdunit","l":"Hold Unit","s":"Menu","t":"Tmholdunit","sec":1,"d":"frames","m":["Frames","Beats"],"mn":["frames","beats"]},{"n":"Tmhold","l":"Hold (frames)","s":"Int","t":"Tmhold","d":4,"r":[1.0,30.0]},{"n":"Tmholdbeats","l":"Hold (beats)","s":"Float","t":"Tmholdbeats","d":0.5,"r":[0.125,4.0]},{"n":"Tmreset","l":"Reset Time","s":"Pulse","t":"Tmreset","sec":1}]},{"page":"About","pars":[{"n":"Version","l":"Version","s":"Str","t":"Version","ro":1,"d":"1.0.0"},{"n":"Module","l":"Module","s":"Str","t":"Module","ro":1,"d":"stackFX · Módulo 21 · FX"},{"n":"Docs","l":"Docs","s":"Str","t":"Docs","ro":1,"d":"docs/modulos/stackFX_documentacion.md"},{"n":"Author","l":"Author","s":"Str","t":"Author","ro":1,"sec":1,"d":"l1vmet3s.av"},{"n":"License","l":"License","s":"Str","t":"License","ro":1,"d":"CC BY 4.0 · Creative Commons Attribution 4.0 International"},{"n":"Attribution","l":"Attribution","s":"Str","t":"Attribution","ro":1,"d":"stackFX 1.0.0 by l1vmet3s.av, CC BY 4.0"},{"n":"Licenseurl","l":"License URL","s":"Str","t":"Licenseurl","ro":1,"d":"https://creativecommons.org/licenses/by/4.0/"}]}],"net":[{"n":"in1","ty":"inTOP","f":"TOP","x":0,"y":0,"w":130,"h":90},{"n":"out1","ty":"outTOP","f":"TOP","x":2100,"y":0,"w":130,"h":90,"i":["switch1"]},{"n":"util","ty":"textDAT","f":"DAT","x":350,"y":250,"w":130,"h":90},{"n":"empty","ty":"constantTOP","f":"TOP","x":0,"y":-550,"w":130,"h":90},{"n":"cache1","ty":"cacheTOP","f":"TOP","x":55,"y":-550,"w":130,"h":90,"i":["in1"],"e":[["active","bool(mod('util').echo(parent(), 1))"],["cachesize","mod('util').cachesize(parent(), 1)"],["alwayscook","bool(mod('util').echo(parent(), 1))"],["outputresolution","'half' if parent().par.Tmcacheres.eval() == 'half' else 'useinput'"]]},{"n":"cache2","ty":"cacheTOP","f":"TOP","x":405,"y":-550,"w":130,"h":90,"i":["switch1_slot"],"e":[["active","bool(mod('util').echo(parent(), 2))"],["cachesize","mod('util').cachesize(parent(), 2)"],["alwayscook","bool(mod('util').echo(parent(), 2))"],["outputresolution","'half' if parent().par.Tmcacheres.eval() == 'half' else 'useinput'"]]},{"n":"cache3","ty":"cacheTOP","f":"TOP","x":755,"y":-550,"w":130,"h":90,"i":["switch2_slot"],"e":[["active","bool(mod('util').echo(parent(), 3))"],["cachesize","mod('util').cachesize(parent(), 3)"],["alwayscook","bool(mod('util').echo(parent(), 3))"],["outputresolution","'half' if parent().par.Tmcacheres.eval() == 'half' else 'useinput'"]]},{"n":"cache4","ty":"cacheTOP","f":"TOP","x":1105,"y":-550,"w":130,"h":90,"i":["switch3_slot"],"e":[["active","bool(mod('util').echo(parent(), 4))"],["cachesize","mod('util').cachesize(parent(), 4)"],["alwayscook","bool(mod('util').echo(parent(), 4))"],["outputresolution","'half' if parent().par.Tmcacheres.eval() == 'half' else 'useinput'"]]},{"n":"cross1","ty":"crossTOP","f":"TOP","x":1750,"y":0,"w":130,"h":90,"i":["in1","null_wet"],"e":[["cross","parent().par.Drywet"]]},{"n":"fbsel1","ty":"switchTOP","f":"TOP","x":115,"y":-275,"w":130,"h":90,"i":["empty","feedback1"],"e":[["index","mod('util').stateful(parent(), 1)"]]},{"n":"fbsel2","ty":"switchTOP","f":"TOP","x":465,"y":-275,"w":130,"h":90,"i":["empty","feedback2"],"e":[["index","mod('util').stateful(parent(), 2)"]]},{"n":"fbsel3","ty":"switchTOP","f":"TOP","x":815,"y":-275,"w":130,"h":90,"i":["empty","feedback3"],"e":[["index","mod('util').stateful(parent(), 3)"]]},{"n":"fbsel4","ty":"switchTOP","f":"TOP","x":1165,"y":-275,"w":130,"h":90,"i":["empty","feedback4"],"e":[["index","mod('util').stateful(parent(), 4)"]]},{"n":"state1","ty":"renderselectTOP","f":"TOP","x":175,"y":-400,"w":130,"h":90,"rf":["glsl_slot1"]},{"n":"state2","ty":"renderselectTOP","f":"TOP","x":525,"y":-400,"w":130,"h":90,"rf":["glsl_slot2"]},{"n":"state3","ty":"renderselectTOP","f":"TOP","x":875,"y":-400,"w":130,"h":90,"rf":["glsl_slot3"]},{"n":"state4","ty":"renderselectTOP","f":"TOP","x":1225,"y":-400,"w":130,"h":90,"rf":["glsl_slot4"]},{"n":"echo1_1","ty":"cacheselectTOP","f":"TOP","x":195,"y":-550,"w":130,"h":90,"e":[["index","mod('util').echoindex(parent(), 1, 1)"]],"rf":["cache1"]},{"n":"echo1_2","ty":"cacheselectTOP","f":"TOP","x":255,"y":-590,"w":130,"h":90,"e":[["index","mod('util').echoindex(parent(), 1, 2)"]],"rf":["cache1"]},{"n":"echo1_3","ty":"cacheselectTOP","f":"TOP","x":315,"y":-630,"w":130,"h":90,"e":[["index","mod('util').echoindex(parent(), 1, 3)"]],"rf":["cache1"]},{"n":"echo2_1","ty":"cacheselectTOP","f":"TOP","x":545,"y":-550,"w":130,"h":90,"e":[["index","mod('util').echoindex(parent(), 2, 1)"]],"rf":["cache2"]},{"n":"echo2_2","ty":"cacheselectTOP","f":"TOP","x":605,"y":-590,"w":130,"h":90,"e":[["index","mod('util').echoindex(parent(), 2, 2)"]],"rf":["cache2"]},{"n":"echo2_3","ty":"cacheselectTOP","f":"TOP","x":665,"y":-630,"w":130,"h":90,"e":[["index","mod('util').echoindex(parent(), 2, 3)"]],"rf":["cache2"]},{"n":"echo3_1","ty":"cacheselectTOP","f":"TOP","x":895,"y":-550,"w":130,"h":90,"e":[["index","mod('util').echoindex(parent(), 3, 1)"]],"rf":["cache3"]},{"n":"echo3_2","ty":"cacheselectTOP","f":"TOP","x":955,"y":-590,"w":130,"h":90,"e":[["index","mod('util').echoindex(parent(), 3, 2)"]],"rf":["cache3"]},{"n":"echo3_3","ty":"cacheselectTOP","f":"TOP","x":1015,"y":-630,"w":130,"h":90,"e":[["index","mod('util').echoindex(parent(), 3, 3)"]],"rf":["cache3"]},{"n":"echo4_1","ty":"cacheselectTOP","f":"TOP","x":1245,"y":-550,"w":130,"h":90,"e":[["index","mod('util').echoindex(parent(), 4, 1)"]],"rf":["cache4"]},{"n":"echo4_2","ty":"cacheselectTOP","f":"TOP","x":1305,"y":-590,"w":130,"h":90,"e":[["index","mod('util').echoindex(parent(), 4, 2)"]],"rf":["cache4"]},{"n":"echo4_3","ty":"cacheselectTOP","f":"TOP","x":1365,"y":-630,"w":130,"h":90,"e":[["index","mod('util').echoindex(parent(), 4, 3)"]],"rf":["cache4"]},{"n":"switch1","ty":"switchTOP","f":"TOP","x":1925,"y":0,"w":130,"h":90,"i":["cross1","in1"],"e":[["index","int(parent().par.Bypass)"]]},{"n":"beat_lib","ty":"constantCHOP","f":"CHOP","x":175,"y":-820,"w":130,"h":90,"e":[["const0value","op('libclock').module.held(parent(), op('beat_rate')[0].eval() > 0)"],["rate","me.time.rate"],["autoexportroot","parent()"]]},{"n":"beat_src","ty":"switchCHOP","f":"CHOP","x":350,"y":-820,"w":130,"h":90,"i":["beat_speed","beat_lib"],"e":[["index","1 if parent().par.Sync.eval() == 'timeline' else 0"],["autoexportroot","parent()"]]},{"n":"libclock","ty":"textDAT","f":"DAT","x":525,"y":-820,"w":130,"h":90},{"n":"null_wet","ty":"nullTOP","f":"TOP","x":1575,"y":0,"w":130,"h":90,"i":["switch4_slot"]},{"n":"beat_rate","ty":"constantCHOP","f":"CHOP","x":0,"y":-700,"w":130,"h":90,"e":[["const0value","op('util').module.rate(parent())"],["rate","me.time.rate"],["autoexportroot","parent()"]]},{"n":"feedback1","ty":"feedbackTOP","f":"TOP","x":55,"y":-400,"w":130,"h":90,"i":["in1"],"rf":["state1"]},{"n":"feedback2","ty":"feedbackTOP","f":"TOP","x":405,"y":-400,"w":130,"h":90,"i":["switch1_slot"],"rf":["state2"]},{"n":"feedback3","ty":"feedbackTOP","f":"TOP","x":755,"y":-400,"w":130,"h":90,"i":["switch2_slot"],"rf":["state3"]},{"n":"feedback4","ty":"feedbackTOP","f":"TOP","x":1105,"y":-400,"w":130,"h":90,"i":["switch3_slot"],"rf":["state4"]},{"n":"null_hold","ty":"nullCHOP","f":"CHOP","x":875,"y":-700,"w":130,"h":90,"i":["slope_hold"],"e":[["autoexportroot","parent()"]]},{"n":"beat_speed","ty":"speedCHOP","f":"CHOP","x":175,"y":-700,"w":130,"h":90,"i":["beat_rate"],"e":[["autoexportroot","parent()"]]},{"n":"glsl_slot1","ty":"glslmultiTOP","f":"TOP","x":175,"y":-175,"w":130,"h":90,"i":["in1","fbsel1","echo1_1","echo1_2","echo1_3"],"e":[["vec0valuex","mod('util').fx(parent(), 1)"],["vec0valuey","parent().par.Wet1"],["format","'rgba16float' if mod('util').effect(parent(), 1) in mod('util').STATEFUL else 'useinput'"],["vec1valuex","parent().par.Colhue"],["vec1valuey","parent().par.Colsat"],["vec1valuez","parent().par.Colcontrast"],["vec1valuew","parent().par.Colbright"],["vec2valuex","parent().par.Colblack"],["vec2valuey","parent().par.Colwhite"],["vec2valuez","float(parent().par.Colinvert)"],["vec3valuex","parent().par.Gmcontrast"],["vec3valuey","parent().par.Gmcolors"]],"rf":["slot_pixel"]},{"n":"glsl_slot2","ty":"glslmultiTOP","f":"TOP","x":525,"y":-175,"w":130,"h":90,"i":["switch1_slot","fbsel2","echo2_1","echo2_2","echo2_3"],"e":[["vec0valuex","mod('util').fx(parent(), 2)"],["vec0valuey","parent().par.Wet2"],["format","'rgba16float' if mod('util').effect(parent(), 2) in mod('util').STATEFUL else 'useinput'"],["vec1valuex","parent().par.Colhue"],["vec1valuey","parent().par.Colsat"],["vec1valuez","parent().par.Colcontrast"],["vec1valuew","parent().par.Colbright"],["vec2valuex","parent().par.Colblack"],["vec2valuey","parent().par.Colwhite"],["vec2valuez","float(parent().par.Colinvert)"],["vec3valuex","parent().par.Gmcontrast"],["vec3valuey","parent().par.Gmcolors"]],"rf":["slot_pixel"]},{"n":"glsl_slot3","ty":"glslmultiTOP","f":"TOP","x":875,"y":-175,"w":130,"h":90,"i":["switch2_slot","fbsel3","echo3_1","echo3_2","echo3_3"],"e":[["vec0valuex","mod('util').fx(parent(), 3)"],["vec0valuey","parent().par.Wet3"],["format","'rgba16float' if mod('util').effect(parent(), 3) in mod('util').STATEFUL else 'useinput'"],["vec1valuex","parent().par.Colhue"],["vec1valuey","parent().par.Colsat"],["vec1valuez","parent().par.Colcontrast"],["vec1valuew","parent().par.Colbright"],["vec2valuex","parent().par.Colblack"],["vec2valuey","parent().par.Colwhite"],["vec2valuez","float(parent().par.Colinvert)"],["vec3valuex","parent().par.Gmcontrast"],["vec3valuey","parent().par.Gmcolors"]],"rf":["slot_pixel"]},{"n":"glsl_slot4","ty":"glslmultiTOP","f":"TOP","x":1225,"y":-175,"w":130,"h":90,"i":["switch3_slot","fbsel4","echo4_1","echo4_2","echo4_3"],"e":[["vec0valuex","mod('util').fx(parent(), 4)"],["vec0valuey","parent().par.Wet4"],["format","'rgba16float' if mod('util').effect(parent(), 4) in mod('util').STATEFUL else 'useinput'"],["vec1valuex","parent().par.Colhue"],["vec1valuey","parent().par.Colsat"],["vec1valuez","parent().par.Colcontrast"],["vec1valuew","parent().par.Colbright"],["vec2valuex","parent().par.Colblack"],["vec2valuey","parent().par.Colwhite"],["vec2valuez","float(parent().par.Colinvert)"],["vec3valuex","parent().par.Gmcontrast"],["vec3valuey","parent().par.Gmcolors"]],"rf":["slot_pixel"]},{"n":"limit_hold","ty":"limitCHOP","f":"CHOP","x":525,"y":-700,"w":130,"h":90,"i":["null_beats"],"e":[["vstep","max(parent().par.Tmholdbeats.eval(), 0.001)"],["autoexportroot","parent()"]]},{"n":"null_beats","ty":"nullCHOP","f":"CHOP","x":350,"y":-700,"w":130,"h":90,"i":["beat_src"],"e":[["autoexportroot","parent()"]]},{"n":"param_exec","ty":"parameterexecuteDAT","f":"DAT","x":525,"y":250,"w":130,"h":90,"e":[["fromop","parent()"]],"rf":[".."]},{"n":"slope_hold","ty":"slopeCHOP","f":"CHOP","x":700,"y":-700,"w":130,"h":90,"i":["limit_hold"],"e":[["autoexportroot","parent()"]]},{"n":"slot_pixel","ty":"textDAT","f":"DAT","x":175,"y":250,"w":130,"h":90},{"n":"switch1_slot","ty":"switchTOP","f":"TOP","x":350,"y":0,"w":130,"h":90,"i":["in1","glsl_slot1"],"e":[["index","mod('util').on(parent(), 1)"]]},{"n":"switch2_slot","ty":"switchTOP","f":"TOP","x":700,"y":0,"w":130,"h":90,"i":["switch1_slot","glsl_slot2"],"e":[["index","mod('util').on(parent(), 2)"]]},{"n":"switch3_slot","ty":"switchTOP","f":"TOP","x":1050,"y":0,"w":130,"h":90,"i":["switch2_slot","glsl_slot3"],"e":[["index","mod('util').on(parent(), 3)"]]},{"n":"switch4_slot","ty":"switchTOP","f":"TOP","x":1400,"y":0,"w":130,"h":90,"i":["switch3_slot","glsl_slot4"],"e":[["index","mod('util').on(parent(), 4)"]]},{"n":"glsl_slot1_info","ty":"infoDAT","f":"DAT","x":175,"y":-335,"w":130,"h":90,"rf":["glsl_slot1"]}],"notes":{"Effect1":"None / Color / Gradmap / Dither / Chroma / Mirror / Kaleido / Trails / Time","Wet1":"0 = el hueco no procesa (ni cocina)","Bypass1":"Global","Down1":"Intercambia el hueco con el vecino: Effect, Dry/Wet y Bypass","Effect2":"None / Color / Gradmap / Dither / Chroma / Mirror / Kaleido / Trails / Time","Wet2":"0 = el hueco no procesa (ni cocina)","Bypass2":"Global","Up2":"Intercambia el hueco con el vecino: Effect, Dry/Wet y Bypass","Down2":"Intercambia el hueco con el vecino: Effect, Dry/Wet y Bypass","Effect3":"None / Color / Gradmap / Dither / Chroma / Mirror / Kaleido / Trails / Time","Wet3":"0 = el hueco no procesa (ni cocina)","Bypass3":"Global","Up3":"Intercambia el hueco con el vecino: Effect, Dry/Wet y Bypass","Down3":"Intercambia el hueco con el vecino: Effect, Dry/Wet y Bypass","Effect4":"None / Color / Gradmap / Dither / Chroma / Mirror / Kaleido / Trails / Time","Wet4":"0 = el hueco no procesa (ni cocina)","Bypass4":"Global","Up4":"Intercambia el hueco con el vecino: Effect, Dry/Wet y Bypass","Drywet":"Global (0 = <code>in1<\/code>)","Bypass":"Global","Bpm":"Tempo propio, solo con Sync = Manual","Colhue":"Rotación HSV","Colsat":"0 = blanco y negro","Colcontrast":"Potencia","Colbright":"Suma","Colblack":"Levanta negros / apaga blancos (lo que hacía bwFX)","Colwhite":"Levanta negros / apaga blancos (lo que hacía bwFX)","Colinvert":"Rampa al revés","Gmcontrast":"Potencia","Gmcolors":"Nº de colores de la paleta","Gmcolor1r":"Las sombras","Gmcolor1g":"Las sombras","Gmcolor1b":"Las sombras","Gmcolor2r":"RGB","Gmcolor2g":"RGB","Gmcolor2b":"RGB","Gmcolor3r":"RGB","Gmcolor3g":"RGB","Gmcolor3b":"RGB","Dtpixel":"Pixelado en el shader (centro de celda)","Dtpattern":"Celdas por punto de la matriz Bayer 8×8","Dtthreshold":"−0,5…0,5","Dtmode":"Mono / RGB (por canal) / Two Colors","Dtcolorar":"Solo Two Colors","Dtcolorag":"Solo Two Colors","Dtcolorab":"Solo Two Colors","Dtcolorbr":"Solo Two Colors","Dtcolorbg":"Solo Two Colors","Dtcolorbb":"Solo Two Colors","Dtinvert":"Rampa al revés","Chamount":"Cuánto se alejan los cortes de su base (sin audio)","Chmode":"Echo / Posterize Time","Chcenterx":"Centro de la forma en la celda (−1…1)","Chcentery":"-1–1","Mimode":"Echo / Posterize Time","Mirotate":"La forma girada no sale de su celda","Mizoom":"Zoom lento dentro de la celda (no sale del recorte)","Micenterx":"Centro de la forma en la celda (−1…1)","Micentery":"-1–1","Trpersist":"Cuánto queda del frame anterior (×0,9 por frame)","Trzoom":"&gt; 1 las estelas se abren desde el centro","Troffsetx":"UV por frame","Troffsety":"UV por frame","Trreset":"Vacía los feedback (y las cachés)","Tmdelay":"1–10","Tmechoes":"1–3","Tmdecay":"Cada eco × decay respecto al anterior; se suman en Screen","Tmcacheres":"Half = ¼ de memoria","Tmhold":"Los ecos se congelan N frames (todos a la vez)","Tmholdbeats":"Captura exactamente en el pulso","Version":"Versión del módulo","Module":"Nombre original del módulo","Docs":"Solo lectura","Author":"Firma","License":"Puedes usarlo, cambiarlo y compartirlo citando a l1vmet3s.av","Attribution":"Texto para citar","Licenseurl":"La licencia entera"},"types":{"cacheTOP":["Guarda els últims frames.","Guarda los últimos frames.","Keeps the last frames."],"cacheselectTOP":["Tria un dels frames guardats.","Elige uno de los frames guardados.","Picks one of the stored frames."],"constantCHOP":["Números fixos o calculats amb una expressió.","Números fijos o calculados con una expresión.","Fixed numbers, or numbers computed by an expression."],"constantTOP":["Un color pla, o una imatge buida d'un píxel que no costa res.","Un color plano, o una imagen vacía que no cuesta nada.","A flat colour, or an empty image that costs nothing."],"crossTOP":["Fos entre dues imatges: el Dry/Wet.","Fundido entre dos imágenes: el Dry/Wet.","Crossfades two images: the Dry/Wet."],"feedbackTOP":["La imatge del frame anterior: la memòria de l'efecte.","La imagen del frame anterior: la memoria del efecto.","The previous frame's image: the effect's memory."],"glslmultiTOP":["Un shader amb moltes entrades o diverses sortides.","Un shader con muchas entradas o varias salidas.","A shader with many inputs or several outputs."],"inTOP":["Entrada d'imatge del mòdul.","Entrada de imagen del módulo.","The module's image input."],"infoDAT":["Informa d'un altre operador: aquí, els errors de compilació del shader.","Informa de otro operador: aquí, los errores de compilación del shader.","Reports on another operator: here, the shader's compile errors."],"limitCHOP":["Limita o arrodoneix un valor.","Limita o redondea un valor.","Clamps or rounds a value."],"nullCHOP":["No fa res: és el punt net d'on llegeixen els altres.","No hace nada: es el punto limpio de donde leen los demás.","Does nothing: it's the clean point others read from."],"nullTOP":["No fa res: el punt net d'on llegeixen els altres.","No hace nada: el punto limpio de donde leen los demás.","Does nothing: the clean point others read from."],"outTOP":["Sortida d'imatge del mòdul.","Salida de imagen del módulo.","The module's image output."],"parameterexecuteDAT":["Executa Python quan canvia un paràmetre del panell.","Ejecuta Python cuando cambia un parámetro del panel.","Runs Python when a panel parameter changes."],"renderselectTOP":["Agafa una altra de les imatges que va deixar un render o un shader.","Coge otra de las imágenes que dejó un render o un shader.","Takes another of the images left by a render or shader."],"slopeCHOP":["Mesura quant canvia un valor d'un frame al següent.","Mide cuánto cambia un valor de un frame al siguiente.","Measures how much a value changes between frames."],"speedCHOP":["Suma amb el temps: converteix velocitat en posició. Així es compten els beats.","Suma con el tiempo: convierte velocidad en posición. Así se cuentan los beats.","Adds up over time: turns speed into position. That's how beats are counted."],"switchCHOP":["Tria una de les entrades.","Elige una de las entradas.","Picks one of its inputs."],"switchTOP":["Tria una imatge. La que no es tria no es calcula.","Elige una imagen. La que no se elige no se calcula.","Picks an image. The one not picked isn't computed."],"textDAT":["Text: codi Python, un shader o una nota.","Texto: código Python, un shader o una nota.","Text: Python code, a shader or a note."]}}</script>
+</main>
+<div class="wrap"><footer><span>l1vmet3s.av · <a href="https://github.com/l1vmet3s/touchdesigner">GitHub</a></span><span class="cc"><b>CC BY 4.0</b> <span data-l="ca" lang="ca"><a href="https://creativecommons.org/licenses/by/4.0/deed.ca">Creative Commons Reconeixement 4.0</a></span><span data-l="es" lang="es"><a href="https://creativecommons.org/licenses/by/4.0/deed.es">Creative Commons Reconocimiento 4.0</a></span><span data-l="en" lang="en"><a href="https://creativecommons.org/licenses/by/4.0/deed.en">Creative Commons Attribution 4.0</a></span></span></footer></div>
+<script src="docs.js"></script>
+</body>
+</html>

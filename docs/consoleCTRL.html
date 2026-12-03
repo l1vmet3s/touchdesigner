@@ -1,0 +1,2153 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>consoleCTRL · l1vmet3s.av</title>
+<meta name="description" content="A console for whoever runs an installation: only the controls you choose, with your design, in its own window.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Redaction+35:ital,wght@0,400;0,700;1,400&family=Datatype:wdth,wght@50..100,100..900&display=swap">
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+<div class="top"><div class="wrap"><a class="brand" href="index.html">l1vmet3s<span>.av</span></a><nav><a href="index.html" aria-current="page"><span data-l="ca" lang="ca">Mòduls</span><span data-l="es" lang="es">Módulos</span><span data-l="en" lang="en">Modules</span></a><a href="news.html"><span data-l="ca" lang="ca">Novetats</span><span data-l="es" lang="es">Novedades</span><span data-l="en" lang="en">News</span></a><a href="start.html"><span data-l="ca" lang="ca">Començar</span><span data-l="es" lang="es">Empezar</span><span data-l="en" lang="en">Start</span></a><a href="concepts.html"><span data-l="ca" lang="ca">Idees</span><span data-l="es" lang="es">Ideas</span><span data-l="en" lang="en">Ideas</span></a><a href="method.html"><span data-l="ca" lang="ca">Taller</span><span data-l="es" lang="es">Taller</span><span data-l="en" lang="en">Workshop</span></a></nav>
+<div class="langs" role="group" aria-label="Idioma"><button data-lang="ca">CA</button><button data-lang="es">ES</button><button data-lang="en">EN</button></div></div></div>
+<main>
+<div class="r-ctrl"><header class="wrap mh"><div class="crumb"><a href="index.html"><span data-l="ca" lang="ca">Mòduls</span><span data-l="es" lang="es">Módulos</span><span data-l="en" lang="en">Modules</span></a><span>/</span><a href="index.html?fam=CTRL#moduls">CTRL</a></div>
+<h1>console<i>CTRL</i></h1><p class="lead"><span data-l="ca" lang="ca">Una consola per a qui opera una instal·lació: només els controls que tu tries, amb el teu disseny, en una finestra pròpia.</span><span data-l="es" lang="es">Una consola para quien opera una instalación: solo los controles que tú eliges, con tu diseño, en una ventana propia.</span><span data-l="en" lang="en">A console for whoever runs an installation: only the controls you choose, with your design, in its own window.</span></p>
+<div class="facts"><span>v<b>1.1.0</b></span><span><b>60</b> <span data-l="ca" lang="ca">controls</span><span data-l="es" lang="es">controles</span><span data-l="en" lang="en">controls</span></span><span><b>11</b> <span data-l="ca" lang="ca">operadors</span><span data-l="es" lang="es">operadores</span><span data-l="en" lang="en">operators</span></span><span><b>2089</b> <span data-l="ca" lang="ca">línies de codi</span><span data-l="es" lang="es">líneas de código</span><span data-l="en" lang="en">lines of code</span></span><span><b>53</b> KB</span></div><div class="getbar"><a class="btn primary" href="../tox/CTRL/consoleCTRL.tox" download><span data-l="ca" lang="ca">Baixa</span><span data-l="es" lang="es">Descargar</span><span data-l="en" lang="en">Download</span> consoleCTRL.tox</a><a class="btn" href="news.html#consoleCTRL-1.1.0"><span data-l="ca" lang="ca">Què hi ha de nou</span><span data-l="es" lang="es">Qué hay de nuevo</span><span data-l="en" lang="en">What's new</span></a></div></header>
+<div class="wrap mbody"><aside class="rail"><ol><li><a href="#look"><span data-l="ca" lang="ca">Mirar</span><span data-l="es" lang="es">Mirar</span><span data-l="en" lang="en">Look</span></a></li><li><a href="#use"><span data-l="ca" lang="ca">Usar</span><span data-l="es" lang="es">Usar</span><span data-l="en" lang="en">Use</span></a></li><li><a href="#pars"><span data-l="ca" lang="ca">Paràmetres</span><span data-l="es" lang="es">Parámetros</span><span data-l="en" lang="en">Parameters</span></a></li><li><a href="#understand"><span data-l="ca" lang="ca">Entendre</span><span data-l="es" lang="es">Entender</span><span data-l="en" lang="en">Understand</span></a></li><li><a href="#inside"><span data-l="ca" lang="ca">Per dins</span><span data-l="es" lang="es">Por dentro</span><span data-l="en" lang="en">Inside</span></a></li><li><a href="#workshop"><span data-l="ca" lang="ca">Taller</span><span data-l="es" lang="es">Taller</span><span data-l="en" lang="en">Workshop</span></a></li></ol></aside><div>
+<section id="look" aria-label="Look">
+<div class="mimg tile"><img src="img/consoleCTRL.webp" width="420" height="540" alt="consoleCTRL"></div>
+<div class="ports"><ul><li><em><span data-l="ca" lang="ca">sense entrades</span><span data-l="es" lang="es">sin entradas</span><span data-l="en" lang="en">no inputs</span></em></li></ul><div class="bx">consoleCTRL</div><ul class="o"><li><b>out1</b><span class="fm">CHOP</span></li></ul></div></section>
+<section id="use"><div class="sec-head"><h2><span data-l="ca" lang="ca">Usar</span><span data-l="es" lang="es">Usar</span><span data-l="en" lang="en">Use</span></h2></div><div class="stackv">
+<div class="try"><b><span data-l="ca" lang="ca">Prova això</span><span data-l="es" lang="es">Prueba esto</span><span data-l="en" lang="en">Try this</span></b><p><span data-l="ca" lang="ca">Activa <code>Learn</code>, canvia el text, la font i la mida d&#x27;un typeGEN i apaga&#x27;l: ja tens tres controls.</span><span data-l="es" lang="es">Activa <code>Learn</code>, cambia el texto, la fuente y el tamaño de un typeGEN y apágalo: ya tienes tres controles.</span><span data-l="en" lang="en">Turn on <code>Learn</code>, change the text, font and size of a typeGEN and turn it off: you now have three controls.</span></p></div>
+<p class="esn"><span data-l="ca" lang="ca">Aquesta part és en castellà.</span><span data-l="es" lang="es"></span><span data-l="en" lang="en">This part is in Spanish.</span></p>
+<div class="md" lang="es"><p><b>Montar una consola</b></p>
+<ol><li>Arrastrar <code>tox/CTRL/consoleCTRL.tox</code> a la red del proyecto (al lado de los módulos que va a controlar).</li><li><b>Learn On</b> y mover con el ratón los parámetros que se quieren exponer; Learn Off. En <b>Controls</b>: Label (lo que lee el operador), Min / Max (rango seguro), Step, Width (1/2, 1/3… para poner varios en una línea), Show, orden.</li><li><b>Add Item…</b> para la información: Preview (Target = el módulo de salida), BPM / Beat, Audio Meter (Target = <a href="setupCTRL.html"><code>setupCTRL</code></a>, se rellena solo si está), Value, Text (instrucciones), Section, Separator, Restore Button.</li><li><b>Layout</b> (Columns, Sections = Tabs, Padding, Spacing) y <b>Style</b> (colores, fuente).</li><li>Con el visor del nodo activo la consola se usa en el tile; <b>Open Console Window</b> la abre en su ventana.</li></ol>
+<p><b>Instalación en el Player</b></p>
+<ol start="6"><li><b>Window</b>: Display = el monitor del operador, Mode = <b>Fullscreen</b>, <b>Always on Top On</b>, <b>Close on Esc Off</b>, Open on Start = In Perform Mode. La salida, con videoOUT en el proyector.</li><li>Dejar los valores de la instalación y pulsar <b>Persist → Store Installation Values</b>; <b>guardar el <code>.toe</code></b>.</li><li>Abrir el proyecto en el Player: la consola sale sola; lo que toque el operador se guarda en el <code>.json</code> y vuelve al reiniciar; el Restore Button (doble toque) devuelve los valores de instalación.</li><li>Para probar en el editor: F1 entra en Perform (abre la consola) y F1 sale (la cierra). La persistencia en el editor necesita Remember = Always (con una carpeta de pruebas).</li></ol>
+<p><b>Pasar de la 1.0.0 a la 1.1.0</b> (la anterior, en <code>tox/Old/consoleCTRL_1.0.0.tox</code>): mismos parámetros. Para no perder una consola ya montada, pegar los <code>build1</code>–<code>build3</code> nuevos en ella y ejecutarlos en orden: conserva la lista, el estilo y la ventana. Las filas aprendidas con una lista que cambia (Style) pasan de segmentos a desplegable.</p>
+<p><b>Export (mantenedores)</b>: COMP vacío en <code>test_box</code> → build1 → build2 → build3 → build4 → guardar en <code>tox/CTRL/</code> → cargar en frío (valores = defaults, consola vacía, ventana cerrada, sin storage ni rutas, paneles enganchados) → probar en un proyecto nuevo. Nunca ejecutar build4 en una consola en uso: la vacía.</p></div>
+<h3><span data-l="ca" lang="ca">Va bé amb</span><span data-l="es" lang="es">Va bien con</span><span data-l="en" lang="en">Goes well with</span></h3><div class="mate"><a class="r-out" href="videoOUT.html">videoOUT</a><a class="r-ctrl" href="midiCTRL.html">midiCTRL</a><a class="r-src" href="liquidtypeGEN.html">liquidtypeGEN</a><a class="r-src" href="typeGEN.html">typeGEN</a><a class="r-ctrl" href="setupCTRL.html">setupCTRL</a></div>
+</div></section>
+<section id="pars"><div class="sec-head"><h2><span data-l="ca" lang="ca">Paràmetres</span><span data-l="es" lang="es">Parámetros</span><span data-l="en" lang="en">Parameters</span></h2></div><p class="hint" style="margin-bottom:16px"><span data-l="ca" lang="ca">El panell real del mòdul amb els seus valors per defecte. Prem una fila per saber què fa; les notes són en castellà.</span><span data-l="es" lang="es">El panel real del módulo con sus valores por defecto. Pulsa una fila para saber qué hace.</span><span data-l="en" lang="en">The module's real panel with its default values. Press a row to see what it does; notes are in Spanish.</span></p><div class="pp" id="panel"></div></section>
+<section id="understand"><div class="sec-head"><h2><span data-l="ca" lang="ca">Entendre</span><span data-l="es" lang="es">Entender</span><span data-l="en" lang="en">Understand</span></h2></div><div class="stackv"><p class="big"><span data-l="ca" lang="ca">Cada fila és un mirall d&#x27;un paràmetre d&#x27;un altre mòdul: el mostra i l&#x27;escriu. El que toca l&#x27;operador es guarda en un fitxer fora del projecte.</span><span data-l="es" lang="es">Cada fila es un espejo de un parámetro de otro módulo: lo muestra y lo escribe. Lo que toca el operador se guarda en un archivo fuera del proyecto.</span><span data-l="en" lang="en">Each row mirrors a parameter in another module: it shows it and writes it. What the operator touches is saved to a file outside the project.</span></p>
+<p class="esn"><span data-l="ca" lang="ca">Aquesta part és en castellà.</span><span data-l="es" lang="es"></span><span data-l="en" lang="en">This part is in Spanish.</span></p><div class="cards" lang="es"><div class="card"><h3>Con más detalle</h3><p>Cada fila refleja su parámetro y solo se redibuja cuando cambia, venga de la consola, del MIDI o de la red; quieta no gasta nada. Se abre sola en pantalla completa en el monitor elegido al entrar en Perform o al abrir el proyecto en el TouchDesigner Player, que no guarda el proyecto: lo que toca el operador se guarda en un archivo y vuelve al reiniciar, y un botón de doble toque devuelve los valores de la instalación. El .tox sale vacío: cada proyecto tiene su consola.</p></div><div class="card"><h3>La idea</h3><p>Dejar una instalación en manos de alguien que no sabe TouchDesigner: el proyecto en el Player, la red escondida y delante solo lo que se ha decidido que pueda tocar.</p></div></div>
+<h3><span data-l="ca" lang="ca">Les idees que hi ha a sota</span><span data-l="es" lang="es">Las ideas que hay debajo</span><span data-l="en" lang="en">The ideas underneath</span></h3><div class="mate"><a href="concepts.html#rellotge"><span data-l="ca" lang="ca">Un sol rellotge</span><span data-l="es" lang="es">Un solo reloj</span><span data-l="en" lang="en">One clock</span></a></div>
+</div></section>
+<section id="inside"><div class="sec-head"><h2><span data-l="ca" lang="ca">Per dins</span><span data-l="es" lang="es">Por dentro</span><span data-l="en" lang="en">Inside</span></h2></div><div class="netbar" id="netbar"></div><div class="inside"><div class="net" id="net"></div><aside class="info" id="netinfo" aria-live="polite"></aside></div>
+<div style="margin-top:24px"><p class="esn"><span data-l="ca" lang="ca">Aquesta part és en castellà.</span><span data-l="es" lang="es"></span><span data-l="en" lang="en">This part is in Spanish.</span></p>
+<details class="fold "><summary>El recorrido de la señal <small>esquema en texto</small></summary><div class="in md"><pre class="code">Lista Ctl (secuencia de parámetros) ─┬─ list_exec (Parameter Execute sobre ..) → util.schedule → util.rebuild (1 frame después)
+                                     └─ learn_watch (Parameter Execute sobre los COMPs del proyecto, activo con Learn) → util.on_par → fila nueva
+util.rebuild → ui (Container, align none) ← filas rN generadas (Container + Text COMP + Containers de color)
+                 cada fila: pars propios Value (expresión al parámetro del módulo), Norm, Disp, Out, Pressed…
+panel_exec (Panel Execute sobre ui/rN; se re-engancha tras cada rebuild) → util.on_press / on_drag / on_release
+values (Constant: un canal por control, expresión a la fila) → null_values → out1
+win (Window COMP: winop = ui solo mientras está abierta) · libclock (reloj común: beat de las filas BPM)
+start (Execute DAT): onStart → rebuild + on_start (cargar valores, abrir ventana) · onCreate → rebuild · onFrameStart → tick (beat) + check (cada 15 frames)
+tile del nodo = ui (opviewer)</pre></div></details>
+<details class="fold "><summary>Operador a operador <small>configuración clave</small></summary><div class="in md"><div class="table-wrap"><table><thead><tr><th>Operador</th><th>Configuración clave</th></tr></thead><tbody><tr><td><code>util</code></td><td>Texto Python: build1 (lista, Learn, filas, interacción) + fase 2 de build2 tras <code># ==== fase 2 (build2) ====</code> + fase 3 de build3 tras <code># ==== fase 3 (build3) ====</code>; cada fase redefine funciones guardando antes las anteriores (<code>_disp_b1</code>, <code>_on_press_b2</code>, <code>_relayout_b2</code>…)</td></tr><tr><td><code>list_exec</code></td><td>Parameter Execute sobre <code>..</code>, <code>pars = *</code>, custom, valueChange + onPulse → rebuild / relayout / ventana / Learn / Add</td></tr><tr><td><code>learn_watch</code></td><td>Parameter Execute, <code>pars = *</code>, custom, <code>active = parent().par.Learn</code>, <code>op</code> = los COMPs con pars propios bajo el padre del módulo (sin consolas, por el tag <a href="consoleCTRL.html"><code>consoleCTRL</code></a>) mientras Learn está On; vacío si no</td></tr><tr><td><code>panel_exec</code></td><td>Panel Execute, <code>panelvalue = *</code>, offToOn / onToOff / valueChange; <code>panels</code> = la lista explícita de filas, <b>vaciada y reescrita un frame después de cada rebuild</b></td></tr><tr><td><code>ui</code></td><td>Container <code>align = none</code> (posiciones propias), <code>pvscrollbar = off</code>, fondo Background; tile del nodo (<code>opviewer = ./ui</code>)</td></tr><tr><td>filas <code>rN</code></td><td>Container por item con página Row (Kind, Target, Parname, Pressed, X0 / X1, Value, Norm, Disp, Out, Subs…); hijos Text COMP (sin callbacks DAT, <code>scaletofit = onlyshrink</code>) y Containers de color, todos <code>clickthrough</code> salvo el campo de texto (<code>edit</code>)</td></tr><tr><td><code>win</code></td><td>Window COMP: <code>winop = ui</code> solo abierta, <code>dpiscaling = native</code>, <code>justifyoffsetto = specifydisplay</code>, Fullscreen = <code>size fill</code> sin bordes, Window = <code>size custom</code> (el tamaño del ui) + offset (Y con el signo cambiado)</td></tr><tr><td><code>values</code> / <code>null_values</code> / <code>out1</code></td><td>Constant CHOP con un canal por control (<code>const*value</code> = <code>op(&#x27;ui/rN&#x27;).par.Out</code> o <code>Value*</code> del color)</td></tr><tr><td><code>libclock</code></td><td>Reloj común de la librería (<code>builds/_shared/libclock_module.py</code>, insertado con <code>tools/splice_module.py</code>)</td></tr><tr><td><code>start</code></td><td>Execute DAT: onStart / onCreate / onFrameStart</td></tr></tbody></table></div></div></details>
+</div>
+</section>
+<section id="workshop"><div class="sec-head"><h2><span data-l="ca" lang="ca">Taller</span><span data-l="es" lang="es">Taller</span><span data-l="en" lang="en">Workshop</span></h2></div><div class="stackv">
+<h3><span data-l="ca" lang="ca">El codi</span><span data-l="es" lang="es">El código</span><span data-l="en" lang="en">The code</span></h3><div><details class="fold src" id="src-util"><summary><code>util</code> <small>python · 1987 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python"># util: lista de controles → filas de la interfaz (ui), Learn e interacción. Todo por evento (cambio de la lista,
+# clic, arrastre, par movido en Learn); los valores se reflejan por expresión (solo cocinan al cambiar).
+import colorsys
+import json
+import re
+
+STATE = {}                     # por ruta del COMP: rebuild pendiente, learn, fila pulsada
+F = [&#x27;label&#x27;, &#x27;target&#x27;, &#x27;par&#x27;, &#x27;widget&#x27;, &#x27;min&#x27;, &#x27;max&#x27;, &#x27;step&#x27;, &#x27;show&#x27;]
+EMPTY = {&#x27;label&#x27;: &#x27;&#x27;, &#x27;target&#x27;: &#x27;&#x27;, &#x27;par&#x27;: &#x27;&#x27;, &#x27;widget&#x27;: &#x27;auto&#x27;, &#x27;min&#x27;: 0.0, &#x27;max&#x27;: 1.0, &#x27;step&#x27;: 0.0, &#x27;show&#x27;: True}
+
+# estilo (fase 2: página Style)
+BG = (0.07, 0.07, 0.07)
+ROW = (0.115, 0.115, 0.115)
+PRESS = (0.16, 0.16, 0.16)
+BTN = (0.15, 0.15, 0.15)
+TRACK = (0.24, 0.24, 0.24)
+ACC = (0.863, 1.0, 0.18)       # flúor de la librería (#dcff2e)
+TXT = (0.92, 0.92, 0.92)
+DIM = (0.55, 0.55, 0.55)
+ERR = (1.0, 0.4, 0.33)
+INK = (0.05, 0.05, 0.05)
+FONT = &#x27;Bahnschrift&#x27;
+
+
+def state(comp):
+	return STATE.setdefault(comp.path, {})
+
+
+def status(comp, msg):
+	comp.par.Learnstatus.val = msg
+
+
+# ---- lista de controles (secuencia Ctl)
+def nctl(comp):
+	n = comp.seq.Ctl.numBlocks
+	if n == 1 and not comp.par.Ctl0par.eval():
+		return 0
+	return n
+
+
+def get_ctl(comp, k):
+	d = {}
+	for f in F:
+		p = getattr(comp.par, &#x27;Ctl%d%s&#x27; % (k, f), None)
+		d[f] = p.eval() if p is not None else None
+	return d
+
+
+def set_ctl(comp, k, d):
+	for f, v in d.items():
+		p = getattr(comp.par, &#x27;Ctl%d%s&#x27; % (k, f), None)
+		if p is not None and v is not None:
+			p.val = v
+
+
+def target_op(comp, t):
+	if not t:
+		return None
+	o = comp.parent().op(t)
+	return o if o is not None else op(t)
+
+
+def resolve(comp, d):
+	o = target_op(comp, d[&#x27;target&#x27;])
+	return getattr(o.par, d[&#x27;par&#x27;], None) if o is not None and d[&#x27;par&#x27;] else None
+
+
+def kind(par):
+	if par.isPulse or par.isMomentary:
+		return &#x27;pulse&#x27;
+	if par.isToggle:
+		return &#x27;toggle&#x27;
+	if par.style in (&#x27;RGB&#x27;, &#x27;RGBA&#x27;):
+		return &#x27;color&#x27;                               # una componente (Colorr…): el control lleva la tupla entera
+	if par.isMenu:
+		return &#x27;menu&#x27;
+	if par.isNumber:
+		return &#x27;num&#x27;
+	return None
+
+
+def same_par(q, par):
+	if q.owner.path != par.owner.path:
+		return False
+	if kind(par) == &#x27;color&#x27;:
+		return q.tupletName == par.tupletName
+	return q.name == par.name
+
+
+OK = {&#x27;slider&#x27;: &#x27;num&#x27;, &#x27;toggle&#x27;: &#x27;toggle&#x27;, &#x27;button&#x27;: &#x27;pulse&#x27;, &#x27;segments&#x27;: &#x27;menu&#x27;, &#x27;dropdown&#x27;: &#x27;menu&#x27;,
+	  &#x27;color&#x27;: &#x27;color&#x27;}
+
+
+def widget(d, par):
+	k = kind(par)
+	if k is None:
+		return None
+	w = d[&#x27;widget&#x27;]
+	if w != &#x27;auto&#x27; and OK.get(w) == k:
+		return w
+	if k == &#x27;pulse&#x27;:
+		return &#x27;button&#x27;
+	if k == &#x27;toggle&#x27;:
+		return &#x27;toggle&#x27;
+	if k == &#x27;color&#x27;:
+		return &#x27;color&#x27;
+	if k == &#x27;menu&#x27;:
+		return &#x27;segments&#x27; if 2 &lt;= len(par.menuNames) &lt;= 4 else &#x27;dropdown&#x27;
+	return &#x27;slider&#x27;
+
+
+def rel_path(comp, o):
+	base = comp.parent()
+	return o.path[len(base.path) + 1:] if o.path.startswith(base.path + &#x27;/&#x27;) else o.path
+
+
+def learn_label(par):
+	&quot;&quot;&quot;Etiqueta de la fila: la del parámetro, sin la aclaración entre paréntesis si es larga (en un campo no cabe) y con
+	la componente en los pars de varias (Custom Size 1 / 2, Position X / Y: todas comparten etiqueta).&quot;&quot;&quot;
+	lb = par.label
+	if len(lb) &gt; 24:
+		lb = re.sub(r&#x27;\s*\([^()]*\)\s*$&#x27;, &#x27;&#x27;, lb) or lb
+	if len(par.tuplet) &gt; 1 and kind(par) == &#x27;num&#x27;:
+		lb += &#x27; &#x27; + par.name[len(par.tupletName):].upper()
+	return lb
+
+
+def add_ctl(comp, par):
+	for k in range(nctl(comp)):
+		d = get_ctl(comp, k)
+		q = resolve(comp, d)
+		if q is not None and same_par(q, par):
+			status(comp, &#x27;already in the console: %s&#x27; % (d[&#x27;label&#x27;] or par.label))
+			return
+	if kind(par) == &#x27;color&#x27;:
+		par = par.tuplet[0]                          # se guarda la 1.ª componente (Colorr): la fila usa la tupla
+	k = nctl(comp)
+	if k &gt;= comp.seq.Ctl.numBlocks:
+		comp.seq.Ctl.numBlocks = k + 1               # si no, reutiliza el bloque vacío
+	lo, hi = 0.0, 1.0
+	if kind(par) == &#x27;num&#x27;:
+		lo, hi = par.normMin, par.normMax
+		if hi &lt;= lo:
+			lo, hi = (par.min, par.max) if par.max &gt; par.min else (0.0, 1.0)
+	set_ctl(comp, k, {&#x27;label&#x27;: learn_label(par), &#x27;target&#x27;: rel_path(comp, par.owner), &#x27;par&#x27;: par.name, &#x27;widget&#x27;: &#x27;auto&#x27;,
+					  &#x27;min&#x27;: lo, &#x27;max&#x27;: hi, &#x27;step&#x27;: 0.0, &#x27;show&#x27;: True})
+	status(comp, &#x27;added: %s (%s.%s)&#x27; % (par.label, par.owner.name, par.name))
+	comp.par.Count.val = nctl(comp)
+	schedule(comp)
+
+
+def delete_ctl(comp, k):
+	n = nctl(comp)
+	for j in range(k, n - 1):                        # desplaza los de detrás y quita el último
+		set_ctl(comp, j, get_ctl(comp, j + 1))
+	if n &gt; 1:
+		comp.seq.Ctl.numBlocks = n - 1
+	else:
+		set_ctl(comp, 0, EMPTY)                      # el último: queda el bloque vacío
+	schedule(comp)
+
+
+def move_ctl(comp, k, dk):
+	j = k + dk
+	if k &gt;= nctl(comp) or j &lt; 0 or j &gt;= nctl(comp):
+		return
+	a, b = get_ctl(comp, k), get_ctl(comp, j)
+	set_ctl(comp, k, b)
+	set_ctl(comp, j, a)
+	schedule(comp)
+
+
+def clear_all(comp):
+	comp.seq.Ctl.numBlocks = 1
+	set_ctl(comp, 0, EMPTY)
+	status(comp, &#x27;console cleared&#x27;)
+	schedule(comp)
+
+
+def on_block_pulse(comp, par):
+	b = par.sequenceBlock
+	if b is None:
+		return
+	k = b.index
+	what = par.name[len(&#x27;Ctl%d&#x27; % k):]
+	if what == &#x27;delete&#x27;:
+		delete_ctl(comp, k)
+	elif what == &#x27;up&#x27;:
+		move_ctl(comp, k, -1)
+	elif what == &#x27;down&#x27;:
+		move_ctl(comp, k, 1)
+
+
+# ---- rebuild de la interfaz (un frame después del último cambio de la lista)
+def schedule(comp):
+	s = state(comp)
+	if s.get(&#x27;pending&#x27;):
+		return
+	s[&#x27;pending&#x27;] = True
+	run(&quot;args[0].op(&#x27;util&#x27;).module.rebuild(args[0])&quot;, comp, delayFrames=1)
+
+
+def rgb(o, base, c):
+	for ch, v in zip(&#x27;rgb&#x27;, c):
+		setattr(o.par, base + ch, v)
+
+
+def rgb_expr(o, base, cond, a, b):
+	for ch, va, vb in zip(&#x27;rgb&#x27;, a, b):
+		p = getattr(o.par, base + ch)
+		p.expr = &#x27;%r if (%s) else %r&#x27; % (va, cond, vb)
+		p.mode = ParMode.EXPRESSION
+
+
+def box(parent, name, x, y, w, h, color=None, alpha=1.0):
+	c = parent.create(containerCOMP, name)
+	c.par.x, c.par.y, c.par.w, c.par.h = int(x), int(y), max(1, int(w)), max(1, int(h))
+	if color is not None:
+		rgb(c, &#x27;bgcolor&#x27;, color)
+		c.par.bgalpha = alpha
+	else:
+		c.par.bgalpha = 0
+	return c
+
+
+def text(parent, name, x, y, w, h, txt=&#x27;&#x27;, expr=None, color=TXT, size=15, align=&#x27;left&#x27;):
+	t = parent.create(textCOMP, name)
+	for dd in list(t.docked):                         # el Text COMP crea y acopla su callbacks DAT (#161)
+		dd.destroy()
+	t.par.callbacks = &#x27;&#x27;
+	t.par.x, t.par.y, t.par.w, t.par.h = int(x), int(y), max(1, int(w)), max(1, int(h))
+	if expr:
+		t.par.text.expr = expr
+		t.par.text.mode = ParMode.EXPRESSION
+	else:
+		t.par.text = txt
+	t.par.font = FONT
+	t.par.fontsizeunits = &#x27;panelunits&#x27;
+	t.par.fontsize = size
+	t.par.alignx = align
+	t.par.aligny = &#x27;center&#x27;
+	t.par.textpaddingl = t.par.textpaddingr = 0
+	rgb(t, &#x27;fontcolor&#x27;, color)
+	t.par.bgalpha = 0
+	t.par.editmode = &#x27;locked&#x27;
+	return t
+
+
+def row_pars(r, k, kd, w, d, par, x0, x1):
+	pg = r.appendCustomPage(&#x27;Row&#x27;)
+	for name, val in ((&#x27;Kind&#x27;, w), (&#x27;Target&#x27;, d[&#x27;target&#x27;]), (&#x27;Parname&#x27;, d[&#x27;par&#x27;])):
+		p = pg.appendStr(name)[0]
+		p.val = val
+	p = pg.appendInt(&#x27;Idx&#x27;)[0]
+	p.val = k
+	p = pg.appendToggle(&#x27;Pressed&#x27;)[0]
+	p.val = False
+	for name, val in ((&#x27;X0&#x27;, x0), (&#x27;X1&#x27;, x1)):
+		p = pg.appendFloat(name)[0]
+		p.val = val
+	ref = &#x27;me.parent(3).op(%r).par.%s.eval()&#x27; % (d[&#x27;target&#x27;], d[&#x27;par&#x27;])
+	if kd == &#x27;num&#x27;:
+		lo, hi, st = float(d[&#x27;min&#x27;]), float(d[&#x27;max&#x27;]), max(0.0, float(d[&#x27;step&#x27;]))
+		if par.style == &#x27;Int&#x27;:
+			st = max(1.0, round(st))
+		for name, val in ((&#x27;Lo&#x27;, lo), (&#x27;Hi&#x27;, hi), (&#x27;Step&#x27;, st)):
+			p = pg.appendFloat(name)[0]
+			p.val = val
+		span = abs(hi - lo)
+		dec = 0 if (par.style == &#x27;Int&#x27; or (st &gt;= 1 and float(st).is_integer())) else (1 if span &gt;= 10 else (2 if span &gt;= 1 else 3))
+		p = pg.appendInt(&#x27;Dec&#x27;)[0]
+		p.val = dec
+		v = pg.appendFloat(&#x27;Value&#x27;)[0]
+		n = pg.appendFloat(&#x27;Norm&#x27;)[0]
+		n.expr = &#x27;max(0.0, min(1.0, (me.par.Value - me.par.Lo) / ((me.par.Hi - me.par.Lo) or 1e-9)))&#x27;
+		n.mode = ParMode.EXPRESSION
+	elif kd == &#x27;toggle&#x27;:
+		v = pg.appendToggle(&#x27;Value&#x27;)[0]
+	elif kd == &#x27;menu&#x27;:
+		v = pg.appendStr(&#x27;Value&#x27;)[0]
+		seg = w == &#x27;segments&#x27;                        # el desplegable lee la lista viva (la de Style cambia con Font)
+		p = pg.appendStr(&#x27;Names&#x27;)[0]
+		p.val = json.dumps(list(par.menuNames) if seg else [])
+		p = pg.appendStr(&#x27;Labels&#x27;)[0]
+		p.val = json.dumps(list(par.menuLabels) if seg else [])
+	elif kd == &#x27;color&#x27;:
+		v = None
+		comps = [q.name for q in par.tuplet]
+		for ch, pn in zip(&#x27;rgba&#x27;, comps):
+			p = pg.appendFloat(&#x27;Value&#x27; + ch)[0]      # Valuer, Valueg, Valueb (, Valuea)
+			p.expr = &#x27;me.parent(3).op(%r).par.%s.eval()&#x27; % (d[&#x27;target&#x27;], pn)
+			p.mode = ParMode.EXPRESSION
+		for i, nm in enumerate((&#x27;Hn&#x27;, &#x27;Sn&#x27;, &#x27;Vn&#x27;)):
+			p = pg.appendFloat(nm)[0]
+			p.expr = &quot;me.parent(2).op(&#x27;util&#x27;).module.hsv(me)[%d]&quot; % i
+			p.mode = ParMode.EXPRESSION
+		p = pg.appendStr(&#x27;Subs&#x27;)[0]                  # sub-sliders: [nombre, centro en v (0 abajo, 1 arriba)]
+	else:
+		v = None
+	if v is not None:
+		v.expr = ref
+		v.mode = ParMode.EXPRESSION
+	p = pg.appendStr(&#x27;Disp&#x27;)[0]
+	p.expr = &quot;me.parent(2).op(&#x27;util&#x27;).module.disp(me)&quot;
+	p.mode = ParMode.EXPRESSION
+	p = pg.appendFloat(&#x27;Out&#x27;)[0]
+	p.expr = &quot;me.parent(2).op(&#x27;util&#x27;).module.outval(me)&quot;
+	p.mode = ParMode.EXPRESSION
+
+
+def menu_of(r):
+	&quot;&quot;&quot;(nombres, etiquetas) del menú de una fila: fijos en los segmentos, los de ahora en el desplegable.&quot;&quot;&quot;
+	if r.par.Kind.eval() == &#x27;segments&#x27;:
+		return json.loads(r.par.Names.eval()), json.loads(r.par.Labels.eval())
+	par = target_of(r.parent(2), r)
+	if par is None:
+		return [], []
+	return list(par.menuNames or []), list(par.menuLabels or [])
+
+
+def disp(r):
+	k = r.par.Kind.eval()
+	if k == &#x27;slider&#x27;:
+		return (&#x27;%.&#x27; + str(int(r.par.Dec.eval())) + &#x27;f&#x27;) % float(r.par.Value.eval())
+	if k in (&#x27;segments&#x27;, &#x27;dropdown&#x27;):
+		v = r.par.Value.eval()
+		names, labels = menu_of(r)
+		return labels[names.index(v)] if v in names else str(v)
+	if k == &#x27;toggle&#x27;:
+		return &#x27;ON&#x27; if r.par.Value.eval() else &#x27;OFF&#x27;
+	if k == &#x27;color&#x27;:
+		c = [max(0.0, min(1.0, float(getattr(r.par, &#x27;Value&#x27; + ch).eval()))) for ch in &#x27;rgb&#x27;]
+		return &#x27;#%02X%02X%02X&#x27; % tuple(int(round(x * 255)) for x in c)
+	return &#x27;&#x27;
+
+
+def hsv(r):
+	&quot;&quot;&quot;Tono, saturación y brillo del color de la fila. Mientras se arrastra se usa el HSV guardado si da el mismo
+	color: en un gris el tono no existe y el mando de Hue saltaría a 0.&quot;&quot;&quot;
+	c = tuple(max(0.0, min(1.0, float(getattr(r.par, &#x27;Value&#x27; + ch).eval()))) for ch in &#x27;rgb&#x27;)
+	for s in STATE.values():
+		h = s.get(&#x27;hsvc&#x27;, {}).get(r.path)
+		if h is not None and max(abs(a - b) for a, b in zip(colorsys.hsv_to_rgb(*h), c)) &lt; 1e-3:
+			return h
+	return colorsys.rgb_to_hsv(*c)
+
+
+def outval(r):
+	k = r.par.Kind.eval()
+	if k == &#x27;slider&#x27;:
+		return float(r.par.Value.eval())
+	if k == &#x27;toggle&#x27;:
+		return 1.0 if r.par.Value.eval() else 0.0
+	if k in (&#x27;segments&#x27;, &#x27;dropdown&#x27;):
+		v = r.par.Value.eval()
+		names = menu_of(r)[0]
+		return float(names.index(v)) if v in names else -1.0
+	if k == &#x27;color&#x27;:
+		return 0.0                                   # el color sale por 3 canales (_r, _g, _b) aparte
+	return 1.0 if r.par.Pressed.eval() else 0.0
+
+
+def chan_name(label, used):
+	n = re.sub(r&#x27;[^0-9a-zA-Z_]+&#x27;, &#x27;_&#x27;, (label or &#x27;ctl&#x27;).strip().lower()).strip(&#x27;_&#x27;) or &#x27;ctl&#x27;
+	if n[0].isdigit():
+		n = &#x27;c&#x27; + n
+	base, i = n, 2
+	while n in used:
+		n = &#x27;%s%d&#x27; % (base, i)
+		i += 1
+	used.add(n)
+	return n
+
+
+def rebuild(comp):
+	s = state(comp)
+	s[&#x27;pending&#x27;] = False
+	s[&#x27;nb&#x27;] = comp.seq.Ctl.numBlocks
+	ui = comp.op(&#x27;ui&#x27;)
+	for c in list(ui.children):
+		c.destroy()
+	S = max(0.5, float(comp.par.Scale.eval()))
+	W = int(comp.par.Width.eval())
+	m = int(round(10 * S))                          # margen del ui
+	gap = max(1, int(round(3 * S)))
+	RW = W - 2 * m                                  # ancho de una fila
+	pad = int(round(14 * S))
+	fs, fsl = 15 * S, 13 * S
+	rows, chans, used, errors = [], [], set(), 0
+
+	def mkrow(name, h, order):
+		r = ui.create(containerCOMP, name)
+		r.par.w, r.par.h = RW, int(h)
+		r.par.alignorder = order
+		r.par.bgalpha = 1
+		r.nodeX, r.nodeY = 0, -order * 130
+		rows.append(r)
+		return r
+
+	title = comp.par.Title.eval().strip()
+	if title:
+		h = int(round(46 * S))
+		r = mkrow(&#x27;title&#x27;, h, -1)
+		rgb(r, &#x27;bgcolor&#x27;, BG)
+		text(r, &#x27;label&#x27;, pad * 0.4, 6 * S, RW - pad * 0.8, h - 6 * S, title, size=21 * S)
+		box(r, &#x27;line&#x27;, pad * 0.4, 0, RW - pad * 0.8, max(1, round(2 * S)), ACC)
+
+	n = nctl(comp)
+	for k in range(n):
+		d = get_ctl(comp, k)
+		if not d[&#x27;show&#x27;] or not d[&#x27;par&#x27;]:
+			continue
+		par = resolve(comp, d)
+		w = widget(d, par) if par is not None else None
+		label = d[&#x27;label&#x27;] or (par.label if par is not None else d[&#x27;par&#x27;])
+		name = &#x27;r%d&#x27; % k
+		if w is None:
+			errors += 1
+			h = int(round(36 * S))
+			r = mkrow(name, h, k)
+			rgb(r, &#x27;bgcolor&#x27;, ROW)
+			why = &#x27;not found&#x27; if par is None else &#x27;type not supported yet&#x27;
+			text(r, &#x27;label&#x27;, pad, 0, RW - 2 * pad, h, &#x27;!  %s: %s (%s.%s)&#x27; % (label, why, d[&#x27;target&#x27;], d[&#x27;par&#x27;]),
+				 color=ERR, size=fsl)
+			continue
+		kd = kind(par)
+		x0, x1 = pad / RW, (RW - pad) / RW
+		subs = []
+		if w == &#x27;color&#x27;:
+			subs = [&#x27;h&#x27;, &#x27;s&#x27;, &#x27;v&#x27;] + ([&#x27;a&#x27;] if len(par.tuplet) == 4 else [])
+			x0 = (pad + 22 * S) / RW                    # letra H / S / B / A a la izquierda de cada pista
+			h = int(round((34 + 22 * len(subs) + 8) * S))
+		elif w == &#x27;slider&#x27;:
+			h = int(round(58 * S))
+		elif w == &#x27;segments&#x27;:
+			h = int(round(66 * S))
+		elif w == &#x27;button&#x27;:
+			h = int(round(46 * S))
+		else:
+			h = int(round(44 * S))
+		r = mkrow(name, h, k)
+		row_pars(r, k, kd, w, d, par, x0, x1)
+		if w == &#x27;button&#x27;:
+			rgb_expr(r, &#x27;bgcolor&#x27;, &#x27;me.par.Pressed&#x27;, ACC, BTN)
+			t = text(r, &#x27;label&#x27;, pad, 0, RW - 2 * pad, h, label, size=fs, align=&#x27;center&#x27;)
+			rgb_expr(t, &#x27;fontcolor&#x27;, &#x27;me.parent().par.Pressed&#x27;, INK, TXT)
+		else:
+			rgb_expr(r, &#x27;bgcolor&#x27;, &#x27;me.par.Pressed&#x27;, PRESS, ROW)
+		if w == &#x27;slider&#x27;:
+			ly = h - int(round(30 * S))
+			text(r, &#x27;label&#x27;, pad, ly, RW * 0.62 - pad, 22 * S, label, size=fs)
+			text(r, &#x27;value&#x27;, RW * 0.5, ly, RW * 0.5 - pad, 22 * S, expr=&#x27;me.parent().par.Disp&#x27;, color=ACC,
+				 size=fs, align=&#x27;right&#x27;)
+			th = max(2, int(round(6 * S)))
+			ty = int(round(14 * S))
+			tw = RW - 2 * pad
+			tr = box(r, &#x27;track&#x27;, pad, ty, tw, th, TRACK)
+			f = box(tr, &#x27;fill&#x27;, 0, 0, 1, th, ACC)
+			f.par.w.expr = &#x27;max(1, int(me.parent().par.w * me.parent(2).par.Norm))&#x27;
+			f.par.w.mode = ParMode.EXPRESSION
+			kw = max(2, int(round(4 * S)))
+			kh = int(round(18 * S))
+			kn = box(r, &#x27;knob&#x27;, 0, ty + th / 2 - kh / 2, kw, kh, TXT)
+			kn.par.x.expr = &#x27;int(%d + me.parent().par.Norm * %d - %d)&#x27; % (pad, tw, kw // 2)
+			kn.par.x.mode = ParMode.EXPRESSION
+		elif w == &#x27;toggle&#x27;:
+			text(r, &#x27;label&#x27;, pad, 0, RW * 0.7 - pad, h, label, size=fs)
+			bw, bh = int(round(46 * S)), int(round(24 * S))
+			bx, by = RW - pad - bw, (h - bh) / 2
+			b = box(r, &#x27;switch&#x27;, bx, by, bw, bh, TRACK)
+			rgb_expr(b, &#x27;bgcolor&#x27;, &#x27;me.parent().par.Value&#x27;, ACC, TRACK)
+			dw = bh - int(round(6 * S))
+			dot = box(b, &#x27;dot&#x27;, 0, (bh - dw) / 2, dw, dw, DIM)
+			dot.par.x.expr = &#x27;%d if me.parent(2).par.Value else %d&#x27; % (bw - dw - int(round(3 * S)), int(round(3 * S)))
+			dot.par.x.mode = ParMode.EXPRESSION
+			rgb_expr(dot, &#x27;bgcolor&#x27;, &#x27;me.parent(2).par.Value&#x27;, INK, DIM)
+		elif w == &#x27;dropdown&#x27;:
+			text(r, &#x27;label&#x27;, pad, 0, RW * 0.45 - pad, h, label, size=fs)
+			bw, bh = RW * 0.55 - pad, int(round(28 * S))
+			b = box(r, &#x27;field&#x27;, RW * 0.45, (h - bh) / 2, bw, bh, TRACK)
+			text(b, &#x27;value&#x27;, 10 * S, 0, bw - 34 * S, bh, expr=&#x27;me.parent(2).par.Disp&#x27;, color=ACC, size=fs)
+			text(b, &#x27;arrow&#x27;, bw - 24 * S, 0, 16 * S, bh, &#x27;v&#x27;, color=DIM, size=fsl, align=&#x27;center&#x27;)
+		elif w == &#x27;segments&#x27;:
+			ly = h - int(round(28 * S))
+			text(r, &#x27;label&#x27;, pad, ly, RW - 2 * pad, 22 * S, label, size=fs)
+			names, labels = list(par.menuNames), list(par.menuLabels)
+			sh = int(round(26 * S))
+			sg = max(1, int(round(3 * S)))
+			sw = (RW - 2 * pad - sg * (len(names) - 1)) / max(1, len(names))
+			for i, (nm, lb) in enumerate(zip(names, labels)):
+				cond = &#x27;me.parent(%%d).par.Value.eval() == %r&#x27; % nm
+				sb = box(r, &#x27;seg%d&#x27; % i, pad + i * (sw + sg), int(round(10 * S)), sw, sh, TRACK)
+				rgb_expr(sb, &#x27;bgcolor&#x27;, cond % 1, ACC, TRACK)
+				st = text(sb, &#x27;label&#x27;, 0, 0, sw, sh, lb, size=fsl, align=&#x27;center&#x27;)
+				rgb_expr(st, &#x27;fontcolor&#x27;, cond % 2, INK, TXT)
+		elif w == &#x27;color&#x27;:
+			ly = h - int(round(30 * S))
+			text(r, &#x27;label&#x27;, pad, ly, RW * 0.5 - pad, 22 * S, label, size=fs)
+			sww, swh = int(round(46 * S)), int(round(18 * S))
+			sw_ = box(r, &#x27;swatch&#x27;, RW - pad - sww, ly + (22 * S - swh) / 2, sww, swh, TXT)
+			for ch in &#x27;rgb&#x27;:
+				p = getattr(sw_.par, &#x27;bgcolor&#x27; + ch)
+				p.expr = &#x27;me.parent().par.Value&#x27; + ch
+				p.mode = ParMode.EXPRESSION
+			text(r, &#x27;value&#x27;, RW * 0.4, ly, RW * 0.6 - pad - sww - 10 * S, 22 * S, expr=&#x27;me.parent().par.Disp&#x27;,
+				 color=ACC, size=fsl, align=&#x27;right&#x27;)
+			tx0 = int(round(pad + 22 * S))
+			tw = RW - pad - tx0
+			kw, kh = max(2, int(round(4 * S))), int(round(14 * S))
+			centers = []
+			for i, sname in enumerate(subs):
+				cy = h - (34 + 22 * (i + 0.5)) * S
+				centers.append([sname, cy / h])
+				text(r, &#x27;l&#x27; + sname, pad, cy - 9 * S, 18 * S, 18 * S, {&#x27;h&#x27;: &#x27;H&#x27;, &#x27;s&#x27;: &#x27;S&#x27;, &#x27;v&#x27;: &#x27;B&#x27;, &#x27;a&#x27;: &#x27;A&#x27;}[sname],
+					 color=DIM, size=fsl)
+				th = max(2, int(round((8 if sname == &#x27;h&#x27; else 6) * S)))
+				tr = box(r, &#x27;t&#x27; + sname, tx0, cy - th / 2, tw, th, TRACK)
+				norm = {&#x27;h&#x27;: &#x27;Hn&#x27;, &#x27;s&#x27;: &#x27;Sn&#x27;, &#x27;v&#x27;: &#x27;Vn&#x27;, &#x27;a&#x27;: &#x27;Valuea&#x27;}[sname]
+				if sname == &#x27;h&#x27;:
+					n = 24                                   # arcoíris por tramos: sin TOP
+					for j in range(n):
+						x_a, x_b = int(round(j * tw / n)), int(round((j + 1) * tw / n))
+						box(tr, &#x27;hue%d&#x27; % j, x_a, 0, x_b - x_a, th, colorsys.hsv_to_rgb((j + 0.5) / n, 1, 1))
+				else:
+					f = box(tr, &#x27;fill&#x27;, 0, 0, 1, th, TXT)
+					f.par.w.expr = &#x27;max(1, int(me.parent().par.w * me.parent(2).par.%s))&#x27; % norm
+					f.par.w.mode = ParMode.EXPRESSION
+					if sname != &#x27;a&#x27;:
+						for ch in &#x27;rgb&#x27;:
+							p = getattr(f.par, &#x27;bgcolor&#x27; + ch)
+							p.expr = &#x27;me.parent(2).par.Value&#x27; + ch
+							p.mode = ParMode.EXPRESSION
+				kn = box(r, &#x27;k&#x27; + sname, 0, cy - kh / 2, kw, kh, TXT)
+				kn.par.x.expr = &#x27;int(%d + me.parent().par.%s * %d - %d)&#x27; % (tx0, norm, tw, kw // 2)
+				kn.par.x.mode = ParMode.EXPRESSION
+			r.par.Subs = json.dumps(centers)
+		if w == &#x27;color&#x27;:
+			base = chan_name(label, used)
+			for ch in &#x27;rgb&#x27;:
+				chans.append((base + &#x27;_&#x27; + ch, &quot;op(&#x27;ui/%s&#x27;).par.Value%s&quot; % (name, ch)))
+		else:
+			chans.append((chan_name(label, used), &quot;op(&#x27;ui/%s&#x27;).par.Out&quot; % name))   # botón: 1 mientras se pulsa
+
+	if not rows or (len(rows) == 1 and title):
+		h = int(round(52 * S))
+		r = mkrow(&#x27;empty&#x27;, h, 0)
+		rgb(r, &#x27;bgcolor&#x27;, ROW)
+		text(r, &#x27;label&#x27;, pad, 0, RW - 2 * pad, h, &#x27;Empty console: turn Learn on and move a parameter&#x27;, color=DIM,
+			 size=fsl)
+
+	# los hijos no deben quedarse los clics: si no, la fila no se entera (se traduce el u del hijo a la fila)
+	for r in rows:
+		for c in r.findChildren(type=COMP, depth=None):
+			c.par.clickthrough = True
+	ui.par.w = W
+	ui.par.h = sum(r.par.h.eval() for r in rows) + gap * max(0, len(rows) - 1) + 2 * m
+	ui.par.marginl = ui.par.marginr = ui.par.marginb = ui.par.margint = m
+	ui.par.spacing = gap
+	pe = comp.op(&#x27;panel_exec&#x27;)
+	# mismas filas = mismo texto: el Panel Execute seguiría enganchado a las destruidas. Vaciar y escribir un frame después
+	pe.par.panels = &#x27;&#x27;
+	run(&quot;args[0].par.panels = args[1]&quot;, pe, &#x27; &#x27;.join(&#x27;ui/&#x27; + r.name for r in rows), delayFrames=1)
+
+	v = comp.op(&#x27;values&#x27;)
+	v.seq.const.numBlocks = max(1, len(chans))
+	if chans:
+		for i, (cn, ex) in enumerate(chans):
+			getattr(v.par, &#x27;const%dname&#x27; % i).val = cn
+			p = getattr(v.par, &#x27;const%dvalue&#x27; % i)
+			p.expr = ex
+			p.mode = ParMode.EXPRESSION
+	else:
+		v.par.const0name = &#x27;none&#x27;
+		v.par.const0value.mode = ParMode.CONSTANT
+		v.par.const0value = 0
+	comp.par.Count.val = n
+	if errors:
+		status(comp, &#x27;%d control(s) with problems (red rows)&#x27; % errors)
+
+
+# ---- interacción (Panel Execute sobre las filas)
+def row_of(o):
+	while o is not None and not (o.parent() is not None and o.parent().name == &#x27;ui&#x27; and o.name.startswith(&#x27;r&#x27;)):
+		o = o.parent()
+	return o
+
+
+def write(par, v):
+	try:
+		if par.eval() != v:
+			par.val = v
+	except Exception as e:
+		print(&#x27;consoleCTRL: no se pudo escribir %s.%s: %s&#x27; % (par.owner.path, par.name, e))
+
+
+def target_of(comp, r):
+	o = target_op(comp, r.par.Target.eval())
+	return getattr(o.par, r.par.Parname.eval(), None) if o is not None else None
+
+
+def set_from_u(comp, r, par, u):
+	x0, x1 = r.par.X0.eval(), r.par.X1.eval()
+	t = max(0.0, min(1.0, (u - x0) / ((x1 - x0) or 1e-9)))
+	lo, hi, st = r.par.Lo.eval(), r.par.Hi.eval(), r.par.Step.eval()
+	v = lo + t * (hi - lo)
+	if st &gt; 0:
+		v = lo + round((v - lo) / st) * st
+		v = max(min(lo, hi), min(max(lo, hi), v))
+	if par.style == &#x27;Int&#x27;:
+		v = int(round(v))
+	write(par, v)
+
+
+def on_press(comp, o):
+	r = row_of(o)
+	if r is None or r.name in (&#x27;title&#x27;, &#x27;empty&#x27;):
+		return
+	s = state(comp)
+	if s.get(&#x27;press&#x27;) == (r.path, absTime.frame):
+		return                                       # la fila y un hijo avisan del mismo clic
+	s[&#x27;press&#x27;] = (r.path, absTime.frame)
+	s[&#x27;drag&#x27;] = r.path
+	par = target_of(comp, r)
+	r.par.Pressed = True
+	if par is None:
+		return
+	k = r.par.Kind.eval()
+	u = r.panel.u.val
+	if k == &#x27;slider&#x27;:
+		set_from_u(comp, r, par, u)
+	elif k == &#x27;toggle&#x27;:
+		write(par, not par.eval())
+	elif k == &#x27;button&#x27;:
+		par.pulse()
+	elif k == &#x27;segments&#x27;:
+		names = json.loads(r.par.Names.eval())
+		x0, x1 = r.par.X0.eval(), r.par.X1.eval()
+		t = (u - x0) / ((x1 - x0) or 1e-9)
+		if 0 &lt;= t &lt;= 1 and names:
+			write(par, names[min(len(names) - 1, int(t * len(names)))])
+	elif k == &#x27;dropdown&#x27;:
+		open_menu(comp, r, par)
+	elif k == &#x27;color&#x27;:
+		subs = json.loads(r.par.Subs.eval() or &#x27;[]&#x27;)
+		if not subs:
+			return
+		vv = r.panel.v.val
+		s[&#x27;sub&#x27;] = min(range(len(subs)), key=lambda i: abs(subs[i][1] - vv))   # la pista más cercana al clic
+		s.setdefault(&#x27;hsvc&#x27;, {}).pop(r.path, None)
+		set_color(comp, r, par, u)
+
+
+def set_color(comp, r, par, u):
+	s = state(comp)
+	subs = json.loads(r.par.Subs.eval() or &#x27;[]&#x27;)
+	i = s.get(&#x27;sub&#x27;)
+	if i is None or i &gt;= len(subs):
+		return
+	x0, x1 = r.par.X0.eval(), r.par.X1.eval()
+	t = max(0.0, min(1.0, (u - x0) / ((x1 - x0) or 1e-9)))
+	tup = par.tuplet
+	which = subs[i][0]
+	if which == &#x27;a&#x27;:
+		if len(tup) &gt; 3:
+			write(tup[3], t)
+		return
+	cache = s.setdefault(&#x27;hsvc&#x27;, {})
+	h, sat, val = cache.get(r.path) or colorsys.rgb_to_hsv(*[max(0.0, min(1.0, float(p.eval()))) for p in tup[:3]])
+	if which == &#x27;h&#x27;:
+		h = min(t, 0.9999)                           # 1 = 0 (rojo): el mando no salta al principio
+	elif which == &#x27;s&#x27;:
+		sat = t
+	else:
+		val = t
+	cache[r.path] = (h, sat, val)
+	for p, x in zip(tup[:3], colorsys.hsv_to_rgb(h, sat, val)):
+		write(p, x)
+
+
+def on_drag(comp, o):
+	r = row_of(o)
+	if r is None or state(comp).get(&#x27;drag&#x27;) != r.path:
+		return
+	k = r.par.Kind.eval()
+	if k not in (&#x27;slider&#x27;, &#x27;color&#x27;):
+		return
+	par = target_of(comp, r)
+	if par is None:
+		return
+	if k == &#x27;slider&#x27;:
+		set_from_u(comp, r, par, r.panel.u.val)
+	else:
+		set_color(comp, r, par, r.panel.u.val)
+
+
+def on_release(comp, o):
+	r = row_of(o)
+	s = state(comp)
+	if r is not None and s.get(&#x27;drag&#x27;) == r.path:
+		s[&#x27;drag&#x27;] = None
+		r.par.Pressed = False
+
+
+LONG = 40                      # a partir de aquí, el menú va en dos pasos (424 fuentes de golpe: 1,2 s de parón)
+CHUNK = 24
+
+
+def open_menu(comp, r, par):
+	names, labels = menu_of(r)
+	if not names:
+		r.par.Pressed = False
+		return
+	cur = par.eval()
+	at = names.index(cur) if cur in names else -1
+	if len(names) &lt;= LONG:
+		pop_options(r, par, names, labels, at)
+		return
+	n = (len(names) + CHUNK - 1) // CHUNK            # tramos: &#x27;Arial ... Bahnschrift&#x27;
+	parts = [&#x27;%s ... %s&#x27; % (labels[i * CHUNK][:22], labels[min(len(labels), (i + 1) * CHUNK) - 1][:22])
+			 for i in range(n)]
+
+	def pick(info):
+		i = info.get(&#x27;index&#x27;)
+		if i is None and info.get(&#x27;item&#x27;) in parts:
+			i = parts.index(info[&#x27;item&#x27;])
+		r.par.Pressed = False
+		if i is None or not 0 &lt;= i &lt; n:
+			return
+		a, b = i * CHUNK, (i + 1) * CHUNK
+		# dos frames después: al elegir, este mismo menú se está cerrando
+		run(&#x27;args[0](*args[1:])&#x27;, pop_options, r, par, names[a:b], labels[a:b], at - a if a &lt;= at &lt; b else -1,
+			delayFrames=2)
+
+	op.TDResources.PopMenu.Open(items=parts, callback=pick, checkedItems=[parts[at // CHUNK]] if at &gt;= 0 else [])
+
+
+def pop_options(r, par, names, labels, at):
+	def pick(info):
+		i = info.get(&#x27;index&#x27;)
+		if i is None and info.get(&#x27;item&#x27;) in labels:
+			i = labels.index(info[&#x27;item&#x27;])
+		if i is not None and 0 &lt;= i &lt; len(names):
+			write(par, names[i])
+		if r.valid:
+			r.par.Pressed = False
+
+	op.TDResources.PopMenu.Open(items=labels, callback=pick, checkedItems=[labels[at]] if at &gt;= 0 else [])
+
+
+# ---- learn
+def learn_scope(comp):
+	&quot;&quot;&quot;COMPs con parámetros propios bajo el padre del módulo (no el propio módulo).&quot;&quot;&quot;
+	out = []
+	consoles = [o.path for o in comp.parent().findChildren(type=COMP, depth=None, tags=[&#x27;consoleCTRL&#x27;])]
+	consoles.append(comp.path)
+	for o in comp.parent().findChildren(type=COMP, depth=None):
+		if any(o.path == p or o.path.startswith(p + &#x27;/&#x27;) for p in consoles):
+			continue                                 # esta consola y otras (sus filas tienen pars propios)
+		if o.customPars:
+			out.append(o.path)
+	return out
+
+
+def set_learn(comp, on):
+	s = state(comp)
+	s.pop(&#x27;lastpar&#x27;, None)
+	w = comp.op(&#x27;learn_watch&#x27;)                      # su active sigue a Learn por expresión
+	s[&#x27;undosig&#x27;] = undo_sig()                        # lo que ya estaba en la lista de deshacer no cuenta como gesto
+	if on:
+		w.par.op = &#x27; &#x27;.join(learn_scope(comp))
+		status(comp, &#x27;Learn: move a parameter of any module&#x27;)
+	else:
+		w.par.op = &#x27;&#x27;                                # sin rutas del proyecto guardadas en el módulo
+		status(comp, &#x27;&#x27;)
+
+
+def on_par(comp, par):
+	&quot;&quot;&quot;Desde learn_watch: un parámetro movido a mano mientras Learn está activo.&quot;&quot;&quot;
+	if not comp.par.Learn.eval() or par.readOnly or par.mode != ParMode.CONSTANT:
+		return
+	if par.owner.path == comp.path or par.owner.path.startswith(comp.path + &#x27;/&#x27;):
+		return
+	if kind(par) is None:
+		status(comp, &#x27;type not supported yet: %s.%s&#x27; % (par.owner.name, par.name))
+		return
+	s = state(comp)
+	who = (par.owner.path, par.name)
+	lp = s.get(&#x27;lastpar&#x27;)
+	if lp is not None and lp[0] != who and absTime.frame - lp[1] &lt;= 30 and kind(par) != &#x27;pulse&#x27;:
+		return                                       # consecuencia de lo que se acaba de tocar (midiCTRL #309)
+	if kind(par) != &#x27;pulse&#x27; and not user_change(comp, par, who):
+		return                                       # lo cambió un módulo por código, no el autor
+	s[&#x27;lastpar&#x27;] = (who, absTime.frame)
+	add_ctl(comp, par)
+
+
+def user_change(comp, par, who):
+	&quot;&quot;&quot;¿Cambio a mano? Deja &#x27;Parameter Change: &lt;label&gt;&#x27; en la lista de deshacer de TD (midiCTRL #310). TD guarda mal
+	los caracteres que no son ASCII (&#x27;·&#x27; llega como dos letras): se comparan sin ellos. Reset, pegar y soltar no llevan el
+	nombre: valen si la entrada es nueva (no la que ya había al encender Learn ni la que usó otro parámetro).&quot;&quot;&quot;
+	try:
+		if not ui.undo.globalState:
+			return True
+		st = ui.undo.undoStack
+	except Exception:
+		return True
+	if not st:
+		return False
+	pre = &#x27;Parameter Change: &#x27;
+	if st[0].startswith(pre):
+		return plain(st[0][len(pre):]) == plain(par.label)
+	if st[0] not in HAND:
+		return False
+	s = state(comp)
+	sig = undo_sig()
+	if sig == s.get(&#x27;undosig&#x27;) and s.get(&#x27;undowho&#x27;) != who:
+		return False
+	s[&#x27;undosig&#x27;], s[&#x27;undowho&#x27;] = sig, who
+	return True
+
+
+HAND = (&#x27;Parameter Change&#x27;, &#x27;Reset Parameter&#x27;, &#x27;Paste Parameter&#x27;, &#x27;Drop Parameter&#x27;, &#x27;Drop Parameter(s)&#x27;,
+		&#x27;Drop Script Parameter&#x27;)
+
+
+def plain(t):
+	return re.sub(r&#x27;[^ -~]+&#x27;, &#x27;&#x27;, t).strip()
+
+
+def undo_sig():
+	try:
+		st = ui.undo.undoStack
+		return (len(st), tuple(st[:3]))
+	except Exception:
+		return None
+
+
+# ---- ventana (el Window COMP solo apunta a ui mientras está abierta)
+def open_window(comp):
+	w = comp.op(&#x27;win&#x27;)
+	w.par.winclose.pulse()                           # tamaño nuevo: cerrar y abrir (videoOUT #401)
+	w.par.winop = &#x27;ui&#x27;
+	run(&quot;args[0].par.winopen.pulse()&quot;, w, delayFrames=3)
+
+
+def close_window(comp):
+	w = comp.op(&#x27;win&#x27;)
+	w.par.winclose.pulse()
+	run(&quot;args[0].par.winop = &#x27;&#x27;&quot;, w, delayFrames=2)
+
+
+def check(comp):
+	&quot;&quot;&quot;Red de seguridad (Frame Start, cada 15 frames): bloques añadidos con el + de la secuencia no avisan.&quot;&quot;&quot;
+	s = state(comp)
+	w = comp.op(&#x27;win&#x27;)
+	if w.par.winop.val and not w.isOpen and s.get(&#x27;winseen&#x27;):
+		w.par.winop = &#x27;&#x27;                             # cerrada desde fuera (Esc, la X)
+	s[&#x27;winseen&#x27;] = w.isOpen
+	if s.get(&#x27;nb&#x27;) != comp.seq.Ctl.numBlocks:
+		schedule(comp)
+	if comp.par.Learn.eval():
+		# Learn ya encendido al abrir / soltar el módulo (list_exec no lo vio) y módulos añadidos durante el Learn
+		w = comp.op(&#x27;learn_watch&#x27;)
+		# contador propio: el frame del timeline y absTime.frame no tienen por qué coincidir nunca en un múltiplo
+		s[&#x27;nscope&#x27;] = s.get(&#x27;nscope&#x27;, 0) + 1
+		if not w.par.op.val or s[&#x27;nscope&#x27;] % 4 == 0:
+			scope = &#x27; &#x27;.join(learn_scope(comp))
+			if w.par.op.val != scope:
+				w.par.op = scope
+				w.cook(force=True)                   # no avisa de cambios anteriores a su primer cook (#315)
+			if not comp.par.Learnstatus.eval():
+				status(comp, &#x27;Learn: move a parameter of any module&#x27;)
+
+
+# ==== fase 2 (build2) ====
+_disp_b1 = disp
+_outval_b1 = outval
+_on_press_b1 = on_press
+
+F = [&#x27;type&#x27;, &#x27;label&#x27;, &#x27;target&#x27;, &#x27;par&#x27;, &#x27;widget&#x27;, &#x27;min&#x27;, &#x27;max&#x27;, &#x27;step&#x27;, &#x27;height&#x27;, &#x27;size&#x27;, &#x27;show&#x27;]
+EMPTY = {&#x27;type&#x27;: &#x27;control&#x27;, &#x27;label&#x27;: &#x27;&#x27;, &#x27;target&#x27;: &#x27;&#x27;, &#x27;par&#x27;: &#x27;&#x27;, &#x27;widget&#x27;: &#x27;auto&#x27;, &#x27;min&#x27;: 0.0, &#x27;max&#x27;: 1.0,
+		 &#x27;step&#x27;: 0.0, &#x27;height&#x27;: 0.0, &#x27;size&#x27;: &#x27;1&#x27;, &#x27;show&#x27;: True}
+FRAC = {&#x27;1&#x27;: 1.0, &#x27;3/4&#x27;: 0.75, &#x27;2/3&#x27;: 2.0 / 3.0, &#x27;1/2&#x27;: 0.5, &#x27;1/3&#x27;: 1.0 / 3.0, &#x27;1/4&#x27;: 0.25}
+DISPLAY = (&#x27;section&#x27;, &#x27;text&#x27;, &#x27;separator&#x27;, &#x27;preview&#x27;, &#x27;bpm&#x27;, &#x27;meter&#x27;, &#x27;value&#x27;, &#x27;reset&#x27;)
+ADD_LABEL = {&#x27;section&#x27;: &#x27;Section&#x27;, &#x27;text&#x27;: &#x27;Instructions for the operator&#x27;, &#x27;separator&#x27;: &#x27;&#x27;, &#x27;preview&#x27;: &#x27;Output&#x27;,
+			 &#x27;bpm&#x27;: &#x27;Tempo&#x27;, &#x27;meter&#x27;: &#x27;Audio&#x27;, &#x27;value&#x27;: &#x27;Value&#x27;, &#x27;reset&#x27;: &#x27;Restore&#x27;}
+
+
+def nctl(comp):
+	n = comp.seq.Ctl.numBlocks
+	if n == 1 and not comp.par.Ctl0par.eval() and comp.par.Ctl0type.eval() == &#x27;control&#x27; \
+			and not comp.par.Ctl0label.eval():
+		return 0
+	return n
+
+
+def kind(par):
+	if par.isPulse or par.isMomentary:
+		return &#x27;pulse&#x27;
+	if par.isToggle:
+		return &#x27;toggle&#x27;
+	if par.style in (&#x27;RGB&#x27;, &#x27;RGBA&#x27;):
+		return &#x27;color&#x27;
+	if par.isMenu:
+		return &#x27;menu&#x27;
+	if par.style in (&#x27;File&#x27;, &#x27;Folder&#x27;, &#x27;FileSave&#x27;):
+		return &#x27;file&#x27;
+	if par.style == &#x27;Str&#x27;:
+		return &#x27;str&#x27;
+	if par.isOP:
+		return &#x27;op&#x27;                                  # CHOP, DAT, TOP, COMP…: campo con la ruta del operador
+	if par.isNumber:
+		return &#x27;num&#x27;
+	return None
+
+
+OK = {&#x27;slider&#x27;: &#x27;num&#x27;, &#x27;toggle&#x27;: &#x27;toggle&#x27;, &#x27;button&#x27;: &#x27;pulse&#x27;, &#x27;segments&#x27;: &#x27;menu&#x27;, &#x27;dropdown&#x27;: &#x27;menu&#x27;,
+	  &#x27;color&#x27;: &#x27;color&#x27;, &#x27;field&#x27;: &#x27;str&#x27;, &#x27;file&#x27;: &#x27;file&#x27;}
+
+
+def widget(d, par):
+	k = kind(par)
+	if k is None:
+		return None
+	w = d[&#x27;widget&#x27;]
+	if w != &#x27;auto&#x27; and (OK.get(w) == k or (w == &#x27;field&#x27; and par.style == &#x27;StrMenu&#x27;)):
+		return w                                     # un StrMenu (fuente, dispositivo…) admite también texto libre
+	if k == &#x27;menu&#x27; and (par.style == &#x27;StrMenu&#x27; or par.menuSource):
+		return &#x27;dropdown&#x27;                            # lista que cambia (Style según Font): nunca segmentos fijos
+	return {&#x27;pulse&#x27;: &#x27;button&#x27;, &#x27;toggle&#x27;: &#x27;toggle&#x27;, &#x27;color&#x27;: &#x27;color&#x27;, &#x27;str&#x27;: &#x27;field&#x27;, &#x27;op&#x27;: &#x27;field&#x27;, &#x27;file&#x27;: &#x27;file&#x27;,
+			&#x27;num&#x27;: &#x27;slider&#x27;}.get(k) or (&#x27;segments&#x27; if 2 &lt;= len(par.menuNames) &lt;= 4 else &#x27;dropdown&#x27;)
+
+
+def add_item(comp, t):
+	if t not in ADD_LABEL:
+		return
+	k = nctl(comp)
+	if k &gt;= comp.seq.Ctl.numBlocks:
+		comp.seq.Ctl.numBlocks = k + 1
+	d = dict(EMPTY)
+	d[&#x27;type&#x27;], d[&#x27;label&#x27;] = t, ADD_LABEL[t]
+	if t == &#x27;meter&#x27;:                                  # la entrada de audio del proyecto, si está
+		for o in comp.parent().findChildren(type=COMP, depth=1):
+			if o.name.startswith(&#x27;setupCTRL&#x27;):
+				d[&#x27;target&#x27;] = o.name
+				break
+	set_ctl(comp, k, d)
+	status(comp, &#x27;added: %s (fill Target / Label in Controls)&#x27; % t)
+	schedule(comp)
+
+
+def mix(a, b, t):
+	return tuple(x + (y - x) * t for x, y in zip(a, b))
+
+
+def load_style(comp):
+	global BG, ROW, PRESS, BTN, TRACK, ACC, TXT, DIM, FONT
+	g = lambda n: tuple(float(getattr(comp.par, n + ch).eval()) for ch in &#x27;rgb&#x27;)
+	BG, ROW, ACC, TXT = g(&#x27;Bgcolor&#x27;), g(&#x27;Rowcolor&#x27;), g(&#x27;Accent&#x27;), g(&#x27;Textcolor&#x27;)
+	PRESS = mix(ROW, TXT, 0.08)
+	BTN = mix(ROW, TXT, 0.05)
+	TRACK = mix(ROW, TXT, 0.16)
+	DIM = mix(ROW, TXT, 0.55)
+	FONT = comp.par.Font.eval() or &#x27;Arial&#x27;
+
+
+def text(parent, name, x, y, w, h, txt=&#x27;&#x27;, expr=None, color=None, size=15, align=&#x27;left&#x27;):
+	t = parent.create(textCOMP, name)
+	for dd in list(t.docked):                         # el Text COMP crea y acopla su callbacks DAT (#161)
+		dd.destroy()
+	t.par.callbacks = &#x27;&#x27;
+	t.par.x, t.par.y, t.par.w, t.par.h = int(x), int(y), max(1, int(w)), max(1, int(h))
+	if expr:
+		t.par.text.expr = expr
+		t.par.text.mode = ParMode.EXPRESSION
+	else:
+		t.par.text = txt
+	t.par.font = FONT
+	t.par.fontsizeunits = &#x27;panelunits&#x27;
+	t.par.fontsize = size
+	t.par.scaletofit = &#x27;onlyshrink&#x27;                  # en elementos estrechos (1/3, 1/4) el texto encoge, no se pisa
+	t.par.alignx = align
+	t.par.aligny = &#x27;center&#x27;
+	t.par.textpaddingl = t.par.textpaddingr = 0
+	rgb(t, &#x27;fontcolor&#x27;, TXT if color is None else color)
+	t.par.bgalpha = 0
+	t.par.editmode = &#x27;locked&#x27;
+	return t
+
+
+def setexpr(p, e):
+	p.expr = e
+	p.mode = ParMode.EXPRESSION
+
+
+def base_pars(r, kd, d):
+	pg = r.appendCustomPage(&#x27;Row&#x27;)
+	for name, val in ((&#x27;Kind&#x27;, kd), (&#x27;Target&#x27;, d[&#x27;target&#x27;]), (&#x27;Parname&#x27;, d[&#x27;par&#x27;])):
+		p = pg.appendStr(name)[0]
+		p.val = val
+	p = pg.appendToggle(&#x27;Pressed&#x27;)[0]
+	p.val = False
+	return pg
+
+
+def find_top(comp, t):
+	o = target_op(comp, t)
+	if o is None:
+		return None
+	if o.isTOP:
+		return o
+	if o.isCOMP:
+		outs = sorted((c for c in o.children if c.OPType == &#x27;outTOP&#x27;), key=lambda c: c.name)
+		return outs[0] if outs else None
+	return None
+
+
+def find_chop(comp, t):
+	o = target_op(comp, t)
+	if o is None:
+		return None
+	if o.isCHOP:
+		return o
+	if o.isCOMP:
+		outs = sorted((c for c in o.children if c.OPType == &#x27;outCHOP&#x27;), key=lambda c: c.name)
+		for c in outs:
+			if c.chan(&#x27;rms&#x27;) is not None:
+				return c
+		return outs[0] if outs else None
+	return None
+
+
+def db_norm(x):
+	import math
+	x = abs(float(x))
+	return max(0.0, min(1.0, (20.0 * math.log10(max(x, 1e-6)) + 60.0) / 60.0))
+
+
+def meter(r):
+	&quot;&quot;&quot;(rms, pico, clip) normalizados de −60 a 0 dB para una fila Audio Meter (0 si no hay canales).&quot;&quot;&quot;
+	src = r.par.Src.eval()
+	o = r.parent(3).op(src) if src else None
+	if o is None or not o.isCHOP or o.numChans == 0:
+		return (0.0, 0.0, 0.0)
+	c_rms = o.chan(&#x27;rms&#x27;)                             # un Channel puede valer 0: comparar con None, no con &#x27;or&#x27;
+	if c_rms is None:
+		c_rms = o[0]
+	c_pk = o.chan(&#x27;peak&#x27;)
+	if c_pk is None:
+		c_pk = c_rms
+	c_clip = o.chan(&#x27;clip&#x27;)
+	return (db_norm(c_rms.eval()), db_norm(c_pk.eval()), float(c_clip.eval()) if c_clip is not None else 0.0)
+
+
+def disp(r):
+	k = r.par.Kind.eval()
+	if k == &#x27;value&#x27;:
+		v = r.par.Value.eval()
+		try:
+			f = float(v)
+		except Exception:
+			return str(v)
+		if f.is_integer() and abs(f) &lt; 1e9:
+			return str(int(f))
+		return (&#x27;%.1f&#x27; if abs(f) &gt;= 100 else &#x27;%.2f&#x27;) % f
+	if k == &#x27;file&#x27;:
+		import os
+		v = str(r.par.Value.eval())
+		return os.path.basename(v.rstrip(&#x27;/&#x27;)) or v or &#x27;(none)&#x27;
+	return _disp_b1(r)
+
+
+def outval(r):
+	if r.par.Kind.eval() in DISPLAY + (&#x27;field&#x27;, &#x27;file&#x27;):
+		return 0.0
+	return _outval_b1(r)
+
+
+def build_control(comp, ui, name, k, d, par, w, label, G):
+	S, RW, pad, fs, fsl = G[&#x27;S&#x27;], G[&#x27;RW&#x27;], G[&#x27;pad&#x27;], G[&#x27;fs&#x27;], G[&#x27;fsl&#x27;]
+	kd = kind(par)
+	x0, x1 = pad / RW, (RW - pad) / RW
+	subs = []
+	if w == &#x27;color&#x27;:
+		subs = [&#x27;h&#x27;, &#x27;s&#x27;, &#x27;v&#x27;] + ([&#x27;a&#x27;] if len(par.tuplet) == 4 else [])
+		x0 = (pad + 22 * S) / RW
+		h = int(round((34 + 22 * len(subs) + 8) * S))
+	elif w == &#x27;slider&#x27;:
+		h = int(round(58 * S))
+	elif w == &#x27;segments&#x27;:
+		h = int(round(66 * S))
+	elif w == &#x27;button&#x27;:
+		h = int(round(46 * S))
+	else:
+		h = int(round(44 * S))
+	r = G[&#x27;mkrow&#x27;](name, h)
+	if w in (&#x27;field&#x27;, &#x27;file&#x27;):
+		pg = base_pars(r, w, d)
+		p = pg.appendStr(&#x27;Value&#x27;)[0]
+		setexpr(p, &#x27;me.parent(3).op(%r).par.%s.%s&#x27; % (d[&#x27;target&#x27;], d[&#x27;par&#x27;], &#x27;val&#x27; if kd == &#x27;op&#x27; else &#x27;eval()&#x27;))
+		p = pg.appendStr(&#x27;Disp&#x27;)[0]
+		setexpr(p, &quot;me.parent(2).op(&#x27;util&#x27;).module.disp(me)&quot;)
+		p = pg.appendFloat(&#x27;Out&#x27;)[0]
+	else:
+		row_pars(r, k, kd, w, d, par, x0, x1)
+	if w == &#x27;button&#x27;:
+		rgb_expr(r, &#x27;bgcolor&#x27;, &#x27;me.par.Pressed&#x27;, ACC, BTN)
+		t = text(r, &#x27;label&#x27;, pad, 0, RW - 2 * pad, h, label, size=fs, align=&#x27;center&#x27;)
+		rgb_expr(t, &#x27;fontcolor&#x27;, &#x27;me.parent().par.Pressed&#x27;, INK, TXT)
+	else:
+		rgb_expr(r, &#x27;bgcolor&#x27;, &#x27;me.par.Pressed&#x27;, PRESS, ROW)
+	if w == &#x27;slider&#x27;:
+		ly = h - int(round(30 * S))
+		text(r, &#x27;label&#x27;, pad, ly, RW * 0.62 - pad, 22 * S, label, size=fs)
+		text(r, &#x27;value&#x27;, RW * 0.5, ly, RW * 0.5 - pad, 22 * S, expr=&#x27;me.parent().par.Disp&#x27;, color=ACC, size=fs,
+			 align=&#x27;right&#x27;)
+		th = max(2, int(round(6 * S)))
+		ty = int(round(14 * S))
+		tw = RW - 2 * pad
+		tr = box(r, &#x27;track&#x27;, pad, ty, tw, th, TRACK)
+		f = box(tr, &#x27;fill&#x27;, 0, 0, 1, th, ACC)
+		setexpr(f.par.w, &#x27;max(1, int(me.parent().par.w * me.parent(2).par.Norm))&#x27;)
+		kw = max(2, int(round(4 * S)))
+		kh = int(round(18 * S))
+		kn = box(r, &#x27;knob&#x27;, 0, ty + th / 2 - kh / 2, kw, kh, TXT)
+		setexpr(kn.par.x, &#x27;int(%d + me.parent().par.Norm * %d - %d)&#x27; % (pad, tw, kw // 2))
+	elif w == &#x27;toggle&#x27;:
+		bw, bh = int(round(46 * S)), int(round(24 * S))
+		text(r, &#x27;label&#x27;, pad, 0, RW - 2 * pad - bw - 8 * S, h, label, size=fs)
+		b = box(r, &#x27;switch&#x27;, RW - pad - bw, (h - bh) / 2, bw, bh, TRACK)
+		rgb_expr(b, &#x27;bgcolor&#x27;, &#x27;me.parent().par.Value&#x27;, ACC, TRACK)
+		dw = bh - int(round(6 * S))
+		dot = box(b, &#x27;dot&#x27;, 0, (bh - dw) / 2, dw, dw, DIM)
+		setexpr(dot.par.x, &#x27;%d if me.parent(2).par.Value else %d&#x27; % (bw - dw - int(round(3 * S)), int(round(3 * S))))
+		rgb_expr(dot, &#x27;bgcolor&#x27;, &#x27;me.parent(2).par.Value&#x27;, INK, DIM)
+	elif w == &#x27;dropdown&#x27;:
+		text(r, &#x27;label&#x27;, pad, 0, RW * 0.45 - pad, h, label, size=fs)
+		bw, bh = RW * 0.55 - pad, int(round(28 * S))
+		b = box(r, &#x27;field&#x27;, RW * 0.45, (h - bh) / 2, bw, bh, TRACK)
+		text(b, &#x27;value&#x27;, 10 * S, 0, bw - 34 * S, bh, expr=&#x27;me.parent(2).par.Disp&#x27;, color=ACC, size=fs)
+		text(b, &#x27;arrow&#x27;, bw - 24 * S, 0, 16 * S, bh, &#x27;v&#x27;, color=DIM, size=fsl, align=&#x27;center&#x27;)
+	elif w == &#x27;segments&#x27;:
+		ly = h - int(round(28 * S))
+		text(r, &#x27;label&#x27;, pad, ly, RW - 2 * pad, 22 * S, label, size=fs)
+		names, labels = list(par.menuNames), list(par.menuLabels)
+		sh = int(round(26 * S))
+		sg = max(1, int(round(3 * S)))
+		sw = (RW - 2 * pad - sg * (len(names) - 1)) / max(1, len(names))
+		for i, (nm, lb) in enumerate(zip(names, labels)):
+			cond = &#x27;me.parent(%%d).par.Value.eval() == %r&#x27; % nm
+			sb = box(r, &#x27;seg%d&#x27; % i, pad + i * (sw + sg), int(round(10 * S)), sw, sh, TRACK)
+			rgb_expr(sb, &#x27;bgcolor&#x27;, cond % 1, ACC, TRACK)
+			st = text(sb, &#x27;label&#x27;, 0, 0, sw, sh, lb, size=fsl, align=&#x27;center&#x27;)
+			rgb_expr(st, &#x27;fontcolor&#x27;, cond % 2, INK, TXT)
+	elif w == &#x27;color&#x27;:
+		ly = h - int(round(30 * S))
+		text(r, &#x27;label&#x27;, pad, ly, RW * 0.5 - pad, 22 * S, label, size=fs)
+		sww, swh = int(round(46 * S)), int(round(18 * S))
+		sw_ = box(r, &#x27;swatch&#x27;, RW - pad - sww, ly + (22 * S - swh) / 2, sww, swh, TXT)
+		for ch in &#x27;rgb&#x27;:
+			setexpr(getattr(sw_.par, &#x27;bgcolor&#x27; + ch), &#x27;me.parent().par.Value&#x27; + ch)
+		text(r, &#x27;value&#x27;, RW * 0.4, ly, RW * 0.6 - pad - sww - 10 * S, 22 * S, expr=&#x27;me.parent().par.Disp&#x27;, color=ACC,
+			 size=fsl, align=&#x27;right&#x27;)
+		tx0 = int(round(pad + 22 * S))
+		tw = RW - pad - tx0
+		kw, kh = max(2, int(round(4 * S))), int(round(14 * S))
+		centers = []
+		for i, sname in enumerate(subs):
+			cy = h - (34 + 22 * (i + 0.5)) * S
+			centers.append([sname, cy / h])
+			text(r, &#x27;l&#x27; + sname, pad, cy - 9 * S, 18 * S, 18 * S, {&#x27;h&#x27;: &#x27;H&#x27;, &#x27;s&#x27;: &#x27;S&#x27;, &#x27;v&#x27;: &#x27;B&#x27;, &#x27;a&#x27;: &#x27;A&#x27;}[sname],
+				 color=DIM, size=fsl)
+			th = max(2, int(round((8 if sname == &#x27;h&#x27; else 6) * S)))
+			tr = box(r, &#x27;t&#x27; + sname, tx0, cy - th / 2, tw, th, TRACK)
+			norm = {&#x27;h&#x27;: &#x27;Hn&#x27;, &#x27;s&#x27;: &#x27;Sn&#x27;, &#x27;v&#x27;: &#x27;Vn&#x27;, &#x27;a&#x27;: &#x27;Valuea&#x27;}[sname]
+			if sname == &#x27;h&#x27;:
+				n = 24
+				for j in range(n):
+					xa, xb = int(round(j * tw / n)), int(round((j + 1) * tw / n))
+					box(tr, &#x27;hue%d&#x27; % j, xa, 0, xb - xa, th, colorsys.hsv_to_rgb((j + 0.5) / n, 1, 1))
+			else:
+				f = box(tr, &#x27;fill&#x27;, 0, 0, 1, th, TXT)
+				setexpr(f.par.w, &#x27;max(1, int(me.parent().par.w * me.parent(2).par.%s))&#x27; % norm)
+				if sname != &#x27;a&#x27;:
+					for ch in &#x27;rgb&#x27;:
+						setexpr(getattr(f.par, &#x27;bgcolor&#x27; + ch), &#x27;me.parent(2).par.Value&#x27; + ch)
+			kn = box(r, &#x27;k&#x27; + sname, 0, cy - kh / 2, kw, kh, TXT)
+			setexpr(kn.par.x, &#x27;int(%d + me.parent().par.%s * %d - %d)&#x27; % (tx0, norm, tw, kw // 2))
+		r.par.Subs = json.dumps(centers)
+	elif w == &#x27;field&#x27;:
+		text(r, &#x27;label&#x27;, pad, 0, RW * 0.4 - pad, h, label, size=fs)
+		bw, bh = RW * 0.6 - pad, int(round(28 * S))
+		b = box(r, &#x27;box&#x27;, RW * 0.4, (h - bh) / 2, bw, bh, TRACK)
+		e = text(b, &#x27;edit&#x27;, 8 * S, 0, bw - 16 * S, bh, &#x27;&#x27;, color=ACC, size=fs)
+		e.par.editmode = &#x27;editable&#x27;
+		# edit → box → fila → ui → consola → su padre
+		e.par.text.bindExpr = &#x27;me.parent(5).op(%r).par.%s&#x27; % (d[&#x27;target&#x27;], d[&#x27;par&#x27;])
+		e.par.text.mode = ParMode.BIND                # escribir en el campo (Enter) = escribir en el parámetro
+	elif w == &#x27;file&#x27;:
+		text(r, &#x27;label&#x27;, pad, 0, RW * 0.4 - pad, h, label, size=fs)
+		bw, bh = RW * 0.6 - pad, int(round(28 * S))
+		b = box(r, &#x27;field&#x27;, RW * 0.4, (h - bh) / 2, bw, bh, TRACK)
+		text(b, &#x27;value&#x27;, 10 * S, 0, bw - 44 * S, bh, expr=&#x27;me.parent(2).par.Disp&#x27;, color=ACC, size=fsl)
+		text(b, &#x27;dots&#x27;, bw - 34 * S, 0, 26 * S, bh, &#x27;...&#x27;, color=DIM, size=fsl, align=&#x27;center&#x27;)
+	return r
+
+
+def build_display(comp, ui, name, t, d, G):
+	S, RW, pad, fs, fsl = G[&#x27;S&#x27;], G[&#x27;RW&#x27;], G[&#x27;pad&#x27;], G[&#x27;fs&#x27;], G[&#x27;fsl&#x27;]
+	label = d[&#x27;label&#x27;]
+	hset = float(d[&#x27;height&#x27;] or 0) * S
+	if t == &#x27;separator&#x27;:
+		h = int(round(hset or 12 * S))
+		r = G[&#x27;mkrow&#x27;](name, h, BG)
+		base_pars(r, t, d)
+		box(r, &#x27;line&#x27;, pad, h / 2, RW - 2 * pad, 1, mix(BG, TXT, 0.25))
+		return r
+	if t == &#x27;section&#x27;:
+		h = int(round(36 * S))
+		r = G[&#x27;mkrow&#x27;](name, h, BG)
+		base_pars(r, t, d)
+		text(r, &#x27;label&#x27;, pad * 0.4, 4 * S, RW - pad * 0.8, h - 6 * S, (label or &#x27;Section&#x27;).upper(), color=ACC,
+			 size=fsl)
+		box(r, &#x27;line&#x27;, pad * 0.4, 2 * S, RW - pad * 0.8, 1, mix(BG, ACC, 0.6))
+		return r
+	if t == &#x27;text&#x27;:
+		probe = text(ui, &#x27;_probe&#x27;, 0, 0, 10, 10)
+		probe.par.font, probe.par.fontsizeunits, probe.par.fontsize = FONT, &#x27;panelunits&#x27;, fsl
+		lines, lh = 0, fsl * 1.35
+		for para in (label or &#x27;&#x27;).split(&#x27;\n&#x27;):
+			wpx = probe.evalTextSize(para or &#x27; &#x27;)[0]
+			lines += max(1, int(wpx // max(1, RW - 2 * pad)) + 1)
+		probe.destroy()
+		h = int(round(hset or (lines * lh + 16 * S)))
+		r = G[&#x27;mkrow&#x27;](name, h, BG)
+		base_pars(r, t, d)
+		tx = text(r, &#x27;label&#x27;, pad, 6 * S, RW - 2 * pad, h - 12 * S, label, color=DIM, size=fsl)
+		tx.par.type = &#x27;multiline&#x27;                     # sin esto wordwrap no salta de línea
+		tx.par.wordwrap = True
+		tx.par.aligny = &#x27;top&#x27;
+		return r
+	if t == &#x27;preview&#x27;:
+		top = find_top(comp, d[&#x27;target&#x27;])
+		lh = int(round(26 * S)) if label else 0
+		iw = RW - 2 * pad
+		if top is None:
+			return None
+		try:
+			aspect = float(top.height) / max(1.0, float(top.width))
+		except Exception:
+			aspect = 9.0 / 16.0
+		ih = int(round(hset or max(40 * S, min(700 * S, iw * aspect))))
+		h = ih + lh + int(round(16 * S))
+		r = G[&#x27;mkrow&#x27;](name, h)
+		base_pars(r, t, d)
+		if label:
+			text(r, &#x27;label&#x27;, pad, h - lh - 4 * S, iw, lh, label, size=fs)
+		img = box(r, &#x27;img&#x27;, pad, 8 * S, iw, ih, (0, 0, 0))
+		setexpr(img.par.top, &#x27;me.parent(4).op(%r)&#x27; % rel_path(comp, top))
+		img.par.topfill = &#x27;best&#x27;
+		return r
+	if t == &#x27;bpm&#x27;:
+		h = int(round(44 * S))
+		r = G[&#x27;mkrow&#x27;](name, h)
+		pg = base_pars(r, t, d)
+		p = pg.appendInt(&#x27;Beat&#x27;)[0]
+		p.val = -1
+		sig = G[&#x27;sig&#x27;]
+		bw, bg_ = int(round(12 * S)), int(round(5 * S))
+		bx0 = RW - pad - sig * bw - (sig - 1) * bg_
+		for i in range(sig):
+			b = box(r, &#x27;b%d&#x27; % i, bx0 + i * (bw + bg_), (h - bw) / 2, bw, bw, TRACK)
+			rgb_expr(b, &#x27;bgcolor&#x27;, &#x27;me.parent().par.Beat == %d&#x27; % i, ACC if i else TXT, TRACK)
+		vw = int(round(86 * S))                       # &#x27;128.0 BPM&#x27;
+		lw = bx0 - 10 * S - vw - pad - 8 * S
+		if lw &gt;= 40 * S:                              # estrecho (1/2, 1/3): sin etiqueta, solo el tempo
+			text(r, &#x27;label&#x27;, pad, 0, lw, h, label or &#x27;Tempo&#x27;, size=fs)
+			vx = bx0 - 10 * S - vw
+		else:
+			vx = pad
+			vw = bx0 - 10 * S - pad
+		text(r, &#x27;value&#x27;, vx, 0, vw, h, expr=&quot;&#x27;%.1f BPM&#x27; % me.parent(3).op(&#x27;libclock&#x27;).module.tempo()&quot;, color=ACC,
+			 size=fs, align=&#x27;right&#x27; if lw &gt;= 40 * S else &#x27;left&#x27;)
+		G[&#x27;bpmrows&#x27;].append(r.path)
+		return r
+	if t == &#x27;meter&#x27;:
+		ch = find_chop(comp, d[&#x27;target&#x27;])
+		if ch is None:
+			return None
+		h = int(round(48 * S))
+		r = G[&#x27;mkrow&#x27;](name, h)
+		pg = base_pars(r, t, d)
+		p = pg.appendStr(&#x27;Src&#x27;)[0]
+		p.val = rel_path(comp, ch)
+		for i, nm in enumerate((&#x27;Rmsn&#x27;, &#x27;Peakn&#x27;, &#x27;Clip&#x27;)):
+			p = pg.appendFloat(nm)[0]
+			setexpr(p, &quot;me.parent(2).op(&#x27;util&#x27;).module.meter(me)[%d]&quot; % i)
+		ly = h - int(round(28 * S))
+		text(r, &#x27;label&#x27;, pad, ly, RW - 2 * pad, 22 * S, label or &#x27;Audio&#x27;, size=fs)
+		led = int(round(12 * S))
+		th = max(3, int(round(8 * S)))
+		tw = RW - 2 * pad - led - int(round(10 * S))
+		tr = box(r, &#x27;track&#x27;, pad, int(round(12 * S)), tw, th, TRACK)
+		f = box(tr, &#x27;fill&#x27;, 0, 0, 1, th, ACC)
+		setexpr(f.par.w, &#x27;max(1, int(me.parent().par.w * me.parent(2).par.Rmsn))&#x27;)
+		kw = max(2, int(round(3 * S)))
+		pk = box(r, &#x27;peak&#x27;, 0, int(round(12 * S)) - 3 * S, kw, th + 6 * S, TXT)
+		setexpr(pk.par.x, &#x27;int(%d + me.parent().par.Peakn * %d)&#x27; % (pad, tw - kw))
+		lb = box(r, &#x27;clip&#x27;, RW - pad - led, int(round(12 * S)) + th / 2 - led / 2, led, led, TRACK)
+		rgb_expr(lb, &#x27;bgcolor&#x27;, &#x27;me.parent().par.Clip &gt; 0.5&#x27;, ERR, TRACK)
+		return r
+	if t == &#x27;value&#x27;:
+		o = target_op(comp, d[&#x27;target&#x27;])
+		if o is None or not d[&#x27;par&#x27;]:
+			return None
+		if o.isCHOP:
+			ex = &#x27;me.parent(3).op(%r)[%r].eval()&#x27; % (d[&#x27;target&#x27;], d[&#x27;par&#x27;])
+			if o.chan(d[&#x27;par&#x27;]) is None:
+				return None
+		else:
+			if getattr(o.par, d[&#x27;par&#x27;], None) is None:
+				return None
+			ex = &#x27;me.parent(3).op(%r).par.%s.eval()&#x27; % (d[&#x27;target&#x27;], d[&#x27;par&#x27;])
+		h = int(round(40 * S))
+		r = G[&#x27;mkrow&#x27;](name, h)
+		pg = base_pars(r, t, d)
+		p = pg.appendStr(&#x27;Value&#x27;)[0]
+		setexpr(p, ex)
+		p = pg.appendStr(&#x27;Disp&#x27;)[0]
+		setexpr(p, &quot;me.parent(2).op(&#x27;util&#x27;).module.disp(me)&quot;)
+		text(r, &#x27;label&#x27;, pad, 0, RW * 0.55 - pad, h, label or d[&#x27;par&#x27;], size=fs)
+		text(r, &#x27;value&#x27;, RW * 0.45, 0, RW * 0.55 - pad, h, expr=&#x27;me.parent().par.Disp&#x27;, color=ACC, size=fs,
+			 align=&#x27;right&#x27;)
+		return r
+	return None
+
+
+def rebuild(comp):
+	s = state(comp)
+	s[&#x27;pending&#x27;] = False
+	s[&#x27;nb&#x27;] = comp.seq.Ctl.numBlocks
+	load_style(comp)
+	ui = comp.op(&#x27;ui&#x27;)
+	for c in list(ui.children):
+		try:
+			c.destroy()
+		except Exception:
+			pass
+	S = max(0.5, float(comp.par.Scale.eval()))
+	W = int(comp.par.Width.eval())
+	cols = max(1, min(4, int(comp.par.Columns.eval())))
+	tabs_mode = comp.par.Sections.eval() == &#x27;tabs&#x27;
+	m = max(0, int(comp.par.Padding.eval()))         # margen alrededor de toda la consola
+	gap = max(0, int(comp.par.Spacing.eval()))       # separación entre elementos (también en una misma línea)
+	RW = W - 2 * m
+	FW = cols * RW + (cols - 1) * m
+	pad = int(round(14 * S))
+	try:
+		sig = max(1, min(8, int(op(&#x27;/local/time&#x27;).par.signature1.eval())))
+	except Exception:
+		sig = 4
+	items, chans, used = [], [], set()
+	errors = 0
+
+	def mkrow(name, h, bg=None, w=None):
+		r = ui.create(containerCOMP, name)
+		r.par.w, r.par.h = int(w or G[&#x27;RW&#x27;]), int(h)       # G[&#x27;RW&#x27;] = ancho del elemento (Width 1/1…1/4)
+		r.par.bgalpha = 1
+		rgb(r, &#x27;bgcolor&#x27;, ROW if bg is None else bg)
+		r.nodeX, r.nodeY = (len(items) % 6) * 160, -(len(items) // 6) * 130
+		return r
+
+	G = {&#x27;S&#x27;: S, &#x27;RW&#x27;: RW, &#x27;pad&#x27;: pad, &#x27;fs&#x27;: 15 * S, &#x27;fsl&#x27;: 13 * S, &#x27;mkrow&#x27;: mkrow, &#x27;sig&#x27;: sig, &#x27;bpmrows&#x27;: []}
+
+	def err_row(name, k, msg):
+		h = int(round(36 * S))
+		r = mkrow(name, h)
+		text(r, &#x27;label&#x27;, pad, 0, G[&#x27;RW&#x27;] - 2 * pad, h, &#x27;!  &#x27; + msg, color=ERR, size=13 * S)
+		return r
+
+	def item_w(d):
+		f = FRAC.get(str(d.get(&#x27;size&#x27;) or &#x27;1&#x27;), 1.0)
+		return f, (RW if f &gt;= 1 else max(40, int(round(f * (RW + gap) - gap))))
+
+	title = comp.par.Title.eval().strip()
+	if title:
+		h = int(round(46 * S))
+		r = mkrow(&#x27;title&#x27;, h, BG, FW)
+		text(r, &#x27;label&#x27;, pad * 0.4, 6 * S, FW - pad * 0.8, h - 6 * S, title, size=21 * S)
+		box(r, &#x27;line&#x27;, pad * 0.4, 0, FW - pad * 0.8, max(1, round(2 * S)), ACC)
+		items.append({&#x27;op&#x27;: r, &#x27;sec&#x27;: -1, &#x27;full&#x27;: True})
+
+	sections, sec = [], -1
+	n = nctl(comp)
+	for k in range(n):
+		d = get_ctl(comp, k)
+		t = d[&#x27;type&#x27;] or &#x27;control&#x27;
+		if not d[&#x27;show&#x27;]:
+			continue
+		name = &#x27;r%d&#x27; % k
+		G[&#x27;RW&#x27;] = RW
+		if t == &#x27;section&#x27;:
+			sec += 1
+			sections.append(d[&#x27;label&#x27;] or &#x27;Section %d&#x27; % (sec + 1))
+			if not tabs_mode:
+				items.append({&#x27;op&#x27;: build_display(comp, ui, name, t, d, G), &#x27;sec&#x27;: sec, &#x27;head&#x27;: True, &#x27;frac&#x27;: 1.0})
+			continue
+		frac, G[&#x27;RW&#x27;] = item_w(d)
+		if t == &#x27;control&#x27;:
+			if not d[&#x27;par&#x27;]:
+				continue
+			par = resolve(comp, d)
+			w = widget(d, par) if par is not None else None
+			label = d[&#x27;label&#x27;] or (par.label if par is not None else d[&#x27;par&#x27;])
+			if w is None:
+				errors += 1
+				why = &#x27;not found&#x27; if par is None else &#x27;type not supported&#x27;
+				items.append({&#x27;op&#x27;: err_row(name, k, &#x27;%s: %s (%s.%s)&#x27; % (label, why, d[&#x27;target&#x27;], d[&#x27;par&#x27;])),
+							  &#x27;sec&#x27;: sec, &#x27;frac&#x27;: frac})
+				continue
+			r = build_control(comp, ui, name, k, d, par, w, label, G)
+			items.append({&#x27;op&#x27;: r, &#x27;sec&#x27;: sec, &#x27;frac&#x27;: frac})
+			if w == &#x27;color&#x27;:
+				base = chan_name(label, used)
+				for ch in &#x27;rgb&#x27;:
+					chans.append((base + &#x27;_&#x27; + ch, &quot;op(&#x27;ui/%s&#x27;).par.Value%s&quot; % (name, ch)))
+			elif w not in (&#x27;field&#x27;, &#x27;file&#x27;):
+				chans.append((chan_name(label, used), &quot;op(&#x27;ui/%s&#x27;).par.Out&quot; % name))
+			continue
+		r = build_display(comp, ui, name, t, d, G)
+		if r is None:
+			errors += 1
+			r = err_row(name, k, &#x27;%s: nothing to show at %r %s&#x27; % (ADD_LABEL.get(t, t), d[&#x27;target&#x27;], d[&#x27;par&#x27;]))
+		items.append({&#x27;op&#x27;: r, &#x27;sec&#x27;: sec, &#x27;frac&#x27;: frac})
+	G[&#x27;RW&#x27;] = RW
+
+	if tabs_mode and sections:
+		h = int(round(36 * S))
+		r = mkrow(&#x27;tabs&#x27;, h, BG, FW)
+		pg = r.appendCustomPage(&#x27;Row&#x27;)
+		p = pg.appendStr(&#x27;Kind&#x27;)[0]
+		p.val = &#x27;tabs&#x27;
+		p = pg.appendInt(&#x27;Count&#x27;)[0]
+		p.val = len(sections)
+		sg = max(1, int(round(3 * S)))
+		sw = (FW - sg * (len(sections) - 1)) / len(sections)
+		for i, lb in enumerate(sections):
+			sb =box(r, &#x27;tab%d&#x27; % i, i * (sw + sg), 0, sw, h - 4 * S, TRACK)
+			rgb_expr(sb, &#x27;bgcolor&#x27;, &#x27;me.parent(3).par.Tab == %d&#x27; % i, ACC, TRACK)
+			st = text(sb, &#x27;label&#x27;, 0, 0, sw, h - 4 * S, lb, size=13 * S, align=&#x27;center&#x27;)
+			rgb_expr(st, &#x27;fontcolor&#x27;, &#x27;me.parent(4).par.Tab == %d&#x27; % i, INK, TXT)
+		items.insert(1 if title else 0, {&#x27;op&#x27;: r, &#x27;sec&#x27;: -1, &#x27;full&#x27;: True})
+
+	if not [it for it in items if not it.get(&#x27;full&#x27;)]:
+		h = int(round(52 * S))
+		r = mkrow(&#x27;empty&#x27;, h)
+		text(r, &#x27;label&#x27;, pad, 0, RW - 2 * pad, h, &#x27;Empty console: turn Learn on and move a parameter&#x27;, color=DIM,
+			 size=13 * S)
+		items.append({&#x27;op&#x27;: r, &#x27;sec&#x27;: -1})
+
+	for it in items:
+		r = it[&#x27;op&#x27;]
+		for c in r.findChildren(type=COMP, depth=None):
+			c.par.clickthrough = c.name != &#x27;edit&#x27;        # el campo de texto sí recibe el clic
+	ui.par.align = &#x27;none&#x27;
+	ui.par.pvscrollbar = &#x27;off&#x27;                       # el ui mide lo mismo que su contenido (la barra recortaba)
+	rgb(ui, &#x27;bgcolor&#x27;, BG)
+	pack_lines(items, gap)
+	s[&#x27;items&#x27;] = [{&#x27;path&#x27;: it[&#x27;op&#x27;].path, &#x27;sec&#x27;: it[&#x27;sec&#x27;], &#x27;full&#x27;: bool(it.get(&#x27;full&#x27;)),
+				   &#x27;head&#x27;: bool(it.get(&#x27;head&#x27;)), &#x27;h&#x27;: int(it[&#x27;op&#x27;].par.h.eval()), &#x27;line&#x27;: it.get(&#x27;line&#x27;, -1),
+				   &#x27;xoff&#x27;: it.get(&#x27;xoff&#x27;, 0)} for it in items]
+	s[&#x27;geom&#x27;] = {&#x27;m&#x27;: m, &#x27;gap&#x27;: gap, &#x27;RW&#x27;: RW, &#x27;FW&#x27;: FW, &#x27;cols&#x27;: cols, &#x27;tabs&#x27;: tabs_mode and bool(sections),
+				 &#x27;nsec&#x27;: len(sections)}
+	s[&#x27;bpmrows&#x27;] = G[&#x27;bpmrows&#x27;]
+	s[&#x27;sig&#x27;] = sig
+	s[&#x27;lastbeat&#x27;] = None
+	relayout(comp)
+	bind_panels(comp, &#x27; &#x27;.join(&#x27;ui/&#x27; + it[&#x27;op&#x27;].name for it in items))
+
+	v = comp.op(&#x27;values&#x27;)
+	v.seq.const.numBlocks = max(1, len(chans))
+	if chans:
+		for i, (cn, ex) in enumerate(chans):
+			getattr(v.par, &#x27;const%dname&#x27; % i).val = cn
+			setexpr(getattr(v.par, &#x27;const%dvalue&#x27; % i), ex)
+	else:
+		v.par.const0name = &#x27;none&#x27;
+		v.par.const0value.mode = ParMode.CONSTANT
+		v.par.const0value = 0
+	comp.par.Count.val = n
+	if errors:
+		status(comp, &#x27;%d item(s) with problems (red rows)&#x27; % errors)
+
+
+def bind_panels(comp, lst):
+	&quot;&quot;&quot;El Panel Execute se queda enganchado a las filas destruidas si el texto de &#x27;panels&#x27; no cambia (mismas filas al
+	reconstruir: al abrir el proyecto, al cambiar estilo, anchos…) y la consola deja de responder. Vaciarlo y volver
+	a escribirlo un frame después lo re-engancha (medido con clics simulados: sin esto, 0 eventos).&quot;&quot;&quot;
+	s = state(comp)
+	s[&#x27;ptok&#x27;] = s.get(&#x27;ptok&#x27;, 0) + 1
+	comp.op(&#x27;panel_exec&#x27;).par.panels = &#x27;&#x27;
+	run(&quot;args[0].op(&#x27;util&#x27;).module._bind_panels(args[0], args[1], args[2])&quot;, comp, lst, s[&#x27;ptok&#x27;], delayFrames=1)
+
+
+def _bind_panels(comp, lst, tok):
+	if state(comp).get(&#x27;ptok&#x27;) == tok:
+		comp.op(&#x27;panel_exec&#x27;).par.panels = lst
+
+
+def pack_lines(items, gap):
+	&quot;&quot;&quot;Elementos seguidos de la misma sección que caben en el ancho (1/2 + 1/2, 1/3 × 3…) van en una línea; los de una
+	línea se igualan en alto (el contenido del más bajo se centra). Guarda en cada item &#x27;line&#x27; y &#x27;xoff&#x27; (px).&quot;&quot;&quot;
+	line, acc, xoff, prev_sec, lines = -1, 9.0, 0, None, {}
+	for it in items:
+		if it.get(&#x27;full&#x27;):
+			continue
+		f = it.get(&#x27;frac&#x27;, 1.0)
+		if it.get(&#x27;head&#x27;) or it[&#x27;sec&#x27;] != prev_sec or acc + f &gt; 1.0 + 1e-6:
+			line += 1
+			acc, xoff = 0.0, 0
+		prev_sec = it[&#x27;sec&#x27;]
+		it[&#x27;line&#x27;], it[&#x27;xoff&#x27;] = line, xoff
+		acc += f
+		xoff += int(it[&#x27;op&#x27;].par.w.eval()) + gap
+		lines.setdefault(line, []).append(it)
+	for grp in lines.values():
+		hmax = max(int(it[&#x27;op&#x27;].par.h.eval()) for it in grp)
+		for it in grp:
+			r = it[&#x27;op&#x27;]
+			h = int(r.par.h.eval())
+			if h &gt;= hmax:
+				continue
+			dy = (hmax - h) // 2
+			r.par.h = hmax
+			for c in r.children:
+				py = getattr(c.par, &#x27;y&#x27;, None)
+				if py is not None and py.mode == ParMode.CONSTANT:
+					c.par.y = c.par.y.eval() + dy
+			sp = getattr(r.par, &#x27;Subs&#x27;, None)          # color: centros de las pistas en fracción del alto
+			if sp is not None and sp.eval():
+				sp.val = json.dumps([[n_, (v_ * h + dy) / hmax] for n_, v_ in json.loads(sp.eval())])
+
+
+def plan(s, tab):
+	&quot;&quot;&quot;Posiciones (x, y desde arriba) de las filas visibles con la pestaña tab; alto total.&quot;&quot;&quot;
+	g = s[&#x27;geom&#x27;]
+	m, gap, RW, cols = g[&#x27;m&#x27;], g[&#x27;gap&#x27;], g[&#x27;RW&#x27;], g[&#x27;cols&#x27;]
+	full = [it for it in s[&#x27;items&#x27;] if it[&#x27;full&#x27;]]
+	body = [it for it in s[&#x27;items&#x27;] if not it[&#x27;full&#x27;] and (not g[&#x27;tabs&#x27;] or it[&#x27;sec&#x27;] &lt; 0 or it[&#x27;sec&#x27;] == tab)]
+	pos = {}
+	y = m
+	for it in full:
+		pos[it[&#x27;path&#x27;]] = (m, y)
+		y += it[&#x27;h&#x27;] + gap
+	top = y
+	lines = []                                       # elementos de una misma línea (mismo alto)
+	for it in body:
+		if not lines or lines[-1][0].get(&#x27;line&#x27;, -1) != it.get(&#x27;line&#x27;, -1) or it.get(&#x27;line&#x27;, -1) &lt; 0:
+			lines.append([])
+		lines[-1].append(it)
+	groups = []                                      # una sección con sus líneas no se parte entre columnas
+	for ln in lines:
+		if not groups or ln[0][&#x27;head&#x27;] or (g[&#x27;tabs&#x27;] and ln[0][&#x27;sec&#x27;] &gt;= 0):
+			groups.append([])
+		groups[-1].append(ln)
+	gh = [sum(ln[0][&#x27;h&#x27;] + gap for ln in grp) for grp in groups]
+	target = sum(gh) / cols
+	colh, c = [0] * cols, 0
+	for grp, hh in zip(groups, gh):
+		if c &lt; cols - 1 and colh[c] &gt; 0 and colh[c] + hh / 2 &gt; target:
+			c += 1
+		x = m + c * (RW + m)
+		for ln in grp:
+			for it in ln:
+				pos[it[&#x27;path&#x27;]] = (x + it.get(&#x27;xoff&#x27;, 0), top + colh[c])
+			colh[c] += ln[0][&#x27;h&#x27;] + gap
+	return pos, top + max(colh) - gap + m
+
+
+def relayout(comp):
+	s = state(comp)
+	if &#x27;geom&#x27; not in s:
+		return
+	ui = comp.op(&#x27;ui&#x27;)
+	g = s[&#x27;geom&#x27;]
+	tab = max(0, min(g[&#x27;nsec&#x27;] - 1, int(comp.par.Tab.eval()))) if g[&#x27;tabs&#x27;] else 0
+	H = 0
+	for t in (range(g[&#x27;nsec&#x27;]) if g[&#x27;tabs&#x27;] else [0]):
+		H = max(H, plan(s, t)[1])                     # el alto mayor de todas las pestañas: la ventana no cambia
+	pos, _ = plan(s, tab)
+	H = int(max(H, 1))
+	for it in s[&#x27;items&#x27;]:
+		r = op(it[&#x27;path&#x27;])
+		if r is None:
+			continue
+		p = pos.get(it[&#x27;path&#x27;])
+		r.par.display = p is not None
+		if p is not None:
+			r.par.x = int(p[0])
+			r.par.y = int(H - p[1] - it[&#x27;h&#x27;])
+	ui.par.w = g[&#x27;FW&#x27;] + 2 * g[&#x27;m&#x27;]
+	ui.par.h = H
+
+
+def tick(comp):
+	&quot;&quot;&quot;Frame Start: el beat del reloj común en las filas BPM (escribe solo al cambiar de beat).&quot;&quot;&quot;
+	s = state(comp)
+	rows = s.get(&#x27;bpmrows&#x27;)
+	if not rows:
+		return
+	i = int(comp.op(&#x27;libclock&#x27;).module.beats()) % max(1, s.get(&#x27;sig&#x27;, 4))
+	if i != s.get(&#x27;lastbeat&#x27;):
+		s[&#x27;lastbeat&#x27;] = i
+		for p in rows:
+			r = op(p)
+			if r is not None:
+				r.par.Beat = i
+
+
+def row_of(o):
+	while o is not None and not (o.parent() is not None and o.parent().name == &#x27;ui&#x27;
+								 and o.parent().parent() is not None and o.parent().parent().op(&#x27;util&#x27;) is not None):
+		o = o.parent()
+	return o
+
+
+def on_press(comp, o):
+	r = row_of(o)
+	if r is None or getattr(r.par, &#x27;Kind&#x27;, None) is None:
+		return
+	k = r.par.Kind.eval()
+	if k == &#x27;tabs&#x27;:
+		n = int(r.par.Count.eval())
+		u = r.panel.u.val
+		if n:
+			comp.par.Tab = max(0, min(n - 1, int(u * n)))
+		return
+	if k in DISPLAY or k == &#x27;field&#x27;:
+		return
+	if k == &#x27;file&#x27;:
+		s = state(comp)
+		if s.get(&#x27;press&#x27;) == (r.path, absTime.frame):
+			return
+		s[&#x27;press&#x27;] = (r.path, absTime.frame)
+		par = target_of(comp, r)
+		if par is None:
+			return
+		start = str(par.eval()) or None
+		if par.style == &#x27;Folder&#x27;:
+			p = ui.chooseFolder(title=par.label, start=start)
+		else:
+			p = ui.chooseFile(load=par.style != &#x27;FileSave&#x27;, start=start, title=par.label)
+		if p:
+			write(par, p)
+		return
+	_on_press_b1(comp, o)
+
+
+# ==== fase 3 (build3) ====
+import os
+
+CURSOR = {&#x27;hidden&#x27;: &#x27;nocursor&#x27;, &#x27;move&#x27;: &#x27;cursoronmove&#x27;, &#x27;always&#x27;: &#x27;alwaysvisible&#x27;}
+WINPARS = (&#x27;Display&#x27;, &#x27;Mode&#x27;, &#x27;Winx&#x27;, &#x27;Winy&#x27;, &#x27;Borders&#x27;, &#x27;Ontop&#x27;, &#x27;Escclose&#x27;, &#x27;Cursor&#x27;)
+
+
+# ---- monitores (como videoOUT: por su etiqueta, un monitor que no está no se cambia por otro)
+def mon_label(m):
+	return &#x27;Display %d %s %s%s&#x27; % (m.index + 1, chr(183), m.description, &#x27; (primary)&#x27; if m.isPrimary else &#x27;&#x27;)
+
+
+def sync_displays(comp):
+	labels = [mon_label(m) for m in monitors]
+	p = comp.par.Display
+	if list(p.menuNames) != [&#x27;primary&#x27;] + labels:
+		p.menuNames = [&#x27;primary&#x27;] + labels
+		p.menuLabels = [&#x27;Primary display&#x27;] + labels
+
+
+def mon(comp):
+	v = comp.par.Display.eval()
+	prim = None
+	for m in monitors:
+		if m.isPrimary:
+			prim = m
+		if v != &#x27;primary&#x27; and v == mon_label(m):
+			return m
+	return prim if v == &#x27;primary&#x27; else None
+
+
+# ---- ventana
+def open_window(comp):
+	s = state(comp)
+	sync_displays(comp)
+	m = mon(comp)
+	if m is None:
+		status(comp, &#x27;display not found: %s (opening on the primary)&#x27; % comp.par.Display.eval())
+		m = next((x for x in monitors if x.isPrimary), None)
+	w = comp.op(&#x27;win&#x27;)
+	if w.isOpen:
+		w.par.winclose.pulse()                       # cambios de tamaño / sitio: cerrar y abrir (videoOUT #401)
+	full = comp.par.Mode.eval() == &#x27;fullscreen&#x27;
+	s[&#x27;winfull&#x27;] = (m.width, m.height) if (full and m is not None) else None
+	relayout(comp)                                   # en Fullscreen el ui mide lo que el monitor (consola centrada)
+	ui_ = comp.op(&#x27;ui&#x27;)
+	for name, v in ((&#x27;title&#x27;, comp.par.Title.eval() or &#x27;Console&#x27;), (&#x27;justifyoffsetto&#x27;, &#x27;specifydisplay&#x27;),
+					(&#x27;justifyh&#x27;, &#x27;left&#x27;), (&#x27;justifyv&#x27;, &#x27;top&#x27;), (&#x27;dpiscaling&#x27;, &#x27;native&#x27;),
+					(&#x27;closeescape&#x27;, bool(comp.par.Escclose.eval())), (&#x27;allowminimize&#x27;, False),
+					(&#x27;bordersinsize&#x27;, False), (&#x27;alwaysontop&#x27;, bool(comp.par.Ontop.eval())),
+					(&#x27;cursorvisible&#x27;, CURSOR[comp.par.Cursor.eval()])):
+		p = getattr(w.par, name, None)
+		if p is not None:
+			if p.mode != ParMode.CONSTANT:
+				p.mode = ParMode.CONSTANT
+			p.val = v
+	if m is not None:
+		w.par.display = m.index
+	if full:
+		w.par.size = &#x27;fill&#x27;
+		w.par.borders = False
+		w.par.winoffsetx, w.par.winoffsety = 0, 0
+	else:
+		w.par.size = &#x27;custom&#x27;
+		for name, v in ((&#x27;winw&#x27;, int(ui_.par.w.eval())), (&#x27;winh&#x27;, int(ui_.par.h.eval()))):
+			p = getattr(w.par, name)
+			p.mode = ParMode.CONSTANT
+			p.val = v
+		w.par.borders = bool(comp.par.Borders.eval())
+		w.par.winoffsetx = int(comp.par.Winx.eval())
+		w.par.winoffsety = -int(comp.par.Winy.eval())     # el Window COMP cuenta Y hacia arriba (#401)
+	w.par.winop = &#x27;ui&#x27;
+	s[&#x27;wintok&#x27;] = s.get(&#x27;wintok&#x27;, 0) + 1
+	run(&quot;args[0].op(&#x27;util&#x27;).module.do_open(args[0], args[1])&quot;, comp, s[&#x27;wintok&#x27;], delayFrames=3)
+
+
+def do_open(comp, tok):
+	s = state(comp)
+	if s.get(&#x27;wintok&#x27;) != tok:
+		return                                       # otra apertura o un cierre después
+	comp.op(&#x27;win&#x27;).par.winopen.pulse()
+
+
+def close_window(comp):
+	s = state(comp)
+	s[&#x27;wintok&#x27;] = s.get(&#x27;wintok&#x27;, 0) + 1
+	w = comp.op(&#x27;win&#x27;)
+	w.par.winclose.pulse()
+	s[&#x27;winfull&#x27;] = None
+	relayout(comp)
+	run(&quot;args[0].par.winop = &#x27;&#x27;&quot;, w, delayFrames=2)
+
+
+_relayout_b2 = relayout
+
+
+def relayout(comp):
+	_relayout_b2(comp)
+	full = state(comp).get(&#x27;winfull&#x27;)
+	if not full:
+		return
+	ui_ = comp.op(&#x27;ui&#x27;)
+	cw, ch = ui_.par.w.eval(), ui_.par.h.eval()
+	dx, dy = max(0, int((full[0] - cw) / 2)), max(0, int((full[1] - ch) / 2))
+	for it in state(comp).get(&#x27;items&#x27;, []):
+		r = op(it[&#x27;path&#x27;])
+		if r is not None and r.par.display.eval():
+			r.par.x = r.par.x.eval() + dx
+			r.par.y = r.par.y.eval() + dy
+	ui_.par.w, ui_.par.h = max(cw, full[0]), max(ch, full[1])
+
+
+def window_changed(comp):
+	if comp.op(&#x27;win&#x27;).isOpen:
+		open_window(comp)                            # reabrir con los ajustes nuevos
+
+
+# ---- persistencia
+def mode_on(menu):
+	v = menu.eval()
+	return v == &#x27;always&#x27; or (v == &#x27;perform&#x27; and ui.performMode)
+
+
+def persist_path(comp):
+	folder = comp.par.Folder.eval() or os.path.join(os.path.expanduser(&#x27;~&#x27;), &#x27;Documents&#x27;, &#x27;l1vmet3s_av&#x27;, &#x27;consoleCTRL&#x27;)
+	name = comp.par.Savename.eval().strip()
+	if not name:
+		base = re.sub(r&#x27;\.\d+$&#x27;, &#x27;&#x27;, os.path.splitext(project.name)[0])   # NewProject.3.toe → NewProject
+		name = base + &#x27;_&#x27; + comp.name
+	name = re.sub(r&#x27;[^\w\-]+&#x27;, &#x27;_&#x27;, name).strip(&#x27;_&#x27;) or &#x27;console&#x27;
+	return os.path.join(folder, name + &#x27;.json&#x27;)
+
+
+def snapshot(comp):
+	out = []
+	for k in range(nctl(comp)):
+		d = get_ctl(comp, k)
+		if (d[&#x27;type&#x27;] or &#x27;control&#x27;) != &#x27;control&#x27; or not d[&#x27;par&#x27;]:
+			continue
+		par = resolve(comp, d)
+		if par is None:
+			continue
+		kd = kind(par)
+		if kd in (None, &#x27;pulse&#x27;):
+			continue
+		v = [float(p.eval()) for p in par.tuplet] if kd == &#x27;color&#x27; else (par.val if kd == &#x27;op&#x27; else par.eval())
+		if isinstance(v, bool) or isinstance(v, (int, float, str, list)):
+			out.append({&#x27;target&#x27;: d[&#x27;target&#x27;], &#x27;par&#x27;: d[&#x27;par&#x27;], &#x27;value&#x27;: v})
+	return out
+
+
+def apply_snapshot(comp, snap):
+	ok, miss = 0, 0
+	for e in snap or []:
+		par = resolve(comp, {&#x27;target&#x27;: e.get(&#x27;target&#x27;, &#x27;&#x27;), &#x27;par&#x27;: e.get(&#x27;par&#x27;, &#x27;&#x27;)})
+		if par is None or kind(par) in (None, &#x27;pulse&#x27;):
+			miss += 1
+			continue
+		v = e.get(&#x27;value&#x27;)
+		try:
+			if kind(par) == &#x27;color&#x27;:
+				for p, x in zip(par.tuplet, v):
+					write(p, float(x))
+			elif par.style == &#x27;Menu&#x27; and str(v) not in par.menuNames:
+				miss += 1
+				continue
+			else:
+				write(par, v)
+			ok += 1
+		except Exception:
+			miss += 1
+	return ok, miss
+
+
+def pstatus(comp, msg):
+	comp.par.Persiststatus.val = msg
+
+
+def save_values(comp, force=False):
+	s = state(comp)
+	snap = snapshot(comp)
+	key = json.dumps(snap, sort_keys=True)
+	if not force and key == s.get(&#x27;savedkey&#x27;):
+		return
+	path = persist_path(comp)
+	try:
+		os.makedirs(os.path.dirname(path), exist_ok=True)
+		tmp = path + &#x27;.tmp&#x27;
+		with open(tmp, &#x27;w&#x27;, encoding=&#x27;utf-8&#x27;) as f:
+			json.dump({&#x27;module&#x27;: &#x27;consoleCTRL&#x27;, &#x27;values&#x27;: snap}, f, indent=1)
+		os.replace(tmp, path)                        # escritura atómica: un corte de luz no deja el archivo a medias
+		s[&#x27;savedkey&#x27;] = key
+		comp.par.Savefile.val = path
+		pstatus(comp, &#x27;saved %d values (%s)&#x27; % (len(snap), __import__(&#x27;time&#x27;).strftime(&#x27;%H:%M:%S&#x27;)))
+	except Exception as e:
+		pstatus(comp, &#x27;could not save: %s&#x27; % e)
+
+
+def load_values(comp):
+	path = persist_path(comp)
+	comp.par.Savefile.val = path
+	if not os.path.isfile(path):
+		pstatus(comp, &#x27;no saved values yet&#x27;)
+		state(comp)[&#x27;savedkey&#x27;] = json.dumps(snapshot(comp), sort_keys=True)
+		return
+	try:
+		with open(path, encoding=&#x27;utf-8&#x27;) as f:
+			data = json.load(f)
+		ok, miss = apply_snapshot(comp, data.get(&#x27;values&#x27;, []))
+		pstatus(comp, &#x27;loaded %d values%s&#x27; % (ok, (&#x27;, %d skipped&#x27; % miss) if miss else &#x27;&#x27;))
+	except Exception as e:
+		pstatus(comp, &#x27;could not load: %s&#x27; % e)
+	state(comp)[&#x27;savedkey&#x27;] = json.dumps(snapshot(comp), sort_keys=True)
+
+
+def store_install(comp):
+	snap = snapshot(comp)
+	comp.store(&#x27;cc_install&#x27;, snap)
+	comp.par.Installinfo.val = &#x27;%d values stored %s&#x27; % (len(snap), __import__(&#x27;time&#x27;).strftime(&#x27;%Y-%m-%d %H:%M&#x27;))
+
+
+def restore_install(comp):
+	snap = comp.fetch(&#x27;cc_install&#x27;, None, search=False)
+	if not snap:
+		pstatus(comp, &#x27;no installation values stored (Persist &gt; Store Installation Values)&#x27;)
+		return
+	ok, miss = apply_snapshot(comp, snap)
+	pstatus(comp, &#x27;restored %d installation values%s&#x27; % (ok, (&#x27;, %d skipped&#x27; % miss) if miss else &#x27;&#x27;))
+
+
+# ---- arranque
+def on_start(comp):
+	s = state(comp)
+	s[&#x27;pm&#x27;] = bool(ui.performMode)
+	if mode_on(comp.par.Remember):
+		load_values(comp)
+	if mode_on(comp.par.Openonstart):
+		open_window(comp)
+		s[&#x27;pm_opened&#x27;] = bool(ui.performMode)
+	elif comp.op(&#x27;win&#x27;).isOpen or comp.op(&#x27;win&#x27;).par.winop.val:
+		# TD reabre al cargar la ventana que estaba abierta al guardar; mientras está enganchada al ui, el tile del
+		# nodo no recibe el ratón (aunque la ventana quede escondida detrás del editor)
+		close_window(comp)
+
+
+def watch_perform(comp):
+	&quot;&quot;&quot;Entrar en Perform (F1 en el editor o el Player) abre la consola si Open on Start no es Off; salir la cierra si
+	la abrió el cambio a Perform.&quot;&quot;&quot;
+	s = state(comp)
+	pm = bool(ui.performMode)
+	if s.get(&#x27;pm&#x27;) is None:
+		s[&#x27;pm&#x27;] = pm
+		return
+	if pm == s[&#x27;pm&#x27;]:
+		return
+	s[&#x27;pm&#x27;] = pm
+	if pm and comp.par.Openonstart.eval() != &#x27;off&#x27;:
+		open_window(comp)
+		s[&#x27;pm_opened&#x27;] = True
+	elif not pm and s.get(&#x27;pm_opened&#x27;):
+		s[&#x27;pm_opened&#x27;] = False
+		close_window(comp)
+
+
+_check_b1 = check
+
+
+def check(comp):
+	_check_b1(comp)
+	watch_perform(comp)
+	s = state(comp)
+	is_open = comp.op(&#x27;win&#x27;).isOpen
+	if s.get(&#x27;wasopen3&#x27;) and not is_open and s.get(&#x27;winfull&#x27;):
+		s[&#x27;winfull&#x27;] = None                          # cerrada desde fuera (Esc, la X): el ui vuelve a su tamaño
+		relayout(comp)
+	s[&#x27;wasopen3&#x27;] = is_open
+	if absTime.frame % 120 &lt; 15:
+		if mode_on(comp.par.Remember):
+			save_values(comp)                        # cada ~2 s, solo si algo cambió
+		sync_displays(comp)
+
+
+# ---- fila Restore Button (doble toque: el primero arma 3 s)
+_build_display_b2 = build_display
+
+
+def build_display(comp, ui_, name, t, d, G):
+	if t != &#x27;reset&#x27;:
+		return _build_display_b2(comp, ui_, name, t, d, G)
+	S, RW, pad, fs = G[&#x27;S&#x27;], G[&#x27;RW&#x27;], G[&#x27;pad&#x27;], G[&#x27;fs&#x27;]
+	h = int(round(46 * S))
+	r = G[&#x27;mkrow&#x27;](name, h)
+	pg = base_pars(r, t, d)
+	p = pg.appendToggle(&#x27;Armed&#x27;)[0]
+	p.val = False
+	rgb_expr(r, &#x27;bgcolor&#x27;, &#x27;me.par.Armed&#x27;, ACC, BTN)
+	tx = text(r, &#x27;label&#x27;, pad, 0, RW - 2 * pad, h, expr=&quot;&#x27;Tap again to restore&#x27; if me.parent().par.Armed else %r&quot;
+			  % (d[&#x27;label&#x27;] or &#x27;Restore&#x27;), size=fs, align=&#x27;center&#x27;)
+	rgb_expr(tx, &#x27;fontcolor&#x27;, &#x27;me.parent().par.Armed&#x27;, INK, TXT)
+	return r
+
+
+_on_press_b2 = on_press
+
+
+def on_press(comp, o):
+	r = row_of(o)
+	if r is not None and getattr(r.par, &#x27;Kind&#x27;, None) is not None and r.par.Kind.eval() == &#x27;reset&#x27;:
+		s = state(comp)
+		if s.get(&#x27;press&#x27;) == (r.path, absTime.frame):
+			return
+		s[&#x27;press&#x27;] = (r.path, absTime.frame)
+		if r.par.Armed.eval():
+			r.par.Armed = False
+			restore_install(comp)
+		else:
+			r.par.Armed = True
+			s[&#x27;armtok&#x27;] = s.get(&#x27;armtok&#x27;, 0) + 1
+			run(&quot;args[0].op(&#x27;util&#x27;).module.disarm(args[0], args[1], args[2])&quot;, comp, r.path, s[&#x27;armtok&#x27;],
+				delayFrames=180)
+		return
+	_on_press_b2(comp, o)
+
+
+def disarm(comp, path, tok):
+	r = op(path)
+	if r is not None and state(comp).get(&#x27;armtok&#x27;) == tok:
+		r.par.Armed = False
+</pre></details><details class="fold src" id="src-start"><summary><code>start</code> <small>python · 18 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python"># start: al abrir el proyecto (Player): reconstruir, cargar los valores guardados y abrir la ventana; tick del beat
+def onStart():
+	comp = me.parent()
+	op(&#x27;util&#x27;).module.schedule(comp)
+	run(&quot;args[0].op(&#x27;util&#x27;).module.on_start(args[0])&quot;, comp, delayFrames=10)
+	return
+
+def onCreate():
+	op(&#x27;util&#x27;).module.schedule(me.parent())       # soltar el .tox no abre ventanas ni carga valores
+	return
+
+def onFrameStart(frame):
+	m = op(&#x27;util&#x27;).module
+	m.tick(me.parent())
+	if frame % 15 == 0:
+		m.check(me.parent())
+	return
+</pre></details><details class="fold src" id="src-list_exec"><summary><code>list_exec</code> <small>python · 43 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python"># list_exec: pars del propio consoleCTRL → rebuild / relayout / ventana / persistencia / Learn / Add / pulsos
+REBUILD = (&#x27;Title&#x27;, &#x27;Width&#x27;, &#x27;Scale&#x27;, &#x27;Columns&#x27;, &#x27;Sections&#x27;, &#x27;Font&#x27;, &#x27;Padding&#x27;, &#x27;Spacing&#x27;)
+STYLE = (&#x27;Bgcolor&#x27;, &#x27;Rowcolor&#x27;, &#x27;Accent&#x27;, &#x27;Textcolor&#x27;)
+
+def u():
+	return op(&#x27;util&#x27;).module
+
+def onValueChange(par, prev):
+	comp = me.parent()
+	n = par.name
+	if n == &#x27;Learn&#x27;:
+		u().set_learn(comp, par.eval())
+	elif n == &#x27;Add&#x27;:
+		if par.eval() != &#x27;pick&#x27;:
+			u().add_item(comp, par.eval())
+			run(&quot;args[0].par.Add = &#x27;pick&#x27;&quot;, comp, delayFrames=1)
+	elif n == &#x27;Tab&#x27;:
+		u().relayout(comp)
+	elif n in u().WINPARS:
+		u().window_changed(comp)
+	elif n.startswith(&#x27;Ctl&#x27;) or n in REBUILD or any(n.startswith(x) for x in STYLE):
+		u().schedule(comp)
+	return
+
+def onPulse(par):
+	comp = me.parent()
+	n = par.name
+	if n == &#x27;Clearall&#x27;:
+		u().clear_all(comp)
+	elif n == &#x27;Openviewer&#x27;:
+		u().open_window(comp)
+	elif n == &#x27;Closeviewer&#x27;:
+		u().close_window(comp)
+	elif n == &#x27;Refreshdisplays&#x27;:
+		u().sync_displays(comp)
+	elif n == &#x27;Storeinstall&#x27;:
+		u().store_install(comp)
+	elif n == &#x27;Restoreinstall&#x27;:
+		u().restore_install(comp)
+	elif par.sequenceBlock is not None:
+		u().on_block_pulse(comp, par)
+	return
+</pre></details><details class="fold src" id="src-panel_exec"><summary><code>panel_exec</code> <small>python · 32 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python"># panel_exec: clics y arrastres en las filas de ui (y sus hijos: util.row_of sube hasta la fila)
+# Al reconstruir la interfaz las filas se destruyen y llegan avisos de paneles que ya no existen: se ignoran.
+def _get(panelValue):
+	try:
+		return panelValue.name, panelValue.owner
+	except Exception:
+		return None, None
+
+def onOffToOn(panelValue):
+	n, o = _get(panelValue)
+	if n == &#x27;lselect&#x27;:
+		op(&#x27;util&#x27;).module.on_press(me.parent(), o)
+	return
+
+def whileOn(panelValue):
+	return
+
+def onOnToOff(panelValue):
+	n, o = _get(panelValue)
+	if n == &#x27;lselect&#x27;:
+		op(&#x27;util&#x27;).module.on_release(me.parent(), o)
+	return
+
+def whileOff(panelValue):
+	return
+
+def onValueChange(panelValue, prev):
+	n, o = _get(panelValue)
+	if n == &#x27;u&#x27;:
+		op(&#x27;util&#x27;).module.on_drag(me.parent(), o)
+	return
+</pre></details><details class="fold src" id="src-learn_watch"><summary><code>learn_watch</code> <small>python · 9 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python"># learn_watch: pars de los módulos del proyecto (activo solo con Learn On)
+def onValueChange(par, prev):
+	op(&#x27;util&#x27;).module.on_par(me.parent(), par)
+	return
+
+def onPulse(par):
+	op(&#x27;util&#x27;).module.on_par(me.parent(), par)
+	return
+</pre></details></div>
+<div><p class="esn"><span data-l="ca" lang="ca">Aquesta part és en castellà.</span><span data-l="es" lang="es"></span><span data-l="en" lang="en">This part is in Spanish.</span></p>
+<details class="fold "><summary>Decisiones de diseño</summary><div class="in md"><ul><li><b>Panel COMPs nativos generados desde una lista</b>, no una interfaz dibujada en GLSL ni los Widgets de la paleta: texto y desplegables de verdad, sin el límite de 1280 px de los TOP y con un estilo propio. La lista es una secuencia de parámetros (como los mapeos de midiCTRL) y viaja en el <code>.tox</code> / <code>.toe</code>.</li><li><b>Cada fila refleja su parámetro por expresión</b> (<code>Value = me.parent(3).op(target).par.X.eval()</code>) y escribe por Python en el clic: cocina solo cuando el parámetro cambia, venga el cambio de donde venga (MIDI, presets, a mano). <b>Bind</b> se probó: funciona en los dos sentidos, pero con valores crudos (un slider 0–1 frente al rango del parámetro); solo se usa en el campo de texto.</li><li><b>Learn como midiCTRL</b> (lista de COMPs en un Parameter Execute, cambio a mano por la lista de deshacer, consecuencias de un pulso ignoradas). Un color se aprende como tupla (no tres filas); los demás pars de varias componentes, una fila por componente con su letra o número en la etiqueta (Custom Size 1 / 2, Position X / Y).</li><li><b>Todo lo editable se puede aprender (1.1)</b>, no solo los números: un operador va como campo de texto con su ruta. Fuera quedan los pars de código Python y el nº de bloques de una secuencia.</li><li><b>Desplegable con la lista viva (1.1)</b>: se lee del parámetro al abrirlo, no al construir la fila (los estilos dependen de la fuente elegida; los dispositivos, de lo conectado). Los segmentos sí guardan sus opciones: solo menús fijos.</li><li><b>Listas de más de 40 opciones en dos toques (1.1)</b>: primero el tramo de 24 («Arial ... Bahnschrift»), luego la opción. Es un toque más, pero abrir las 424 fuentes de golpe paraba la imagen más de un segundo.</li><li><b>Widget automático por tipo</b> (Float / Int → slider, Toggle → interruptor, Pulse → botón, menú de 2–4 → segmentos, más → desplegable del sistema <code>op.TDResources.PopMenu</code>, RGB / RGBA → color, Str → campo, File / Folder → diálogo) y Min / Max propios para limitar al operador.</li><li><b>Color en tono / saturación / brillo</b> (más alfa): pistas táctiles en vez de un selector; mientras se arrastra se guarda el HSV (en un gris el tono no existe y se perdía al pasar por saturación 0).</li><li><b>Maqueta propia</b> (<code>align = none</code>): columnas por grupos (una sección con sus líneas no se parte), pestañas con altura fija (la de la pestaña más alta: la ventana no cambia de tamaño), anchos 1/1–1/4 en línea con altos igualados.</li><li><b>No tocar <code>/perform</code></b>: la consola va en su ventana; en la instalación, Fullscreen + Always on Top en el monitor del operador tapa la ventana negra de Perform (que muestra <code>/project1</code>) y la salida va por videoOUT al proyector.</li><li><b>Persistencia solo en Perform por defecto</b>: las pruebas en el editor no se cuelan en la instalación. El Player no guarda el <code>.toe</code>: los valores van a un <code>.json</code> (escritura atómica) y los de instalación al storage (se guardan en el editor con el proyecto).</li><li><b>Restore Button de doble toque</b> (el primero arma 3 s): que el operador no restaure por accidente.</li><li><b><code>.tox</code> vacío</b>: la consola es del proyecto; al cargarlo se empieza a construir (el autor).</li></ul></div></details>
+<details class="fold "><summary>Lo que falló y cómo se arregló</summary><div class="in md"><div class="table-wrap"><table><thead><tr><th>Síntoma</th><th>Causa</th><th>Solución</th></tr></thead><tbody><tr><td>Learn no añadía nada</td><td><code>learn_watch</code> sin <code>pars = *</code> (vacío = no vigila ningún par); en las pruebas se llamaba a <code>on_par</code> a mano</td><td><code>pars = *</code>; probar Learn con cambios reales (con <code>user_change</code> sustituido en la copia)</td></tr><tr><td>Learn sordo si estaba On al cargar</td><td><code>list_exec</code> no ve cambios anteriores a su primer cook (#315)</td><td><code>active</code> por expresión a Learn y <code>check</code> arma la lista de COMPs si falta</td></tr><tr><td>El visor flotante mostraba la consola pero no dejaba tocarla</td><td><code>openViewer()</code> no da interacción con los paneles</td><td>Window COMP propio</td></tr><tr><td>Ni el tile ni la ventana respondían</td><td>El Window COMP con <code>winop</code> a la consola le quitaba el ratón también en el tile; TD reabre al cargar la ventana que estaba abierta al guardar (a veces detrás del editor)</td><td><code>winop</code> solo mientras está abierta; <code>on_start</code> la cierra si no toca abrirla</td></tr><tr><td><b>La consola se bloqueaba de vez en cuando</b> (al abrir el proyecto, tras cambiar estilo o anchos) y Learn la &quot;arreglaba&quot;</td><td>El <b>Panel Execute se queda enganchado a los paneles destruidos si el texto de <code>panels</code> no cambia</b>: el rebuild crea las filas con los mismos nombres; Learn añade una y el texto cambia</td><td><code>bind_panels</code>: vaciar <code>panels</code> y escribirlo un frame después (medido con clics simulados: 0 eventos → llegan)</td></tr><tr><td><code>Invalid PanelValue object</code> al reconstruir</td><td>Avisos de paneles que se acaban de destruir</td><td><code>_get</code> con try en <code>panel_exec</code></td></tr><tr><td><code>&#x27;ParCollection&#x27; object has no attribute &#x27;margin&#x27;</code></td><td>El Container tiene <code>marginl/r/b/t</code> y <code>pvscrollbar</code></td><td>Los nombres reales</td></tr><tr><td>El campo de texto no se enlazaba</td><td>Ruta contada mal: <code>edit</code> está dentro de <code>box</code></td><td><code>me.parent(5)</code> (edit → box → fila → ui → consola → padre)</td></tr><tr><td>El texto largo no saltaba de línea</td><td><code>wordwrap</code> del Text COMP necesita <code>type = multiline</code></td><td><code>type = multiline</code></td></tr><tr><td>Una barra de scroll recortaba la derecha</td><td><code>pvscrollbar = auto</code> aunque el contenido cupiera</td><td><code>off</code> (el ui mide lo que su contenido)</td></tr><tr><td>El doble de operadores en las filas</td><td>El Text COMP crea y acopla su callbacks DAT (#161)</td><td>Destruirlo al crear y <code>callbacks = &#x27;&#x27;</code></td></tr><tr><td>&quot;Tempo&quot; se pisaba con el BPM y las etiquetas con el interruptor en 1/2 – 1/3</td><td>Anchos fijos pensados para 1/1</td><td><code>scaletofit = onlyshrink</code>, etiqueta del toggle hasta el interruptor, BPM estrecho sin etiqueta</td></tr><tr><td>Ventana negra al pulsar F1</td><td>Es la de Perform (<code>/project1</code>); Open on Start solo actuaba al abrir el proyecto</td><td><code>watch_perform</code>: abre al entrar en Perform y cierra al salir</td></tr><tr><td>Re-ejecutar build1 perdía las filas de información</td><td>build1 rehace la lista sin Type / Height</td><td>build1 guarda la lista completa en <code>storage[&#x27;cc_blocks&#x27;]</code>; build2 la repone</td></tr><tr><td><b>Learn no cogía el texto ni el tamaño de typeGEN</b> (1.0)</td><td>La lista de deshacer de TD guarda mal lo que no es ASCII: <code>Text (| split · …)</code> llega con <code>Â·</code> y <code>Size (× height)</code> con <code>Ã—</code>; comparada con la etiqueta exacta, parecía un cambio por código</td><td>Comparar solo los caracteres ASCII (<code>plain</code>)</td></tr><tr><td><b>Learn no cogía nada de un módulo soltado con Learn encendido</b> (1.0)</td><td><code>check</code> corre cuando el frame del timeline es múltiplo de 15 y la lista de COMPs se rehacía si además <code>absTime.frame % 60 == 0</code>: con un desfase de 11 entre los dos no coincide nunca</td><td>Contador propio (cada 4 revisiones) y <code>cook(force=True)</code> del <code>learn_watch</code> al cambiar la lista</td></tr><tr><td>Reset, pegar o soltar un valor no se aprendía (1.0)</td><td>Dejan entradas sin el nombre del parámetro (<code>Reset Parameter</code>, <code>Paste Parameter</code>, <code>Drop Parameter(s)</code>…)</td><td>Valen si la entrada es nueva: ni la que había al encender Learn ni la ya usada por otro parámetro</td></tr><tr><td>El Style de la consola ofrecía los estilos de otra fuente (1.0)</td><td>Las opciones se copiaban al construir la fila</td><td><code>menu_of</code>: la lista del parámetro en ese momento</td></tr><tr><td>Abrir el menú de fuentes congelaba TD 1,25 s</td><td>El PopMenu construye una fila por opción (424)</td><td>Dos pasos por tramos de 24 (<code>open_menu</code> → <code>pop_options</code>)</td></tr></tbody></table></div></div></details>
+<details class="fold "><summary>Cuánto cuesta</summary><div class="in md"><p>Medido en TouchDesigner 2025.33230, 60 fps:</p>
+<div class="table-wrap"><table><thead><tr><th>Pieza</th><th>Coste</th></tr></thead><tbody><tr><td>Consola en reposo (13 items)</td><td>0 cooks en 239 frames salvo la fila BPM: 1 cook por beat (8 a 120 BPM)</td></tr><tr><td><code>tick</code> por frame (beat del reloj común)</td><td>8 µs con filas BPM; nada sin ellas</td></tr><tr><td>Mover un control</td><td>solo cocinan esa fila y el parámetro del módulo</td></tr><tr><td>Audio Meter</td><td>3 expresiones por frame mientras el CHOP cambia</td></tr><tr><td>Rebuild (al editar la lista, cambiar estilo / maqueta o al arrancar)</td><td>~45 ms por fila; 13 items ~0,45 s</td></tr><tr><td>Abrir un desplegable de 424 fuentes</td><td>1 250 ms de golpe (1.0); en dos pasos, el peor frame 85 ms al abrir y 71 ms el segundo menú</td></tr><tr><td>Persistencia</td><td>snapshot cada 120 frames (µs por control); escribe solo si cambió</td></tr></tbody></table></div></div></details>
+</div>
+</div></section>
+<div class="pn"><a class="r-ctrl" href="beatsyncCTRL.html">← beatsyncCTRL</a><a class="r-ctrl" href="midiCTRL.html">midiCTRL →</a></div></div></div></div>
+<script type="application/json" id="mod-data">{"name":"consoleCTRL","ver":"1.1.0","pages":[{"page":"Console","pars":[{"n":"Title","l":"Title","s":"Str","t":"Title","d":"Console"},{"n":"Width","l":"Width (px)","s":"Int","t":"Width","d":420,"r":[240.0,1200.0]},{"n":"Scale","l":"Scale (text and rows)","s":"Float","t":"Scale","d":1.0,"r":[0.6,2.0]},{"n":"Openviewer","l":"Open Console Window","s":"Pulse","t":"Openviewer","sec":1},{"n":"Closeviewer","l":"Close Console Window","s":"Pulse","t":"Closeviewer"},{"n":"Count","l":"Controls","s":"Int","t":"Count","ro":1,"d":0,"r":[0.0,1.0]}]},{"page":"Learn","pars":[{"n":"Learn","l":"Learn","s":"Toggle","t":"Learn","d":false},{"n":"Learnstatus","l":"Status","s":"Str","t":"Learnstatus","ro":1,"d":""},{"n":"Clearall","l":"Clear All Controls","s":"Pulse","t":"Clearall","sec":1}]},{"page":"Controls","pars":[{"n":"Add","l":"Add Item","s":"Menu","t":"Add","d":"pick","m":["Add…","Section","Text","Separator","Preview (TOP)","BPM / Beat","Audio Meter","Value (read only)","Restore Button (installation values)"],"mn":["pick","section","text","separator","preview","bpm","meter","value","reset"]},{"n":"Ctl","l":"Item","s":"Sequence","t":"Ctl","sec":1},{"n":"Ctl0type","l":"Type","s":"Menu","t":"Ctl0type","blk":1,"d":"control","m":["Control (parameter)","Section","Text","Separator","Preview (TOP)","BPM / Beat","Audio Meter","Value (read only)","Restore Button (installation values)"],"mn":["control","section","text","separator","preview","bpm","meter","value","reset"]},{"n":"Ctl0label","l":"Label / Text","s":"Str","t":"Ctl0label","blk":1,"d":""},{"n":"Ctl0target","l":"Target (module / OP)","s":"Str","t":"Ctl0target","blk":1,"d":""},{"n":"Ctl0par","l":"Parameter / Channel","s":"Str","t":"Ctl0par","blk":1,"d":""},{"n":"Ctl0widget","l":"Widget","s":"Menu","t":"Ctl0widget","blk":1,"d":"auto","m":["Auto (by parameter type)","Slider","Toggle","Button","Segments (menu, 2-4 options)","Dropdown (menu)","Color (hue / saturation / brightness)","Text Field","File / Folder"],"mn":["auto","slider","toggle","button","segments","dropdown","color","field","file"]},{"n":"Ctl0min","l":"Min","s":"Float","t":"Ctl0min","blk":1,"d":0.0,"r":[0.0,1.0]},{"n":"Ctl0max","l":"Max","s":"Float","t":"Ctl0max","blk":1,"d":1.0,"r":[0.0,1.0]},{"n":"Ctl0step","l":"Step (0 = continuous)","s":"Float","t":"Ctl0step","blk":1,"d":0.0,"r":[0.0,1.0]},{"n":"Ctl0height","l":"Height (px, 0 = auto)","s":"Float","t":"Ctl0height","blk":1,"d":0.0,"r":[0.0,600.0]},{"n":"Ctl0size","l":"Width (side by side if they fit)","s":"Menu","t":"Ctl0size","blk":1,"d":"1","m":["1/1 (full width)","3/4","2/3","1/2","1/3","1/4"],"mn":["1","3/4","2/3","1/2","1/3","1/4"]},{"n":"Ctl0show","l":"Show","s":"Toggle","t":"Ctl0show","blk":1,"d":true},{"n":"Ctl0up","l":"Move Up","s":"Pulse","t":"Ctl0up","blk":1},{"n":"Ctl0down","l":"Move Down","s":"Pulse","t":"Ctl0down","blk":1},{"n":"Ctl0delete","l":"Delete","s":"Pulse","t":"Ctl0delete","blk":1}]},{"page":"Layout","pars":[{"n":"Sections","l":"Sections","s":"Menu","t":"Sections","d":"headers","m":["Headers (all visible)","Tabs (one at a time)"],"mn":["headers","tabs"]},{"n":"Columns","l":"Columns","s":"Int","t":"Columns","d":1,"r":[1.0,4.0]},{"n":"Tab","l":"Current Tab","s":"Int","t":"Tab","d":0,"r":[0.0,8.0]},{"n":"Padding","l":"Padding (px, around the console)","s":"Int","t":"Padding","sec":1,"d":10,"r":[0.0,60.0]},{"n":"Spacing","l":"Spacing (px, between items)","s":"Int","t":"Spacing","d":3,"r":[0.0,30.0]}]},{"page":"Style","pars":[{"n":"Bgcolorr","l":"Background","s":"RGBA","t":"Bgcolor","d":0.07,"r":[0.0,1.0]},{"n":"Bgcolorg","l":"Background","s":"RGBA","t":"Bgcolor","d":0.07,"r":[0.0,1.0]},{"n":"Bgcolorb","l":"Background","s":"RGBA","t":"Bgcolor","d":0.07,"r":[0.0,1.0]},{"n":"Rowcolorr","l":"Rows","s":"RGBA","t":"Rowcolor","d":0.115,"r":[0.0,1.0]},{"n":"Rowcolorg","l":"Rows","s":"RGBA","t":"Rowcolor","d":0.115,"r":[0.0,1.0]},{"n":"Rowcolorb","l":"Rows","s":"RGBA","t":"Rowcolor","d":0.115,"r":[0.0,1.0]},{"n":"Accentr","l":"Accent","s":"RGBA","t":"Accent","d":0.863,"r":[0.0,1.0]},{"n":"Accentg","l":"Accent","s":"RGBA","t":"Accent","d":1.0,"r":[0.0,1.0]},{"n":"Accentb","l":"Accent","s":"RGBA","t":"Accent","d":0.18,"r":[0.0,1.0]},{"n":"Textcolorr","l":"Text","s":"RGBA","t":"Textcolor","d":0.92,"r":[0.0,1.0]},{"n":"Textcolorg","l":"Text","s":"RGBA","t":"Textcolor","d":0.92,"r":[0.0,1.0]},{"n":"Textcolorb","l":"Text","s":"RGBA","t":"Textcolor","d":0.92,"r":[0.0,1.0]},{"n":"Font","l":"Font","s":"StrMenu","t":"Font","d":"Bahnschrift","m":["Bahnschrift","Segoe UI","Arial","Calibri","Consolas","Tahoma","Verdana","Trebuchet MS"],"mn":["Bahnschrift","Segoe UI","Arial","Calibri","Consolas","Tahoma","Verdana","Trebuchet MS"]}]},{"page":"Window","pars":[{"n":"Display","l":"Display","s":"StrMenu","t":"Display","d":"primary","m":["Primary display"],"mn":["primary"]},{"n":"Refreshdisplays","l":"Refresh Displays","s":"Pulse","t":"Refreshdisplays"},{"n":"Mode","l":"Mode","s":"Menu","t":"Mode","d":"window","m":["Fullscreen (console centered)","Window"],"mn":["fullscreen","window"]},{"n":"Winx","l":"X (from left of display)","s":"Int","t":"Winx","d":100,"r":[0.0,1920.0]},{"n":"Winy","l":"Y (from top of display)","s":"Int","t":"Winy","d":100,"r":[0.0,1080.0]},{"n":"Borders","l":"Borders (Window mode)","s":"Toggle","t":"Borders","d":true},{"n":"Ontop","l":"Always on Top","s":"Toggle","t":"Ontop","d":false},{"n":"Escclose","l":"Close on Esc","s":"Toggle","t":"Escclose","d":true},{"n":"Cursor","l":"Cursor","s":"Menu","t":"Cursor","d":"always","m":["Always Visible","Visible When Moving","Hidden"],"mn":["always","move","hidden"]},{"n":"Openonstart","l":"Open on Start","s":"Menu","t":"Openonstart","sec":1,"d":"perform","m":["Off","In Perform Mode (Player)","Always"],"mn":["off","perform","always"]}]},{"page":"Persist","pars":[{"n":"Remember","l":"Remember Changes","s":"Menu","t":"Remember","d":"perform","m":["Off","In Perform Mode (Player)","Always"],"mn":["off","perform","always"]},{"n":"Folder","l":"Folder (empty = Documents)","s":"Folder","t":"Folder","d":""},{"n":"Savename","l":"Save Name (empty = project + module)","s":"Str","t":"Savename","d":""},{"n":"Savefile","l":"File","s":"Str","t":"Savefile","ro":1,"d":""},{"n":"Persiststatus","l":"Status","s":"Str","t":"Persiststatus","ro":1,"d":""},{"n":"Storeinstall","l":"Store Installation Values","s":"Pulse","t":"Storeinstall","sec":1},{"n":"Restoreinstall","l":"Restore Installation Values","s":"Pulse","t":"Restoreinstall"},{"n":"Installinfo","l":"Installation Values","s":"Str","t":"Installinfo","ro":1,"d":""}]},{"page":"About","pars":[{"n":"Version","l":"Version","s":"Str","t":"Version","ro":1,"d":"1.1.0"},{"n":"Module","l":"Module","s":"Str","t":"Module","ro":1,"d":"consoleCTRL · Módulo 48 · CTRL"},{"n":"Docs","l":"Docs","s":"Str","t":"Docs","ro":1,"d":"docs/modulos/consoleCTRL_documentacion.md"},{"n":"Author","l":"Author","s":"Str","t":"Author","ro":1,"sec":1,"d":"l1vmet3s.av"},{"n":"License","l":"License","s":"Str","t":"License","ro":1,"d":"CC BY 4.0 · Creative Commons Attribution 4.0 International"},{"n":"Attribution","l":"Attribution","s":"Str","t":"Attribution","ro":1,"d":"consoleCTRL 1.1.0 by l1vmet3s.av, CC BY 4.0"},{"n":"Licenseurl","l":"License URL","s":"Str","t":"Licenseurl","ro":1,"d":"https://creativecommons.org/licenses/by/4.0/"}]}],"net":[{"n":"ui","ty":"containerCOMP","f":"COMP","x":-300,"y":150,"w":160,"h":130,"e":[["resizecomp","me"],["repocomp","me"]],"rf":["/sys/drag","/sys/drop","./out1"],"ch":5},{"n":"win","ty":"windowCOMP","f":"COMP","x":-300,"y":0,"w":160,"h":130,"e":[["title","me.parent().par.Title.eval() or 'Console'"]],"rf":["./out1"]},{"n":"out1","ty":"outCHOP","f":"CHOP","x":50,"y":-150,"w":130,"h":90,"i":["null_values"],"e":[["autoexportroot","parent()"]]},{"n":"util","ty":"textDAT","f":"DAT","x":-600,"y":300,"w":130,"h":90},{"n":"start","ty":"executeDAT","f":"DAT","x":-600,"y":-300,"w":130,"h":90,"e":[["fromop","parent()"]]},{"n":"values","ty":"constantCHOP","f":"CHOP","x":-300,"y":-150,"w":130,"h":90,"e":[["rate","me.time.rate"],["autoexportroot","parent()"]]},{"n":"libclock","ty":"textDAT","f":"DAT","x":-600,"y":450,"w":130,"h":90},{"n":"list_exec","ty":"parameterexecuteDAT","f":"DAT","x":-600,"y":150,"w":130,"h":90,"e":[["fromop","parent()"]],"rf":[".."]},{"n":"panel_exec","ty":"panelexecuteDAT","f":"DAT","x":-600,"y":-150,"w":130,"h":90,"e":[["fromop","parent()"]]},{"n":"learn_watch","ty":"parameterexecuteDAT","f":"DAT","x":-600,"y":0,"w":130,"h":90,"e":[["active","parent().par.Learn"],["fromop","parent()"]]},{"n":"null_values","ty":"nullCHOP","f":"CHOP","x":-125,"y":-150,"w":130,"h":90,"i":["values"],"e":[["autoexportroot","parent()"]]}],"notes":{"Title":"Título arriba de la consola y de la ventana; vacío = sin título","Width":"Ancho de una columna con su padding","Scale":"Escala alturas y textos (pantallas táctiles: 1,3–1,6)","Openviewer":"Abre (o reabre con los ajustes nuevos) la ventana de la página Window","Count":"Items de la lista","Learn":"Mover a mano un parámetro de cualquier módulo lo añade a la lista: números, interruptores, botones, menús, fuentes, colores, textos, archivos, carpetas y operadores (CHOP, DAT, TOP…). No duplica e ignora lo que cambia un módulo por código; vale también para módulos añadidos con Learn encendido","Learnstatus":"Lo último añadido, avisos (&quot;type not supported&quot;, filas en rojo)","Clearall":"Vacía la lista","Add":"Añade una fila de información (Section, Text, Separator, Preview, BPM / Beat, Audio Meter, Value, Restore Button) y vuelve a &quot;Add…&quot;","Ctl":"Un bloque por item, en orden de arriba abajo","Ctl0type":"Control (parameter) · Section · Text · Separator · Preview (TOP) · BPM / Beat · Audio Meter · Value (read only) · Restore Button","Ctl0label":"Nombre que ve el operador (vacío = el del parámetro); el texto en Text; el título en Section","Ctl0target":"Relativo al padre del módulo (<a href=\"liquidtypeGEN.html\"><code>liquidtypeGEN<\/code><\/a>); Preview: un módulo (su Out TOP) o un TOP; Audio Meter: un módulo con Out CHOP <code>rms<\/code> o un CHOP; Value: un COMP o un CHOP","Ctl0par":"El parámetro (en color, la 1.ª componente: <code>Colorr<\/code>); en Value con un CHOP, el canal","Ctl0widget":"Auto por tipo · Slider · Toggle · Button · Segments (menú de 2–4) · Dropdown · Color (H / S / B) · Text Field (textos, operadores y menús con texto libre como Font) · File / Folder; uno incompatible vuelve a Auto. Las listas que cambian (Style según Font) van siempre en desplegable","Ctl0min":"Rango del slider (Learn copia el del parámetro): el operador no sale de ahí","Ctl0max":"Rango del slider (Learn copia el del parámetro): el operador no sale de ahí","Ctl0step":"Paso del slider; los Int van de 1 en 1 como mínimo","Ctl0height":"Alto de Preview, Text y Separator","Ctl0size":"1/1 · 3/4 · 2/3 · 1/2 · 1/3 · 1/4: los items seguidos de la misma sección que caben van en una línea","Ctl0show":"Ocultar sin borrar","Ctl0up":"Borrar una fila despierta el módulo","Ctl0down":"Borrar una fila despierta el módulo","Ctl0delete":"Pulso","Sections":"Headers (all visible) · Tabs (una pestaña por sección; lo que va antes de la 1.ª sección se ve siempre)","Columns":"1–4; reparte las secciones por alto sin partirlas","Tab":"La pestaña visible (la cambia el operador desde la barra)","Padding":"Margen alrededor de toda la consola","Spacing":"Separación entre items (también dentro de una línea)","Bgcolorr":"Fondo y filas de sección / texto","Bgcolorg":"Fondo y filas de sección / texto","Bgcolorb":"Fondo y filas de sección / texto","Rowcolorr":"Fondo de los controles; pistas, pulsado y botón se mezclan entre Rows y Text","Rowcolorg":"Fondo de los controles; pistas, pulsado y botón se mezclan entre Rows y Text","Rowcolorb":"Fondo de los controles; pistas, pulsado y botón se mezclan entre Rows y Text","Accentr":"El flúor de la librería (<code>#dcff2e<\/code>): valores, rellenos, activo","Accentg":"El flúor de la librería (<code>#dcff2e<\/code>): valores, rellenos, activo","Accentb":"El flúor de la librería (<code>#dcff2e<\/code>): valores, rellenos, activo","Textcolorr":"Nombre que ve el operador (vacío = el del parámetro); el texto en Text; el título en Section","Textcolorg":"Nombre que ve el operador (vacío = el del parámetro); el texto en Text; el título en Section","Textcolorb":"Nombre que ve el operador (vacío = el del parámetro); el texto en Text; el título en Section","Font":"Solo fuentes que vienen con Windows (Bahnschrift, Segoe UI, Arial, Calibri, Consolas, Tahoma, Verdana, Trebuchet MS)","Display":"Primary + los monitores de la máquina por su etiqueta (<code>Display 2 · HP 27f<\/code>); si no está, se abre en el principal","Refreshdisplays":"La lista también se refresca cada ~2 s","Mode":"Fullscreen (la consola centrada sobre el fondo) · Window (el tamaño de la consola)","Winx":"Window: esquina en px del monitor","Winy":"Window: esquina en px del monitor","Ontop":"Encenderlo en la instalación (tapa la ventana de Perform)","Escclose":"Apagarlo en la instalación","Openonstart":"Off · In Perform Mode (Player): al abrir el proyecto en Perform y al entrar en Perform (F1); al salir se cierra · Always","Remember":"Off · In Perform Mode (Player) · Always: guarda los valores de todos los controles cada ~2 s si cambian y los carga al arrancar","Folder":"Vacía = <code>Documentos\\l1vmet3s_av\\consoleCTRL<\/code>","Savename":"Vacío = <code>&lt;proyecto sin .N&gt;_&lt;módulo&gt;<\/code>","Savefile":"Ruta del <code>.json<\/code>; &quot;saved N values (hh:mm:ss)&quot;, &quot;loaded N values, M skipped&quot;","Persiststatus":"Ruta del <code>.json<\/code>; &quot;saved N values (hh:mm:ss)&quot;, &quot;loaded N values, M skipped&quot;","Storeinstall":"Guarda los valores actuales en el storage del módulo (viaja con el <code>.toe<\/code>: guardar el proyecto después)","Restoreinstall":"Los aplica (también la fila Restore Button)","Installinfo":"&quot;N values stored &lt;fecha&gt;&quot;","Version":"Versión del módulo","Module":"Nombre original del módulo","Docs":"Solo lectura","Author":"Firma","License":"Puedes usarlo, cambiarlo y compartirlo citando a l1vmet3s.av","Attribution":"Texto para citar","Licenseurl":"La licencia entera"},"types":{"constantCHOP":["Números fixos o calculats amb una expressió.","Números fijos o calculados con una expresión.","Fixed numbers, or numbers computed by an expression."],"containerCOMP":["Un tros d'interfície.","Un trozo de interfaz.","A piece of interface."],"executeDAT":["Executa Python al començament o al final de cada frame, o en carregar.","Ejecuta Python al principio o al final de cada frame, o al cargar.","Runs Python at the start or end of each frame, or on load."],"nullCHOP":["No fa res: és el punt net d'on llegeixen els altres.","No hace nada: es el punto limpio de donde leen los demás.","Does nothing: it's the clean point others read from."],"outCHOP":["Sortida de números del mòdul.","Salida de números del módulo.","The module's number output."],"panelexecuteDAT":["Executa Python quan es toca una interfície.","Ejecuta Python cuando se toca una interfaz.","Runs Python when an interface is touched."],"parameterexecuteDAT":["Executa Python quan canvia un paràmetre del panell.","Ejecuta Python cuando cambia un parámetro del panel.","Runs Python when a panel parameter changes."],"textDAT":["Text: codi Python, un shader o una nota.","Texto: código Python, un shader o una nota.","Text: Python code, a shader or a note."],"windowCOMP":["Una finestra de sortida.","Una ventana de salida.","An output window."]}}</script>
+</main>
+<div class="wrap"><footer><span>l1vmet3s.av · <a href="https://github.com/l1vmet3s/touchdesigner">GitHub</a></span><span class="cc"><b>CC BY 4.0</b> <span data-l="ca" lang="ca"><a href="https://creativecommons.org/licenses/by/4.0/deed.ca">Creative Commons Reconeixement 4.0</a></span><span data-l="es" lang="es"><a href="https://creativecommons.org/licenses/by/4.0/deed.es">Creative Commons Reconocimiento 4.0</a></span><span data-l="en" lang="en"><a href="https://creativecommons.org/licenses/by/4.0/deed.en">Creative Commons Attribution 4.0</a></span></span></footer></div>
+<script src="docs.js"></script>
+</body>
+</html>

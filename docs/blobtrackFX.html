@@ -1,0 +1,868 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>blobtrackFX · l1vmet3s.av</title>
+<meta name="description" content="Detects and follows blobs in the image and draws a viewfinder over them: boxes, links, trails and labels.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Redaction+35:ital,wght@0,400;0,700;1,400&family=Datatype:wdth,wght@50..100,100..900&display=swap">
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+<div class="top"><div class="wrap"><a class="brand" href="index.html">l1vmet3s<span>.av</span></a><nav><a href="index.html" aria-current="page"><span data-l="ca" lang="ca">Mòduls</span><span data-l="es" lang="es">Módulos</span><span data-l="en" lang="en">Modules</span></a><a href="news.html"><span data-l="ca" lang="ca">Novetats</span><span data-l="es" lang="es">Novedades</span><span data-l="en" lang="en">News</span></a><a href="start.html"><span data-l="ca" lang="ca">Començar</span><span data-l="es" lang="es">Empezar</span><span data-l="en" lang="en">Start</span></a><a href="concepts.html"><span data-l="ca" lang="ca">Idees</span><span data-l="es" lang="es">Ideas</span><span data-l="en" lang="en">Ideas</span></a><a href="method.html"><span data-l="ca" lang="ca">Taller</span><span data-l="es" lang="es">Taller</span><span data-l="en" lang="en">Workshop</span></a></nav>
+<div class="langs" role="group" aria-label="Idioma"><button data-lang="ca">CA</button><button data-lang="es">ES</button><button data-lang="en">EN</button></div></div></div>
+<main>
+<div class="r-fx"><header class="wrap mh"><div class="crumb"><a href="index.html"><span data-l="ca" lang="ca">Mòduls</span><span data-l="es" lang="es">Módulos</span><span data-l="en" lang="en">Modules</span></a><span>/</span><a href="index.html?fam=FX#moduls">FX</a></div>
+<h1>blobtrack<i>FX</i></h1><p class="lead"><span data-l="ca" lang="ca">Detecta i segueix taques de la imatge i hi dibuixa un visor: caixes, connexions, esteles i etiquetes.</span><span data-l="es" lang="es">Detecta y sigue manchas de la imagen y dibuja encima un visor: cajas, conexiones, estelas y etiquetas.</span><span data-l="en" lang="en">Detects and follows blobs in the image and draws a viewfinder over them: boxes, links, trails and labels.</span></p>
+<div class="facts"><span>v<b>1.1.1</b></span><span><b>164</b> <span data-l="ca" lang="ca">controls</span><span data-l="es" lang="es">controles</span><span data-l="en" lang="en">controls</span></span><span><b>94</b> <span data-l="ca" lang="ca">operadors</span><span data-l="es" lang="es">operadores</span><span data-l="en" lang="en">operators</span></span><span><b>811</b> <span data-l="ca" lang="ca">línies de codi</span><span data-l="es" lang="es">líneas de código</span><span data-l="en" lang="en">lines of code</span></span><span><b>74</b> KB</span></div><div class="getbar"><a class="btn primary" href="../tox/FX/blobtrackFX.tox" download><span data-l="ca" lang="ca">Baixa</span><span data-l="es" lang="es">Descargar</span><span data-l="en" lang="en">Download</span> blobtrackFX.tox</a><a class="btn" href="news.html#city3D-1.1.1"><span data-l="ca" lang="ca">Què hi ha de nou</span><span data-l="es" lang="es">Qué hay de nuevo</span><span data-l="en" lang="en">What's new</span></a></div></header>
+<div class="wrap mbody"><aside class="rail"><ol><li><a href="#look"><span data-l="ca" lang="ca">Mirar</span><span data-l="es" lang="es">Mirar</span><span data-l="en" lang="en">Look</span></a></li><li><a href="#use"><span data-l="ca" lang="ca">Usar</span><span data-l="es" lang="es">Usar</span><span data-l="en" lang="en">Use</span></a></li><li><a href="#pars"><span data-l="ca" lang="ca">Paràmetres</span><span data-l="es" lang="es">Parámetros</span><span data-l="en" lang="en">Parameters</span></a></li><li><a href="#understand"><span data-l="ca" lang="ca">Entendre</span><span data-l="es" lang="es">Entender</span><span data-l="en" lang="en">Understand</span></a></li><li><a href="#inside"><span data-l="ca" lang="ca">Per dins</span><span data-l="es" lang="es">Por dentro</span><span data-l="en" lang="en">Inside</span></a></li><li><a href="#workshop"><span data-l="ca" lang="ca">Taller</span><span data-l="es" lang="es">Taller</span><span data-l="en" lang="en">Workshop</span></a></li></ol></aside><div>
+<section id="look" aria-label="Look">
+<div class="mimg"><img src="img/blobtrackFX.webp" width="1120" height="630" alt="blobtrackFX"></div>
+<div class="ports"><ul><li><b>in1</b><span class="fm">TOP</span></li><li><b>in2</b><span class="fm">CHOP</span><em>audio</em></li></ul><div class="bx">blobtrackFX</div><ul class="o"><li><b>out1</b><span class="fm">TOP</span><em>image</em></li><li><b>out2</b><span class="fm">TOP</span><em>graphics</em></li><li><b>out3</b><span class="fm">TOP</span><em>mask</em></li><li><b>out4</b><span class="fm">CHOP</span><em>blobs</em></li><li><b>out5</b><span class="fm">CHOP</span><em>info</em></li></ul></div></section>
+<section id="use"><div class="sec-head"><h2><span data-l="ca" lang="ca">Usar</span><span data-l="es" lang="es">Usar</span><span data-l="en" lang="en">Use</span></h2></div><div class="stackv">
+<div class="try"><b><span data-l="ca" lang="ca">Prova això</span><span data-l="es" lang="es">Prueba esto</span><span data-l="en" lang="en">Try this</span></b><p><span data-l="ca" lang="ca">Activa <code>Show Mask</code>: veuràs exactament què veu el detector. Ajusta <code>Threshold</code> allà, no sobre la imatge final.</span><span data-l="es" lang="es">Activa <code>Show Mask</code>: verás exactamente lo que ve el detector. Ajusta <code>Threshold</code> ahí, no sobre la imagen final.</span><span data-l="en" lang="en">Turn on <code>Show Mask</code>: you&#x27;ll see exactly what the detector sees. Tune <code>Threshold</code> there, not on the final image.</span></p></div>
+<p class="esn"><span data-l="ca" lang="ca">Aquesta part és en castellà.</span><span data-l="es" lang="es"></span><span data-l="en" lang="en">This part is in Spanish.</span></p>
+<div class="md" lang="es"><ol><li>Arrastrar <code>tox/FX/blobtrackFX.tox</code> y cablear la imagen a <code>in1</code>.</li><li><b>Detect</b>: elegir Mode y ajustar con <b>View → Show Mask</b> (la máscara encima en Line Color). Brightness para luces / siluetas (Invert para lo oscuro; Adaptive si cambia la luz), Motion para lo que se mueve, Color para un color concreto (Key Color + Hue Range).</li><li><b>Track</b>: Max Distance si los ids saltan; Confirm y Lost Time contra parpadeos; Smooth para calmar.</li><li><b>Shape / Lines / Trails / Labels</b> para el look. Para una fuente cuyo nombre acaba en número (p. ej. OT Bulb Monoline 900), Font File con el <code>.otf</code>.</li><li><b>textbankCTRL</b>: en la misma red, su par <b>Target</b> = <a href="blobtrackFX.html"><code>blobtrackFX</code></a>; en blobtrackFX Labels = Text o ID + Text y Text DAT vacío. Load / Next / Random cargan las frases; Auto las cambia cada N beats con el reloj de blobtrackFX.</li><li>Tempo con el reloj común (Timeline); con pulsesyncCTRL, al beat de la música. Audio: un CHOP de nivel (audioCTRL <code>level</code> / <code>kick</code>) o audio en bruto en <code>in2</code>, y Enable.</li><li>Datos: out4 <code>blobs</code> (huecos fijos; filtrar por <code>active</code> o <code>id ≥ 0</code>) y out5 <code>info</code>.</li></ol></div>
+<h3><span data-l="ca" lang="ca">Va bé amb</span><span data-l="es" lang="es">Va bien con</span><span data-l="en" lang="en">Goes well with</span></h3><div class="mate"><a class="r-ctrl" href="textbankCTRL.html">textbankCTRL</a><a class="r-src" href="liquidtypeGEN.html">liquidtypeGEN</a><a class="r-ctrl" href="audioCTRL.html">audioCTRL</a><a class="r-src" href="faceTrackGEN.html">faceTrackGEN</a><a class="r-src" href="plexusGEN.html">plexusGEN</a><a class="r-ctrl" href="midiCTRL.html">midiCTRL</a></div>
+</div></section>
+<section id="pars"><div class="sec-head"><h2><span data-l="ca" lang="ca">Paràmetres</span><span data-l="es" lang="es">Parámetros</span><span data-l="en" lang="en">Parameters</span></h2></div><p class="hint" style="margin-bottom:16px"><span data-l="ca" lang="ca">El panell real del mòdul amb els seus valors per defecte. Prem una fila per saber què fa; les notes són en castellà.</span><span data-l="es" lang="es">El panel real del módulo con sus valores por defecto. Pulsa una fila para saber qué hace.</span><span data-l="en" lang="en">The module's real panel with its default values. Press a row to see what it does; notes are in Spanish.</span></p><div class="pp" id="panel"></div></section>
+<section id="understand"><div class="sec-head"><h2><span data-l="ca" lang="ca">Entendre</span><span data-l="es" lang="es">Entender</span><span data-l="en" lang="en">Understand</span></h2></div><div class="stackv"><p class="big"><span data-l="ca" lang="ca">La GPU fa una màscara petita i OpenCV en treu totes les taques d&#x27;un sol cop. Cada taca conserva el seu número mentre es mou perquè es compara amb on s&#x27;esperava que fos.</span><span data-l="es" lang="es">La GPU hace una máscara pequeña y OpenCV saca todas las manchas de una vez. Cada mancha conserva su número mientras se mueve porque se compara con dónde se esperaba que estuviera.</span><span data-l="en" lang="en">The GPU makes a small mask and OpenCV extracts all blobs in one go. Each blob keeps its number as it moves because it is matched against where it was expected to be.</span></p>
+<p class="esn"><span data-l="ca" lang="ca">Aquesta part és en castellà.</span><span data-l="es" lang="es"></span><span data-l="en" lang="en">This part is in Spanish.</span></p><div class="cards" lang="es"><div class="card"><h3>Con más detalle</h3><p>Máscara en GPU a ~320 px y OpenCV para sacar todos los blobs en una llamada; seguimiento en numpy con ids estables, predicción y desvanecido. El dibujo va instanciado en píxeles, así que cuesta lo que se dibuja: ~2 ms con docenas de blobs (el antiguo, ~200 ms). Pulse, Rewire y Change Text a tempo; audio a tamaño, grosor y opacidad; textos desde textbankCTRL.</p></div><div class="card"><h3>La idea</h3><p>El look de visor / HUD de seguimiento sobre cualquier imagen, con los datos de cada blob por CHOP para mover otras cosas con ellos.</p></div></div>
+<h3><span data-l="ca" lang="ca">Les idees que hi ha a sota</span><span data-l="es" lang="es">Las ideas que hay debajo</span><span data-l="en" lang="en">The ideas underneath</span></h3><div class="mate"><a href="concepts.html#rellotge"><span data-l="ca" lang="ca">Un sol rellotge</span><span data-l="es" lang="es">Un solo reloj</span><span data-l="en" lang="en">One clock</span></a><a href="concepts.html#modular"><span data-l="ca" lang="ca">El so mou un control</span><span data-l="es" lang="es">El sonido mueve un control</span><span data-l="en" lang="en">Sound moves a control</span></a><a href="concepts.html#cost"><span data-l="ca" lang="ca">El que no es veu no gasta</span><span data-l="es" lang="es">Lo que no se ve no gasta</span><span data-l="en" lang="en">What isn't seen costs nothing</span></a><a href="concepts.html#textures"><span data-l="ca" lang="ca">Imatges com a dades</span><span data-l="es" lang="es">Imágenes como datos</span><span data-l="en" lang="en">Images as data</span></a><a href="concepts.html#distancia"><span data-l="ca" lang="ca">Dibuixar amb distàncies</span><span data-l="es" lang="es">Dibujar con distancias</span><span data-l="en" lang="en">Drawing with distances</span></a><a href="concepts.html#memoria"><span data-l="ca" lang="ca">Recordar o no</span><span data-l="es" lang="es">Recordar o no</span><span data-l="en" lang="en">To remember or not</span></a></div>
+</div></section>
+<section id="inside"><div class="sec-head"><h2><span data-l="ca" lang="ca">Per dins</span><span data-l="es" lang="es">Por dentro</span><span data-l="en" lang="en">Inside</span></h2></div><div class="netbar" id="netbar"></div><div class="inside"><div class="net" id="net"></div><aside class="info" id="netinfo" aria-live="polite"></aside></div>
+<div style="margin-top:24px"><p class="esn"><span data-l="ca" lang="ca">Aquesta part és en castellà.</span><span data-l="es" lang="es"></span><span data-l="en" lang="en">This part is in Spanish.</span></p>
+<details class="fold "><summary>El recorrido de la señal <small>esquema en texto</small></summary><div class="in md"><pre class="code">in1 → an_res (Analysis Width) → an_blur ─┬──────────────────────────────→ an_mask (GLSL, mono8) → null_mask → out3
+                                         ├→ an_local (media local) → loc_sw ┤
+                                         └→ an_bg_fb ⇄ an_bg (fondo, 16f) → bg_sw ┘
+null_mask → tracker (Script CHOP: cv2 + seguimiento numpy) → null_blobs → out4 · info (count, slots) → out5
+null_blobs → blobs_tex (CHOP to TOP RGBA 32f: 3 filas × Max Blobs)
+pairs (Script CHOP: conexiones) → pairs_tex · trails_tex (Script TOP: estelas 32 × Max Blobs)
+pills_spec → pills_chop → pills_tex · labels_spec → labels_txt (Text TOP) → labels_sw
+gfx_render (Render TOP, fondo transparente): trails_geo · lines_geo · shapes_geo · pills_geo (GLSL MATs en px)
+in1 + gfx_render + labels_sw + null_mask → draw (GLSL Multi, 2 buffers) → null_fx → cross1 → switch1 → out1
+                                                                  └→ gfx (Render Select, buffer 1) → out2
+beat_rate → beat_speed / beat_lib (libclock) → beat_src → null_beats
+in2 → audio_select → audio_mono → audio_lowpass / audio_band → audio_rms → audio_gain → null_audio
+audio_level (util.gated) → audio_lag → null_level · → hit_sub → hit_logic → null_hit → exec_hit → hit
+util (tempo, audio, etiquetas) · libclock · exec_track (Frame Start) · param_exec (Reset, Resync)</pre>
+<p>Salidas: <b>out1</b> imagen con el visor · <b>out2</b> solo gráficos (premultiplicado) · <b>out3</b> máscara (Analysis Width) · <b>out4</b> CHOP <code>blobs</code> · <b>out5</b> CHOP <code>info</code> (<code>count</code>, <code>slots</code>).</p>
+<h3>CHOP <code>blobs</code> (una muestra por hueco, Max Blobs huecos)</h3>
+<div class="table-wrap"><table><thead><tr><th>Canal</th><th>Significado</th></tr></thead><tbody><tr><td>u, v</td><td>Centro 0..1 (origen abajo-izquierda)</td></tr><tr><td>w, h</td><td>Ancho y alto (fracción del cuadro)</td></tr><tr><td>id</td><td>Id estable (−1 = hueco libre o sin confirmar)</td></tr><tr><td>active</td><td>1 = visto este frame y confirmado</td></tr><tr><td>life</td><td>1 visible → 0 al perderse (en Lost Time)</td></tr><tr><td>area</td><td>Fracción del cuadro</td></tr><tr><td>vu, vv</td><td>Velocidad (por segundo)</td></tr><tr><td>age, lost</td><td>Segundos de vida / sin verse</td></tr></tbody></table></div>
+<p>Un blob conserva su hueco mientras vive (útil para mapear &quot;el blob del hueco 3&quot; a algo).</p></div></details>
+<details class="fold "><summary>Operador a operador <small>configuración clave</small></summary><div class="in md"><div class="table-wrap"><table><thead><tr><th>Operador</th><th>Configuración clave</th></tr></thead><tbody><tr><td><code>an_res</code></td><td>Resolution TOP custom: Analysis Width × (alto por aspecto), mipmap</td></tr><tr><td><code>an_local</code> / <code>loc_sw</code></td><td>Blur de Block Size; Switch a <code>none_1px</code> salvo Brightness + Adaptive</td></tr><tr><td><code>an_bg_fb</code> / <code>an_bg</code> / <code>bg_sw</code></td><td>Feedback 16f; k = 1 − e^(−dt / Background Adapt); solo cocina en Motion</td></tr><tr><td><code>an_mask</code></td><td>GLSL mono8: umbral / media local / diferencia con el fondo / tono + saturación + brillo; × alpha de la entrada</td></tr><tr><td><code>tracker</code></td><td>Script CHOP, callbacks <code>tracker_cb</code>; estado en <code>comp.storage[&#x27;bt_state&#x27;]</code></td></tr><tr><td><code>exec_track</code></td><td>Frame Start: tracker → <code>lg_beats</code> → pairs (Connect) → trails_tex (Trails) → etiquetas (Labels)</td></tr><tr><td><code>blobs_tex</code> / <code>pairs_tex</code> / <code>pills_tex</code></td><td>CHOP to TOP RGBA 32f, <code>rowscropped</code> (4 canales por texel)</td></tr><tr><td><code>shapes_mat</code> / <code>lines_mat</code> / <code>trails_mat</code> / <code>pills_mat</code></td><td>GLSL MAT; <code>gl_Position</code> directo en clip desde px; blending one / 1 − sa, sin profundidad</td></tr><tr><td><code>*_geo</code></td><td>Instancing manual: huecos usados (<code>info.slots</code>), nº de pares, nº de etiquetas; <code>drawpriority</code> estelas 2 · líneas 1 · formas 0 · pastillas −1</td></tr><tr><td><code>gfx_render</code></td><td>Render TOP a la resolución de <code>in1</code>, <code>bgcolora</code> 0, <code>cam1</code> sin uso real</td></tr><tr><td><code>labels_txt</code></td><td>Text TOP con Spec DAT <code>labels_spec</code>; fuente escrita por <code>util.sync_font</code>; se recrea en cada build</td></tr><tr><td><code>draw</code></td><td>GLSL Multi, 2 color buffers: máscara → render → etiquetas sobre la imagen; buffer 1 = solo gráficos</td></tr></tbody></table></div></div></details>
+</div>
+</section>
+<section id="workshop"><div class="sec-head"><h2><span data-l="ca" lang="ca">Taller</span><span data-l="es" lang="es">Taller</span><span data-l="en" lang="en">Workshop</span></h2></div><div class="stackv">
+<h3><span data-l="ca" lang="ca">El codi</span><span data-l="es" lang="es">El código</span><span data-l="en" lang="en">The code</span></h3><div><details class="fold src" id="src-util"><summary><code>util</code> <small>python · 207 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python"># util: etiquetas (Labels) → labels_spec (x, y en px con origen abajo-izquierda, text) para labels_txt.
+# En el Spec DAT cada texto empieza en (x, y) (esquina inferior izquierda; la alineación del Text TOP no
+# cuenta): se centra aquí con su tamaño (evalTextSize, en caché por texto, fuente y tamaño).
+import math
+import numpy as np
+
+_SIZE = {}
+
+
+# ---- tempo ----
+def tempo(comp):
+	p = comp.par
+	mode = p.Sync.eval()
+	if mode == &#x27;manual&#x27;:
+		return max(p.Bpm.eval(), 1.0)
+	if mode == &#x27;free&#x27;:
+		return 60.0
+	try:
+		return float(op(&#x27;/local/time&#x27;).par.tempo.eval())
+	except Exception:
+		return 120.0
+
+
+def rate(comp):
+	return tempo(comp) / 60.0
+
+
+def beats(comp):
+	n = comp.op(&#x27;null_beats&#x27;)
+	return float(n[0].eval()) if n is not None and n.numChans else 0.0
+
+
+def resync(comp):
+	lc = comp.op(&#x27;libclock&#x27;)
+	if comp.par.Sync.eval() == &#x27;timeline&#x27; and lc is not None:
+		lc.module.resync()
+	else:
+		comp.op(&#x27;beat_speed&#x27;).par.resetpulse.pulse()
+
+
+def env(ph, decay, attack=0.0):
+	# golpe: sube en `attack` beats y baja a 0 en `decay` beats (cuadrático)
+	if ph &lt; 0.0:
+		return 0.0
+	a = min(ph / attack, 1.0) if attack &gt; 0.0 else 1.0
+	d = max(0.0, 1.0 - max(ph - attack, 0.0) / max(decay, 1e-3))
+	return a * d * d
+
+
+def turn(comp, every, onhit):
+	&quot;&quot;&quot;Turno para Rewire / Change Text: cambia cada `every` beats y con cada golpe (si `onhit`).&quot;&quot;&quot;
+	p = comp.par
+	t = 0
+	ev = p[every].eval()
+	if ev != &#x27;off&#x27;:
+		t += int(beats(comp) // float(ev))
+	if p[onhit].eval():
+		t += hits(comp) * 7919
+	return t
+
+
+def pulse(comp):
+	&quot;&quot;&quot;Escala de las formas: Shape Scale (o su Modulate) × (1 + Pulse Size × golpe, a tempo o de audio).&quot;&quot;&quot;
+	p = comp.par
+	e = 0.0
+	if p.Pulseevery.eval() != &#x27;off&#x27;:
+		ev = float(p.Pulseevery.eval())
+		e = env((beats(comp) / ev) % 1.0 * ev, p.Pulsedecay.eval() * ev)
+	if p.Pulseonhit.eval() and p.Audio.eval() and hits(comp) &gt; 0:
+		e = max(e, env(since_hit(comp), p.Pulsedecay.eval()))
+	return val(comp, &#x27;Shapescale&#x27;) * (1.0 + p.Pulsesize.eval() * e)
+
+
+# ---- audio y Modulate: audiomod ----
+def am(comp):
+	return comp.op(&#x27;audiomod&#x27;).module
+
+
+def val(comp, name):
+	&quot;&quot;&quot;El par tal cual, o su Modulate (lo resuelve audiomod).&quot;&quot;&quot;
+	return am(comp).val(comp, name)
+
+
+def hits(comp):
+	return am(comp).hit_count(comp) if comp.par.Audio.eval() else 0
+
+
+def since_hit(comp):
+	# beats (al tempo actual) desde el último golpe de audio
+	return am(comp).hit_age(comp) * rate(comp)
+
+
+def alpha(comp):
+	&quot;&quot;&quot;Graphics Opacity (o su Modulate): formas, líneas y estelas.&quot;&quot;&quot;
+	return val(comp, &#x27;Opacity&#x27;)
+
+
+# ---- etiquetas ----
+
+
+def sync_font(comp):
+	&quot;&quot;&quot;Fuente de labels_txt desde el panel, como valor fijo: por expresión el Text TOP no abría algunas
+	familias (&#x27;OT Bulb Monoline 900&#x27; → Verdana). Style se valida contra las variantes de la familia.&quot;&quot;&quot;
+	p = comp.par
+	t = comp.op(&#x27;labels_txt&#x27;)
+	ff = p.Fontfile.eval()
+	if t.par.fontfile.eval() != ff:
+		t.par.fontfile = ff
+	fam = p.Font.eval()
+	if t.par.font.eval() != fam:
+		t.par.font = fam
+	sty = p.Typeface.eval()
+	names = list(dict.fromkeys(t.par.typeface.menuNames))
+	if names and not ff and sty not in names:
+		sty = next((n for n in names if n.lower() in (&#x27;regular&#x27;, &#x27;book&#x27;, &#x27;roman&#x27;, &#x27;normal&#x27;)), names[0])
+		p.Typeface.val = sty
+	if t.par.typeface.eval() != sty:
+		t.par.typeface = sty
+
+
+def text_size(comp, txt):
+	t = comp.op(&#x27;labels_txt&#x27;)
+	key = (txt, t.par.font.eval(), t.par.typeface.eval(), t.par.fontfile.eval(), t.par.fontsizex.eval())
+	if key not in _SIZE:
+		if len(_SIZE) &gt; 2000:
+			_SIZE.clear()
+		_SIZE[key] = t.evalTextSize(txt)
+	return _SIZE[key]
+
+
+def phrases(comp):
+	&quot;&quot;&quot;Frases de Text DAT (una por fila, 1.ª columna) o del par Text (separadas por |).&quot;&quot;&quot;
+	p = comp.par
+	d = p.Textdat.eval()
+	if d is not None:
+		ts = [d[r, 0].val for r in range(d.numRows)] if d.numCols else []
+	else:
+		ts = p.Text.eval().split(&#x27;|&#x27;)
+	ts = [t.strip() for t in ts if t.strip()]
+	if p.Uppercase.eval():
+		ts = [t.upper() for t in ts]
+	return ts or [&#x27;&#x27;]
+
+
+def write_labels(comp):
+	p = comp.par
+	t = comp.op(&#x27;labels_spec&#x27;)
+	mode = p.Labels.eval()
+	st = comp.fetch(&#x27;bt_state&#x27;, None, search=False)
+	rows, pills = [], []
+	if mode != &#x27;off&#x27; and isinstance(st, dict) and &#x27;conf&#x27; in st:
+		sync_font(comp)
+		W, H = comp.op(&#x27;in1&#x27;).width, comp.op(&#x27;in1&#x27;).height
+		sx, sy = val(comp, &#x27;Labelshiftx&#x27;), val(comp, &#x27;Labelshifty&#x27;)
+		bx, by = (val(comp, &#x27;Labelpadx&#x27;), val(comp, &#x27;Labelpady&#x27;)) if p.Labelbg.eval() else (0.0, 0.0)
+		vis = np.nonzero(st[&#x27;conf&#x27;] &amp; (st[&#x27;life&#x27;] &gt; 0.0))[0]
+		ph = phrases(comp) if mode in (&#x27;text&#x27;, &#x27;idtext&#x27;) else None
+		pos, off, pad = p.Labelpos.eval(), val(comp, &#x27;Labeloffset&#x27;), val(comp, &#x27;Padding&#x27;)
+		fixed, fs, sq = p.Sizemode.eval() == &#x27;fixed&#x27;, val(comp, &#x27;Fixedsize&#x27;) * 0.5, p.Square.eval()
+		tt = turn(comp, &#x27;Textevery&#x27;, &#x27;Textonhit&#x27;)               # Change Text: frase siguiente
+		sc = pulse(comp)
+		for i in vis[np.argsort(st[&#x27;id&#x27;][vis])]:
+			bid = int(st[&#x27;id&#x27;][i])
+			cx, cy = st[&#x27;u&#x27;][i] * W, st[&#x27;v&#x27;][i] * H
+			hx, hy = (fs, fs) if fixed else (st[&#x27;w&#x27;][i] * W * 0.5, st[&#x27;h&#x27;][i] * H * 0.5)
+			if sq:
+				hx = hy = max(hx, hy)
+			hx, hy = (hx + pad) * sc, (hy + pad) * sc
+			if mode == &#x27;id&#x27;:
+				txt = &#x27;%03d&#x27; % bid
+			elif mode == &#x27;coords&#x27;:
+				txt = &#x27;%.3f  %.3f&#x27; % (st[&#x27;u&#x27;][i], st[&#x27;v&#x27;][i])
+			elif mode == &#x27;area&#x27;:
+				txt = &#x27;%.2f%%&#x27; % (st[&#x27;area&#x27;][i] * 100.0)
+			elif mode == &#x27;text&#x27;:
+				txt = ph[(bid + tt) % len(ph)]
+			else:
+				txt = &#x27;%03d  %s&#x27; % (bid, ph[(bid + tt) % len(ph)])
+			tw, th = text_size(comp, txt)
+			# (x, y) del Spec DAT = línea base; caja visual del texto = [y − 0,2·th, y + 0,8·th] (deja
+			# sitio a los descendentes; medido con Arial: mayúsculas de y a y + 0,75·th)
+			if pos == &#x27;above&#x27;:                                     # con pastilla, el hueco cuenta desde ella
+				x, y = cx - tw * 0.5, cy + hy + off + by + 0.2 * th
+			elif pos == &#x27;below&#x27;:
+				x, y = cx - tw * 0.5, cy - hy - off - by - 0.8 * th
+			elif pos == &#x27;right&#x27;:
+				x, y = cx + hx + off + bx, cy - 0.3 * th
+			else:
+				x, y = cx - tw * 0.5, cy - 0.3 * th
+			x, y = x + sx, y + sy
+			rows.append([&#x27;%.1f&#x27; % x, &#x27;%.1f&#x27; % y, txt])
+			pills.append([&#x27;%.1f&#x27; % (x - bx), &#x27;%.1f&#x27; % (y - 0.2 * th - by), &#x27;%.1f&#x27; % (tw + 2 * bx), &#x27;%.1f&#x27; % (th + 2 * by)])
+	n = len(rows) + 1
+	if t.numRows != n or t.numCols != 3:
+		t.setSize(n, 3)
+		t.replaceRow(0, [&#x27;x&#x27;, &#x27;y&#x27;, &#x27;text&#x27;])
+	for r, row in enumerate(rows):                 # fila entera de una vez (celda a celda es mucho más lento)
+		t.replaceRow(r + 1, row)
+	# pastillas: x, y, w, h (px, origen abajo-izquierda); siempre una fila como mínimo (w = 0: no se dibuja)
+	pt = comp.op(&#x27;pills_spec&#x27;)
+	pills = pills or [[&#x27;0&#x27;, &#x27;0&#x27;, &#x27;0&#x27;, &#x27;0&#x27;]]
+	if pt.numRows != len(pills) + 1 or pt.numCols != 4:
+		pt.setSize(len(pills) + 1, 4)
+		pt.replaceRow(0, [&#x27;x&#x27;, &#x27;y&#x27;, &#x27;w&#x27;, &#x27;h&#x27;])
+	for r, row in enumerate(pills):
+		pt.replaceRow(r + 1, row)
+</pre></details><details class="fold src" id="src-pairs_cb"><summary><code>pairs_cb</code> <small>python · 71 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python"># pairs: conexiones entre blobs visibles (Lines). Una muestra por par: a, b (huecos), fade
+# (1 − d / Max Distance), spare. Sin pares, una muestra con a = −1 (la textura nunca queda vacía).
+import numpy as np
+
+MAXP = 512
+
+
+def onCook(scriptOp):
+	comp = scriptOp.parent()
+	p = comp.par
+	st = comp.fetch(&#x27;bt_state&#x27;, None, search=False)
+	A, B, Fd = [], [], []
+	mode = p.Connect.eval()
+	if isinstance(st, dict) and &#x27;conf&#x27; in st and mode != &#x27;off&#x27;:
+		vis = np.nonzero(st[&#x27;conf&#x27;] &amp; (st[&#x27;life&#x27;] &gt; 0.0))[0]
+		vis = vis[np.argsort(st[&#x27;id&#x27;][vis])]                          # en orden de id
+		rew = p.Rewireevery.eval() != &#x27;off&#x27; or p.Rewireonhit.eval()
+		rng = np.random.default_rng(comp.op(&#x27;util&#x27;).module.turn(comp, &#x27;Rewireevery&#x27;, &#x27;Rewireonhit&#x27;) % (2 ** 31)) if rew else None
+		if rng is not None and mode == &#x27;chain&#x27;:
+			vis = vis[rng.permutation(len(vis))]                       # Rewire: la cadena en otro orden
+		if len(vis) &gt; 1:
+			x = st[&#x27;u&#x27;][vis] * st.get(&#x27;aspect&#x27;, 1.0)
+			y = st[&#x27;v&#x27;][vis]
+			d = np.sqrt((x[:, None] - x[None, :]) ** 2 + (y[:, None] - y[None, :]) ** 2)
+			maxd = max(p.Connectdist.eval(), 1e-3)
+			pr = []
+			if mode == &#x27;chain&#x27;:
+				pr = [(i, i + 1) for i in range(len(vis) - 1)]
+			elif mode == &#x27;nearest&#x27;:
+				k = int(p.Neighbors.eval())
+				seen = set()
+				order = np.argsort(d, axis=1)
+				if rng is not None:                                          # Rewire: vecinos al azar dentro de Max Distance
+					order = np.argsort(np.where(d &lt;= maxd, rng.random(d.shape), 2.0 + d), axis=1)
+				for i in range(len(vis)):
+					c = 0
+					for j in order[i]:
+						if j == i:
+							continue
+						if d[i, j] &gt; maxd or c &gt;= k:
+							break
+						c += 1
+						key = (min(i, j), max(i, j))
+						if key not in seen:
+							seen.add(key)
+							pr.append(key)
+			else:
+				iu, ju = np.triu_indices(len(vis), 1)
+				ok = d[iu, ju] &lt; maxd
+				iu, ju = iu[ok], ju[ok]
+				o = np.argsort(d[iu, ju])[:MAXP]
+				pr = list(zip(iu[o], ju[o]))
+			for i, j in pr[:MAXP]:
+				A.append(vis[i])
+				B.append(vis[j])
+				Fd.append(max(0.0, 1.0 - d[i, j] / maxd))
+	if not A:
+		A, B, Fd = [-1], [-1], [0.0]
+	scriptOp.clear()
+	scriptOp.numSamples = len(A)
+	for name, v in ((&#x27;a&#x27;, A), (&#x27;b&#x27;, B), (&#x27;fade&#x27;, Fd), (&#x27;spare&#x27;, [0.0] * len(A))):
+		scriptOp.appendChan(name).copyNumpyArray(np.asarray(v, np.float32))
+
+
+def onSetupParameters(scriptOp):
+	return
+
+
+def onPulse(par):
+	return
+</pre></details><details class="fold src" id="src-bg_shader"><summary><code>bg_shader</code> <small>glsl · 9 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="glsl">// an_bg: fondo para Motion = mezcla del anterior hacia el actual (k por frame)
+out vec4 fragColor;
+uniform vec4 uBg;      // x = k (0..1; 1 = el actual)
+void main() {
+	vec4 cur = texture(sTD2DInputs[0], vUV.st);
+	vec4 prev = texture(sTD2DInputs[1], vUV.st);
+	fragColor = mix(prev, cur, clamp(uBg.x, 0.0, 1.0));
+}
+</pre></details><details class="fold src" id="src-trails_cb"><summary><code>trails_cb</code> <small>python · 26 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python"># trails_tex: estela de cada hueco (fila = hueco, columna = punto, 0 = el actual):
+# u, v, nº de puntos válidos, life (0 = no se dibuja).
+import numpy as np
+
+K = 32             # igual que en tracker_cb
+
+
+def onCook(scriptOp):
+	comp = scriptOp.parent()
+	n = int(comp.par.Maxblobs.eval())
+	a = np.zeros((n, K, 4), np.float32)
+	st = comp.fetch(&#x27;bt_state&#x27;, None, search=False)
+	if isinstance(st, dict) and &#x27;conf&#x27; in st and st[&#x27;hist&#x27;].shape[0] == n:
+		a[:, :, 0:2] = st[&#x27;hist&#x27;]
+		a[:, :, 2] = st[&#x27;hcnt&#x27;][:, None]
+		a[:, :, 3] = np.where(st[&#x27;conf&#x27;], st[&#x27;life&#x27;], 0.0)[:, None]
+	scriptOp.copyNumpyArray(a)
+
+
+def onSetupParameters(scriptOp):
+	return
+
+
+def onPulse(par):
+	return
+</pre></details><details class="fold src" id="src-exec_track"><summary><code>exec_track</code> <small>python · 14 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python">def onFrameStart(frame):
+	c = parent()
+	if c.par.Bypass.eval() or op(&#x27;in1&#x27;).width &lt;= 1:
+		return
+	op(&#x27;tracker&#x27;).cook(force=True)
+	c.store(&#x27;lg_beats&#x27;, op(&#x27;util&#x27;).module.beats(c))          # textbankCTRL (Auto) lee este reloj
+	if c.par.Connect.eval() != &#x27;off&#x27;:
+		op(&#x27;pairs&#x27;).cook(force=True)
+	if c.par.Trails.eval():
+		op(&#x27;trails_tex&#x27;).cook(force=True)
+	if c.par.Labels.eval() != &#x27;off&#x27; or op(&#x27;labels_spec&#x27;).numRows &gt; 1:
+		op(&#x27;util&#x27;).module.write_labels(c)
+	return
+</pre></details><details class="fold src" id="src-param_exec"><summary><code>param_exec</code> <small>python · 26 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python">def onValueChange(par, prev):
+	return
+
+def onValuesChanged(changes):
+	return
+
+def onPulse(par):
+	if par.name == &#x27;Reset&#x27;:
+		parent().unstore(&#x27;bt_state&#x27;)
+		op(&#x27;an_bg_fb&#x27;).par.resetpulse.pulse()
+	elif par.name == &#x27;Resync&#x27;:
+		op(&#x27;util&#x27;).module.resync(parent())
+	return
+
+def onExpressionChange(par, val, prev):
+	return
+
+def onExportChange(par, val, prev):
+	return
+
+def onEnableChange(par, val, prev):
+	return
+
+def onModeChange(par, val, prev):
+	return
+</pre></details><details class="fold src" id="src-tracker_cb"><summary><code>tracker_cb</code> <small>python · 178 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python"># tracker: blobs de la máscara (cv2) + seguimiento (numpy). Estado en comp.storage[&#x27;bt_state&#x27;].
+# Canales (una muestra por hueco, Max Blobs huecos): u, v (centro 0..1, origen abajo-izquierda),
+# w, h (fracción del cuadro), id (−1 = libre), active (visto y confirmado), life (1 visible → 0 al
+# perderse), area (fracción), vu, vv (por segundo), age (s), lost (s sin verse). De 4 en 4 = una fila
+# RGBA de blobs_tex (CHOP to TOP descarta un grupo incompleto: siempre múltiplo de 4).
+import math
+import numpy as np
+import cv2
+
+CH = (&#x27;u&#x27;, &#x27;v&#x27;, &#x27;w&#x27;, &#x27;h&#x27;, &#x27;id&#x27;, &#x27;active&#x27;, &#x27;life&#x27;, &#x27;area&#x27;, &#x27;vu&#x27;, &#x27;vv&#x27;, &#x27;age&#x27;, &#x27;lost&#x27;)
+F = (&#x27;u&#x27;, &#x27;v&#x27;, &#x27;w&#x27;, &#x27;h&#x27;, &#x27;area&#x27;, &#x27;vu&#x27;, &#x27;vv&#x27;, &#x27;age&#x27;, &#x27;lost&#x27;)
+K = 32             # puntos de la estela (igual que trails_tex)
+
+
+def new_state(n):
+	st = {k: np.zeros(n, np.float64) for k in F}
+	st[&#x27;id&#x27;] = np.full(n, -1, np.int64)
+	st[&#x27;n&#x27;] = n
+	st[&#x27;next&#x27;] = 1
+	st[&#x27;t&#x27;] = None
+	st[&#x27;hist&#x27;] = np.zeros((n, K, 2))                                # estela: K posiciones por hueco (0 = la actual)
+	st[&#x27;hcnt&#x27;] = np.zeros(n)
+	st[&#x27;ht&#x27;] = np.zeros(n)
+	return st
+
+
+def detect(comp, maxn):
+	&quot;&quot;&quot;Blobs de null_mask: arrays (u, v, w, h, area), los más grandes primero, como mucho maxn.&quot;&quot;&quot;
+	p = comp.par
+	a = comp.op(&#x27;null_mask&#x27;).numpyArray(delayed=True)          # la del frame anterior: sin esperar a la GPU
+	if a is None or a.size == 0:
+		return None
+	m = (a[:, :, 0] &gt; 0.5).astype(np.uint8)                     # fila 0 = abajo (como v)
+	k = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (3, 3))
+	if p.Erode.eval() &gt; 0:
+		m = cv2.erode(m, k, iterations=int(p.Erode.eval()))
+	if p.Dilate.eval() &gt; 0:
+		m = cv2.dilate(m, k, iterations=int(p.Dilate.eval()))
+	H, W = m.shape
+	n, _, stats, cent = cv2.connectedComponentsWithStats(m, connectivity=8)
+	if n &lt;= 1:
+		return np.zeros((5, 0))
+	s = stats[1:].astype(np.float64)
+	area = s[:, 4] / float(W * H)
+	keep = (area &gt;= p.Minarea.eval() / 100.0) &amp; (area &lt;= p.Maxarea.eval() / 100.0)
+	s, c, area = s[keep], cent[1:][keep], area[keep]
+	order = np.argsort(-area)[:maxn]
+	s, c, area = s[order], c[order], area[order]
+	return np.stack([(c[:, 0] + 0.5) / W, (c[:, 1] + 0.5) / H, s[:, 2] / W, s[:, 3] / H, area])
+
+
+def match(st, alive, det, aspect, maxd, sw):
+	&quot;&quot;&quot;Greedy por coste: pares (hueco vivo, detección) de menor a mayor coste, cada uno una vez.&quot;&quot;&quot;
+	if not len(alive) or not det.shape[1]:
+		return []
+	du = (st[&#x27;pu&#x27;][alive][:, None] - det[0][None, :]) * aspect
+	dv = st[&#x27;pv&#x27;][alive][:, None] - det[1][None, :]
+	d = np.sqrt(du * du + dv * dv)                               # en altos del cuadro
+	a0, a1 = st[&#x27;area&#x27;][alive][:, None], det[4][None, :]
+	size = 1.0 - np.minimum(a0, a1) / np.maximum(np.maximum(a0, a1), 1e-9)
+	cost = d / maxd + sw * size
+	ci, cj = np.nonzero(d &lt; maxd)                                # solo candidatos (el bucle en Python es lo caro)
+	pairs = []
+	ui, uj = set(), set()
+	for o in np.argsort(cost[ci, cj]):
+		i, j = int(ci[o]), int(cj[o])
+		if i in ui or j in uj:
+			continue
+		ui.add(i)
+		uj.add(j)
+		pairs.append((int(alive[i]), j))
+	return pairs
+
+
+def onCook(scriptOp):
+	comp = scriptOp.parent()
+	p = comp.par
+	n = int(p.Maxblobs.eval())
+	st = comp.fetch(&#x27;bt_state&#x27;, None, search=False)
+	if not isinstance(st, dict) or st.get(&#x27;n&#x27;) != n or &#x27;hist&#x27; not in st:     # o un estado de una versión anterior
+		st = new_state(n)
+	now = absTime.seconds
+	dt = 1.0 / 60.0 if st[&#x27;t&#x27;] is None else min(max(now - st[&#x27;t&#x27;], 1.0 / 240.0), 0.25)
+	st[&#x27;t&#x27;] = now
+	det = detect(comp, n)
+	src = comp.op(&#x27;null_mask&#x27;)
+	aspect = src.width / max(src.height, 1)
+
+	alive = np.nonzero(st[&#x27;id&#x27;] &gt;= 0)[0]
+	pred = 1.0 if p.Predict.eval() else 0.0
+	st[&#x27;pu&#x27;] = st[&#x27;u&#x27;] + st[&#x27;vu&#x27;] * dt * pred
+	st[&#x27;pv&#x27;] = st[&#x27;v&#x27;] + st[&#x27;vv&#x27;] * dt * pred
+	pairs = match(st, alive, det, aspect, max(p.Maxdistance.eval(), 1e-3), p.Sizeweight.eval()) if det is not None else []
+
+	sm = p.Smooth.eval()
+	k = 1.0 if sm &lt;= 0 else 1.0 - math.exp(-dt / sm)
+	kv = 1.0 - math.exp(-dt / max(sm, 0.05))                     # velocidad: siempre algo suavizada
+	seen = set()
+	for i, j in pairs:
+		u0, v0 = st[&#x27;u&#x27;][i], st[&#x27;v&#x27;][i]
+		for f, row in ((&#x27;u&#x27;, 0), (&#x27;v&#x27;, 1), (&#x27;w&#x27;, 2), (&#x27;h&#x27;, 3), (&#x27;area&#x27;, 4)):
+			st[f][i] += (det[row][j] - st[f][i]) * k
+		st[&#x27;vu&#x27;][i] += ((st[&#x27;u&#x27;][i] - u0) / dt - st[&#x27;vu&#x27;][i]) * kv
+		st[&#x27;vv&#x27;][i] += ((st[&#x27;v&#x27;][i] - v0) / dt - st[&#x27;vv&#x27;][i]) * kv
+		st[&#x27;age&#x27;][i] += dt
+		st[&#x27;lost&#x27;][i] = 0.0
+		seen.add(i)
+	# perdidos: siguen con su velocidad (amortiguada) y se liberan tras Lost Time
+	lt = max(p.Losttime.eval(), 0.0)
+	for i in alive:
+		if i in seen:
+			continue
+		st[&#x27;lost&#x27;][i] += dt
+		st[&#x27;age&#x27;][i] += dt
+		st[&#x27;u&#x27;][i] += st[&#x27;vu&#x27;][i] * dt * pred
+		st[&#x27;v&#x27;][i] += st[&#x27;vv&#x27;][i] * dt * pred
+		st[&#x27;vu&#x27;][i] *= 0.9
+		st[&#x27;vv&#x27;][i] *= 0.9
+		if st[&#x27;lost&#x27;][i] &gt; lt or st[&#x27;age&#x27;][i] - st[&#x27;lost&#x27;][i] &lt; p.Confirm.eval():
+			st[&#x27;id&#x27;][i] = -1                                         # sin confirmar: fuera al momento
+	# nuevos: al primer hueco libre (los más grandes primero)
+	if det is not None:
+		used = {j for _, j in pairs}
+		free = list(np.nonzero(st[&#x27;id&#x27;] &lt; 0)[0])
+		for j in range(det.shape[1]):
+			if j in used or not free:
+				continue
+			i = free.pop(0)
+			st[&#x27;id&#x27;][i] = st[&#x27;next&#x27;]
+			st[&#x27;next&#x27;] = st[&#x27;next&#x27;] + 1 if st[&#x27;next&#x27;] &lt; 99999 else 1
+			for f, row in ((&#x27;u&#x27;, 0), (&#x27;v&#x27;, 1), (&#x27;w&#x27;, 2), (&#x27;h&#x27;, 3), (&#x27;area&#x27;, 4)):
+				st[f][i] = det[row][j]
+			for f in (&#x27;vu&#x27;, &#x27;vv&#x27;, &#x27;age&#x27;, &#x27;lost&#x27;):
+				st[f][i] = 0.0
+
+	# estela: un punto nuevo cada Trail Length / (K − 1) s; el 0 sigue siempre al blob
+	on = st[&#x27;id&#x27;] &gt;= 0
+	born = on &amp; (st[&#x27;age&#x27;] &lt;= 0.0)
+	due = on &amp; ~born &amp; (now - st[&#x27;ht&#x27;] &gt;= max(p.Traillength.eval(), 0.01) / (K - 1))
+	st[&#x27;hist&#x27;][due, 1:] = st[&#x27;hist&#x27;][due, :-1]
+	st[&#x27;hcnt&#x27;][due] = np.minimum(st[&#x27;hcnt&#x27;][due] + 1, K)
+	st[&#x27;ht&#x27;][due] = now
+	st[&#x27;hist&#x27;][born] = np.stack([st[&#x27;u&#x27;][born], st[&#x27;v&#x27;][born]], -1)[:, None, :]
+	st[&#x27;hcnt&#x27;][born] = 1
+	st[&#x27;ht&#x27;][born] = now
+	st[&#x27;hist&#x27;][on, 0, 0] = st[&#x27;u&#x27;][on]
+	st[&#x27;hist&#x27;][on, 0, 1] = st[&#x27;v&#x27;][on]
+	st[&#x27;hcnt&#x27;][~on] = 0
+
+	conf = on &amp; (st[&#x27;age&#x27;] &gt;= p.Confirm.eval())
+	active = conf &amp; (st[&#x27;lost&#x27;] &lt;= 0.0)
+	life = np.where(conf, 1.0 - st[&#x27;lost&#x27;] / max(lt, 1e-3), 0.0).clip(0.0, 1.0)
+	out = {&#x27;id&#x27;: np.where(conf, st[&#x27;id&#x27;], -1), &#x27;active&#x27;: active, &#x27;life&#x27;: life}
+	st[&#x27;conf&#x27;], st[&#x27;life&#x27;], st[&#x27;aspect&#x27;] = conf, life, aspect          # para pairs, trails_tex y etiquetas
+	comp.store(&#x27;bt_state&#x27;, st)
+	scriptOp.clear()
+	scriptOp.numSamples = n
+	for name in CH:
+		v = out[name] if name in out else np.where(conf, st[name], 0.0)
+		scriptOp.appendChan(name).copyNumpyArray(np.asarray(v, np.float32))
+	# info: nº de activos y huecos usados (último ocupado + 1: el shader no recorre más)
+	info = comp.op(&#x27;info&#x27;)
+	used = np.nonzero(out[&#x27;id&#x27;] &gt;= 0)[0]
+	vals = (int(active.sum()), int(used[-1]) + 1 if len(used) else 0)
+	if info is not None:
+		for k, v in enumerate(vals):
+			pv = info.par[&#x27;const%dvalue&#x27; % k]
+			if pv.eval() != v:
+				pv.val = v
+
+
+def onSetupParameters(scriptOp):
+	return
+
+
+def onPulse(par):
+	return
+</pre></details><details class="fold src" id="src-draw_shader"><summary><code>draw_shader</code> <small>glsl · 15 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="glsl">// draw: compone. Entradas: 0 = imagen, 1 = gfx_render (estelas, líneas, formas), 2 = etiquetas, 3 = máscara.
+// Buffer 0: gráficos sobre la imagen · buffer 1: solo gráficos (premultiplicado)
+layout(location = 0) out vec4 fragColor;
+layout(location = 1) out vec4 fragGfx;
+uniform vec4 uMask;    // rgb = color (Line Color), w = opacidad (0 = sin máscara)
+vec4 Over(vec4 top, vec4 bot) { return top + bot * (1.0 - top.a); }
+void main() {
+	vec4 g = vec4(uMask.rgb, 1.0) * texture(sTD2DInputs[3], vUV.st).r * uMask.w;
+	g = Over(texture(sTD2DInputs[1], vUV.st), g);
+	g = Over(texture(sTD2DInputs[2], vUV.st), g);
+	vec4 img = texture(sTD2DInputs[0], vUV.st);
+	fragColor = TDOutputSwizzle(Over(g, img));
+	fragGfx = TDOutputSwizzle(g);
+}
+</pre></details><details class="fold src" id="src-mask_shader"><summary><code>mask_shader</code> <small>glsl · 39 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="glsl">// an_mask: 1 donde hay blob. Entradas: 0 = imagen (Blur), 1 = media local, 2 = fondo (Motion)
+out vec4 fragColor;
+uniform vec4 uDet;     // x = modo (0 brillo, 1 movimiento, 2 color), y = Threshold, z = Invert, w = Adaptive
+uniform vec4 uDet2;    // x = Adaptive Offset, y = Motion Threshold
+uniform vec4 uKey;     // rgb = Key Color, w = Hue Range (grados)
+uniform vec4 uKey2;    // x = Min Saturation, y = Min Value
+vec3 Unpre(vec4 c) { return c.a &gt; 0.0 ? c.rgb / c.a : vec3(0.0); }
+float Lum(vec3 c) { return dot(c, vec3(0.299, 0.587, 0.114)); }
+vec3 Hsv(vec3 c) {
+	float mx = max(c.r, max(c.g, c.b)), mn = min(c.r, min(c.g, c.b)), d = mx - mn;
+	float h = 0.0;
+	if (d &gt; 1e-5)
+		h = mx == c.r ? mod((c.g - c.b) / d, 6.0) : mx == c.g ? (c.b - c.r) / d + 2.0 : (c.r - c.g) / d + 4.0;
+	return vec3(h * 60.0, mx &gt; 0.0 ? d / mx : 0.0, mx);
+}
+void main() {
+	vec4 c = texture(sTD2DInputs[0], vUV.st);
+	vec3 rgb = Unpre(c);
+	float l = Lum(rgb);
+	int mode = int(uDet.x + 0.5);
+	float m = 0.0;
+	if (mode == 0) {
+		float s = uDet.z &gt; 0.5 ? -1.0 : 1.0;                  // Invert: lo oscuro
+		if (uDet.w &gt; 0.5)
+			m = step(uDet2.x, s * (l - Lum(Unpre(texture(sTD2DInputs[1], vUV.st)))));
+		else
+			m = step(0.0, s * (l - uDet.y)) * step(1e-4, abs(l - uDet.y) + 1e-4);
+	} else if (mode == 1) {
+		vec3 d = abs(rgb - Unpre(texture(sTD2DInputs[2], vUV.st)));
+		m = step(uDet2.y, max(d.r, max(d.g, d.b)));
+	} else {
+		vec3 h = Hsv(rgb), k = Hsv(uKey.rgb);
+		float dh = abs(mod(h.x - k.x + 180.0, 360.0) - 180.0);
+		m = step(dh, uKey.w) * step(uKey2.x, h.y) * step(uKey2.y, h.z);
+	}
+	m *= step(0.5, c.a);                                       // lo transparente no cuenta
+	fragColor = vec4(m, m, m, 1.0);
+}
+</pre></details><details class="fold src" id="src-lines_mat_pixel"><summary><code>lines_mat_pixel</code> <small>glsl · 18 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="glsl">// lines_mat (pixel): borde suave de 1 px, fade por distancia, Dash con extremos suaves; premultiplicado
+uniform vec4 uLineCol;  // rgb = Line Color, a = Line Opacity
+uniform vec4 uDash;     // x = Dashed, y = Dash (px), z = Gap (px), w = desplazamiento (px)
+in vec3 vData;
+in float vHalf;
+out vec4 oFragColor;
+void main() {
+	TDCheckDiscard();
+	float a = clamp(vHalf - abs(vData.y), 0.0, 1.0) * vData.z * uLineCol.a;
+	if (uDash.x &gt; 0.5) {
+		float per = uDash.y + uDash.z;
+		float m = mod(vData.x - uDash.w, per);
+		a *= clamp(min(m, uDash.y - m) + 0.5, 0.0, 1.0);
+	}
+	if (a &lt; 0.002) discard;
+	oFragColor = TDOutputSwizzle(vec4(uLineCol.rgb * a, a));
+}
+</pre></details><details class="fold src" id="src-pills_mat_pixel"><summary><code>pills_mat_pixel</code> <small>glsl · 16 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="glsl">// pills_mat (pixel): rectángulo redondeado (Corner Radius, como mucho medio alto = pastilla); premultiplicado
+uniform vec4 uPill;    // rgb = Background Color, a = Background Opacity
+uniform vec4 uPill2;   // x = Corner Radius px
+in vec2 vLocal;
+flat in vec2 vHalf;
+out vec4 oFragColor;
+void main() {
+	TDCheckDiscard();
+	float r = min(uPill2.x, min(vHalf.x, vHalf.y));
+	vec2 q = abs(vLocal) - vHalf + r;
+	float d = length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - r;
+	float a = clamp(0.5 - d, 0.0, 1.0) * uPill.a;
+	if (a &lt; 0.002) discard;
+	oFragColor = TDOutputSwizzle(vec4(uPill.rgb * a, a));
+}
+</pre></details><details class="fold src" id="src-lines_mat_vertex"><summary><code>lines_mat_vertex</code> <small>glsl · 38 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="glsl">// lines_mat (vertex): una instancia = un par (a, b) de pairs_tex; tira Grid 2 × S de u = 0 a 1,
+// ensanchada en px perpendicular a la línea; gl_Position directo en clip
+uniform sampler2D sBlobs;
+uniform sampler2D sPairs;
+uniform vec4 uRes;
+uniform vec4 uLine;    // x = Line Width px, y = curva (0 recta, 1 arco), z = Curve Amount, w = Fade by Distance
+out vec3 vData;        // x = px a lo largo, y = px de través (con signo), z = alpha
+out float vHalf;
+vec2 gA, gB, gN;
+float gL;
+vec2 linePos(float u) {
+	vec2 m = mix(gA, gB, u);
+	if (uLine.y &gt; 0.5) m += gN * uLine.z * gL * 0.5 * sin(u * 3.14159265);
+	return m;
+}
+void main() {
+	vec4 pr = texelFetch(sPairs, ivec2(TDInstanceID(), 0), 0);   // a, b, fade
+	vData = vec3(0.0); vHalf = 0.0;
+	if (pr.x &lt; 0.0) { gl_Position = vec4(2.0, 2.0, 2.0, 1.0); return; }
+	int a = int(pr.x + 0.5), b = int(pr.y + 0.5);
+	gA = texelFetch(sBlobs, ivec2(a, 0), 0).xy * uRes.xy;
+	gB = texelFetch(sBlobs, ivec2(b, 0), 0).xy * uRes.xy;
+	float life = min(texelFetch(sBlobs, ivec2(a, 1), 0).z, texelFetch(sBlobs, ivec2(b, 1), 0).z);
+	vec2 ab = gB - gA;
+	gL = length(ab);
+	gN = gL &gt; 1e-4 ? vec2(-ab.y, ab.x) / gL : vec2(0.0, 1.0);
+	vec3 P0 = TDPos();
+	float u = clamp(P0.x + 0.5, 0.0, 1.0);
+	float side = P0.y &gt; 0.0 ? 1.0 : -1.0;
+	vec2 dir = linePos(min(u + 0.01, 1.0)) - linePos(max(u - 0.01, 0.0));
+	dir = dot(dir, dir) &gt; 1e-10 ? normalize(dir) : vec2(1.0, 0.0);
+	float hw = uLine.x * 0.5 + 1.0;                               // +1 px de borde suave
+	vec2 q = linePos(u) + vec2(-dir.y, dir.x) * side * hw;
+	gl_Position = vec4(q / uRes.xy * 2.0 - 1.0, 0.0, 1.0);
+	vData = vec3(u * gL, side * hw, mix(1.0, pr.z, uLine.w) * life);
+	vHalf = hw;
+}
+</pre></details><details class="fold src" id="src-pills_mat_vertex"><summary><code>pills_mat_vertex</code> <small>glsl · 14 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="glsl">// pills_mat (vertex): un rectángulo por etiqueta (pills_tex: x, y, w, h en px, origen abajo-izquierda)
+uniform sampler2D sPills;
+uniform vec4 uRes;
+out vec2 vLocal;       // px desde el centro
+flat out vec2 vHalf;
+void main() {
+	vec4 r = texelFetch(sPills, ivec2(TDInstanceID(), 0), 0);
+	vLocal = vec2(0.0); vHalf = vec2(0.0);
+	if (r.z &lt;= 0.0 || r.w &lt;= 0.0) { gl_Position = vec4(2.0, 2.0, 2.0, 1.0); return; }
+	vHalf = r.zw * 0.5;
+	vLocal = TDPos().xy * 2.0 * (vHalf + 1.0);
+	gl_Position = vec4((r.xy + vHalf + vLocal) / uRes.xy * 2.0 - 1.0, 0.0, 1.0);
+}
+</pre></details><details class="fold src" id="src-shapes_mat_pixel"><summary><code>shapes_mat_pixel</code> <small>glsl · 69 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="glsl">// shapes_mat (pixel): forma por SDF en px; trazo (Line Width) centrado en el borde; relleno de color,
+// lupa de la imagen (Zoom) o negativo; todo × life; premultiplicado
+uniform sampler2D sSrc;
+uniform vec4 uRes;
+uniform vec4 uShape;
+uniform vec4 uShape2;
+uniform vec4 uStroke;  // rgb, a = Line Opacity
+uniform vec4 uFill;    // rgb, a = Fill Opacity
+uniform vec4 uFillMode; // x = 0 none · 1 color · 2 zoom · 3 negative
+in vec2 vLocal;
+flat in vec2 vHalf;
+flat in vec2 vCenter;
+flat in float vLife;
+out vec4 oFragColor;
+float sdBox(vec2 p, vec2 b) { vec2 d = abs(p) - b; return length(max(d, 0.0)) + min(max(d.x, d.y), 0.0); }
+float sdTri(vec2 p, vec2 q) {      // isósceles con la punta en el origen (q.y &lt; 0: base por debajo)
+	p.x = abs(p.x);
+	vec2 a = p - q * clamp(dot(p, q) / dot(q, q), 0.0, 1.0);
+	vec2 b = p - q * vec2(clamp(p.x / q.x, 0.0, 1.0), 1.0);
+	float s = -sign(q.y);
+	vec2 d = min(vec2(dot(a, a), s * (p.x * q.y - p.y * q.x)), vec2(dot(b, b), s * (p.y - q.y)));
+	return -sqrt(d.x) * sign(d.y);
+}
+void main() {
+	TDCheckDiscard();
+	int k = int(uShape.x + 0.5);
+	vec2 p = vLocal, hs = vHalf;
+	float lw = uShape.y;
+	float d, sa, fa;
+	if (k == 4) {                       // crosshair: dos segmentos con hueco en el centro
+		float g = 0.3 * min(hs.x, hs.y);
+		float dx = max(max(g - abs(p.x), abs(p.x) - hs.x), 0.0);
+		float dy = max(max(g - abs(p.y), abs(p.y) - hs.y), 0.0);
+		d = min(length(vec2(dx, p.y)), length(vec2(dy, p.x)));
+		sa = clamp(max(lw, 1.0) * 0.5 + 0.5 - d, 0.0, 1.0);
+		fa = 0.0;
+	} else if (k == 5) {                // dot: punto lleno en el centro
+		d = length(p) - max(lw * 1.5, 3.0);
+		sa = clamp(0.5 - d, 0.0, 1.0);
+		fa = 0.0;
+	} else {
+		if (k == 2) d = (length(p / hs) - 1.0) * min(hs.x, hs.y);
+		else if (k == 3) d = sdTri(p - vec2(0.0, hs.y), vec2(hs.x, -2.0 * hs.y));
+		else d = sdBox(p, hs);
+		sa = lw &gt; 0.0 ? clamp(lw * 0.5 + 0.5 - abs(d), 0.0, 1.0) : 0.0;
+		if (k == 1) {                   // corners: solo cerca de las esquinas
+			float c = 1.0 - uShape2.z;
+			sa *= clamp(abs(p.x) - hs.x * c + 0.5, 0.0, 1.0) * clamp(abs(p.y) - hs.y * c + 0.5, 0.0, 1.0);
+		}
+		fa = clamp(0.5 - d, 0.0, 1.0);
+	}
+	vec4 f = vec4(0.0);
+	int fm = int(uFillMode.x + 0.5);
+	if (fm &gt; 0 &amp;&amp; fa &gt; 0.0) {
+		vec3 fc = uFill.rgb;
+		if (fm &gt;= 2) {
+			vec2 off = p / uRes.xy;
+			vec4 s = texture(sSrc, vCenter + (fm == 2 ? off / max(uShape2.w, 0.01) : off));
+			vec3 rgb = s.a &gt; 0.0 ? s.rgb / s.a : vec3(0.0);
+			fc = fm == 2 ? rgb : 1.0 - rgb;
+		}
+		f = vec4(fc, 1.0) * fa * uFill.a;
+	}
+	vec4 s = vec4(uStroke.rgb, 1.0) * sa * uStroke.a;
+	vec4 col = (s + f * (1.0 - s.a)) * vLife;
+	if (col.a &lt; 0.002) discard;
+	oFragColor = TDOutputSwizzle(col);
+}
+</pre></details><details class="fold src" id="src-trails_mat_pixel"><summary><code>trails_mat_pixel</code> <small>glsl · 13 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="glsl">// trails_mat (pixel): borde suave de 1 px; premultiplicado
+uniform vec4 uTrailCol; // rgb = Trail Color, a = Trail Opacity
+in float vA;
+in float vAcross;
+in float vHalf;
+out vec4 oFragColor;
+void main() {
+	TDCheckDiscard();
+	float a = clamp(vHalf - abs(vAcross), 0.0, 1.0) * vA * uTrailCol.a;
+	if (a &lt; 0.002) discard;
+	oFragColor = TDOutputSwizzle(vec4(uTrailCol.rgb * a, a));
+}
+</pre></details><details class="fold src" id="src-shapes_mat_vertex"><summary><code>shapes_mat_vertex</code> <small>glsl · 26 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="glsl">// shapes_mat (vertex): un quad por hueco, centrado en el blob y en px; gl_Position directo en clip
+uniform sampler2D sBlobs;
+uniform vec4 uRes;     // xy = resolución de salida
+uniform vec4 uShape;   // x = forma, y = Line Width px, z = Padding px, w = Fixed Size px (0 = Fit Blob)
+uniform vec4 uShape2;  // x = Square, y = escala (Pulse, fase 3), z = Corner Length, w = Zoom
+out vec2 vLocal;       // px desde el centro
+flat out vec2 vHalf;   // semitamaño de la forma (px)
+flat out vec2 vCenter; // centro (uv)
+flat out float vLife;
+void main() {
+	int i = TDInstanceID();
+	vec4 st = texelFetch(sBlobs, ivec2(i, 1), 0);                 // id, active, life, area
+	vLocal = vec2(0.0); vHalf = vec2(1.0); vCenter = vec2(0.0); vLife = 0.0;
+	if (st.x &lt; 0.0 || st.z &lt;= 0.0) { gl_Position = vec4(2.0, 2.0, 2.0, 1.0); return; }
+	vec4 bx = texelFetch(sBlobs, ivec2(i, 0), 0);                 // u, v, w, h
+	vec2 hs = uShape.w &gt; 0.0 ? vec2(uShape.w * 0.5) : bx.zw * uRes.xy * 0.5;
+	if (uShape2.x &gt; 0.5) hs = vec2(max(hs.x, hs.y));
+	hs = max((hs + uShape.z) * uShape2.y, vec2(1.0));
+	vec2 ext = hs + uShape.y + 2.0;                               // sitio para el trazo y el borde suave
+	vLocal = TDPos().xy * 2.0 * ext;
+	vHalf = hs;
+	vCenter = bx.xy;
+	vLife = st.z;
+	gl_Position = vec4((bx.xy * uRes.xy + vLocal) / uRes.xy * 2.0 - 1.0, 0.0, 1.0);
+}
+</pre></details><details class="fold src" id="src-trails_mat_vertex"><summary><code>trails_mat_vertex</code> <small>glsl · 32 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="glsl">// trails_mat (vertex): una instancia = la estela de un hueco (fila de trails_tex); tira Grid 2 × K,
+// columna j = punto j (0 = el actual); Taper la estrecha y la desvanece hacia la cola
+uniform sampler2D sTrail;
+uniform vec4 uRes;
+uniform vec4 uTrail;   // x = Trail Width px, y = Taper, z = K
+out float vA;
+out float vAcross;
+out float vHalf;
+vec2 Pt(int slot, int j) { return texelFetch(sTrail, ivec2(j, slot), 0).xy * uRes.xy; }
+void main() {
+	int slot = TDInstanceID();
+	vec4 h = texelFetch(sTrail, ivec2(0, slot), 0);               // u, v, nº de puntos, life
+	int cnt = int(h.z + 0.5);
+	vA = 0.0; vAcross = 0.0; vHalf = 0.0;
+	if (cnt &lt; 2 || h.w &lt;= 0.0) { gl_Position = vec4(2.0, 2.0, 2.0, 1.0); return; }
+	int K = int(uTrail.z + 0.5);
+	vec3 P0 = TDPos();
+	float t = clamp(P0.x + 0.5, 0.0, 1.0);
+	int j = min(int(t * float(K - 1) + 0.5), cnt - 1);            // los que sobran se juntan en la cola
+	float tt = float(j) / float(max(cnt - 1, 1));                 // 0 = cabeza, 1 = cola
+	vec2 p = Pt(slot, j);
+	vec2 dir = Pt(slot, max(j - 1, 0)) - Pt(slot, min(j + 1, cnt - 1));
+	dir = dot(dir, dir) &gt; 1e-8 ? normalize(dir) : vec2(1.0, 0.0);
+	float side = P0.y &gt; 0.0 ? 1.0 : -1.0;
+	float taper = mix(1.0, 1.0 - tt, uTrail.y);
+	float hw = uTrail.x * 0.5 * taper + 1.0;
+	gl_Position = vec4((p + vec2(-dir.y, dir.x) * side * hw) / uRes.xy * 2.0 - 1.0, 0.0, 1.0);
+	vA = h.w * taper;
+	vAcross = side * hw;
+	vHalf = hw;
+}
+</pre></details></div>
+<div><p class="esn"><span data-l="ca" lang="ca">Aquesta part és en castellà.</span><span data-l="es" lang="es"></span><span data-l="en" lang="en">This part is in Spanish.</span></p>
+<details class="fold "><summary>Decisiones de diseño</summary><div class="in md"><ul><li><b>GPU para lo que es por píxel, Python solo para la lista de blobs</b>: la máscara se lee pequeña y con un frame de retraso (<code>delayed=True</code>), y cv2 da área, caja y centro de todos en una llamada.</li><li><b>Huecos fijos</b> en vez de una lista que cambia de tamaño: el CHOP, las texturas y el instancing tienen tamaño constante y un blob no cambia de hueco mientras vive.</li><li><b>Dibujo instanciado en px</b> (sin cámara) en vez de un bucle por píxel: el coste sigue a lo que se dibuja, no al nº de huecos.</li><li><b>Etiquetas con una sola Text TOP</b> (Spec DAT): todas en un cook; el centrado se calcula en Python.</li><li><b>Compatible con textbankCTRL</b> como liquidtypeGEN: par <code>Text</code>, <code>Textdat</code> y <code>lg_beats</code> en storage.</li><li>Extras elegidos por el autor: Dash en las conexiones, Triangle, pastilla y Shift en las etiquetas.</li></ul></div></details>
+<details class="fold "><summary>Lo que falló y cómo se arregló</summary><div class="in md"><div class="table-wrap"><table><thead><tr><th>Síntoma</th><th>Causa</th><th>Solución</th></tr></thead><tbody><tr><td>(antiguo) ~207 ms por frame con muchos blobs</td><td>Todos-contra-todos en Python, <code>contourArea</code> uno a uno, tabla de texto entera cada frame, textura a resolución completa</td><td>GPU + cv2 <code>connectedComponentsWithStats</code> + numpy + Script CHOP</td></tr><tr><td>(antiguo) Adaptive nunca se usaba</td><td>Menú <code>Adaptrive</code> ≠ <code>&quot;Adaptive&quot;</code> en el código</td><td>Adaptive en GPU con su propio toggle</td></tr><tr><td>Tercera fila de <code>blobs_tex</code> vacía</td><td>CHOP to TOP en RGBA descarta un grupo de canales incompleto (11 canales)</td><td>Canal <code>lost</code>: 12 canales</td></tr><tr><td><code>draw</code> 4,25 ms GPU con 128 cajas</td><td>Bucle por píxel con 5 lecturas por hueco</td><td>Empaquetado RGBA + solo huecos usados (1,6 ms) → fase 2: instancing (~0,2 ms)</td></tr><tr><td>Tracker 5,9 ms con ~80 blobs</td><td>El greedy recorría huecos × detecciones en Python</td><td>Solo los candidatos dentro de Max Distance (2,2 ms)</td></tr><tr><td><code>KeyError: &#x27;ht&#x27;</code> al pasar a la fase 2</td><td>Estado guardado de la fase 1 sin estela</td><td>Reiniciar el estado si le faltan campos</td></tr><tr><td>Etiquetas desplazadas a la derecha</td><td>En el Spec DAT cada texto empieza en (x, y): la alineación del Text TOP no cuenta</td><td>Centrado con <code>evalTextSize</code></td></tr><tr><td>Texto bajo dentro de la pastilla</td><td><code>evalTextSize</code> da un alto mayor que las mayúsculas; (x, y) es la línea base</td><td>Caja visual [y − 0,2·h, y + 0,8·h]</td></tr><tr><td>Font no funcionaba (&#x27;OT Bulb Monoline 900&#x27; → Verdana)</td><td>Fuente por expresión en el Text TOP; el OP seguía fallando aunque se pusiera fija</td><td>Valor fijo desde <code>util.sync_font</code> + <code>labels_txt</code> recreado en cada build + Style</td></tr><tr><td>Familias que acaban en número siguen fallando con Spec DAT</td><td>TD busca la familia sin el número (&#x27;OT Bulb Monoline&#x27;)</td><td>Font File (el .otf funciona)</td></tr><tr><td>&quot;No sé cómo conectar textbankCTRL&quot;</td><td>La etiqueta del par decía &quot;Target liquidtypeGEN&quot;</td><td>textbankCTRL 1.0.1: &quot;Target&quot;; Target = blobtrackFX (ver §9)</td></tr></tbody></table></div></div></details>
+<details class="fold "><summary>Cuánto cuesta</summary><div class="in md"><p>RTX 3060 laptop, entrada 1280 × 720, Analysis Width 320:</p>
+<div class="table-wrap"><table><thead><tr><th>Caso</th><th>tracker</th><th>pairs</th><th>trails</th><th>etiquetas</th><th>gfx_render</th><th>draw</th></tr></thead><tbody><tr><td>5 blobs, todo encendido</td><td>1,0 ms</td><td>0,09</td><td>0,2</td><td>0,13 + 0,1</td><td>0,33 CPU / 0,06 GPU</td><td>0,06 / 0,1 GPU</td></tr><tr><td>~80–98 blobs, 169 pares</td><td>2,2 ms</td><td>0,7</td><td>0,26</td><td>1,1 + 0,7</td><td>0,32 / 0,19 GPU</td><td>0,07 / 0,18 GPU</td></tr></tbody></table></div>
+<p>Análisis (<code>an_res</code> + <code>an_blur</code> + <code>an_mask</code>): ~0,04 ms GPU. El antiguo: ~207 ms con ~220 blobs.</p></div></details>
+</div>
+</div></section>
+<div class="pn"><a class="r-fx" href="gridmaskFX.html">← gridmaskFX</a><a class="r-fx" href="timeMachineFX.html">timeMachineFX →</a></div></div></div></div>
+<script type="application/json" id="mod-data">{"name":"blobtrackFX","ver":"1.1.1","pages":[{"page":"Detect","pars":[{"n":"Mode","l":"Mode","s":"Menu","t":"Mode","d":"brightness","m":["Brightness","Motion","Color"],"mn":["brightness","motion","color"]},{"n":"Analysiswidth","l":"Analysis Width (px)","s":"Int","t":"Analysiswidth","d":320,"r":[80.0,960.0]},{"n":"Blur","l":"Blur (px)","s":"Float","t":"Blur","d":2.0,"r":[0.0,16.0]},{"n":"Threshold","l":"Threshold","s":"Float","t":"Threshold","d":0.687,"r":[0.0,1.0]},{"n":"Invert","l":"Invert (dark blobs)","s":"Toggle","t":"Invert","d":false},{"n":"Adaptive","l":"Adaptive Threshold","s":"Toggle","t":"Adaptive","d":true},{"n":"Blocksize","l":"Adaptive Block Size (px)","s":"Float","t":"Blocksize","d":15.0,"r":[3.0,80.0]},{"n":"Adaptoffset","l":"Adaptive Offset","s":"Float","t":"Adaptoffset","d":0.04,"r":[-0.3,0.3]},{"n":"Motionthreshold","l":"Motion Threshold","s":"Float","t":"Motionthreshold","d":0.08,"r":[0.0,0.5]},{"n":"Bgadapt","l":"Background Adapt (s)","s":"Float","t":"Bgadapt","d":2.0,"r":[0.05,20.0]},{"n":"Keycolorr","l":"Key Color","s":"RGBA","t":"Keycolor","d":0.9,"r":[0.0,1.0]},{"n":"Keycolorg","l":"Key Color","s":"RGBA","t":"Keycolor","d":0.0,"r":[0.0,1.0]},{"n":"Keycolorb","l":"Key Color","s":"RGBA","t":"Keycolor","d":0.0,"r":[0.0,1.0]},{"n":"Huerange","l":"Hue Range (deg)","s":"Float","t":"Huerange","d":10.6,"r":[1.0,90.0]},{"n":"Minsat","l":"Min Saturation","s":"Float","t":"Minsat","d":0.3,"r":[0.0,1.0]},{"n":"Minval","l":"Min Value","s":"Float","t":"Minval","d":0.15,"r":[0.0,1.0]},{"n":"Erode","l":"Erode (px)","s":"Int","t":"Erode","d":0,"r":[0.0,6.0]},{"n":"Dilate","l":"Dilate (px)","s":"Int","t":"Dilate","d":1,"r":[0.0,6.0]},{"n":"Minarea","l":"Min Area (%)","s":"Float","t":"Minarea","d":0.05,"r":[0.0,5.0]},{"n":"Maxarea","l":"Max Area (%)","s":"Float","t":"Maxarea","d":25.0,"r":[0.1,100.0]}]},{"page":"Track","pars":[{"n":"Maxblobs","l":"Max Blobs","s":"Int","t":"Maxblobs","d":32,"r":[1.0,128.0]},{"n":"Maxdistance","l":"Max Distance","s":"Float","t":"Maxdistance","d":0.15,"r":[0.01,1.0]},{"n":"Sizeweight","l":"Size Weight","s":"Float","t":"Sizeweight","d":0.711,"r":[0.0,1.0]},{"n":"Predict","l":"Predict (velocity)","s":"Toggle","t":"Predict","d":true},{"n":"Smooth","l":"Smooth (s)","s":"Float","t":"Smooth","d":0.139,"r":[0.0,1.0]},{"n":"Confirm","l":"Confirm (s)","s":"Float","t":"Confirm","d":0.1,"r":[0.0,2.0]},{"n":"Losttime","l":"Lost Time (s)","s":"Float","t":"Losttime","d":0.09,"r":[0.0,5.0]},{"n":"Reset","l":"Reset Tracks","s":"Pulse","t":"Reset"},{"n":"Count","l":"Count","s":"Int","t":"Count","ro":1,"e":1,"r":[0.0,1.0]}]},{"page":"Shape","pars":[{"n":"Shape","l":"Shape","s":"Menu","t":"Shape","d":"box","m":["Box","Corners","Circle","Triangle","Crosshair","Dot","None"],"mn":["box","corners","circle","triangle","crosshair","dot","none"]},{"n":"Sizemode","l":"Size","s":"Menu","t":"Sizemode","d":"fit","m":["Fit Blob","Fixed"],"mn":["fit","fixed"]},{"n":"Fixedsize","l":"Fixed Size (px)","s":"Float","t":"Fixedsize","d":134.0,"r":[4.0,400.0]},{"n":"Square","l":"Square","s":"Toggle","t":"Square","d":false},{"n":"Padding","l":"Padding (px)","s":"Float","t":"Padding","d":10.8,"r":[-20.0,60.0]},{"n":"Cornerlength","l":"Corner Length","s":"Float","t":"Cornerlength","d":0.405,"r":[0.05,1.0]},{"n":"Linecolorr","l":"Line Color","s":"RGBA","t":"Linecolor","d":1.0,"r":[0.0,1.0]},{"n":"Linecolorg","l":"Line Color","s":"RGBA","t":"Linecolor","d":1.0,"r":[0.0,1.0]},{"n":"Linecolorb","l":"Line Color","s":"RGBA","t":"Linecolor","d":1.0,"r":[0.0,1.0]},{"n":"Lineopacity","l":"Line Opacity","s":"Float","t":"Lineopacity","d":1.0,"r":[0.0,1.0]},{"n":"Linewidth","l":"Line Width (px)","s":"Float","t":"Linewidth","d":2.6,"r":[0.0,12.0]},{"n":"Shapescale","l":"Shape Scale (×)","s":"Float","t":"Shapescale","d":1.0,"r":[0.0,4.0]},{"n":"Fill","l":"Fill","s":"Menu","t":"Fill","d":"zoom","m":["None","Color","Zoom (magnifier)","Negative"],"mn":["none","color","zoom","negative"]},{"n":"Fillcolorr","l":"Fill Color","s":"RGBA","t":"Fillcolor","d":1.0,"r":[0.0,1.0]},{"n":"Fillcolorg","l":"Fill Color","s":"RGBA","t":"Fillcolor","d":0.25,"r":[0.0,1.0]},{"n":"Fillcolorb","l":"Fill Color","s":"RGBA","t":"Fillcolor","d":0.2,"r":[0.0,1.0]},{"n":"Fillopacity","l":"Fill Opacity","s":"Float","t":"Fillopacity","d":1.0,"r":[0.0,1.0]},{"n":"Zoom","l":"Zoom","s":"Float","t":"Zoom","d":1.0,"r":[1.0,8.0]}]},{"page":"Lines","pars":[{"n":"Connect","l":"Connect","s":"Menu","t":"Connect","d":"nearest","m":["Off","Chain (by id)","Nearest","All within Distance"],"mn":["off","chain","nearest","all"]},{"n":"Neighbors","l":"Neighbors","s":"Int","t":"Neighbors","d":4,"r":[1.0,6.0]},{"n":"Connectdist","l":"Max Distance","s":"Float","t":"Connectdist","d":1.67,"r":[0.02,2.0]},{"n":"Connectcolorr","l":"Line Color","s":"RGBA","t":"Connectcolor","d":1.0,"r":[0.0,1.0]},{"n":"Connectcolorg","l":"Line Color","s":"RGBA","t":"Connectcolor","d":1.0,"r":[0.0,1.0]},{"n":"Connectcolorb","l":"Line Color","s":"RGBA","t":"Connectcolor","d":1.0,"r":[0.0,1.0]},{"n":"Connectopacity","l":"Line Opacity","s":"Float","t":"Connectopacity","d":1.0,"r":[0.0,1.0]},{"n":"Connectwidth","l":"Line Width (px)","s":"Float","t":"Connectwidth","d":2.11,"r":[0.5,12.0]},{"n":"Widthscale","l":"Width Scale (×, shapes / lines / trails)","s":"Float","t":"Widthscale","d":1.0,"r":[0.0,4.0]},{"n":"Distfade","l":"Fade by Distance","s":"Float","t":"Distfade","d":0.0,"r":[0.0,1.0]},{"n":"Curve","l":"Curve","s":"Menu","t":"Curve","d":"arc","m":["Straight","Arc"],"mn":["straight","arc"]},{"n":"Curveamount","l":"Curve Amount","s":"Float","t":"Curveamount","d":0.5,"r":[-1.0,1.0]},{"n":"Dash","l":"Dashed","s":"Toggle","t":"Dash","d":true},{"n":"Dashlength","l":"Dash Length (px)","s":"Float","t":"Dashlength","d":8.0,"r":[1.0,60.0]},{"n":"Gaplength","l":"Gap Length (px)","s":"Float","t":"Gaplength","d":6.0,"r":[1.0,60.0]},{"n":"Dashspeed","l":"Dash Speed (px/s)","s":"Float","t":"Dashspeed","d":0.0,"r":[-200.0,200.0]}]},{"page":"Trails","pars":[{"n":"Trails","l":"Trails","s":"Toggle","t":"Trails","d":false},{"n":"Traillength","l":"Trail Length (s)","s":"Float","t":"Traillength","d":2.69,"r":[0.05,4.0]},{"n":"Trailcolorr","l":"Trail Color","s":"RGBA","t":"Trailcolor","d":1.0,"r":[0.0,1.0]},{"n":"Trailcolorg","l":"Trail Color","s":"RGBA","t":"Trailcolor","d":1.0,"r":[0.0,1.0]},{"n":"Trailcolorb","l":"Trail Color","s":"RGBA","t":"Trailcolor","d":1.0,"r":[0.0,1.0]},{"n":"Trailopacity","l":"Trail Opacity","s":"Float","t":"Trailopacity","d":0.7,"r":[0.0,1.0]},{"n":"Trailwidth","l":"Trail Width (px)","s":"Float","t":"Trailwidth","d":11.05,"r":[0.5,16.0]},{"n":"Taper","l":"Taper","s":"Float","t":"Taper","d":1.0,"r":[0.0,1.0]}]},{"page":"Labels","pars":[{"n":"Labels","l":"Labels","s":"Menu","t":"Labels","d":"text","m":["Off","ID","Coordinates","Area","Text","ID + Text"],"mn":["off","id","coords","area","text","idtext"]},{"n":"Text","l":"Text ( phrase|phrase )","s":"Str","t":"Text","d":"DANCER|SUBJECT|OBJECT|SMILE"},{"n":"Textdat","l":"Text DAT","s":"DAT","t":"Textdat","d":""},{"n":"Uppercase","l":"Uppercase","s":"Toggle","t":"Uppercase","d":true},{"n":"Font","l":"Font","s":"StrMenu","t":"Font","d":"Bebas Neue Pro"},{"n":"Typeface","l":"Style","s":"StrMenu","t":"Typeface","d":"Bold","m":["Regular","Book","Light","Thin","SemiExpanded Regular","SemiExpanded Book","SemiExpanded Light","SemiExpanded Thin","Italic","Book Italic","Light Italic","Bold","Thin Italic","SemiExpanded Italic","SemiExpanded Book Italic","SemiExpanded Light Italic","SemiExpanded Bold","SemiExpanded Thin Italic","Bold Italic","Expanded Regular","Expanded Medium","Expanded Book","Expanded Light","SemiExpanded ExtraBold","Expanded Thin","SemiExpanded Bold Italic","Expanded Italic","Expanded Medium Italic","Expanded Book Italic","Expanded Light Italic","Expanded Bold","SemiExpanded ExtraBold Italic","Expanded Thin Italic","Expanded ExtraBold","Expanded Bold Italic","Expanded ExtraBold Italic"],"mn":["Regular","Book","Light","Thin","SemiExpanded Regular","SemiExpanded Book","SemiExpanded Light","SemiExpanded Thin","Italic","Book Italic","Light Italic","Bold","Thin Italic","SemiExpanded Italic","SemiExpanded Book Italic","SemiExpanded Light Italic","SemiExpanded Bold","SemiExpanded Thin Italic","Bold Italic","Expanded Regular","Expanded Medium","Expanded Book","Expanded Light","SemiExpanded ExtraBold","Expanded Thin","SemiExpanded Bold Italic","Expanded Italic","Expanded Medium Italic","Expanded Book Italic","Expanded Light Italic","Expanded Bold","SemiExpanded ExtraBold Italic","Expanded Thin Italic","Expanded ExtraBold","Expanded Bold Italic","Expanded ExtraBold Italic"]},{"n":"Fontfile","l":"Font File (optional)","s":"File","t":"Fontfile","d":""},{"n":"Fontsize","l":"Font Size (px)","s":"Float","t":"Fontsize","d":25.7,"r":[4.0,120.0]},{"n":"Fontcolorr","l":"Font Color","s":"RGBA","t":"Fontcolor","d":1.0,"r":[0.0,1.0]},{"n":"Fontcolorg","l":"Font Color","s":"RGBA","t":"Fontcolor","d":1.0,"r":[0.0,1.0]},{"n":"Fontcolorb","l":"Font Color","s":"RGBA","t":"Fontcolor","d":1.0,"r":[0.0,1.0]},{"n":"Fontopacity","l":"Font Opacity","s":"Float","t":"Fontopacity","d":1.0,"r":[0.0,1.0]},{"n":"Labelpos","l":"Position","s":"Menu","t":"Labelpos","d":"above","m":["Above","Below","Center","Right"],"mn":["above","below","center","right"]},{"n":"Labeloffset","l":"Gap (px)","s":"Float","t":"Labeloffset","d":0.0,"r":[-40.0,80.0]},{"n":"Labelshiftx","l":"Shift X (px)","s":"Float","t":"Labelshiftx","d":0.0,"r":[-200.0,200.0]},{"n":"Labelshifty","l":"Shift Y (px)","s":"Float","t":"Labelshifty","d":0.0,"r":[-200.0,200.0]},{"n":"Labelbg","l":"Background","s":"Toggle","t":"Labelbg","d":true},{"n":"Labelbgcolorr","l":"Background Color","s":"RGBA","t":"Labelbgcolor","d":1.0,"r":[0.0,1.0]},{"n":"Labelbgcolorg","l":"Background Color","s":"RGBA","t":"Labelbgcolor","d":0.0,"r":[0.0,1.0]},{"n":"Labelbgcolorb","l":"Background Color","s":"RGBA","t":"Labelbgcolor","d":0.0,"r":[0.0,1.0]},{"n":"Labelbgopacity","l":"Background Opacity","s":"Float","t":"Labelbgopacity","d":1.0,"r":[0.0,1.0]},{"n":"Labelpadx","l":"Background Padding X (px)","s":"Float","t":"Labelpadx","d":22.4,"r":[0.0,40.0]},{"n":"Labelpady","l":"Background Padding Y (px)","s":"Float","t":"Labelpady","d":3.0,"r":[0.0,40.0]},{"n":"Labelradius","l":"Corner Radius (px)","s":"Float","t":"Labelradius","d":0.0,"r":[0.0,40.0]}]},{"page":"Tempo","pars":[{"n":"Sync","l":"Tempo Sync","s":"Menu","t":"Sync","d":"timeline","m":["Timeline Tempo","Manual BPM","Free (1 beat = 1 s)"],"mn":["timeline","manual","free"]},{"n":"Bpm","l":"Manual BPM","s":"Float","t":"Bpm","d":124.0,"r":[40.0,200.0]},{"n":"Resync","l":"Resync (beat = now)","s":"Pulse","t":"Resync"},{"n":"Pulseevery","l":"Pulse Every (beats)","s":"Menu","t":"Pulseevery","d":"1","m":["Off","1/4","1/2","1","2","4","8","16"],"mn":["off","0.25","0.5","1","2","4","8","16"]},{"n":"Pulseonhit","l":"Pulse on Audio Hit","s":"Toggle","t":"Pulseonhit","d":true},{"n":"Pulsesize","l":"Pulse Size","s":"Float","t":"Pulsesize","d":0.0,"r":[0.0,2.0]},{"n":"Pulsedecay","l":"Pulse Decay (of interval)","s":"Float","t":"Pulsedecay","d":0.05,"r":[0.05,1.0]},{"n":"Rewireevery","l":"Rewire Lines Every (beats)","s":"Menu","t":"Rewireevery","d":"off","m":["Off","1/4","1/2","1","2","4","8","16"],"mn":["off","0.25","0.5","1","2","4","8","16"]},{"n":"Rewireonhit","l":"Rewire on Audio Hit","s":"Toggle","t":"Rewireonhit","d":false},{"n":"Textevery","l":"Change Text Every (beats)","s":"Menu","t":"Textevery","d":"off","m":["Off","1/4","1/2","1","2","4","8","16"],"mn":["off","0.25","0.5","1","2","4","8","16"]},{"n":"Textonhit","l":"Change Text on Audio Hit","s":"Toggle","t":"Textonhit","d":false}]},{"page":"Audio","pars":[{"n":"Audio","l":"Enable","s":"Toggle","t":"Audio","d":false},{"n":"Audiosource","l":"Source","s":"Menu","t":"Audiosource","sec":1,"d":"ctrl","m":["Input (in2)","audioCTRL (no cable)"],"mn":["input","ctrl"]},{"n":"Audioctrl","l":"audioCTRL (empty = first found)","s":"StrMenu","t":"Audioctrl","d":"","m":["audioCTRL"],"mn":["audioCTRL"]},{"n":"Audioinput","l":"Input Type","s":"Menu","t":"Audioinput","d":"auto","m":["Auto","Level (0-1)","Raw Audio"],"mn":["auto","level","raw"]},{"n":"Audiochan","l":"Channel (empty = all / level)","s":"Str","t":"Audiochan","d":""},{"n":"Lowsplit","l":"Low / Mid Split (Hz)","s":"Float","t":"Lowsplit","sec":1,"d":200.0,"r":[40.0,1000.0]},{"n":"Highsplit","l":"Mid / High Split (Hz)","s":"Float","t":"Highsplit","d":2500.0,"r":[500.0,12000.0]},{"n":"Audiogain","l":"Gain (raw)","s":"Float","t":"Audiogain","d":4.0,"r":[0.0,20.0]},{"n":"Lowtrim","l":"Low Trim","s":"Float","t":"Lowtrim","sec":1,"d":1.0,"r":[0.0,4.0]},{"n":"Midtrim","l":"Mid Trim","s":"Float","t":"Midtrim","d":1.0,"r":[0.0,4.0]},{"n":"Hightrim","l":"High Trim","s":"Float","t":"Hightrim","d":1.0,"r":[0.0,4.0]},{"n":"Audiogate","l":"Gate","s":"Float","t":"Audiogate","d":0.02,"r":[0.0,0.5]},{"n":"Audiolag","l":"Smooth (s)","s":"Float","t":"Audiolag","d":0.08,"r":[0.0,1.0]},{"n":"Hitband","l":"Hit Band","s":"Menu","t":"Hitband","sec":1,"d":"low","m":["Low","Mid","High","Full"],"mn":["low","mid","high","full"]},{"n":"Hitlevel","l":"Hit Level","s":"Float","t":"Hitlevel","d":0.5,"r":[0.0,1.0]},{"n":"Levellow","l":"Level Low","s":"Float","t":"Levellow","ro":1,"sec":1,"e":1,"r":[0.0,1.0]},{"n":"Levelmid","l":"Level Mid","s":"Float","t":"Levelmid","ro":1,"e":1,"r":[0.0,1.0]},{"n":"Levelhigh","l":"Level High","s":"Float","t":"Levelhigh","ro":1,"e":1,"r":[0.0,1.0]},{"n":"Levelfull","l":"Level Full","s":"Float","t":"Levelfull","ro":1,"e":1,"r":[0.0,1.0]},{"n":"Hits","l":"Hits","s":"Int","t":"Hits","ro":1,"d":0,"r":[0.0,1.0]}]},{"page":"Modulate","pars":[{"n":"M1target","l":"Mod 1 Target","s":"Menu","t":"M1target","d":"shapescale","m":["Shape · Shape Scale","Lines · Width Scale","View · Graphics Opacity","Shape · Shape Line Width","Shape · Shape Padding","Shape · Shape Line Opacity","Lines · Connection Width","Lines · Connection Opacity","Lines · Curve Amount","Trails · Trail Width","Trails · Trail Opacity","FX · Dry/Wet","Detect · Blur (px)","Detect · Threshold","Detect · Adaptive Block Size (px)","Detect · Adaptive Offset","Detect · Motion Threshold","Detect · Background Adapt (s)","Detect · Hue Range (deg)","Detect · Min Saturation","Detect · Min Value","Shape · Fixed Size (px)","Shape · Corner Length","Shape · Fill Opacity","Shape · Zoom","Lines · Fade by Distance","Lines · Dash Length (px)","Lines · Gap Length (px)","Lines · Dash Speed (px/s)","Trails · Taper","Labels · Font Size (px)","Labels · Font Opacity","Labels · Gap (px)","Labels · Shift X (px)","Labels · Shift Y (px)","Labels · Background Opacity","Labels · Background Padding X (px)","Labels · Background Padding Y (px)","Labels · Corner Radius (px)"],"mn":["shapescale","widthscale","opacity","linewidth","padding","lineopacity","connectwidth","connectopacity","curveamount","trailwidth","trailopacity","drywet","blur","threshold","blocksize","adaptoffset","motionthreshold","bgadapt","huerange","minsat","minval","fixedsize","cornerlength","fillopacity","zoom","distfade","dashlength","gaplength","dashspeed","taper","fontsize","fontopacity","labeloffset","labelshiftx","labelshifty","labelbgopacity","labelpadx","labelpady","labelradius"]},{"n":"M1src","l":"Mod 1 Source","s":"Menu","t":"M1src","d":"off","m":["Off","Audio Low","Audio Mid","Audio High","Audio Full","Beat Pulse","Beat Random","LFO","Ramp"],"mn":["off","low","mid","high","full","pulse","random","lfo","ramp"]},{"n":"M1min","l":"Mod 1 Min","s":"Float","t":"M1min","d":0.0,"r":[0.0,4.0]},{"n":"M1max","l":"Mod 1 Max","s":"Float","t":"M1max","d":4.0,"r":[0.0,4.0]},{"n":"M1every","l":"Mod 1 Every (beats)","s":"Menu","t":"M1every","d":"1","m":["1/4","1/2","1","2","4","8","16","32"],"mn":["0.25","0.5","1","2","4","8","16","32"]},{"n":"M1steps","l":"Mod 1 Steps (0 = smooth)","s":"Int","t":"M1steps","d":0,"r":[0.0,16.0]},{"n":"M2target","l":"Mod 2 Target","s":"Menu","t":"M2target","sec":1,"d":"opacity","m":["Shape · Shape Scale","Lines · Width Scale","View · Graphics Opacity","Shape · Shape Line Width","Shape · Shape Padding","Shape · Shape Line Opacity","Lines · Connection Width","Lines · Connection Opacity","Lines · Curve Amount","Trails · Trail Width","Trails · Trail Opacity","FX · Dry/Wet","Detect · Blur (px)","Detect · Threshold","Detect · Adaptive Block Size (px)","Detect · Adaptive Offset","Detect · Motion Threshold","Detect · Background Adapt (s)","Detect · Hue Range (deg)","Detect · Min Saturation","Detect · Min Value","Shape · Fixed Size (px)","Shape · Corner Length","Shape · Fill Opacity","Shape · Zoom","Lines · Fade by Distance","Lines · Dash Length (px)","Lines · Gap Length (px)","Lines · Dash Speed (px/s)","Trails · Taper","Labels · Font Size (px)","Labels · Font Opacity","Labels · Gap (px)","Labels · Shift X (px)","Labels · Shift Y (px)","Labels · Background Opacity","Labels · Background Padding X (px)","Labels · Background Padding Y (px)","Labels · Corner Radius (px)"],"mn":["shapescale","widthscale","opacity","linewidth","padding","lineopacity","connectwidth","connectopacity","curveamount","trailwidth","trailopacity","drywet","blur","threshold","blocksize","adaptoffset","motionthreshold","bgadapt","huerange","minsat","minval","fixedsize","cornerlength","fillopacity","zoom","distfade","dashlength","gaplength","dashspeed","taper","fontsize","fontopacity","labeloffset","labelshiftx","labelshifty","labelbgopacity","labelpadx","labelpady","labelradius"]},{"n":"M2src","l":"Mod 2 Source","s":"Menu","t":"M2src","d":"low","m":["Off","Audio Low","Audio Mid","Audio High","Audio Full","Beat Pulse","Beat Random","LFO","Ramp"],"mn":["off","low","mid","high","full","pulse","random","lfo","ramp"]},{"n":"M2min","l":"Mod 2 Min","s":"Float","t":"M2min","d":0.2,"r":[0.0,1.0]},{"n":"M2max","l":"Mod 2 Max","s":"Float","t":"M2max","d":1.0,"r":[0.0,1.0]},{"n":"M2every","l":"Mod 2 Every (beats)","s":"Menu","t":"M2every","d":"1","m":["1/4","1/2","1","2","4","8","16","32"],"mn":["0.25","0.5","1","2","4","8","16","32"]},{"n":"M2steps","l":"Mod 2 Steps (0 = smooth)","s":"Int","t":"M2steps","d":0,"r":[0.0,16.0]},{"n":"M3target","l":"Mod 3 Target","s":"Menu","t":"M3target","sec":1,"d":"opacity","m":["Shape · Shape Scale","Lines · Width Scale","View · Graphics Opacity","Shape · Shape Line Width","Shape · Shape Padding","Shape · Shape Line Opacity","Lines · Connection Width","Lines · Connection Opacity","Lines · Curve Amount","Trails · Trail Width","Trails · Trail Opacity","FX · Dry/Wet","Detect · Blur (px)","Detect · Threshold","Detect · Adaptive Block Size (px)","Detect · Adaptive Offset","Detect · Motion Threshold","Detect · Background Adapt (s)","Detect · Hue Range (deg)","Detect · Min Saturation","Detect · Min Value","Shape · Fixed Size (px)","Shape · Corner Length","Shape · Fill Opacity","Shape · Zoom","Lines · Fade by Distance","Lines · Dash Length (px)","Lines · Gap Length (px)","Lines · Dash Speed (px/s)","Trails · Taper","Labels · Font Size (px)","Labels · Font Opacity","Labels · Gap (px)","Labels · Shift X (px)","Labels · Shift Y (px)","Labels · Background Opacity","Labels · Background Padding X (px)","Labels · Background Padding Y (px)","Labels · Corner Radius (px)"],"mn":["shapescale","widthscale","opacity","linewidth","padding","lineopacity","connectwidth","connectopacity","curveamount","trailwidth","trailopacity","drywet","blur","threshold","blocksize","adaptoffset","motionthreshold","bgadapt","huerange","minsat","minval","fixedsize","cornerlength","fillopacity","zoom","distfade","dashlength","gaplength","dashspeed","taper","fontsize","fontopacity","labeloffset","labelshiftx","labelshifty","labelbgopacity","labelpadx","labelpady","labelradius"]},{"n":"M3src","l":"Mod 3 Source","s":"Menu","t":"M3src","d":"off","m":["Off","Audio Low","Audio Mid","Audio High","Audio Full","Beat Pulse","Beat Random","LFO","Ramp"],"mn":["off","low","mid","high","full","pulse","random","lfo","ramp"]},{"n":"M3min","l":"Mod 3 Min","s":"Float","t":"M3min","d":0.0,"r":[0.0,1.0]},{"n":"M3max","l":"Mod 3 Max","s":"Float","t":"M3max","d":1.0,"r":[0.0,1.0]},{"n":"M3every","l":"Mod 3 Every (beats)","s":"Menu","t":"M3every","d":"1","m":["1/4","1/2","1","2","4","8","16","32"],"mn":["0.25","0.5","1","2","4","8","16","32"]},{"n":"M3steps","l":"Mod 3 Steps (0 = smooth)","s":"Int","t":"M3steps","d":0,"r":[0.0,16.0]},{"n":"M4target","l":"Mod 4 Target","s":"Menu","t":"M4target","sec":1,"d":"curveamount","m":["Shape · Shape Scale","Lines · Width Scale","View · Graphics Opacity","Shape · Shape Line Width","Shape · Shape Padding","Shape · Shape Line Opacity","Lines · Connection Width","Lines · Connection Opacity","Lines · Curve Amount","Trails · Trail Width","Trails · Trail Opacity","FX · Dry/Wet","Detect · Blur (px)","Detect · Threshold","Detect · Adaptive Block Size (px)","Detect · Adaptive Offset","Detect · Motion Threshold","Detect · Background Adapt (s)","Detect · Hue Range (deg)","Detect · Min Saturation","Detect · Min Value","Shape · Fixed Size (px)","Shape · Corner Length","Shape · Fill Opacity","Shape · Zoom","Lines · Fade by Distance","Lines · Dash Length (px)","Lines · Gap Length (px)","Lines · Dash Speed (px/s)","Trails · Taper","Labels · Font Size (px)","Labels · Font Opacity","Labels · Gap (px)","Labels · Shift X (px)","Labels · Shift Y (px)","Labels · Background Opacity","Labels · Background Padding X (px)","Labels · Background Padding Y (px)","Labels · Corner Radius (px)"],"mn":["shapescale","widthscale","opacity","linewidth","padding","lineopacity","connectwidth","connectopacity","curveamount","trailwidth","trailopacity","drywet","blur","threshold","blocksize","adaptoffset","motionthreshold","bgadapt","huerange","minsat","minval","fixedsize","cornerlength","fillopacity","zoom","distfade","dashlength","gaplength","dashspeed","taper","fontsize","fontopacity","labeloffset","labelshiftx","labelshifty","labelbgopacity","labelpadx","labelpady","labelradius"]},{"n":"M4src","l":"Mod 4 Source","s":"Menu","t":"M4src","d":"off","m":["Off","Audio Low","Audio Mid","Audio High","Audio Full","Beat Pulse","Beat Random","LFO","Ramp"],"mn":["off","low","mid","high","full","pulse","random","lfo","ramp"]},{"n":"M4min","l":"Mod 4 Min","s":"Float","t":"M4min","d":-1.0,"r":[-1.0,1.0]},{"n":"M4max","l":"Mod 4 Max","s":"Float","t":"M4max","d":1.0,"r":[-1.0,1.0]},{"n":"M4every","l":"Mod 4 Every (beats)","s":"Menu","t":"M4every","d":"1","m":["1/4","1/2","1","2","4","8","16","32"],"mn":["0.25","0.5","1","2","4","8","16","32"]},{"n":"M4steps","l":"Mod 4 Steps (0 = smooth)","s":"Int","t":"M4steps","d":0,"r":[0.0,16.0]},{"n":"M5target","l":"Mod 5 Target","s":"Menu","t":"M5target","sec":1,"d":"padding","m":["Shape · Shape Scale","Lines · Width Scale","View · Graphics Opacity","Shape · Shape Line Width","Shape · Shape Padding","Shape · Shape Line Opacity","Lines · Connection Width","Lines · Connection Opacity","Lines · Curve Amount","Trails · Trail Width","Trails · Trail Opacity","FX · Dry/Wet","Detect · Blur (px)","Detect · Threshold","Detect · Adaptive Block Size (px)","Detect · Adaptive Offset","Detect · Motion Threshold","Detect · Background Adapt (s)","Detect · Hue Range (deg)","Detect · Min Saturation","Detect · Min Value","Shape · Fixed Size (px)","Shape · Corner Length","Shape · Fill Opacity","Shape · Zoom","Lines · Fade by Distance","Lines · Dash Length (px)","Lines · Gap Length (px)","Lines · Dash Speed (px/s)","Trails · Taper","Labels · Font Size (px)","Labels · Font Opacity","Labels · Gap (px)","Labels · Shift X (px)","Labels · Shift Y (px)","Labels · Background Opacity","Labels · Background Padding X (px)","Labels · Background Padding Y (px)","Labels · Corner Radius (px)"],"mn":["shapescale","widthscale","opacity","linewidth","padding","lineopacity","connectwidth","connectopacity","curveamount","trailwidth","trailopacity","drywet","blur","threshold","blocksize","adaptoffset","motionthreshold","bgadapt","huerange","minsat","minval","fixedsize","cornerlength","fillopacity","zoom","distfade","dashlength","gaplength","dashspeed","taper","fontsize","fontopacity","labeloffset","labelshiftx","labelshifty","labelbgopacity","labelpadx","labelpady","labelradius"]},{"n":"M5src","l":"Mod 5 Source","s":"Menu","t":"M5src","d":"off","m":["Off","Audio Low","Audio Mid","Audio High","Audio Full","Beat Pulse","Beat Random","LFO","Ramp"],"mn":["off","low","mid","high","full","pulse","random","lfo","ramp"]},{"n":"M5min","l":"Mod 5 Min","s":"Float","t":"M5min","d":-20.0,"r":[-20.0,60.0]},{"n":"M5max","l":"Mod 5 Max","s":"Float","t":"M5max","d":60.0,"r":[-20.0,60.0]},{"n":"M5every","l":"Mod 5 Every (beats)","s":"Menu","t":"M5every","d":"1","m":["1/4","1/2","1","2","4","8","16","32"],"mn":["0.25","0.5","1","2","4","8","16","32"]},{"n":"M5steps","l":"Mod 5 Steps (0 = smooth)","s":"Int","t":"M5steps","d":0,"r":[0.0,16.0]},{"n":"M6target","l":"Mod 6 Target","s":"Menu","t":"M6target","sec":1,"d":"trailwidth","m":["Shape · Shape Scale","Lines · Width Scale","View · Graphics Opacity","Shape · Shape Line Width","Shape · Shape Padding","Shape · Shape Line Opacity","Lines · Connection Width","Lines · Connection Opacity","Lines · Curve Amount","Trails · Trail Width","Trails · Trail Opacity","FX · Dry/Wet","Detect · Blur (px)","Detect · Threshold","Detect · Adaptive Block Size (px)","Detect · Adaptive Offset","Detect · Motion Threshold","Detect · Background Adapt (s)","Detect · Hue Range (deg)","Detect · Min Saturation","Detect · Min Value","Shape · Fixed Size (px)","Shape · Corner Length","Shape · Fill Opacity","Shape · Zoom","Lines · Fade by Distance","Lines · Dash Length (px)","Lines · Gap Length (px)","Lines · Dash Speed (px/s)","Trails · Taper","Labels · Font Size (px)","Labels · Font Opacity","Labels · Gap (px)","Labels · Shift X (px)","Labels · Shift Y (px)","Labels · Background Opacity","Labels · Background Padding X (px)","Labels · Background Padding Y (px)","Labels · Corner Radius (px)"],"mn":["shapescale","widthscale","opacity","linewidth","padding","lineopacity","connectwidth","connectopacity","curveamount","trailwidth","trailopacity","drywet","blur","threshold","blocksize","adaptoffset","motionthreshold","bgadapt","huerange","minsat","minval","fixedsize","cornerlength","fillopacity","zoom","distfade","dashlength","gaplength","dashspeed","taper","fontsize","fontopacity","labeloffset","labelshiftx","labelshifty","labelbgopacity","labelpadx","labelpady","labelradius"]},{"n":"M6src","l":"Mod 6 Source","s":"Menu","t":"M6src","d":"off","m":["Off","Audio Low","Audio Mid","Audio High","Audio Full","Beat Pulse","Beat Random","LFO","Ramp"],"mn":["off","low","mid","high","full","pulse","random","lfo","ramp"]},{"n":"M6min","l":"Mod 6 Min","s":"Float","t":"M6min","d":0.5,"r":[0.5,16.0]},{"n":"M6max","l":"Mod 6 Max","s":"Float","t":"M6max","d":16.0,"r":[0.5,16.0]},{"n":"M6every","l":"Mod 6 Every (beats)","s":"Menu","t":"M6every","d":"1","m":["1/4","1/2","1","2","4","8","16","32"],"mn":["0.25","0.5","1","2","4","8","16","32"]},{"n":"M6steps","l":"Mod 6 Steps (0 = smooth)","s":"Int","t":"M6steps","d":0,"r":[0.0,16.0]},{"n":"Modtrigger","l":"Pulse / Random Trigger","s":"Menu","t":"Modtrigger","sec":1,"d":"beat","m":["Beats","Audio Hit"],"mn":["beat","hit"]},{"n":"Moddecay","l":"Pulse Decay (of interval)","s":"Float","t":"Moddecay","d":1.0,"r":[0.05,1.0]},{"n":"Modglide","l":"Random Glide (of interval)","s":"Float","t":"Modglide","d":0.0,"r":[0.0,1.0]}]},{"page":"View","pars":[{"n":"Showmask","l":"Show Mask","s":"Toggle","t":"Showmask","d":false},{"n":"Maskopacity","l":"Mask Opacity","s":"Float","t":"Maskopacity","d":0.0,"r":[0.0,1.0]},{"n":"Opacity","l":"Graphics Opacity","s":"Float","t":"Opacity","d":1.0,"r":[0.0,1.0]}]},{"page":"FX","pars":[{"n":"Drywet","l":"Dry/Wet","s":"Float","t":"Drywet","d":1.0,"r":[0.0,1.0]},{"n":"Bypass","l":"Bypass","s":"Toggle","t":"Bypass","d":false}]},{"page":"About","pars":[{"n":"Version","l":"Version","s":"Str","t":"Version","ro":1,"d":"1.1.1"},{"n":"Module","l":"Module","s":"Str","t":"Module","ro":1,"d":"blobtrackFX · Módulo 27 · FX"},{"n":"Replaces","l":"Replaces","s":"Str","t":"Replaces","ro":1,"d":"blob_tracker_plus_2_4 (tox/Old)"},{"n":"Docs","l":"Docs","s":"Str","t":"Docs","ro":1,"d":"docs/modulos/blobtrackFX_documentacion.md"},{"n":"Author","l":"Author","s":"Str","t":"Author","ro":1,"sec":1,"d":"l1vmet3s.av"},{"n":"License","l":"License","s":"Str","t":"License","ro":1,"d":"CC BY 4.0 · Creative Commons Attribution 4.0 International"},{"n":"Attribution","l":"Attribution","s":"Str","t":"Attribution","ro":1,"d":"blobtrackFX 1.1.1 by l1vmet3s.av, CC BY 4.0"},{"n":"Licenseurl","l":"License URL","s":"Str","t":"Licenseurl","ro":1,"d":"https://creativecommons.org/licenses/by/4.0/"}]}],"net":[{"n":"gfx","ty":"renderselectTOP","f":"TOP","x":1300,"y":-125,"w":130,"h":90,"rf":["draw"]},{"n":"hit","ty":"constantCHOP","f":"CHOP","x":-100,"y":1350,"w":130,"h":90,"e":[["rate","me.time.rate"],["autoexportroot","parent()"]]},{"n":"in1","ty":"inTOP","f":"TOP","x":-800,"y":0,"w":130,"h":90},{"n":"in2","ty":"inCHOP","f":"CHOP","x":-800,"y":1000,"w":130,"h":90,"e":[["autoexportroot","parent()"]]},{"n":"cam1","ty":"cameraCOMP","f":"COMP","x":1650,"y":750,"w":160,"h":130,"rf":["./out1"],"ch":1},{"n":"draw","ty":"glslmultiTOP","f":"TOP","x":1125,"y":0,"w":130,"h":90,"i":["in1","gfx_render","labels_sw","null_mask"],"e":[["vec0valuex","parent().par.Linecolorr"],["vec0valuey","parent().par.Linecolorg"],["vec0valuez","parent().par.Linecolorb"],["vec0valuew","parent().par.Maskopacity.eval() if parent().par.Showmask.eval() else 0"]],"rf":["draw_shader"]},{"n":"info","ty":"constantCHOP","f":"CHOP","x":775,"y":-325,"w":130,"h":90,"e":[["rate","me.time.rate"],["autoexportroot","parent()"]]},{"n":"out1","ty":"outTOP","f":"TOP","x":1825,"y":0,"w":130,"h":90,"i":["switch1"]},{"n":"out2","ty":"outTOP","f":"TOP","x":1825,"y":-125,"w":130,"h":90,"i":["gfx"]},{"n":"out3","ty":"outTOP","f":"TOP","x":1825,"y":-250,"w":130,"h":90,"i":["null_mask"]},{"n":"out4","ty":"outCHOP","f":"CHOP","x":1825,"y":-375,"w":130,"h":90,"i":["null_blobs"],"e":[["autoexportroot","parent()"]]},{"n":"out5","ty":"outCHOP","f":"CHOP","x":1825,"y":-500,"w":130,"h":90,"i":["null_info"],"e":[["autoexportroot","parent()"]]},{"n":"util","ty":"textDAT","f":"DAT","x":600,"y":300,"w":130,"h":90},{"n":"an_bg","ty":"glslTOP","f":"TOP","x":-100,"y":-450,"w":130,"h":90,"i":["an_blur","an_bg_fb"],"e":[["vec0valuex","1.0 - 2.718281828 ** (-absTime.stepSeconds / max(parent().par.Bgadapt.eval(), 0.01))"]],"rf":["bg_shader"]},{"n":"bg_sw","ty":"switchTOP","f":"TOP","x":75,"y":-450,"w":130,"h":90,"i":["none_1px","an_bg"],"e":[["index","int(parent().par.Mode.eval() == 'motion')"]]},{"n":"pairs","ty":"scriptCHOP","f":"CHOP","x":775,"y":425,"w":130,"h":90,"e":[["autoexportroot","parent()"]],"rf":["pairs_cb"]},{"n":"am_cfg","ty":"tableDAT","f":"DAT","x":-100,"y":1200,"w":130,"h":90},{"n":"am_lag","ty":"lagCHOP","f":"CHOP","x":-625,"y":1200,"w":130,"h":90,"i":["am_levels"],"e":[["lag1","parent().par.Audiolag"],["lag2","parent().par.Audiolag"],["autoexportroot","parent()"]]},{"n":"am_low","ty":"audiofilterCHOP","f":"CHOP","x":-275,"y":1100,"w":130,"h":90,"i":["am_mono"],"e":[["cutofffrequency","parent().par.Lowsplit"],["autoexportroot","parent()"]]},{"n":"am_mid","ty":"audiofilterCHOP","f":"CHOP","x":-100,"y":1000,"w":130,"h":90,"i":["am_midhp"],"e":[["cutofffrequency","parent().par.Highsplit"],["autoexportroot","parent()"]]},{"n":"am_rms","ty":"analyzeCHOP","f":"CHOP","x":250,"y":1000,"w":130,"h":90,"i":["am_merge"],"e":[["autoexportroot","parent()"]]},{"n":"an_res","ty":"resolutionTOP","f":"TOP","x":-625,"y":-200,"w":130,"h":90,"i":["in1"],"e":[["resolutionw","parent().par.Analysiswidth"],["resolutionh","max(1, round(parent().par.Analysiswidth.eval() * op('in1').height / max(op('in1').width, 1)))"]]},{"n":"cross1","ty":"crossTOP","f":"TOP","x":1475,"y":0,"w":130,"h":90,"i":["in1","null_fx"],"e":[["cross","parent().par.Drywet"]]},{"n":"loc_sw","ty":"switchTOP","f":"TOP","x":-100,"y":-325,"w":130,"h":90,"i":["none_1px","an_local"],"e":[["index","int(parent().par.Mode.eval() == 'brightness' and parent().par.Adaptive.eval())"]]},{"n":"am_high","ty":"audiofilterCHOP","f":"CHOP","x":-275,"y":900,"w":130,"h":90,"i":["am_mono"],"e":[["cutofffrequency","parent().par.Highsplit"],["autoexportroot","parent()"]]},{"n":"am_mono","ty":"mathCHOP","f":"CHOP","x":-450,"y":1000,"w":130,"h":90,"i":["am_select"],"e":[["autoexportroot","parent()"]]},{"n":"an_blur","ty":"blurTOP","f":"TOP","x":-450,"y":-200,"w":130,"h":90,"i":["an_res"],"e":[["size","parent().par.Blur"]]},{"n":"an_mask","ty":"glslTOP","f":"TOP","x":250,"y":-200,"w":130,"h":90,"i":["an_blur","loc_sw","bg_sw"],"e":[["vec0valuex","['brightness', 'motion', 'color'].index(parent().par.Mode.eval())"],["vec0valuey","parent().par.Threshold"],["vec0valuez","float(parent().par.Invert)"],["vec0valuew","float(parent().par.Adaptive)"],["vec1valuex","parent().par.Adaptoffset"],["vec1valuey","parent().par.Motionthreshold"],["vec2valuex","parent().par.Keycolorr"],["vec2valuey","parent().par.Keycolorg"],["vec2valuez","parent().par.Keycolorb"],["vec2valuew","parent().par.Huerange"],["vec3valuex","parent().par.Minsat"],["vec3valuey","parent().par.Minval"]],"rf":["mask_shader"]},{"n":"null_fx","ty":"nullTOP","f":"TOP","x":1300,"y":0,"w":130,"h":90,"i":["draw"]},{"n":"switch1","ty":"switchTOP","f":"TOP","x":1650,"y":0,"w":130,"h":90,"i":["cross1","in1"],"e":[["index","int(parent().par.Bypass)"]]},{"n":"tracker","ty":"scriptCHOP","f":"CHOP","x":600,"y":-200,"w":130,"h":90,"e":[["autoexportroot","parent()"]],"rf":["tracker_cb"]},{"n":"am_hitin","ty":"constantCHOP","f":"CHOP","x":-800,"y":1350,"w":130,"h":90,"e":[["const0value","op('audiomod').module.hit_in(parent())"],["rate","me.time.rate"],["autoexportroot","parent()"]]},{"n":"am_level","ty":"nullCHOP","f":"CHOP","x":-450,"y":1200,"w":130,"h":90,"i":["am_lag"],"e":[["autoexportroot","parent()"]]},{"n":"am_merge","ty":"mergeCHOP","f":"CHOP","x":75,"y":1000,"w":130,"h":90,"i":["am_low","am_mid","am_high","am_mono"],"e":[["autoexportroot","parent()"]]},{"n":"am_midhp","ty":"audiofilterCHOP","f":"CHOP","x":-275,"y":1000,"w":130,"h":90,"i":["am_mono"],"e":[["cutofffrequency","parent().par.Lowsplit"],["autoexportroot","parent()"]]},{"n":"an_bg_fb","ty":"feedbackTOP","f":"TOP","x":-275,"y":-450,"w":130,"h":90,"i":["an_blur"],"rf":["an_bg"]},{"n":"an_local","ty":"blurTOP","f":"TOP","x":-275,"y":-325,"w":130,"h":90,"i":["an_blur"],"e":[["size","parent().par.Blocksize"]]},{"n":"audiomod","ty":"textDAT","f":"DAT","x":-275,"y":1475,"w":130,"h":90},{"n":"beat_lib","ty":"constantCHOP","f":"CHOP","x":-625,"y":875,"w":130,"h":90,"e":[["const0value","op('libclock').module.held(parent(), True)"],["rate","me.time.rate"],["autoexportroot","parent()"]]},{"n":"beat_src","ty":"switchCHOP","f":"CHOP","x":-275,"y":750,"w":130,"h":90,"i":["beat_speed","beat_lib"],"e":[["index","1 if parent().par.Sync.eval() == 'timeline' else 0"],["autoexportroot","parent()"]]},{"n":"libclock","ty":"textDAT","f":"DAT","x":-800,"y":750,"w":130,"h":90},{"n":"none_1px","ty":"constantTOP","f":"TOP","x":-275,"y":-650,"w":130,"h":90},{"n":"pairs_cb","ty":"textDAT","f":"DAT","x":600,"y":425,"w":130,"h":90},{"n":"am_levels","ty":"constantCHOP","f":"CHOP","x":-800,"y":1200,"w":130,"h":90,"e":[["const0value","op('audiomod').module.gated(parent(), 0)"],["rate","me.time.rate"],["autoexportroot","parent()"],["const1value","op('audiomod').module.gated(parent(), 1)"],["const2value","op('audiomod').module.gated(parent(), 2)"],["const3value","op('audiomod').module.gated(parent(), 3)"]]},{"n":"am_select","ty":"selectCHOP","f":"CHOP","x":-625,"y":1000,"w":130,"h":90,"i":["in2"],"e":[["channames","parent().par.Audiochan.eval().strip() or '*'"],["autoexportroot","parent()"]]},{"n":"beat_rate","ty":"constantCHOP","f":"CHOP","x":-625,"y":750,"w":130,"h":90,"e":[["const0value","op('util').module.rate(parent())"],["rate","me.time.rate"],["autoexportroot","parent()"]]},{"n":"bg_shader","ty":"textDAT","f":"DAT","x":-100,"y":-575,"w":130,"h":90},{"n":"blobs_tex","ty":"choptoTOP","f":"TOP","x":950,"y":-200,"w":130,"h":90,"rf":["null_blobs"]},{"n":"draw_info","ty":"infoDAT","f":"DAT","x":1125,"y":-300,"w":130,"h":90,"rf":["draw"]},{"n":"labels_sw","ty":"switchTOP","f":"TOP","x":950,"y":675,"w":130,"h":90,"i":["none_1px","labels_txt"],"e":[["index","int(parent().par.Labels.eval() != 'off')"]]},{"n":"lines_geo","ty":"geometryCOMP","f":"COMP","x":1475,"y":600,"w":160,"h":130,"e":[["numinstances","op('pairs').numSamples if parent().par.Connect.eval() != 'off' else 0"]],"rf":["lines_mat","./out1"],"ch":1},{"n":"lines_mat","ty":"glslMAT","f":"MAT","x":1475,"y":300,"w":130,"h":90,"e":[["vec0valuex","op('in1').width"],["vec0valuey","op('in1').height"],["skelrootpath","parent()"],["vec1valuex","parent().par.Connectwidth.eval() * parent().par.Widthscale.eval()"],["vec1valuey","float(parent().par.Curve.eval() == 'arc')"],["vec1valuez","parent().par.Curveamount"],["vec1valuew","parent().par.Distfade"],["vec2valuex","parent().par.Connectcolorr"],["vec2valuey","parent().par.Connectcolorg"],["vec2valuez","parent().par.Connectcolorb"],["vec2valuew","parent().par.Connectopacity.eval() * op('util').module.alpha(parent())"],["vec3valuex","float(parent().par.Dash)"]],"rf":["lines_mat_vertex","lines_mat_pixel","blobs_tex","pairs_tex"]},{"n":"mask_info","ty":"infoDAT","f":"DAT","x":250,"y":-75,"w":130,"h":90,"rf":["an_mask"]},{"n":"null_info","ty":"nullCHOP","f":"CHOP","x":950,"y":-325,"w":130,"h":90,"i":["info"],"e":[["autoexportroot","parent()"]]},{"n":"null_mask","ty":"nullTOP","f":"TOP","x":425,"y":-200,"w":130,"h":90,"i":["an_mask"]},{"n":"pairs_tex","ty":"choptoTOP","f":"TOP","x":950,"y":425,"w":130,"h":90,"rf":["pairs"]},{"n":"pills_geo","ty":"geometryCOMP","f":"COMP","x":2175,"y":600,"w":160,"h":130,"e":[["numinstances","op('pills_spec').numRows - 1 if parent().par.Labelbg.eval() and parent().par.Labels.eval() != 'off' else 0"]],"rf":["pills_mat","./out1"],"ch":1},{"n":"pills_mat","ty":"glslMAT","f":"MAT","x":2175,"y":300,"w":130,"h":90,"e":[["vec0valuex","op('in1').width"],["vec0valuey","op('in1').height"],["skelrootpath","parent()"],["vec1valuex","parent().par.Labelbgcolorr"],["vec1valuey","parent().par.Labelbgcolorg"],["vec1valuez","parent().par.Labelbgcolorb"],["vec1valuew","parent().par.Labelbgopacity"],["vec2valuex","parent().par.Labelradius"]],"rf":["pills_mat_vertex","pills_mat_pixel","pills_tex"]},{"n":"pills_tex","ty":"choptoTOP","f":"TOP","x":950,"y":800,"w":130,"h":90,"rf":["pills_chop"]},{"n":"trails_cb","ty":"textDAT","f":"DAT","x":600,"y":550,"w":130,"h":90},{"n":"am_hitnull","ty":"nullCHOP","f":"CHOP","x":-450,"y":1350,"w":130,"h":90,"i":["am_hitlogic"],"e":[["cooktype","'always' if parent().par.Audio else 'selective'"],["autoexportroot","parent()"]]},{"n":"beat_speed","ty":"speedCHOP","f":"CHOP","x":-450,"y":750,"w":130,"h":90,"i":["beat_rate"],"e":[["autoexportroot","parent()"]]},{"n":"exec_track","ty":"executeDAT","f":"DAT","x":600,"y":-425,"w":130,"h":90,"e":[["fromop","parent()"]]},{"n":"gfx_render","ty":"renderTOP","f":"TOP","x":1650,"y":600,"w":130,"h":90,"e":[["resolutionw","op('in1').width"],["resolutionh","op('in1').height"]],"rf":["cam1","trails_geo","lines_geo","shapes_geo","pills_geo","*"]},{"n":"labels_txt","ty":"textTOP","f":"TOP","x":775,"y":675,"w":130,"h":90,"e":[["fontsizex","parent().par.Fontsize"],["fontcolorr","parent().par.Fontcolorr"],["fontcolorg","parent().par.Fontcolorg"],["fontcolorb","parent().par.Fontcolorb"],["fontalpha","parent().par.Fontopacity"],["resolutionw","op('in1').width"],["resolutionh","op('in1').height"]],"rf":["labels_spec"]},{"n":"null_beats","ty":"nullCHOP","f":"CHOP","x":-100,"y":750,"w":130,"h":90,"i":["beat_src"],"e":[["autoexportroot","parent()"]]},{"n":"null_blobs","ty":"nullCHOP","f":"CHOP","x":775,"y":-200,"w":130,"h":90,"i":["tracker"],"e":[["autoexportroot","parent()"]]},{"n":"param_exec","ty":"parameterexecuteDAT","f":"DAT","x":775,"y":-425,"w":130,"h":90,"e":[["fromop","parent()"]],"rf":[".."]},{"n":"pills_chop","ty":"dattoCHOP","f":"CHOP","x":775,"y":800,"w":130,"h":90,"e":[["rowindexend","me.inputTable.numRows - 1"],["rowexpr","re.match('.*',me.inputCell.val) != None"],["colindexend","me.inputTable.numCols - 1"],["colexpr","re.match('.*',me.inputCell.val) != None"],["autoexportroot","parent()"]],"rf":["pills_spec"]},{"n":"pills_spec","ty":"tableDAT","f":"DAT","x":600,"y":800,"w":130,"h":90},{"n":"shapes_geo","ty":"geometryCOMP","f":"COMP","x":1125,"y":600,"w":160,"h":130,"e":[["numinstances","int(op('info')['slots']) if parent().par.Shape.eval() != 'none' else 0"]],"rf":["shapes_mat","./out1"],"ch":1},{"n":"shapes_mat","ty":"glslMAT","f":"MAT","x":1125,"y":300,"w":130,"h":90,"e":[["vec0valuex","op('in1').width"],["vec0valuey","op('in1').height"],["skelrootpath","parent()"],["vec1valuex","['box', 'corners', 'circle', 'triangle', 'crosshair', 'dot', 'none'].index(parent().par.Shape.eval())"],["vec1valuey","parent().par.Linewidth.eval() * parent().par.Widthscale.eval()"],["vec1valuez","parent().par.Padding"],["vec1valuew","parent().par.Fixedsize.eval() if parent().par.Sizemode.eval() == 'fixed' else 0"],["vec2valuex","float(parent().par.Square)"],["vec2valuey","op('util').module.pulse(parent())"],["vec2valuez","parent().par.Cornerlength"],["vec2valuew","parent().par.Zoom"],["vec3valuex","parent().par.Linecolorr"]],"rf":["shapes_mat_vertex","shapes_mat_pixel","blobs_tex","in1"]},{"n":"tracker_cb","ty":"textDAT","f":"DAT","x":425,"y":-425,"w":130,"h":90},{"n":"trails_geo","ty":"geometryCOMP","f":"COMP","x":1825,"y":600,"w":160,"h":130,"e":[["numinstances","int(op('info')['slots']) if parent().par.Trails.eval() else 0"]],"rf":["trails_mat","./out1"],"ch":1},{"n":"trails_mat","ty":"glslMAT","f":"MAT","x":1825,"y":300,"w":130,"h":90,"e":[["vec0valuex","op('in1').width"],["vec0valuey","op('in1').height"],["skelrootpath","parent()"],["vec1valuex","parent().par.Trailwidth.eval() * parent().par.Widthscale.eval()"],["vec1valuey","parent().par.Taper"],["vec1valuez","32"],["vec2valuex","parent().par.Trailcolorr"],["vec2valuey","parent().par.Trailcolorg"],["vec2valuez","parent().par.Trailcolorb"],["vec2valuew","parent().par.Trailopacity.eval() * op('util').module.alpha(parent())"]],"rf":["trails_mat_vertex","trails_mat_pixel","trails_tex"]},{"n":"trails_tex","ty":"scriptTOP","f":"TOP","x":775,"y":550,"w":130,"h":90,"rf":["trails_cb"]},{"n":"am_exec_hit","ty":"chopexecuteDAT","f":"DAT","x":-275,"y":1350,"w":130,"h":90,"e":[["fromop","parent()"]],"rf":["am_hitnull"]},{"n":"am_hitlogic","ty":"logicCHOP","f":"CHOP","x":-625,"y":1350,"w":130,"h":90,"i":["am_hitin"],"e":[["autoexportroot","parent()"]]},{"n":"draw_shader","ty":"textDAT","f":"DAT","x":1125,"y":-150,"w":130,"h":90},{"n":"labels_spec","ty":"tableDAT","f":"DAT","x":600,"y":675,"w":130,"h":90},{"n":"mask_shader","ty":"textDAT","f":"DAT","x":100,"y":-75,"w":130,"h":90},{"n":"am_param_exec","ty":"parameterexecuteDAT","f":"DAT","x":-275,"y":1200,"w":130,"h":90,"e":[["fromop","parent()"]],"rf":[".."]},{"n":"lines_mat_info","ty":"infoDAT","f":"DAT","x":1475,"y":175,"w":130,"h":90,"rf":["lines_mat"]},{"n":"pills_mat_info","ty":"infoDAT","f":"DAT","x":2175,"y":175,"w":130,"h":90,"rf":["pills_mat"]},{"n":"lines_mat_pixel","ty":"textDAT","f":"DAT","x":1650,"y":450,"w":130,"h":90},{"n":"pills_mat_pixel","ty":"textDAT","f":"DAT","x":2350,"y":450,"w":130,"h":90},{"n":"shapes_mat_info","ty":"infoDAT","f":"DAT","x":1125,"y":175,"w":130,"h":90,"rf":["shapes_mat"]},{"n":"trails_mat_info","ty":"infoDAT","f":"DAT","x":1825,"y":175,"w":130,"h":90,"rf":["trails_mat"]},{"n":"lines_mat_vertex","ty":"textDAT","f":"DAT","x":1475,"y":450,"w":130,"h":90},{"n":"pills_mat_vertex","ty":"textDAT","f":"DAT","x":2175,"y":450,"w":130,"h":90},{"n":"shapes_mat_pixel","ty":"textDAT","f":"DAT","x":1300,"y":450,"w":130,"h":90},{"n":"trails_mat_pixel","ty":"textDAT","f":"DAT","x":2000,"y":450,"w":130,"h":90},{"n":"shapes_mat_vertex","ty":"textDAT","f":"DAT","x":1125,"y":450,"w":130,"h":90},{"n":"trails_mat_vertex","ty":"textDAT","f":"DAT","x":1825,"y":450,"w":130,"h":90}],"notes":{"Analysiswidth":"Resolución del análisis (alto con el aspecto de la entrada); 320 sobra casi siempre","Blur":"Antes del umbral","Threshold":"Brightness simple","Invert":"Brightness simple","Adaptive":"Brightness: compara con la media de su zona (aguanta cambios de luz)","Blocksize":"Brightness: compara con la media de su zona (aguanta cambios de luz)","Adaptoffset":"Brightness: compara con la media de su zona (aguanta cambios de luz)","Motionthreshold":"Motion: diferencia con un fondo que se adapta despacio","Bgadapt":"Motion: diferencia con un fondo que se adapta despacio","Keycolorr":"Color","Keycolorg":"Color","Keycolorb":"Color","Huerange":"Color","Minsat":"Color","Minval":"Color","Erode":"En la máscara (cv2), separan o juntan blobs","Dilate":"En la máscara (cv2), separan o juntan blobs","Minarea":"% del cuadro","Maxarea":"% del cuadro","Maxblobs":"1–128; los más grandes","Maxdistance":"En altos del cuadro: lo más lejos que se une un blob con uno anterior","Sizeweight":"Cuánto cuenta el parecido de tamaño al emparejar","Predict":"Empareja con la posición prevista; los perdidos siguen moviéndose","Smooth":"Suavizado de posición y tamaño","Confirm":"Tiempo antes de mostrarse (quita parpadeos)","Losttime":"Cuánto sigue vivo sin verse (se desvanece; si reaparece cerca, mismo id)","Reset":"Count = activos (solo lectura)","Count":"Count = activos (solo lectura)","Shape":"Rectangle · Rounded · Circle · Triangle · Diamond · Cross · X","Sizemode":"Same for All Panels: Size (All Panels) para las seis salidas","Padding":"Margen alrededor de toda la consola","Cornerlength":"Corners","Linecolorr":"Bordes de celda; 0 = sin líneas","Linecolorg":"Bordes de celda; 0 = sin líneas","Linecolorb":"Bordes de celda; 0 = sin líneas","Linewidth":"Ancho en píxeles de pantalla","Fill":"Cover / Stretch / Fit (letterbox)","Fillcolorr":"RGBA: relleno interior","Fillcolorg":"RGBA: relleno interior","Fillcolorb":"RGBA: relleno interior","Fillopacity":"Relleno del pico (Waveform), Filled del Scope, pasado de Bars","Zoom":"Zoom lento dentro de la celda (no sale del recorte)","Connect":"Off / Chain (by id) / Nearest / All within Distance (máx. 512 pares)","Neighbors":"Nearest: 1–6","Connectdist":"En altos del cuadro","Connectcolorr":"RGBA","Connectcolorg":"RGBA","Connectcolorb":"RGBA","Connectwidth":"Grosor de las líneas entre celdas","Distfade":"0 = todas iguales; 1 = más tenues cuanto más largas","Curveamount":"Straight / Arc","Dash":"Como plexusGEN","Dashlength":"Como plexusGEN","Gaplength":"Como plexusGEN","Dashspeed":"Como plexusGEN","Text":"Como liquidtypeGEN; Text DAT manda. Cada blob toma la frase id % n","Textdat":"Como liquidtypeGEN; Text DAT manda. Cada blob toma la frase id % n","Font":"Style = variantes reales de la familia (se corrige solo); Font File manda","Typeface":"Style = variantes reales de la familia (se corrige solo); Font File manda","Fontfile":"Style = variantes reales de la familia (se corrige solo); Font File manda","Labelpos":"Above / Below / Center / Right; Gap = separación de la forma (o de la pastilla)","Labeloffset":"Above / Below / Center / Right; Gap = separación de la forma (o de la pastilla)","Labelshiftx":"Mueve el texto","Labelshifty":"Mueve el texto","Labelbg":"Pastilla detrás del texto","Labelbgcolorr":"Pastilla detrás del texto","Labelbgcolorg":"Pastilla detrás del texto","Labelbgcolorb":"Pastilla detrás del texto","Labelbgopacity":"Pastilla detrás del texto","Labelpadx":"Radio alto = pastilla redonda","Labelpady":"Radio alto = pastilla redonda","Labelradius":"Radio alto = pastilla redonda","Sync":"<code>Timeline<\/code>: el reloj común de la librería · <code>Manual<\/code>: el BPM del módulo · <code>Free<\/code>: sin tempo","Bpm":"Tempo propio, solo con Sync = Manual","Resync":"Vuelve a poner el contador en fase: el siguiente golpe cae donde lo pulses","Pulseevery":"Golpe con caída","Pulseonhit":"Golpe con caída","Pulsesize":"Tamaño y opacidad que laten con el disparo","Pulsedecay":"Duración del golpe","Audio":"Off: los slots de audio dejan el par tal cual; los modos de golpe vuelven a beats","Audiosource":"Input (in N) / audioCTRL (no cable)","Audioctrl":"Menú vivo: hermanos primero, después el resto del proyecto","Audioinput":"Auto (Raw si &gt; 1 kHz) / Level (0-1) / Raw Audio","Audiochan":"Con Level: canal del nivel; <code>band1..3<\/code> se usan si existen","Lowsplit":"Solo Raw","Highsplit":"Solo Raw","Audiogain":"Solo Raw; × compensación interna por banda (1 / 2,5 / 10 / 1)","Lowtrim":"Por banda, también con audioCTRL","Midtrim":"Por banda, también con audioCTRL","Hightrim":"Por banda, también con audioCTRL","Audiogate":"Por debajo, 0; encima se reescala a 0..1","Audiolag":"Lag de subida y bajada","Hitlevel":"Umbral del golpe (mínimo 0,12 s entre golpes)","Levellow":"Lectura","Levelmid":"Lectura","Levelhigh":"Lectura","Levelfull":"Lectura","Hits":"Nº de golpes","M1target":"Destinos del módulo; al cambiar, Min / Max al rango del par","M1src":"Off / Audio Low / Mid / High / Full / Beat Pulse / Beat Random / LFO / Ramp","M1min":"Sin tope (el par sí recorta si su clampMax lo hace)","M1max":"Sin tope (el par sí recorta si su clampMax lo hace)","M1every":"1/4 … 32; solo Pulse / Random / LFO / Ramp","M1steps":"Cuantiza la salida en N pasos","M2target":"Destinos del módulo; al cambiar, Min / Max al rango del par","M2src":"Off / Audio Low / Mid / High / Full / Beat Pulse / Beat Random / LFO / Ramp","M2min":"Sin tope (el par sí recorta si su clampMax lo hace)","M2max":"Sin tope (el par sí recorta si su clampMax lo hace)","M2every":"1/4 … 32; solo Pulse / Random / LFO / Ramp","M2steps":"Cuantiza la salida en N pasos","M3target":"Destinos del módulo; al cambiar, Min / Max al rango del par","M3src":"Off / Audio Low / Mid / High / Full / Beat Pulse / Beat Random / LFO / Ramp","M3min":"Sin tope (el par sí recorta si su clampMax lo hace)","M3max":"Sin tope (el par sí recorta si su clampMax lo hace)","M3every":"1/4 … 32; solo Pulse / Random / LFO / Ramp","M3steps":"Cuantiza la salida en N pasos","M4target":"Destinos del módulo; al cambiar, Min / Max al rango del par","M4src":"Off / Audio Low / Mid / High / Full / Beat Pulse / Beat Random / LFO / Ramp","M4min":"Sin tope (el par sí recorta si su clampMax lo hace)","M4max":"Sin tope (el par sí recorta si su clampMax lo hace)","M4every":"1/4 … 32; solo Pulse / Random / LFO / Ramp","M4steps":"Cuantiza la salida en N pasos","M5target":"Destinos del módulo; al cambiar, Min / Max al rango del par","M5src":"Off / Audio Low / Mid / High / Full / Beat Pulse / Beat Random / LFO / Ramp","M5min":"Sin tope (el par sí recorta si su clampMax lo hace)","M5max":"Sin tope (el par sí recorta si su clampMax lo hace)","M5every":"1/4 … 32; solo Pulse / Random / LFO / Ramp","M5steps":"Cuantiza la salida en N pasos","M6target":"Destinos del módulo; al cambiar, Min / Max al rango del par","M6src":"Off / Audio Low / Mid / High / Full / Beat Pulse / Beat Random / LFO / Ramp","M6min":"Sin tope (el par sí recorta si su clampMax lo hace)","M6max":"Sin tope (el par sí recorta si su clampMax lo hace)","M6every":"1/4 … 32; solo Pulse / Random / LFO / Ramp","M6steps":"Cuantiza la salida en N pasos","Modtrigger":"Beats / Audio Hit (sin golpes posibles, beats)","Moddecay":"Beat Pulse = (1 − fase / Decay)²","Modglide":"Fundido entre el valor anterior y el nuevo","Showmask":"La zona en color, el resto en gris oscuro (para ajustar)","Opacity":"Fades como fracción de la vida","Drywet":"Mezcla entre la imagen original (0) y el efecto (1)","Bypass":"Deja pasar la entrada tal cual: el efecto no se procesa","Version":"Versión del módulo","Module":"Nombre original del módulo","Docs":"Solo lectura","Author":"Firma","License":"Puedes usarlo, cambiarlo y compartirlo citando a l1vmet3s.av","Attribution":"Texto para citar","Licenseurl":"La licencia entera"},"types":{"analyzeCHOP":["Resumeix molts valors en un: mitjana, màxim, potència.","Resume muchos valores en uno: media, máximo, potencia.","Sums up many values into one: average, maximum, power."],"audiofilterCHOP":["Deixa passar una part del so: greus, mitjos o aguts.","Deja pasar una parte del sonido: graves, medios o agudos.","Lets part of the sound through: lows, mids or highs."],"blurTOP":["Desenfoca.","Desenfoca.","Blurs."],"cameraCOMP":["La càmera.","La cámara.","The camera."],"chopexecuteDAT":["Executa Python quan canvia un canal: el cop d'un beat, per exemple.","Ejecuta Python cuando cambia un canal: el golpe de un beat, por ejemplo.","Runs Python when a channel changes: a beat hit, for instance."],"choptoTOP":["Converteix canals en una textura perquè un shader els llegeixi.","Convierte canales en una textura para que un shader los lea.","Turns channels into a texture so a shader can read them."],"constantCHOP":["Números fixos o calculats amb una expressió.","Números fijos o calculados con una expresión.","Fixed numbers, or numbers computed by an expression."],"constantTOP":["Un color pla, o una imatge buida d'un píxel que no costa res.","Un color plano, o una imagen vacía que no cuesta nada.","A flat colour, or an empty image that costs nothing."],"crossTOP":["Fos entre dues imatges: el Dry/Wet.","Fundido entre dos imágenes: el Dry/Wet.","Crossfades two images: the Dry/Wet."],"dattoCHOP":["Converteix una taula en canals.","Convierte una tabla en canales.","Turns a table into channels."],"executeDAT":["Executa Python al començament o al final de cada frame, o en carregar.","Ejecuta Python al principio o al final de cada frame, o al cargar.","Runs Python at the start or end of each frame, or on load."],"feedbackTOP":["La imatge del frame anterior: la memòria de l'efecte.","La imagen del frame anterior: la memoria del efecto.","The previous frame's image: the effect's memory."],"geometryCOMP":["La geometria que es dibuixa, sovint moltes còpies d'una mateixa peça.","La geometría que se dibuja, a menudo muchas copias de una misma pieza.","The geometry being drawn, often many copies of one piece."],"glslMAT":["Un material amb codi propi: decideix on cau cada vèrtex i de quin color és.","Un material con código propio: decide dónde cae cada vértice y de qué color es.","A material with its own code: decides where each vertex lands and its colour."],"glslTOP":["Un shader: un petit programa que s'executa per a cada píxel a la GPU.","Un shader: un pequeño programa que se ejecuta para cada píxel en la GPU.","A shader: a small program run for every pixel on the GPU."],"glslmultiTOP":["Un shader amb moltes entrades o diverses sortides.","Un shader con muchas entradas o varias salidas.","A shader with many inputs or several outputs."],"inCHOP":["Entrada de números del mòdul.","Entrada de números del módulo.","The module's number input."],"inTOP":["Entrada d'imatge del mòdul.","Entrada de imagen del módulo.","The module's image input."],"infoDAT":["Informa d'un altre operador: aquí, els errors de compilació del shader.","Informa de otro operador: aquí, los errores de compilación del shader.","Reports on another operator: here, the shader's compile errors."],"lagCHOP":["Suavitza un senyal: atac i caiguda.","Suaviza una señal: ataque y caída.","Smooths a signal: attack and release."],"logicCHOP":["Converteix un valor en 0 o 1 segons un llindar.","Convierte un valor en 0 o 1 según un umbral.","Turns a value into 0 or 1 by a threshold."],"mathCHOP":["Opera amb canals: multiplica, suma, canvia de rang.","Opera con canales: multiplica, suma, cambia de rango.","Operates on channels: multiplies, adds, remaps."],"mergeCHOP":["Ajunta canals de diversos CHOP.","Junta canales de varios CHOP.","Joins channels from several CHOPs."],"nullCHOP":["No fa res: és el punt net d'on llegeixen els altres.","No hace nada: es el punto limpio de donde leen los demás.","Does nothing: it's the clean point others read from."],"nullTOP":["No fa res: el punt net d'on llegeixen els altres.","No hace nada: el punto limpio de donde leen los demás.","Does nothing: the clean point others read from."],"outCHOP":["Sortida de números del mòdul.","Salida de números del módulo.","The module's number output."],"outTOP":["Sortida d'imatge del mòdul.","Salida de imagen del módulo.","The module's image output."],"parameterexecuteDAT":["Executa Python quan canvia un paràmetre del panell.","Ejecuta Python cuando cambia un parámetro del panel.","Runs Python when a panel parameter changes."],"renderTOP":["Dibuixa la geometria vista per la càmera.","Dibuja la geometría vista por la cámara.","Draws the geometry as seen by the camera."],"renderselectTOP":["Agafa una altra de les imatges que va deixar un render o un shader.","Coge otra de las imágenes que dejó un render o un shader.","Takes another of the images left by a render or shader."],"resolutionTOP":["Canvia la mida de la imatge.","Cambia el tamaño de la imagen.","Changes the image size."],"scriptCHOP":["Canals calculats amb Python i numpy.","Canales calculados con Python y numpy.","Channels computed with Python and numpy."],"scriptTOP":["Una imatge calculada amb numpy: gairebé sempre dades.","Una imagen calculada con numpy: casi siempre datos.","An image computed with numpy: nearly always data."],"selectCHOP":["Tria canals d'un altre CHOP.","Elige canales de otro CHOP.","Picks channels from another CHOP."],"speedCHOP":["Suma amb el temps: converteix velocitat en posició. Així es compten els beats.","Suma con el tiempo: convierte velocidad en posición. Así se cuentan los beats.","Adds up over time: turns speed into position. That's how beats are counted."],"switchCHOP":["Tria una de les entrades.","Elige una de las entradas.","Picks one of its inputs."],"switchTOP":["Tria una imatge. La que no es tria no es calcula.","Elige una imagen. La que no se elige no se calcula.","Picks an image. The one not picked isn't computed."],"tableDAT":["Una taula de files i columnes.","Una tabla de filas y columnas.","A table of rows and columns."],"textDAT":["Text: codi Python, un shader o una nota.","Texto: código Python, un shader o una nota.","Text: Python code, a shader or a note."],"textTOP":["Dibuixa text com a imatge.","Dibuja texto como imagen.","Draws text as an image."]}}</script>
+</main>
+<div class="wrap"><footer><span>l1vmet3s.av · <a href="https://github.com/l1vmet3s/touchdesigner">GitHub</a></span><span class="cc"><b>CC BY 4.0</b> <span data-l="ca" lang="ca"><a href="https://creativecommons.org/licenses/by/4.0/deed.ca">Creative Commons Reconeixement 4.0</a></span><span data-l="es" lang="es"><a href="https://creativecommons.org/licenses/by/4.0/deed.es">Creative Commons Reconocimiento 4.0</a></span><span data-l="en" lang="en"><a href="https://creativecommons.org/licenses/by/4.0/deed.en">Creative Commons Attribution 4.0</a></span></span></footer></div>
+<script src="docs.js"></script>
+</body>
+</html>

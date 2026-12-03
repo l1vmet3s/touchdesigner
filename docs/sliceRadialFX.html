@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sliceRadialFX · l1vmet3s.av</title>
+<meta name="description" content="Cuts the image into rings and sectors and shuffles them like a round jigsaw.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Redaction+35:ital,wght@0,400;0,700;1,400&family=Datatype:wdth,wght@50..100,100..900&display=swap">
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+<div class="top"><div class="wrap"><a class="brand" href="index.html">l1vmet3s<span>.av</span></a><nav><a href="index.html" aria-current="page"><span data-l="ca" lang="ca">Mòduls</span><span data-l="es" lang="es">Módulos</span><span data-l="en" lang="en">Modules</span></a><a href="news.html"><span data-l="ca" lang="ca">Novetats</span><span data-l="es" lang="es">Novedades</span><span data-l="en" lang="en">News</span></a><a href="start.html"><span data-l="ca" lang="ca">Començar</span><span data-l="es" lang="es">Empezar</span><span data-l="en" lang="en">Start</span></a><a href="concepts.html"><span data-l="ca" lang="ca">Idees</span><span data-l="es" lang="es">Ideas</span><span data-l="en" lang="en">Ideas</span></a><a href="method.html"><span data-l="ca" lang="ca">Taller</span><span data-l="es" lang="es">Taller</span><span data-l="en" lang="en">Workshop</span></a></nav>
+<div class="langs" role="group" aria-label="Idioma"><button data-lang="ca">CA</button><button data-lang="es">ES</button><button data-lang="en">EN</button></div></div></div>
+<main>
+<div class="r-fx"><header class="wrap mh"><div class="crumb"><a href="index.html"><span data-l="ca" lang="ca">Mòduls</span><span data-l="es" lang="es">Módulos</span><span data-l="en" lang="en">Modules</span></a><span>/</span><a href="index.html?fam=FX#moduls">FX</a></div>
+<h1>sliceRadial<i>FX</i></h1><p class="lead"><span data-l="ca" lang="ca">Trosseja la imatge en anells i sectors i els baralla com un trencaclosques rodó.</span><span data-l="es" lang="es">Trocea la imagen en anillos y sectores y los baraja como un rompecabezas redondo.</span><span data-l="en" lang="en">Cuts the image into rings and sectors and shuffles them like a round jigsaw.</span></p>
+<div class="facts"><span>v<b>1.0.0</b></span><span><b>17</b> <span data-l="ca" lang="ca">controls</span><span data-l="es" lang="es">controles</span><span data-l="en" lang="en">controls</span></span><span><b>10</b> <span data-l="ca" lang="ca">operadors</span><span data-l="es" lang="es">operadores</span><span data-l="en" lang="en">operators</span></span><span><b>104</b> <span data-l="ca" lang="ca">línies de codi</span><span data-l="es" lang="es">líneas de código</span><span data-l="en" lang="en">lines of code</span></span><span><b>3</b> KB</span></div><div class="getbar"><a class="btn primary" href="../tox/FX/sliceRadialFX.tox" download><span data-l="ca" lang="ca">Baixa</span><span data-l="es" lang="es">Descargar</span><span data-l="en" lang="en">Download</span> sliceRadialFX.tox</a></div></header>
+<div class="wrap mbody"><aside class="rail"><ol><li><a href="#look"><span data-l="ca" lang="ca">Mirar</span><span data-l="es" lang="es">Mirar</span><span data-l="en" lang="en">Look</span></a></li><li><a href="#use"><span data-l="ca" lang="ca">Usar</span><span data-l="es" lang="es">Usar</span><span data-l="en" lang="en">Use</span></a></li><li><a href="#pars"><span data-l="ca" lang="ca">Paràmetres</span><span data-l="es" lang="es">Parámetros</span><span data-l="en" lang="en">Parameters</span></a></li><li><a href="#understand"><span data-l="ca" lang="ca">Entendre</span><span data-l="es" lang="es">Entender</span><span data-l="en" lang="en">Understand</span></a></li><li><a href="#inside"><span data-l="ca" lang="ca">Per dins</span><span data-l="es" lang="es">Por dentro</span><span data-l="en" lang="en">Inside</span></a></li><li><a href="#workshop"><span data-l="ca" lang="ca">Taller</span><span data-l="es" lang="es">Taller</span><span data-l="en" lang="en">Workshop</span></a></li></ol></aside><div>
+<section id="look" aria-label="Look">
+<div class="mimg"><img src="img/sliceRadialFX.webp" width="1120" height="630" alt="sliceRadialFX"></div>
+<div class="ports"><ul><li><b>in1</b><span class="fm">TOP</span></li></ul><div class="bx">sliceRadialFX</div><ul class="o"><li><b>out1</b><span class="fm">TOP</span></li></ul></div></section>
+<section id="use"><div class="sec-head"><h2><span data-l="ca" lang="ca">Usar</span><span data-l="es" lang="es">Usar</span><span data-l="en" lang="en">Use</span></h2></div><div class="stackv">
+<div class="try"><b><span data-l="ca" lang="ca">Prova això</span><span data-l="es" lang="es">Prueba esto</span><span data-l="en" lang="en">Try this</span></b><p><span data-l="ca" lang="ca">Posa <code>Sectors</code> a 12 i puja <code>Amount</code> a poc a poc: cada vegada hi ha més trossos canviats de lloc, sense que se&#x27;n perdi cap.</span><span data-l="es" lang="es">Pon <code>Sectors</code> a 12 y sube <code>Amount</code> poco a poco: cada vez hay más trozos cambiados de sitio, sin que se pierda ninguno.</span><span data-l="en" lang="en">Set <code>Sectors</code> to 12 and raise <code>Amount</code> slowly: more and more pieces change places, and none is lost.</span></p></div>
+<p class="esn"><span data-l="ca" lang="ca">Aquesta part és en castellà.</span><span data-l="es" lang="es"></span><span data-l="en" lang="en">This part is in Spanish.</span></p>
+<div class="md" lang="es"><ol><li>Conecta la imagen a <code>in1</code>.</li><li>Anillos que giran: Sectors 0, Rings 8, Amount 0 y Rotate arriba.</li><li>Rompecabezas: Sectors 12, Rings 4, Rotate 0 y sube Amount.</li><li>Cambio a tempo: suma a Seed el canal <code>count</code> de <a href="beatCTRL.html"><code>beatCTRL</code></a>.</li><li>La versión en rejilla recta, con mucho más control, es <a href="tiledeformFX.html"><code>tiledeformFX</code></a>.</li></ol></div>
+<h3><span data-l="ca" lang="ca">Va bé amb</span><span data-l="es" lang="es">Va bien con</span><span data-l="en" lang="en">Goes well with</span></h3><div class="mate"><a class="r-fx" href="tiledeformFX.html">tiledeformFX</a><a class="r-ctrl" href="beatCTRL.html">beatCTRL</a></div>
+</div></section>
+<section id="pars"><div class="sec-head"><h2><span data-l="ca" lang="ca">Paràmetres</span><span data-l="es" lang="es">Parámetros</span><span data-l="en" lang="en">Parameters</span></h2></div><p class="hint" style="margin-bottom:16px"><span data-l="ca" lang="ca">El panell real del mòdul amb els seus valors per defecte. Prem una fila per saber què fa; les notes són en castellà.</span><span data-l="es" lang="es">El panel real del módulo con sus valores por defecto. Pulsa una fila para saber qué hace.</span><span data-l="en" lang="en">The module's real panel with its default values. Press a row to see what it does; notes are in Spanish.</span></p><div class="pp" id="panel"></div></section>
+<section id="understand"><div class="sec-head"><h2><span data-l="ca" lang="ca">Entendre</span><span data-l="es" lang="es">Entender</span><span data-l="en" lang="en">Understand</span></h2></div><div class="stackv"><p class="big"><span data-l="ca" lang="ca">Una taula diu de quin tros ha de venir cada tros. Com que és una permutació, cap tros no es perd ni es repeteix.</span><span data-l="es" lang="es">Una tabla dice de qué trozo debe venir cada trozo. Como es una permutación, ningún trozo se pierde ni se repite.</span><span data-l="en" lang="en">A table says which piece each piece must come from. Because it is a permutation, no piece is lost or repeated.</span></p>
+<h3><span data-l="ca" lang="ca">Les idees que hi ha a sota</span><span data-l="es" lang="es">Las ideas que hay debajo</span><span data-l="en" lang="en">The ideas underneath</span></h3><div class="mate"><a href="concepts.html#textures"><span data-l="ca" lang="ca">Imatges com a dades</span><span data-l="es" lang="es">Imágenes como datos</span><span data-l="en" lang="en">Images as data</span></a></div>
+</div></section>
+<section id="inside"><div class="sec-head"><h2><span data-l="ca" lang="ca">Per dins</span><span data-l="es" lang="es">Por dentro</span><span data-l="en" lang="en">Inside</span></h2></div><div class="netbar" id="netbar"></div><div class="inside"><div class="net" id="net"></div><aside class="info" id="netinfo" aria-live="polite"></aside></div>
+<div style="margin-top:24px"><p class="esn"><span data-l="ca" lang="ca">Aquesta part és en castellà.</span><span data-l="es" lang="es"></span><span data-l="en" lang="en">This part is in Spanish.</span></p>
+<details class="fold "><summary>El recorrido de la señal <small>esquema en texto</small></summary><div class="in md"><pre class="code">permTable (Script TOP) ── entrada 1 de glsl1
+in1 ──┬── glsl1 (slice_pixel) ── cross1 ── switch1 ── out1
+      ├──────────────────────────┘ (0 = original)  │
+      └────────────────────────────────────────────┘ (Bypass)</pre></div></details>
+<details class="fold "><summary>Operador a operador <small>configuración clave</small></summary><div class="in md"><ul><li><b>permTable</b> (Script TOP): calcula con numpy una tabla de Sectors × Rings píxeles. Cada píxel dice de qué sector (R) y anillo (G) viene ese trozo y cuánto gira (B). Solo se recalcula al cambiar un control.</li><li><b>glsl1</b>: pasa el píxel a coordenadas polares, mira en la tabla de dónde tiene que leer, deshace el cambio y lee la imagen ahí.</li><li><b>cross1</b>: <code>cross = parent().par.Drywet</code> (0 = original, 1 = efecto).</li><li><b>switch1</b>: <code>index = parent().par.Bypass</code> (0 = <code>cross1</code>, 1 = <code>in1</code>). Con Bypass On nadie pide el shader y no se procesa.</li></ul></div></details>
+</div>
+</section>
+<section id="workshop"><div class="sec-head"><h2><span data-l="ca" lang="ca">Taller</span><span data-l="es" lang="es">Taller</span><span data-l="en" lang="en">Workshop</span></h2></div><div class="stackv">
+<h3><span data-l="ca" lang="ca">El codi</span><span data-l="es" lang="es">El código</span><span data-l="en" lang="en">The code</span></h3><div><details class="fold src" id="src-slice_pixel"><summary><code>slice_pixel</code> <small>glsl · 69 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="glsl">out vec4 fragColor;
+
+uniform vec2  uCenter;     // centro del efecto (0..1)
+uniform float uRadius;     // radio maximo del efecto (fuera = pass-through)
+uniform float uRotate;     // rotacion angular maxima por celda (en vueltas)
+uniform int   uBorderMode; // 0 = mirror, 1 = repeat
+
+#define TWO_PI 6.28318530718
+
+// envuelve una coordenada UV que se sale de [0,1]
+float wrapUV(float x, int mode) {
+    if (mode == 1) return fract(x);              // repeat (duplica/tilea)
+    return 1.0 - abs(1.0 - mod(x, 2.0));         // mirror (refleja, por defecto)
+}
+
+void main() {
+    vec2 uv = vUV.st;
+    vec2 res = uTD2DInfos[0].res.zw;   // (width, height) de la imagen
+    float aspect = res.x / res.y;
+
+    // coordenada centrada + correccion de aspecto (circulos redondos)
+    vec2 p = uv - uCenter;
+    p.x *= aspect;
+    float r = length(p);
+
+    // fuera del radio del efecto: la imagen pasa sin tocar
+    if (r &gt; uRadius) {
+        fragColor = TDOutputSwizzle(texture(sTD2DInputs[0], uv));
+        return;
+    }
+
+    vec2 grid = uTD2DInfos[1].res.zw;   // (sectors, rings) = resolucion de la tabla
+    float sectors = grid.x;
+    float rings   = grid.y;
+
+    // polares -&gt; celda destino
+    float a01     = fract(atan(p.y, p.x) / TWO_PI);   // angulo normalizado [0,1)
+    float ringF   = (r / uRadius) * rings;            // [0, rings)
+    float sectorF = a01 * sectors;                    // [0, sectors)
+
+    float ring   = clamp(floor(ringF), 0.0, rings - 1.0);
+    float sector = floor(sectorF);
+    float lr = ringF   - ring;      // local radial  [0,1)
+    float la = sectorF - sector;    // local angular [0,1)
+
+    // lookup: de que celda origen tira esta celda destino + rotacion
+    vec2 tableUV = vec2((sector + 0.5) / sectors, (ring + 0.5) / rings);
+    vec4 entry = texture(sTD2DInputs[1], tableUV);
+    float srcSector = floor(entry.x + 0.5);
+    float srcRing   = floor(entry.y + 0.5);
+    float rot       = entry.z;      // -1..1
+
+    // reconstruir polar de origen: misma posicion local, rotada angularmente
+    float srcR   = ((srcRing + lr) / rings) * uRadius;
+    float srcA   = fract((srcSector + la) / sectors + rot * uRotate);
+    float srcAng = srcA * TWO_PI;
+
+    // volver a cartesiano y deshacer la correccion de aspecto
+    vec2 srcP = vec2(cos(srcAng), sin(srcAng)) * srcR;
+    srcP.x /= aspect;
+    vec2 srcUV = uCenter + srcP;
+
+    // envolver la UV de origen si se sale de la imagen (aqui es donde salia el negro)
+    srcUV = vec2(wrapUV(srcUV.x, uBorderMode),
+                 wrapUV(srcUV.y, uBorderMode));
+
+    vec4 col = texture(sTD2DInputs[0], srcUV);
+    fragColor = TDOutputSwizzle(col);
+}</pre></details><details class="fold src" id="src-script1_callbacks"><summary><code>script1_callbacks</code> <small>python · 35 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python">import numpy as np
+
+def onCook(scriptOp):
+    sectors = max(int(parent().par.Sectors), 1)
+    rings   = max(int(parent().par.Rings), 1)
+    amount  = parent().par.Amount.eval()
+    seed    = int(parent().par.Seed)
+
+    ncells = sectors * rings
+    rng = np.random.RandomState(seed)
+
+    # --- barajado: bijeccion real dentro del subconjunto elegido ---
+    perm = np.arange(ncells)
+    order = rng.permutation(ncells)
+    k = int(round(amount * ncells))
+    if k &gt;= 2:
+        subset = order[:k]
+        perm[subset] = rng.permutation(subset)
+
+    src_sector = perm % sectors
+    src_ring   = perm // sectors
+
+    # --- rotacion angular aleatoria por celda (-1..1 vueltas), organica ---
+    rot = rng.uniform(-1.0, 1.0, size=ncells).astype(np.float32)
+
+    # 4 canales: R=srcSector, G=srcRing, B=rot, A=libre
+    out = np.zeros((rings, sectors, 4), dtype=np.float32)
+    dest = np.arange(ncells)
+    dy, dx = dest // sectors, dest % sectors
+    out[dy, dx, 0] = src_sector
+    out[dy, dx, 1] = src_ring
+    out[dy, dx, 2] = rot
+
+    scriptOp.copyNumpyArray(out)
+    return</pre></details></div>
+<div><p class="esn"><span data-l="ca" lang="ca">Aquesta part és en castellà.</span><span data-l="es" lang="es"></span><span data-l="en" lang="en">This part is in Spanish.</span></p>
+<details class="fold "><summary>Decisiones de diseño</summary><div class="in md"><ul><li>El barajado es una <b>permutación</b> hecha en numpy y no un azar dentro del shader: ningún trozo se pierde ni se repite.</li><li>Amount baraja un subconjunto entre sí mismo, así que a medio camino sigue siendo una permutación.</li><li>Las coordenadas se corrigen con la proporción de la imagen: los anillos son círculos también en 16:9.</li></ul></div></details>
+<details class="fold "><summary>Lo que falló y cómo se arregló</summary><div class="in md"><div class="table-wrap"><table><thead><tr><th>Síntoma</th><th>Causa</th><th>Solución</th></tr></thead><tbody><tr><td>Zonas negras en los trozos</td><td>Un trozo girado lee fuera de la imagen</td><td>Border Mode: la coordenada se refleja o se repite</td></tr><tr><td>Trozos con mezcla de dos celdas en el borde</td><td>Leer la tabla en el borde de una celda mezcla dos</td><td>Se lee siempre en el centro de la celda (<code>sector + 0.5</code>) y se redondea</td></tr></tbody></table></div></div></details>
+<details class="fold "><summary>Cuánto cuesta</summary><div class="in md"><p>Un solo shader de una pasada con dos lecturas por píxel (la tabla y la imagen); la tabla se hace en la CPU solo al cambiar un control. No hay nada que se recalcule si la imagen y los controles no cambian. Sin medida de tiempo propia.</p></div></details>
+</div>
+</div></section>
+<div class="pn"><a class="r-fx" href="chromaFX.html">← chromaFX</a><a class="r-fx" href="ditherFX.html">ditherFX →</a></div></div></div></div>
+<script type="application/json" id="mod-data">{"name":"sliceRadialFX","ver":"1.0.0","pages":[{"page":"Slice","pars":[{"n":"Rings","l":"Rings","s":"Int","t":"Rings","d":8,"r":[0.0,64.0]},{"n":"Sectors","l":"Sectors","s":"Int","t":"Sectors","d":0,"r":[0.0,64.0]},{"n":"Amount","l":"Amount","s":"Float","t":"Amount","d":0.0,"r":[0.0,1.0]},{"n":"Bordermode","l":"Bordermode","s":"Menu","t":"Bordermode","d":"mirror","m":["Mirror","Repeat"],"mn":["mirror","repeat"]},{"n":"Seed","l":"Seed","s":"Int","t":"Seed","d":14383,"r":[0.0,50000.0]},{"n":"Rotate","l":"Rotate","s":"Float","t":"Rotate","d":0.164,"r":[0.0,1.0]},{"n":"Centerx","l":"Center X","s":"Float","t":"Centerx","d":0.5,"r":[0.0,1.0]},{"n":"Centery","l":"Center Y","s":"Float","t":"Centery","d":0.5,"r":[0.0,1.0]},{"n":"Radius","l":"Radius","s":"Float","t":"Radius","d":0.97,"r":[0.0,2.0]},{"n":"Drywet","l":"Dry/Wet","s":"Float","t":"Drywet","d":1.0,"r":[0.0,1.0]},{"n":"Bypass","l":"Bypass","s":"Toggle","t":"Bypass","d":false}]},{"page":"About","pars":[{"n":"Version","l":"Version","s":"Str","t":"Version","ro":1,"d":"1.0.0"},{"n":"Module","l":"Module","s":"Str","t":"Module","ro":1,"d":"sliceRadialFX · Módulo 9 · FX"},{"n":"Author","l":"Author","s":"Str","t":"Author","ro":1,"sec":1,"d":"l1vmet3s.av"},{"n":"License","l":"License","s":"Str","t":"License","ro":1,"d":"CC BY 4.0 · Creative Commons Attribution 4.0 International"},{"n":"Attribution","l":"Attribution","s":"Str","t":"Attribution","ro":1,"d":"sliceRadialFX 1.0.0 by l1vmet3s.av, CC BY 4.0"},{"n":"Licenseurl","l":"License URL","s":"Str","t":"Licenseurl","ro":1,"d":"https://creativecommons.org/licenses/by/4.0/"}]}],"net":[{"n":"in1","ty":"inTOP","f":"TOP","x":-625,"y":100,"w":130,"h":90},{"n":"out1","ty":"outTOP","f":"TOP","x":300,"y":0,"w":130,"h":90,"i":["switch1"]},{"n":"glsl1","ty":"glslTOP","f":"TOP","x":-400,"y":0,"w":130,"h":90,"i":["in1","permTable"],"e":[["vec0valuex","parent().par.Centerx"],["vec0valuey","parent().par.Centery"],["vec1valuex","parent().par.Radius"],["vec2valuex","parent().par.Rotate"],["vec3valuex","parent().par.Bordermode.menuIndex"]],"rf":["slice_pixel","glsl1_compute"]},{"n":"cross1","ty":"crossTOP","f":"TOP","x":-100,"y":125,"w":130,"h":90,"i":["in1","glsl1"],"e":[["cross","parent().par.Drywet"]]},{"n":"switch1","ty":"switchTOP","f":"TOP","x":100,"y":0,"w":130,"h":90,"i":["cross1","in1"],"e":[["index","parent().par.Bypass"]]},{"n":"permTable","ty":"scriptTOP","f":"TOP","x":-400,"y":-250,"w":130,"h":90,"rf":["script1_callbacks"]},{"n":"glsl1_info","ty":"infoDAT","f":"DAT","x":-240,"y":-120,"w":130,"h":90,"dk":"glsl1","rf":["glsl1"]},{"n":"slice_pixel","ty":"textDAT","f":"DAT","x":-400,"y":-120,"w":130,"h":90,"dk":"glsl1"},{"n":"glsl1_compute","ty":"textDAT","f":"DAT","x":-80,"y":-120,"w":130,"h":90,"dk":"glsl1"},{"n":"script1_callbacks","ty":"textDAT","f":"DAT","x":-400,"y":-370,"w":130,"h":90,"dk":"permTable"}],"notes":{"Rings":"Nº de anillos (0 cuenta como 1)","Sectors":"Nº de sectores (0 cuenta como 1)","Amount":"Qué parte de los trozos se baraja. 0 = cada uno en su sitio · 1 = todos entran en el sorteo","Bordermode":"Qué se lee cuando un trozo pide imagen de fuera del cuadro: Mirror (reflejo) o Repeat (repite)","Seed":"Otra semilla, otro barajado","Rotate":"Giro al azar de cada trozo alrededor del centro, en vueltas. Actúa también con Amount 0","Centerx":"Centro del efecto, en horizontal","Centery":"Centro del efecto, en vertical","Radius":"Hasta dónde llega. Fuera, la imagen pasa sin tocar","Drywet":"Mezcla entre la imagen original (0) y el efecto (1)","Bypass":"Deja pasar la entrada tal cual: el shader no se procesa","Version":"Versión del módulo","Module":"Nombre original del módulo","Author":"Firma","License":"Puedes usarlo, cambiarlo y compartirlo citando a l1vmet3s.av","Attribution":"Texto para citar","Licenseurl":"La licencia entera"},"types":{"crossTOP":["Fos entre dues imatges: el Dry/Wet.","Fundido entre dos imágenes: el Dry/Wet.","Crossfades two images: the Dry/Wet."],"glslTOP":["Un shader: un petit programa que s'executa per a cada píxel a la GPU.","Un shader: un pequeño programa que se ejecuta para cada píxel en la GPU.","A shader: a small program run for every pixel on the GPU."],"inTOP":["Entrada d'imatge del mòdul.","Entrada de imagen del módulo.","The module's image input."],"infoDAT":["Informa d'un altre operador: aquí, els errors de compilació del shader.","Informa de otro operador: aquí, los errores de compilación del shader.","Reports on another operator: here, the shader's compile errors."],"outTOP":["Sortida d'imatge del mòdul.","Salida de imagen del módulo.","The module's image output."],"scriptTOP":["Una imatge calculada amb numpy: gairebé sempre dades.","Una imagen calculada con numpy: casi siempre datos.","An image computed with numpy: nearly always data."],"switchTOP":["Tria una imatge. La que no es tria no es calcula.","Elige una imagen. La que no se elige no se calcula.","Picks an image. The one not picked isn't computed."],"textDAT":["Text: codi Python, un shader o una nota.","Texto: código Python, un shader o una nota.","Text: Python code, a shader or a note."]}}</script>
+</main>
+<div class="wrap"><footer><span>l1vmet3s.av · <a href="https://github.com/l1vmet3s/touchdesigner">GitHub</a></span><span class="cc"><b>CC BY 4.0</b> <span data-l="ca" lang="ca"><a href="https://creativecommons.org/licenses/by/4.0/deed.ca">Creative Commons Reconeixement 4.0</a></span><span data-l="es" lang="es"><a href="https://creativecommons.org/licenses/by/4.0/deed.es">Creative Commons Reconocimiento 4.0</a></span><span data-l="en" lang="en"><a href="https://creativecommons.org/licenses/by/4.0/deed.en">Creative Commons Attribution 4.0</a></span></span></footer></div>
+<script src="docs.js"></script>
+</body>
+</html>

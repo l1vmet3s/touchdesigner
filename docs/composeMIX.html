@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>composeMIX · l1vmet3s.av</title>
+<meta name="description" content="Composes four layers at native size on a canvas: position, rotation, scale, crop, order, opacity and blending.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Redaction+35:ital,wght@0,400;0,700;1,400&family=Datatype:wdth,wght@50..100,100..900&display=swap">
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+<div class="top"><div class="wrap"><a class="brand" href="index.html">l1vmet3s<span>.av</span></a><nav><a href="index.html" aria-current="page"><span data-l="ca" lang="ca">Mòduls</span><span data-l="es" lang="es">Módulos</span><span data-l="en" lang="en">Modules</span></a><a href="news.html"><span data-l="ca" lang="ca">Novetats</span><span data-l="es" lang="es">Novedades</span><span data-l="en" lang="en">News</span></a><a href="start.html"><span data-l="ca" lang="ca">Començar</span><span data-l="es" lang="es">Empezar</span><span data-l="en" lang="en">Start</span></a><a href="concepts.html"><span data-l="ca" lang="ca">Idees</span><span data-l="es" lang="es">Ideas</span><span data-l="en" lang="en">Ideas</span></a><a href="method.html"><span data-l="ca" lang="ca">Taller</span><span data-l="es" lang="es">Taller</span><span data-l="en" lang="en">Workshop</span></a></nav>
+<div class="langs" role="group" aria-label="Idioma"><button data-lang="ca">CA</button><button data-lang="es">ES</button><button data-lang="en">EN</button></div></div></div>
+<main>
+<div class="r-fx"><header class="wrap mh"><div class="crumb"><a href="index.html"><span data-l="ca" lang="ca">Mòduls</span><span data-l="es" lang="es">Módulos</span><span data-l="en" lang="en">Modules</span></a><span>/</span><a href="index.html?fam=MIX#moduls">MIX</a></div>
+<h1>compose<i>MIX</i></h1><p class="lead"><span data-l="ca" lang="ca">Compon quatre capes a la seva mida original sobre un llenç: posició, gir, escala, retall, ordre, opacitat i barreja.</span><span data-l="es" lang="es">Compone cuatro capas a su tamaño original sobre un lienzo: posición, giro, escala, recorte, orden, opacidad y mezcla.</span><span data-l="en" lang="en">Composes four layers at native size on a canvas: position, rotation, scale, crop, order, opacity and blending.</span></p>
+<div class="facts"><span>v<b>1.1.0</b></span><span><b>89</b> <span data-l="ca" lang="ca">controls</span><span data-l="es" lang="es">controles</span><span data-l="en" lang="en">controls</span></span><span><b>16</b> <span data-l="ca" lang="ca">operadors</span><span data-l="es" lang="es">operadores</span><span data-l="en" lang="en">operators</span></span><span><b>219</b> <span data-l="ca" lang="ca">línies de codi</span><span data-l="es" lang="es">líneas de código</span><span data-l="en" lang="en">lines of code</span></span><span><b>11</b> KB</span></div><div class="getbar"><a class="btn primary" href="../tox/MIX/composeMIX.tox" download><span data-l="ca" lang="ca">Baixa</span><span data-l="es" lang="es">Descargar</span><span data-l="en" lang="en">Download</span> composeMIX.tox</a></div></header>
+<div class="wrap mbody"><aside class="rail"><ol><li><a href="#look"><span data-l="ca" lang="ca">Mirar</span><span data-l="es" lang="es">Mirar</span><span data-l="en" lang="en">Look</span></a></li><li><a href="#use"><span data-l="ca" lang="ca">Usar</span><span data-l="es" lang="es">Usar</span><span data-l="en" lang="en">Use</span></a></li><li><a href="#pars"><span data-l="ca" lang="ca">Paràmetres</span><span data-l="es" lang="es">Parámetros</span><span data-l="en" lang="en">Parameters</span></a></li><li><a href="#understand"><span data-l="ca" lang="ca">Entendre</span><span data-l="es" lang="es">Entender</span><span data-l="en" lang="en">Understand</span></a></li><li><a href="#inside"><span data-l="ca" lang="ca">Per dins</span><span data-l="es" lang="es">Por dentro</span><span data-l="en" lang="en">Inside</span></a></li><li><a href="#workshop"><span data-l="ca" lang="ca">Taller</span><span data-l="es" lang="es">Taller</span><span data-l="en" lang="en">Workshop</span></a></li></ol></aside><div>
+<section id="look" aria-label="Look">
+<div class="mimg"><img src="img/composeMIX.webp" width="1120" height="630" alt="composeMIX"></div>
+<div class="ports"><ul><li><b>in1</b><span class="fm">TOP</span></li><li><b>in2</b><span class="fm">TOP</span></li><li><b>in3</b><span class="fm">TOP</span></li><li><b>in4</b><span class="fm">TOP</span></li></ul><div class="bx">composeMIX</div><ul class="o"><li><b>out1</b><span class="fm">TOP</span><em>Composition</em></li></ul></div></section>
+<section id="use"><div class="sec-head"><h2><span data-l="ca" lang="ca">Usar</span><span data-l="es" lang="es">Usar</span><span data-l="en" lang="en">Use</span></h2></div><div class="stackv">
+<div class="try"><b><span data-l="ca" lang="ca">Prova això</span><span data-l="es" lang="es">Prueba esto</span><span data-l="en" lang="en">Try this</span></b><p><span data-l="ca" lang="ca">Posa <code>Viewer</code> en Guides: veuràs el marc, el número i el punt d&#x27;ancoratge de cada capa.</span><span data-l="es" lang="es">Pon <code>Viewer</code> en Guides: verás el marco, el número y el punto de anclaje de cada capa.</span><span data-l="en" lang="en">Set <code>Viewer</code> to Guides: you&#x27;ll see each layer&#x27;s frame, number and anchor point.</span></p></div>
+<p class="esn"><span data-l="ca" lang="ca">Aquesta part és en castellà.</span><span data-l="es" lang="es"></span><span data-l="en" lang="en">This part is in Spanish.</span></p>
+<div class="md" lang="es"><ol><li>Arrastrar <code>tox/MIX/composeMIX.tox</code> al proyecto y conectar hasta 4 fuentes (<code>in1</code> = Layer 1, la de encima).</li><li><b>Canvas</b>: Project o Custom y el fondo (alpha 0 para componer encima de otra cosa).</li><li><b>Layer k</b>: Position X / Y para colocar, Scale (1 = tamaño real), Rotate, Stretch; Anchor para girar o escalar desde una esquina; Crop para recortar; Order para cambiar el apilado (1 = encima); Blend y Opacity para la mezcla.</li><li><b>Guides</b> → Node Viewer = Guides para ver marcos, números y anclas mientras se compone.</li><li>Reset Transform devuelve una capa a su sitio y tamaño natural.</li></ol></div>
+<h3><span data-l="ca" lang="ca">Va bé amb</span><span data-l="es" lang="es">Va bien con</span><span data-l="en" lang="en">Goes well with</span></h3><div class="mate"><a class="r-fx" href="mixer6MIX.html">mixer6MIX</a><a class="r-fx" href="switcherMIX.html">switcherMIX</a><a class="r-fx" href="analogFX.html">analogFX</a></div>
+</div></section>
+<section id="pars"><div class="sec-head"><h2><span data-l="ca" lang="ca">Paràmetres</span><span data-l="es" lang="es">Parámetros</span><span data-l="en" lang="en">Parameters</span></h2></div><p class="hint" style="margin-bottom:16px"><span data-l="ca" lang="ca">El panell real del mòdul amb els seus valors per defecte. Prem una fila per saber què fa; les notes són en castellà.</span><span data-l="es" lang="es">El panel real del módulo con sus valores por defecto. Pulsa una fila para saber qué hace.</span><span data-l="en" lang="en">The module's real panel with its default values. Press a row to see what it does; notes are in Spanish.</span></p><div class="pp" id="panel"></div></section>
+<section id="understand"><div class="sec-head"><h2><span data-l="ca" lang="ca">Entendre</span><span data-l="es" lang="es">Entender</span><span data-l="en" lang="en">Understand</span></h2></div><div class="stackv"><p class="big"><span data-l="ca" lang="ca">En lloc de moure cada imatge, cada píxel del llenç pregunta a quin punt de cada capa correspon. És la mateixa transformació feta a l&#x27;inrevés.</span><span data-l="es" lang="es">En lugar de mover cada imagen, cada píxel del lienzo pregunta a qué punto de cada capa corresponde. Es la misma transformación hecha al revés.</span><span data-l="en" lang="en">Instead of moving each image, every canvas pixel asks which point of each layer it corresponds to. It&#x27;s the same transform done backwards.</span></p>
+<p class="esn"><span data-l="ca" lang="ca">Aquesta part és en castellà.</span><span data-l="es" lang="es"></span><span data-l="en" lang="en">This part is in Spanish.</span></p><div class="cards" lang="es"><div class="card"><h3>Con más detalle</h3><p>Transformación inversa en píxeles por capa en un solo GLSL, con mezcla premultiplicada en la que la opacidad es un fundido real en cualquier modo; guías en el visor (marco, número, ancla). ~0,5 ms con 4 capas.</p></div><div class="card"><h3>La idea</h3><p>Colocar elementos sueltos (logos, recortes, clips pequeños) donde interese, sin estirarlos a pantalla completa.</p></div></div>
+<h3><span data-l="ca" lang="ca">Les idees que hi ha a sota</span><span data-l="es" lang="es">Las ideas que hay debajo</span><span data-l="en" lang="en">The ideas underneath</span></h3><div class="mate"><a href="concepts.html#alfa"><span data-l="ca" lang="ca">Vores netes</span><span data-l="es" lang="es">Bordes limpios</span><span data-l="en" lang="en">Clean edges</span></a><a href="concepts.html#distancia"><span data-l="ca" lang="ca">Dibuixar amb distàncies</span><span data-l="es" lang="es">Dibujar con distancias</span><span data-l="en" lang="en">Drawing with distances</span></a></div>
+</div></section>
+<section id="inside"><div class="sec-head"><h2><span data-l="ca" lang="ca">Per dins</span><span data-l="es" lang="es">Por dentro</span><span data-l="en" lang="en">Inside</span></h2></div><div class="netbar" id="netbar"></div><div class="inside"><div class="net" id="net"></div><aside class="info" id="netinfo" aria-live="polite"></aside></div>
+<div style="margin-top:24px"><p class="esn"><span data-l="ca" lang="ca">Aquesta part és en castellà.</span><span data-l="es" lang="es"></span><span data-l="en" lang="en">This part is in Spanish.</span></p>
+<details class="fold "><summary>El recorrido de la señal <small>esquema en texto</small></summary><div class="in md"><pre class="code">empty (Constant TOP 16×16 transparente) → in1..in4 (default de las entradas sin conectar)
+
+in1..in4 ─→ glsl_compose (GLSL Multi, resolución del lienzo) → null_out → out1 Composition
+                 └ glsl_compose_pixel (shader), glsl_compose_info (acoplados)
+
+null_out + in1..in4 ─→ glsl_guides (GLSL Multi) → null_guides          (solo para el visor)
+                 └ glsl_guides_pixel, glsl_guides_info (acoplados)
+
+util (Text DAT: tamaño del lienzo, orden de capas, reset, connected)
+param_exec (Reset 1..4 → util.reset)
+build1, build2, build3</pre>
+<p>Sin Python por frame: todo son expresiones de uniforms.</p></div></details>
+<details class="fold "><summary>Operador a operador <small>configuración clave</small></summary><div class="in md"><div class="table-wrap"><table><thead><tr><th>Operador</th><th>Configuración clave</th></tr></thead><tbody><tr><td><code>empty</code></td><td>Constant TOP 16×16, RGBA 0: lo que sale de un <code>in</code> sin cable → la capa no dibuja nada (en ningún modo)</td></tr><tr><td><code>glsl_compose</code></td><td>GLSL Multi, <code>outputresolution = custom</code>, resolución = <code>mod(&#x27;util&#x27;).size(parent())</code>, rgba8fixed, Input Extend UV = Zero, Linear; <code>computedat</code> vacío</td></tr><tr><td>uniforms (Vectors)</td><td><code>uOrder</code> = <code>util.order()</code> (capas de abajo arriba: Order descendente, empates con la de nº más alto debajo); <code>uBg</code> = Background; por capa i: <code>uAi</code> = Posx, Posy, Rotate × 0,01745329, Scale · <code>uBi</code> = Stretch X/Y, Anchor X/Y · <code>uCi</code> = Crop L/R/B/T · <code>uDi</code> = Opacity × Active, <code>[&#x27;over&#x27;, &#x27;add&#x27;, &#x27;screen&#x27;, &#x27;multiply&#x27;, &#x27;difference&#x27;, &#x27;subtract&#x27;, &#x27;lighten&#x27;, &#x27;darken&#x27;].index(Blend.eval())</code>, Flip X/Y</td></tr><tr><td><code>glsl_guides</code></td><td>Input 0 = <code>null_out</code>, 1–4 = <code>in1..in4</code> (solo por su tamaño); resolución de la entrada; <code>uA/uB/uC</code> copiados de <code>glsl_compose</code> por el build; <code>uEi</code> = Active × <code>util.connected()</code>; <code>uGuide</code> = color, grosor</td></tr><tr><td><code>util.order()</code></td><td><code>sorted(range(4), key=lambda i: (-Order(i + 1), -i))</code></td></tr><tr><td>COMP</td><td><code>opviewer</code> = <code>&#x27;./null_guides&#x27; if me.par.Viewer.eval() == &#x27;guides&#x27; else &#x27;./out1&#x27;</code>; <code>showCustomOnly = True</code></td></tr></tbody></table></div></div></details>
+</div>
+</section>
+<section id="workshop"><div class="sec-head"><h2><span data-l="ca" lang="ca">Taller</span><span data-l="es" lang="es">Taller</span><span data-l="en" lang="en">Workshop</span></h2></div><div class="stackv">
+<h3><span data-l="ca" lang="ca">El codi</span><span data-l="es" lang="es">El código</span><span data-l="en" lang="en">The code</span></h3><div><details class="fold src" id="src-util"><summary><code>util</code> <small>python · 33 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python"># util: lo usan las expresiones de glsl_compose y param_exec.
+N = 4
+
+def project_size():
+	# Tamaño del COMP que abre la ventana Perform; si no, 1280x720.
+	win = op(&#x27;/perform&#x27;)
+	c = win.par.winop.eval() if win is not None else None
+	if c is not None and hasattr(c.par, &#x27;w&#x27;):
+		return int(c.par.w.eval()), int(c.par.h.eval())
+	return 1280, 720
+
+def size(comp):
+	if comp.par.Outres.eval() == &#x27;custom&#x27;:
+		return int(comp.par.Outsize1.eval()), int(comp.par.Outsize2.eval())
+	return project_size()
+
+def order(comp):
+	# Capas (0..N-1) de abajo arriba. Order 1 = encima: Order descendente; empates, la de nº de
+	# entrada más bajo encima (va después).
+	return sorted(range(N), key=lambda i: (-int(getattr(comp.par, &#x27;Order%d&#x27; % (i + 1)).eval()), -i))
+
+def reset(comp, k):
+	for base, v in {&#x27;Posx&#x27;: 0.0, &#x27;Posy&#x27;: 0.0, &#x27;Rotate&#x27;: 0.0, &#x27;Scale&#x27;: 1.0, &#x27;Stretchx&#x27;: 1.0, &#x27;Stretchy&#x27;: 1.0, &#x27;Anchorx&#x27;: 0.0, &#x27;Anchory&#x27;: 0.0, &#x27;Cropleft&#x27;: 0.0, &#x27;Cropright&#x27;: 0.0, &#x27;Cropbottom&#x27;: 0.0, &#x27;Croptop&#x27;: 0.0, &#x27;Flipx&#x27;: False, &#x27;Flipy&#x27;: False}.items():
+		p = getattr(comp.par, &#x27;%s%d&#x27; % (base, k), None)
+		if p is not None:
+			p.val = p.default
+
+def connected(comp, k):
+	try:
+		return len(comp.inputConnectors[k - 1].connections) &gt; 0
+	except Exception:
+		return False
+</pre></details><details class="fold src" id="src-param_exec"><summary><code>param_exec</code> <small>python · 23 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python">def onPulse(par):
+	if par.name.startswith(&#x27;Reset&#x27;):
+		op(&#x27;util&#x27;).module.reset(par.owner, int(par.name[5:]))
+	return
+
+def onValueChange(par, prev):
+	return
+
+def onValuesChanged(changes):
+	return
+
+def onExpressionChange(par, val, prev):
+	return
+
+def onExportChange(par, val, prev):
+	return
+
+def onEnableChange(par, val, prev):
+	return
+
+def onModeChange(par, val, prev):
+	return
+</pre></details><details class="fold src" id="src-glsl_guides_pixel"><summary><code>glsl_guides_pixel</code> <small>glsl · 83 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="glsl">// composeMIX guides: marco, número y ancla de cada capa sobre la composición (input 0).
+// Inputs 1..4 = las capas (solo para su tamaño). uA/uB/uC = los mismos datos que glsl_compose.
+// uE = (mostrar, -, -, -) por capa · uGuide = color rgb, grosor (px)
+uniform vec4 uA0; uniform vec4 uA1; uniform vec4 uA2; uniform vec4 uA3;
+uniform vec4 uB0; uniform vec4 uB1; uniform vec4 uB2; uniform vec4 uB3;
+uniform vec4 uC0; uniform vec4 uC1; uniform vec4 uC2; uniform vec4 uC3;
+uniform vec4 uE0; uniform vec4 uE1; uniform vec4 uE2; uniform vec4 uE3;
+uniform vec4 uGuide;
+
+out vec4 fragColor;
+
+vec4 GetA(int i) { if (i == 0) return uA0; if (i == 1) return uA1; if (i == 2) return uA2; return uA3; }
+vec4 GetB(int i) { if (i == 0) return uB0; if (i == 1) return uB1; if (i == 2) return uB2; return uB3; }
+vec4 GetC(int i) { if (i == 0) return uC0; if (i == 1) return uC1; if (i == 2) return uC2; return uC3; }
+vec4 GetE(int i) { if (i == 0) return uE0; if (i == 1) return uE1; if (i == 2) return uE2; return uE3; }
+
+vec2 InRes(int i) {
+	if (i == 0) return uTD2DInfos[1].res.zw;
+	if (i == 1) return uTD2DInfos[2].res.zw;
+	if (i == 2) return uTD2DInfos[3].res.zw;
+	return uTD2DInfos[4].res.zw;
+}
+
+float SdBox(vec2 p, vec2 c, vec2 h) {
+	vec2 d = abs(p - c) - h;
+	return length(max(d, 0.0)) + min(max(d.x, d.y), 0.0);
+}
+
+float SdSeg(vec2 p, vec2 a, vec2 b) {
+	vec2 pa = p - a, ba = b - a;
+	float t = clamp(dot(pa, ba) / dot(ba, ba), 0.0, 1.0);
+	return length(pa - ba * t);
+}
+
+// Dígito 1..4 en siete segmentos; p en px desde la esquina inferior izquierda de una caja 10×16.
+float SdDigit(vec2 p, int n) {
+	float d = 1e5;
+	bool a = n != 1 &amp;&amp; n != 4, b = true, c = n != 2, dd = n != 1 &amp;&amp; n != 4;
+	bool e = n == 2, f = n == 4, g = n != 1;
+	if (a)  d = min(d, SdSeg(p, vec2(0.0, 16.0), vec2(10.0, 16.0)));
+	if (b)  d = min(d, SdSeg(p, vec2(10.0, 16.0), vec2(10.0, 8.0)));
+	if (c)  d = min(d, SdSeg(p, vec2(10.0, 8.0), vec2(10.0, 0.0)));
+	if (dd) d = min(d, SdSeg(p, vec2(0.0, 0.0), vec2(10.0, 0.0)));
+	if (e)  d = min(d, SdSeg(p, vec2(0.0, 8.0), vec2(0.0, 0.0)));
+	if (f)  d = min(d, SdSeg(p, vec2(0.0, 16.0), vec2(0.0, 8.0)));
+	if (g)  d = min(d, SdSeg(p, vec2(0.0, 8.0), vec2(10.0, 8.0)));
+	return d;
+}
+
+// Pinta una línea de distancia d y grosor w: halo oscuro para leerse sobre cualquier fondo.
+void Ink(inout vec4 col, float d, float w) {
+	float halo = clamp(w * 0.5 + 1.5 - d, 0.0, 1.0) * 0.6;
+	col = vec4(col.rgb * (1.0 - halo), max(col.a, halo));
+	float a = clamp(w * 0.5 + 0.5 - d, 0.0, 1.0);
+	col = vec4(mix(col.rgb, uGuide.rgb, a), max(col.a, a));
+}
+
+void main() {
+	vec2 res = uTDOutputInfo.res.zw;
+	vec2 pc = (vUV.st - 0.5) * res;
+	vec4 col = texture(sTD2DInputs[0], vUV.st);
+	float w = uGuide.w;
+	for (int i = 0; i &lt; 4; i++) {
+		if (GetE(i).x &lt; 0.5) continue;
+		vec4 a = GetA(i), b = GetB(i), c = GetC(i);
+		vec2 S = InRes(i) * a.w * b.xy;
+		if (S.x &lt; 0.01 || S.y &lt; 0.01) continue;
+		vec2 P = a.xy * 0.5 * res;
+		vec2 q = pc - P;
+		float cs = cos(a.z), sn = sin(a.z);
+		vec2 lp = vec2(cs * q.x + sn * q.y, -sn * q.x + cs * q.y) + b.zw * 0.5 * S + 0.5 * S;   // px desde la esquina inf. izq. de la capa
+		vec2 lo = c.xz * S, hi = (1.0 - c.yw) * S;
+		if (hi.x &gt; lo.x &amp;&amp; hi.y &gt; lo.y) {
+			Ink(col, abs(SdBox(lp, (lo + hi) * 0.5, (hi - lo) * 0.5)), w);
+			Ink(col, SdDigit(lp - vec2(lo.x + 6.0, hi.y - 22.0), i + 1), w);
+		}
+		float r = length(q);                                                  // ancla: círculo con cruz
+		Ink(col, abs(r - 7.0), w);
+		Ink(col, min(SdSeg(q, vec2(-11.0, 0.0), vec2(11.0, 0.0)), SdSeg(q, vec2(0.0, -11.0), vec2(0.0, 11.0))), w * 0.5);
+	}
+	fragColor = TDOutputSwizzle(col);
+}
+</pre></details><details class="fold src" id="src-glsl_compose_pixel"><summary><code>glsl_compose_pixel</code> <small>glsl · 80 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="glsl">// composeMIX: 4 capas de tamaño nativo sobre el lienzo, alpha premultiplicado.
+// Por capa i: uA = pos x, pos y (normalizado: 0 = centro, 1 = borde), giro (rad), escala
+//             uB = stretch x, stretch y, ancla x, ancla y (en la capa: -1..1)
+//             uC = crop izquierda, derecha, abajo, arriba (fracción de la capa)
+//             uD = opacidad efectiva (Opacity x Active), blend (0 over, 1 add, 2 screen, 3 multiply,
+//                  4 difference, 5 subtract, 6 lighten, 7 darken), flip x, flip y
+// Los modos separables (Multiply, Difference, Lighten, Darken) en su forma premultiplicada
+// s·(1 - da) + d·(1 - sa) + B(s, d): lineales en la capa, así Opacity es un fundido real en todos.
+uniform vec4 uOrder;      // capas de abajo arriba
+uniform vec4 uBg;         // fondo RGBA (recto)
+uniform vec4 uA0; uniform vec4 uA1; uniform vec4 uA2; uniform vec4 uA3;
+uniform vec4 uB0; uniform vec4 uB1; uniform vec4 uB2; uniform vec4 uB3;
+uniform vec4 uC0; uniform vec4 uC1; uniform vec4 uC2; uniform vec4 uC3;
+uniform vec4 uD0; uniform vec4 uD1; uniform vec4 uD2; uniform vec4 uD3;
+
+out vec4 fragColor;
+
+vec4 GetA(int i) { if (i == 0) return uA0; if (i == 1) return uA1; if (i == 2) return uA2; return uA3; }
+vec4 GetB(int i) { if (i == 0) return uB0; if (i == 1) return uB1; if (i == 2) return uB2; return uB3; }
+vec4 GetC(int i) { if (i == 0) return uC0; if (i == 1) return uC1; if (i == 2) return uC2; return uC3; }
+vec4 GetD(int i) { if (i == 0) return uD0; if (i == 1) return uD1; if (i == 2) return uD2; return uD3; }
+
+vec2 InRes(int i) {
+	if (i == 0) return uTD2DInfos[0].res.zw;
+	if (i == 1) return uTD2DInfos[1].res.zw;
+	if (i == 2) return uTD2DInfos[2].res.zw;
+	return uTD2DInfos[3].res.zw;
+}
+
+vec4 InTex(int i, vec2 uv) {
+	if (i == 0) return texture(sTD2DInputs[0], uv);
+	if (i == 1) return texture(sTD2DInputs[1], uv);
+	if (i == 2) return texture(sTD2DInputs[2], uv);
+	return texture(sTD2DInputs[3], uv);
+}
+
+// Color premultiplicado de la capa i en el píxel pc (píxeles del lienzo desde el centro).
+vec4 Layer(int i, vec2 pc, vec2 res) {
+	vec4 a = GetA(i), b = GetB(i), c = GetC(i), d = GetD(i);
+	if (d.x &lt;= 0.0) return vec4(0.0);
+	vec2 S = InRes(i) * a.w * b.xy;                     // tamaño en el lienzo (px)
+	if (S.x &lt; 0.01 || S.y &lt; 0.01) return vec4(0.0);
+	vec2 q = pc - a.xy * 0.5 * res;                     // relativo a Position
+	float cs = cos(a.z), sn = sin(a.z);
+	vec2 local = vec2(cs * q.x + sn * q.y, -sn * q.x + cs * q.y) + b.zw * 0.5 * S;   // giro inverso + ancla
+	vec2 uv = local / S + 0.5;
+	vec2 lo = c.xz, hi = 1.0 - c.yw;                    // recorte, en la capa tal como se ve
+	if (hi.x &lt;= lo.x || hi.y &lt;= lo.y) return vec4(0.0);
+	vec2 dl = (uv - lo) * S, dh = (hi - uv) * S;        // distancia a los bordes en px
+	float m = clamp(min(min(dl.x, dl.y), min(dh.x, dh.y)) + 0.5, 0.0, 1.0);   // antialias de ½ px
+	if (m &lt;= 0.0) return vec4(0.0);
+	if (d.z &gt; 0.5) uv.x = 1.0 - uv.x;
+	if (d.w &gt; 0.5) uv.y = 1.0 - uv.y;
+	return InTex(i, clamp(uv, 0.0, 1.0)) * (m * d.x);
+}
+
+void main() {
+	vec2 res = uTDOutputInfo.res.zw;
+	vec2 pc = (vUV.st - 0.5) * res;
+	vec4 col = vec4(uBg.rgb * uBg.a, uBg.a);
+	for (int s = 0; s &lt; 4; s++) {
+		int i = int(uOrder[s] + 0.5);
+		vec4 src = Layer(i, pc, res);
+		if (src.a &lt;= 0.0 &amp;&amp; src.r + src.g + src.b &lt;= 0.0) continue;
+		float bm = GetD(i).y;
+		float a = src.a + col.a * (1.0 - src.a);
+		vec3 rest = src.rgb * (1.0 - col.a) + col.rgb * (1.0 - src.a);       // lo que no se solapa
+		vec3 sd = src.rgb * col.a, ds = col.rgb * src.a;
+		if (bm &lt; 0.5)       col = vec4(src.rgb + col.rgb * (1.0 - src.a), a);                  // Over
+		else if (bm &lt; 1.5)  col = vec4(col.rgb + src.rgb, a);                                  // Add
+		else if (bm &lt; 2.5)  col = vec4(src.rgb + col.rgb - src.rgb * col.rgb, a);              // Screen
+		else if (bm &lt; 3.5)  col = vec4(src.rgb * col.rgb + rest, a);                           // Multiply
+		else if (bm &lt; 4.5)  col = vec4(src.rgb + col.rgb - 2.0 * min(sd, ds), a);              // Difference
+		else if (bm &lt; 5.5)  col = vec4(max(col.rgb - src.rgb, 0.0), col.a);                    // Subtract: solo quita luz
+		else if (bm &lt; 6.5)  col = vec4(max(sd, ds) + rest, a);                                 // Lighten
+		else                col = vec4(min(sd, ds) + rest, a);                                 // Darken
+	}
+	fragColor = TDOutputSwizzle(col);
+}
+</pre></details></div>
+<div><p class="esn"><span data-l="ca" lang="ca">Aquesta part és en castellà.</span><span data-l="es" lang="es"></span><span data-l="en" lang="en">This part is in Spanish.</span></p>
+<details class="fold "><summary>Decisiones de diseño</summary><div class="in md"><ul><li><b>Un solo GLSL para las 4 capas</b> (y no Transform + Composite por capa): tamaño nativo exacto a cualquier resolución de salida, orden cambiable sin recablear, antialias propio en los giros y composición premultiplicada en una sola pasada.</li><li><b>Categoría MIX</b> (1.1.0): varias entradas → una salida y sin Dry/Wet ni Bypass, como mixer6MIX y switcherMIX. Mismo número (20): es el mismo módulo con otro nombre.</li><li><b>Layer 1 encima</b> (1.1.0, pedido del autor): una lista de capas se lee de arriba abajo, como en mixer6MIX (canal 1 = capa superior) y en las tintas de analogFX. Se mantiene Order para reordenar sin recablear; con el mismo nombre de par, los mapeos que ya apunten a <code>Order1</code>… siguen valiendo.</li><li><b>Modos nuevos al final del menú</b>: los índices 0–3 no cambian y los <code>.toe</code> guardan el nombre.</li><li><b>Modos separables en forma premultiplicada</b> <code>s·(1 − da) + d·(1 − sa) + sa·da·B(s, d)</code>: son lineales en la capa premultiplicada, así que multiplicar la capa por Opacity es un fundido real entre &quot;sin la capa&quot; y &quot;con la capa&quot; en todos los modos (comprobado con Opacity 0,6).</li><li><b>Subtract solo quita luz</b>: conserva el alpha de lo de debajo. Sobre transparente no dibuja; es un modo para restar de otra capa, no para añadir un elemento.</li><li><b>Posición normalizada</b> (acordado con el autor): la composición se mantiene al cambiar el lienzo. El tamaño sí es en px nativos: al cambiar la resolución los elementos no se reescalan.</li><li><b>Anchor en coordenadas de la capa</b>: el mismo punto sirve para colocar, girar y escalar.</li><li><b>Crop no mueve la capa</b>: recorta en su sitio; el ancla sigue referida a la capa entera.</li><li><b>Defaults neutros</b>: Reset Transform vuelve a ellos; por eso el export (build3) pone todos los custom pars en su default en vez de copiar valores a default (checklist #111, #149).</li><li><b>Entradas vacías = textura transparente</b> por default interno: no hacen falta flags de &quot;conectado&quot; en la composición (en las guías sí, para no dibujar un marco de 16×16).</li><li><b>Guías solo en el visor</b>: <code>out1</code> nunca las lleva; Node Viewer cambia lo que se ve en el nodo.</li></ul></div></details>
+<details class="fold "><summary>Lo que falló y cómo se arregló</summary><div class="in md"><div class="table-wrap"><table><thead><tr><th>Síntoma</th><th>Causa</th><th>Solución</th></tr></thead><tbody><tr><td>DATs sobrantes <code>glsl_*_pixel1</code> y <code>glsl_*_compute</code> en el <code>.tox</code></td><td>El GLSL TOP crea y acopla los suyos al crearse aunque <code>pixeldat</code> apunte a otro DAT</td><td>Destruir los acoplados que no se usan, <code>computedat = &#x27;&#x27;</code> y acoplar el shader propio (<code>dat.dock = glsl</code>)</td></tr><tr><td>Reset Transform &quot;no hacía nada&quot; en la prueba</td><td>El pulso por Python llega al Parameter Execute un frame después</td><td>Pulsar y leer en llamadas distintas</td></tr><tr><td>Re-ejecutar build1 dejaba el visor fijo en <code>out1</code></td><td>build1 escribía <code>opviewer</code> como constante encima de la expresión de build2</td><td>build1 solo lo pone si no está en modo expresión</td></tr><tr><td>1.0.0: con los defaults quedaba encima la Layer 4</td><td>Order &quot;higher = on top&quot;</td><td>1.1.0: Order 1 = encima; empates, la de nº de entrada más bajo</td></tr><tr><td>El autor no veía la versión nueva en el proyecto (1.1.0)</td><td>La copia de prueba estaba dentro de <code>test_box</code></td><td>Dejar una copia en <code>/project1</code> al pedir la validación</td></tr><tr><td>En la hoja de capturas Darken se veía &quot;claro&quot;</td><td>No era un fallo: el ruido era más claro que la rampa casi en todo el cuadrado, así que manda la rampa</td><td>Comprobado píxel a píxel (error 0)</td></tr></tbody></table></div></div></details>
+<details class="fold "><summary>Cuánto cuesta</summary><div class="in md"><p>1.0.0, máquina del autor, lienzo 720×1280, 2 capas conectadas (720×500 y 720×1280), medido forzando el cook cada frame (270 frames):</p>
+<div class="table-wrap"><table><thead><tr><th>Pieza</th><th>GPU (mediana)</th></tr></thead><tbody><tr><td><code>glsl_compose</code></td><td>0,44 ms</td></tr><tr><td><code>glsl_guides</code></td><td>0,26 ms (solo cocina si alguien lo mira: Node Viewer en Guides)</td></tr></tbody></table></div>
+<p>1.1.0: lienzo 1280 × 720, <b>4 capas</b> conectadas (720×500, 1280×720, 400×400, 600×300) giradas, en Difference / Lighten / Over / Multiply, 150 frames con cook forzado: <code>glsl_compose</code> <b>0,51 ms</b> de mediana (p90 0,60). Los modos nuevos son una rama por capa: el coste lo pone el nº de capas y de píxeles, no el modo.</p>
+<p>Sin coste de CPU por frame.</p></div></details>
+</div>
+</div></section>
+<div class="pn"><a class="r-fx" href="stackFX.html">← stackFX</a><a class="r-fx" href="mixer6MIX.html">mixer6MIX →</a></div></div></div></div>
+<script type="application/json" id="mod-data">{"name":"composeMIX","ver":"1.1.0","pages":[{"page":"Layer 1","pars":[{"n":"Active1","l":"Active","s":"Toggle","t":"Active1","d":true},{"n":"Opacity1","l":"Opacity","s":"Float","t":"Opacity1","d":1.0,"r":[0.0,1.0]},{"n":"Order1","l":"Order (1 = top)","s":"Int","t":"Order1","d":1,"r":[1.0,4.0]},{"n":"Blend1","l":"Blend","s":"Menu","t":"Blend1","d":"over","m":["Over","Add","Screen","Multiply","Difference","Subtract","Lighten","Darken"],"mn":["over","add","screen","multiply","difference","subtract","lighten","darken"]},{"n":"Posx1","l":"Position X","s":"Float","t":"Posx1","sec":1,"d":0.0,"r":[-1.0,1.0]},{"n":"Posy1","l":"Position Y","s":"Float","t":"Posy1","d":0.0,"r":[-1.0,1.0]},{"n":"Rotate1","l":"Rotate (deg)","s":"Float","t":"Rotate1","d":0.0,"r":[-180.0,180.0]},{"n":"Scale1","l":"Scale (1 = native)","s":"Float","t":"Scale1","d":1.0,"r":[0.0,4.0]},{"n":"Stretchx1","l":"Stretch X","s":"Float","t":"Stretchx1","d":1.0,"r":[0.0,3.0]},{"n":"Stretchy1","l":"Stretch Y","s":"Float","t":"Stretchy1","d":1.0,"r":[0.0,3.0]},{"n":"Anchorx1","l":"Anchor X","s":"Float","t":"Anchorx1","sec":1,"d":0.0,"r":[-1.0,1.0]},{"n":"Anchory1","l":"Anchor Y","s":"Float","t":"Anchory1","d":0.0,"r":[-1.0,1.0]},{"n":"Cropleft1","l":"Crop Left","s":"Float","t":"Cropleft1","sec":1,"d":0.0,"r":[0.0,1.0]},{"n":"Cropright1","l":"Crop Right","s":"Float","t":"Cropright1","d":0.0,"r":[0.0,1.0]},{"n":"Cropbottom1","l":"Crop Bottom","s":"Float","t":"Cropbottom1","d":0.0,"r":[0.0,1.0]},{"n":"Croptop1","l":"Crop Top","s":"Float","t":"Croptop1","d":0.0,"r":[0.0,1.0]},{"n":"Flipx1","l":"Flip X","s":"Toggle","t":"Flipx1","sec":1,"d":false},{"n":"Flipy1","l":"Flip Y","s":"Toggle","t":"Flipy1","d":false},{"n":"Reset1","l":"Reset Transform","s":"Pulse","t":"Reset1","sec":1}]},{"page":"Layer 2","pars":[{"n":"Active2","l":"Active","s":"Toggle","t":"Active2","d":true},{"n":"Opacity2","l":"Opacity","s":"Float","t":"Opacity2","d":1.0,"r":[0.0,1.0]},{"n":"Order2","l":"Order (1 = top)","s":"Int","t":"Order2","d":2,"r":[1.0,4.0]},{"n":"Blend2","l":"Blend","s":"Menu","t":"Blend2","d":"over","m":["Over","Add","Screen","Multiply","Difference","Subtract","Lighten","Darken"],"mn":["over","add","screen","multiply","difference","subtract","lighten","darken"]},{"n":"Posx2","l":"Position X","s":"Float","t":"Posx2","sec":1,"d":0.0,"r":[-1.0,1.0]},{"n":"Posy2","l":"Position Y","s":"Float","t":"Posy2","d":0.0,"r":[-1.0,1.0]},{"n":"Rotate2","l":"Rotate (deg)","s":"Float","t":"Rotate2","d":0.0,"r":[-180.0,180.0]},{"n":"Scale2","l":"Scale (1 = native)","s":"Float","t":"Scale2","d":1.0,"r":[0.0,4.0]},{"n":"Stretchx2","l":"Stretch X","s":"Float","t":"Stretchx2","d":1.0,"r":[0.0,3.0]},{"n":"Stretchy2","l":"Stretch Y","s":"Float","t":"Stretchy2","d":1.0,"r":[0.0,3.0]},{"n":"Anchorx2","l":"Anchor X","s":"Float","t":"Anchorx2","sec":1,"d":0.0,"r":[-1.0,1.0]},{"n":"Anchory2","l":"Anchor Y","s":"Float","t":"Anchory2","d":0.0,"r":[-1.0,1.0]},{"n":"Cropleft2","l":"Crop Left","s":"Float","t":"Cropleft2","sec":1,"d":0.0,"r":[0.0,1.0]},{"n":"Cropright2","l":"Crop Right","s":"Float","t":"Cropright2","d":0.0,"r":[0.0,1.0]},{"n":"Cropbottom2","l":"Crop Bottom","s":"Float","t":"Cropbottom2","d":0.0,"r":[0.0,1.0]},{"n":"Croptop2","l":"Crop Top","s":"Float","t":"Croptop2","d":0.0,"r":[0.0,1.0]},{"n":"Flipx2","l":"Flip X","s":"Toggle","t":"Flipx2","sec":1,"d":false},{"n":"Flipy2","l":"Flip Y","s":"Toggle","t":"Flipy2","d":false},{"n":"Reset2","l":"Reset Transform","s":"Pulse","t":"Reset2","sec":1}]},{"page":"Layer 3","pars":[{"n":"Active3","l":"Active","s":"Toggle","t":"Active3","d":true},{"n":"Opacity3","l":"Opacity","s":"Float","t":"Opacity3","d":1.0,"r":[0.0,1.0]},{"n":"Order3","l":"Order (1 = top)","s":"Int","t":"Order3","d":3,"r":[1.0,4.0]},{"n":"Blend3","l":"Blend","s":"Menu","t":"Blend3","d":"over","m":["Over","Add","Screen","Multiply","Difference","Subtract","Lighten","Darken"],"mn":["over","add","screen","multiply","difference","subtract","lighten","darken"]},{"n":"Posx3","l":"Position X","s":"Float","t":"Posx3","sec":1,"d":0.0,"r":[-1.0,1.0]},{"n":"Posy3","l":"Position Y","s":"Float","t":"Posy3","d":0.0,"r":[-1.0,1.0]},{"n":"Rotate3","l":"Rotate (deg)","s":"Float","t":"Rotate3","d":0.0,"r":[-180.0,180.0]},{"n":"Scale3","l":"Scale (1 = native)","s":"Float","t":"Scale3","d":1.0,"r":[0.0,4.0]},{"n":"Stretchx3","l":"Stretch X","s":"Float","t":"Stretchx3","d":1.0,"r":[0.0,3.0]},{"n":"Stretchy3","l":"Stretch Y","s":"Float","t":"Stretchy3","d":1.0,"r":[0.0,3.0]},{"n":"Anchorx3","l":"Anchor X","s":"Float","t":"Anchorx3","sec":1,"d":0.0,"r":[-1.0,1.0]},{"n":"Anchory3","l":"Anchor Y","s":"Float","t":"Anchory3","d":0.0,"r":[-1.0,1.0]},{"n":"Cropleft3","l":"Crop Left","s":"Float","t":"Cropleft3","sec":1,"d":0.0,"r":[0.0,1.0]},{"n":"Cropright3","l":"Crop Right","s":"Float","t":"Cropright3","d":0.0,"r":[0.0,1.0]},{"n":"Cropbottom3","l":"Crop Bottom","s":"Float","t":"Cropbottom3","d":0.0,"r":[0.0,1.0]},{"n":"Croptop3","l":"Crop Top","s":"Float","t":"Croptop3","d":0.0,"r":[0.0,1.0]},{"n":"Flipx3","l":"Flip X","s":"Toggle","t":"Flipx3","sec":1,"d":false},{"n":"Flipy3","l":"Flip Y","s":"Toggle","t":"Flipy3","d":false},{"n":"Reset3","l":"Reset Transform","s":"Pulse","t":"Reset3","sec":1}]},{"page":"Layer 4","pars":[{"n":"Active4","l":"Active","s":"Toggle","t":"Active4","d":true},{"n":"Opacity4","l":"Opacity","s":"Float","t":"Opacity4","d":1.0,"r":[0.0,1.0]},{"n":"Order4","l":"Order (1 = top)","s":"Int","t":"Order4","d":4,"r":[1.0,4.0]},{"n":"Blend4","l":"Blend","s":"Menu","t":"Blend4","d":"over","m":["Over","Add","Screen","Multiply","Difference","Subtract","Lighten","Darken"],"mn":["over","add","screen","multiply","difference","subtract","lighten","darken"]},{"n":"Posx4","l":"Position X","s":"Float","t":"Posx4","sec":1,"d":0.0,"r":[-1.0,1.0]},{"n":"Posy4","l":"Position Y","s":"Float","t":"Posy4","d":0.0,"r":[-1.0,1.0]},{"n":"Rotate4","l":"Rotate (deg)","s":"Float","t":"Rotate4","d":0.0,"r":[-180.0,180.0]},{"n":"Scale4","l":"Scale (1 = native)","s":"Float","t":"Scale4","d":1.0,"r":[0.0,4.0]},{"n":"Stretchx4","l":"Stretch X","s":"Float","t":"Stretchx4","d":1.0,"r":[0.0,3.0]},{"n":"Stretchy4","l":"Stretch Y","s":"Float","t":"Stretchy4","d":1.0,"r":[0.0,3.0]},{"n":"Anchorx4","l":"Anchor X","s":"Float","t":"Anchorx4","sec":1,"d":0.0,"r":[-1.0,1.0]},{"n":"Anchory4","l":"Anchor Y","s":"Float","t":"Anchory4","d":0.0,"r":[-1.0,1.0]},{"n":"Cropleft4","l":"Crop Left","s":"Float","t":"Cropleft4","sec":1,"d":0.0,"r":[0.0,1.0]},{"n":"Cropright4","l":"Crop Right","s":"Float","t":"Cropright4","d":0.0,"r":[0.0,1.0]},{"n":"Cropbottom4","l":"Crop Bottom","s":"Float","t":"Cropbottom4","d":0.0,"r":[0.0,1.0]},{"n":"Croptop4","l":"Crop Top","s":"Float","t":"Croptop4","d":0.0,"r":[0.0,1.0]},{"n":"Flipx4","l":"Flip X","s":"Toggle","t":"Flipx4","sec":1,"d":false},{"n":"Flipy4","l":"Flip Y","s":"Toggle","t":"Flipy4","d":false},{"n":"Reset4","l":"Reset Transform","s":"Pulse","t":"Reset4","sec":1}]},{"page":"Canvas","pars":[{"n":"Outres","l":"Output Resolution","s":"Menu","t":"Outres","d":"project","m":["Project","Custom"],"mn":["project","custom"]},{"n":"Outsize1","l":"Custom Size","s":"Int","t":"Outsize","d":1920,"r":[1.0,3840.0]},{"n":"Outsize2","l":"Custom Size","s":"Int","t":"Outsize","d":1080,"r":[1.0,3840.0]},{"n":"Backgroundr","l":"Background","s":"RGBA","t":"Background","d":0.0,"r":[0.0,1.0]},{"n":"Backgroundg","l":"Background","s":"RGBA","t":"Background","d":0.0,"r":[0.0,1.0]},{"n":"Backgroundb","l":"Background","s":"RGBA","t":"Background","d":0.0,"r":[0.0,1.0]},{"n":"Backgrounda","l":"Background","s":"RGBA","t":"Background","d":1.0,"r":[0.0,1.0]}]},{"page":"Guides","pars":[{"n":"Viewer","l":"Node Viewer","s":"Menu","t":"Viewer","d":"composition","m":["Composition","Guides"],"mn":["composition","guides"]},{"n":"Guidecolorr","l":"Guide Color","s":"RGBA","t":"Guidecolor","d":1.0,"r":[0.0,1.0]},{"n":"Guidecolorg","l":"Guide Color","s":"RGBA","t":"Guidecolor","d":1.0,"r":[0.0,1.0]},{"n":"Guidecolorb","l":"Guide Color","s":"RGBA","t":"Guidecolor","d":0.0,"r":[0.0,1.0]},{"n":"Guidewidth","l":"Guide Width (px)","s":"Float","t":"Guidewidth","d":2.0,"r":[0.5,8.0]}]},{"page":"About","pars":[{"n":"Version","l":"Version","s":"Str","t":"Version","ro":1,"d":"1.1.0"},{"n":"Module","l":"Module","s":"Str","t":"Module","ro":1,"d":"composeMIX · Módulo 20 · MIX"},{"n":"Docs","l":"Docs","s":"Str","t":"Docs","ro":1,"d":"docs/modulos/composeMIX_documentacion.md"},{"n":"Author","l":"Author","s":"Str","t":"Author","ro":1,"sec":1,"d":"l1vmet3s.av"},{"n":"License","l":"License","s":"Str","t":"License","ro":1,"d":"CC BY 4.0 · Creative Commons Attribution 4.0 International"},{"n":"Attribution","l":"Attribution","s":"Str","t":"Attribution","ro":1,"d":"composeMIX 1.1.0 by l1vmet3s.av, CC BY 4.0"},{"n":"Licenseurl","l":"License URL","s":"Str","t":"Licenseurl","ro":1,"d":"https://creativecommons.org/licenses/by/4.0/"}]}],"net":[{"n":"in1","ty":"inTOP","f":"TOP","x":0,"y":0,"w":130,"h":90,"i":["empty"]},{"n":"in2","ty":"inTOP","f":"TOP","x":0,"y":-125,"w":130,"h":90,"i":["empty"]},{"n":"in3","ty":"inTOP","f":"TOP","x":0,"y":-250,"w":130,"h":90,"i":["empty"]},{"n":"in4","ty":"inTOP","f":"TOP","x":0,"y":-375,"w":130,"h":90,"i":["empty"]},{"n":"out1","ty":"outTOP","f":"TOP","x":700,"y":0,"w":130,"h":90,"i":["null_out"]},{"n":"util","ty":"textDAT","f":"DAT","x":175,"y":300,"w":130,"h":90},{"n":"empty","ty":"constantTOP","f":"TOP","x":-175,"y":-250,"w":130,"h":90},{"n":"null_out","ty":"nullTOP","f":"TOP","x":525,"y":0,"w":130,"h":90,"i":["glsl_compose"]},{"n":"param_exec","ty":"parameterexecuteDAT","f":"DAT","x":350,"y":300,"w":130,"h":90,"e":[["fromop","parent()"]],"rf":[".."]},{"n":"glsl_guides","ty":"glslmultiTOP","f":"TOP","x":525,"y":-250,"w":130,"h":90,"i":["null_out","in1","in2","in3","in4"],"e":[["vec0valuex","parent().par.Posx1"],["vec0valuey","parent().par.Posy1"],["vec0valuez","parent().par.Rotate1 * 0.01745329"],["vec0valuew","parent().par.Scale1"],["vec1valuex","parent().par.Stretchx1"],["vec1valuey","parent().par.Stretchy1"],["vec1valuez","parent().par.Anchorx1"],["vec1valuew","parent().par.Anchory1"],["vec2valuex","parent().par.Cropleft1"],["vec2valuey","parent().par.Cropright1"],["vec2valuez","parent().par.Cropbottom1"],["vec2valuew","parent().par.Croptop1"]],"rf":["glsl_guides_pixel"]},{"n":"null_guides","ty":"nullTOP","f":"TOP","x":700,"y":-250,"w":130,"h":90,"i":["glsl_guides"]},{"n":"glsl_compose","ty":"glslmultiTOP","f":"TOP","x":350,"y":0,"w":130,"h":90,"i":["in1","in2","in3","in4"],"e":[["vec0valuex","mod('util').order(parent())[0]"],["vec0valuey","mod('util').order(parent())[1]"],["vec0valuez","mod('util').order(parent())[2]"],["vec0valuew","mod('util').order(parent())[3]"],["resolutionw","mod('util').size(parent())[0]"],["resolutionh","mod('util').size(parent())[1]"],["vec1valuex","parent().par.Backgroundr"],["vec1valuey","parent().par.Backgroundg"],["vec1valuez","parent().par.Backgroundb"],["vec1valuew","parent().par.Backgrounda"],["vec2valuex","parent().par.Posx1"],["vec2valuey","parent().par.Posy1"]],"rf":["glsl_compose_pixel"]},{"n":"glsl_guides_info","ty":"infoDAT","f":"DAT","x":525,"y":-410,"w":130,"h":90,"dk":"glsl_guides","rf":["glsl_guides"]},{"n":"glsl_compose_info","ty":"infoDAT","f":"DAT","x":350,"y":160,"w":130,"h":90,"dk":"glsl_compose","rf":["glsl_compose"]},{"n":"glsl_guides_pixel","ty":"textDAT","f":"DAT","x":700,"y":300,"w":130,"h":90,"dk":"glsl_guides"},{"n":"glsl_compose_pixel","ty":"textDAT","f":"DAT","x":525,"y":300,"w":130,"h":90,"dk":"glsl_compose"}],"notes":{"Active1":"Off = todas las entradas apagadas (no ocupa la cámara ni la red)","Opacity1":"0–1; fundido real en todos los modos","Order1":"1–4; <b>el número más bajo queda encima<\/b>. Empates: la de nº de entrada más bajo encima (1.0.0: al revés, ver §9)","Blend1":"Over / Add / Screen / Multiply / Difference / Subtract / Lighten / Darken (ver tabla de modos)","Posx1":"Normalizado: 0 = centro, ±1 = bordes (Y+ arriba). Slider −1…1 sin techo","Posy1":"Normalizado: 0 = centro, ±1 = bordes (Y+ arriba). Slider −1…1 sin techo","Rotate1":"Antihorario; slider −180…180 sin techo","Scale1":"Tamaño en px del lienzo = tamaño de la entrada × Scale. Slider 0–4, mín. 0","Stretchx1":"Deformación sobre Scale. Slider 0–3, mín. 0","Stretchy1":"Deformación sobre Scale. Slider 0–3, mín. 0","Anchorx1":"En la propia capa, −1…1 (−1 −1 = esquina inferior izquierda). Es el punto que se coloca en Position y alrededor del que gira y escala","Anchory1":"En la propia capa, −1…1 (−1 −1 = esquina inferior izquierda). Es el punto que se coloca en Position y alrededor del que gira y escala","Cropleft1":"Fracción 0–1 de cada borde, tal como se ve la capa; recorta sin moverla","Cropright1":"Fracción 0–1 de cada borde, tal como se ve la capa; recorta sin moverla","Cropbottom1":"Fracción 0–1 de cada borde, tal como se ve la capa; recorta sin moverla","Croptop1":"Fracción 0–1 de cada borde, tal como se ve la capa; recorta sin moverla","Flipx1":"Espejo, como se ve","Reset1":"Position, Rotate, Scale, Stretch, Anchor, Crop y Flip a default (no toca Active, Opacity, Order ni Blend)","Active2":"Off = todas las entradas apagadas (no ocupa la cámara ni la red)","Opacity2":"0–1; fundido real en todos los modos","Order2":"1–4; <b>el número más bajo queda encima<\/b>. Empates: la de nº de entrada más bajo encima (1.0.0: al revés, ver §9)","Blend2":"Over / Add / Screen / Multiply / Difference / Subtract / Lighten / Darken (ver tabla de modos)","Posx2":"Normalizado: 0 = centro, ±1 = bordes (Y+ arriba). Slider −1…1 sin techo","Posy2":"Normalizado: 0 = centro, ±1 = bordes (Y+ arriba). Slider −1…1 sin techo","Rotate2":"Antihorario; slider −180…180 sin techo","Scale2":"Tamaño en px del lienzo = tamaño de la entrada × Scale. Slider 0–4, mín. 0","Stretchx2":"Deformación sobre Scale. Slider 0–3, mín. 0","Stretchy2":"Deformación sobre Scale. Slider 0–3, mín. 0","Anchorx2":"En la propia capa, −1…1 (−1 −1 = esquina inferior izquierda). Es el punto que se coloca en Position y alrededor del que gira y escala","Anchory2":"En la propia capa, −1…1 (−1 −1 = esquina inferior izquierda). Es el punto que se coloca en Position y alrededor del que gira y escala","Cropleft2":"Fracción 0–1 de cada borde, tal como se ve la capa; recorta sin moverla","Cropright2":"Fracción 0–1 de cada borde, tal como se ve la capa; recorta sin moverla","Cropbottom2":"Fracción 0–1 de cada borde, tal como se ve la capa; recorta sin moverla","Croptop2":"Fracción 0–1 de cada borde, tal como se ve la capa; recorta sin moverla","Flipx2":"Espejo, como se ve","Reset2":"Position, Rotate, Scale, Stretch, Anchor, Crop y Flip a default (no toca Active, Opacity, Order ni Blend)","Active3":"Off = todas las entradas apagadas (no ocupa la cámara ni la red)","Opacity3":"0–1; fundido real en todos los modos","Order3":"1–4; <b>el número más bajo queda encima<\/b>. Empates: la de nº de entrada más bajo encima (1.0.0: al revés, ver §9)","Blend3":"Over / Add / Screen / Multiply / Difference / Subtract / Lighten / Darken (ver tabla de modos)","Posx3":"Normalizado: 0 = centro, ±1 = bordes (Y+ arriba). Slider −1…1 sin techo","Posy3":"Normalizado: 0 = centro, ±1 = bordes (Y+ arriba). Slider −1…1 sin techo","Rotate3":"Antihorario; slider −180…180 sin techo","Scale3":"Tamaño en px del lienzo = tamaño de la entrada × Scale. Slider 0–4, mín. 0","Stretchx3":"Deformación sobre Scale. Slider 0–3, mín. 0","Stretchy3":"Deformación sobre Scale. Slider 0–3, mín. 0","Anchorx3":"En la propia capa, −1…1 (−1 −1 = esquina inferior izquierda). Es el punto que se coloca en Position y alrededor del que gira y escala","Anchory3":"En la propia capa, −1…1 (−1 −1 = esquina inferior izquierda). Es el punto que se coloca en Position y alrededor del que gira y escala","Cropleft3":"Fracción 0–1 de cada borde, tal como se ve la capa; recorta sin moverla","Cropright3":"Fracción 0–1 de cada borde, tal como se ve la capa; recorta sin moverla","Cropbottom3":"Fracción 0–1 de cada borde, tal como se ve la capa; recorta sin moverla","Croptop3":"Fracción 0–1 de cada borde, tal como se ve la capa; recorta sin moverla","Flipx3":"Espejo, como se ve","Reset3":"Position, Rotate, Scale, Stretch, Anchor, Crop y Flip a default (no toca Active, Opacity, Order ni Blend)","Active4":"Off = todas las entradas apagadas (no ocupa la cámara ni la red)","Opacity4":"0–1; fundido real en todos los modos","Order4":"1–4; <b>el número más bajo queda encima<\/b>. Empates: la de nº de entrada más bajo encima (1.0.0: al revés, ver §9)","Blend4":"Over / Add / Screen / Multiply / Difference / Subtract / Lighten / Darken (ver tabla de modos)","Posx4":"Normalizado: 0 = centro, ±1 = bordes (Y+ arriba). Slider −1…1 sin techo","Posy4":"Normalizado: 0 = centro, ±1 = bordes (Y+ arriba). Slider −1…1 sin techo","Rotate4":"Antihorario; slider −180…180 sin techo","Scale4":"Tamaño en px del lienzo = tamaño de la entrada × Scale. Slider 0–4, mín. 0","Stretchx4":"Deformación sobre Scale. Slider 0–3, mín. 0","Stretchy4":"Deformación sobre Scale. Slider 0–3, mín. 0","Anchorx4":"En la propia capa, −1…1 (−1 −1 = esquina inferior izquierda). Es el punto que se coloca en Position y alrededor del que gira y escala","Anchory4":"En la propia capa, −1…1 (−1 −1 = esquina inferior izquierda). Es el punto que se coloca en Position y alrededor del que gira y escala","Cropleft4":"Fracción 0–1 de cada borde, tal como se ve la capa; recorta sin moverla","Cropright4":"Fracción 0–1 de cada borde, tal como se ve la capa; recorta sin moverla","Cropbottom4":"Fracción 0–1 de cada borde, tal como se ve la capa; recorta sin moverla","Croptop4":"Fracción 0–1 de cada borde, tal como se ve la capa; recorta sin moverla","Flipx4":"Espejo, como se ve","Reset4":"Position, Rotate, Scale, Stretch, Anchor, Crop y Flip a default (no toca Active, Opacity, Order ni Blend)","Outres":"Project = COMP de la ventana Perform (si no, 1280×720)","Outsize1":"Solo con Custom","Outsize2":"Solo con Custom","Backgroundr":"Alpha 0 = salida transparente (premultiplicada)","Backgroundg":"Alpha 0 = salida transparente (premultiplicada)","Backgroundb":"Alpha 0 = salida transparente (premultiplicada)","Backgrounda":"Alpha 0 = salida transparente (premultiplicada)","Viewer":"Composition / Guides: lo que muestra el propio nodo; <code>out1<\/code> es siempre la composición limpia","Guidecolorr":"Con halo oscuro para leerse sobre cualquier fondo","Guidecolorg":"Con halo oscuro para leerse sobre cualquier fondo","Guidecolorb":"Con halo oscuro para leerse sobre cualquier fondo","Guidewidth":"Mín. 0,5, slider hasta 8","Version":"Versión del módulo","Module":"Nombre original del módulo","Docs":"Solo lectura","Author":"Firma","License":"Puedes usarlo, cambiarlo y compartirlo citando a l1vmet3s.av","Attribution":"Texto para citar","Licenseurl":"La licencia entera"},"types":{"constantTOP":["Un color pla, o una imatge buida d'un píxel que no costa res.","Un color plano, o una imagen vacía que no cuesta nada.","A flat colour, or an empty image that costs nothing."],"glslmultiTOP":["Un shader amb moltes entrades o diverses sortides.","Un shader con muchas entradas o varias salidas.","A shader with many inputs or several outputs."],"inTOP":["Entrada d'imatge del mòdul.","Entrada de imagen del módulo.","The module's image input."],"infoDAT":["Informa d'un altre operador: aquí, els errors de compilació del shader.","Informa de otro operador: aquí, los errores de compilación del shader.","Reports on another operator: here, the shader's compile errors."],"nullTOP":["No fa res: el punt net d'on llegeixen els altres.","No hace nada: el punto limpio de donde leen los demás.","Does nothing: the clean point others read from."],"outTOP":["Sortida d'imatge del mòdul.","Salida de imagen del módulo.","The module's image output."],"parameterexecuteDAT":["Executa Python quan canvia un paràmetre del panell.","Ejecuta Python cuando cambia un parámetro del panel.","Runs Python when a panel parameter changes."],"textDAT":["Text: codi Python, un shader o una nota.","Texto: código Python, un shader o una nota.","Text: Python code, a shader or a note."]}}</script>
+</main>
+<div class="wrap"><footer><span>l1vmet3s.av · <a href="https://github.com/l1vmet3s/touchdesigner">GitHub</a></span><span class="cc"><b>CC BY 4.0</b> <span data-l="ca" lang="ca"><a href="https://creativecommons.org/licenses/by/4.0/deed.ca">Creative Commons Reconeixement 4.0</a></span><span data-l="es" lang="es"><a href="https://creativecommons.org/licenses/by/4.0/deed.es">Creative Commons Reconocimiento 4.0</a></span><span data-l="en" lang="en"><a href="https://creativecommons.org/licenses/by/4.0/deed.en">Creative Commons Attribution 4.0</a></span></span></footer></div>
+<script src="docs.js"></script>
+</body>
+</html>

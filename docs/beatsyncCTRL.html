@@ -1,0 +1,1111 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>beatsyncCTRL · l1vmet3s.av</title>
+<meta name="description" content="Detects the music&#x27;s BPM and makes it the project&#x27;s tempo, in phase with the hits, and can publish it over Ableton Link.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Redaction+35:ital,wght@0,400;0,700;1,400&family=Datatype:wdth,wght@50..100,100..900&display=swap">
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+<div class="top"><div class="wrap"><a class="brand" href="index.html">l1vmet3s<span>.av</span></a><nav><a href="index.html" aria-current="page"><span data-l="ca" lang="ca">Mòduls</span><span data-l="es" lang="es">Módulos</span><span data-l="en" lang="en">Modules</span></a><a href="news.html"><span data-l="ca" lang="ca">Novetats</span><span data-l="es" lang="es">Novedades</span><span data-l="en" lang="en">News</span></a><a href="start.html"><span data-l="ca" lang="ca">Començar</span><span data-l="es" lang="es">Empezar</span><span data-l="en" lang="en">Start</span></a><a href="concepts.html"><span data-l="ca" lang="ca">Idees</span><span data-l="es" lang="es">Ideas</span><span data-l="en" lang="en">Ideas</span></a><a href="method.html"><span data-l="ca" lang="ca">Taller</span><span data-l="es" lang="es">Taller</span><span data-l="en" lang="en">Workshop</span></a></nav>
+<div class="langs" role="group" aria-label="Idioma"><button data-lang="ca">CA</button><button data-lang="es">ES</button><button data-lang="en">EN</button></div></div></div>
+<main>
+<div class="r-ctrl"><header class="wrap mh"><div class="crumb"><a href="index.html"><span data-l="ca" lang="ca">Mòduls</span><span data-l="es" lang="es">Módulos</span><span data-l="en" lang="en">Modules</span></a><span>/</span><a href="index.html?fam=CTRL#moduls">CTRL</a></div>
+<h1>beatsync<i>CTRL</i></h1><p class="lead"><span data-l="ca" lang="ca">Detecta el BPM de la música i el converteix en el tempo del projecte, en fase amb els cops, i el pot publicar per Ableton Link.</span><span data-l="es" lang="es">Detecta el BPM de la música y lo convierte en el tempo del proyecto, en fase con los golpes, y lo puede publicar por Ableton Link.</span><span data-l="en" lang="en">Detects the music&#x27;s BPM and makes it the project&#x27;s tempo, in phase with the hits, and can publish it over Ableton Link.</span></p>
+<div class="facts"><span>v<b>1.1.0</b></span><span><b>52</b> <span data-l="ca" lang="ca">controls</span><span data-l="es" lang="es">controles</span><span data-l="en" lang="en">controls</span></span><span><b>42</b> <span data-l="ca" lang="ca">operadors</span><span data-l="es" lang="es">operadores</span><span data-l="en" lang="en">operators</span></span><span><b>1039</b> <span data-l="ca" lang="ca">línies de codi</span><span data-l="es" lang="es">líneas de código</span><span data-l="en" lang="en">lines of code</span></span><span><b>36</b> KB</span></div><div class="getbar"><a class="btn primary" href="../tox/CTRL/beatsyncCTRL.tox" download><span data-l="ca" lang="ca">Baixa</span><span data-l="es" lang="es">Descargar</span><span data-l="en" lang="en">Download</span> beatsyncCTRL.tox</a></div></header>
+<div class="wrap mbody"><aside class="rail"><ol><li><a href="#look"><span data-l="ca" lang="ca">Mirar</span><span data-l="es" lang="es">Mirar</span><span data-l="en" lang="en">Look</span></a></li><li><a href="#use"><span data-l="ca" lang="ca">Usar</span><span data-l="es" lang="es">Usar</span><span data-l="en" lang="en">Use</span></a></li><li><a href="#pars"><span data-l="ca" lang="ca">Paràmetres</span><span data-l="es" lang="es">Parámetros</span><span data-l="en" lang="en">Parameters</span></a></li><li><a href="#understand"><span data-l="ca" lang="ca">Entendre</span><span data-l="es" lang="es">Entender</span><span data-l="en" lang="en">Understand</span></a></li><li><a href="#inside"><span data-l="ca" lang="ca">Per dins</span><span data-l="es" lang="es">Por dentro</span><span data-l="en" lang="en">Inside</span></a></li><li><a href="#workshop"><span data-l="ca" lang="ca">Taller</span><span data-l="es" lang="es">Taller</span><span data-l="en" lang="en">Workshop</span></a></li></ol></aside><div>
+<section id="look" aria-label="Look">
+<div class="mimg tile"><img src="img/beatsyncCTRL.webp" width="320" height="120" alt="beatsyncCTRL"></div>
+<div class="ports"><ul><li><b>in1</b><span class="fm">CHOP</span><em>audio</em></li></ul><div class="bx">beatsyncCTRL</div><ul class="o"><li><b>out1</b><span class="fm">CHOP</span><em>bpm</em></li><li><b>out2</b><span class="fm">CHOP</span><em>beat</em></li><li><b>out3</b><span class="fm">CHOP</span><em>bar</em></li><li><b>out4</b><span class="fm">CHOP</span><em>confidence</em></li><li><b>out5</b><span class="fm">CHOP</span><em>all</em></li></ul></div></section>
+<section id="use"><div class="sec-head"><h2><span data-l="ca" lang="ca">Usar</span><span data-l="es" lang="es">Usar</span><span data-l="en" lang="en">Use</span></h2></div><div class="stackv">
+<div class="try"><b><span data-l="ca" lang="ca">Prova això</span><span data-l="es" lang="es">Prueba esto</span><span data-l="en" lang="en">Try this</span></b><p><span data-l="ca" lang="ca">Posa-hi una pista i compara <code>Stability</code> en Follow i en Steady: el segon espera proves abans de canviar.</span><span data-l="es" lang="es">Ponle un tema y compara <code>Stability</code> en Follow y en Steady: el segundo espera pruebas antes de cambiar.</span><span data-l="en" lang="en">Play a track and compare <code>Stability</code> on Follow and Steady: the second waits for evidence before changing.</span></p></div>
+<p class="esn"><span data-l="ca" lang="ca">Aquesta part és en castellà.</span><span data-l="es" lang="es"></span><span data-l="en" lang="en">This part is in Spanish.</span></p>
+<div class="md" lang="es"><ol><li>Conectar el audio a <code>in1</code> (por ejemplo el Audio Thru de <a href="audioCTRL.html"><code>audioCTRL</code></a>) y arrastrar <code>tox/CTRL/beatsyncCTRL.tox</code>. Estado: LISTENING → TRACKING en unos 8–16 s (Essentia tarda 4–7 s en adaptarse).</li><li><b>Set Project Tempo</b> (On) escribe el tempo en el proyecto y los módulos en Sync = Timeline lo siguen; con <b>Phase Lock = Beat</b> entran en fase en unos segundos. Si los golpes se ven tarde, subir <b>Latency Comp</b>.</li><li>Si da la mitad o el doble: <b>x2 / /2</b> o <b>Tap Tempo</b> (el tap corrige la octava); <b>Reset</b> lo deshace. <b>Lock Tempo</b> congela.</li><li>Compás: <b>Find the &quot;1&quot;</b> en Auto (con drops) o <b>Tap One</b> en el &quot;1&quot; real; <b>Phase Lock = Bar</b> alinea también el compás.</li><li><b>Ableton Link</b> (opcional):<ol><li>En cada ordenador, una vez: ejecutar <code>tools/install_link.bat</code> (necesita internet esa vez).</li><li>Activar <b>Ableton Link</b> (página Sync). <b>Link Status</b> pasa a &quot;On · N peers&quot;.</li><li>Las apps con Link activado (Daslight, Live…) toman el BPM de beatsyncCTRL como tempo master.</li></ol></li></ol></div>
+<h3><span data-l="ca" lang="ca">Va bé amb</span><span data-l="es" lang="es">Va bien con</span><span data-l="en" lang="en">Goes well with</span></h3><div class="mate"><a class="r-ctrl" href="pulsesyncCTRL.html">pulsesyncCTRL</a><a class="r-ctrl" href="audioCTRL.html">audioCTRL</a><a class="r-fx" href="switcherMIX.html">switcherMIX</a><a class="r-ctrl" href="setupCTRL.html">setupCTRL</a></div>
+</div></section>
+<section id="pars"><div class="sec-head"><h2><span data-l="ca" lang="ca">Paràmetres</span><span data-l="es" lang="es">Parámetros</span><span data-l="en" lang="en">Parameters</span></h2></div><p class="hint" style="margin-bottom:16px"><span data-l="ca" lang="ca">El panell real del mòdul amb els seus valors per defecte. Prem una fila per saber què fa; les notes són en castellà.</span><span data-l="es" lang="es">El panel real del módulo con sus valores por defecto. Pulsa una fila para saber qué hace.</span><span data-l="en" lang="en">The module's real panel with its default values. Press a row to see what it does; notes are in Spanish.</span></p><div class="pp" id="panel"></div></section>
+<section id="understand"><div class="sec-head"><h2><span data-l="ca" lang="ca">Entendre</span><span data-l="es" lang="es">Entender</span><span data-l="en" lang="en">Understand</span></h2></div><div class="stackv"><p class="big"><span data-l="ca" lang="ca">Apunta l&#x27;hora de cada cop i hi ajusta una recta: el pendent és el tempo i el punt d&#x27;inici és la fase. Amb molts cops, l&#x27;error es torna minúscul.</span><span data-l="es" lang="es">Apunta la hora de cada golpe y les ajusta una recta: la pendiente es el tempo y el punto de inicio es la fase. Con muchos golpes, el error se vuelve minúsculo.</span><span data-l="en" lang="en">It notes the time of every hit and fits a straight line: the slope is the tempo and the starting point is the phase. With many hits the error becomes tiny.</span></p>
+<p class="esn"><span data-l="ca" lang="ca">Aquesta part és en castellà.</span><span data-l="es" lang="es"></span><span data-l="en" lang="en">This part is in Spanish.</span></p><div class="cards" lang="es"><div class="card"><h3>Con más detalle</h3><p>Usa el Essentia Rhythm CHOP que trae TouchDesigner, pero no su BPM (va a escalones): ajusta una recta a la hora de los golpes y saca el tempo con precisión de centésimas. Steady publica un tempo constante por tema (mediana de 30 s) y solo cambia con un tema nuevo. El &quot;1&quot; sale de los drops de graves, los acentos y Tap One. Python solo en cada golpe (~2 por segundo). Link usa una librería aparte (no viaja en el .tox: tools/install_link.bat) y es opcional: sin ella, todo lo demás funciona.</p></div><div class="card"><h3>La idea</h3><p>Que los visuales caigan en el beat real de la música sin herramientas externas, y que el resto del equipo (iluminación, audio) siga el mismo tempo por Link.</p></div></div>
+<h3><span data-l="ca" lang="ca">Les idees que hi ha a sota</span><span data-l="es" lang="es">Las ideas que hay debajo</span><span data-l="en" lang="en">The ideas underneath</span></h3><div class="mate"><a href="concepts.html#rellotge"><span data-l="ca" lang="ca">Un sol rellotge</span><span data-l="es" lang="es">Un solo reloj</span><span data-l="en" lang="en">One clock</span></a></div>
+</div></section>
+<section id="inside"><div class="sec-head"><h2><span data-l="ca" lang="ca">Per dins</span><span data-l="es" lang="es">Por dentro</span><span data-l="en" lang="en">Inside</span></h2></div><div class="netbar" id="netbar"></div><div class="inside"><div class="net" id="net"></div><aside class="info" id="netinfo" aria-live="polite"></aside></div>
+<div style="margin-top:24px"><p class="esn"><span data-l="ca" lang="ca">Aquesta part és en castellà.</span><span data-l="es" lang="es"></span><span data-l="en" lang="en">This part is in Spanish.</span></p>
+<details class="fold "><summary>El recorrido de la señal <small>esquema en texto</small></summary><div class="in md"><pre class="code">in1 (audio) → aud_mono (media de canales) ─┐
+                      aud_silence ─────────┴→ aud_src (Switch: silencio si in1 no tiene cable)
+aud_src → ess (Essentia Rhythm) → null_ess → exec_beat   (beat off→on = golpe; onset = ataque)
+aud_src → aud_level (pico) → aud_hold (caída 1 s) → aud_sig (umbral) → aud_name → null_level → exec_level (hay audio / no)
+aud_src → aud_low (paso bajo 150 Hz) → aud_lowrms → aud_lowlag (0,1 s) → null_low   (energía de graves: drops)
+
+util.on_beat():  golpe → vigilante de Timeout (un run por golpe) → 3 frames → add_beat
+util.add_beat(): hora = onset más cercano → índice k → recta por mínimos cuadrados (Window golpes)
+                 → confianza → Fold → ×2 / ÷2 → Steady → Smooth → Round (histéresis) → Lock / Tap
+                 → set_bpm → state → apply (/local/time tempo) → link_push (sesión Link)
+util.accent / decide / energy:  &quot;1&quot; del compás (acentos + drops) → compás y frase
+util.lock():     error de fase → nudge del reloj común (libclock) repartido en frames
+
+state + state2 (Constant CHOP: lo que escribe Python) → merge_all → null_all (Cook Always)
+null_all → sel_bpm → out1 · sel_beat → out2 · sel_bar → out3 · sel_confidence → out4 · sel_all → out5
+disp (BPM, estado, ×2/÷2, lock) → panel_bpm + panel_info (Text TOP)
+panel_bg (GLSL) + textos → panel_comp → null_panel   (tile del nodo)
+param_exec (Parameter Execute) · exec_link (Execute DAT: arranca Link al abrir el proyecto)
+libclock (reloj común, el mismo texto que en todos los módulos a tempo)</pre>
+<h3>Salidas (orden de los conectores)</h3>
+<div class="table-wrap"><table><thead><tr><th>#</th><th>Canal</th><th>Qué es</th></tr></thead><tbody><tr><td>1</td><td><code>bpm</code></td><td>BPM publicado (el que va al proyecto y a Link)</td></tr><tr><td>2</td><td><code>beat</code></td><td>1 durante un frame en cada golpe detectado</td></tr><tr><td>3</td><td><code>bar</code></td><td>1 durante un frame en el &quot;1&quot; de cada compás</td></tr><tr><td>4</td><td><code>confidence</code></td><td>Confianza del tempo, 0..1</td></tr><tr><td>5</td><td><code>all</code></td><td><code>bpm</code>, <code>beat</code>, <code>bar</code>, <code>confidence</code>, <code>fit</code>, <code>raw</code>, <code>ess_conf</code>, <code>beats</code>, <code>mult</code>, <code>locked</code>, <code>hold</code>, <code>signal</code>, <code>beat_in_bar</code>, <code>bar_conf</code>, <code>phase_err</code>, <code>phrase</code>, <code>drop</code>, <code>bar_in_phrase</code>, <code>tempo</code></td></tr></tbody></table></div>
+<h3>Estados (tile y par <code>State</code>)</h3>
+<p><code>OFF</code> (Active Off) · <code>NO AUDIO</code> (sin señal) · <code>LISTENING</code> (aún sin tempo) · <code>TRACKING</code> (siguiendo) · <code>HOLD</code> (sin golpes o poca confianza: se mantiene el último tempo) · <code>LOCKED</code> (Lock On) · <code>TAP</code> (tempo de un tap pendiente).</p></div></details>
+<details class="fold "><summary>Operador a operador <small>configuración clave</small></summary><div class="in md"><div class="table-wrap"><table><thead><tr><th>Operador</th><th>Configuración clave</th></tr></thead><tbody><tr><td><code>in1</code> → <code>aud_mono</code></td><td>In CHOP; Math (Combine Channels = Average)</td></tr><tr><td><code>aud_silence</code> → <code>aud_src</code></td><td>Audio Oscillator a 0 y Switch: sin cable en <code>in1</code>, Essentia recibe silencio (si no, &quot;No audio input connected&quot;)</td></tr><tr><td><code>ess</code></td><td>Essentia Rhythm CHOP; <code>Bpmmin</code> / <code>Bpmmax</code> desde Detect Range, Onset Method, Beat Tracker, Sensitivity; canales <code>beat</code>, <code>onset</code>, <code>onset_strength</code>, <code>bpm</code>, <code>beat_confidence</code></td></tr><tr><td><code>null_ess</code> → <code>exec_beat</code></td><td>CHOP Execute offToOn: <code>beat</code> → <code>on_beat</code>, <code>onset</code> → <code>on_onset</code></td></tr><tr><td><code>aud_level</code> → <code>aud_hold</code> → <code>aud_sig</code> → <code>null_level</code></td><td>Pico, caída de 1 s, umbral 0,001: &quot;hay audio&quot;; <code>exec_level</code> avisa al cambiar</td></tr><tr><td><code>aud_low</code> → <code>aud_lowrms</code> → <code>aud_lowlag</code> → <code>null_low</code></td><td>Paso bajo 150 Hz, RMS por frame, Lag 0,1 s: energía de graves (drops)</td></tr><tr><td><code>state</code> / <code>state2</code></td><td>Constant CHOP: lo que escribe Python (BPM, golpe, compás, fase…)</td></tr><tr><td><code>merge_all</code> → <code>null_all</code></td><td>Null <b>Cook Always</b>; de aquí cuelgan los <code>sel_*</code> y las salidas</td></tr><tr><td><code>sel_*</code> → <code>out1…out5</code></td><td>Select CHOP por canal; <code>out5</code> con lista explícita de canales</td></tr><tr><td><code>disp</code></td><td>Constant CHOP (BPM, código de estado, ×, lock): lo único que leen los Text TOP</td></tr><tr><td><code>panel_bg</code></td><td>GLSL: 4 puntos de beat (el &quot;1&quot; en naranja tenue cuando se conoce), LED de estado, barra de confianza</td></tr><tr><td><code>panel_bpm</code> / <code>panel_info</code></td><td>Text TOP; cocinan solo cuando cambia <code>disp</code></td></tr><tr><td><code>param_exec</code></td><td>Parameter Execute sobre los pars que actúan: Active, Lock, Apply, Double / Half / Tap / Reset, Align, Tapone, Beatsperbar, Phaselock, Link, Linklib</td></tr><tr><td><code>exec_link</code></td><td>Execute DAT: <code>onStart</code> y <code>onCreate</code> llaman a <code>link_sync</code> (arranca el peer si Link está On)</td></tr><tr><td><code>libclock</code></td><td>Text DAT (Python), el reloj común (<code>builds/_shared/libclock_module.py</code>)</td></tr><tr><td>COMP</td><td><code>opviewer</code> = <code>null_panel</code> (Panel On) o <code>out5</code>; pars de lectura por expresión con <code>me.op(...)</code></td></tr></tbody></table></div></div></details>
+</div>
+</section>
+<section id="workshop"><div class="sec-head"><h2><span data-l="ca" lang="ca">Taller</span><span data-l="es" lang="es">Taller</span><span data-l="en" lang="en">Workshop</span></h2></div><div class="stackv">
+<h3><span data-l="ca" lang="ca">El codi</span><span data-l="es" lang="es">El código</span><span data-l="en" lang="en">The code</span></h3><div><details class="fold src" id="src-util"><summary><code>util</code> <small>python · 896 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python"># util de beatsyncCTRL: golpes de Essentia → BPM por ajuste. Python solo en cada golpe (~2 por segundo),
+# al cambiar la señal de audio y al tocar el panel.
+import math
+import numpy as np
+
+STATE = (&#x27;bpm&#x27;, &#x27;beat&#x27;, &#x27;bar&#x27;, &#x27;confidence&#x27;, &#x27;fit&#x27;, &#x27;raw&#x27;, &#x27;ess_conf&#x27;, &#x27;beats&#x27;, &#x27;mult&#x27;, &#x27;locked&#x27;, &#x27;hold&#x27;, &#x27;tap&#x27;,
+		 &#x27;signal&#x27;, &#x27;count&#x27;)
+CODES = {&#x27;off&#x27;: 0, &#x27;noaudio&#x27;: 1, &#x27;listening&#x27;: 2, &#x27;tracking&#x27;: 3, &#x27;hold&#x27;: 4, &#x27;locked&#x27;: 5, &#x27;tap&#x27;: 6}
+NAMES = {0: &#x27;OFF&#x27;, 1: &#x27;NO AUDIO&#x27;, 2: &#x27;LISTENING&#x27;, 3: &#x27;TRACKING&#x27;, 4: &#x27;HOLD&#x27;, 5: &#x27;LOCKED&#x27;, 6: &#x27;TAP&#x27;}
+OUTLIER = 0.15     # residuo máximo (en periodos) para que un golpe cuente en el ajuste
+NEWTEMPO = 4       # golpes seguidos fuera del ajuste: tempo nuevo, se empieza de cero con ellos
+RECENT = 6         # golpes recientes que se comparan con el ajuste para detectar un cambio de tempo
+CHANGE = 0.02      # si su tempo difiere más del 2 % (y son regulares), la ventana empieza con ellos
+# Steady (por defecto): el tempo de un tema es constante. Con música real (confianza ~0,74) cada ajuste de la
+# ventana baila (130,4–133,4 en un tema de ~132: 56 cambios en 90 s). Steady publica la mediana de los ajustes
+# fiables de los últimos HORIZON s y salta solo si NEWN ajustes seguidos coinciden en otro tempo (&gt; NEWCH).
+# (Probado antes: una ventana de 128 golpes se quedaba atascada en un índice de golpes erróneo, 143,9 en HOLD.)
+HORIZON = 30.0
+DEADBAND = 0.25    # Steady: la salida no se mueve por menos de esto (el resto lo corrige Phase Lock)
+NEWN = 8
+NEWCH = 0.03
+AGREE_ESS = 0.04   # el ajuste debe coincidir con el BPM (a escalones) de Essentia a menos del 4 %
+MINFIT = 4         # golpes mínimos para ajustar
+FILL = 8           # golpes para confianza completa
+JUMP = 0.03        # cambio de más del 3 %: salto directo (una rampa pasaría por tempos falsos)
+TAPS = 8           # taps que se promedian
+TAPGAP = 2.0       # s sin tap: empieza una serie nueva
+AGREE = 0.03       # el ajuste toma el relevo del tap cuando coincide a menos del 3 %
+SNAP = 0.07        # s: onset que se toma como hora exacta del golpe
+SNAPF = 3          # frames que espera el ajuste a que llegue ese onset
+MEM = {}
+
+
+def mem(comp):
+	return MEM.setdefault(comp.path, {&#x27;t&#x27;: [], &#x27;k&#x27;: [], &#x27;out&#x27;: [], &#x27;P&#x27;: 0.0, &#x27;a&#x27;: 0.0, &#x27;last&#x27;: None, &#x27;sm&#x27;: None,
+									  &#x27;mult&#x27;: 1.0, &#x27;taps&#x27;: [], &#x27;tap_bpm&#x27;: 0.0, &#x27;token&#x27;: 0, &#x27;count&#x27;: 0})
+
+
+def put(comp, **vals):
+	st = comp.op(&#x27;state&#x27;)
+	for k, v in vals.items():
+		setattr(st.par, &#x27;const%dvalue&#x27; % STATE.index(k), v)
+
+
+def get(comp, name):
+	c = comp.op(&#x27;state&#x27;).chan(name)
+	return float(c.eval()) if c is not None else 0.0
+
+
+def ess(comp, name, default=0.0):
+	n = comp.op(&#x27;null_ess&#x27;)
+	c = n.chan(name) if n is not None else None
+	return float(c.eval()) if c is not None else default
+
+
+# ---------------------------------------------------------------------------
+# ajuste
+# ---------------------------------------------------------------------------
+def fit(T, K):
+	&quot;&quot;&quot;Recta t = a + P · k por mínimos cuadrados; descarta los residuos &gt; OUTLIER · P y reajusta.&quot;&quot;&quot;
+	P, a = np.polyfit(K, T, 1)
+	res = T - (a + P * K)
+	m = np.abs(res) &lt; OUTLIER * P
+	if m.sum() &gt;= MINFIT and m.sum() &lt; len(T):
+		P, a = np.polyfit(K[m], T[m], 1)
+		res = T - (a + P * K)
+		m = np.abs(res) &lt; OUTLIER * P
+	sd = float(np.std(res[m])) if m.sum() &gt; 1 else P
+	return float(P), float(a), m, sd
+
+
+def on_beat(comp):
+	&quot;&quot;&quot;Desde exec_beat: Essentia ha marcado un golpe.&quot;&quot;&quot;
+	p = comp.par
+	if not p.Active.eval() or live_signal(comp) &lt; 0.5:
+		return                                        # con silencio Essentia marca golpes regulares (120 exactos)
+	M = mem(comp)
+	now = absTime.seconds
+	raw = ess(comp, &#x27;bpm&#x27;)
+	put(comp, raw=raw, ess_conf=ess(comp, &#x27;beat_confidence&#x27;))
+	if M[&#x27;last&#x27;] is not None and now - M[&#x27;last&#x27;] &gt; p.Timeout.eval():
+		forget(M)                                     # vuelve la señal tras un silencio: segmento nuevo
+	M[&#x27;last&#x27;] = now
+	pulse_beat(comp)
+	watchdog(comp)
+	# el ajuste espera 3 frames: el onset del mismo golpe suele llegar en ese frame o en el siguiente
+	run(&quot;args[0].op(&#x27;util&#x27;).module.add_beat(args[0], args[1], args[2])&quot;, comp, now, raw, delayFrames=SNAPF)
+
+
+def on_onset(comp):
+	&quot;&quot;&quot;Desde exec_beat: Essentia ha marcado un onset (ataque). Se guardan los últimos para afinar los golpes.&quot;&quot;&quot;
+	if not comp.par.Active.eval() or live_signal(comp) &lt; 0.5:
+		return
+	M = mem(comp)
+	M[&#x27;onsets&#x27;] = (M.get(&#x27;onsets&#x27;, []) + [absTime.seconds])[-12:]
+
+
+def snap(M, tb):
+	&quot;&quot;&quot;Hora del golpe = el onset más cercano a menos de SNAP s (medido con clic: onsets ±5 ms, golpes ±20 ms).&quot;&quot;&quot;
+	best = None
+	for x in M.get(&#x27;onsets&#x27;, []):
+		d = abs(x - tb)
+		if d &lt; SNAP and (best is None or d &lt; abs(best - tb)):
+			best = x
+	return best if best is not None else tb
+
+
+def add_beat(comp, tb, raw):
+	p = comp.par
+	M = mem(comp)
+	if not p.Active.eval():
+		return
+	now = snap(M, tb)
+	P = M[&#x27;P&#x27;] if M[&#x27;P&#x27;] &gt; 0 else (60.0 / raw if raw &gt; 0 else 0.5)
+	if not M[&#x27;t&#x27;]:
+		M[&#x27;t&#x27;], M[&#x27;k&#x27;], M[&#x27;out&#x27;] = [now], [0], []
+		refresh_state(comp)
+		return
+	dk = int(round((now - M[&#x27;t&#x27;][-1]) / P))
+	if dk &lt; 1:                                        # golpe de más (a menos de medio periodo)
+		M[&#x27;out&#x27;].append(now)
+		return
+	M[&#x27;t&#x27;].append(now)
+	M[&#x27;k&#x27;].append(M[&#x27;k&#x27;][-1] + dk)
+	W = int(p.Window.eval())
+	nr, ch, nt = RECENT, CHANGE, NEWTEMPO
+	M[&#x27;t&#x27;], M[&#x27;k&#x27;] = M[&#x27;t&#x27;][-W:], M[&#x27;k&#x27;][-W:]
+	if len(M[&#x27;t&#x27;]) &lt; MINFIT:
+		refresh_state(comp)
+		return
+	if M[&#x27;P&#x27;] &gt; 0 and len(M[&#x27;t&#x27;]) &gt; nr:
+		# ¿los últimos golpes llevan otro tempo, y de forma estable? → la ventana empieza con ellos
+		Tr = np.array(M[&#x27;t&#x27;][-nr:]); Kr = np.array(M[&#x27;k&#x27;][-nr:], dtype=float)
+		Pr, ar = np.polyfit(Kr, Tr, 1)
+		sdr = float(np.std(Tr - (ar + Pr * Kr)))
+		if abs(Pr / M[&#x27;P&#x27;] - 1.0) &gt; ch and sdr &lt; 0.03 * Pr:
+			M[&#x27;t&#x27;] = list(Tr); M[&#x27;k&#x27;] = [int(k - Kr[0]) for k in Kr]; M[&#x27;out&#x27;] = []
+	T = np.array(M[&#x27;t&#x27;]); K = np.array(M[&#x27;k&#x27;], dtype=float)
+	P, a, m, sd = fit(T, K)
+	if not m[-1]:
+		M[&#x27;out&#x27;].append(now)
+		if len(M[&#x27;out&#x27;]) &gt;= nt:                       # varios seguidos fuera: tempo nuevo
+			tt = M[&#x27;out&#x27;][-nt:]
+			forget(M)
+			M[&#x27;t&#x27;] = [tt[0]]; M[&#x27;k&#x27;] = [0]
+			for x in tt[1:]:
+				dd = max(1, int(round((x - M[&#x27;t&#x27;][-1]) / (60.0 / raw if raw &gt; 0 else P))))
+				M[&#x27;t&#x27;].append(x); M[&#x27;k&#x27;].append(M[&#x27;k&#x27;][-1] + dd)
+			refresh_state(comp)
+			return
+	else:
+		M[&#x27;out&#x27;] = []
+	M[&#x27;P&#x27;], M[&#x27;a&#x27;] = P, a
+	frac = float(m.mean())
+	q = math.exp(-((sd / P) / 0.05) ** 2)
+	fill = min(1.0, m.sum() / float(FILL))
+	conf = frac * q * fill
+	bpm_fit = 60.0 / P
+	if raw &gt; 0:                                       # en un cambio de tempo, hasta que Essentia coincide (salvo
+		r = bpm_fit / raw                             # octava) el ajuste puede ser un tempo intermedio falso
+		r /= 2.0 ** round(math.log(r, 2))
+		if abs(r - 1.0) &gt; AGREE_ESS:
+			conf *= 0.3
+	put(comp, fit=bpm_fit, confidence=round(conf, 3), beats=float(m.sum()))
+	publish(comp, bpm_fit, conf, now)
+
+
+def steady(comp):
+	return comp.par.Stability.eval() == &#x27;steady&#x27;
+
+
+def steady_target(M, f, now):
+	&quot;&quot;&quot;Mediana de los ajustes fiables de los últimos HORIZON s. Tempo nuevo (otro tema) solo si los NEWN últimos
+	coinciden entre sí y se alejan todos más de NEWCH de la referencia: entonces la historia empieza con ellos.&quot;&quot;&quot;
+	H = M.setdefault(&#x27;hist&#x27;, [])
+	H.append((now, f))
+	H[:] = [x for x in H if now - x[0] &lt;= HORIZON]
+	ref = M.get(&#x27;st_ref&#x27;)
+	last = [x for (_, x) in H[-NEWN:]]
+	if ref and len(last) == NEWN and all(abs(x / ref - 1.0) &gt; NEWCH for x in last) 			and max(last) / min(last) - 1.0 &lt; NEWCH:
+		H[:] = H[-NEWN:]
+	v = sorted(x for (_, x) in H)
+	med = v[len(v) // 2] if len(v) % 2 else 0.5 * (v[len(v) // 2 - 1] + v[len(v) // 2])
+	M[&#x27;st_ref&#x27;] = med
+	return med
+
+
+def forget(M):
+	M[&#x27;t&#x27;], M[&#x27;k&#x27;], M[&#x27;out&#x27;] = [], [], []
+	M[&#x27;P&#x27;] = 0.0
+
+
+def fold(comp, bpm):
+	&quot;&quot;&quot;Lleva el BPM al Fold Range doblando o partiendo por 2 (solo si el rango cubre una octava).&quot;&quot;&quot;
+	p = comp.par
+	lo, hi = sorted((p.Range1.eval(), p.Range2.eval()))
+	if not p.Fold.eval() or bpm &lt;= 0 or hi &lt; lo * 2.0 * 0.98:
+		return bpm
+	while bpm &lt; lo:
+		bpm *= 2.0
+	while bpm &gt; hi:
+		bpm /= 2.0
+	return bpm
+
+
+def rounded(comp, v):
+	&quot;&quot;&quot;Round con histéresis: solo cambia si se aleja 0,75 pasos del valor actual.&quot;&quot;&quot;
+	step = float(comp.par.Round.eval())
+	cur = get(comp, &#x27;bpm&#x27;)
+	band = max(step * 0.75, DEADBAND if steady(comp) else 0.0)
+	if cur &gt; 0 and abs(v - cur) &lt; band:
+		return cur
+	if step &lt;= 0:
+		return round(v, 3)
+	return round(round(v / step) * step, 3)
+
+
+def publish(comp, bpm_fit, conf, now):
+	p = comp.par
+	M = mem(comp)
+	target = fold(comp, bpm_fit) * M[&#x27;mult&#x27;]
+	if M[&#x27;tap_bpm&#x27;] &gt; 0:                              # tap pendiente: el ajuste lo releva cuando coincide
+		if conf &gt;= p.Minconf.eval() and abs(target / M[&#x27;tap_bpm&#x27;] - 1.0) &lt; AGREE:
+			M[&#x27;tap_bpm&#x27;] = 0.0
+			M[&#x27;sm&#x27;] = target
+		else:
+			refresh_state(comp)
+			return
+	if conf &lt; p.Minconf.eval():
+		refresh_state(comp)                           # poca confianza: se mantiene el último tempo
+		return
+	if steady(comp):
+		target = steady_target(M, fold(comp, bpm_fit), now) * M[&#x27;mult&#x27;]
+	sm = M[&#x27;sm&#x27;]
+	dt = now - M.get(&#x27;t_sm&#x27;, now)
+	M[&#x27;t_sm&#x27;] = now
+	tau = p.Smooth.eval()
+	if sm is None or tau &lt;= 0 or abs(target - sm) &gt; sm * JUMP:
+		sm = target
+	else:
+		sm += (target - sm) * (1.0 - math.exp(-dt / tau))
+	M[&#x27;sm&#x27;] = sm
+	set_bpm(comp, rounded(comp, sm))
+
+
+def set_bpm(comp, bpm):
+	if comp.par.Lock.eval():
+		refresh_state(comp)
+		return
+	if bpm != get(comp, &#x27;bpm&#x27;):
+		put(comp, bpm=bpm)
+	refresh_state(comp)
+	if &#x27;apply&#x27; in globals():                          # Set Project Tempo (build2)
+		apply(comp)
+
+
+def pulse_beat(comp):
+	M = mem(comp)
+	M[&#x27;count&#x27;] += 1
+	put(comp, beat=1.0, count=float(M[&#x27;count&#x27;]))
+	run(&quot;args[0].op(&#x27;util&#x27;).module.put(args[0], beat=0.0)&quot;, comp, delayFrames=1)
+	if &#x27;on_beat_bar&#x27; in globals():                    # compases (build2)
+		on_beat_bar(comp)
+
+
+def watchdog(comp):
+	&quot;&quot;&quot;Sin golpes durante Timeout: Hold (se mantiene el tempo). Un run() por golpe, sin Python por frame.&quot;&quot;&quot;
+	M = mem(comp)
+	M[&#x27;token&#x27;] += 1
+	ms = int(comp.par.Timeout.eval() * 1000) + 50
+	run(&quot;args[0].op(&#x27;util&#x27;).module.timeout(args[0], args[1])&quot;, comp, M[&#x27;token&#x27;], delayMilliSeconds=ms)
+
+
+def timeout(comp, token):
+	M = mem(comp)
+	if token == M[&#x27;token&#x27;]:
+		refresh_state(comp)
+
+
+# ---------------------------------------------------------------------------
+# panel: x2, /2, Tap, Reset, Lock
+# ---------------------------------------------------------------------------
+def scale(comp, f):
+	M = mem(comp)
+	M[&#x27;mult&#x27;] = min(4.0, max(0.25, M[&#x27;mult&#x27;] * f))
+	cur = get(comp, &#x27;bpm&#x27;)
+	if cur &gt; 0 and not comp.par.Lock.eval():
+		put(comp, bpm=round(cur * f, 3))
+	if M[&#x27;sm&#x27;] is not None:
+		M[&#x27;sm&#x27;] *= f
+	if M[&#x27;tap_bpm&#x27;] &gt; 0:
+		M[&#x27;tap_bpm&#x27;] *= f
+	put(comp, mult=M[&#x27;mult&#x27;])
+	refresh_state(comp)
+	if &#x27;apply&#x27; in globals():
+		apply(comp)
+
+
+def tap(comp):
+	M = mem(comp)
+	now = absTime.seconds
+	if M[&#x27;taps&#x27;] and now - M[&#x27;taps&#x27;][-1] &gt; TAPGAP:
+		M[&#x27;taps&#x27;] = []
+	M[&#x27;taps&#x27;] = (M[&#x27;taps&#x27;] + [now])[-TAPS:]
+	if len(M[&#x27;taps&#x27;]) &lt; 3:
+		put(comp, tap=float(len(M[&#x27;taps&#x27;])))
+		return
+	d = np.diff(np.array(M[&#x27;taps&#x27;]))
+	tb = 60.0 / float(np.mean(d))
+	M[&#x27;tap_bpm&#x27;] = tb
+	fit_bpm = get(comp, &#x27;fit&#x27;)
+	if fit_bpm &gt; 0:                                   # el tap corrige la octava del detector
+		base = fold(comp, fit_bpm)
+		M[&#x27;mult&#x27;] = min(4.0, max(0.25, 2.0 ** round(math.log(tb / base, 2))))
+		put(comp, mult=M[&#x27;mult&#x27;])
+	M[&#x27;sm&#x27;] = tb
+	put(comp, tap=float(len(M[&#x27;taps&#x27;])))
+	if not comp.par.Lock.eval():
+		put(comp, bpm=rounded(comp, tb))
+	refresh_state(comp)
+	if &#x27;apply&#x27; in globals():
+		apply(comp)
+
+
+def reset(comp):
+	M = mem(comp)
+	cur = get(comp, &#x27;bpm&#x27;)
+	if M[&#x27;tap_bpm&#x27;] &gt; 0 and get(comp, &#x27;fit&#x27;) &gt; 0:     # sin tap: vuelve al último tempo detectado
+		cur = fold(comp, get(comp, &#x27;fit&#x27;)) * M[&#x27;mult&#x27;]
+	if cur &gt; 0 and not comp.par.Lock.eval():          # sin ×2 / ÷2: el BPM vuelve al momento
+		put(comp, bpm=rounded(comp, cur / M[&#x27;mult&#x27;]))
+	M[&#x27;mult&#x27;] = 1.0
+	M[&#x27;taps&#x27;] = []
+	M[&#x27;tap_bpm&#x27;] = 0.0
+	M[&#x27;sm&#x27;] = None
+	put(comp, mult=1.0, tap=0.0)
+	refresh_state(comp)
+	if &#x27;apply&#x27; in globals():
+		apply(comp)
+
+
+# ---------------------------------------------------------------------------
+# estado y tile
+# ---------------------------------------------------------------------------
+def state_code(comp):
+	p = comp.par
+	M = mem(comp)
+	if not p.Active.eval():
+		return CODES[&#x27;off&#x27;]
+	if p.Lock.eval():
+		return CODES[&#x27;locked&#x27;]
+	if M[&#x27;tap_bpm&#x27;] &gt; 0:
+		return CODES[&#x27;tap&#x27;]
+	if live_signal(comp) &lt; 0.5:
+		return CODES[&#x27;noaudio&#x27;]
+	lost = M[&#x27;last&#x27;] is None or absTime.seconds - M[&#x27;last&#x27;] &gt; p.Timeout.eval()
+	conf = get(comp, &#x27;confidence&#x27;)
+	if get(comp, &#x27;bpm&#x27;) &lt;= 0:
+		return CODES[&#x27;listening&#x27;]
+	if lost or conf &lt; p.Minconf.eval():
+		return CODES[&#x27;hold&#x27;]
+	return CODES[&#x27;tracking&#x27;]
+
+
+def refresh_state(comp):
+	code = state_code(comp)
+	M = mem(comp)
+	put(comp, locked=1.0 if comp.par.Lock.eval() else 0.0, hold=1.0 if code in (1, 4) else 0.0,
+		mult=M[&#x27;mult&#x27;], signal=live_signal(comp))
+	d = comp.op(&#x27;disp&#x27;)
+	if d is None:
+		return
+	d.par.const0value = get(comp, &#x27;bpm&#x27;)
+	d.par.const1value = code
+	d.par.const2value = M[&#x27;mult&#x27;]
+
+
+def live_signal(comp):
+	&quot;&quot;&quot;Se lee el valor actual (no solo el cambio): si el audio ya estaba al crear el módulo no hay cambio.&quot;&quot;&quot;
+	n = comp.op(&#x27;null_level&#x27;)
+	c = n.chan(&#x27;signal&#x27;) if n is not None else None
+	return 1.0 if c is not None and c.eval() &gt; 0.5 else 0.0
+
+
+def on_level(comp):
+	&quot;&quot;&quot;Desde exec_level: el audio aparece o desaparece.&quot;&quot;&quot;
+	refresh_state(comp)
+
+
+def label(comp):
+	b = comp.op(&#x27;disp&#x27;)[&#x27;bpm&#x27;].eval()
+	return (&#x27;%.2f&#x27; % b).rstrip(&#x27;0&#x27;).rstrip(&#x27;.&#x27;) if b &gt; 0 else &#x27;---&#x27;
+
+
+def state_text(comp):
+	return NAMES.get(int(comp.op(&#x27;disp&#x27;)[&#x27;code&#x27;].eval()), &#x27;&#x27;)
+
+
+def mult_text(m):
+	if abs(m - 1.0) &lt; 1e-6:
+		return &#x27;x1&#x27;
+	return &#x27;x%g&#x27; % m if m &gt; 1 else &#x27;/%g&#x27; % (1.0 / m)
+
+
+def info(comp):
+	d = comp.op(&#x27;disp&#x27;)
+	s = state_text(comp)
+	m = d[&#x27;mult&#x27;].eval()
+	extra = &#x27;  ·  &#x27; + mult_text(m) if abs(m - 1.0) &gt; 1e-6 else &#x27;&#x27;
+	if &#x27;info_extra&#x27; in globals():                     # build2
+		extra += info_extra(comp)
+	return &#x27;BEATSYNC  ·  &#x27; + s + extra
+
+
+# ---- fase 2 ----
+# Compás, frases, drops, tempo del proyecto y Phase Lock (build2).
+STATE2 = (&#x27;beat_in_bar&#x27;, &#x27;bar_conf&#x27;, &#x27;phase_err&#x27;, &#x27;phrase&#x27;, &#x27;drop&#x27;, &#x27;bar_in_phrase&#x27;, &#x27;tempo&#x27;, &#x27;known&#x27;)
+DECAY = 0.97           # memoria del histograma de acentos por golpe (~8 compases)
+CONF_SET = 0.5         # confianza del &quot;1&quot; para moverlo en Auto (con 0,3 los acentos débiles de un 4×4 lo movían)
+NEWTRACK = 0.03        # salto de tempo de más del 3 %: tema nuevo, el &quot;1&quot; se vuelve a buscar
+DROP_W = 6.0           # peso de un drop en el histograma (equivale a varios compases de acentos)
+DROP_GAP = 4           # compases mínimos entre dos drops
+BAR_WAIT = 1.0         # s que tiene que durar un desfase de beats enteros (Phase Lock = Bar) antes del salto
+LOCKED = (0.05, 0.1)   # |error| en beats: en fase por debajo de 0,05, sale por encima de 0,1
+GAPMAX = 60.0          # s de silencio tras los que el contador de golpes ya no se fía de la fase
+
+
+def put2(comp, **vals):
+	st = comp.op(&#x27;state2&#x27;)
+	for k, v in vals.items():
+		setattr(st.par, &#x27;const%dvalue&#x27; % STATE2.index(k), v)
+
+
+def get2(comp, name):
+	c = comp.op(&#x27;state2&#x27;).chan(name)
+	return float(c.eval()) if c is not None else 0.0
+
+
+def bars(comp):
+	M = mem(comp)
+	B = M.setdefault(&#x27;bars&#x27;, None)
+	n = bpb(comp)
+	if B is None or len(B[&#x27;H&#x27;]) != n:
+		B = M[&#x27;bars&#x27;] = {&#x27;kb&#x27;: None, &#x27;kb_t&#x27;: None, &#x27;P_keep&#x27;: 0.0, &#x27;H&#x27;: [0.0] * n, &#x27;offset&#x27;: 0, &#x27;known&#x27;: False,
+						 &#x27;anchor&#x27;: 0, &#x27;en&#x27;: [], &#x27;last_drop&#x27;: None, &#x27;smean&#x27;: 0.0, &#x27;onset_s&#x27;: [], &#x27;bar_t&#x27;: None,
+						 &#x27;lock_t&#x27;: None, &#x27;pend&#x27;: 0}
+	return B
+
+
+def bpb(comp):
+	return max(2, int(comp.par.Beatsperbar.eval()))
+
+
+# ---- tempo del proyecto -------------------------------------------------
+def apply(comp):
+	bpm = get(comp, &#x27;bpm&#x27;)
+	if not comp.par.Apply.eval() or bpm &lt;= 0:
+		return
+	t = op(&#x27;/local/time&#x27;)
+	if t is not None and abs(float(t.par.tempo.eval()) - bpm) &gt; 1e-6:
+		t.par.tempo = bpm
+	put2(comp, tempo=bpm)
+
+
+# ---- onsets con su fuerza ----------------------------------------------
+_on_onset_b1 = on_onset
+
+
+def on_onset(comp):
+	_on_onset_b1(comp)
+	B = bars(comp)
+	B[&#x27;onset_s&#x27;] = (B[&#x27;onset_s&#x27;] + [(absTime.seconds, ess(comp, &#x27;onset_strength&#x27;))])[-12:]
+
+
+def strength(B, tb):
+	s = [v for (x, v) in B[&#x27;onset_s&#x27;] if abs(x - tb) &lt; SNAP]
+	return max(s) if s else 0.0
+
+
+# ---- golpes: contador continuo kb ----------------------------------------
+_add_beat_b1 = add_beat
+
+
+def add_beat(comp, tb, raw):
+	M = mem(comp)
+	last = M[&#x27;t&#x27;][-1] if M[&#x27;t&#x27;] else None
+	_add_beat_b1(comp, tb, raw)
+	if not M[&#x27;t&#x27;] or M[&#x27;t&#x27;][-1] == last:
+		return                                        # golpe descartado
+	B = bars(comp)
+	if M[&#x27;P&#x27;] &gt; 0 and get(comp, &#x27;confidence&#x27;) &gt;= comp.par.Minconf.eval():
+		pc = B.get(&#x27;P_conf&#x27;, 0.0)                     # solo ajustes fiables (en una transición hay rectas falsas)
+		if pc &gt; 0 and abs(M[&#x27;P&#x27;] / pc - 1.0) &gt; NEWTRACK:
+			B[&#x27;H&#x27;] = [0.0] * bpb(comp)                # tema nuevo: el &quot;1&quot; del anterior ya no vale
+			B[&#x27;known&#x27;] = False
+			B[&#x27;en&#x27;] = []
+			put2(comp, bar_conf=0.0, known=0.0)
+		B[&#x27;P_conf&#x27;] = M[&#x27;P&#x27;]
+	t = M[&#x27;t&#x27;][-1]
+	if M[&#x27;P&#x27;] &gt; 0:
+		B[&#x27;P_keep&#x27;] = M[&#x27;P&#x27;]
+	P = B[&#x27;P_keep&#x27;] or M[&#x27;P&#x27;] or (60.0 / raw if raw &gt; 0 else 0.5)
+	if B[&#x27;kb&#x27;] is None or B[&#x27;kb_t&#x27;] is None or t - B[&#x27;kb_t&#x27;] &gt; GAPMAX:
+		B[&#x27;kb&#x27;] = 0 if B[&#x27;kb&#x27;] is None else B[&#x27;kb&#x27;] + bpb(comp) * 64   # sin referencia: el &quot;1&quot; se vuelve a buscar
+		if t - (B[&#x27;kb_t&#x27;] or t) &gt; GAPMAX:
+			B[&#x27;known&#x27;] = False
+	else:
+		B[&#x27;kb&#x27;] += max(1, int(round((t - B[&#x27;kb_t&#x27;]) / P)))
+	B[&#x27;kb_t&#x27;] = t
+	accent(comp, B, t, P)
+	ms = max(0.0, 0.45 * P - SNAPF / max(project.cookRate, 1.0)) * 1000.0
+	run(&quot;args[0].op(&#x27;util&#x27;).module.energy(args[0], args[1])&quot;, comp, B[&#x27;kb&#x27;], delayMilliSeconds=ms)
+	if get(comp, &#x27;confidence&#x27;) &gt;= comp.par.Minconf.eval() and M[&#x27;tap_bpm&#x27;] &lt;= 0:
+		lock(comp)
+
+
+def music_beats(comp, now=None):
+	&quot;&quot;&quot;Golpes de la música (en kb) en este instante, según la recta, con Latency Comp. None si no hay ajuste.&quot;&quot;&quot;
+	M = mem(comp)
+	B = bars(comp)
+	if M[&#x27;P&#x27;] &lt;= 0 or not M[&#x27;k&#x27;] or B[&#x27;kb&#x27;] is None:
+		return None
+	now = absTime.seconds if now is None else now
+	t_kb = M[&#x27;a&#x27;] + M[&#x27;P&#x27;] * M[&#x27;k&#x27;][-1]               # hora del golpe kb según la recta
+	if abs(t_kb - M[&#x27;t&#x27;][-1]) &gt; 0.2 * M[&#x27;P&#x27;]:         # recta de antes de un reinicio de la ventana: no vale
+		return None
+	return B[&#x27;kb&#x27;] + (now - t_kb) / M[&#x27;P&#x27;] + comp.par.Latency.eval() / 1000.0 / M[&#x27;P&#x27;]
+
+
+# ---- acentos y &quot;1&quot; -------------------------------------------------------
+def accent(comp, B, t, P):
+	n = bpb(comp)
+	s = strength(B, t)
+	B[&#x27;smean&#x27;] = s if B[&#x27;smean&#x27;] &lt;= 0 else B[&#x27;smean&#x27;] * 0.9 + s * 0.1
+	a = (s / B[&#x27;smean&#x27;] - 1.0) if B[&#x27;smean&#x27;] &gt; 0 else 0.0
+	B[&#x27;H&#x27;] = [h * DECAY for h in B[&#x27;H&#x27;]]
+	B[&#x27;H&#x27;][B[&#x27;kb&#x27;] % n] += a
+	decide(comp, B)
+
+
+def energy(comp, kb):
+	&quot;&quot;&quot;½ beat después del golpe: energía de graves de ese golpe. Un salto grande = drop (cae en un &quot;1&quot;).&quot;&quot;&quot;
+	B = bars(comp)
+	nl = comp.op(&#x27;null_low&#x27;)
+	e = float(nl[0].eval()) if nl is not None and nl.numChans else 0.0
+	n = bpb(comp)
+	prev = [x for (k, x) in B[&#x27;en&#x27;] if kb - 2 * n &lt;= k &lt; kb]
+	B[&#x27;en&#x27;] = (B[&#x27;en&#x27;] + [(kb, e)])[-4 * n:]
+	if not comp.par.Drops.eval() or len(prev) &lt; n or e &lt; 0.005:
+		return
+	if get(comp, &#x27;confidence&#x27;) &lt; comp.par.Minconf.eval():
+		return                                        # sin tempo fiable (arranque, cambio de tema): no hay drops
+	ref = sum(prev) / len(prev)
+	jump = 20.0 * math.log10(e / ref) if ref &gt; 1e-6 else 0.0
+	if jump &gt;= comp.par.Dropdb.eval():
+		if B[&#x27;last_drop&#x27;] is not None and kb - B[&#x27;last_drop&#x27;] &lt; DROP_GAP * n:
+			return
+		B[&#x27;last_drop&#x27;] = kb
+		B[&#x27;H&#x27;][kb % n] += DROP_W
+		put2(comp, drop=1.0)
+		run(&quot;args[0].op(&#x27;util&#x27;).module.put2(args[0], drop=0.0)&quot;, comp, delayFrames=1)
+		if comp.par.Downbeat.eval() == &#x27;auto&#x27;:
+			set_one(comp, kb, phrase=False)
+		print(&#x27;beatsyncCTRL %s: drop +%.1f dB en el golpe %d&#x27; % (comp.name, jump, kb))
+
+
+def set_one(comp, kb, phrase=True):
+	&quot;&quot;&quot;El golpe kb es un &quot;1&quot;. Tap One empieza siempre una frase; un drop solo si no cae ya en el inicio de una
+	frase de la cuenta actual (los drops suelen abrir frase: si cae fuera de la rejilla, la rejilla estaba mal).&quot;&quot;&quot;
+	B = bars(comp)
+	n = bpb(comp)
+	N = int(comp.par.Phrase.eval())
+	B[&#x27;offset&#x27;] = kb % n
+	if phrase or N &lt;= 0 or (kb - B[&#x27;anchor&#x27;]) % (N * n) != 0:
+		B[&#x27;anchor&#x27;] = kb
+	B[&#x27;known&#x27;] = True
+	decide(comp, B, force=True)
+
+
+def decide(comp, B, force=False):
+	n = bpb(comp)
+	H = B[&#x27;H&#x27;]
+	best = max(range(n), key=lambda i: H[i])
+	others = sorted(H, reverse=True)
+	spread = sum(abs(h) for h in H) / n + 1e-6
+	conf = max(0.0, min(1.0, (others[0] - others[1]) / (spread * 2.0)))
+	if not force and comp.par.Downbeat.eval() == &#x27;auto&#x27; and conf &gt;= CONF_SET and best != B[&#x27;offset&#x27;]:
+		B[&#x27;offset&#x27;] = best
+		B[&#x27;known&#x27;] = True
+		B[&#x27;anchor&#x27;] -= (B[&#x27;anchor&#x27;] - best) % n       # la frase sigue empezando en un &quot;1&quot;
+	if B[&#x27;known&#x27;] and (best == B[&#x27;offset&#x27;] or force):
+		shown = max(conf, 0.5) if force else conf
+	else:
+		shown = conf if best == B[&#x27;offset&#x27;] else 0.0
+	put2(comp, bar_conf=round(shown, 3), known=1.0 if B[&#x27;known&#x27;] else 0.0)
+
+
+def tap_one(comp):
+	&quot;&quot;&quot;Tap One: el golpe de la música más cercano al tap es el &quot;1&quot; (y empieza una frase).&quot;&quot;&quot;
+	x = music_beats(comp)
+	if x is None:
+		return
+	B = bars(comp)
+	kb = int(round(x))
+	B[&#x27;H&#x27;] = [0.0] * bpb(comp)
+	B[&#x27;H&#x27;][kb % bpb(comp)] = DROP_W
+	set_one(comp, kb)
+	if comp.par.Phaselock.eval() == &#x27;bar&#x27;:
+		align(comp)
+
+
+# ---- pulsos de compás y frase (en el golpe de Essentia) ----------------
+def on_beat_bar(comp):
+	M = mem(comp)
+	B = bars(comp)
+	n = bpb(comp)
+	P = B[&#x27;P_keep&#x27;] or M[&#x27;P&#x27;]
+	if B[&#x27;kb&#x27;] is None or P &lt;= 0:
+		return
+	kbp = B[&#x27;kb&#x27;] + max(1, int(round((absTime.seconds - B[&#x27;kb_t&#x27;]) / P)))
+	pos = (kbp - B[&#x27;offset&#x27;]) % n
+	N = int(comp.par.Phrase.eval())
+	bip = ((kbp - B[&#x27;anchor&#x27;]) // n) % N if N &gt; 0 else 0
+	one = pos == 0
+	vals = {&#x27;beat_in_bar&#x27;: pos + 1, &#x27;bar_in_phrase&#x27;: bip + 1 if N &gt; 0 else 0}
+	if one:
+		vals[&#x27;phrase&#x27;] = 1.0 if (N &gt; 0 and bip == 0) else 0.0
+		put(comp, bar=1.0)
+		run(&quot;args[0].op(&#x27;util&#x27;).module.put(args[0], bar=0.0)&quot;, comp, delayFrames=1)
+		if vals[&#x27;phrase&#x27;]:
+			run(&quot;args[0].op(&#x27;util&#x27;).module.put2(args[0], phrase=0.0)&quot;, comp, delayFrames=1)
+	put2(comp, **vals)
+
+
+# ---- Phase Lock ---------------------------------------------------------
+def lock_len(comp):
+	mode = comp.par.Phaselock.eval()
+	if mode == &#x27;bar&#x27; and bars(comp)[&#x27;known&#x27;]:
+		return float(bpb(comp))
+	return 1.0 if mode in (&#x27;beat&#x27;, &#x27;bar&#x27;) else 0.0
+
+
+def phase_err(comp, L):
+	&quot;&quot;&quot;Fase de la música − fase del reloj común, en beats, en (−L/2, L/2]. Positivo: el reloj va por detrás.&quot;&quot;&quot;
+	x = music_beats(comp)
+	if x is None:
+		return None
+	lc = comp.op(&#x27;libclock&#x27;).module
+	target = x - bars(comp)[&#x27;offset&#x27;] if L &gt; 1.0 else x
+	return ((target - lc.beats() + L / 2.0) % L) - L / 2.0
+
+
+def nudge(comp, d):
+	lc = comp.op(&#x27;libclock&#x27;).module
+	lc.beats()                                        # el avance de este frame, antes de corregir
+	root = op(&#x27;/&#x27;)
+	st = root.fetch(&#x27;lib_clock&#x27;, None, search=False)
+	st[&#x27;beats&#x27;] += d
+	root.store(&#x27;lib_clock&#x27;, st)
+
+
+def nudge_step(comp, d, n, token):
+	&quot;&quot;&quot;Un trozo de la corrección repartida; si llega otro golpe (token nuevo) se abandona el resto.&quot;&quot;&quot;
+	B = bars(comp)
+	if token != B[&#x27;pend&#x27;]:
+		return
+	nudge(comp, d)
+	if n &gt; 1:
+		run(&quot;args[0].op(&#x27;util&#x27;).module.nudge_step(args[0], args[1], args[2], args[3])&quot;, comp, d, n - 1, token,
+			delayFrames=1)
+
+
+def lock(comp):
+	&quot;&quot;&quot;En cada golpe aceptado: mueve el reloj común hacia la fase de la música, repartido en frames.&quot;&quot;&quot;
+	B = bars(comp)
+	L = lock_len(comp)
+	e = phase_err(comp, L or 1.0)
+	if e is None:
+		return
+	put2(comp, phase_err=round(e, 4))
+	k = int(round(e)) if L &gt; 1.0 else 0               # Bar: beats enteros de desfase en el compás
+	if k:
+		if B[&#x27;bar_t&#x27;] is None:
+			B[&#x27;bar_t&#x27;] = absTime.seconds
+		elif absTime.seconds - B[&#x27;bar_t&#x27;] &gt;= BAR_WAIT:
+			nudge(comp, k % L)                        # salto adelante de beats enteros: nunca hacia atrás
+			B[&#x27;bar_t&#x27;] = None
+			e -= k
+			k = 0
+	else:
+		B[&#x27;bar_t&#x27;] = None
+	e -= k
+	fine = abs(e) &lt; LOCKED[0] or (comp.op(&#x27;disp&#x27;)[&#x27;extra&#x27;].eval() &gt; 1.5 and abs(e) &lt; LOCKED[1])
+	state = 0.0 if L &lt;= 0 else (2.0 if fine and not k else 1.0)
+	d = comp.op(&#x27;disp&#x27;)
+	if d[&#x27;extra&#x27;].eval() != state:
+		d.par.const3value = state
+	if L &lt;= 0:
+		return
+	now = absTime.seconds
+	dt = now - B[&#x27;lock_t&#x27;] if B[&#x27;lock_t&#x27;] is not None else mem(comp)[&#x27;P&#x27;]
+	B[&#x27;lock_t&#x27;] = now
+	gain = 1.0 - math.exp(-max(dt, 0.05) / max(comp.par.Locktime.eval(), 0.05))
+	c = e * gain
+	lc = comp.op(&#x27;libclock&#x27;).module
+	adv = lc.tempo() / 60.0 / max(project.cookRate, 1.0)        # avance del reloj en un frame
+	lim = adv if c &gt; 0 else 0.5 * adv                 # hacia atrás, como mucho medio avance: nunca retrocede
+	n = max(1, int(math.ceil(abs(c) / lim)))
+	n = min(n, max(1, int(mem(comp)[&#x27;P&#x27;] * project.cookRate)))   # dentro del beat
+	B[&#x27;pend&#x27;] += 1
+	nudge_step(comp, c / n, n, B[&#x27;pend&#x27;])
+
+
+def align(comp):
+	&quot;&quot;&quot;Align Now: a la fase de la música de golpe (por compás si Phase Lock = Bar y el &quot;1&quot; se conoce).&quot;&quot;&quot;
+	L = lock_len(comp) or 1.0
+	e = phase_err(comp, L)
+	if e is not None:
+		bars(comp)[&#x27;pend&#x27;] += 1
+		nudge(comp, e)                                # salto directo (puede repetir o saltarse un golpe)
+		put2(comp, phase_err=0.0)
+
+
+# ---- panel ----------------------------------------------------------------
+def on_pulse(comp, par):
+	if par.name == &#x27;Align&#x27;:
+		align(comp)
+	elif par.name == &#x27;Tapone&#x27;:
+		tap_one(comp)
+
+
+def on_par(comp, par):
+	if par.name == &#x27;Apply&#x27;:
+		apply(comp)
+	elif par.name == &#x27;Beatsperbar&#x27;:
+		mem(comp)[&#x27;bars&#x27;] = None
+		bars(comp)
+
+
+def info_extra(comp):
+	v = comp.op(&#x27;disp&#x27;)[&#x27;extra&#x27;].eval()
+	return &#x27;&#x27; if v &lt; 0.5 else (&#x27;  ·  in phase&#x27; if v &gt; 1.5 else &#x27;  ·  locking&#x27;)
+
+
+# ---- link ----
+# Ableton Link: este módulo es un peer de la sesión y publica su BPM como tempo (TD = master).
+# Librería: LinkPython-extern (módulo `link`), instalada con tools/install_link.bat en la carpeta de Link Library
+# Folder (vacía = Documentos/l1vmet3s_av/pylibs). Sin ella, Link Status = &quot;Library missing&quot; y el resto sigue igual.
+import os
+import sys
+
+LNK = {}
+LINK_MIN, LINK_MAX = 20.0, 999.0   # límites de tempo de Link
+LINK_EPS = 0.01                    # BPM: Link guarda el tempo como µs por beat (error ~1e-4); por debajo no se reenvía
+LINK_EVERY = 1000                  # ms entre comprobaciones (peers y tempo impuesto por otro peer)
+
+
+def lk(comp):
+	return LNK.setdefault(comp.path, {&#x27;obj&#x27;: None, &#x27;mod&#x27;: None, &#x27;err&#x27;: &#x27;&#x27;, &#x27;token&#x27;: 0, &#x27;ticking&#x27;: False})
+
+
+def link_folder(comp):
+	f = comp.par.Linklib.eval().strip()
+	return f or os.path.join(os.path.expanduser(&#x27;~&#x27;), &#x27;Documents&#x27;, &#x27;l1vmet3s_av&#x27;, &#x27;pylibs&#x27;)
+
+
+def link_module(comp):
+	&quot;&quot;&quot;Importa `link` (la primera vez, añadiendo la carpeta al path). None si no está instalada.&quot;&quot;&quot;
+	L = lk(comp)
+	if L[&#x27;mod&#x27;] is not None:
+		return L[&#x27;mod&#x27;]
+	f = link_folder(comp)
+	if os.path.isdir(f) and f not in sys.path:
+		sys.path.insert(0, f)
+	try:
+		import link as m
+		if not hasattr(m, &#x27;Link&#x27;):
+			raise ImportError(&quot;el módulo &#x27;link&#x27; encontrado no es LinkPython-extern&quot;)
+		L[&#x27;mod&#x27;] = m
+		L[&#x27;err&#x27;] = &#x27;&#x27;
+	except Exception as e:
+		if L[&#x27;err&#x27;] != str(e):                        # un aviso por error distinto, no uno por segundo
+			print(&#x27;beatsyncCTRL %s: Ableton Link no disponible (%s). Ejecuta tools/install_link.bat (carpeta: %s)&#x27;
+				  % (comp.name, e, f))
+		L[&#x27;err&#x27;] = str(e)
+	return L[&#x27;mod&#x27;]
+
+
+def link_obj(comp):
+	L = lk(comp)
+	if L[&#x27;obj&#x27;] is not None:
+		return L[&#x27;obj&#x27;]
+	m = link_module(comp)
+	if m is None:
+		return None
+	bpm = get(comp, &#x27;bpm&#x27;)
+	try:
+		o = m.Link(min(max(bpm, LINK_MIN), LINK_MAX) if bpm &gt; 0 else 120.0)
+		o.enabled = True
+	except Exception as e:
+		print(&#x27;beatsyncCTRL %s: no pude crear el peer de Link: %s&#x27; % (comp.name, e))
+		return None
+	L[&#x27;obj&#x27;] = o
+	return o
+
+
+def link_status(comp):
+	&quot;&quot;&quot;Link Status y Link Peers (solo escribe si cambian).&quot;&quot;&quot;
+	L = lk(comp)
+	if not comp.par.Link.eval():
+		txt, n = &#x27;Off&#x27;, 0
+	elif L[&#x27;obj&#x27;] is None:
+		txt, n = &#x27;Library missing&#x27;, 0
+	else:
+		n = int(L[&#x27;obj&#x27;].numPeers())
+		txt = &#x27;On  ·  %d peer%s&#x27; % (n, &#x27;&#x27; if n == 1 else &#x27;s&#x27;)
+	for name, v in ((&#x27;Linkstatus&#x27;, txt), (&#x27;Linkpeers&#x27;, n)):
+		p = getattr(comp.par, name, None)
+		if p is not None and p.eval() != v:
+			p.readOnly = False
+			p.val = v
+			p.readOnly = True
+
+
+def link_push(comp):
+	&quot;&quot;&quot;Publica el BPM del módulo como tempo de la sesión (solo si difiere) y refresca el estado.&quot;&quot;&quot;
+	if not comp.par.Link.eval():
+		return
+	o = link_obj(comp)
+	if o is not None:
+		bpm = get(comp, &#x27;bpm&#x27;)
+		if bpm &gt; 0:
+			t = min(max(bpm, LINK_MIN), LINK_MAX)
+			s = o.captureSessionState()
+			if abs(s.tempo() - t) &gt; LINK_EPS:
+				s.setTempo(t, o.clock().micros())
+				o.commitSessionState(s)
+	link_status(comp)
+	link_start_tick(comp)
+
+
+def link_start_tick(comp):
+	L = lk(comp)
+	if L[&#x27;ticking&#x27;]:
+		return
+	L[&#x27;ticking&#x27;] = True
+	L[&#x27;token&#x27;] += 1
+	run(&quot;args[0].op(&#x27;util&#x27;).module.link_tick(args[0], args[1])&quot;, comp, L[&#x27;token&#x27;], delayMilliSeconds=LINK_EVERY)
+
+
+def link_tick(comp, token):
+	&quot;&quot;&quot;Cada LINK_EVERY ms con Link On: peers, y si otro peer cambió el tempo, se vuelve a imponer el de TD.&quot;&quot;&quot;
+	if comp is None or not comp.valid:
+		return
+	L = lk(comp)
+	if token != L[&#x27;token&#x27;]:
+		return                                        # cadena de antes de un apagado / recarga del módulo
+	L[&#x27;ticking&#x27;] = False
+	if comp.par.Link.eval():
+		link_push(comp)
+
+
+def link_sync(comp):
+	&quot;&quot;&quot;Link On / Off, o cambio de carpeta: arranca o cierra el peer.&quot;&quot;&quot;
+	L = lk(comp)
+	if comp.par.Link.eval():
+		link_push(comp)
+		return
+	L[&#x27;token&#x27;] += 1                                   # corta la cadena de comprobaciones
+	L[&#x27;ticking&#x27;] = False
+	o = L[&#x27;obj&#x27;]
+	L[&#x27;obj&#x27;] = None
+	if o is not None:
+		try:
+			o.enabled = False
+		except Exception:
+			pass
+	link_status(comp)
+
+
+_apply_b2 = apply
+
+
+def apply(comp):
+	_apply_b2(comp)
+	link_push(comp)
+
+
+_on_par_b2 = on_par
+
+
+def on_par(comp, par):
+	_on_par_b2(comp, par)
+	if par.name in (&#x27;Link&#x27;, &#x27;Linklib&#x27;):
+		link_sync(comp)
+</pre></details><details class="fold src" id="src-exec_beat"><summary><code>exec_beat</code> <small>python · 18 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python">def onOffToOn(channel, sampleIndex, val, prev):
+	u = op(&#x27;util&#x27;).module
+	(u.on_beat if channel.name == &#x27;beat&#x27; else u.on_onset)(parent())
+	return
+
+def whileOn(channel, sampleIndex, val, prev):
+	return
+
+def onOnToOff(channel, sampleIndex, val, prev):
+	pass
+	return
+
+def whileOff(channel, sampleIndex, val, prev):
+	return
+
+def onValueChange(channel, sampleIndex, val, prev):
+	return
+</pre></details><details class="fold src" id="src-exec_link"><summary><code>exec_link</code> <small>python · 29 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python">def onStart():
+	op(&#x27;util&#x27;).module.link_sync(parent())
+	return
+
+def onCreate():
+	op(&#x27;util&#x27;).module.link_sync(parent())
+	return
+
+def onExit():
+	return
+
+def onFrameStart(frame):
+	return
+
+def onFrameEnd(frame):
+	return
+
+def onPlayStateChange(state):
+	return
+
+def onDeviceChange():
+	return
+
+def onProjectPreSave():
+	return
+
+def onProjectPostSave():
+	return
+</pre></details><details class="fold src" id="src-exec_level"><summary><code>exec_level</code> <small>python · 17 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python">def onOffToOn(channel, sampleIndex, val, prev):
+	op(&#x27;util&#x27;).module.on_level(parent())
+	return
+
+def whileOn(channel, sampleIndex, val, prev):
+	return
+
+def onOnToOff(channel, sampleIndex, val, prev):
+	op(&#x27;util&#x27;).module.on_level(parent())
+	return
+
+def whileOff(channel, sampleIndex, val, prev):
+	return
+
+def onValueChange(channel, sampleIndex, val, prev):
+	return
+</pre></details><details class="fold src" id="src-param_exec"><summary><code>param_exec</code> <small>python · 44 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python">def onValueChange(par, prev):
+	u = op(&#x27;util&#x27;).module
+	if par.name == &#x27;Lock&#x27; and not par.eval():
+		m = u.mem(parent())
+		if m[&#x27;sm&#x27;] is not None:                       # al soltar Lock, el tempo vuelve al detectado
+			u.set_bpm(parent(), u.rounded(parent(), m[&#x27;sm&#x27;]))
+	if par.name == &#x27;Active&#x27; and not par.eval():
+		u.reset(parent())
+		u.forget(u.mem(parent()))
+	u.refresh_state(parent())
+	if hasattr(u, &#x27;on_par&#x27;):                          # build2
+		u.on_par(parent(), par)
+	return
+
+def onValuesChanged(changes):
+	return
+
+def onPulse(par):
+	u = op(&#x27;util&#x27;).module
+	c = parent()
+	if par.name == &#x27;Double&#x27;:
+		u.scale(c, 2.0)
+	elif par.name == &#x27;Half&#x27;:
+		u.scale(c, 0.5)
+	elif par.name == &#x27;Tap&#x27;:
+		u.tap(c)
+	elif par.name == &#x27;Reset&#x27;:
+		u.reset(c)
+	elif hasattr(u, &#x27;on_pulse&#x27;):                      # build2
+		u.on_pulse(c, par)
+	return
+
+def onExpressionChange(par, val, prev):
+	return
+
+def onExportChange(par, val, prev):
+	return
+
+def onEnableChange(par, val, prev):
+	return
+
+def onModeChange(par, val, prev):
+	return
+</pre></details><details class="fold src" id="src-panel_shader"><summary><code>panel_shader</code> <small>glsl · 35 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="glsl">// panel de beatsyncCTRL: 4 puntos de beat (avanza con cada golpe), LED de estado, barra de confianza
+uniform vec4 uB;     // x = posición en el compás (0..3), y = confianza, z = código de estado, w = pulso de beat
+uniform vec4 uC;     // x = beat del &quot;1&quot; conocido (build2: 1 = sí), y = pulso de compás
+out vec4 fragColor;
+void main() {
+	vec2 uv = vUV.st;
+	vec2 px = uv * uTDOutputInfo.res.zw;
+	vec3 col = vec3(0.06);
+	int code = int(uB.z + 0.5);
+	bool live = code == 3 || code == 5 || code == 6;
+	for (int k = 0; k &lt; 4; k++) {
+		vec2 c = vec2(uTDOutputInfo.res.z - 110.0 + float(k) * 26.0, uTDOutputInfo.res.w - 22.0);
+		float d = length(px - c);
+		if (d &lt; 9.0) {
+			bool cur = code &gt;= 2 &amp;&amp; k == int(uB.x + 0.5);
+			vec3 lit = (k == 0 &amp;&amp; uC.x &gt; 0.5) ? vec3(1.0, 0.55, 0.15) : vec3(0.95);
+			vec3 off = (k == 0 &amp;&amp; uC.x &gt; 0.5) ? vec3(0.4, 0.22, 0.06) : vec3(0.2);   // el &quot;1&quot;, tenue si no toca
+			col = cur ? mix(lit * 0.75, lit, uB.w) : off;
+		}
+	}
+	// LED de estado: verde siguiendo / bloqueado, ámbar escuchando / hold / tap, rojo sin audio, gris apagado
+	vec3 led = vec3(0.3);
+	if (code == 1) led = vec3(0.85, 0.2, 0.2);
+	if (code == 2 || code == 4 || code == 6) led = vec3(1.0, 0.7, 0.15);
+	if (code == 3) led = vec3(0.3, 0.9, 0.45);
+	if (code == 5) led = vec3(0.35, 0.65, 1.0);
+	if (length(px - vec2(14.0, uTDOutputInfo.res.w - 22.0)) &lt; 6.0) col = led;
+	// barra de confianza abajo
+	if (uv.y &lt; 0.06) {
+		col = vec3(0.16);
+		if (uv.x &lt; uB.y) col = uB.y &gt;= 0.5 ? vec3(0.3, 0.8, 0.45) : vec3(1.0, 0.7, 0.15);
+	}
+	fragColor = TDOutputSwizzle(vec4(col, 1.0));
+}
+</pre></details></div>
+<div><p class="esn"><span data-l="ca" lang="ca">Aquesta part és en castellà.</span><span data-l="es" lang="es"></span><span data-l="en" lang="en">This part is in Spanish.</span></p>
+<details class="fold "><summary>Decisiones de diseño</summary><div class="in md"><ul><li><b>El tempo sale de una recta, no del <code>bpm</code> de Essentia.</b> Sus golpes son buenos pero su BPM va a escalones. La hora de cada golpe se afina con el <b>onset más cercano</b> (±5 ms frente a ±20 ms del <code>beat</code>), el índice <code>k</code> es el anterior + round(Δt / P) y la recta <code>t = a + P·k</code> se ajusta por mínimos cuadrados con los últimos <b>Window</b> golpes, descartando los residuos &gt; 0,15 P. Cuatro golpes seguidos fuera = tempo nuevo.</li><li><b>Steady por defecto.</b> Con música real la confianza ronda 0,74 y cada ajuste baila (130,4–133,4 en un tema de ~132: 56 cambios en 90 s). Steady publica la <b>mediana de los ajustes fiables de los últimos 30 s</b>, con zona muerta de 0,25 BPM; un tema nuevo solo si 8 ajustes seguidos coinciden entre sí a más del 3 % de la referencia. Medido con la misma música: Follow 51 cambios, Steady 11. Un intento de ventana de 128 golpes se descartó (se atascaba en un índice erróneo: 143,9 en HOLD).</li><li><b>Confianza ×0,3 si el ajuste no coincide con Essentia</b> (salvo octava) a menos del 4 %: en un cambio de tema el ajuste puede ser un tempo intermedio falso (174 → 167,5 → 126,7 sin el filtro).</li><li><b>Python solo en cada golpe</b> (~2 por segundo), al cambiar la señal de audio y al tocar el panel. El vigilante de Timeout es un <code>run</code> por golpe con token, no un Python por frame.</li><li><b>Sin audio no hay golpes válidos</b>: con silencio Essentia marca golpes regulares a 120; <code>on_beat</code> los ignora si no hay señal. &quot;Hay audio&quot; se lee del valor actual de <code>null_level</code> (si el audio ya estaba al crear el módulo no hay ningún cambio que ver).</li><li><b>Phase Lock sobre el reloj común</b>, como en pulsesyncCTRL: un solo punto corrige a todos los módulos en Timeline. La corrección de cada golpe se reparte en los frames siguientes (+1 / −½ avance de frame, nunca hacia atrás); en Bar, los beats enteros de desfase se saltan hacia delante tras 1 s. <b>Latency Comp = 30 ms</b> (medido: los onsets llegan 30–31 ms tarde): con él, el reloj queda a 0,000 ± 0,006 beats del clic.</li><li><b>El &quot;1&quot; del compás</b>: un histograma de acentos (fuerza del onset / media, memoria 0,97 por golpe) y los <b>drops</b> (salto de energía de graves ≥ Drop Threshold, ½ beat después del golpe, frente a los 2 compases anteriores). Con música 4×4 el contraste por posición es solo del 3–10 %, así que el acento solo no basta: los drops y <b>Tap One</b> son lo fiable. Los acentos solo mueven el &quot;1&quot; con confianza ≥ 0,5 (con 0,3 lo movían en un 4×4); un salto de tempo &gt; 3 % entre ajustes fiables (tema nuevo) lo olvida.</li><li><b>Ableton Link, TD master (1.1.0).</b><ul><li>El Ableton Link CHOP de TD 2025 no tiene parámetro de tempo: solo sigue a la sesión. Para mandar el tempo hace falta un peer propio: <code>LinkPython-extern</code> 1.3.0 (wheel de 385 KB, síncrona, <code>import link</code>).</li><li><b>MIDI Clock se descartó</b>: en el mismo PC haría falta un puerto virtual (loopMIDI), otra dependencia.</li><li>La librería <b>no viaja en el <code>.tox</code></b>: se instala una vez por ordenador con <code>tools/install_link.bat</code> en <code>Documentos\l1vmet3s_av\pylibs</code> (sin administrador, sin tocar la carpeta de TD), o en la carpeta de <b>Link Library Folder</b>. Sin ella, <b>Link Status = &quot;Library missing&quot;</b> y el módulo sigue igual (un aviso por error distinto, no uno por segundo).</li><li>El BPM se publica al cambiar (<code>apply</code> envuelto) y <b>una vez por segundo</b> se comprueba que la sesión sigue en nuestro tempo: si otro peer lo cambia, se vuelve a imponer el de TD. Link guarda el tempo en µs por beat (error ~1e-4 BPM), así que se compara con un umbral de 0,01 BPM. Rango de Link: 20–999 BPM.</li><li><b>Solo tempo</b>: no se envía fase de beats ni Start / Stop. Link Off cierra el peer.</li><li>Default <b>Off</b> y Linklib vacía: el <code>.tox</code> carga en frío sin depender de la librería.</li></ul></li></ul></div></details>
+<details class="fold "><summary>Lo que falló y cómo se arregló</summary><div class="in md"><div class="table-wrap"><table><thead><tr><th>Síntoma</th><th>Causa</th><th>Solución</th></tr></thead><tbody><tr><td>BPM de Essentia a escalones (146,9 / 150,0 / 153,2)</td><td>El tracker corrige el tempo a saltos</td><td>Recta ajustada a la hora de los golpes</td></tr><tr><td><code>beat</code> temblando ±9 ms (máx. 20)</td><td>El tracker corrige la fase a tirones</td><td>La hora del golpe es la del onset más cercano (±5 ms)</td></tr><tr><td>Ventana de 128 golpes atascada (143,9 en HOLD en un tema de ~132)</td><td>Índice de golpes erróneo del que no se recuperaba</td><td>Steady con ventana de 32 y mediana de 30 s</td></tr><tr><td>La salida cambiaba 47–56 veces en 90 s</td><td>Cada ajuste de la ventana es un poco distinto</td><td>Steady: mediana + zona muerta 0,25 BPM + tema nuevo solo con 8 ajustes que coinciden</td></tr><tr><td>Tempos intermedios falsos al cambiar de tema (174 → 167,5 → 126,7)</td><td>Ajuste a medias entre dos temas</td><td>Confianza ×0,3 mientras no coincide con Essentia a &lt; 4 %</td></tr><tr><td>Con silencio, golpes regulares a 120 BPM</td><td>Essentia marca golpes sin señal</td><td><code>on_beat</code> ignora los golpes sin señal (nivel con caída de 1 s)</td></tr><tr><td>Sin cable en <code>in1</code>: &quot;No audio input connected&quot;</td><td>Essentia sin entrada</td><td><code>aud_src</code> conmuta a un oscilador a 0</td></tr><tr><td>&quot;Hay audio&quot; no se enteraba si el audio ya estaba</td><td>El CHOP Execute solo ve cambios</td><td><code>live_signal</code> lee el valor actual de <code>null_level</code></td></tr><tr><td><code>out5</code> con canales repetidos (<code>bpm1</code>, <code>bpm2</code>…)</td><td><code>* ^count ^tap</code> es una suma de patrones</td><td>Lista explícita de canales en <code>sel_all</code></td></tr><tr><td>El &quot;1&quot; se movía en un 4×4</td><td>Acentos débiles con CONF_SET 0,3</td><td>0,5</td></tr><tr><td>Reloj 0,064 beats (30 ms) por detrás de la música</td><td>Latencia de la detección</td><td>Latency Comp = 30 ms</td></tr><tr><td>Link: con el CHOP activo, el tempo de TD no llegaba a la sesión</td><td>El Ableton Link CHOP de TD solo sigue a la sesión</td><td>Peer propio con <code>LinkPython-extern</code></td></tr><tr><td><code>import link</code> fallaba aunque pip había instalado</td><td><code>%LOCALAPPDATA%</code> está virtualizado para las herramientas de Claude: lo que se escribe allí no lo ve TD</td><td>Instalar en <code>Documentos\l1vmet3s_av\pylibs</code></td></tr><tr><td>Una copia del módulo con Link On crea su propio peer al cargarse</td><td><code>exec_link</code> arranca Link en <code>onCreate</code></td><td>build3 pone Link Off y cierra el peer (<code>link_sync</code>, <code>LNK.pop</code>) antes de guardar</td></tr><tr><td>Al editar <code>util</code>, la comprobación de Link de cada segundo se paraba</td><td>La cadena de <code>run</code> va con un token de la versión anterior del módulo</td><td>Cualquier cambio de BPM (<code>apply</code>) la reinicia; <code>exec_link</code> y el toggle también</td></tr><tr><td>Dos módulos escribiendo el tempo (Apply) se peleaban</td><td>beatsyncCTRL y pulsesyncCTRL en el mismo proyecto</td><td>Solo uno con Set Project Tempo On</td></tr></tbody></table></div></div></details>
+<details class="fold "><summary>Cuánto cuesta</summary><div class="in md"><p>RTX 3060 laptop, 60 fps:</p>
+<ul><li>Essentia 0,14–0,26 ms por frame; resto de CHOPs &lt; 0,1 ms; total de CHOPs 0,84 ms con la fase 2 (filtro de graves 0,1 ms).</li><li><b>Python solo por golpe</b> (~2 por segundo); en reposo, 0.</li><li>Panel del tile: 0,28 ms solo cuando se ve (los Text TOP solo cocinan cuando cambia <code>disp</code>).</li><li><b>Link</b>: <code>link_push</code> 12 µs por llamada (se llama al cambiar el BPM y una vez por segundo), <code>link_status</code> 4 µs.</li></ul></div></details>
+</div>
+</div></section>
+<div class="pn"><a class="r-ctrl" href="beatCTRL.html">← beatCTRL</a><a class="r-ctrl" href="consoleCTRL.html">consoleCTRL →</a></div></div></div></div>
+<script type="application/json" id="mod-data">{"name":"beatsyncCTRL","ver":"1.1.0","pages":[{"page":"Detect","pars":[{"n":"Active","l":"Active","s":"Toggle","t":"Active","d":true},{"n":"Detectrange1","l":"Detect Range (BPM)","s":"Float","t":"Detectrange","d":70.0,"r":[40.0,250.0]},{"n":"Detectrange2","l":"Detect Range (BPM)","s":"Float","t":"Detectrange","d":180.0,"r":[40.0,250.0]},{"n":"Sensitivity","l":"Onset Sensitivity","s":"Float","t":"Sensitivity","d":0.5,"r":[0.0,1.0]},{"n":"Onsetmethod","l":"Onset Method","s":"Menu","t":"Onsetmethod","d":"complex","m":["HFC (percussive)","Complex (default)","Flux","Mel Flux","RMS","Super Flux"],"mn":["hfc","complex","flux","melflux","rms","superflux"]},{"n":"Rhythmmethod","l":"Beat Tracker","s":"Menu","t":"Rhythmmethod","d":"degara","m":["Degara (fast)","Multi Feature"],"mn":["degara","multifeature"]},{"n":"Stability","l":"Tempo Stability","s":"Menu","t":"Stability","d":"steady","m":["Steady (constant tempo per track)","Follow (live, tempo changes)"],"mn":["steady","follow"]},{"n":"Window","l":"Window (beats)","s":"Int","t":"Window","d":32,"r":[8.0,64.0]},{"n":"Timeout","l":"Signal Timeout (s)","s":"Float","t":"Timeout","d":2.0,"r":[0.5,10.0]}]},{"page":"Tempo","pars":[{"n":"Minconf","l":"Min Confidence","s":"Float","t":"Minconf","d":0.5,"r":[0.0,1.0]},{"n":"Fold","l":"Fold Half / Double","s":"Toggle","t":"Fold","d":true},{"n":"Range1","l":"Fold Range (BPM)","s":"Float","t":"Range","d":85.0,"r":[40.0,250.0]},{"n":"Range2","l":"Fold Range (BPM)","s":"Float","t":"Range","d":175.0,"r":[40.0,250.0]},{"n":"Smooth","l":"Smooth (s)","s":"Float","t":"Smooth","d":0.5,"r":[0.0,5.0]},{"n":"Round","l":"Round (BPM)","s":"Menu","t":"Round","d":"0.1","m":["Off","0.1","0.5","1"],"mn":["0","0.1","0.5","1"]},{"n":"Lock","l":"Lock Tempo","s":"Toggle","t":"Lock","d":false},{"n":"Double","l":"x2","s":"Pulse","t":"Double"},{"n":"Half","l":"/2","s":"Pulse","t":"Half"},{"n":"Tap","l":"Tap Tempo","s":"Pulse","t":"Tap"},{"n":"Reset","l":"Reset (x1, forget taps)","s":"Pulse","t":"Reset"}]},{"page":"Sync","pars":[{"n":"Apply","l":"Set Project Tempo","s":"Toggle","t":"Apply","d":true},{"n":"Phaselock","l":"Phase Lock","s":"Menu","t":"Phaselock","d":"beat","m":["Off","Beat","Bar (needs the \"1\")"],"mn":["off","beat","bar"]},{"n":"Locktime","l":"Lock Time (s)","s":"Float","t":"Locktime","d":2.0,"r":[0.2,10.0]},{"n":"Latency","l":"Latency Comp (ms)","s":"Float","t":"Latency","d":30.0,"r":[-200.0,200.0]},{"n":"Align","l":"Align Now","s":"Pulse","t":"Align"},{"n":"Phaseerr","l":"Phase Error (beats)","s":"Float","t":"Phaseerr","ro":1,"e":1,"r":[-2.0,2.0]},{"n":"Tempoout","l":"Project Tempo","s":"Float","t":"Tempoout","ro":1,"e":1,"r":[0.0,250.0]},{"n":"Link","l":"Ableton Link","s":"Toggle","t":"Link","d":false},{"n":"Linklib","l":"Link Library Folder","s":"Folder","t":"Linklib","d":""},{"n":"Linkstatus","l":"Link Status","s":"Str","t":"Linkstatus","ro":1,"d":"Off"},{"n":"Linkpeers","l":"Link Peers","s":"Int","t":"Linkpeers","ro":1,"d":0,"r":[0.0,64.0]}]},{"page":"Bars","pars":[{"n":"Beatsperbar","l":"Beats per Bar","s":"Int","t":"Beatsperbar","d":4,"r":[2.0,8.0]},{"n":"Downbeat","l":"Find the \"1\"","s":"Menu","t":"Downbeat","d":"auto","m":["Auto (drops + accents)","Manual (Tap One only)"],"mn":["auto","manual"]},{"n":"Tapone","l":"Tap One","s":"Pulse","t":"Tapone"},{"n":"Phrase","l":"Phrase (bars)","s":"Menu","t":"Phrase","d":"8","m":["Off","4","8","16","32"],"mn":["0","4","8","16","32"]},{"n":"Drops","l":"Detect Drops","s":"Toggle","t":"Drops","d":true},{"n":"Dropdb","l":"Drop Threshold (dB)","s":"Float","t":"Dropdb","d":6.0,"r":[2.0,12.0]},{"n":"Barpos","l":"Beat in Bar","s":"Int","t":"Barpos","ro":1,"e":1,"r":[0.0,8.0]},{"n":"Barconf","l":"\"1\" Confidence","s":"Float","t":"Barconf","ro":1,"e":1,"r":[0.0,1.0]},{"n":"Phrasebar","l":"Bar in Phrase","s":"Int","t":"Phrasebar","ro":1,"e":1,"r":[0.0,32.0]}]},{"page":"Status","pars":[{"n":"State","l":"State","s":"Str","t":"State","ro":1,"e":1},{"n":"Bpmout","l":"BPM","s":"Float","t":"Bpmout","ro":1,"e":1,"r":[0.0,250.0]},{"n":"Bpmfit","l":"BPM (fit, unrounded)","s":"Float","t":"Bpmfit","ro":1,"e":1,"r":[0.0,250.0]},{"n":"Bpmess","l":"BPM (Essentia raw)","s":"Float","t":"Bpmess","ro":1,"e":1,"r":[0.0,250.0]},{"n":"Confout","l":"Confidence","s":"Float","t":"Confout","ro":1,"e":1,"r":[0.0,1.0]},{"n":"Multout","l":"Multiplier","s":"Str","t":"Multout","ro":1,"e":1},{"n":"Panel","l":"Panel in Node Tile","s":"Toggle","t":"Panel","d":true}]},{"page":"About","pars":[{"n":"Version","l":"Version","s":"Str","t":"Version","ro":1,"d":"1.1.0"},{"n":"Module","l":"Module","s":"Str","t":"Module","ro":1,"d":"beatsyncCTRL · Módulo 44 · CTRL"},{"n":"Docs","l":"Docs","s":"Str","t":"Docs","ro":1,"d":"docs/modulos/beatsyncCTRL_documentacion.md"},{"n":"Author","l":"Author","s":"Str","t":"Author","ro":1,"sec":1,"d":"l1vmet3s.av"},{"n":"License","l":"License","s":"Str","t":"License","ro":1,"d":"CC BY 4.0 · Creative Commons Attribution 4.0 International"},{"n":"Attribution","l":"Attribution","s":"Str","t":"Attribution","ro":1,"d":"beatsyncCTRL 1.1.0 by l1vmet3s.av, CC BY 4.0"},{"n":"Licenseurl","l":"License URL","s":"Str","t":"Licenseurl","ro":1,"d":"https://creativecommons.org/licenses/by/4.0/"}]}],"net":[{"n":"ess","ty":"EssentiarhythmCHOP","f":"CHOP","x":0,"y":200,"w":130,"h":90,"i":["aud_src"],"e":[["autoexportroot","parent()"],["Rhythmmethod","parent().par.Rhythmmethod"],["Onsetmethod","parent().par.Onsetmethod"],["Onsetsensitivity","parent().par.Sensitivity"],["Bpmmin","parent().par.Detectrange1"],["Bpmmax","parent().par.Detectrange2"]]},{"n":"in1","ty":"inCHOP","f":"CHOP","x":-525,"y":200,"w":130,"h":90,"e":[["autoexportroot","parent()"]]},{"n":"disp","ty":"constantCHOP","f":"CHOP","x":1050,"y":-600,"w":130,"h":90,"e":[["rate","me.time.rate"],["autoexportroot","parent()"]]},{"n":"out1","ty":"outCHOP","f":"CHOP","x":525,"y":-150,"w":130,"h":90,"i":["sel_bpm"],"e":[["autoexportroot","parent()"]]},{"n":"out2","ty":"outCHOP","f":"CHOP","x":525,"y":-270,"w":130,"h":90,"i":["sel_beat"],"e":[["autoexportroot","parent()"]]},{"n":"out3","ty":"outCHOP","f":"CHOP","x":525,"y":-390,"w":130,"h":90,"i":["sel_bar"],"e":[["autoexportroot","parent()"]]},{"n":"out4","ty":"outCHOP","f":"CHOP","x":525,"y":-510,"w":130,"h":90,"i":["sel_confidence"],"e":[["autoexportroot","parent()"]]},{"n":"out5","ty":"outCHOP","f":"CHOP","x":525,"y":-630,"w":130,"h":90,"i":["sel_all"],"e":[["autoexportroot","parent()"]]},{"n":"util","ty":"textDAT","f":"DAT","x":0,"y":400,"w":130,"h":90},{"n":"state","ty":"constantCHOP","f":"CHOP","x":0,"y":-200,"w":130,"h":90,"e":[["rate","me.time.rate"],["autoexportroot","parent()"]]},{"n":"state2","ty":"constantCHOP","f":"CHOP","x":0,"y":-300,"w":130,"h":90,"e":[["rate","me.time.rate"],["autoexportroot","parent()"]]},{"n":"aud_low","ty":"audiofilterCHOP","f":"CHOP","x":0,"y":-50,"w":130,"h":90,"i":["aud_src"],"e":[["autoexportroot","parent()"]]},{"n":"aud_sig","ty":"logicCHOP","f":"CHOP","x":350,"y":50,"w":130,"h":90,"i":["aud_hold"],"e":[["autoexportroot","parent()"]]},{"n":"aud_src","ty":"switchCHOP","f":"CHOP","x":-175,"y":125,"w":130,"h":90,"i":["aud_silence","aud_mono"],"e":[["index","1 if op('in1').numChans > 0 else 0"],["autoexportroot","parent()"]]},{"n":"sel_all","ty":"selectCHOP","f":"CHOP","x":350,"y":-630,"w":130,"h":90,"i":["null_all"],"e":[["autoexportroot","parent()"]]},{"n":"sel_bar","ty":"selectCHOP","f":"CHOP","x":350,"y":-390,"w":130,"h":90,"i":["null_all"],"e":[["autoexportroot","parent()"]]},{"n":"sel_bpm","ty":"selectCHOP","f":"CHOP","x":350,"y":-150,"w":130,"h":90,"i":["null_all"],"e":[["autoexportroot","parent()"]]},{"n":"aud_hold","ty":"lagCHOP","f":"CHOP","x":175,"y":50,"w":130,"h":90,"i":["aud_level"],"e":[["autoexportroot","parent()"]]},{"n":"aud_mono","ty":"mathCHOP","f":"CHOP","x":-350,"y":200,"w":130,"h":90,"i":["in1"],"e":[["autoexportroot","parent()"]]},{"n":"aud_name","ty":"renameCHOP","f":"CHOP","x":525,"y":50,"w":130,"h":90,"i":["aud_sig"],"e":[["autoexportroot","parent()"]]},{"n":"libclock","ty":"textDAT","f":"DAT","x":175,"y":400,"w":130,"h":90},{"n":"null_all","ty":"nullCHOP","f":"CHOP","x":175,"y":-400,"w":130,"h":90,"i":["merge_all"],"e":[["autoexportroot","parent()"]]},{"n":"null_ess","ty":"nullCHOP","f":"CHOP","x":175,"y":200,"w":130,"h":90,"i":["ess"],"e":[["autoexportroot","parent()"]]},{"n":"null_low","ty":"nullCHOP","f":"CHOP","x":525,"y":-50,"w":130,"h":90,"i":["aud_lowlag"],"e":[["autoexportroot","parent()"]]},{"n":"panel_bg","ty":"glslTOP","f":"TOP","x":1050,"y":0,"w":130,"h":90,"e":[["vec0valuex","op('null_all')['beat_in_bar'] - 1"],["vec0valuey","op('null_all')['confidence']"],["vec0valuez","op('disp')['code']"],["vec0valuew","op('null_all')['beat']"],["vec1valuex","op('null_all')['known']"],["vec1valuey","op('null_all')['bar']"]],"rf":["panel_shader"]},{"n":"sel_beat","ty":"selectCHOP","f":"CHOP","x":350,"y":-270,"w":130,"h":90,"i":["null_all"],"e":[["autoexportroot","parent()"]]},{"n":"aud_level","ty":"analyzeCHOP","f":"CHOP","x":0,"y":50,"w":130,"h":90,"i":["aud_src"],"e":[["autoexportroot","parent()"]]},{"n":"exec_beat","ty":"chopexecuteDAT","f":"DAT","x":350,"y":200,"w":130,"h":90,"e":[["fromop","parent()"]],"rf":["null_ess"]},{"n":"exec_link","ty":"executeDAT","f":"DAT","x":700,"y":200,"w":130,"h":90,"e":[["fromop","parent()"]]},{"n":"merge_all","ty":"mergeCHOP","f":"CHOP","x":175,"y":-250,"w":130,"h":90,"i":["state","state2"],"e":[["autoexportroot","parent()"]]},{"n":"panel_bpm","ty":"textTOP","f":"TOP","x":1225,"y":-300,"w":130,"h":90,"e":[["text","op('util').module.label(parent())"]]},{"n":"aud_lowlag","ty":"lagCHOP","f":"CHOP","x":350,"y":-50,"w":130,"h":90,"i":["aud_lowrms"],"e":[["autoexportroot","parent()"]]},{"n":"aud_lowrms","ty":"analyzeCHOP","f":"CHOP","x":175,"y":-50,"w":130,"h":90,"i":["aud_low"],"e":[["autoexportroot","parent()"]]},{"n":"exec_level","ty":"chopexecuteDAT","f":"DAT","x":875,"y":50,"w":130,"h":90,"e":[["fromop","parent()"]],"rf":["null_level"]},{"n":"null_level","ty":"nullCHOP","f":"CHOP","x":700,"y":50,"w":130,"h":90,"i":["aud_name"],"e":[["autoexportroot","parent()"]]},{"n":"null_panel","ty":"nullTOP","f":"TOP","x":1400,"y":0,"w":130,"h":90,"i":["panel_comp"]},{"n":"panel_comp","ty":"compositeTOP","f":"TOP","x":1225,"y":0,"w":130,"h":90,"i":["panel_bpm","panel_info","panel_bg"]},{"n":"panel_info","ty":"textTOP","f":"TOP","x":1400,"y":-300,"w":130,"h":90,"e":[["text","op('util').module.info(parent())"]]},{"n":"param_exec","ty":"parameterexecuteDAT","f":"DAT","x":525,"y":200,"w":130,"h":90,"e":[["fromop","parent()"]],"rf":[".."]},{"n":"aud_silence","ty":"audiooscillatorCHOP","f":"CHOP","x":-350,"y":50,"w":130,"h":90,"e":[["autoexportroot","parent()"]]},{"n":"panel_shader","ty":"textDAT","f":"DAT","x":1050,"y":200,"w":130,"h":90},{"n":"sel_confidence","ty":"selectCHOP","f":"CHOP","x":350,"y":-510,"w":130,"h":90,"i":["null_all"],"e":[["autoexportroot","parent()"]]}],"notes":{"Active":"Off = no detecta ni escribe (se olvida la ventana)","Detectrange1":"Rango de Essentia (Bpmmin / Bpmmax)","Detectrange2":"Rango de Essentia (Bpmmin / Bpmmax)","Sensitivity":"Sensibilidad de los ataques","Onsetmethod":"HFC (percussive) / Complex / Flux / Mel Flux / RMS / Super Flux","Stability":"Steady = un tempo constante por tema (mediana de 30 s); Follow = sigue cada ajuste","Window":"Golpes que entran en la recta (8–64)","Timeout":"Sin golpes durante este tiempo → HOLD","Minconf":"Por debajo se mantiene el último tempo","Fold":"Lleva el BPM al Fold Range doblando o partiendo por 2","Range1":"Solo pliega si cubre al menos una octava","Range2":"Solo pliega si cubre al menos una octava","Smooth":"Suavizado exponencial; un cambio de más del 3 % salta directo","Round":"Off / 0.1 / 0.5 / 1, con histéresis de 0,75 pasos","Lock":"Congela el BPM publicado","Double":"Corrige la octava (×2 / ÷2)","Half":"Corrige la octava (×2 / ÷2)","Tap":"3+ taps dan el tempo al momento y corrigen la octava del detector","Reset":"Quita ×2 / ÷2 y el tap; vuelve al tempo detectado","Apply":"Escribe el BPM en <code>/local/time<\/code> tempo","Locktime":"Rapidez de la corrección (exponencial)","Latency":"Retardo medido de la detección (onsets 30–31 ms tarde)","Align":"A la fase de la música de golpe","Phaseerr":"Solo lectura; positivo = el reloj va por detrás","Tempoout":"Solo lectura: <code>/local/time<\/code> tempo","Link":"El módulo es un peer de la sesión Link y publica su BPM como tempo (TD = master)","Linklib":"Vacía = <code>Documentos\\l1vmet3s_av\\pylibs<\/code>","Linkstatus":"Solo lectura: Off / Library missing / On · N peers","Linkpeers":"Solo lectura","Beatsperbar":"2–8","Downbeat":"Auto (drops + acentos) / Manual (solo Tap One)","Tapone":"El golpe de la música más cercano al tap es el &quot;1&quot; y empieza una frase","Phrase":"Off / 4 / 8 / 16 / 32 compases","Drops":"Un salto de graves cae en un &quot;1&quot;","Dropdb":"Salto de energía de graves frente a los 2 compases anteriores","Barpos":"Solo lectura","Barconf":"Solo lectura","Phrasebar":"Solo lectura","State":"Idle / Armed / Recording / Saved","Bpmout":"Atenuado salvo con Manual","Version":"Versión del módulo","Module":"Nombre original del módulo","Docs":"Solo lectura","Author":"Firma","License":"Puedes usarlo, cambiarlo y compartirlo citando a l1vmet3s.av","Attribution":"Texto para citar","Licenseurl":"La licencia entera"},"types":{"EssentiarhythmCHOP":["Detecta cops i tempo a l'àudio.","Detecta golpes y tempo en el audio.","Detects hits and tempo in the audio."],"analyzeCHOP":["Resumeix molts valors en un: mitjana, màxim, potència.","Resume muchos valores en uno: media, máximo, potencia.","Sums up many values into one: average, maximum, power."],"audiofilterCHOP":["Deixa passar una part del so: greus, mitjos o aguts.","Deja pasar una parte del sonido: graves, medios o agudos.","Lets part of the sound through: lows, mids or highs."],"audiooscillatorCHOP":["Genera un so de prova o silenci.","Genera un sonido de prueba o silencio.","Generates a test sound or silence."],"chopexecuteDAT":["Executa Python quan canvia un canal: el cop d'un beat, per exemple.","Ejecuta Python cuando cambia un canal: el golpe de un beat, por ejemplo.","Runs Python when a channel changes: a beat hit, for instance."],"compositeTOP":["Barreja dues imatges amb un mode (Over, Add, Multiply…).","Mezcla dos imágenes con un modo (Over, Add, Multiply…).","Blends two images with a mode (Over, Add, Multiply…)."],"constantCHOP":["Números fixos o calculats amb una expressió.","Números fijos o calculados con una expresión.","Fixed numbers, or numbers computed by an expression."],"executeDAT":["Executa Python al començament o al final de cada frame, o en carregar.","Ejecuta Python al principio o al final de cada frame, o al cargar.","Runs Python at the start or end of each frame, or on load."],"glslTOP":["Un shader: un petit programa que s'executa per a cada píxel a la GPU.","Un shader: un pequeño programa que se ejecuta para cada píxel en la GPU.","A shader: a small program run for every pixel on the GPU."],"inCHOP":["Entrada de números del mòdul.","Entrada de números del módulo.","The module's number input."],"lagCHOP":["Suavitza un senyal: atac i caiguda.","Suaviza una señal: ataque y caída.","Smooths a signal: attack and release."],"logicCHOP":["Converteix un valor en 0 o 1 segons un llindar.","Convierte un valor en 0 o 1 según un umbral.","Turns a value into 0 or 1 by a threshold."],"mathCHOP":["Opera amb canals: multiplica, suma, canvia de rang.","Opera con canales: multiplica, suma, cambia de rango.","Operates on channels: multiplies, adds, remaps."],"mergeCHOP":["Ajunta canals de diversos CHOP.","Junta canales de varios CHOP.","Joins channels from several CHOPs."],"nullCHOP":["No fa res: és el punt net d'on llegeixen els altres.","No hace nada: es el punto limpio de donde leen los demás.","Does nothing: it's the clean point others read from."],"nullTOP":["No fa res: el punt net d'on llegeixen els altres.","No hace nada: el punto limpio de donde leen los demás.","Does nothing: the clean point others read from."],"outCHOP":["Sortida de números del mòdul.","Salida de números del módulo.","The module's number output."],"parameterexecuteDAT":["Executa Python quan canvia un paràmetre del panell.","Ejecuta Python cuando cambia un parámetro del panel.","Runs Python when a panel parameter changes."],"renameCHOP":["Canvia el nom dels canals.","Cambia el nombre de los canales.","Renames channels."],"selectCHOP":["Tria canals d'un altre CHOP.","Elige canales de otro CHOP.","Picks channels from another CHOP."],"switchCHOP":["Tria una de les entrades.","Elige una de las entradas.","Picks one of its inputs."],"textDAT":["Text: codi Python, un shader o una nota.","Texto: código Python, un shader o una nota.","Text: Python code, a shader or a note."],"textTOP":["Dibuixa text com a imatge.","Dibuja texto como imagen.","Draws text as an image."]}}</script>
+</main>
+<div class="wrap"><footer><span>l1vmet3s.av · <a href="https://github.com/l1vmet3s/touchdesigner">GitHub</a></span><span class="cc"><b>CC BY 4.0</b> <span data-l="ca" lang="ca"><a href="https://creativecommons.org/licenses/by/4.0/deed.ca">Creative Commons Reconeixement 4.0</a></span><span data-l="es" lang="es"><a href="https://creativecommons.org/licenses/by/4.0/deed.es">Creative Commons Reconocimiento 4.0</a></span><span data-l="en" lang="en"><a href="https://creativecommons.org/licenses/by/4.0/deed.en">Creative Commons Attribution 4.0</a></span></span></footer></div>
+<script src="docs.js"></script>
+</body>
+</html>

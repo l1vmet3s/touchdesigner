@@ -1,0 +1,984 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>timeMachineFX · l1vmet3s.av</title>
+<meta name="description" content="Time effects that combine: stop motion, stutter, a grid with one delay per cell, echoes and trails.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Redaction+35:ital,wght@0,400;0,700;1,400&family=Datatype:wdth,wght@50..100,100..900&display=swap">
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+<div class="top"><div class="wrap"><a class="brand" href="index.html">l1vmet3s<span>.av</span></a><nav><a href="index.html" aria-current="page"><span data-l="ca" lang="ca">Mòduls</span><span data-l="es" lang="es">Módulos</span><span data-l="en" lang="en">Modules</span></a><a href="news.html"><span data-l="ca" lang="ca">Novetats</span><span data-l="es" lang="es">Novedades</span><span data-l="en" lang="en">News</span></a><a href="start.html"><span data-l="ca" lang="ca">Començar</span><span data-l="es" lang="es">Empezar</span><span data-l="en" lang="en">Start</span></a><a href="concepts.html"><span data-l="ca" lang="ca">Idees</span><span data-l="es" lang="es">Ideas</span><span data-l="en" lang="en">Ideas</span></a><a href="method.html"><span data-l="ca" lang="ca">Taller</span><span data-l="es" lang="es">Taller</span><span data-l="en" lang="en">Workshop</span></a></nav>
+<div class="langs" role="group" aria-label="Idioma"><button data-lang="ca">CA</button><button data-lang="es">ES</button><button data-lang="en">EN</button></div></div></div>
+<main>
+<div class="r-fx"><header class="wrap mh"><div class="crumb"><a href="index.html"><span data-l="ca" lang="ca">Mòduls</span><span data-l="es" lang="es">Módulos</span><span data-l="en" lang="en">Modules</span></a><span>/</span><a href="index.html?fam=FX#moduls">FX</a></div>
+<h1>timeMachine<i>FX</i></h1><p class="lead"><span data-l="ca" lang="ca">Efectes sobre el temps que es combinen: stop motion, stutter, una graella amb un retard per cel·la, ecos i esteles.</span><span data-l="es" lang="es">Efectos sobre el tiempo que se combinan: stop motion, stutter, una rejilla con un retraso por celda, ecos y estelas.</span><span data-l="en" lang="en">Time effects that combine: stop motion, stutter, a grid with one delay per cell, echoes and trails.</span></p>
+<div class="facts"><span>v<b>1.1.1</b></span><span><b>179</b> <span data-l="ca" lang="ca">controls</span><span data-l="es" lang="es">controles</span><span data-l="en" lang="en">controls</span></span><span><b>51</b> <span data-l="ca" lang="ca">operadors</span><span data-l="es" lang="es">operadores</span><span data-l="en" lang="en">operators</span></span><span><b>916</b> <span data-l="ca" lang="ca">línies de codi</span><span data-l="es" lang="es">líneas de código</span><span data-l="en" lang="en">lines of code</span></span><span><b>68</b> KB</span></div><div class="getbar"><a class="btn primary" href="../tox/FX/timeMachineFX.tox" download><span data-l="ca" lang="ca">Baixa</span><span data-l="es" lang="es">Descargar</span><span data-l="en" lang="en">Download</span> timeMachineFX.tox</a><a class="btn" href="news.html#city3D-1.1.1"><span data-l="ca" lang="ca">Què hi ha de nou</span><span data-l="es" lang="es">Qué hay de nuevo</span><span data-l="en" lang="en">What's new</span></a></div></header>
+<div class="wrap mbody"><aside class="rail"><ol><li><a href="#look"><span data-l="ca" lang="ca">Mirar</span><span data-l="es" lang="es">Mirar</span><span data-l="en" lang="en">Look</span></a></li><li><a href="#use"><span data-l="ca" lang="ca">Usar</span><span data-l="es" lang="es">Usar</span><span data-l="en" lang="en">Use</span></a></li><li><a href="#pars"><span data-l="ca" lang="ca">Paràmetres</span><span data-l="es" lang="es">Parámetros</span><span data-l="en" lang="en">Parameters</span></a></li><li><a href="#understand"><span data-l="ca" lang="ca">Entendre</span><span data-l="es" lang="es">Entender</span><span data-l="en" lang="en">Understand</span></a></li><li><a href="#inside"><span data-l="ca" lang="ca">Per dins</span><span data-l="es" lang="es">Por dentro</span><span data-l="en" lang="en">Inside</span></a></li><li><a href="#workshop"><span data-l="ca" lang="ca">Taller</span><span data-l="es" lang="es">Taller</span><span data-l="en" lang="en">Workshop</span></a></li></ol></aside><div>
+<section id="look" aria-label="Look">
+<div class="mimg"><img src="img/timeMachineFX.webp" width="1120" height="630" alt="timeMachineFX"></div>
+<div class="ports"><ul><li><b>in1</b><span class="fm">TOP</span></li><li><b>in2</b><span class="fm">CHOP</span><em>audio</em></li></ul><div class="bx">timeMachineFX</div><ul class="o"><li><b>out1</b><span class="fm">TOP</span><em>time</em></li></ul></div></section>
+<section id="use"><div class="sec-head"><h2><span data-l="ca" lang="ca">Usar</span><span data-l="es" lang="es">Usar</span><span data-l="en" lang="en">Use</span></h2></div><div class="stackv">
+<div class="try"><b><span data-l="ca" lang="ca">Prova això</span><span data-l="es" lang="es">Prueba esto</span><span data-l="en" lang="en">Try this</span></b><p><span data-l="ca" lang="ca">Activa Time Grid amb el patró en cascada sobre algú que es mou: cada columna ensenya un moment diferent.</span><span data-l="es" lang="es">Activa Time Grid con el patrón en cascada sobre alguien que se mueve: cada columna enseña un momento distinto.</span><span data-l="en" lang="en">Turn on Time Grid with the cascade pattern over someone moving: each column shows a different moment.</span></p></div>
+<p class="esn"><span data-l="ca" lang="ca">Aquesta part és en castellà.</span><span data-l="es" lang="es"></span><span data-l="en" lang="en">This part is in Spanish.</span></p>
+<div class="md" lang="es"><ol><li>Arrastrar <code>tox/FX/timeMachineFX.tox</code> y conectar el vídeo a <code>in1</code> (y audio a <code>in2</code> si se usa).</li><li>Encender las etapas que hagan falta; se combinan en el orden de la cadena.</li><li><b>History Length</b> tiene que cubrir lo más largo que se pida (Depth + Offset del Time Grid, Start + Spacing × ecos + Hold, Length + Duration del Stutter, Rewind ×2 el doble). Lo que pase de ahí se queda en el frame más viejo. Half / Quarter si la memoria aprieta.</li><li><b>Sin quemar</b>: Energy Limit (1 = nunca más luz que el frame más claro), Ghost Level &lt; 1, o los modos Lighten / Average; Highlight Rolloff para comprimir lo que quede.</li><li><b>Con vídeo opaco</b>: los ecos en Over o Add y Trails en Over detrás necesitan Key / Source (Bright, Dark o Motion), si no la imagen entera tapa la estela o arrastra el fondo.</li><li><b>Estelas definidas</b>: Stamp Every (frames o beats) + Fade Linear; <b>difusas</b>: Blur + Fade Exponential.</li><li><b>A tempo</b>: Rate Unit / Spacing Unit / Length Unit en beats, Stamp / Auto / Reroll Every (beats); con Sync = Timeline, todos los módulos al mismo beat. <b>Audio</b>: Enable, los &quot;on Audio Hit&quot; y los Level → X.</li><li><b>MIDI</b>: Stutter Hold es momentary (repite mientras se pulsa); Trigger y Reset Trails son pulsos.</li></ol></div>
+<h3><span data-l="ca" lang="ca">Va bé amb</span><span data-l="es" lang="es">Va bien con</span><span data-l="en" lang="en">Goes well with</span></h3><div class="mate"><a class="r-fx" href="tiledeformFX.html">tiledeformFX</a><a class="r-ctrl" href="audioCTRL.html">audioCTRL</a><a class="r-ctrl" href="midiCTRL.html">midiCTRL</a><a class="r-ctrl" href="powerCTRL.html">powerCTRL</a></div>
+</div></section>
+<section id="pars"><div class="sec-head"><h2><span data-l="ca" lang="ca">Paràmetres</span><span data-l="es" lang="es">Parámetros</span><span data-l="en" lang="en">Parameters</span></h2></div><p class="hint" style="margin-bottom:16px"><span data-l="ca" lang="ca">El panell real del mòdul amb els seus valors per defecte. Prem una fila per saber què fa; les notes són en castellà.</span><span data-l="es" lang="es">El panel real del módulo con sus valores por defecto. Pulsa una fila para saber qué hace.</span><span data-l="en" lang="en">The module's real panel with its default values. Press a row to see what it does; notes are in Spanish.</span></p><div class="pp" id="panel"></div></section>
+<section id="understand"><div class="sec-head"><h2><span data-l="ca" lang="ca">Entendre</span><span data-l="es" lang="es">Entender</span><span data-l="en" lang="en">Understand</span></h2></div><div class="stackv"><p class="big"><span data-l="ca" lang="ca">La GPU guarda els últims segons de vídeo com una pila de fotos. Cada etapa només decideix de quina foto llegeix cada píxel.</span><span data-l="es" lang="es">La GPU guarda los últimos segundos de vídeo como una pila de fotos. Cada etapa solo decide de qué foto lee cada píxel.</span><span data-l="en" lang="en">The GPU keeps the last seconds of video as a stack of photos. Each stage only decides which photo every pixel reads from.</span></p>
+<p class="esn"><span data-l="ca" lang="ca">Aquesta part és en castellà.</span><span data-l="es" lang="es"></span><span data-l="en" lang="en">This part is in Spanish.</span></p><div class="cards" lang="es"><div class="card"><h3>Con más detalle</h3><p>Una sola memoria de frames (los últimos segundos, en la GPU) de la que todas las etapas leen el momento que necesitan, en un pase. Las estelas, por feedback a 16 bits. Un techo de luz evita que las copias y el fondo se sumen a blanco. A tempo y con el golpe de audio; 0,2–0,8 ms según lo que se active.</p></div><div class="card"><h3>La idea</h3><p>Jugar con el tiempo del vídeo a ritmo: repeticiones al beat, mosaicos de momentos, estelas que no se queman. Sustituye a trailsFX.</p></div></div>
+<h3><span data-l="ca" lang="ca">Les idees que hi ha a sota</span><span data-l="es" lang="es">Las ideas que hay debajo</span><span data-l="en" lang="en">The ideas underneath</span></h3><div class="mate"><a href="concepts.html#rellotge"><span data-l="ca" lang="ca">Un sol rellotge</span><span data-l="es" lang="es">Un solo reloj</span><span data-l="en" lang="en">One clock</span></a><a href="concepts.html#modular"><span data-l="ca" lang="ca">El so mou un control</span><span data-l="es" lang="es">El sonido mueve un control</span><span data-l="en" lang="en">Sound moves a control</span></a><a href="concepts.html#cost"><span data-l="ca" lang="ca">El que no es veu no gasta</span><span data-l="es" lang="es">Lo que no se ve no gasta</span><span data-l="en" lang="en">What isn't seen costs nothing</span></a><a href="concepts.html#atzar"><span data-l="ca" lang="ca">Atzar repetible</span><span data-l="es" lang="es">Azar repetible</span><span data-l="en" lang="en">Repeatable randomness</span></a><a href="concepts.html#memoria"><span data-l="ca" lang="ca">Recordar o no</span><span data-l="es" lang="es">Recordar o no</span><span data-l="en" lang="en">To remember or not</span></a></div>
+</div></section>
+<section id="inside"><div class="sec-head"><h2><span data-l="ca" lang="ca">Per dins</span><span data-l="es" lang="es">Por dentro</span><span data-l="en" lang="en">Inside</span></h2></div><div class="netbar" id="netbar"></div><div class="inside"><div class="net" id="net"></div><aside class="info" id="netinfo" aria-live="polite"></aside></div>
+<div style="margin-top:24px"><p class="esn"><span data-l="ca" lang="ca">Aquesta part és en castellà.</span><span data-l="es" lang="es"></span><span data-l="en" lang="en">This part is in Spanish.</span></p>
+<details class="fold "><summary>El recorrido de la señal <small>esquema en texto</small></summary><div class="in md"><pre class="code">in1 ─┬→ hist (Texture 3D TOP, 2D array: una capa por frame, solo escribe la capa `head`) ─┐
+     └──────────────────────────────────────────────────────────→ timefx (GLSL) ──→ fx_sw ─→ null_time
+null_time ─┬────────────────────────────────────────────────────────────────→ trails_sw → null_fx
+           └→ trails (GLSL, 2 buffers, 16 bits) ─────────────────────────────┘
+tr_seed (negro, alpha 0) → tr_fb (Feedback, top = tr_state) → trails in1 · tr_state = Render Select buffer 1
+prev_src (Feedback de null_time) → motion_sw → trails in2 (solo con Source Motion)
+null_fx → cross1 (Dry/Wet) → switch1 (Bypass) → out1
+
+tm_exec (Execute, inicio de frame) → util.tick → tm_state → null_state (cabeza, edades, reloj de etapas)
+libclock / beat_rate → beat_speed → beat_src → null_beats (Sync)
+in2 → audio_select → audio_mono → audio_lowpass → audio_band → audio_rms → audio_gain → null_audio
+audio_level (Gate) → audio_lag → null_level · hit_sub → hit_logic → null_hit → exec_hit → hit
+param_exec (Reset Trails, Trigger del Stutter, Resync)</pre>
+<ul><li><code>fx_sw</code>: sin etapas que lean la historia, la entrada pasa directa (ni <code>hist</code> ni <code>timefx</code> cocinan).</li><li><code>trails_sw</code>: sin Trails, los feedbacks y <code>trails</code> no cocinan.</li></ul></div></details>
+<details class="fold "><summary>Operador a operador <small>configuración clave</small></summary><div class="in md"><div class="table-wrap"><table><thead><tr><th>Operador</th><th>Configuración clave</th></tr></thead><tbody><tr><td><code>hist</code></td><td>Texture 3D TOP, <code>type</code> = <code>texture2darray</code>, <b>Active Off + Replace Single</b>, <code>replaceindex</code> = <code>null_state[&#x27;head&#x27;]</code>, <code>cachesize</code> = Length, <code>outputresolution</code> / <code>format</code> por expresión (<code>.eval()</code>); Reset al cambiar la firma (largo, formato, resolución, tamaño de la entrada)</td></tr><tr><td><code>tm_exec</code> / <code>util.tick</code></td><td>Execute en el inicio de frame: contador de frames cocinados, Stop Motion, Stutter, edades, keep / stamp de Trails, reloj del Time Grid → <code>tm_state</code> (solo los valores que cambian)</td></tr><tr><td><code>timefx</code></td><td>GLSL TOP, in0 = <code>in1</code>, in1 = <code>hist</code> (2D array), <code>inputextenduv</code> = zero; uniforms desde <code>null_state</code> y los pars</td></tr><tr><td><code>fx_sw</code></td><td><code>util.time_active</code> (Stop Motion, Echo, RGB Delay, Stutter, Time Grid)</td></tr><tr><td><code>trails</code></td><td>GLSL TOP, <code>numcolorbufs</code> 2, <code>rgba16float</code>, <code>inputextenduv</code> = zero; in0 = <code>null_time</code>, in1 = <code>tr_fb</code>, in2 = <code>motion_sw</code></td></tr><tr><td><code>tr_fb</code> / <code>tr_state</code> / <code>tr_seed</code></td><td>Feedback con <code>top</code> = <code>tr_state</code> (Render Select de <code>trails</code>, <code>bufferindex</code> 1); semilla negra transparente a la resolución de <code>null_time</code></td></tr><tr><td><code>prev_src</code> / <code>motion_sw</code></td><td>Feedback de <code>null_time</code> (el frame anterior), solo con Source Motion</td></tr><tr><td><code>trails_sw</code></td><td><code>Trenable</code></td></tr><tr><td>Reloj / audio</td><td>Bloque común (libclock, Speed CHOP, <code>in2</code> → RMS → Gate → lag, golpe por Logic + CHOP Execute → <code>util.on_hit</code>)</td></tr><tr><td><code>param_exec</code></td><td>Trreset → reset de <code>tr_fb</code>; Sttrigger → <code>util.trigger_stutter</code>; Resync</td></tr></tbody></table></div>
+<p>Uniforms de <code>timefx</code>:</p>
+<div class="table-wrap"><table><thead><tr><th>Uniform</th><th>x</th><th>y</th><th>z</th><th>w</th></tr></thead><tbody><tr><td>uHist</td><td>head</td><td>N capas</td><td>onion</td><td>crossfade</td></tr><tr><td>uAge</td><td>edad del frame principal</td><td>del retenido anterior</td><td>edad G</td><td>edad B</td></tr><tr><td>uE0 / uE1</td><td>edades de los ecos 1–4 / 5–8</td><td></td><td></td><td></td></tr><tr><td>uEcho</td><td>nº de ecos</td><td><code>util.echo_mix</code></td><td>Decay</td><td>curva</td></tr><tr><td>uEcho2</td><td>blend</td><td>orden Over</td><td>giro por eco (rad)</td><td>escala por eco</td></tr><tr><td>uEcho3</td><td>desplazamiento x</td><td>desplazamiento y</td><td>tint amount</td><td></td></tr><tr><td>uKey</td><td>modo</td><td>umbral</td><td>suavidad</td><td></td></tr><tr><td>uTint</td><td>tinte rgb</td><td></td><td></td><td></td></tr><tr><td>uExpo</td><td>Energy</td><td></td><td>Ghost Level</td><td>Ghost Saturation</td></tr><tr><td>uExpo2</td><td>Rolloff</td><td>Knee</td><td>Trails on (el Rolloff lo hace <code>trails</code>)</td><td></td></tr><tr><td>uTg</td><td>on</td><td>columnas</td><td>filas</td><td><code>util.grid_depth</code></td></tr><tr><td>uTg2</td><td>offset</td><td>patrón</td><td>invert</td><td>semilla</td></tr><tr><td>uTg3</td><td>subdividir</td><td>niveles</td><td>tamaño de zona</td><td>clustering</td></tr><tr><td>uTg4</td><td>tiempo del Reroll (frames o beats)</td><td>intervalo</td><td>stagger</td><td>glide</td></tr><tr><td>uTg5</td><td>fase del Scan</td><td>Freeze</td><td>ancho del borde</td><td>borde en</td></tr><tr><td>uTgCol</td><td>color del borde</td><td></td><td></td><td></td></tr><tr><td>uTg6</td><td>frames por unidad</td><td>golpes</td><td>frames desde el golpe</td><td></td></tr></tbody></table></div>
+<p>Uniforms de <code>trails</code>: <code>uTr</code> (keep, resta, fade, stamp), <code>uTr2</code> (blend, orden, mix, blur), <code>uTrXf</code> (zoom, giro, deriva x / y), <code>uTrCtr</code> (centro), <code>uTrSrc</code> (source, umbral, suavidad), <code>uTrCol</code> (tinte, cantidad), <code>uTrHue</code> (giro de tono), <code>uExpo</code> / <code>uExpo2</code> (como en <code>timefx</code>).</p></div></details>
+</div>
+</section>
+<section id="workshop"><div class="sec-head"><h2><span data-l="ca" lang="ca">Taller</span><span data-l="es" lang="es">Taller</span><span data-l="en" lang="en">Workshop</span></h2></div><div class="stackv">
+<h3><span data-l="ca" lang="ca">El codi</span><span data-l="es" lang="es">El código</span><span data-l="en" lang="en">The code</span></h3><div><details class="fold src" id="src-util"><summary><code>util</code> <small>python · 488 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python"># util: el reloj de la historia y las edades (frames hacia atrás) de cada lectura.
+# tick() corre al inicio de cada frame (tm_exec) solo si hay alguna etapa activa.
+import math
+import random
+
+STATE = {}                     # por ruta del COMP; se pierde al editar este DAT (la historia vuelve a empezar)
+CHANS = [&#x27;head&#x27;, &#x27;n&#x27;, &#x27;a0&#x27;, &#x27;ap&#x27;, &#x27;xf&#x27;, &#x27;onion&#x27;, &#x27;ag&#x27;, &#x27;ab&#x27;] + [&#x27;e%d&#x27; % i for i in range(8)]
+
+
+def hist_len(comp):
+	return max(2, int(comp.par.Historylength.eval()))
+
+
+def echoes(comp):
+	return int(comp.par.Echoes.eval()) if comp.par.Echoenable.eval() else 0
+
+
+# accesores que la fase 4 (tempo y audio) redefine al final de este módulo: las funciones se buscan al
+# llamarlas, así que la versión de build4 sustituye a esta sin tocar el resto
+def echo_mix(comp):
+	return val(comp, &#x27;Echomix&#x27;)
+
+
+def echo_timing(comp):
+	&quot;&quot;&quot;(Start, Spacing, Hold) de los ecos, en frames.&quot;&quot;&quot;
+	return int(comp.par.Echostart.eval()), int(comp.par.Echospacing.eval()), max(1, int(comp.par.Echohold.eval()))
+
+
+def rgb_on(comp):
+	return val(comp, &#x27;Rgbdelay&#x27;) &gt; 0
+
+
+def rgb_delay(comp):
+	return int(val(comp, &#x27;Rgbdelay&#x27;))
+
+
+def sm_event(comp, s, now):
+	&quot;&quot;&quot;¿Cambia el frame retenido de Stop Motion en este frame? (cada N frames o a unos fps, con Jitter)&quot;&quot;&quot;
+	if s[&#x27;ticks&#x27;] and now &lt; s[&#x27;next&#x27;]:
+		return False
+	s[&#x27;k&#x27;] += 1
+	nxt = s[&#x27;next&#x27;] + _interval(comp, s[&#x27;k&#x27;])
+	s[&#x27;next&#x27;] = nxt if nxt &gt; now else now + _interval(comp, s[&#x27;k&#x27;])   # sin arrastrar retraso
+	return True
+
+
+# las fases siguientes se enganchan aquí (build2 en adelante añaden su código tras la marca de fase):
+EXTRA_ACTIVE = []              # funciones comp → bool: etapas fuera de la historia (Trails…)
+EXTRA_TICK = []                # funciones (comp, s, now) → valores de sus canales (añadidos a CHANS)
+EXTRA_TIME = []                # funciones comp → bool: más etapas que leen la historia (Stutter, Time Grid…)
+EXTRA_MAP = []                 # funciones (comp, s, now) → f(t) o None: remapeo del tiempo ANTES de Stop Motion
+
+
+def time_active(comp):
+	&quot;&quot;&quot;Alguna etapa que lee la historia (Stop Motion, Echo, RGB Delay y las de fases siguientes).&quot;&quot;&quot;
+	return bool(comp.par.Smenable.eval() or echoes(comp) or rgb_on(comp)) or any(f(comp) for f in EXTRA_TIME)
+
+
+def active(comp):
+	&quot;&quot;&quot;Alguna etapa encendida (si no, la entrada pasa directa y nada cocina).&quot;&quot;&quot;
+	if comp.par.Bypass.eval():
+		return False
+	return time_active(comp) or any(f(comp) for f in EXTRA_ACTIVE)
+
+
+def hist_mb(comp):
+	src = comp.op(&#x27;in1&#x27;)
+	div = {&#x27;full&#x27;: 1, &#x27;half&#x27;: 2, &#x27;quarter&#x27;: 4}[comp.par.Historyres.eval()]
+	bpp = 4 if comp.par.Historyformat.eval() == &#x27;rgba8fixed&#x27; else 8
+	return round(hist_len(comp) * (src.width // div) * (src.height // div) * bpp / 1e6, 1)
+
+
+def _interval(comp, k):
+	&quot;&quot;&quot;Frames hasta el siguiente cambio de Stop Motion (k = nº de cambio, para el Jitter).&quot;&quot;&quot;
+	if comp.par.Smunit.eval() == &#x27;fps&#x27;:
+		base = max(1.0, me.time.rate / max(0.1, val(comp, &#x27;Smfps&#x27;)))
+	else:                                        # frames (y beats sin la fase 4)
+		base = float(comp.par.Smevery.eval())
+	j = val(comp, &#x27;Smjitter&#x27;)
+	if j &gt; 0:
+		r = random.Random(int(comp.par.Smseed.eval()) * 7919 + k).random()
+		base *= 1.0 + j * (r * 2.0 - 1.0)
+	return max(1.0, base)
+
+
+def tick(comp):
+	if not active(comp):
+		return
+	N = hist_len(comp)
+	s = STATE.get(comp.path)
+	if s is None:
+		s = STATE[comp.path] = {&#x27;now&#x27;: 0, &#x27;ticks&#x27;: [], &#x27;next&#x27;: 0.0, &#x27;k&#x27;: 0, &#x27;last&#x27;: None, &#x27;sig&#x27;: None}
+	# con Active Off, hist no reasigna la textura al cambiar formato / tamaño: hace falta su Reset
+	src = comp.op(&#x27;in1&#x27;)
+	sig = (N, comp.par.Historyformat.eval(), comp.par.Historyres.eval(), src.width, src.height)
+	if sig != s[&#x27;sig&#x27;]:
+		s[&#x27;sig&#x27;] = sig
+		comp.op(&#x27;hist&#x27;).par.resetpulse.pulse()
+	s[&#x27;now&#x27;] += 1
+	now = s[&#x27;now&#x27;]
+	sm = bool(comp.par.Smenable.eval())
+	ticks = s[&#x27;ticks&#x27;]
+	if sm:
+		if sm_event(comp, s, now) or not ticks:
+			ticks.append(now)
+		while len(ticks) &gt; 2 and ticks[1] &lt;= now - N:
+			ticks.pop(0)
+	elif ticks:
+		ticks.clear()
+		s[&#x27;next&#x27;] = 0.0
+
+	maps = [m for m in (f(comp, s, now) for f in EXTRA_MAP) if m is not None]
+
+	def src(t):
+		&quot;&quot;&quot;Tiempo del frame que se ve en el instante t: remapeos (Stutter…) y Stop Motion (el último cambio &lt;= t).&quot;&quot;&quot;
+		for m in maps:
+			t = m(t)
+		if sm:
+			for tk in reversed(ticks):
+				if tk &lt;= t:
+					return tk
+		return t
+
+	def age(t):
+		return min(N - 1, max(0, now - src(t)))
+
+	a0 = age(now)
+	ap, xf, onion = a0, 1.0, 0.0
+	if sm and len(ticks) &gt;= 2:
+		ap = min(N - 1, now - ticks[-2])
+		xd = val(comp, &#x27;Smxfade&#x27;)
+		xf = min(1.0, (now - ticks[-1] + 1) / xd) if xd &gt; 0 else 1.0
+		onion = val(comp, &#x27;Smonion&#x27;)
+	d = rgb_delay(comp)
+	ag, ab = (age(now - d), age(now - 2 * d)) if d &gt; 0 else (a0, a0)
+	ne = echoes(comp)
+	es = []
+	st, sp, hold = echo_timing(comp)
+	for i in range(8):
+		if i &lt; ne:
+			t = now - st - i * sp
+			t = (t // hold) * hold               # cada eco se congela Hold frames (todos a la vez)
+			es.append(age(t))
+		else:
+			es.append(0)
+	vals = [now % N, N, a0, ap, xf, onion, ag, ab] + es
+	for f in EXTRA_TICK:
+		vals += f(comp, s, now)
+	last = s[&#x27;last&#x27;]
+	if last is not None and len(last) != len(vals):
+		last = None
+	sc = comp.op(&#x27;tm_state&#x27;)
+	for i, v in enumerate(vals):
+		if last is None or last[i] != v:
+			sc.par[&#x27;const%dvalue&#x27; % i] = v
+	s[&#x27;last&#x27;] = vals
+
+
+# ---- fase 2 ----
+# Trails: no lee la historia, pero usa el reloj (keep / resta por tiempo real, Stamp por frames)
+CHANS += [&#x27;keep&#x27;, &#x27;sub&#x27;, &#x27;stamp&#x27;]
+
+
+def trails_on(comp):
+	return bool(comp.par.Trenable.eval())
+
+
+# accesores (la fase 4 los redefine con beats / audio)
+def trail_length(comp):
+	return val(comp, &#x27;Trlength&#x27;)
+
+
+def stamp_event(comp, s, now):
+	&quot;&quot;&quot;¿Graba la estela en este frame? (Stamp Every N frames)&quot;&quot;&quot;
+	every = max(1, int(comp.par.Trstamp.eval()))
+	return (now - s.get(&#x27;tr0&#x27;, 0)) % every == 0
+
+
+def _tick_trails(comp, s, now):
+	on = trails_on(comp)
+	if on and not s.get(&#x27;tr_on&#x27;):
+		comp.op(&#x27;tr_fb&#x27;).par.resetpulse.pulse()       # al encender, sin la estela de la última vez
+		s[&#x27;tr0&#x27;] = now
+	s[&#x27;tr_on&#x27;] = on
+	if not on:
+		return [1.0, 0.0, 1.0]
+	dt = max(absTime.stepSeconds, 1e-4)
+	L = max(trail_length(comp), 1e-3)
+	stamp = 1.0 if stamp_event(comp, s, now) else 0.0
+	return [math.exp(-dt / L), dt / L, stamp]
+
+
+EXTRA_ACTIVE.append(trails_on)
+EXTRA_TICK.append(_tick_trails)
+
+
+# ---- fase 3 ----
+# Stutter: ventanas de repetición; Time Grid: reloj de frames y fase del Scan
+CHANS += [&#x27;tgt&#x27;, &#x27;tgscan&#x27;, &#x27;tgint&#x27;, &#x27;tgfpu&#x27;, &#x27;tghits&#x27;, &#x27;tgsince&#x27;]
+PENDING = {}                   # disparos del pulso Trigger (param_exec), se consumen en el siguiente tick
+
+
+def stutter_on(comp):
+	return bool(comp.par.Stenable.eval())
+
+
+def grid_on(comp):
+	return bool(comp.par.Tgenable.eval())
+
+
+def trigger_stutter(comp):
+	PENDING[comp.path] = True
+
+
+# accesores (la fase 4 los redefine con beats / audio)
+def stutter_auto(comp, s, now):
+	&quot;&quot;&quot;¿Dispara solo en este frame? (Auto Every N frames con Chance)&quot;&quot;&quot;
+	every = int(comp.par.Stauto.eval())
+	return every &gt; 0 and now % every == 0 and 		random.Random(int(comp.par.Stseed.eval()) * 7919 + now).random() &lt; val(comp, &#x27;Stchance&#x27;)
+
+
+def stutter_len(comp):
+	&quot;&quot;&quot;(Length, Duration) en frames.&quot;&quot;&quot;
+	return max(1, int(comp.par.Stlength.eval())), max(1, int(comp.par.Stduration.eval()))
+
+
+def grid_clock(comp, now):
+	&quot;&quot;&quot;Reloj del Reroll del Time Grid: (tiempo, intervalo en esas unidades (0 = nunca), frames por unidad,
+	golpes, frames desde el último golpe).&quot;&quot;&quot;
+	return float(now % 1000000), float(comp.par.Tgreroll.eval()), 1.0, 0.0, 1e6
+
+
+def grid_depth(comp):
+	return val(comp, &#x27;Tgdepth&#x27;)
+
+
+def _stutter_map(comp, s, now):
+	wins = s.setdefault(&#x27;stw&#x27;, [])
+	if not stutter_on(comp):
+		wins.clear()
+		PENDING.pop(comp.path, None)
+		return None
+	hold = bool(comp.par.Sthold.eval())
+	fire = PENDING.pop(comp.path, False)
+	if stutter_auto(comp, s, now):
+		fire = True
+	rise = hold and not s.get(&#x27;st_hold&#x27;)
+	s[&#x27;st_hold&#x27;] = hold
+	if fire or rise:
+		# lo que se repite son los frames de la entrada justo antes del disparo (también al redisparar)
+		L, D = stutter_len(comp)
+		wins.append({&#x27;t0&#x27;: now, &#x27;end&#x27;: now + D, &#x27;held&#x27;: rise, &#x27;L&#x27;: L, &#x27;mode&#x27;: comp.par.Stmode.eval(),
+					 &#x27;speed&#x27;: max(0.05, val(comp, &#x27;Stspeed&#x27;))})
+		del wins[:-4]
+	if wins and wins[-1][&#x27;held&#x27;]:
+		w = wins[-1]
+		w[&#x27;end&#x27;] = now + 1 if hold else min(w[&#x27;end&#x27;], now)   # Hold: dura lo que dura la pulsación
+	if not wins:
+		return None
+
+	def m(t):
+		for w in reversed(wins):
+			if w[&#x27;t0&#x27;] &lt;= t &lt; w[&#x27;end&#x27;]:
+				k = (t - w[&#x27;t0&#x27;]) * w[&#x27;speed&#x27;]
+				L, md = w[&#x27;L&#x27;], w[&#x27;mode&#x27;]
+				base = w[&#x27;t0&#x27;] - L
+				if md == &#x27;loop&#x27;:
+					return base + int(k % L)
+				if md == &#x27;pingpong&#x27;:
+					x = int(k % (2 * L))
+					return base + (x if x &lt; L else 2 * L - 1 - x)
+				if md == &#x27;reverse&#x27;:
+					return w[&#x27;t0&#x27;] - 1 - int(k % L)
+				if md == &#x27;rewind&#x27;:
+					return w[&#x27;t0&#x27;] - int(k)             # rebobina mientras dure (hasta el fondo de la historia)
+				return w[&#x27;t0&#x27;]                          # freeze
+		return t
+	return m
+
+
+def _tick_grid(comp, s, now):
+	if not grid_on(comp):
+		return [0.0, 0.0, 0.0, 1.0, 0.0, 1e6]
+	s[&#x27;tgscan&#x27;] = (s.get(&#x27;tgscan&#x27;, 0.0) + absTime.stepSeconds * val(comp, &#x27;Tgscan&#x27;)) % 1.0
+	t, I, fpu, nh, since = grid_clock(comp, now)       # el shader saca de ahí el Reroll de cada celda
+	return [t, s[&#x27;tgscan&#x27;], I, fpu, nh, since]
+
+
+EXTRA_TIME += [stutter_on, grid_on]
+EXTRA_MAP.append(_stutter_map)
+EXTRA_TICK.append(_tick_grid)
+
+
+# ---- fase 4 ----
+# tempo, audio y Pulse (como shape3D) + los accesores de las etapas redefinidos con beats / golpe
+
+
+def tempo(comp):
+	p = comp.par
+	mode = p.Sync.eval()
+	if mode == &#x27;manual&#x27;:
+		return max(p.Bpm.eval(), 1.0)
+	if mode == &#x27;free&#x27;:
+		return 60.0
+	try:
+		return float(op(&#x27;/local/time&#x27;).par.tempo.eval())
+	except Exception:
+		return 120.0
+
+
+def rate(comp):
+	return tempo(comp) / 60.0
+
+
+def fpb(comp):
+	&quot;&quot;&quot;Frames por beat al tempo actual.&quot;&quot;&quot;
+	return me.time.rate / max(rate(comp), 1e-3)
+
+
+def beats(comp):
+	n = comp.op(&#x27;null_beats&#x27;)
+	return float(n[0].eval()) if n is not None and n.numChans else 0.0
+
+
+def resync(comp):
+	lc = comp.op(&#x27;libclock&#x27;)
+	if comp.par.Sync.eval() == &#x27;timeline&#x27; and lc is not None:
+		lc.module.resync()
+	else:
+		comp.op(&#x27;beat_speed&#x27;).par.resetpulse.pulse()
+
+
+def env(ph, decay):
+	# golpe: 1 en el beat y baja a 0 en `decay` (fracción del intervalo), cuadrático
+	if ph &lt; 0.0:
+		return 0.0
+	d = max(0.0, 1.0 - ph / max(decay, 1e-3))
+	return d * d
+
+
+def am(comp):
+	return comp.op(&#x27;audiomod&#x27;).module
+
+
+def val(comp, name):
+	&quot;&quot;&quot;El par tal cual, o su Modulate (lo resuelve audiomod).&quot;&quot;&quot;
+	return am(comp).val(comp, name)
+
+
+def hits(comp):
+	return am(comp).hit_count(comp) if comp.par.Audio.eval() else 0
+
+
+def since_hit(comp):
+	&quot;&quot;&quot;Segundos desde el último golpe de audio.&quot;&quot;&quot;
+	return am(comp).hit_age(comp)
+
+
+def pulse(comp):
+	p = comp.par
+	e = 0.0
+	ev = p.Pulseevery.eval()
+	if ev != &#x27;off&#x27;:
+		e = env((beats(comp) / float(ev)) % 1.0, p.Pulsedecay.eval())
+	if p.Pulseonhit.eval() and p.Audio.eval() and hits(comp) &gt; 0:
+		iv = float(ev) if ev != &#x27;off&#x27; else 1.0
+		e = max(e, env(since_hit(comp) * rate(comp) / iv, p.Pulsedecay.eval()))
+	return e
+
+
+def boost(comp, pulse_par, level_par):
+	&quot;&quot;&quot;Pulse → X × golpe (0 sin pulso). level_par: ya no se usa (Level → X pasó a Modulate en la 1.1).&quot;&quot;&quot;
+	b = 0.0
+	k = val(comp, pulse_par)
+	if k and (comp.par.Pulseevery.eval() != &#x27;off&#x27; or comp.par.Pulseonhit.eval()):
+		b += k * pulse(comp)
+	return b
+
+
+def crossed(s, key, x):
+	&quot;&quot;&quot;Primera vez que floor(x) cambia desde el último frame (False la primera vez).&quot;&quot;&quot;
+	n = math.floor(x)
+	prev = s.get(key)
+	s[key] = n
+	return prev is not None and n != prev
+
+
+def new_hit(comp, s, key):
+	&quot;&quot;&quot;Hubo un golpe de audio desde la última vez que esta etapa miró.&quot;&quot;&quot;
+	h = hits(comp)
+	prev = s.get(key, h)
+	s[key] = h
+	return h != prev
+
+
+def on_beats(comp, key, s, div):
+	return div != &#x27;off&#x27; and crossed(s, key, beats(comp) / float(div))
+
+
+# ---- accesores redefinidos (sustituyen a los de las fases 1–3) ----
+_sm_event_frames = sm_event
+_stamp_event_frames = stamp_event
+_stutter_auto_frames = stutter_auto
+
+
+def sm_event(comp, s, now):
+	p = comp.par
+	ev = on_beats(comp, &#x27;sm_b&#x27;, s, p.Smbeats.eval()) if p.Smunit.eval() == &#x27;beats&#x27; else _sm_event_frames(comp, s, now)
+	if p.Smonhit.eval() and p.Audio.eval() and new_hit(comp, s, &#x27;sm_h&#x27;):
+		ev = True
+	return ev
+
+
+def echo_mix(comp):
+	return val(comp, &#x27;Echomix&#x27;) + boost(comp, &#x27;Pulseecho&#x27;, &#x27;Toecho&#x27;)
+
+
+def echo_timing(comp):
+	p = comp.par
+	hold = max(1, int(p.Echohold.eval()))
+	if p.Echounit.eval() == &#x27;beats&#x27;:
+		sp = max(1, int(round(float(p.Echobeats.eval()) * fpb(comp))))
+		return sp, sp, hold
+	return int(p.Echostart.eval()), int(p.Echospacing.eval()), hold
+
+
+def rgb_on(comp):
+	p = comp.par
+	return val(comp, &#x27;Rgbdelay&#x27;) &gt; 0 or bool(p.Pulsergb.eval() and (p.Pulseevery.eval() != &#x27;off&#x27; or p.Pulseonhit.eval())) \
+		or am(comp).modded(comp, &#x27;Rgbdelay&#x27;)
+
+
+def rgb_delay(comp):
+	return max(0, int(round(val(comp, &#x27;Rgbdelay&#x27;) + boost(comp, &#x27;Pulsergb&#x27;, &#x27;Torgb&#x27;))))
+
+
+def trail_length(comp):
+	return val(comp, &#x27;Trlength&#x27;) + boost(comp, &#x27;Pulsetrail&#x27;, &#x27;Totrail&#x27;)
+
+
+def stamp_event(comp, s, now):
+	p = comp.par
+	div = p.Trstampbeats.eval()
+	ev = on_beats(comp, &#x27;tr_b&#x27;, s, div) if div != &#x27;off&#x27; else _stamp_event_frames(comp, s, now)
+	if p.Trstamponhit.eval() and p.Audio.eval() and new_hit(comp, s, &#x27;tr_h&#x27;):
+		ev = True
+	return ev
+
+
+def stutter_auto(comp, s, now):
+	p = comp.par
+	ev = _stutter_auto_frames(comp, s, now)
+	div = p.Stautobeats.eval()
+	if on_beats(comp, &#x27;st_b&#x27;, s, div):
+		k = int(math.floor(beats(comp) / float(div)))
+		if random.Random(int(p.Stseed.eval()) * 7919 + k).random() &lt; val(comp, &#x27;Stchance&#x27;):
+			ev = True
+	if p.Stonhit.eval() and p.Audio.eval() and new_hit(comp, s, &#x27;st_h&#x27;):
+		ev = True
+	return ev
+
+
+def stutter_len(comp):
+	p = comp.par
+	if p.Stunit.eval() == &#x27;beats&#x27;:
+		f = fpb(comp)
+		return max(1, int(round(float(p.Stlengthbeats.eval()) * f))), max(1, int(round(float(p.Stdurbeats.eval()) * f)))
+	return max(1, int(p.Stlength.eval())), max(1, int(p.Stduration.eval()))
+
+
+def grid_clock(comp, now):
+	p = comp.par
+	div = p.Tgrerollbeats.eval()
+	if div != &#x27;off&#x27;:
+		t, I, fpu = beats(comp) % 100000.0, float(div), fpb(comp)
+	else:
+		t, I, fpu = float(now % 1000000), float(p.Tgreroll.eval()), 1.0
+	nh, since = 0.0, 1e6
+	if p.Tgrerollonhit.eval() and p.Audio.eval():
+		nh = float(hits(comp))
+		if nh &gt; 0:
+			since = since_hit(comp) * me.time.rate
+	return t, I, fpu, nh, since
+
+
+def grid_depth(comp):
+	return max(0.0, val(comp, &#x27;Tgdepth&#x27;) + boost(comp, &#x27;Pulsedepth&#x27;, &#x27;Todepth&#x27;))
+</pre></details><details class="fold src" id="src-tm_exec"><summary><code>tm_exec</code> <small>python · 5 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python"># tm_exec: el reloj de la historia avanza una vez por frame cocinado
+def onFrameStart(frame):
+	op(&#x27;util&#x27;).module.tick(me.parent())
+	return
+</pre></details><details class="fold src" id="src-param_exec"><summary><code>param_exec</code> <small>python · 10 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python"># param_exec: Reset Trails, Trigger del Stutter y Resync
+def onPulse(par):
+	if par.name == &#x27;Trreset&#x27;:
+		op(&#x27;tr_fb&#x27;).par.resetpulse.pulse()
+	elif par.name == &#x27;Sttrigger&#x27;:
+		op(&#x27;util&#x27;).module.trigger_stutter(me.parent())
+	elif par.name == &#x27;Resync&#x27;:
+		op(&#x27;util&#x27;).module.resync(me.parent())
+	return
+</pre></details><details class="fold src" id="src-time_shader"><summary><code>time_shader</code> <small>glsl · 272 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="glsl">// timefx: lee la historia (2D array, una capa por frame) con las edades que calcula util.tick
+// 1. frame principal (Stop Motion) con RGB Delay · 2. crossfade / onion con el retenido anterior
+// 3. Echo (7 modos; Spread: desplazamiento, escala, giro y tinte por eco) · 4. Exposure
+out vec4 fragColor;
+uniform vec4 uHist;     // x = head (capa del frame actual), y = N capas, z = onion, w = crossfade (1 = el retenido entero)
+uniform vec4 uAge;      // x = edad del frame principal, y = del retenido anterior, z / w = de G / B (RGB Delay)
+uniform vec4 uE0;       // edades de los ecos 1–4
+uniform vec4 uE1;       // edades de los ecos 5–8
+uniform vec4 uEcho;     // x = nº de ecos (0 = off), y = mix, z = decay, w = curva (0 exp, 1 lineal)
+uniform vec4 uEcho2;    // x = blend, y = orden en Over (0 detrás, 1 delante), z = giro por eco (rad), w = escala por eco
+uniform vec4 uEcho3;    // x, y = desplazamiento por eco (fracción del cuadro), z = tint amount
+uniform vec4 uKey;      // x = modo (0 off, 1 claro, 2 oscuro), y = umbral, z = suavidad
+uniform vec4 uTint;     // rgb = tinte de los ecos
+uniform vec4 uExpo;     // x = energy, z = ghost level, w = ghost saturation
+uniform vec4 uExpo2;    // x = rolloff, y = knee, z = 1 si hay Trails detrás (el Rolloff lo hace Trails, al final)
+
+const vec3 LUMA = vec3(0.2126, 0.7152, 0.0722);
+
+// frame de hace `age` frames: el actual sale de la entrada a resolución completa; el resto, de la historia
+vec4 Hist(vec2 uv, float age)
+{
+	if (age &lt; 0.5)
+		return texture(sTD2DInputs[0], uv);
+	float layer = mod(uHist.x - age, uHist.y);
+	return texture(sTD2DArrayInputs[0], vec3(uv, layer));
+}
+
+// &lt;&lt;frame (fase 3: Time Grid — cada celda muestra su propio momento del pasado)
+uniform vec4 uTg;       // x = on, y = columnas, z = filas, w = depth (frames)
+uniform vec4 uTg2;      // x = offset (frames), y = patrón (0 random, 1 cascade x, 2 cascade y, 3 radial, 4 checker, 5 zonas), z = invert, w = semilla
+uniform vec4 uTg3;      // x = prob. de subdividir, y = niveles, z = tamaño de zona (celdas), w = clustering
+uniform vec4 uTg4;      // x = tiempo del Reroll (frames o beats), y = Reroll cada (mismas unidades, 0 = nunca), z = stagger, w = glide (frames)
+uniform vec4 uTg5;      // x = fase del Scan (0..1), y = prob. de Freeze, z = ancho del borde (px), w = borde en (0 todas, 1 retrasadas)
+uniform vec4 uTgCol;    // color del borde (alpha = opacidad)
+uniform vec4 uTg6;      // x = frames por unidad del reloj, y = golpes de audio (Reroll on Hit), z = frames desde el último
+float gDisp = 0.0;      // retraso de la celda de este píxel (frames), el mismo para todas sus lecturas
+float gBorder = 0.0;    // cobertura del borde en este píxel
+
+uint DHash(uvec3 q)
+{
+	uint h = q.x * 73856093u ^ q.y * 19349663u ^ q.z * 83492791u;
+	h ^= h &gt;&gt; 16; h *= 0x7feb352du;
+	h ^= h &gt;&gt; 15; h *= 0x846ca68bu;
+	h ^= h &gt;&gt; 16; return h;
+}
+// sorteo fijo por celda y concepto (s)
+float H(ivec3 i, int s)
+{
+	uint u = uint(s);
+	return float(DHash(uvec3(i + 65536) + uvec3(u * 2654435761u, u * 40503u, u)) &amp; 0xFFFFu) / 65535.0;
+}
+
+// celda del píxel: rejilla Columns × Rows y subdivisión 2×2 por niveles (estructura fija por semilla)
+void Cell(vec2 uv, out ivec3 id, out vec2 c0, out vec2 c1)
+{
+	vec2 n = max(uTg.yz, vec2(1.0));
+	ivec2 ic = clamp(ivec2(floor(uv * n)), ivec2(0), ivec2(n) - 1);
+	vec2 sz = 1.0 / n;
+	vec2 lo = vec2(ic) * sz;
+	int lev = 0;
+	int seed = int(uTg2.w);
+	for (int l = 0; l &lt; 3; l++)
+	{
+		if (l &gt;= int(uTg3.y + 0.5) || H(ivec3(ic, lev), seed * 7 + 11) &gt;= uTg3.x) break;
+		sz *= 0.5;
+		ivec2 h = ivec2(step(lo + sz, uv));
+		ic = ic * 2 + h;
+		lo += vec2(h) * sz;
+		lev++;
+	}
+	id = ivec3(ic, lev);
+	c0 = lo;
+	c1 = lo + sz;
+}
+
+// retraso de la celda en 0..1 según el patrón; k = su nº de Reroll
+float Pattern(ivec3 id, vec2 ctr, int k)
+{
+	int p = int(uTg2.y + 0.5);
+	int sk = int(uTg2.w) * 31 + k;
+	float v;
+	if (p == 0) v = H(id, sk);
+	else if (p == 1) v = ctr.x;
+	else if (p == 2) v = ctr.y;
+	else if (p == 3)
+	{
+		vec2 res = uTD2DInfos[0].res.zw;
+		vec2 a = res / res.y;
+		v = length((ctr - 0.5) * a) / (0.5 * length(a));
+	}
+	else if (p == 4) v = float((id.x + id.y) &amp; 1);
+	else
+	{
+		// zonas: bloques de celdas base que comparten retraso; Clustering = prob. de seguir a la zona
+		ivec2 z = (id.xy &gt;&gt; id.z) / max(int(uTg3.z + 0.5), 1);
+		v = H(id, sk + 5) &lt; uTg3.w ? H(ivec3(z, 99), sk) : H(id, sk);
+	}
+	if (uTg5.x != 0.0) v = fract(v + uTg5.x);          // Scan: el patrón avanza (en diente de sierra)
+	v = clamp(v, 0.0, 1.0);
+	return uTg2.z &gt; 0.5 ? 1.0 - v : v;
+}
+
+void PrepFrame(vec2 uv)
+{
+	gDisp = 0.0;
+	gBorder = 0.0;
+	if (uTg.x &lt; 0.5) return;
+	ivec3 id;
+	vec2 c0, c1;
+	Cell(uv, id, c0, c1);
+	vec2 ctr = (c0 + c1) * 0.5;
+	// Reroll: cada celda cambia en su momento del intervalo (Stagger) y / o con cada golpe de audio;
+	// k = su nº de cambio, f = frames desde el último
+	float I = uTg4.y;
+	int kb = 0;
+	float fb = 1e6;
+	if (I &gt; 0.0)
+	{
+		float t = uTg4.x - H(id, 1234) * uTg4.z * I;
+		float kk = floor(t / I);
+		kb = int(kk);
+		fb = (t - kk * I) * uTg6.x;
+	}
+	bool hit = uTg6.y &gt; 0.5;
+	float fh = hit ? uTg6.z : 1e6;
+	int k = kb + int(uTg6.y + 0.5) * 101;
+	float f = min(fb, fh);
+	int kp = fh &lt; fb ? k - 101 : k - 1;                // el estado de antes del último cambio
+	bool rer = I &gt; 0.0 || hit;
+	float d = uTg2.x + Pattern(id, ctr, k) * uTg.w;
+	if (uTg4.w &gt; 0.0 &amp;&amp; rer)                           // Glide: del retraso anterior al nuevo (el vídeo acelera / frena)
+		d = mix(uTg2.x + Pattern(id, ctr, kp) * uTg.w, d, smoothstep(0.0, uTg4.w, f));
+	else
+		d = floor(d + 0.5);                             // sin Glide, frames enteros: un retraso fraccionario mezcla dos (doble)
+	if (rer &amp;&amp; H(id, int(uTg2.w) * 31 + k + 77) &lt; uTg5.y)
+		d += f;                                         // Freeze: se queda en el frame del cambio
+	gDisp = d;
+	if (uTg5.z &gt; 0.0 &amp;&amp; (uTg5.w &lt; 0.5 || d &gt; 0.5))
+	{
+		vec2 res = uTD2DInfos[0].res.zw;
+		vec2 p = uv * res;
+		vec2 e = min(p - c0 * res, c1 * res - p);
+		gBorder = clamp(uTg5.z * 0.5 - min(e.x, e.y) + 0.5, 0.0, 1.0) * uTgCol.a;
+	}
+}
+vec4 Frame(vec2 uv, float age)
+{
+	float a = clamp(age + gDisp, 0.0, uHist.y - 1.0);
+	float f = fract(a);
+	if (f &lt; 1e-3) return Hist(uv, floor(a + 0.5));
+	return mix(Hist(uv, floor(a)), Hist(uv, floor(a) + 1.0), f);   // retraso fraccionario (Glide): sin escalones
+}
+vec4 PostFrame(vec4 c)
+{
+	vec4 b = vec4(uTgCol.rgb, 1.0) * gBorder;
+	return b + c * (1.0 - gBorder);
+}
+// frame&gt;&gt;
+
+vec2 Rot(vec2 v, float a) { float c = cos(a), s = sin(a); return vec2(c * v.x - s * v.y, s * v.x + c * v.y); }
+
+// UV del eco número f (1 = el primero): desplazamiento, escala y giro acumulados, en píxeles (sin deformar por aspecto)
+vec2 EchoUV(vec2 uv, float f, vec2 res)
+{
+	vec2 p = uv * res - res * 0.5 - uEcho3.xy * res * f;
+	p = Rot(p, -uEcho2.z * f) / pow(max(uEcho2.w, 1e-3), f);
+	return (p + res * 0.5) / res;
+}
+
+float Luma(vec4 c) { return dot(c.rgb, LUMA); }
+
+// Key de los ecos: cuánto de este píxel del pasado cuenta (premultiplicado: se multiplica el color entero)
+vec4 Key(vec4 e)
+{
+	int m = int(uKey.x + 0.5);
+	if (m == 0) return e;
+	float l = Luma(e) / max(e.a, 1e-4);
+	float k = smoothstep(uKey.y - uKey.z, uKey.y + uKey.z + 1e-4, l);
+	return e * (m == 1 ? k : 1.0 - k);
+}
+
+// lo que viene del pasado: saturación y tinte (más tinte cuanto más viejo)
+vec4 Ghost(vec4 e, float age01)
+{
+	float l = dot(e.rgb, LUMA);
+	e.rgb = max(mix(vec3(l), e.rgb, uExpo.w), 0.0);
+	e.rgb = mix(e.rgb, uTint.rgb * l, uEcho3.z * age01);
+	return e;
+}
+
+// techo suave: por encima de Knee la luz se comprime hacia 1 (en premultiplicado, hacia el alpha), sin cambiar el tono
+vec4 Rolloff(vec4 c)
+{
+	c.a = clamp(c.a, 0.0, 1.0);
+	if (uExpo2.x &lt;= 0.0) return c;
+	float m = max(c.r, max(c.g, c.b));
+	float top = max(c.a, 1e-4);
+	float k = uExpo2.y * top;
+	if (m &lt;= k) return c;
+	float r = top - k;
+	float mm = k + r * (1.0 - exp(-(m - k) / max(r, 1e-4)));
+	c.rgb *= mix(1.0, mm / m, uExpo2.x);
+	return c;
+}
+
+void main()
+{
+	vec2 uv = vUV.st;
+	vec2 res = uTD2DInfos[0].res.zw;
+	PrepFrame(uv);
+
+	// 1. frame principal y RGB Delay
+	vec4 c = Frame(uv, uAge.x);
+	if (uAge.z != uAge.x || uAge.w != uAge.x)
+	{
+		vec4 g = Frame(uv, uAge.z);
+		vec4 b = Frame(uv, uAge.w);
+		c = vec4(c.r, g.g, b.b, max(c.a, max(g.a, b.a)));
+	}
+	// 2. crossfade desde el retenido anterior y onion skin
+	if (uHist.w &lt; 1.0 || uHist.z &gt; 0.0)
+	{
+		vec4 p = Frame(uv, uAge.y);
+		c = mix(p, c, uHist.w);
+		c = mix(c, p, uHist.z * 0.5);
+	}
+
+	// 3. Echo
+	int n = int(uEcho.x + 0.5);
+	if (n &gt; 0)
+	{
+		int mode = int(uEcho2.x + 0.5);
+		vec4 acc = c;                       // modos que van mezclando sobre el actual
+		vec4 S = c;                         // Add / Average: suma
+		float Wn = 1.0;                     // Average: suma de pesos
+		float Lmax = Luma(c);               // Energy: la luz del frame más claro que entra en la mezcla
+		vec4 back = vec4(0.0);              // Over: ecos apilados, el más viejo al fondo
+		for (int k = 7; k &gt;= 0; k--)        // del más viejo al más nuevo
+		{
+			if (k &gt;= n) continue;
+			float f = float(k + 1);
+			float age = k &lt; 4 ? uE0[k] : uE1[k - 4];
+			vec2 q = EchoUV(uv, f, res);
+			vec4 e = (q.x &lt; 0.0 || q.y &lt; 0.0 || q.x &gt; 1.0 || q.y &gt; 1.0) ? vec4(0.0) : Frame(q, age);
+			e = Ghost(Key(e), f / float(n));
+			float t = n &gt; 1 ? float(k) / float(n - 1) : 0.0;
+			float w = uEcho.y * uExpo.z * (uEcho.w &lt; 0.5 ? pow(uEcho.z, float(k)) : mix(1.0, uEcho.z, t));
+			Lmax = max(Lmax, Luma(e) * min(w, 1.0));
+			if (mode == 0)      back = e * w + back * (1.0 - e.a * w);
+			else if (mode == 1) S += e * w;
+			else if (mode == 2) acc = 1.0 - (1.0 - acc) * (1.0 - clamp(e * w, 0.0, 1.0));
+			else if (mode == 3) acc = max(acc, e * w);
+			else if (mode == 4) { S += e * w; Wn += w; }
+			else if (mode == 5) acc = mix(acc, min(acc, e), clamp(w * e.a, 0.0, 1.0));
+			else                acc = vec4(mix(acc.rgb, abs(acc.rgb - e.rgb), clamp(w, 0.0, 1.0)), max(acc.a, e.a * w));
+		}
+		if (mode == 0)      c = uEcho2.y &lt; 0.5 ? c + back * (1.0 - c.a) : back + c * (1.0 - clamp(back.a, 0.0, 1.0));
+		else if (mode == 1) c = S;
+		else if (mode == 4) c = S / Wn;
+		else                c = acc;
+		// Energy: techo de luz = el frame más claro que entra × un margen (1 con Energy 1, hasta 4 cerca de 0);
+		// por encima se escala (mismo tono). El fondo repetido deja de subir y las copias solapadas no queman
+		float L = Luma(c), Lc = Lmax * (1.0 + (1.0 - uExpo.x) * 3.0);
+		if (uExpo.x &gt; 0.0 &amp;&amp; L &gt; Lc)
+			c *= Lc / L;
+	}
+
+	// 4. Exposure (antes, lo que añada la región &lt;&lt;frame: el borde del Time Grid)
+	c = PostFrame(c);
+	fragColor = TDOutputSwizzle(uExpo2.z &gt; 0.5 ? c : Rolloff(c));
+}
+</pre></details><details class="fold src" id="src-trails_shader"><summary><code>trails_shader</code> <small>glsl · 141 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="glsl">// trails: estela por feedback (16 bits). in0 = la imagen tras las etapas de tiempo, in1 = la estela
+// anterior (tr_fb), in2 = el frame anterior de in0 (Source Motion)
+// 1. la estela anterior se mueve (zoom, giro, deriva) y se suaviza (Blur)
+// 2. se desvanece (× keep o − resta) y envejece de color (tono, tinte)
+// 3. Source decide qué parte de la imagen actual entra · 4. estado (si toca Stamp) y salida
+layout(location = 0) out vec4 fragColor;   // salida: imagen entera + estela
+layout(location = 1) out vec4 fragState;   // estela pura: vuelve por el feedback
+uniform vec4 uTr;       // x = keep (por frame), y = resta (por frame), z = fade (0 ×, 1 −), w = stamp (1 = este frame graba)
+uniform vec4 uTr2;      // x = blend, y = orden en Over (0 detrás, 1 delante), z = mix, w = blur (px)
+uniform vec4 uTrXf;     // x = zoom por frame, y = giro por frame (rad), z, w = deriva por frame (fracción del cuadro)
+uniform vec4 uTrCtr;    // x, y = centro del zoom / giro (0..1)
+uniform vec4 uTrSrc;    // x = source (0 todo, 1 claro, 2 oscuro, 3 movimiento), y = umbral, z = suavidad
+uniform vec4 uTrCol;    // rgb = tinte, w = cantidad
+uniform vec4 uTrHue;    // x = giro de tono por frame (rad)
+uniform vec4 uExpo;     // x = energy, z = ghost level, w = ghost saturation
+uniform vec4 uExpo2;    // x = rolloff, y = knee
+
+const vec3 LUMA = vec3(0.2126, 0.7152, 0.0722);
+float Luma(vec4 c) { return dot(c.rgb, LUMA); }
+vec2 Rot(vec2 v, float a) { float c = cos(a), s = sin(a); return vec2(c * v.x - s * v.y, s * v.x + c * v.y); }
+
+vec3 HueRot(vec3 c, float a)
+{
+	const mat3 toYIQ = mat3(0.299, 0.596, 0.211, 0.587, -0.274, -0.523, 0.114, -0.322, 0.312);
+	const mat3 toRGB = mat3(1.0, 1.0, 1.0, 0.956, -0.272, -1.106, 0.621, -0.647, 1.703);
+	vec3 y = toYIQ * c;
+	y.yz = Rot(y.yz, a);
+	return toRGB * y;
+}
+
+// estela anterior en q; con Blur, 9 lecturas en un anillo de radio r (el centro pesa doble)
+vec4 Prev(vec2 q, vec2 res)
+{
+	vec4 c = texture(sTD2DInputs[1], q);
+	float r = uTr2.w;
+	if (r &lt;= 0.0) return c;
+	vec2 a = vec2(r, 0.0) / res, b = vec2(0.0, r) / res, d1 = vec2(0.7071 * r, 0.7071 * r) / res, d2 = vec2(0.7071 * r, -0.7071 * r) / res;
+	vec4 s = c * 2.0;
+	s += texture(sTD2DInputs[1], q + a) + texture(sTD2DInputs[1], q - a);
+	s += texture(sTD2DInputs[1], q + b) + texture(sTD2DInputs[1], q - b);
+	s += texture(sTD2DInputs[1], q + d1) + texture(sTD2DInputs[1], q - d1);
+	s += texture(sTD2DInputs[1], q + d2) + texture(sTD2DInputs[1], q - d2);
+	return s / 10.0;
+}
+
+float SourceMask(vec4 c)
+{
+	int m = int(uTrSrc.x + 0.5);
+	if (m == 0) return 1.0;
+	float v;
+	if (m == 3)
+		v = length(c.rgb - texture(sTD2DInputs[2], vUV.st).rgb);   // lo que cambió respecto al frame anterior
+	else
+		v = Luma(c) / max(c.a, 1e-4);
+	float k = smoothstep(uTrSrc.y - uTrSrc.z, uTrSrc.y + uTrSrc.z + 1e-4, v);
+	return m == 2 ? 1.0 - k : k;
+}
+
+vec4 Ghost(vec4 e)
+{
+	float l = Luma(e);
+	e.rgb = max(mix(vec3(l), e.rgb, uExpo.w), 0.0) * uExpo.z;
+	e.a *= min(uExpo.z, 1.0);
+	return e;
+}
+
+// a = lo nuevo, b = la estela ya desvanecida, k = mix de la estela
+vec4 Blend(vec4 a, vec4 b, int mode, float k)
+{
+	vec4 r;
+	if (mode == 0)      r = a + b * k * (1.0 - a.a);
+	else if (mode == 1) r = a + b * k;
+	else if (mode == 2) r = 1.0 - (1.0 - a) * (1.0 - clamp(b * k, 0.0, 1.0));
+	else if (mode == 3) r = max(a, b * k);
+	else if (mode == 4) r = mix(a, b, uTr.x * k);                  // media móvil: keep = peso de la memoria
+	else if (mode == 5) r = min(a, mix(vec4(1.0), b, k));          // la estela oscura se aclara al envejecer
+	else                r = vec4(abs(a.rgb - b.rgb * k), max(a.a, b.a * k));
+	// Energy: techo de luz = lo que entra × un margen (1 con Energy 1, hasta 4 cerca de 0), o la estela si ya era
+	// más clara. Ni una mezcla parcial ni un margen sobre la estela: en el bucle se componen frame a frame y divergen
+	if (uExpo.x &gt; 0.0 &amp;&amp; (mode &lt;= 3 || mode == 6))
+	{
+		float L = Luma(r), Lc = max(Luma(a) * (1.0 + (1.0 - uExpo.x) * 3.0), Luma(b * k));
+		if (L &gt; Lc &amp;&amp; L &gt; 1e-5) r *= Lc / L;
+	}
+	return r;
+}
+
+vec4 Rolloff(vec4 c)
+{
+	c.a = clamp(c.a, 0.0, 1.0);
+	if (uExpo2.x &lt;= 0.0) return c;
+	float m = max(c.r, max(c.g, c.b));
+	float top = max(c.a, 1e-4);
+	float k = uExpo2.y * top;
+	if (m &lt;= k) return c;
+	float r = top - k;
+	float mm = k + r * (1.0 - exp(-(m - k) / max(r, 1e-4)));
+	c.rgb *= mix(1.0, mm / m, uExpo2.x);
+	return c;
+}
+
+void main()
+{
+	vec2 uv = vUV.st;
+	vec2 res = uTD2DInfos[0].res.zw;
+	vec4 cur = texture(sTD2DInputs[0], uv);
+	int mode = int(uTr2.x + 0.5);
+
+	// 1. estela anterior movida y suavizada
+	vec2 C = uTrCtr.xy * res;
+	vec2 q = (C + Rot(uv * res - C - uTrXf.zw * res, -uTrXf.y) / max(uTrXf.x, 1e-3)) / res;
+	vec4 pd = Prev(q, res);
+
+	// 2. desvanecer y envejecer
+	if (mode == 5)      pd = mix(vec4(1.0), pd, uTr.x);           // Darken: hacia blanco
+	else if (mode != 4) pd = uTr.z &lt; 0.5 ? pd * uTr.x : max(pd - uTr.y, 0.0);
+	float age = 1.0 - uTr.x;                                      // cuánto envejece la estela en este frame
+	if (uTrHue.x != 0.0) pd.rgb = max(HueRot(pd.rgb, uTrHue.x), 0.0);
+	if (uTrCol.w &gt; 0.0) pd.rgb = mix(pd.rgb, uTrCol.rgb * Luma(pd), clamp(uTrCol.w * age * 3.0, 0.0, 1.0));
+
+	// 3. qué entra
+	float m = SourceMask(cur);
+	vec4 src = mode == 5 ? mix(vec4(1.0), cur, m) : cur * m;
+
+	// 4. estado (solo en los frames de Stamp) y salida (siempre la imagen entera + la estela)
+	vec4 state = uTr.w &gt; 0.5 ? Blend(src, pd, mode, 1.0) : pd;
+	state.a = min(state.a, 1.0);
+	vec4 tr = Ghost(pd);
+	vec4 o;
+	if (mode == 0)
+	{
+		tr *= uTr2.z;
+		o = uTr2.y &lt; 0.5 ? src + (tr + cur * (1.0 - tr.a)) * (1.0 - src.a)   // estela entre el fondo y lo que entra
+						 : tr + cur * (1.0 - tr.a);
+	}
+	else
+		o = Blend(cur, tr, mode, uTr2.z);
+	fragColor = TDOutputSwizzle(Rolloff(o));
+	fragState = state;
+}
+</pre></details></div>
+<div><p class="esn"><span data-l="ca" lang="ca">Aquesta part és en castellà.</span><span data-l="es" lang="es"></span><span data-l="en" lang="en">This part is in Spanish.</span></p>
+<details class="fold "><summary>Decisiones de diseño</summary><div class="in md"><ul><li><b>Una sola historia de frames</b> para todas las etapas: un Texture 3D TOP en 2D Texture Array y un shader que lee cualquier capa (<code>capa = (head − edad) mod N</code>). Echo, Stop Motion, RGB Delay, Stutter y Time Grid salen del mismo buffer y del mismo pase. El frame actual se lee de la entrada a resolución completa; la historia puede ir a Half / Quarter y 8 bits.</li><li><b>El tiempo como edades</b>: <code>util.tick</code> lleva un contador de frames cocinados (no <code>absTime.frame</code>: con frames perdidos saltaría capas) y traduce todo a &quot;frames hacia atrás&quot;. Stop Motion, Hold y Stutter son funciones del tiempo que se componen (Stop Motion(Stutter(t))): los ecos de una imagen en stop motion repiten los frames retenidos. El shader solo lee capas.</li><li><b>Etapas combinables</b> en una cadena fija (acordado con el autor): historia → Stop Motion → Stutter / Time Grid → Echo → Trails → Exposure. Lo apagado no cocina.</li><li><b>Exposure, el control que pidió el autor</b>:<ul><li>Energy Limit es un techo de luminancia: la luz no pasa de la del frame más claro que entra (× un margen que da Energy). El fondo repetido no sube y las copias solapadas no queman; las sueltas quedan enteras. En el bucle de Trails el margen se aplica a lo que entra, no a la estela.</li><li>Ghost Level / Saturation para que lo que viene del pasado pese menos; Average y Lighten no pasan del original; Highlight Rolloff comprime en vez de quemar.</li></ul></li><li><b>Trails</b>: estela pura en el buffer 1 (vuelve por el feedback) y la imagen entera + la estela en el 0. Así Stamp Every puede no grabar un frame sin que deje de verse la imagen, y el Dry/Wet no se acumula. Soft ↔ Defined con Blur (se acumula: difuso) o Stamp Every (copias separadas). Desvanecer por tiempo real.</li><li><b>Key en los ecos y Source en Trails</b>: con vídeo opaco cada eco es el cuadro entero; el Key deja solo lo claro (u oscuro) y la estela &quot;detrás&quot; queda entre el fondo y lo que entra.</li><li><b>Time Grid en vez de mapas continuos</b>: el slit-scan líquido por píxel daba &quot;cortinillas&quot; con vídeo. La rejilla (como tiledeformFX) lee mejor: cada celda un momento, con Reroll, Glide y Freeze. Sin Glide, los retrasos son enteros (uno fraccionario mezcla dos frames y la celda sale doble).</li><li><b>Fases enganchadas, no reescritas</b>: listas <code>EXTRA_ACTIVE</code> / <code>EXTRA_TICK</code> / <code>EXTRA_TIME</code> / <code>EXTRA_MAP</code>, una región marcada del shader y accesores (<code>echo_mix</code>, <code>sm_event</code>, <code>stamp_event</code>, <code>grid_clock</code>…) que la fase 4 redefine al final del módulo. Cada build corta en su marca y se puede re-ejecutar.</li><li><b>Python por frame acotado</b>: un solo <code>tick</code> (~0,1 ms); los uniforms leen <code>null_state</code>.</li></ul></div></details>
+<details class="fold "><summary>Lo que falló y cómo se arregló</summary><div class="in md"><div class="table-wrap"><table><thead><tr><th>Síntoma</th><th>Causa</th><th>Solución</th></tr></thead><tbody><tr><td>Un cocinado de la historia escribía dos capas</td><td>Texture 3D con Active On sigue su anillo interno además de Replace Single</td><td>Active Off</td></tr><tr><td>La historia guardaba 1,0 en vez del nº de frame (16 bits pedidos)</td><td><code>format</code> = <code>parent().par.Historyformat</code> sin <code>.eval()</code> da el índice del menú (1 = <code>rgba8fixed</code> en el menú del TOP)</td><td><code>.eval()</code></td></tr><tr><td>Seguía en 8 bits con el formato bien puesto</td><td>Con Active Off no reasigna la textura</td><td>Reset al cambiar la firma (<code>util.tick</code>)</td></tr><tr><td><code>Historymb</code> daba error</td><td>En un par del propio COMP, <code>op()</code> es relativo a su padre</td><td><code>me.op(&#x27;util&#x27;)</code></td></tr><tr><td>Huecos en la historia en las pruebas</td><td>Solo escribe cuando alguien pide la imagen</td><td>En pruebas, <code>cook(force=True)</code> cada frame; en directo la salida se ve siempre</td></tr><tr><td>La fuente de prueba salía en damero</td><td>El GLSL usaba <code>uTD2DInfos[0]</code> sin entradas (no compilaba)</td><td>Resolución fija</td></tr><tr><td>Energy no impedía que subiera el fondo en Add</td><td>1.ª versión: dividir por el peso de lo claro (luma); el fondo oscuro pesaba poco</td><td>Techo de luminancia</td></tr><tr><td>Over con desplazamiento: se veían los bordes del cuadro</td><td>Con vídeo opaco cada eco es el cuadro entero</td><td>Key por luma en los ecos</td></tr><tr><td>Energy 0,5 en Trails quemaba como 0</td><td>Mezcla parcial del recorte cada frame (y después un margen sobre la estela): en el bucle se componen y divergen</td><td>Techo con margen sobre lo que entra, no sobre la estela</td></tr><tr><td>Add + Energy 1 parecía quemado en una captura</td><td>Heredaba la estela de Add de la captura anterior</td><td>Reset entre estados de prueba</td></tr><tr><td>Time Displace: &quot;cortinillas&quot; (el autor)</td><td>Mapas continuos por píxel con vídeo</td><td>Time Grid por celdas</td></tr><tr><td>Celdas dobles en el Time Grid</td><td>Retraso fraccionario → mezcla de dos frames</td><td>Enteros sin Glide</td></tr><tr><td>Ecos &quot;raros&quot; en la prueba de beats</td><td>La copia traía el Hold 24 del autor</td><td>No era un fallo; revisar los valores de la copia</td></tr></tbody></table></div></div></details>
+<details class="fold "><summary>Cuánto cuesta</summary><div class="in md"><p>1280 × 720, GPU:</p>
+<div class="table-wrap"><table><thead><tr><th>Caso</th><th>Coste</th></tr></thead><tbody><tr><td><code>timefx</code>: 8 ecos con Key y Energy, Stop Motion con Crossfade y Onion, RGB Delay (12 lecturas por píxel)</td><td>0,74 ms</td></tr><tr><td><code>timefx</code>: Time Grid (Glide, Freeze, borde)</td><td>0,17 ms</td></tr><tr><td><code>hist</code> (escribir una capa)</td><td>0,06 ms</td></tr><tr><td><code>trails</code> (Blur, Zoom, Hue, Tint, Motion, Energy, Rolloff)</td><td>0,09 ms</td></tr><tr><td><code>util.tick</code> (Python, por frame)</td><td>~0,11 ms (el Execute mide ~0,5 ms con su sobrecarga)</td></tr></tbody></table></div>
+<p>Memoria de la historia: 60 frames 1280 × 720 en 8 bits ≈ 221 MB (Half ≈ 55 MB, 16 bits × 2). Sin etapas activas no cocina nada.</p></div></details>
+</div>
+</div></section>
+<div class="pn"><a class="r-fx" href="blobtrackFX.html">← blobtrackFX</a><a class="r-fx" href="strobeFX.html">strobeFX →</a></div></div></div></div>
+<script type="application/json" id="mod-data">{"name":"timeMachineFX","ver":"1.1.1","pages":[{"page":"Stop Motion","pars":[{"n":"Smenable","l":"Enable","s":"Toggle","t":"Smenable","d":false},{"n":"Smunit","l":"Rate Unit","s":"Menu","t":"Smunit","d":"frames","m":["Every N Frames","Target FPS","Every N Beats (tempo)"],"mn":["frames","fps","beats"]},{"n":"Smevery","l":"Every (frames)","s":"Int","t":"Smevery","d":11,"r":[1.0,30.0]},{"n":"Smfps","l":"Target FPS","s":"Float","t":"Smfps","d":15.1,"r":[1.0,30.0]},{"n":"Smjitter","l":"Jitter","s":"Float","t":"Smjitter","d":0.0,"r":[0.0,1.0]},{"n":"Smseed","l":"Seed","s":"Int","t":"Smseed","d":1,"r":[0.0,9999.0]},{"n":"Smonion","l":"Onion Skin","s":"Float","t":"Smonion","d":0.0,"r":[0.0,1.0]},{"n":"Smxfade","l":"Crossfade (frames)","s":"Float","t":"Smxfade","d":3.6,"r":[0.0,30.0]},{"n":"Smbeats","l":"Every (beats)","s":"Menu","t":"Smbeats","d":"0.25","m":["1/16","1/8","1/4","1/2","1","2","4","8","16"],"mn":["0.0625","0.125","0.25","0.5","1","2","4","8","16"]},{"n":"Smonhit","l":"Step on Audio Hit","s":"Toggle","t":"Smonhit","d":false}]},{"page":"Stutter","pars":[{"n":"Stenable","l":"Enable","s":"Toggle","t":"Stenable","d":false},{"n":"Stmode","l":"Mode","s":"Menu","t":"Stmode","d":"reverse","m":["Loop","Ping-Pong","Reverse Loop","Rewind (tape)","Freeze"],"mn":["loop","pingpong","reverse","rewind","freeze"]},{"n":"Stlength","l":"Length (frames)","s":"Int","t":"Stlength","d":30,"r":[1.0,60.0]},{"n":"Stspeed","l":"Speed","s":"Float","t":"Stspeed","d":0.49,"r":[0.25,4.0]},{"n":"Stduration","l":"Duration (frames)","s":"Int","t":"Stduration","d":95,"r":[1.0,240.0]},{"n":"Sttrigger","l":"Trigger","s":"Pulse","t":"Sttrigger"},{"n":"Sthold","l":"Hold (while pressed)","s":"Momentary","t":"Sthold"},{"n":"Stauto","l":"Auto Every (frames, 0 = off)","s":"Int","t":"Stauto","d":30,"r":[0.0,240.0]},{"n":"Stchance","l":"Auto Chance","s":"Float","t":"Stchance","d":0.493,"r":[0.0,1.0]},{"n":"Stseed","l":"Seed","s":"Int","t":"Stseed","d":1,"r":[0.0,9999.0]},{"n":"Stunit","l":"Length Unit","s":"Menu","t":"Stunit","d":"frames","m":["Frames","Beats"],"mn":["frames","beats"]},{"n":"Stlengthbeats","l":"Length (beats)","s":"Menu","t":"Stlengthbeats","d":"0.25","m":["1/16","1/8","1/4","1/2","1","2","4","8","16"],"mn":["0.0625","0.125","0.25","0.5","1","2","4","8","16"]},{"n":"Stdurbeats","l":"Duration (beats)","s":"Menu","t":"Stdurbeats","d":"1","m":["1/16","1/8","1/4","1/2","1","2","4","8","16"],"mn":["0.0625","0.125","0.25","0.5","1","2","4","8","16"]},{"n":"Stautobeats","l":"Auto Every (beats)","s":"Menu","t":"Stautobeats","d":"off","m":["Off","1/16","1/8","1/4","1/2","1","2","4","8","16"],"mn":["off","0.0625","0.125","0.25","0.5","1","2","4","8","16"]},{"n":"Stonhit","l":"Trigger on Audio Hit","s":"Toggle","t":"Stonhit","d":false}]},{"page":"Time Grid","pars":[{"n":"Tgenable","l":"Enable","s":"Toggle","t":"Tgenable","d":false},{"n":"Tgcols","l":"Columns","s":"Int","t":"Tgcols","d":6,"r":[1.0,32.0]},{"n":"Tgrows","l":"Rows","s":"Int","t":"Tgrows","d":5,"r":[1.0,32.0]},{"n":"Tgsubdiv","l":"Subdivide Chance","s":"Float","t":"Tgsubdiv","d":0.47,"r":[0.0,1.0]},{"n":"Tgsublevels","l":"Subdivide Levels","s":"Int","t":"Tgsublevels","d":0,"r":[0.0,3.0]},{"n":"Tgpattern","l":"Pattern","s":"Menu","t":"Tgpattern","d":"cascadex","m":["Random","Cascade X (columns)","Cascade Y (rows)","Radial (center out)","Checker","Zones"],"mn":["random","cascadex","cascadey","radial","checker","zones"]},{"n":"Tgdepth","l":"Depth (frames)","s":"Int","t":"Tgdepth","d":120,"r":[0.0,120.0]},{"n":"Tgoffset","l":"Offset (frames)","s":"Int","t":"Tgoffset","d":2,"r":[0.0,60.0]},{"n":"Tginvert","l":"Invert","s":"Toggle","t":"Tginvert","d":false},{"n":"Tgzonesize","l":"Zone Size (cells)","s":"Int","t":"Tgzonesize","d":3,"r":[1.0,16.0]},{"n":"Tgcluster","l":"Clustering","s":"Float","t":"Tgcluster","d":0.7,"r":[0.0,1.0]},{"n":"Tgreroll","l":"Reroll Every (frames, 0 = never)","s":"Int","t":"Tgreroll","d":13,"r":[0.0,240.0]},{"n":"Tgstagger","l":"Stagger","s":"Float","t":"Tgstagger","d":0.451,"r":[0.0,1.0]},{"n":"Tgglide","l":"Glide (frames)","s":"Int","t":"Tgglide","d":0,"r":[0.0,120.0]},{"n":"Tgscan","l":"Scan Speed (cycles/s)","s":"Float","t":"Tgscan","d":0.0,"r":[-2.0,2.0]},{"n":"Tgfreeze","l":"Freeze Chance","s":"Float","t":"Tgfreeze","d":1.0,"r":[0.0,1.0]},{"n":"Tgseed","l":"Seed","s":"Int","t":"Tgseed","d":5627,"r":[0.0,9999.0]},{"n":"Tgborderw","l":"Border Width (px, 0 = off)","s":"Float","t":"Tgborderw","d":10.0,"r":[0.0,10.0]},{"n":"Tgbordercolorr","l":"Border Color","s":"RGBA","t":"Tgbordercolor","d":1.0,"r":[0.0,1.0]},{"n":"Tgbordercolorg","l":"Border Color","s":"RGBA","t":"Tgbordercolor","d":1.0,"r":[0.0,1.0]},{"n":"Tgbordercolorb","l":"Border Color","s":"RGBA","t":"Tgbordercolor","d":1.0,"r":[0.0,1.0]},{"n":"Tgbordercolora","l":"Border Color","s":"RGBA","t":"Tgbordercolor","d":1.0,"r":[0.0,1.0]},{"n":"Tgborderapply","l":"Border Apply To","s":"Menu","t":"Tgborderapply","d":"all","m":["All Cells","Delayed Cells"],"mn":["all","delayed"]},{"n":"Tgrerollbeats","l":"Reroll Every (beats)","s":"Menu","t":"Tgrerollbeats","d":"off","m":["Off","1/16","1/8","1/4","1/2","1","2","4","8","16"],"mn":["off","0.0625","0.125","0.25","0.5","1","2","4","8","16"]},{"n":"Tgrerollonhit","l":"Reroll on Audio Hit","s":"Toggle","t":"Tgrerollonhit","d":false}]},{"page":"Echo","pars":[{"n":"Echoenable","l":"Enable","s":"Toggle","t":"Echoenable","d":false},{"n":"Echoes","l":"Echoes","s":"Int","t":"Echoes","d":8,"r":[1.0,8.0]},{"n":"Echostart","l":"Start (frames back)","s":"Int","t":"Echostart","d":4,"r":[0.0,60.0]},{"n":"Echospacing","l":"Spacing (frames)","s":"Int","t":"Echospacing","d":3,"r":[1.0,30.0]},{"n":"Echohold","l":"Hold (frames)","s":"Int","t":"Echohold","d":24,"r":[1.0,30.0]},{"n":"Echomix","l":"Mix","s":"Float","t":"Echomix","d":1.0,"r":[0.0,1.0]},{"n":"Echodecay","l":"Decay","s":"Float","t":"Echodecay","d":1.0,"r":[0.0,1.0]},{"n":"Echocurve","l":"Decay Curve","s":"Menu","t":"Echocurve","d":"exp","m":["Exponential","Linear (to Decay)"],"mn":["exp","linear"]},{"n":"Echoblend","l":"Blend","s":"Menu","t":"Echoblend","d":"over","m":["Over","Add","Screen","Lighten (Max)","Average","Darken (Min)","Difference"],"mn":["over","add","screen","lighten","average","darken","difference"]},{"n":"Echoorder","l":"Over Order","s":"Menu","t":"Echoorder","d":"behind","m":["Echoes Behind","Echoes in Front"],"mn":["behind","front"]},{"n":"Echooffsetx","l":"Offset X (per echo)","s":"Float","t":"Echooffsetx","d":0.0,"r":[-0.1,0.1]},{"n":"Echooffsety","l":"Offset Y (per echo)","s":"Float","t":"Echooffsety","d":0.0,"r":[-0.1,0.1]},{"n":"Echoscale","l":"Scale (per echo)","s":"Float","t":"Echoscale","d":1.0,"r":[0.8,1.2]},{"n":"Echorotate","l":"Rotate (deg per echo)","s":"Float","t":"Echorotate","d":0.0,"r":[-30.0,30.0]},{"n":"Echotintr","l":"Tint","s":"RGBA","t":"Echotint","d":1.0,"r":[0.0,1.0]},{"n":"Echotintg","l":"Tint","s":"RGBA","t":"Echotint","d":0.2,"r":[0.0,1.0]},{"n":"Echotintb","l":"Tint","s":"RGBA","t":"Echotint","d":0.6,"r":[0.0,1.0]},{"n":"Echotintamt","l":"Tint Amount","s":"Float","t":"Echotintamt","d":0.572,"r":[0.0,1.0]},{"n":"Echokey","l":"Key","s":"Menu","t":"Echokey","d":"bright","m":["Off","Bright Parts","Dark Parts"],"mn":["off","bright","dark"]},{"n":"Echothresh","l":"Key Threshold","s":"Float","t":"Echothresh","d":0.2,"r":[0.0,1.0]},{"n":"Echosoft","l":"Key Softness","s":"Float","t":"Echosoft","d":0.107,"r":[0.0,0.5]},{"n":"Rgbdelay","l":"RGB Delay (frames)","s":"Int","t":"Rgbdelay","d":0,"r":[0.0,15.0]},{"n":"Echounit","l":"Spacing Unit","s":"Menu","t":"Echounit","d":"frames","m":["Frames (Start / Spacing)","Beats"],"mn":["frames","beats"]},{"n":"Echobeats","l":"Spacing (beats)","s":"Menu","t":"Echobeats","d":"0.125","m":["1/16","1/8","1/4","1/2","1","2","4","8","16"],"mn":["0.0625","0.125","0.25","0.5","1","2","4","8","16"]}]},{"page":"Trails","pars":[{"n":"Trenable","l":"Enable","s":"Toggle","t":"Trenable","d":true},{"n":"Trlength","l":"Length (s)","s":"Float","t":"Trlength","d":0.05,"r":[0.05,10.0]},{"n":"Trfade","l":"Fade Shape","s":"Menu","t":"Trfade","d":"multiply","m":["Exponential (soft tail)","Linear (clean end)"],"mn":["multiply","subtract"]},{"n":"Trblend","l":"Blend","s":"Menu","t":"Trblend","d":"over","m":["Over","Add","Screen","Lighten (Max)","Average (motion blur)","Darken (Min)","Difference"],"mn":["over","add","screen","lighten","average","darken","difference"]},{"n":"Trorder","l":"Over Order","s":"Menu","t":"Trorder","d":"front","m":["Trail Behind (needs Source key)","Trail in Front"],"mn":["behind","front"]},{"n":"Trmix","l":"Mix","s":"Float","t":"Trmix","d":1.0,"r":[0.0,1.0]},{"n":"Trblur","l":"Blur (px per frame)","s":"Float","t":"Trblur","d":0.0,"r":[0.0,4.0]},{"n":"Trstamp","l":"Stamp Every (frames)","s":"Int","t":"Trstamp","d":1,"r":[1.0,30.0]},{"n":"Trsource","l":"Source","s":"Menu","t":"Trsource","d":"dark","m":["Full Image","Bright Parts","Dark Parts","Motion (what changed)"],"mn":["full","bright","dark","motion"]},{"n":"Trthresh","l":"Source Threshold","s":"Float","t":"Trthresh","d":0.2,"r":[0.0,1.0]},{"n":"Trsoft","l":"Source Softness","s":"Float","t":"Trsoft","d":0.1,"r":[0.0,0.5]},{"n":"Trzoom","l":"Zoom (per frame)","s":"Float","t":"Trzoom","d":1.0,"r":[0.95,1.05]},{"n":"Trrotate","l":"Rotate (deg per frame)","s":"Float","t":"Trrotate","d":0.0,"r":[-5.0,5.0]},{"n":"Trdriftx","l":"Drift X (per frame)","s":"Float","t":"Trdriftx","d":0.0,"r":[-0.01,0.01]},{"n":"Trdrifty","l":"Drift Y (per frame)","s":"Float","t":"Trdrifty","d":0.0,"r":[-0.01,0.01]},{"n":"Trcenterx","l":"Center X","s":"Float","t":"Trcenterx","d":0.5,"r":[0.0,1.0]},{"n":"Trcentery","l":"Center Y","s":"Float","t":"Trcentery","d":0.5,"r":[0.0,1.0]},{"n":"Trhue","l":"Hue Shift (deg per frame)","s":"Float","t":"Trhue","d":0.0,"r":[-10.0,10.0]},{"n":"Trtintr","l":"Tint","s":"RGBA","t":"Trtint","d":0.3,"r":[0.0,1.0]},{"n":"Trtintg","l":"Tint","s":"RGBA","t":"Trtint","d":0.6,"r":[0.0,1.0]},{"n":"Trtintb","l":"Tint","s":"RGBA","t":"Trtint","d":1.0,"r":[0.0,1.0]},{"n":"Trtintamt","l":"Tint Amount","s":"Float","t":"Trtintamt","d":0.0,"r":[0.0,1.0]},{"n":"Trreset","l":"Reset Trails","s":"Pulse","t":"Trreset"},{"n":"Trstampbeats","l":"Stamp Every (beats)","s":"Menu","t":"Trstampbeats","d":"off","m":["Off","1/16","1/8","1/4","1/2","1","2","4","8","16"],"mn":["off","0.0625","0.125","0.25","0.5","1","2","4","8","16"]},{"n":"Trstamponhit","l":"Stamp on Audio Hit","s":"Toggle","t":"Trstamponhit","d":false}]},{"page":"Exposure","pars":[{"n":"Energy","l":"Energy Limit","s":"Float","t":"Energy","d":0.262,"r":[0.0,1.0]},{"n":"Ghostlevel","l":"Ghost Level","s":"Float","t":"Ghostlevel","d":0.742,"r":[0.0,2.0]},{"n":"Ghostsat","l":"Ghost Saturation","s":"Float","t":"Ghostsat","d":1.403,"r":[0.0,2.0]},{"n":"Rolloff","l":"Highlight Rolloff","s":"Float","t":"Rolloff","d":0.0,"r":[0.0,1.0]},{"n":"Knee","l":"Knee","s":"Float","t":"Knee","d":0.7,"r":[0.0,0.99]}]},{"page":"Tempo","pars":[{"n":"Sync","l":"Tempo Sync","s":"Menu","t":"Sync","d":"timeline","m":["Timeline Tempo","Manual BPM","Free (1 beat = 1 s)"],"mn":["timeline","manual","free"]},{"n":"Bpm","l":"Manual BPM","s":"Float","t":"Bpm","d":124.0,"r":[40.0,200.0]},{"n":"Resync","l":"Resync (beat = now)","s":"Pulse","t":"Resync"},{"n":"Pulseevery","l":"Pulse Every (beats)","s":"Menu","t":"Pulseevery","d":"1","m":["Off","1/16","1/8","1/4","1/2","1","2","4","8","16"],"mn":["off","0.0625","0.125","0.25","0.5","1","2","4","8","16"]},{"n":"Pulseonhit","l":"Pulse on Audio Hit","s":"Toggle","t":"Pulseonhit","d":false},{"n":"Pulsedecay","l":"Pulse Decay (of interval)","s":"Float","t":"Pulsedecay","d":0.4,"r":[0.05,1.0]},{"n":"Pulsetrail","l":"Pulse → Trails Length (+ s)","s":"Float","t":"Pulsetrail","d":4.0,"r":[-2.0,4.0]},{"n":"Pulseecho","l":"Pulse → Echo Mix (+)","s":"Float","t":"Pulseecho","d":0.0,"r":[-1.0,1.0]},{"n":"Pulsedepth","l":"Pulse → Grid Depth (+ frames)","s":"Float","t":"Pulsedepth","d":0.0,"r":[-60.0,60.0]},{"n":"Pulsergb","l":"Pulse → RGB Delay (+ frames)","s":"Float","t":"Pulsergb","d":0.0,"r":[0.0,15.0]}]},{"page":"Audio","pars":[{"n":"Audio","l":"Enable","s":"Toggle","t":"Audio","d":false},{"n":"Audiosource","l":"Source","s":"Menu","t":"Audiosource","sec":1,"d":"ctrl","m":["Input (in2)","audioCTRL (no cable)"],"mn":["input","ctrl"]},{"n":"Audioctrl","l":"audioCTRL (empty = first found)","s":"StrMenu","t":"Audioctrl","d":"","m":["audioCTRL"],"mn":["audioCTRL"]},{"n":"Audioinput","l":"Input Type","s":"Menu","t":"Audioinput","d":"auto","m":["Auto","Level (0-1)","Raw Audio"],"mn":["auto","level","raw"]},{"n":"Audiochan","l":"Channel (empty = all / level)","s":"Str","t":"Audiochan","d":""},{"n":"Lowsplit","l":"Low / Mid Split (Hz)","s":"Float","t":"Lowsplit","sec":1,"d":200.0,"r":[40.0,1000.0]},{"n":"Highsplit","l":"Mid / High Split (Hz)","s":"Float","t":"Highsplit","d":2500.0,"r":[500.0,12000.0]},{"n":"Audiogain","l":"Gain (raw)","s":"Float","t":"Audiogain","d":4.0,"r":[0.0,20.0]},{"n":"Lowtrim","l":"Low Trim","s":"Float","t":"Lowtrim","sec":1,"d":1.0,"r":[0.0,4.0]},{"n":"Midtrim","l":"Mid Trim","s":"Float","t":"Midtrim","d":1.0,"r":[0.0,4.0]},{"n":"Hightrim","l":"High Trim","s":"Float","t":"Hightrim","d":1.0,"r":[0.0,4.0]},{"n":"Audiogate","l":"Gate","s":"Float","t":"Audiogate","d":0.02,"r":[0.0,0.5]},{"n":"Audiolag","l":"Smooth (s)","s":"Float","t":"Audiolag","d":0.08,"r":[0.0,1.0]},{"n":"Hitband","l":"Hit Band","s":"Menu","t":"Hitband","sec":1,"d":"low","m":["Low","Mid","High","Full"],"mn":["low","mid","high","full"]},{"n":"Hitlevel","l":"Hit Level","s":"Float","t":"Hitlevel","d":0.5,"r":[0.0,1.0]},{"n":"Levellow","l":"Level Low","s":"Float","t":"Levellow","ro":1,"sec":1,"e":1,"r":[0.0,1.0]},{"n":"Levelmid","l":"Level Mid","s":"Float","t":"Levelmid","ro":1,"e":1,"r":[0.0,1.0]},{"n":"Levelhigh","l":"Level High","s":"Float","t":"Levelhigh","ro":1,"e":1,"r":[0.0,1.0]},{"n":"Levelfull","l":"Level Full","s":"Float","t":"Levelfull","ro":1,"e":1,"r":[0.0,1.0]},{"n":"Hits","l":"Hits","s":"Int","t":"Hits","ro":1,"d":0,"r":[0.0,1.0]}]},{"page":"Modulate","pars":[{"n":"M1target","l":"Mod 1 Target","s":"Menu","t":"M1target","d":"trlength","m":["Trails · Trails Length","Trails · Trails Mix","Trails · Trails Blur","Trails · Trails Zoom","Trails · Trails Rotate","Trails · Trails Hue Shift","Trails · Trails Tint Amount","Echo · Echo Mix","Echo · Echo Decay","Echo · Echo Offset X","Echo · Echo Offset Y","Echo · Echo Scale","Echo · Echo Rotate","Echo · Echo Tint Amount","Time Grid · Grid Depth","Echo · RGB Delay","Exposure · Energy Limit","Exposure · Ghost Level","Exposure · Ghost Saturation","Exposure · Highlight Rolloff","FX · Dry/Wet","Stop Motion · Target FPS","Stop Motion · Jitter","Stop Motion · Onion Skin","Stop Motion · Crossfade (frames)","Stutter · Speed","Stutter · Auto Chance","Time Grid · Subdivide Chance","Time Grid · Clustering","Time Grid · Stagger","Time Grid · Scan Speed (cycles/s)","Time Grid · Freeze Chance","Time Grid · Border Width (px, 0 = off)","Echo · Key Threshold","Echo · Key Softness","Trails · Source Threshold","Trails · Source Softness","Trails · Drift X (per frame)","Trails · Drift Y (per frame)","Trails · Center X","Trails · Center Y","Exposure · Knee"],"mn":["trlength","trmix","trblur","trzoom","trrotate","trhue","trtintamt","echomix","echodecay","echooffsetx","echooffsety","echoscale","echorotate","echotintamt","tgdepth","rgbdelay","energy","ghostlevel","ghostsat","rolloff","drywet","smfps","smjitter","smonion","smxfade","stspeed","stchance","tgsubdiv","tgcluster","tgstagger","tgscan","tgfreeze","tgborderw","echothresh","echosoft","trthresh","trsoft","trdriftx","trdrifty","trcenterx","trcentery","knee"]},{"n":"M1src","l":"Mod 1 Source","s":"Menu","t":"M1src","d":"low","m":["Off","Audio Low","Audio Mid","Audio High","Audio Full","Beat Pulse","Beat Random","LFO","Ramp"],"mn":["off","low","mid","high","full","pulse","random","lfo","ramp"]},{"n":"M1min","l":"Mod 1 Min","s":"Float","t":"M1min","d":0.05,"r":[0.05,10.0]},{"n":"M1max","l":"Mod 1 Max","s":"Float","t":"M1max","d":5.09,"r":[0.05,10.0]},{"n":"M1every","l":"Mod 1 Every (beats)","s":"Menu","t":"M1every","d":"1","m":["1/4","1/2","1","2","4","8","16","32"],"mn":["0.25","0.5","1","2","4","8","16","32"]},{"n":"M1steps","l":"Mod 1 Steps (0 = smooth)","s":"Int","t":"M1steps","d":0,"r":[0.0,16.0]},{"n":"M2target","l":"Mod 2 Target","s":"Menu","t":"M2target","sec":1,"d":"echomix","m":["Trails · Trails Length","Trails · Trails Mix","Trails · Trails Blur","Trails · Trails Zoom","Trails · Trails Rotate","Trails · Trails Hue Shift","Trails · Trails Tint Amount","Echo · Echo Mix","Echo · Echo Decay","Echo · Echo Offset X","Echo · Echo Offset Y","Echo · Echo Scale","Echo · Echo Rotate","Echo · Echo Tint Amount","Time Grid · Grid Depth","Echo · RGB Delay","Exposure · Energy Limit","Exposure · Ghost Level","Exposure · Ghost Saturation","Exposure · Highlight Rolloff","FX · Dry/Wet","Stop Motion · Target FPS","Stop Motion · Jitter","Stop Motion · Onion Skin","Stop Motion · Crossfade (frames)","Stutter · Speed","Stutter · Auto Chance","Time Grid · Subdivide Chance","Time Grid · Clustering","Time Grid · Stagger","Time Grid · Scan Speed (cycles/s)","Time Grid · Freeze Chance","Time Grid · Border Width (px, 0 = off)","Echo · Key Threshold","Echo · Key Softness","Trails · Source Threshold","Trails · Source Softness","Trails · Drift X (per frame)","Trails · Drift Y (per frame)","Trails · Center X","Trails · Center Y","Exposure · Knee"],"mn":["trlength","trmix","trblur","trzoom","trrotate","trhue","trtintamt","echomix","echodecay","echooffsetx","echooffsety","echoscale","echorotate","echotintamt","tgdepth","rgbdelay","energy","ghostlevel","ghostsat","rolloff","drywet","smfps","smjitter","smonion","smxfade","stspeed","stchance","tgsubdiv","tgcluster","tgstagger","tgscan","tgfreeze","tgborderw","echothresh","echosoft","trthresh","trsoft","trdriftx","trdrifty","trcenterx","trcentery","knee"]},{"n":"M2src","l":"Mod 2 Source","s":"Menu","t":"M2src","d":"off","m":["Off","Audio Low","Audio Mid","Audio High","Audio Full","Beat Pulse","Beat Random","LFO","Ramp"],"mn":["off","low","mid","high","full","pulse","random","lfo","ramp"]},{"n":"M2min","l":"Mod 2 Min","s":"Float","t":"M2min","d":0.0,"r":[0.0,1.0]},{"n":"M2max","l":"Mod 2 Max","s":"Float","t":"M2max","d":1.0,"r":[0.0,1.0]},{"n":"M2every","l":"Mod 2 Every (beats)","s":"Menu","t":"M2every","d":"1","m":["1/4","1/2","1","2","4","8","16","32"],"mn":["0.25","0.5","1","2","4","8","16","32"]},{"n":"M2steps","l":"Mod 2 Steps (0 = smooth)","s":"Int","t":"M2steps","d":0,"r":[0.0,16.0]},{"n":"M3target","l":"Mod 3 Target","s":"Menu","t":"M3target","sec":1,"d":"tgdepth","m":["Trails · Trails Length","Trails · Trails Mix","Trails · Trails Blur","Trails · Trails Zoom","Trails · Trails Rotate","Trails · Trails Hue Shift","Trails · Trails Tint Amount","Echo · Echo Mix","Echo · Echo Decay","Echo · Echo Offset X","Echo · Echo Offset Y","Echo · Echo Scale","Echo · Echo Rotate","Echo · Echo Tint Amount","Time Grid · Grid Depth","Echo · RGB Delay","Exposure · Energy Limit","Exposure · Ghost Level","Exposure · Ghost Saturation","Exposure · Highlight Rolloff","FX · Dry/Wet","Stop Motion · Target FPS","Stop Motion · Jitter","Stop Motion · Onion Skin","Stop Motion · Crossfade (frames)","Stutter · Speed","Stutter · Auto Chance","Time Grid · Subdivide Chance","Time Grid · Clustering","Time Grid · Stagger","Time Grid · Scan Speed (cycles/s)","Time Grid · Freeze Chance","Time Grid · Border Width (px, 0 = off)","Echo · Key Threshold","Echo · Key Softness","Trails · Source Threshold","Trails · Source Softness","Trails · Drift X (per frame)","Trails · Drift Y (per frame)","Trails · Center X","Trails · Center Y","Exposure · Knee"],"mn":["trlength","trmix","trblur","trzoom","trrotate","trhue","trtintamt","echomix","echodecay","echooffsetx","echooffsety","echoscale","echorotate","echotintamt","tgdepth","rgbdelay","energy","ghostlevel","ghostsat","rolloff","drywet","smfps","smjitter","smonion","smxfade","stspeed","stchance","tgsubdiv","tgcluster","tgstagger","tgscan","tgfreeze","tgborderw","echothresh","echosoft","trthresh","trsoft","trdriftx","trdrifty","trcenterx","trcentery","knee"]},{"n":"M3src","l":"Mod 3 Source","s":"Menu","t":"M3src","d":"off","m":["Off","Audio Low","Audio Mid","Audio High","Audio Full","Beat Pulse","Beat Random","LFO","Ramp"],"mn":["off","low","mid","high","full","pulse","random","lfo","ramp"]},{"n":"M3min","l":"Mod 3 Min","s":"Float","t":"M3min","d":0.0,"r":[0.0,120.0]},{"n":"M3max","l":"Mod 3 Max","s":"Float","t":"M3max","d":120.0,"r":[0.0,120.0]},{"n":"M3every","l":"Mod 3 Every (beats)","s":"Menu","t":"M3every","d":"1","m":["1/4","1/2","1","2","4","8","16","32"],"mn":["0.25","0.5","1","2","4","8","16","32"]},{"n":"M3steps","l":"Mod 3 Steps (0 = smooth)","s":"Int","t":"M3steps","d":0,"r":[0.0,16.0]},{"n":"M4target","l":"Mod 4 Target","s":"Menu","t":"M4target","sec":1,"d":"rgbdelay","m":["Trails · Trails Length","Trails · Trails Mix","Trails · Trails Blur","Trails · Trails Zoom","Trails · Trails Rotate","Trails · Trails Hue Shift","Trails · Trails Tint Amount","Echo · Echo Mix","Echo · Echo Decay","Echo · Echo Offset X","Echo · Echo Offset Y","Echo · Echo Scale","Echo · Echo Rotate","Echo · Echo Tint Amount","Time Grid · Grid Depth","Echo · RGB Delay","Exposure · Energy Limit","Exposure · Ghost Level","Exposure · Ghost Saturation","Exposure · Highlight Rolloff","FX · Dry/Wet","Stop Motion · Target FPS","Stop Motion · Jitter","Stop Motion · Onion Skin","Stop Motion · Crossfade (frames)","Stutter · Speed","Stutter · Auto Chance","Time Grid · Subdivide Chance","Time Grid · Clustering","Time Grid · Stagger","Time Grid · Scan Speed (cycles/s)","Time Grid · Freeze Chance","Time Grid · Border Width (px, 0 = off)","Echo · Key Threshold","Echo · Key Softness","Trails · Source Threshold","Trails · Source Softness","Trails · Drift X (per frame)","Trails · Drift Y (per frame)","Trails · Center X","Trails · Center Y","Exposure · Knee"],"mn":["trlength","trmix","trblur","trzoom","trrotate","trhue","trtintamt","echomix","echodecay","echooffsetx","echooffsety","echoscale","echorotate","echotintamt","tgdepth","rgbdelay","energy","ghostlevel","ghostsat","rolloff","drywet","smfps","smjitter","smonion","smxfade","stspeed","stchance","tgsubdiv","tgcluster","tgstagger","tgscan","tgfreeze","tgborderw","echothresh","echosoft","trthresh","trsoft","trdriftx","trdrifty","trcenterx","trcentery","knee"]},{"n":"M4src","l":"Mod 4 Source","s":"Menu","t":"M4src","d":"off","m":["Off","Audio Low","Audio Mid","Audio High","Audio Full","Beat Pulse","Beat Random","LFO","Ramp"],"mn":["off","low","mid","high","full","pulse","random","lfo","ramp"]},{"n":"M4min","l":"Mod 4 Min","s":"Float","t":"M4min","d":0.0,"r":[0.0,15.0]},{"n":"M4max","l":"Mod 4 Max","s":"Float","t":"M4max","d":15.0,"r":[0.0,15.0]},{"n":"M4every","l":"Mod 4 Every (beats)","s":"Menu","t":"M4every","d":"1","m":["1/4","1/2","1","2","4","8","16","32"],"mn":["0.25","0.5","1","2","4","8","16","32"]},{"n":"M4steps","l":"Mod 4 Steps (0 = smooth)","s":"Int","t":"M4steps","d":0,"r":[0.0,16.0]},{"n":"M5target","l":"Mod 5 Target","s":"Menu","t":"M5target","sec":1,"d":"trzoom","m":["Trails · Trails Length","Trails · Trails Mix","Trails · Trails Blur","Trails · Trails Zoom","Trails · Trails Rotate","Trails · Trails Hue Shift","Trails · Trails Tint Amount","Echo · Echo Mix","Echo · Echo Decay","Echo · Echo Offset X","Echo · Echo Offset Y","Echo · Echo Scale","Echo · Echo Rotate","Echo · Echo Tint Amount","Time Grid · Grid Depth","Echo · RGB Delay","Exposure · Energy Limit","Exposure · Ghost Level","Exposure · Ghost Saturation","Exposure · Highlight Rolloff","FX · Dry/Wet","Stop Motion · Target FPS","Stop Motion · Jitter","Stop Motion · Onion Skin","Stop Motion · Crossfade (frames)","Stutter · Speed","Stutter · Auto Chance","Time Grid · Subdivide Chance","Time Grid · Clustering","Time Grid · Stagger","Time Grid · Scan Speed (cycles/s)","Time Grid · Freeze Chance","Time Grid · Border Width (px, 0 = off)","Echo · Key Threshold","Echo · Key Softness","Trails · Source Threshold","Trails · Source Softness","Trails · Drift X (per frame)","Trails · Drift Y (per frame)","Trails · Center X","Trails · Center Y","Exposure · Knee"],"mn":["trlength","trmix","trblur","trzoom","trrotate","trhue","trtintamt","echomix","echodecay","echooffsetx","echooffsety","echoscale","echorotate","echotintamt","tgdepth","rgbdelay","energy","ghostlevel","ghostsat","rolloff","drywet","smfps","smjitter","smonion","smxfade","stspeed","stchance","tgsubdiv","tgcluster","tgstagger","tgscan","tgfreeze","tgborderw","echothresh","echosoft","trthresh","trsoft","trdriftx","trdrifty","trcenterx","trcentery","knee"]},{"n":"M5src","l":"Mod 5 Source","s":"Menu","t":"M5src","d":"off","m":["Off","Audio Low","Audio Mid","Audio High","Audio Full","Beat Pulse","Beat Random","LFO","Ramp"],"mn":["off","low","mid","high","full","pulse","random","lfo","ramp"]},{"n":"M5min","l":"Mod 5 Min","s":"Float","t":"M5min","d":0.95,"r":[0.95,1.05]},{"n":"M5max","l":"Mod 5 Max","s":"Float","t":"M5max","d":1.05,"r":[0.95,1.05]},{"n":"M5every","l":"Mod 5 Every (beats)","s":"Menu","t":"M5every","d":"1","m":["1/4","1/2","1","2","4","8","16","32"],"mn":["0.25","0.5","1","2","4","8","16","32"]},{"n":"M5steps","l":"Mod 5 Steps (0 = smooth)","s":"Int","t":"M5steps","d":0,"r":[0.0,16.0]},{"n":"M6target","l":"Mod 6 Target","s":"Menu","t":"M6target","sec":1,"d":"ghostlevel","m":["Trails · Trails Length","Trails · Trails Mix","Trails · Trails Blur","Trails · Trails Zoom","Trails · Trails Rotate","Trails · Trails Hue Shift","Trails · Trails Tint Amount","Echo · Echo Mix","Echo · Echo Decay","Echo · Echo Offset X","Echo · Echo Offset Y","Echo · Echo Scale","Echo · Echo Rotate","Echo · Echo Tint Amount","Time Grid · Grid Depth","Echo · RGB Delay","Exposure · Energy Limit","Exposure · Ghost Level","Exposure · Ghost Saturation","Exposure · Highlight Rolloff","FX · Dry/Wet","Stop Motion · Target FPS","Stop Motion · Jitter","Stop Motion · Onion Skin","Stop Motion · Crossfade (frames)","Stutter · Speed","Stutter · Auto Chance","Time Grid · Subdivide Chance","Time Grid · Clustering","Time Grid · Stagger","Time Grid · Scan Speed (cycles/s)","Time Grid · Freeze Chance","Time Grid · Border Width (px, 0 = off)","Echo · Key Threshold","Echo · Key Softness","Trails · Source Threshold","Trails · Source Softness","Trails · Drift X (per frame)","Trails · Drift Y (per frame)","Trails · Center X","Trails · Center Y","Exposure · Knee"],"mn":["trlength","trmix","trblur","trzoom","trrotate","trhue","trtintamt","echomix","echodecay","echooffsetx","echooffsety","echoscale","echorotate","echotintamt","tgdepth","rgbdelay","energy","ghostlevel","ghostsat","rolloff","drywet","smfps","smjitter","smonion","smxfade","stspeed","stchance","tgsubdiv","tgcluster","tgstagger","tgscan","tgfreeze","tgborderw","echothresh","echosoft","trthresh","trsoft","trdriftx","trdrifty","trcenterx","trcentery","knee"]},{"n":"M6src","l":"Mod 6 Source","s":"Menu","t":"M6src","d":"off","m":["Off","Audio Low","Audio Mid","Audio High","Audio Full","Beat Pulse","Beat Random","LFO","Ramp"],"mn":["off","low","mid","high","full","pulse","random","lfo","ramp"]},{"n":"M6min","l":"Mod 6 Min","s":"Float","t":"M6min","d":0.0,"r":[0.0,2.0]},{"n":"M6max","l":"Mod 6 Max","s":"Float","t":"M6max","d":2.0,"r":[0.0,2.0]},{"n":"M6every","l":"Mod 6 Every (beats)","s":"Menu","t":"M6every","d":"1","m":["1/4","1/2","1","2","4","8","16","32"],"mn":["0.25","0.5","1","2","4","8","16","32"]},{"n":"M6steps","l":"Mod 6 Steps (0 = smooth)","s":"Int","t":"M6steps","d":0,"r":[0.0,16.0]},{"n":"Modtrigger","l":"Pulse / Random Trigger","s":"Menu","t":"Modtrigger","sec":1,"d":"beat","m":["Beats","Audio Hit"],"mn":["beat","hit"]},{"n":"Moddecay","l":"Pulse Decay (of interval)","s":"Float","t":"Moddecay","d":1.0,"r":[0.05,1.0]},{"n":"Modglide","l":"Random Glide (of interval)","s":"Float","t":"Modglide","d":0.0,"r":[0.0,1.0]}]},{"page":"History","pars":[{"n":"Historylength","l":"Length (frames)","s":"Int","t":"Historylength","d":60,"r":[2.0,240.0]},{"n":"Historyres","l":"Resolution","s":"Menu","t":"Historyres","d":"full","m":["Full","Half","Quarter"],"mn":["full","half","quarter"]},{"n":"Historyformat","l":"Format","s":"Menu","t":"Historyformat","d":"rgba8fixed","m":["8 bit","16 bit float"],"mn":["rgba8fixed","rgba16float"]},{"n":"Historymb","l":"Memory (MB)","s":"Float","t":"Historymb","ro":1,"e":1,"r":[0.0,1000.0]}]},{"page":"FX","pars":[{"n":"Drywet","l":"Dry/Wet","s":"Float","t":"Drywet","d":1.0,"r":[0.0,1.0]},{"n":"Bypass","l":"Bypass","s":"Toggle","t":"Bypass","d":false}]},{"page":"About","pars":[{"n":"Version","l":"Version","s":"Str","t":"Version","ro":1,"d":"1.1.1"},{"n":"Module","l":"Module","s":"Str","t":"Module","ro":1,"d":"timeMachineFX · Módulo 32 · FX"},{"n":"Docs","l":"Docs","s":"Str","t":"Docs","ro":1,"d":"docs/modulos/timeMachineFX_documentacion.md"},{"n":"Author","l":"Author","s":"Str","t":"Author","ro":1,"sec":1,"d":"l1vmet3s.av"},{"n":"License","l":"License","s":"Str","t":"License","ro":1,"d":"CC BY 4.0 · Creative Commons Attribution 4.0 International"},{"n":"Attribution","l":"Attribution","s":"Str","t":"Attribution","ro":1,"d":"timeMachineFX 1.1.1 by l1vmet3s.av, CC BY 4.0"},{"n":"Licenseurl","l":"License URL","s":"Str","t":"Licenseurl","ro":1,"d":"https://creativecommons.org/licenses/by/4.0/"}]}],"net":[{"n":"hit","ty":"constantCHOP","f":"CHOP","x":-75,"y":1550,"w":130,"h":90,"e":[["rate","me.time.rate"],["autoexportroot","parent()"]]},{"n":"in1","ty":"inTOP","f":"TOP","x":-775,"y":0,"w":130,"h":90},{"n":"in2","ty":"inCHOP","f":"CHOP","x":-775,"y":1200,"w":130,"h":90,"e":[["autoexportroot","parent()"]]},{"n":"hist","ty":"texture3dTOP","f":"TOP","x":-600,"y":-150,"w":130,"h":90,"i":["in1"],"e":[["replaceindex","int(op('null_state')['head'])"],["cachesize","op('util').module.hist_len(parent())"],["outputresolution","{'full': 'useinput', 'half': 'half', 'quarter': 'quarter'}[parent().par.Historyres.eval()]"],["format","parent().par.Historyformat.eval()"]]},{"n":"out1","ty":"outTOP","f":"TOP","x":1150,"y":0,"w":130,"h":90,"i":["switch1"]},{"n":"util","ty":"textDAT","f":"DAT","x":-775,"y":-450,"w":130,"h":90},{"n":"fx_sw","ty":"switchTOP","f":"TOP","x":-250,"y":0,"w":130,"h":90,"i":["in1","timefx"],"e":[["index","int(op('util').module.time_active(parent()))"]]},{"n":"tr_fb","ty":"feedbackTOP","f":"TOP","x":100,"y":-300,"w":130,"h":90,"i":["tr_seed"],"rf":["tr_state"]},{"n":"am_cfg","ty":"tableDAT","f":"DAT","x":-75,"y":1400,"w":130,"h":90},{"n":"am_lag","ty":"lagCHOP","f":"CHOP","x":-600,"y":1400,"w":130,"h":90,"i":["am_levels"],"e":[["lag1","parent().par.Audiolag"],["lag2","parent().par.Audiolag"],["autoexportroot","parent()"]]},{"n":"am_low","ty":"audiofilterCHOP","f":"CHOP","x":-250,"y":1300,"w":130,"h":90,"i":["am_mono"],"e":[["cutofffrequency","parent().par.Lowsplit"],["autoexportroot","parent()"]]},{"n":"am_mid","ty":"audiofilterCHOP","f":"CHOP","x":-75,"y":1200,"w":130,"h":90,"i":["am_midhp"],"e":[["cutofffrequency","parent().par.Highsplit"],["autoexportroot","parent()"]]},{"n":"am_rms","ty":"analyzeCHOP","f":"CHOP","x":275,"y":1200,"w":130,"h":90,"i":["am_merge"],"e":[["autoexportroot","parent()"]]},{"n":"cross1","ty":"crossTOP","f":"TOP","x":800,"y":0,"w":130,"h":90,"i":["in1","null_fx"],"e":[["cross","parent().par.Drywet"]]},{"n":"timefx","ty":"glslTOP","f":"TOP","x":-425,"y":0,"w":130,"h":90,"i":["in1","hist"],"e":[["vec0valuex","op('null_state')['head']"],["vec0valuey","op('null_state')['n']"],["vec0valuez","op('null_state')['onion']"],["vec0valuew","op('null_state')['xf']"],["vec1valuex","op('null_state')['a0']"],["vec1valuey","op('null_state')['ap']"],["vec1valuez","op('null_state')['ag']"],["vec1valuew","op('null_state')['ab']"],["vec2valuex","op('null_state')['e0']"],["vec2valuey","op('null_state')['e1']"],["vec2valuez","op('null_state')['e2']"],["vec2valuew","op('null_state')['e3']"]],"rf":["time_shader"]},{"n":"trails","ty":"glslTOP","f":"TOP","x":275,"y":0,"w":130,"h":90,"i":["null_time","tr_fb","motion_sw"],"e":[["vec0valuex","op('null_state')['keep']"],["vec0valuey","op('null_state')['sub']"],["vec0valuez","['multiply', 'subtract'].index(parent().par.Trfade.eval())"],["vec0valuew","op('null_state')['stamp']"],["vec1valuex","['over', 'add', 'screen', 'lighten', 'average', 'darken', 'difference'].index(parent().par.Trblend.eval())"],["vec1valuey","['behind', 'front'].index(parent().par.Trorder.eval())"],["vec1valuez","parent().par.Trmix"],["vec1valuew","parent().par.Trblur"],["vec2valuex","parent().par.Trzoom"],["vec2valuey","math.radians(parent().par.Trrotate.eval())"],["vec2valuez","parent().par.Trdriftx"],["vec2valuew","parent().par.Trdrifty"]],"rf":["trails_shader"]},{"n":"am_high","ty":"audiofilterCHOP","f":"CHOP","x":-250,"y":1100,"w":130,"h":90,"i":["am_mono"],"e":[["cutofffrequency","parent().par.Highsplit"],["autoexportroot","parent()"]]},{"n":"am_mono","ty":"mathCHOP","f":"CHOP","x":-425,"y":1200,"w":130,"h":90,"i":["am_select"],"e":[["autoexportroot","parent()"]]},{"n":"null_fx","ty":"nullTOP","f":"TOP","x":625,"y":0,"w":130,"h":90,"i":["trails_sw"]},{"n":"switch1","ty":"switchTOP","f":"TOP","x":975,"y":0,"w":130,"h":90,"i":["cross1","in1"],"e":[["index","int(parent().par.Bypass)"]]},{"n":"tm_exec","ty":"executeDAT","f":"DAT","x":-600,"y":-450,"w":130,"h":90,"e":[["fromop","parent()"]]},{"n":"tr_seed","ty":"constantTOP","f":"TOP","x":-75,"y":-300,"w":130,"h":90,"e":[["resolutionw","op('null_time').width"],["resolutionh","op('null_time').height"]]},{"n":"am_hitin","ty":"constantCHOP","f":"CHOP","x":-775,"y":1550,"w":130,"h":90,"e":[["const0value","op('audiomod').module.hit_in(parent())"],["rate","me.time.rate"],["autoexportroot","parent()"]]},{"n":"am_level","ty":"nullCHOP","f":"CHOP","x":-425,"y":1400,"w":130,"h":90,"i":["am_lag"],"e":[["autoexportroot","parent()"]]},{"n":"am_merge","ty":"mergeCHOP","f":"CHOP","x":100,"y":1200,"w":130,"h":90,"i":["am_low","am_mid","am_high","am_mono"],"e":[["autoexportroot","parent()"]]},{"n":"am_midhp","ty":"audiofilterCHOP","f":"CHOP","x":-250,"y":1200,"w":130,"h":90,"i":["am_mono"],"e":[["cutofffrequency","parent().par.Lowsplit"],["autoexportroot","parent()"]]},{"n":"audiomod","ty":"textDAT","f":"DAT","x":-250,"y":1700,"w":130,"h":90},{"n":"beat_lib","ty":"constantCHOP","f":"CHOP","x":-775,"y":1050,"w":130,"h":90,"e":[["const0value","op('libclock').module.held(parent(), True)"],["rate","me.time.rate"],["autoexportroot","parent()"]]},{"n":"beat_src","ty":"switchCHOP","f":"CHOP","x":-425,"y":950,"w":130,"h":90,"i":["beat_speed","beat_lib"],"e":[["index","1 if parent().par.Sync.eval() == 'timeline' else 0"],["autoexportroot","parent()"]]},{"n":"libclock","ty":"textDAT","f":"DAT","x":-775,"y":800,"w":130,"h":90},{"n":"prev_src","ty":"feedbackTOP","f":"TOP","x":100,"y":300,"w":130,"h":90,"i":["tr_seed"],"rf":["null_time"]},{"n":"tm_state","ty":"constantCHOP","f":"CHOP","x":-425,"y":-450,"w":130,"h":90,"e":[["rate","me.time.rate"],["autoexportroot","parent()"]]},{"n":"tr_state","ty":"renderselectTOP","f":"TOP","x":275,"y":-150,"w":130,"h":90,"rf":["trails"]},{"n":"am_levels","ty":"constantCHOP","f":"CHOP","x":-775,"y":1400,"w":130,"h":90,"e":[["const0value","op('audiomod').module.gated(parent(), 0)"],["rate","me.time.rate"],["autoexportroot","parent()"],["const1value","op('audiomod').module.gated(parent(), 1)"],["const2value","op('audiomod').module.gated(parent(), 2)"],["const3value","op('audiomod').module.gated(parent(), 3)"]]},{"n":"am_select","ty":"selectCHOP","f":"CHOP","x":-600,"y":1200,"w":130,"h":90,"i":["in2"],"e":[["channames","parent().par.Audiochan.eval().strip() or '*'"],["autoexportroot","parent()"]]},{"n":"beat_rate","ty":"constantCHOP","f":"CHOP","x":-775,"y":950,"w":130,"h":90,"e":[["const0value","op('util').module.rate(parent())"],["rate","me.time.rate"],["autoexportroot","parent()"]]},{"n":"motion_sw","ty":"switchTOP","f":"TOP","x":275,"y":300,"w":130,"h":90,"i":["tr_seed","prev_src"],"e":[["index","int(parent().par.Trsource.eval() == 'motion')"]]},{"n":"null_time","ty":"nullTOP","f":"TOP","x":-75,"y":0,"w":130,"h":90,"i":["fx_sw"]},{"n":"trails_sw","ty":"switchTOP","f":"TOP","x":450,"y":0,"w":130,"h":90,"i":["null_time","trails"],"e":[["index","int(parent().par.Trenable)"]]},{"n":"am_hitnull","ty":"nullCHOP","f":"CHOP","x":-425,"y":1550,"w":130,"h":90,"i":["am_hitlogic"],"e":[["cooktype","'always' if parent().par.Audio else 'selective'"],["autoexportroot","parent()"]]},{"n":"beat_speed","ty":"speedCHOP","f":"CHOP","x":-600,"y":950,"w":130,"h":90,"i":["beat_rate"],"e":[["autoexportroot","parent()"]]},{"n":"null_beats","ty":"nullCHOP","f":"CHOP","x":-250,"y":950,"w":130,"h":90,"i":["beat_src"],"e":[["autoexportroot","parent()"]]},{"n":"null_state","ty":"nullCHOP","f":"CHOP","x":-250,"y":-450,"w":130,"h":90,"i":["tm_state"],"e":[["autoexportroot","parent()"]]},{"n":"param_exec","ty":"parameterexecuteDAT","f":"DAT","x":-75,"y":-450,"w":130,"h":90,"e":[["fromop","parent()"]],"rf":[".."]},{"n":"am_exec_hit","ty":"chopexecuteDAT","f":"DAT","x":-250,"y":1550,"w":130,"h":90,"e":[["fromop","parent()"]],"rf":["am_hitnull"]},{"n":"am_hitlogic","ty":"logicCHOP","f":"CHOP","x":-600,"y":1550,"w":130,"h":90,"i":["am_hitin"],"e":[["autoexportroot","parent()"]]},{"n":"time_shader","ty":"textDAT","f":"DAT","x":-425,"y":150,"w":130,"h":90},{"n":"timefx_info","ty":"infoDAT","f":"DAT","x":-250,"y":150,"w":130,"h":90,"rf":["timefx"]},{"n":"trails_info","ty":"infoDAT","f":"DAT","x":450,"y":150,"w":130,"h":90,"rf":["trails"]},{"n":"am_param_exec","ty":"parameterexecuteDAT","f":"DAT","x":-250,"y":1400,"w":130,"h":90,"e":[["fromop","parent()"]],"rf":[".."]},{"n":"trails_shader","ty":"textDAT","f":"DAT","x":275,"y":150,"w":130,"h":90}],"notes":{"Smenable":"Off: la salida no gasta (sale vacía)","Smunit":"<code>frames<\/code> / <code>fps<\/code> / <code>beats<\/code>","Smfps":"Intervalo fraccionario acumulado","Smjitter":"Intervalo × (1 ± Jitter), un sorteo por cambio","Smseed":"Intervalo × (1 ± Jitter), un sorteo por cambio","Smonion":"Fantasma del retenido anterior","Smxfade":"0 = corte seco","Stenable":"Off: la salida no gasta (sale vacía)","Stmode":"<code>loop<\/code> / <code>pingpong<\/code> / <code>reverse<\/code> / <code>rewind<\/code> (rebobina sin parar) / <code>freeze<\/code>","Stlength":"Lo que se repite (los frames antes del disparo) / cuánto dura","Stspeed":"Ciclos por segundo (o por beat con Speed in Beats)","Stduration":"Lo que se repite (los frames antes del disparo) / cuánto dura","Sttrigger":"Beat / Input (in1 pulses) / Beat + Input / Manual (Next only) / Audio Hit (in1) / Beat + Audio Hit. Con Audio off, los de golpe van por Beat; con Audio on, Input = Audio Hit","Sthold":"Para un pad MIDI: dura lo que la pulsación","Stauto":"Con Chance","Stseed":"Intervalo × (1 ± Jitter), un sorteo por cambio","Stlengthbeats":"Lo que se repite (los últimos Length beats)","Stautobeats":"Con Chance","Tgenable":"Off: la salida no gasta (sale vacía)","Tgcols":"1–16 (Classic)","Tgrows":"1–16 (Classic)","Tgsubdiv":"2 × 2 por nivel (0–3)","Tgsublevels":"2 × 2 por nivel (0–3)","Tgpattern":"<code>random<\/code> / <code>cascadex<\/code> / <code>cascadey<\/code> / <code>radial<\/code> / <code>checker<\/code> / <code>zones<\/code>","Tgdepth":"Retraso = Offset + patrón × Depth (limitado por History Length)","Tgoffset":"Retraso = Offset + patrón × Depth (limitado por History Length)","Tginvert":"Rampa al revés","Tgzonesize":"Zones","Tgcluster":"Zones","Tgreroll":"0 / off = nunca","Tgstagger":"0 = todas a la vez","Tgglide":"El vídeo de la celda acelera / frena hasta el nuevo retraso","Tgscan":"El patrón avanza","Tgfreeze":"La celda se queda en el frame del cambio","Tgseed":"Intervalo × (1 ± Jitter), un sorteo por cambio","Tgborderw":"<code>all<\/code> / <code>delayed<\/code>","Tgbordercolorr":"<code>all<\/code> / <code>delayed<\/code>","Tgbordercolorg":"<code>all<\/code> / <code>delayed<\/code>","Tgbordercolorb":"<code>all<\/code> / <code>delayed<\/code>","Tgbordercolora":"<code>all<\/code> / <code>delayed<\/code>","Tgborderapply":"<code>all<\/code> / <code>delayed<\/code>","Tgrerollbeats":"0 / off = nunca","Echoenable":"Off: la salida no gasta (sale vacía)","Echoes":"1–8","Echostart":"Edad del primer eco / separación","Echospacing":"Edad del primer eco / separación","Echohold":"Los ecos se congelan N frames (todos a la vez)","Echomix":"<code>exp<\/code> (× Decay por eco) / <code>linear<\/code> (hasta Decay)","Echodecay":"<code>exp<\/code> (× Decay por eco) / <code>linear<\/code> (hasta Decay)","Echocurve":"<code>exp<\/code> (× Decay por eco) / <code>linear<\/code> (hasta Decay)","Echoblend":"<code>over<\/code> / <code>add<\/code> / <code>screen<\/code> / <code>lighten<\/code> / <code>average<\/code> / <code>darken<\/code> / <code>difference<\/code>","Echoorder":"<code>behind<\/code> / <code>front<\/code>","Echooffsetx":"Desplazamiento (fracción), escala, giro (grados)","Echoscale":"Desplazamiento (fracción), escala, giro (grados)","Echorotate":"Desplazamiento (fracción), escala, giro (grados)","Echotintr":"Crece con la edad del eco","Echotintg":"Crece con la edad del eco","Echotintb":"Crece con la edad del eco","Echotintamt":"Crece con la edad del eco","Echokey":"<code>off<\/code> / <code>bright<\/code> / <code>dark<\/code>","Echothresh":"<code>off<\/code> / <code>bright<\/code> / <code>dark<\/code>","Echosoft":"<code>off<\/code> / <code>bright<\/code> / <code>dark<\/code>","Rgbdelay":"R ahora, G −d, B −2d (aparte de Enable)","Echounit":"<code>frames<\/code> / <code>beats<\/code>","Echobeats":"El primer eco, a una separación","Trenable":"Off: la salida no gasta (sale vacía)","Trlength":"Tiempo real: keep = e^(−dt / Length)","Trfade":"<code>multiply<\/code> (cola suave) / <code>subtract<\/code> (final limpio)","Trblend":"Los 7 modos (Average = motion blur)","Trorder":"Los 7 modos (Average = motion blur)","Trmix":"<code>exp<\/code> (× Decay por eco) / <code>linear<\/code> (hasta Decay)","Trblur":"Estelas difusas","Trstamp":"Copias nítidas y separadas","Trsource":"<code>full<\/code> / <code>bright<\/code> / <code>dark<\/code> / <code>motion<\/code>","Trthresh":"<code>full<\/code> / <code>bright<\/code> / <code>dark<\/code> / <code>motion<\/code>","Trsoft":"<code>full<\/code> / <code>bright<\/code> / <code>dark<\/code> / <code>motion<\/code>","Trzoom":"&gt; 1 las estelas se abren desde el centro","Trcenterx":"Centro de la forma en la celda (−1…1)","Trcentery":"-1–1","Trtintr":"Llega entero al final de la estela","Trtintg":"Llega entero al final de la estela","Trtintb":"Llega entero al final de la estela","Trtintamt":"Llega entero al final de la estela","Trreset":"Vacía los feedback (y las cachés)","Trstampbeats":"Copias nítidas y separadas","Energy":"0 = libre; &gt; 0 = techo de luz: lo que entra × (1 + (1 − Energy) × 3)","Ghostlevel":"Brillo y saturación de lo que viene del pasado","Ghostsat":"Brillo y saturación de lo que viene del pasado","Rolloff":"Techo suave, sin cambiar el tono","Knee":"Techo suave, sin cambiar el tono","Sync":"<code>Timeline<\/code>: el reloj común de la librería · <code>Manual<\/code>: el BPM del módulo · <code>Free<\/code>: sin tempo","Bpm":"Tempo propio, solo con Sync = Manual","Resync":"Vuelve a poner el contador en fase: el siguiente golpe cae donde lo pulses","Pulseevery":"Golpe con caída","Pulseonhit":"Golpe con caída","Pulsedecay":"Duración del golpe","Audio":"Off: los slots de audio dejan el par tal cual; los modos de golpe vuelven a beats","Audiosource":"Input (in N) / audioCTRL (no cable)","Audioctrl":"Menú vivo: hermanos primero, después el resto del proyecto","Audioinput":"Auto (Raw si &gt; 1 kHz) / Level (0-1) / Raw Audio","Audiochan":"Con Level: canal del nivel; <code>band1..3<\/code> se usan si existen","Lowsplit":"Solo Raw","Highsplit":"Solo Raw","Audiogain":"Solo Raw; × compensación interna por banda (1 / 2,5 / 10 / 1)","Lowtrim":"Por banda, también con audioCTRL","Midtrim":"Por banda, también con audioCTRL","Hightrim":"Por banda, también con audioCTRL","Audiogate":"Por debajo, 0; encima se reescala a 0..1","Audiolag":"Lag de subida y bajada","Hitlevel":"Umbral del golpe (mínimo 0,12 s entre golpes)","Levellow":"Lectura","Levelmid":"Lectura","Levelhigh":"Lectura","Levelfull":"Lectura","Hits":"Nº de golpes","M1target":"Destinos del módulo; al cambiar, Min / Max al rango del par","M1src":"Off / Audio Low / Mid / High / Full / Beat Pulse / Beat Random / LFO / Ramp","M1min":"Sin tope (el par sí recorta si su clampMax lo hace)","M1max":"Sin tope (el par sí recorta si su clampMax lo hace)","M1every":"1/4 … 32; solo Pulse / Random / LFO / Ramp","M1steps":"Cuantiza la salida en N pasos","M2target":"Destinos del módulo; al cambiar, Min / Max al rango del par","M2src":"Off / Audio Low / Mid / High / Full / Beat Pulse / Beat Random / LFO / Ramp","M2min":"Sin tope (el par sí recorta si su clampMax lo hace)","M2max":"Sin tope (el par sí recorta si su clampMax lo hace)","M2every":"1/4 … 32; solo Pulse / Random / LFO / Ramp","M2steps":"Cuantiza la salida en N pasos","M3target":"Destinos del módulo; al cambiar, Min / Max al rango del par","M3src":"Off / Audio Low / Mid / High / Full / Beat Pulse / Beat Random / LFO / Ramp","M3min":"Sin tope (el par sí recorta si su clampMax lo hace)","M3max":"Sin tope (el par sí recorta si su clampMax lo hace)","M3every":"1/4 … 32; solo Pulse / Random / LFO / Ramp","M3steps":"Cuantiza la salida en N pasos","M4target":"Destinos del módulo; al cambiar, Min / Max al rango del par","M4src":"Off / Audio Low / Mid / High / Full / Beat Pulse / Beat Random / LFO / Ramp","M4min":"Sin tope (el par sí recorta si su clampMax lo hace)","M4max":"Sin tope (el par sí recorta si su clampMax lo hace)","M4every":"1/4 … 32; solo Pulse / Random / LFO / Ramp","M4steps":"Cuantiza la salida en N pasos","M5target":"Destinos del módulo; al cambiar, Min / Max al rango del par","M5src":"Off / Audio Low / Mid / High / Full / Beat Pulse / Beat Random / LFO / Ramp","M5min":"Sin tope (el par sí recorta si su clampMax lo hace)","M5max":"Sin tope (el par sí recorta si su clampMax lo hace)","M5every":"1/4 … 32; solo Pulse / Random / LFO / Ramp","M5steps":"Cuantiza la salida en N pasos","M6target":"Destinos del módulo; al cambiar, Min / Max al rango del par","M6src":"Off / Audio Low / Mid / High / Full / Beat Pulse / Beat Random / LFO / Ramp","M6min":"Sin tope (el par sí recorta si su clampMax lo hace)","M6max":"Sin tope (el par sí recorta si su clampMax lo hace)","M6every":"1/4 … 32; solo Pulse / Random / LFO / Ramp","M6steps":"Cuantiza la salida en N pasos","Modtrigger":"Beats / Audio Hit (sin golpes posibles, beats)","Moddecay":"Beat Pulse = (1 − fase / Decay)²","Modglide":"Fundido entre el valor anterior y el nuevo","Historylength":"Cubre Depth, Hold, Stutter, ecos; lo que pase de ahí se queda en el frame más viejo","Historyres":"<code>full<\/code> / <code>half<\/code> / <code>quarter<\/code> (¼ / 1⁄16 de memoria; el frame actual siempre entero)","Historyformat":"<code>rgba8fixed<\/code> / <code>rgba16float<\/code>","Historymb":"Solo lectura","Drywet":"Mezcla entre la imagen original (0) y el efecto (1)","Bypass":"Deja pasar la entrada tal cual: el efecto no se procesa","Version":"Versión del módulo","Module":"Nombre original del módulo","Docs":"Solo lectura","Author":"Firma","License":"Puedes usarlo, cambiarlo y compartirlo citando a l1vmet3s.av","Attribution":"Texto para citar","Licenseurl":"La licencia entera"},"types":{"analyzeCHOP":["Resumeix molts valors en un: mitjana, màxim, potència.","Resume muchos valores en uno: media, máximo, potencia.","Sums up many values into one: average, maximum, power."],"audiofilterCHOP":["Deixa passar una part del so: greus, mitjos o aguts.","Deja pasar una parte del sonido: graves, medios o agudos.","Lets part of the sound through: lows, mids or highs."],"chopexecuteDAT":["Executa Python quan canvia un canal: el cop d'un beat, per exemple.","Ejecuta Python cuando cambia un canal: el golpe de un beat, por ejemplo.","Runs Python when a channel changes: a beat hit, for instance."],"constantCHOP":["Números fixos o calculats amb una expressió.","Números fijos o calculados con una expresión.","Fixed numbers, or numbers computed by an expression."],"constantTOP":["Un color pla, o una imatge buida d'un píxel que no costa res.","Un color plano, o una imagen vacía que no cuesta nada.","A flat colour, or an empty image that costs nothing."],"crossTOP":["Fos entre dues imatges: el Dry/Wet.","Fundido entre dos imágenes: el Dry/Wet.","Crossfades two images: the Dry/Wet."],"executeDAT":["Executa Python al començament o al final de cada frame, o en carregar.","Ejecuta Python al principio o al final de cada frame, o al cargar.","Runs Python at the start or end of each frame, or on load."],"feedbackTOP":["La imatge del frame anterior: la memòria de l'efecte.","La imagen del frame anterior: la memoria del efecto.","The previous frame's image: the effect's memory."],"glslTOP":["Un shader: un petit programa que s'executa per a cada píxel a la GPU.","Un shader: un pequeño programa que se ejecuta para cada píxel en la GPU.","A shader: a small program run for every pixel on the GPU."],"inCHOP":["Entrada de números del mòdul.","Entrada de números del módulo.","The module's number input."],"inTOP":["Entrada d'imatge del mòdul.","Entrada de imagen del módulo.","The module's image input."],"infoDAT":["Informa d'un altre operador: aquí, els errors de compilació del shader.","Informa de otro operador: aquí, los errores de compilación del shader.","Reports on another operator: here, the shader's compile errors."],"lagCHOP":["Suavitza un senyal: atac i caiguda.","Suaviza una señal: ataque y caída.","Smooths a signal: attack and release."],"logicCHOP":["Converteix un valor en 0 o 1 segons un llindar.","Convierte un valor en 0 o 1 según un umbral.","Turns a value into 0 or 1 by a threshold."],"mathCHOP":["Opera amb canals: multiplica, suma, canvia de rang.","Opera con canales: multiplica, suma, cambia de rango.","Operates on channels: multiplies, adds, remaps."],"mergeCHOP":["Ajunta canals de diversos CHOP.","Junta canales de varios CHOP.","Joins channels from several CHOPs."],"nullCHOP":["No fa res: és el punt net d'on llegeixen els altres.","No hace nada: es el punto limpio de donde leen los demás.","Does nothing: it's the clean point others read from."],"nullTOP":["No fa res: el punt net d'on llegeixen els altres.","No hace nada: el punto limpio de donde leen los demás.","Does nothing: the clean point others read from."],"outTOP":["Sortida d'imatge del mòdul.","Salida de imagen del módulo.","The module's image output."],"parameterexecuteDAT":["Executa Python quan canvia un paràmetre del panell.","Ejecuta Python cuando cambia un parámetro del panel.","Runs Python when a panel parameter changes."],"renderselectTOP":["Agafa una altra de les imatges que va deixar un render o un shader.","Coge otra de las imágenes que dejó un render o un shader.","Takes another of the images left by a render or shader."],"selectCHOP":["Tria canals d'un altre CHOP.","Elige canales de otro CHOP.","Picks channels from another CHOP."],"speedCHOP":["Suma amb el temps: converteix velocitat en posició. Així es compten els beats.","Suma con el tiempo: convierte velocidad en posición. Así se cuentan los beats.","Adds up over time: turns speed into position. That's how beats are counted."],"switchCHOP":["Tria una de les entrades.","Elige una de las entradas.","Picks one of its inputs."],"switchTOP":["Tria una imatge. La que no es tria no es calcula.","Elige una imagen. La que no se elige no se calcula.","Picks an image. The one not picked isn't computed."],"tableDAT":["Una taula de files i columnes.","Una tabla de filas y columnas.","A table of rows and columns."],"textDAT":["Text: codi Python, un shader o una nota.","Texto: código Python, un shader o una nota.","Text: Python code, a shader or a note."],"texture3dTOP":["Una pila d'imatges: frames passats o un banc de fitxers.","Una pila de imágenes: frames pasados o un banco de archivos.","A stack of images: past frames or a bank of files."]}}</script>
+</main>
+<div class="wrap"><footer><span>l1vmet3s.av · <a href="https://github.com/l1vmet3s/touchdesigner">GitHub</a></span><span class="cc"><b>CC BY 4.0</b> <span data-l="ca" lang="ca"><a href="https://creativecommons.org/licenses/by/4.0/deed.ca">Creative Commons Reconeixement 4.0</a></span><span data-l="es" lang="es"><a href="https://creativecommons.org/licenses/by/4.0/deed.es">Creative Commons Reconocimiento 4.0</a></span><span data-l="en" lang="en"><a href="https://creativecommons.org/licenses/by/4.0/deed.en">Creative Commons Attribution 4.0</a></span></span></footer></div>
+<script src="docs.js"></script>
+</body>
+</html>

@@ -1,0 +1,724 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>mediaGEN · l1vmet3s.av</title>
+<meta name="description" content="A folder of GIFs, images or video that changes in tempo or with audio hits, with up to six different outputs.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Redaction+35:ital,wght@0,400;0,700;1,400&family=Datatype:wdth,wght@50..100,100..900&display=swap">
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+<div class="top"><div class="wrap"><a class="brand" href="index.html">l1vmet3s<span>.av</span></a><nav><a href="index.html" aria-current="page"><span data-l="ca" lang="ca">Mòduls</span><span data-l="es" lang="es">Módulos</span><span data-l="en" lang="en">Modules</span></a><a href="news.html"><span data-l="ca" lang="ca">Novetats</span><span data-l="es" lang="es">Novedades</span><span data-l="en" lang="en">News</span></a><a href="start.html"><span data-l="ca" lang="ca">Començar</span><span data-l="es" lang="es">Empezar</span><span data-l="en" lang="en">Start</span></a><a href="concepts.html"><span data-l="ca" lang="ca">Idees</span><span data-l="es" lang="es">Ideas</span><span data-l="en" lang="en">Ideas</span></a><a href="method.html"><span data-l="ca" lang="ca">Taller</span><span data-l="es" lang="es">Taller</span><span data-l="en" lang="en">Workshop</span></a></nav>
+<div class="langs" role="group" aria-label="Idioma"><button data-lang="ca">CA</button><button data-lang="es">ES</button><button data-lang="en">EN</button></div></div></div>
+<main>
+<div class="r-src"><header class="wrap mh"><div class="crumb"><a href="index.html"><span data-l="ca" lang="ca">Mòduls</span><span data-l="es" lang="es">Módulos</span><span data-l="en" lang="en">Modules</span></a><span>/</span><a href="index.html?fam=GEN#moduls">GEN</a></div>
+<h1>media<i>GEN</i></h1><p class="lead"><span data-l="ca" lang="ca">Una carpeta de GIF, imatges o vídeo que canvia a tempo o amb els cops de l&#x27;àudio, amb fins a sis sortides diferents.</span><span data-l="es" lang="es">Una carpeta de GIF, imágenes o vídeo que cambia a tempo o con los golpes del audio, con hasta seis salidas distintas.</span><span data-l="en" lang="en">A folder of GIFs, images or video that changes in tempo or with audio hits, with up to six different outputs.</span></p>
+<div class="facts"><span>v<b>1.3.1</b></span><span><b>68</b> <span data-l="ca" lang="ca">controls</span><span data-l="es" lang="es">controles</span><span data-l="en" lang="en">controls</span></span><span><b>91</b> <span data-l="ca" lang="ca">operadors</span><span data-l="es" lang="es">operadores</span><span data-l="en" lang="en">operators</span></span><span><b>649</b> <span data-l="ca" lang="ca">línies de codi</span><span data-l="es" lang="es">líneas de código</span><span data-l="en" lang="en">lines of code</span></span><span><b>57</b> KB</span></div><div class="getbar"><a class="btn primary" href="../tox/GEN/mediaGEN.tox" download><span data-l="ca" lang="ca">Baixa</span><span data-l="es" lang="es">Descargar</span><span data-l="en" lang="en">Download</span> mediaGEN.tox</a><a class="btn" href="news.html#city3D-1.1.1"><span data-l="ca" lang="ca">Què hi ha de nou</span><span data-l="es" lang="es">Qué hay de nuevo</span><span data-l="en" lang="en">What's new</span></a></div></header>
+<div class="wrap mbody"><aside class="rail"><ol><li><a href="#look"><span data-l="ca" lang="ca">Mirar</span><span data-l="es" lang="es">Mirar</span><span data-l="en" lang="en">Look</span></a></li><li><a href="#use"><span data-l="ca" lang="ca">Usar</span><span data-l="es" lang="es">Usar</span><span data-l="en" lang="en">Use</span></a></li><li><a href="#pars"><span data-l="ca" lang="ca">Paràmetres</span><span data-l="es" lang="es">Parámetros</span><span data-l="en" lang="en">Parameters</span></a></li><li><a href="#understand"><span data-l="ca" lang="ca">Entendre</span><span data-l="es" lang="es">Entender</span><span data-l="en" lang="en">Understand</span></a></li><li><a href="#inside"><span data-l="ca" lang="ca">Per dins</span><span data-l="es" lang="es">Por dentro</span><span data-l="en" lang="en">Inside</span></a></li><li><a href="#workshop"><span data-l="ca" lang="ca">Taller</span><span data-l="es" lang="es">Taller</span><span data-l="en" lang="en">Workshop</span></a></li></ol></aside><div>
+<section id="look" aria-label="Look">
+<div class="mimg"><img src="img/mediaGEN.webp" width="1120" height="630" alt="mediaGEN"></div>
+<div class="ports"><ul><li><b>in1</b><span class="fm">CHOP</span></li></ul><div class="bx">mediaGEN</div><ul class="o"><li><b>out1</b><span class="fm">TOP</span><em>Media</em></li><li><b>out2</b><span class="fm">TOP</span><em>Media 2</em></li><li><b>out3</b><span class="fm">TOP</span><em>Media 3</em></li><li><b>out4</b><span class="fm">TOP</span><em>Media 4</em></li><li><b>out5</b><span class="fm">TOP</span><em>Media 5</em></li><li><b>out6</b><span class="fm">TOP</span><em>Media 6</em></li></ul></div></section>
+<section id="use"><div class="sec-head"><h2><span data-l="ca" lang="ca">Usar</span><span data-l="es" lang="es">Usar</span><span data-l="en" lang="en">Use</span></h2></div><div class="stackv">
+<div class="try"><b><span data-l="ca" lang="ca">Prova això</span><span data-l="es" lang="es">Prueba esto</span><span data-l="en" lang="en">Try this</span></b><p><span data-l="ca" lang="ca">Puja <code>Outputs</code> a 3 i prova <code>Change Mode</code>: Together, Stagger i One at a Time reparteixen el canvi en el temps.</span><span data-l="es" lang="es">Sube <code>Outputs</code> a 3 y prueba <code>Change Mode</code>: Together, Stagger y One at a Time reparten el cambio en el tiempo.</span><span data-l="en" lang="en">Raise <code>Outputs</code> to 3 and try <code>Change Mode</code>: Together, Stagger and One at a Time spread the change over time.</span></p></div>
+<p class="esn"><span data-l="ca" lang="ca">Aquesta part és en castellà.</span><span data-l="es" lang="es"></span><span data-l="en" lang="en">This part is in Spanish.</span></p>
+<div class="md" lang="es"><ol><li>Convertir la carpeta con <b><code>tools/hap_app.bat</code></b> (interfaz en el navegador: carpetas, formato, <b>resolución máxima</b>, lista con la resolución de salida, progreso y cancelar) o arrastrándola sobre <code>tools/convert_to_hap.bat</code> (<code>-MaxSize</code> en la línea de comandos) → <code>&lt;carpeta&gt;/HAP</code>. Para directo conviene limitar a la resolución del lienzo (p. ej. 1920).</li><li>Arrastrar <code>tox/GEN/mediaGEN.tox</code>; <b>Folder</b> = la carpeta <code>HAP</code>.</li><li><b>Trigger</b>: Beat + Every (o Input con un pulso en <code>in1</code>, o Manual con Next). Fade opcional. <b>Con audio</b> (1.2): audio o el nivel de audioCTRL a <code>in1</code>, Audio Enable, Trigger = Audio Hit (o Beat + Audio Hit) y Every N Hits; Hit Level hasta que Hits cuente los golpes. <b>Pause in Breaks</b> para que deje de cambiar en los breaks sin bombo.</li><li><b>Transform</b>: Fit, Scale, Rotate, Position; Extend Repeat / Mirror para mosaicos.</li><li><b>Motion</b>: Spin / Scroll / Zoom Pulse a tempo; Random on Change para variar cada entrada.</li><li><b>Varias salidas</b>: Outputs = N y <code>out1</code>…<code>outN</code> a donde haga falta (p. ej. las entradas de liquidgridGEN). Change Mode One at a Time para que cambien de una en una; Stagger para repartir los cambios dentro de Every. Transform y Motion valen para todas; cada una lleva su propio azar.</li><li>Migrar desde GIFPlayer: el pulso que entraba en <code>in1</code> sirve con Trigger = Input; con un Beat de entrada, mejor Trigger = Beat (reloj interno) y quitar el cable.</li><li><b>Migrar a 1.1.0</b>: sustituir el <code>.tox</code>; con Outputs 1 todo igual (mismos parámetros y <code>out1</code>).</li><li><b>Migrar a 1.2.0</b>: sustituir el <code>.tox</code>; con Audio apagado todo igual (el pulso por <code>in1</code> sigue con Input).</li></ol></div>
+<h3><span data-l="ca" lang="ca">Va bé amb</span><span data-l="es" lang="es">Va bien con</span><span data-l="en" lang="en">Goes well with</span></h3><div class="mate"><a class="r-ctrl" href="audioCTRL.html">audioCTRL</a><a class="r-src" href="clipjumpGEN.html">clipjumpGEN</a><a class="r-src" href="liquidgridGEN.html">liquidgridGEN</a><a class="r-ctrl" href="setupCTRL.html">setupCTRL</a><a class="r-fx" href="switcherMIX.html">switcherMIX</a><a class="r-out" href="recXPORT.html">recXPORT</a></div>
+</div></section>
+<section id="pars"><div class="sec-head"><h2><span data-l="ca" lang="ca">Paràmetres</span><span data-l="es" lang="es">Parámetros</span><span data-l="en" lang="en">Parameters</span></h2></div><p class="hint" style="margin-bottom:16px"><span data-l="ca" lang="ca">El panell real del mòdul amb els seus valors per defecte. Prem una fila per saber què fa; les notes són en castellà.</span><span data-l="es" lang="es">El panel real del módulo con sus valores por defecto. Pulsa una fila para saber qué hace.</span><span data-l="en" lang="en">The module's real panel with its default values. Press a row to see what it does; notes are in Spanish.</span></p><div class="pp" id="panel"></div></section>
+<section id="understand"><div class="sec-head"><h2><span data-l="ca" lang="ca">Entendre</span><span data-l="es" lang="es">Entender</span><span data-l="en" lang="en">Understand</span></h2></div><div class="stackv"><p class="big"><span data-l="ca" lang="ca">Sempre hi ha un segon reproductor amb el fitxer següent ja obert i quiet. En el beat només es canvia quin dels dos es veu: obrir un fitxer en aquell moment faria una estrebada.</span><span data-l="es" lang="es">Siempre hay un segundo reproductor con el archivo siguiente ya abierto y quieto. En el beat solo se cambia cuál de los dos se ve: abrir un archivo en ese momento daría un tirón.</span><span data-l="en" lang="en">There is always a second player with the next file already open and waiting. On the beat only the visible one changes: opening a file right then would cause a stutter.</span></p>
+<p class="esn"><span data-l="ca" lang="ca">Aquesta part és en castellà.</span><span data-l="es" lang="es"></span><span data-l="en" lang="en">This part is in Spanish.</span></p><div class="cards" lang="es"><div class="card"><h3>Con más detalle</h3><p>Precarga A/B por salida (el siguiente archivo ya abierto y quieto) para cambiar en el beat sin tirón; reloj por CHOPs. Todas las salidas en un solo shader con un buffer por salida: 3 salidas cuestan ~0,27 ms de CPU, menos que tres módulos. Random sin repetir o secuencial, también entre salidas.</p></div><div class="card"><h3>La idea</h3><p>Lanzar material al ritmo de la sesión sin preparar nada, y rellenar las celdas de liquidgridGEN con un solo módulo. En directo, la carpeta en HAP.</p></div></div>
+<h3><span data-l="ca" lang="ca">Les idees que hi ha a sota</span><span data-l="es" lang="es">Las ideas que hay debajo</span><span data-l="en" lang="en">The ideas underneath</span></h3><div class="mate"><a href="concepts.html#rellotge"><span data-l="ca" lang="ca">Un sol rellotge</span><span data-l="es" lang="es">Un solo reloj</span><span data-l="en" lang="en">One clock</span></a><a href="concepts.html#modular"><span data-l="ca" lang="ca">El so mou un control</span><span data-l="es" lang="es">El sonido mueve un control</span><span data-l="en" lang="en">Sound moves a control</span></a><a href="concepts.html#cost"><span data-l="ca" lang="ca">El que no es veu no gasta</span><span data-l="es" lang="es">Lo que no se ve no gasta</span><span data-l="en" lang="en">What isn't seen costs nothing</span></a><a href="concepts.html#textures"><span data-l="ca" lang="ca">Imatges com a dades</span><span data-l="es" lang="es">Imágenes como datos</span><span data-l="en" lang="en">Images as data</span></a></div>
+</div></section>
+<section id="inside"><div class="sec-head"><h2><span data-l="ca" lang="ca">Per dins</span><span data-l="es" lang="es">Por dentro</span><span data-l="en" lang="en">Inside</span></h2></div><div class="netbar" id="netbar"></div><div class="inside"><div class="net" id="net"></div><aside class="info" id="netinfo" aria-live="polite"></aside></div>
+<div style="margin-top:24px"><p class="esn"><span data-l="ca" lang="ca">Aquesta part és en castellà.</span><span data-l="es" lang="es"></span><span data-l="en" lang="en">This part is in Spanish.</span></p>
+<details class="fold "><summary>El recorrido de la señal <small>esquema en texto</small></summary><div class="in md"><pre class="code">folder (Folder DAT, activo solo con Folder) → util.files() (imagen / vídeo, ordenados)
+
+beat_rate → beat_speed (Speed) → null_beats → limit_every (floor a Every) → slope_every → null_step (Cook Always)
+null_step → exec_beat (CHOP Execute, offToOn) ─┐
+in1 (In CHOP) → exec_in (offToOn) ─────────────┴→ util.advance()      (Python solo en los cambios)
+  (1.2: exec_beat → util.on_beat() = advance salvo en un break; exec_in solo con Audio off)
+in1 → audio_select → audio_mono → audio_lowpass / audio_band → audio_rms → audio_gain → null_audio   (1.2, Audio)
+  audio_level (util.gated) → audio_lag → null_level → Level (in)
+  audio_level → hit_sub (− Hit Level) → hit_logic → null_hit (Cook Always) → exec_hit → util.on_hit()
+beat_tick (int de beats, solo con Pause in Breaks) → null_tick → exec_tick → util.show_break()
+
+vía k (1..6): movie_a{k} / movie_b{k} (vía 1: movie_a / movie_b), uno visible y el otro con el siguiente
+  ya abierto (Speed 0) → in_sw_a{k} / in_sw_b{k} (Switch: lane_blank si la vía no está activa o no hay archivo)
+in_sw ×12 + rand_tex ─→ glsl_media (un pase, un color buffer por vía: encaje + transform + extend + fade A↔B)
+  buffer 0 → null_out → out1 Media
+  buffer k−1 → out_sel{k} (Render Select) → out_sw{k} (Switch: out_blank si k &gt; Outputs) → out{k} Media k
+mix_target (mix, mix2…mix6: 0 = A, 1 = B) → mix_rate (±1/Fade) → mix_ramp (Speed, clamp 0..1) → null_mix (Cook Always)
+rand_state (Table: rot / posx / posy / scale / flip × a, b, a2, b2…) → rand_chop (DAT to CHOP) → rand_tex (12 × 5)
+null_beats → uAnim
+
+util · param_exec (Next, Rescan, Folder, Order, Outputs, Unique) · exec_start (onStart / onCreate → init)
+build1, build2, build3, build5 (1.2), build4 (export)</pre></div></details>
+<details class="fold "><summary>Operador a operador <small>configuración clave</small></summary><div class="in md"><div class="table-wrap"><table><thead><tr><th>Operador</th><th>Configuración clave</th></tr></thead><tbody><tr><td><code>folder</code></td><td>Root = Folder, Active = <code>bool(Folder)</code>, Files, sin subcarpetas; su callbacks DAT acoplado se destruye</td></tr><tr><td><code>limit_every</code> → <code>slope_every</code> → <code>null_step</code></td><td>Limit <code>quantvalue = floor</code>, <code>vstep = float(Every)</code>; Slope ≠ 0 solo el frame del salto; <b>Null Cook Type = Always</b> (el CHOP Execute no tira de su CHOP)</td></tr><tr><td><code>exec_beat</code> / <code>exec_in</code></td><td>CHOP Execute offToOn; <code>active</code> = <code>util.trigger_on(parent(), &#x27;beat&#x27; / &#x27;input&#x27;)</code>; 1.2: <code>exec_beat</code> → <code>util.on_beat</code></td></tr><tr><td><code>in1</code> … <code>null_hit</code> → <code>exec_hit</code></td><td>1.2: bloque de audio común (como clipjumpGEN / analogFX) sobre <code>in1</code>; <code>exec_hit</code> offToOn → <code>util.on_hit</code></td></tr><tr><td><code>beat_tick</code> → <code>null_tick</code> → <code>exec_tick</code></td><td>1.2: <code>int(beats)</code> solo con Pause in Breaks y Audio (si no, 0: no dispara); valueChange → <code>util.show_break</code></td></tr><tr><td><code>movie_a{k}</code> / <code>movie_b{k}</code></td><td><b>Play siempre On</b>; <code>speed</code> = Playspeed si se ve (según su canal de <code>null_mix</code>), si no 0</td></tr><tr><td><code>in_sw_a{k}</code> / <code>in_sw_b{k}</code></td><td>Switch: <code>1 if (Outputs &gt;= k and op(&#x27;movie…&#x27;).par.file.eval()) else 0</code>; el GLSL hace cocinar todas sus entradas: sin el Switch, una película sin archivo avisaría &quot;File not found&quot;</td></tr><tr><td><code>mix_rate</code> → <code>mix_ramp</code></td><td>Un canal por vía; ±1 / <code>util.fade()</code> por segundo; Speed CHOP Limit clamp 0..1; reset a 0 en <code>init</code></td></tr><tr><td><code>glsl_media</code></td><td>GLSL Multi: entradas 0–11 = <code>in_sw</code> (A, B de cada vía, en orden), 12 = <code>rand_tex</code>; <code>numcolorbufs = Outputs</code>; resolución <code>util.size()</code>, rgba8; uniforms <code>uA</code> (scale, rot, pos), <code>uB</code> (fit, extend, flip), <code>uBg</code>, <code>uAnim</code>, <code>uMix0</code> / <code>uMix1</code> (mezcla de cada vía; <code>uMix1.z</code> = Outputs); menús por <code>.eval()</code> + índice</td></tr><tr><td><code>rand_chop</code> → <code>rand_tex</code></td><td>DAT to CHOP <code>chanperrow</code> (canales rot, posx, posy, scale, flip; una muestra por fuente) → CHOP to TOP <code>r</code>, 32f: 12 × 5, solo cocina cuando cambia la tabla</td></tr><tr><td><code>out_sel{k}</code> → <code>out_sw{k}</code></td><td>Render Select <code>bufferindex = k − 1</code>; Switch a <code>out_blank</code> si k &gt; Outputs (un Render Select de un buffer que no existe avisaría)</td></tr><tr><td><code>uAnim</code></td><td>Spin <code>((Spin·beats) % 360)·rad</code>, Scroll <code>(Scroll·beats) % 2</code>, Pulse <code>Pulse·(1 − (beats·rate) % 1)²</code></td></tr><tr><td><code>rand_state</code></td><td>Table: filas rot / posx / posy / scale / flip, columnas a, b (vía 1), a2, b2… (la escribe <code>util.randomize</code> en cada cambio)</td></tr><tr><td>COMP</td><td><code>Files</code> por expresión <code>me.op(&#x27;util&#x27;).module.count(me)</code>; <code>showCustomOnly</code>; <code>opviewer = ./out1</code></td></tr></tbody></table></div>
+<p>Estado por vía en <code>comp.storage[&#x27;md&#x27;]</code> (vía 1) / <code>md{k}</code>: <code>show</code> (&#x27;a&#x27;/&#x27;b&#x27;), <code>cur</code>, <code>nxt</code>, <code>token</code> (última precarga programada), <code>pending</code> (precarga aún por hacer). <code>md_wait{k}</code> mientras espera a que abra el siguiente; <code>md_turn</code> = turno de One at a Time.</p></div></details>
+</div>
+</section>
+<section id="workshop"><div class="sec-head"><h2><span data-l="ca" lang="ca">Taller</span><span data-l="es" lang="es">Taller</span><span data-l="en" lang="en">Workshop</span></h2></div><div class="stackv">
+<h3><span data-l="ca" lang="ca">El codi</span><span data-l="es" lang="es">El código</span><span data-l="en" lang="en">The code</span></h3><div><details class="fold src" id="src-util"><summary><code>util</code> <small>python · 427 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python"># util: carpeta, orden, A/B con precarga POR VÍA (1..6), reloj de beats, resolución.
+# Vía k: movie_a / movie_b (k = 1) o movie_a{k} / movie_b{k}; estado en storage md / md{k}: show (&#x27;a&#x27; / &#x27;b&#x27;),
+# cur (visible), nxt (precargado), token, pending; fundido = canal k−1 de mix_target; azar = columnas
+# a / b (k = 1) o a{k} / b{k} de rand_state.
+import os
+import random
+
+EXT = {&#x27;jpg&#x27;, &#x27;jpeg&#x27;, &#x27;png&#x27;, &#x27;gif&#x27;, &#x27;tif&#x27;, &#x27;tiff&#x27;, &#x27;bmp&#x27;, &#x27;tga&#x27;, &#x27;exr&#x27;, &#x27;webp&#x27;, &#x27;dds&#x27;,
+	   &#x27;mov&#x27;, &#x27;mp4&#x27;, &#x27;m4v&#x27;, &#x27;avi&#x27;, &#x27;mkv&#x27;, &#x27;webm&#x27;, &#x27;mpg&#x27;, &#x27;mpeg&#x27;, &#x27;wmv&#x27;}
+RETRIES = 120                                   # frames que se espera a que abra el precargado
+MAXL = 6
+
+
+def sfx(k):
+	return &#x27;&#x27; if k == 1 else str(k)
+
+
+def nlanes(comp):
+	p = getattr(comp.par, &#x27;Outputs&#x27;, None)
+	return max(1, min(MAXL, int(p.eval()))) if p is not None else 1
+
+
+def files(comp):
+	# Rutas de imagen/vídeo de la carpeta, ordenadas. Vacío si no hay Folder (el Folder DAT con
+	# la ruta vacía listaría la carpeta del proyecto).
+	if not comp.par.Folder.eval():
+		return []
+	t = comp.op(&#x27;folder&#x27;)
+	if t is None or t.numRows &lt; 2 or t[0, &#x27;path&#x27;] is None:
+		return []
+	out = []
+	for r in range(1, t.numRows):
+		p = t[r, &#x27;path&#x27;].val
+		if os.path.splitext(p)[1].lstrip(&#x27;.&#x27;).lower() in EXT:
+			out.append(p)
+	return sorted(out)
+
+
+def count(comp):
+	return len(files(comp))
+
+
+def state(comp, k=1):
+	return comp.fetch(&#x27;md&#x27; + sfx(k), {&#x27;show&#x27;: &#x27;a&#x27;, &#x27;cur&#x27;: &#x27;&#x27;, &#x27;nxt&#x27;: &#x27;&#x27;}, search=False)
+
+
+def movie(comp, which, k=1):
+	return comp.op(&#x27;movie_&#x27; + which + sfx(k))
+
+
+def unique(comp):
+	p = getattr(comp.par, &#x27;Unique&#x27;, None)
+	return bool(p.eval()) if p is not None else True
+
+
+def in_use(comp, k):
+	&quot;&quot;&quot;Archivos visibles o precargados en las OTRAS vías activas (Different Files per Output).&quot;&quot;&quot;
+	if not unique(comp):
+		return set()
+	s = set()
+	for j in range(1, nlanes(comp) + 1):
+		if j != k:
+			st = state(comp, j)
+			s.update(x for x in (st.get(&#x27;cur&#x27;), st.get(&#x27;nxt&#x27;)) if x)
+	return s
+
+
+def pick(comp, fs, after, avoid=()):
+	# Siguiente archivo: Sequential = el que sigue a `after` (saltando los que usan otras vías);
+	# Random = al azar, nunca `after` ni uno en uso. Con pocos archivos se permite repetir.
+	if not fs:
+		return &#x27;&#x27;
+	free = [f for f in fs if f not in avoid] or fs
+	if comp.par.Order.eval() == &#x27;sequential&#x27;:
+		i = fs.index(after) + 1 if after in fs else 0
+		for j in range(len(fs)):
+			f = fs[(i + j) % len(fs)]
+			if f in free:
+				return f
+		return fs[i % len(fs)]
+	pool = [f for f in free if f != after] or free
+	return random.choice(pool)
+
+
+def load(comp, which, path, k=1):
+	m = movie(comp, which, k)
+	if m.par.file.eval() != path:
+		m.par.file = path
+	if path:                                    # sin archivo no se fuerza el cook (aviso &quot;File not found&quot;)
+		warm(comp, which, 0, k)
+
+
+def warm(comp, which, n, k=1):
+	# El Movie File In oculto (Speed 0) no lo pide nadie: se le fuerza un cook por frame hasta que
+	# termina de abrir (o hasta RETRIES frames).
+	m = movie(comp, which, k)
+	m.cook(force=True)
+	if getattr(m, &#x27;isFileOpening&#x27;, False) and n &lt; RETRIES:
+		run(&#x27;args[0].op(&quot;util&quot;).module.warm(args[0], args[1], args[2], args[3])&#x27;, comp, which, n + 1, k, delayFrames=1)
+
+
+def randomize(comp, which, k=1):
+	# Random on Change (build2): valores al azar de la fuente `which` de la vía k (su columna de
+	# rand_state, que leen los uniforms). Sin build2 no hace nada.
+	t = comp.op(&#x27;rand_state&#x27;)
+	p = comp.par
+	col = which + sfx(k)
+	if t is None or getattr(p, &#x27;Randrotate&#x27;, None) is None or t[0, col] is None:
+		return
+	def r(amp):
+		return random.uniform(-amp, amp)
+	pos = p.Randpos.eval()
+	vals = {&#x27;rot&#x27;: r(p.Randrotate.eval()), &#x27;posx&#x27;: r(pos), &#x27;posy&#x27;: r(pos), &#x27;scale&#x27;: r(p.Randscale.eval()),
+			&#x27;flip&#x27;: float(bool(p.Randflip.eval()) and random.random() &lt; 0.5)}
+	for key, v in vals.items():
+		t[key, col] = round(v, 5)
+
+
+def set_mix(comp, show, k=1):
+	comp.op(&#x27;mix_target&#x27;).par[&#x27;const%dvalue&#x27; % (k - 1)] = 1.0 if show == &#x27;b&#x27; else 0.0
+
+
+def clear_lane(comp, k):
+	for w in (&#x27;a&#x27;, &#x27;b&#x27;):
+		m = movie(comp, w, k)
+		if m is not None and m.par.file.eval():
+			m.par.file = &#x27;&#x27;
+	set_mix(comp, &#x27;a&#x27;, k)
+	comp.store(&#x27;md&#x27; + sfx(k), {&#x27;show&#x27;: &#x27;a&#x27;, &#x27;cur&#x27;: &#x27;&#x27;, &#x27;nxt&#x27;: &#x27;&#x27;, &#x27;token&#x27;: 0, &#x27;pending&#x27;: False})
+
+
+def init_lane(comp, k, fs, used):
+	&quot;&quot;&quot;(Re)arranque de la vía k: un archivo visible en A y el siguiente precargado en B. `used` = los de
+	las vías anteriores (se amplía).&quot;&quot;&quot;
+	avoid = set(used) if unique(comp) else set()
+	after = used[-2] if (len(used) &gt;= 2 and comp.par.Order.eval() == &#x27;sequential&#x27;) else &#x27;&#x27;
+	cur = pick(comp, fs, after, avoid)
+	used.append(cur)
+	nxt = pick(comp, fs, cur, (set(used) if unique(comp) else set()) | {cur})
+	used.append(nxt)
+	load(comp, &#x27;a&#x27;, cur, k)
+	load(comp, &#x27;b&#x27;, nxt, k)
+	randomize(comp, &#x27;a&#x27;, k)
+	randomize(comp, &#x27;b&#x27;, k)
+	set_mix(comp, &#x27;a&#x27;, k)
+	comp.store(&#x27;md&#x27; + sfx(k), {&#x27;show&#x27;: &#x27;a&#x27;, &#x27;cur&#x27;: cur, &#x27;nxt&#x27;: nxt, &#x27;token&#x27;: 0, &#x27;pending&#x27;: False})
+	if &#x27;md_wait&#x27; + sfx(k) in comp.storage:
+		comp.unstore(&#x27;md_wait&#x27; + sfx(k))
+
+
+def init(comp):
+	fs = files(comp)
+	used = []
+	n = nlanes(comp)
+	for k in range(1, MAXL + 1):
+		if movie(comp, &#x27;a&#x27;, k) is None:
+			continue
+		if k &lt;= n:
+			init_lane(comp, k, fs, used)
+		else:
+			clear_lane(comp, k)
+	ramp = comp.op(&#x27;mix_ramp&#x27;)                  # arranque sin fade: todas en A al 100 % ya
+	ramp.par.resetvalue = 0
+	ramp.par.resetpulse.pulse()
+	comp.store(&#x27;md_turn&#x27;, 0)
+	show_current(comp)
+	comp.par.Warning = warning(comp, fs)
+
+
+def show_current(comp):
+	comp.par.Current = &#x27; | &#x27;.join(os.path.basename(state(comp, k).get(&#x27;cur&#x27;, &#x27;&#x27;)) for k in range(1, nlanes(comp) + 1))
+
+
+def ready(m):
+	if getattr(m, &#x27;isFileOpening&#x27;, False):
+		return False
+	return bool(getattr(m, &#x27;isOpen&#x27;, True))
+
+
+def interval(comp):
+	&quot;&quot;&quot;Segundos entre cambios a tempo (Every / beats por segundo).&quot;&quot;&quot;
+	r = rate(comp)
+	return float(comp.par.Every.eval()) / r if r &gt; 0 else 1.0
+
+
+def advance(comp, span=None):
+	&quot;&quot;&quot;Un cambio (beat, in1, golpe o Next): según Change Mode, todas las vías, repartidas en el intervalo (o en
+	`span` s, con golpes) o una por turno.&quot;&quot;&quot;
+	n = nlanes(comp)
+	mode = comp.par.Changemode.eval() if getattr(comp.par, &#x27;Changemode&#x27;, None) is not None else &#x27;together&#x27;
+	if n == 1 or mode == &#x27;together&#x27;:
+		for k in range(1, n + 1):
+			advance_lane(comp, k)
+	elif mode == &#x27;onebyone&#x27;:
+		t = comp.fetch(&#x27;md_turn&#x27;, 0, search=False)
+		comp.store(&#x27;md_turn&#x27;, t + 1)
+		advance_lane(comp, t % n + 1)
+	else:                                       # stagger: la vía k, (k − 1) / N del intervalo después
+		step = (interval(comp) if span is None else span) / n
+		for k in range(1, n + 1):
+			fr = int(round((k - 1) * step * float(project.cookRate)))
+			if fr &lt;= 0:
+				advance_lane(comp, k)
+			else:
+				run(&#x27;args[0].op(&quot;util&quot;).module.advance_lane(args[0], args[1])&#x27;, comp, k, delayFrames=fr)
+
+
+def advance_lane(comp, k, retry=0):
+	# Cambio de una vía: el precargado pasa a verse; el que se veía carga el siguiente cuando acaba el fade.
+	if k &gt; nlanes(comp):
+		return
+	st = dict(state(comp, k))
+	other = &#x27;b&#x27; if st[&#x27;show&#x27;] == &#x27;a&#x27; else &#x27;a&#x27;
+	m = movie(comp, other, k)
+	if not m.par.file.eval():
+		used = []
+		for j in range(1, nlanes(comp) + 1):
+			if j != k:
+				sj = state(comp, j)
+				used += [x for x in (sj.get(&#x27;cur&#x27;), sj.get(&#x27;nxt&#x27;)) if x]
+		init_lane(comp, k, files(comp), used)
+		show_current(comp)
+		return
+	if not ready(m):
+		if retry &lt; RETRIES:                      # aún abriendo: se reintenta un frame después
+			comp.store(&#x27;md_wait&#x27; + sfx(k), True)
+			run(&#x27;args[0].op(&quot;util&quot;).module.advance_lane(args[0], args[1], %d)&#x27; % (retry + 1), comp, k, delayFrames=1)
+		return
+	if &#x27;md_wait&#x27; + sfx(k) in comp.storage:
+		comp.unstore(&#x27;md_wait&#x27; + sfx(k))
+	if st.get(&#x27;pending&#x27;):
+		# Llega otro cambio antes de que se hiciera la precarga (fade largo / trigger rápido): el
+		# oculto aún tiene el archivo anterior y se repetiría. Se precarga ya y se reintenta.
+		preload(comp, k, st.get(&#x27;token&#x27;, 0))
+		run(&#x27;args[0].op(&quot;util&quot;).module.advance_lane(args[0], args[1], 1)&#x27;, comp, k, delayFrames=1)
+		return
+	try:
+		m.par.cuepulse.pulse()                  # el GIF / vídeo empieza desde el principio
+	except Exception:
+		pass
+	randomize(comp, other, k)                   # el que entra trae su giro / posición / escala al azar
+	set_mix(comp, other, k)
+	st[&#x27;show&#x27;], st[&#x27;cur&#x27;] = other, m.par.file.eval()
+	st[&#x27;token&#x27;] = st.get(&#x27;token&#x27;, 0) + 1
+	st[&#x27;pending&#x27;] = True
+	comp.store(&#x27;md&#x27; + sfx(k), st)
+	show_current(comp)
+	# precargas de vías distintas en frames distintos: varios archivos abriéndose en el mismo frame
+	# sumarían su coste (con H.264, 83-117 ms cada uno)
+	frames = int(fade(comp) * float(project.cookRate)) + 2 + (k - 1)
+	run(&#x27;args[0].op(&quot;util&quot;).module.preload(args[0], args[1], args[2])&#x27;, comp, k, st[&#x27;token&#x27;], delayFrames=frames)
+
+
+def preload(comp, k, token):
+	# Carga el siguiente en el Movie File In que está oculto AHORA en la vía k. Solo cuenta la última
+	# precarga programada (token): si entretanto hubo otro cambio, esa ya se hizo.
+	st = dict(state(comp, k))
+	if not st.get(&#x27;pending&#x27;) or st.get(&#x27;token&#x27;) != token:
+		return
+	hidden = &#x27;a&#x27; if st[&#x27;show&#x27;] == &#x27;b&#x27; else &#x27;b&#x27;
+	st[&#x27;nxt&#x27;] = pick(comp, files(comp), st[&#x27;cur&#x27;], in_use(comp, k) | {st[&#x27;cur&#x27;]})
+	st[&#x27;pending&#x27;] = False
+	comp.store(&#x27;md&#x27; + sfx(k), st)
+	load(comp, hidden, st[&#x27;nxt&#x27;], k)
+
+
+def fade(comp):
+	# Fade efectivo: con el trigger de Beat, como mucho el 80 % del intervalo entre cambios, para que
+	# la precarga del siguiente llegue antes del próximo cambio.
+	f = max(comp.par.Fade.eval(), 0.0)
+	if trigger_on(comp, &#x27;beat&#x27;):
+		r = rate(comp)
+		if r &gt; 0:
+			f = min(f, 0.8 * float(comp.par.Every.eval()) / r)
+	return f
+
+
+HEAVY_MB = 2.0                                  # GIF o imagen por encima de esto: aviso
+
+
+def warning(comp, fs):
+	# Aviso del panel: GIF e imágenes se decodifican en el hilo principal al abrirse (tirones de
+	# 30-140 ms medidos con GIF de 10-20 MB); en HAP abren en segundo plano.
+	heavy = 0
+	for f in fs:
+		ext = os.path.splitext(f)[1].lstrip(&#x27;.&#x27;).lower()
+		if ext in (&#x27;mov&#x27;, &#x27;mp4&#x27;, &#x27;m4v&#x27;, &#x27;avi&#x27;, &#x27;mkv&#x27;, &#x27;webm&#x27;, &#x27;mpg&#x27;, &#x27;mpeg&#x27;, &#x27;wmv&#x27;):
+			continue
+		try:
+			if ext == &#x27;gif&#x27; or os.path.getsize(f) &gt; HEAVY_MB * 1e6:
+				heavy += 1
+		except OSError:
+			pass
+	if not heavy:
+		return &#x27;&#x27;
+	return &#x27;%d GIF / heavy images: may stutter on load. Convert with tools/convert_to_hap&#x27; % heavy
+
+
+def trigger_on(comp, source):
+	&quot;&quot;&quot;¿Dispara `source` (&#x27;beat&#x27; / &#x27;input&#x27; / &#x27;hit&#x27;)? Con audio en in1 (Audio ON, Source Input) sus golpes hacen de
+	Input (Input = Audio Hit, Beat + Input = Beat + Audio Hit); con Source audioCTRL, in1 sigue dando pulsos. Sin
+	nada que leer, los modos de golpe van por beats (nunca parado).&quot;&quot;&quot;
+	t = comp.par.Trigger.eval()
+	a = audio_on(comp)
+	ia = in1_audio(comp)
+	if source == &#x27;beat&#x27;:
+		return t in (&#x27;beat&#x27;, &#x27;both&#x27;, &#x27;beathit&#x27;) or (t == &#x27;hit&#x27; and not a)
+	if source == &#x27;input&#x27;:
+		return t in (&#x27;input&#x27;, &#x27;both&#x27;) and not ia
+	if source == &#x27;hit&#x27;:
+		return a and (t in (&#x27;hit&#x27;, &#x27;beathit&#x27;) or (ia and t in (&#x27;input&#x27;, &#x27;both&#x27;)))
+	return False
+
+
+def rate(comp):
+	# Beats por segundo; lo integra beat_speed (los beats no saltan si cambia el tempo).
+	p = comp.par
+	mode = p.Sync.eval()
+	if mode == &#x27;manual&#x27;:
+		return max(p.Bpm.eval(), 1.0) / 60.0
+	if mode == &#x27;free&#x27;:
+		return 1.0
+	t = op(&#x27;/local/time&#x27;)
+	try:
+		return float(t.par.tempo.eval()) / 60.0 if t is not None else float(comp.time.tempo) / 60.0
+	except Exception:
+		return 2.0
+
+
+def project_size():
+	win = op(&#x27;/perform&#x27;)
+	c = win.par.winop.eval() if win is not None else None
+	if c is not None and hasattr(c.par, &#x27;w&#x27;):
+		return int(c.par.w.eval()), int(c.par.h.eval())
+	return 1280, 720
+
+
+def size(comp):
+	if comp.par.Outres.eval() == &#x27;custom&#x27;:
+		return int(comp.par.Outsize1.eval()), int(comp.par.Outsize2.eval())
+	return project_size()
+
+# ---- 1.2: audio (build5) ----
+def am(comp):
+	d = comp.op(&#x27;audiomod&#x27;)
+	return d.module if d is not None else None
+
+
+def audio_on(comp):
+	&quot;&quot;&quot;Audio ON con algo que leer (in1 o el audioCTRL): hay golpes.&quot;&quot;&quot;
+	a = am(comp)
+	if a is not None:
+		return a.hits_live(comp)
+	p = getattr(comp.par, &#x27;Audio&#x27;, None)
+	return bool(p.eval()) if p is not None else False
+
+
+def in1_audio(comp):
+	&quot;&quot;&quot;¿in1 se lee como audio? (Audio ON y Source Input): entonces no da pulsos de Input.&quot;&quot;&quot;
+	p = comp.par
+	return bool(pv(comp, &#x27;Audio&#x27;, False)) and pv(comp, &#x27;Audiosource&#x27;, &#x27;input&#x27;) == &#x27;input&#x27;
+
+
+def pv(comp, name, default):
+	p = getattr(comp.par, name, None)
+	return p.eval() if p is not None else default
+
+
+def last_hit_t(comp, key):
+	&quot;&quot;&quot;Hora del último golpe. absTime vuelve a 0 al abrir el proyecto y el storage viaja en el .toe:
+	un golpe &quot;en el futuro&quot; es de otra sesión y cuenta como ninguno (si no, se descartaban todos).&quot;&quot;&quot;
+	t = comp.fetch(key, -1e9, search=False)
+	return t if t &lt;= absTime.seconds else -1e9
+
+
+def in_break(comp):
+	&quot;&quot;&quot;Pause in Breaks: Audio on, la opción encendida y Break After segundos sin golpes (o ninguno aún).&quot;&quot;&quot;
+	if not audio_on(comp) or not pv(comp, &#x27;Breakpause&#x27;, False):
+		return False
+	return absTime.seconds - last_hit_t(comp, &#x27;md_hit_t&#x27;) &gt; pv(comp, &#x27;Breaktime&#x27;, 2.0)
+
+
+def show_break(comp, b=None):
+	p = getattr(comp.par, &#x27;Inbreak&#x27;, None)
+	if p is not None:
+		b = in_break(comp) if b is None else b
+		if bool(p.eval()) != b:
+			p.val = b
+
+
+def on_beat(comp):
+	&quot;&quot;&quot;Desde exec_beat (cada Every): cambio, salvo en un break (Pause in Breaks).&quot;&quot;&quot;
+	b = in_break(comp)
+	show_break(comp, b)
+	if not b:
+		advance(comp)
+
+
+def on_hit_extra(comp):
+	&quot;&quot;&quot;Desde audiomod.on_hit (que cuenta el golpe). Tras un break con Fire on Return, cambio ya; con Trigger de
+	golpe, un cambio cada Every N Hits (Stagger reparte sobre N golpes al ritmo medio).&quot;&quot;&quot;
+	if not audio_on(comp):
+		return
+	now = absTime.seconds
+	last = last_hit_t(comp, &#x27;md_hit_t&#x27;)
+	if now - last &lt; 0.12:
+		return
+	was_break = in_break(comp)
+	if now - last &lt; 4.0:
+		comp.store(&#x27;md_hitdt&#x27;, 0.7 * comp.fetch(&#x27;md_hitdt&#x27;, now - last, search=False) + 0.3 * (now - last))
+	comp.store(&#x27;md_hit_t&#x27;, now)
+	if was_break:
+		show_break(comp, False)
+		if pv(comp, &#x27;Breakdrop&#x27;, True) and comp.par.Trigger.eval() != &#x27;manual&#x27;:
+			comp.store(&#x27;md_hitc&#x27;, 0)
+			advance(comp)
+			return
+	if not trigger_on(comp, &#x27;hit&#x27;):
+		return
+	c = comp.fetch(&#x27;md_hitc&#x27;, 0, search=False) + 1
+	every = max(int(pv(comp, &#x27;Hitevery&#x27;, 4)), 1)
+	if c &gt;= every:
+		comp.store(&#x27;md_hitc&#x27;, 0)
+		advance(comp, comp.fetch(&#x27;md_hitdt&#x27;, 0.5, search=False) * every)
+	else:
+		comp.store(&#x27;md_hitc&#x27;, c)
+</pre></details><details class="fold src" id="src-exec_in"><summary><code>exec_in</code> <small>python · 16 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python">def offToOn(channel, sampleIndex, val, prev):
+	op(&#x27;util&#x27;).module.advance(parent())
+	return
+
+def whileOn(channel, sampleIndex, val, prev):
+	return
+
+def onToOff(channel, sampleIndex, val, prev):
+	return
+
+def whileOff(channel, sampleIndex, val, prev):
+	return
+
+def valueChange(channel, sampleIndex, val, prev):
+	return
+</pre></details><details class="fold src" id="src-exec_beat"><summary><code>exec_beat</code> <small>python · 16 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python">def offToOn(channel, sampleIndex, val, prev):
+	op(&#x27;util&#x27;).module.on_beat(parent())
+	return
+
+def whileOn(channel, sampleIndex, val, prev):
+	return
+
+def onToOff(channel, sampleIndex, val, prev):
+	return
+
+def whileOff(channel, sampleIndex, val, prev):
+	return
+
+def valueChange(channel, sampleIndex, val, prev):
+	return
+</pre></details><details class="fold src" id="src-exec_tick"><summary><code>exec_tick</code> <small>python · 16 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python">def onValueChange(channel, sampleIndex, val, prev):
+	op(&#x27;util&#x27;).module.show_break(parent())
+	return
+
+def onOffToOn(channel, sampleIndex, val, prev):
+	return
+
+def whileOn(channel, sampleIndex, val, prev):
+	return
+
+def onOnToOff(channel, sampleIndex, val, prev):
+	return
+
+def whileOff(channel, sampleIndex, val, prev):
+	return
+</pre></details><details class="fold src" id="src-exec_start"><summary><code>exec_start</code> <small>python · 29 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python">def onStart():
+	run(&#x27;args[0].op(&quot;util&quot;).module.init(args[0])&#x27;, parent(), delayFrames=2)
+	return
+
+def onCreate():
+	run(&#x27;args[0].op(&quot;util&quot;).module.init(args[0])&#x27;, parent(), delayFrames=2)
+	return
+
+def onExit():
+	return
+
+def onFrameStart(frame):
+	return
+
+def onFrameEnd(frame):
+	return
+
+def onPlayStateChange(state):
+	return
+
+def onDeviceChange():
+	return
+
+def onProjectPreSave():
+	return
+
+def onProjectPostSave():
+	return
+</pre></details><details class="fold src" id="src-param_exec"><summary><code>param_exec</code> <small>python · 29 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python">def onPulse(par):
+	u = op(&#x27;util&#x27;).module
+	if par.name == &#x27;Next&#x27;:
+		u.advance(par.owner)
+	elif par.name == &#x27;Rescan&#x27;:
+		op(&#x27;folder&#x27;).par.refreshpulse.pulse()
+		run(&#x27;args[0].op(&quot;util&quot;).module.init(args[0])&#x27;, par.owner, delayFrames=2)
+	return
+
+def onValueChange(par, prev):
+	if par.name in (&#x27;Folder&#x27;, &#x27;Order&#x27;, &#x27;Outputs&#x27;, &#x27;Unique&#x27;):
+		run(&#x27;args[0].op(&quot;util&quot;).module.init(args[0])&#x27;, par.owner, delayFrames=2)
+	return
+
+def onValuesChanged(changes):
+	return
+
+def onExpressionChange(par, val, prev):
+	return
+
+def onExportChange(par, val, prev):
+	return
+
+def onEnableChange(par, val, prev):
+	return
+
+def onModeChange(par, val, prev):
+	return
+</pre></details><details class="fold src" id="src-glsl_media_pixel"><summary><code>glsl_media_pixel</code> <small>glsl · 116 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="glsl">// mediaGEN: encaje al lienzo + transform + extend de A y B de cada vía, fundido A↔B, sobre el fondo.
+// Vía k (0..5): entradas 2k (A) y 2k+1 (B); color buffer k (vía 0 = out1, como en 1.0.0).
+uniform vec4 uA;      // scale, giro (rad), posición x, y (normalizado: 0 = centro, 1 = borde)
+uniform vec4 uB;      // fit (0 fill, 1 fit, 2 fit outside, 3 native), extend (0 zero, 1 hold, 2 repeat, 3 mirror), flip x, flip y
+uniform vec4 uBg;     // fondo RGBA (recto)
+uniform vec4 uAnim;   // spin (rad), scroll x, y (imágenes), pulso de escala (suma)
+uniform vec4 uMix0;   // mezcla A↔B (0 = A, 1 = B) de las vías 0..3
+uniform vec4 uMix1;   // x, y: vías 4, 5 · z: nº de vías activas
+// Entrada 12 = azar por cambio (rand_state como textura 12 × 5): columna = fuente (A, B de cada vía, en
+// el orden de las entradas), filas = giro (grados), posición x, y, escala (suma), flip X. Como uniforms
+// eran 60 expresiones que se reevalúan en cada cook del GLSL (0,32 ms de CPU); la textura solo cambia
+// cuando cambia la tabla.
+
+layout(location = 0) out vec4 fragColor;
+layout(location = 1) out vec4 fragColor1;
+layout(location = 2) out vec4 fragColor2;
+layout(location = 3) out vec4 fragColor3;
+layout(location = 4) out vec4 fragColor4;
+layout(location = 5) out vec4 fragColor5;
+
+vec2 InRes(int i)
+{
+	if (i == 0) return uTD2DInfos[0].res.zw;
+	if (i == 1) return uTD2DInfos[1].res.zw;
+	if (i == 2) return uTD2DInfos[2].res.zw;
+	if (i == 3) return uTD2DInfos[3].res.zw;
+	if (i == 4) return uTD2DInfos[4].res.zw;
+	if (i == 5) return uTD2DInfos[5].res.zw;
+	if (i == 6) return uTD2DInfos[6].res.zw;
+	if (i == 7) return uTD2DInfos[7].res.zw;
+	if (i == 8) return uTD2DInfos[8].res.zw;
+	if (i == 9) return uTD2DInfos[9].res.zw;
+	if (i == 10) return uTD2DInfos[10].res.zw;
+	return uTD2DInfos[11].res.zw;
+}
+vec4 InTex(int i, vec2 uv)
+{
+	if (i == 0) return texture(sTD2DInputs[0], uv);
+	if (i == 1) return texture(sTD2DInputs[1], uv);
+	if (i == 2) return texture(sTD2DInputs[2], uv);
+	if (i == 3) return texture(sTD2DInputs[3], uv);
+	if (i == 4) return texture(sTD2DInputs[4], uv);
+	if (i == 5) return texture(sTD2DInputs[5], uv);
+	if (i == 6) return texture(sTD2DInputs[6], uv);
+	if (i == 7) return texture(sTD2DInputs[7], uv);
+	if (i == 8) return texture(sTD2DInputs[8], uv);
+	if (i == 9) return texture(sTD2DInputs[9], uv);
+	if (i == 10) return texture(sTD2DInputs[10], uv);
+	return texture(sTD2DInputs[11], uv);
+}
+float R(int i, int row) { return texelFetch(sTD2DInputs[12], ivec2(i, row), 0).r; }
+vec4 Rnd(int i) { return vec4(R(i, 0) * 0.01745329, R(i, 1), R(i, 2), R(i, 3)); }
+float Flip(int i) { return R(i, 4); }
+float Mix(int k)
+{
+	if (k &lt; 4) return k == 0 ? uMix0.x : (k == 1 ? uMix0.y : (k == 2 ? uMix0.z : uMix0.w));
+	return k == 4 ? uMix1.x : uMix1.y;
+}
+
+// fuente i (entrada) encajada y transformada en el píxel pc (px desde el centro)
+vec4 Media(int i, vec2 pc, vec2 res)
+{
+	vec2 I = max(InRes(i), vec2(1.0));
+	int fit = int(uB.x + 0.5);
+	vec2 S;                                                  // tamaño encajado en el lienzo (px)
+	if (fit == 0)      S = res;
+	else if (fit == 1) S = I * min(res.x / I.x, res.y / I.y);
+	else if (fit == 2) S = I * max(res.x / I.x, res.y / I.y);
+	else               S = I;
+	vec4 rnd = Rnd(i);
+	float sc = max((uA.x + rnd.w) * (1.0 + uAnim.w), 0.001);
+	float rot = uA.y + rnd.x + uAnim.x;
+	vec2 q = pc - (uA.zw + rnd.yz) * 0.5 * res;
+	float cs = cos(rot), sn = sin(rot);
+	vec2 local = vec2(cs * q.x + sn * q.y, -sn * q.x + cs * q.y) / sc;   // transform inverso
+	vec2 uv = local / S + 0.5 - uAnim.yz;
+	if ((uB.z &gt; 0.5) != (Flip(i) &gt; 0.5)) uv.x = 1.0 - uv.x;
+	if (uB.w &gt; 0.5) uv.y = 1.0 - uv.y;
+	int ext = int(uB.y + 0.5);
+	float m = 1.0;
+	if (ext == 0) {                                          // fuera = fondo, borde antialiasado (½ px)
+		vec2 d = min(uv, 1.0 - uv) * S * sc;
+		m = clamp(min(d.x, d.y) + 0.5, 0.0, 1.0);
+		if (m &lt;= 0.0) return vec4(0.0);
+		uv = clamp(uv, 0.0, 1.0);
+	}
+	else if (ext == 1) uv = clamp(uv, 0.0, 1.0);
+	else if (ext == 2) uv = fract(uv);
+	else               uv = 1.0 - abs(mod(uv, 2.0) - 1.0);
+	return InTex(i, uv) * m;
+}
+
+vec4 Lane(int k, vec2 pc, vec2 res)
+{
+	float mx = clamp(Mix(k), 0.0, 1.0);
+	vec4 c;
+	if (mx &lt;= 0.001)      c = Media(2 * k, pc, res);         // sin fade: una sola fuente
+	else if (mx &gt;= 0.999) c = Media(2 * k + 1, pc, res);
+	else                  c = mix(Media(2 * k, pc, res), Media(2 * k + 1, pc, res), mx);
+	vec4 bg = vec4(uBg.rgb * uBg.a, uBg.a);
+	return TDOutputSwizzle(c + bg * (1.0 - c.a));
+}
+
+void main()
+{
+	vec2 res = uTDOutputInfo.res.zw;
+	vec2 pc = (vUV.st - 0.5) * res;
+	int n = int(uMix1.z + 0.5);
+	fragColor = Lane(0, pc, res);
+	if (n &gt; 1) fragColor1 = Lane(1, pc, res);
+	if (n &gt; 2) fragColor2 = Lane(2, pc, res);
+	if (n &gt; 3) fragColor3 = Lane(3, pc, res);
+	if (n &gt; 4) fragColor4 = Lane(4, pc, res);
+	if (n &gt; 5) fragColor5 = Lane(5, pc, res);
+}
+</pre></details></div>
+<div><p class="esn"><span data-l="ca" lang="ca">Aquesta part és en castellà.</span><span data-l="es" lang="es"></span><span data-l="en" lang="en">This part is in Spanish.</span></p>
+<details class="fold "><summary>Decisiones de diseño</summary><div class="in md"><ul><li><b>Precarga A/B</b> en vez de un solo Movie File In: el cambio en el beat es un intercambio, no una carga. Python solo en el cambio; nada por frame.</li><li><b>Reloj interno</b> (Speed CHOP, como stackFX/patternGEN) con Every cuantizado por CHOPs: el cambio cae en el beat; <code>in1</code> sigue como opción (Input / Both).</li><li><b>Encaje + transform + extend + fade en un GLSL</b>: una pasada en vez de Transform + Fit + Cross.</li><li><b>Random por fuente</b> (columnas a / b): durante el fade la que sale no salta.</li><li><b>Fade lineal y limitado</b> al 80 % del intervalo: la precarga siempre llega antes del cambio.</li><li><b>HAP para directo</b>: la herramienta de conversión se amplía a GIF e imágenes; el módulo avisa.</li><li><b>Varias salidas en un solo GLSL</b> (1.1.0): la primera versión, una copia de la red por vía (un GLSL por salida), costaba más CPU que 3 módulos (0,78 frente a 0,65 ms): el coste de CPU de este módulo es el cook del GLSL (uniforms, entradas, el pase), no leer archivos. Un pase con un color buffer por vía comparte uniforms y cook: 3 salidas = 0,27 ms.</li><li><b>Azar por cambio en una textura</b>: como uniforms eran 60 expresiones que leían celdas y se reevalúan en cada cook del GLSL (0,32 ms); la textura solo se recalcula cuando cambia la tabla.</li><li><b>Vía 1 = la red de la 1.0.0</b> (mismos nombres, <code>out1</code>, estado <code>md</code>): con Outputs 1 nada cambia para los proyectos existentes.</li><li><b>Sin repetir entre salidas</b> con un sorteo común (Different Files); con módulos duplicados dos salidas podían mostrar el mismo archivo.</li><li><b>Precargas en frames distintos por vía</b> y Stagger / One at a Time: varios archivos abriéndose en el mismo frame sumarían su coste.</li><li><b>Audio por <code>in1</code></b> (1.2): la misma entrada sirve de pulsos (Audio off, como siempre) o de audio (Audio on); con Audio on, Input se comporta como Audio Hit para que ningún modo se quede sin disparar.</li><li><b>Pausa en los breaks</b> (1.2, idea del autor): opcional y apagada por defecto; por golpes, no por nivel; solo pausa los cambios por beat; Fire on Return cambia al volver el tema. Igual que en clipjumpGEN 1.2.</li><li><b>build5 como parche</b> del <code>util</code> de build3 (marcador + reemplazos comprobados) en vez de reescribir build3.</li></ul></div></details>
+<details class="fold "><summary>Lo que falló y cómo se arregló</summary><div class="in md"><div class="table-wrap"><table><thead><tr><th>Síntoma</th><th>Causa</th><th>Solución</th></tr></thead><tbody><tr><td>El cambio a tempo no disparaba</td><td>Nadie pedía <code>null_step</code>: un CHOP Execute no hace cocinar su CHOP</td><td><code>cooktype = always</code> en <code>null_step</code> (y en <code>null_mix</code> para el fade con imagen fija)</td></tr><tr><td>Vídeo precargado que nunca terminaba de abrir (<code>isFileOpening</code> siempre True)</td><td>Con <b>Play Off</b> el Movie File In no termina de abrir un vídeo</td><td>Play siempre On y <b>Speed 0</b> para el oculto: abre al momento y no cocina</td></tr><tr><td>El fade tardaba ~3 s en vez de 0,5 s y la precarga cortaba la imagen saliente</td><td>Un Lag CHOP es exponencial</td><td>Rampa lineal: ±1/Fade integrado por Speed CHOP con clamp 0..1</td></tr><tr><td>Archivos repetidos con Fade largo</td><td>La precarga (tras el fade) llegaba después del siguiente cambio</td><td>Token de precarga, precarga inmediata si llega otro cambio, Fade limitado al 80 % de Every</td></tr><tr><td>Tirones de 30–143 ms con GIF de 10–20 MB (y PNG/JPG grandes)</td><td>TD decodifica GIF e imágenes en el hilo principal al abrirlos, aunque estén ocultos</td><td>Convertir a HAP (<code>convert_to_hap</code> ampliado): 0 tirones medidos; aviso Warning en el panel</td></tr><tr><td>GIFPlayer: Scale / Translate / Rotate sin efecto</td><td>Los pars no estaban conectados al Transform</td><td>Transform completo en el shader</td></tr><tr><td>GIFPlayer: a veces no cargaba nada</td><td>El sorteo podía caer en la fila de cabecera (<code>path</code>)</td><td>Lista filtrada de rutas, sin cabecera</td></tr><tr><td>DAT <code>folder_callbacks</code> sobrante</td><td>El Folder DAT crea y acopla su callbacks DAT</td><td>Destruido en el build, <code>callbacks</code> vacío</td></tr><tr><td>1.1.0: 3 salidas en un módulo costaban más CPU que 3 módulos</td><td>Un GLSL por vía: el cook del GLSL es el coste</td><td>Un solo GLSL con un color buffer por vía</td></tr><tr><td>1.1.0: el GLSL de todas las vías costaba 0,49 ms con 1 salida</td><td>60 expresiones de uniforms leyendo celdas de <code>rand_state</code>, reevaluadas en cada cook</td><td>Azar como textura (<code>rand_chop</code> → <code>rand_tex</code>): 0,11 ms</td></tr><tr><td>1.1.0: avisos &quot;File not found&quot; de las películas de vías inactivas (y de la vía 1 sin carpeta, en frío)</td><td>El GLSL hace cocinar todas sus entradas</td><td>Switch por entrada a <code>lane_blank</code> si la vía no está activa o no tiene archivo</td></tr><tr><td>1.2.0: al re-ejecutar build1, Trigger = Audio Hit volvía a Beat (&quot;ya no es válido&quot;)</td><td>build1 rehace el menú Trigger con sus 4 opciones y el restore descarta el valor</td><td>Las 6 opciones también en build1</td></tr><tr><td>1.1.0: la entrada 0 del GLSL recibía <code>movie_b</code> y las demás desplazadas</td><td>En un TOP de entradas múltiples, desconectar una entrada desplaza las siguientes: recablear por índice una a una las revuelve</td><td>Desconectar todas y conectar en orden; comprobado comparando cada salida con su película (error ≤ 0,001, con las demás ≥ 0,15)</td></tr></tbody></table></div></div></details>
+<details class="fold "><summary>Cuánto cuesta</summary><div class="in md"><p>Máquina del autor, lienzo 1280×720, carpeta Urban en HAP (14 archivos), forzando el cook cada frame:</p>
+<div class="table-wrap"><table><thead><tr><th>Pieza</th><th>Coste</th></tr></thead><tbody><tr><td><code>glsl_media</code></td><td>0,047 ms GPU (mediana; máx. 0,1 ms)</td></tr><tr><td><code>movie_a</code> + <code>movie_b</code></td><td>0,2 ms CPU (mediana)</td></tr><tr><td>Frame en los cambios, <b>HAP</b></td><td>16,7 ms de mediana, máx. 17,7 ms (0 tirones en 293 frames y 9 cambios)</td></tr><tr><td>Frame al abrir un <b>GIF</b> de 10–20 MB</td><td>30–143 ms (tirón)</td></tr></tbody></table></div>
+<p>1.1.0, carpeta New Faces en HAP (31 archivos), 1280 × 720, 140 frames con el cook forzado:</p>
+<div class="table-wrap"><table><thead><tr><th>Configuración</th><th>CPU (mediana)</th><th>GPU (mediana)</th></tr></thead><tbody><tr><td>1.0.0, 1 salida</td><td>0,32 ms</td><td>0,18 ms</td></tr><tr><td>1.1.0, 1 salida</td><td>0,17 ms</td><td>0,13 ms</td></tr><tr><td>1.1.0, 3 salidas en un módulo</td><td>0,27 ms</td><td>0,32 ms</td></tr><tr><td>3 módulos 1.1.0 de 1 salida</td><td>0,49 ms</td><td>0,38 ms</td></tr></tbody></table></div>
+<p>Con Together y 3 salidas, picos de GPU de 2–3 ms en el frame del cambio (tres imágenes nuevas a la vez): Stagger o One at a Time los reparten.</p>
+<p><code>tools/convert_to_hap.ps1</code> (Urban): 14 GIF → 122 MB en ~4 s; mismos frames y resolución (redondeada a múltiplos de 4). GIF / PNG / TGA / TIFF / WebP van a <code>hap_alpha</code> si no se pide otro formato; las imágenes fijas quedan como <code>.mov</code> de 1 frame.</p></div></details>
+</div>
+</div></section>
+<div class="pn"><a class="r-src" href="stackGEN.html">← stackGEN</a><a class="r-src" href="clipjumpGEN.html">clipjumpGEN →</a></div></div></div></div>
+<script type="application/json" id="mod-data">{"name":"mediaGEN","ver":"1.3.1","pages":[{"page":"Media","pars":[{"n":"Folder","l":"Folder","s":"Folder","t":"Folder","d":""},{"n":"Order","l":"Order","s":"Menu","t":"Order","d":"random","m":["Random (no repeat)","Sequential"],"mn":["random","sequential"]},{"n":"Next","l":"Next","s":"Pulse","t":"Next"},{"n":"Rescan","l":"Rescan Folder","s":"Pulse","t":"Rescan"},{"n":"Playspeed","l":"Play Speed (GIF / video)","s":"Float","t":"Playspeed","sec":1,"d":1.0,"r":[0.0,4.0]},{"n":"Current","l":"Current File","s":"Str","t":"Current","ro":1,"sec":1,"d":""},{"n":"Files","l":"Files in Folder","s":"Int","t":"Files","ro":1,"e":1,"r":[0.0,1.0]},{"n":"Warning","l":"Warning","s":"Str","t":"Warning","ro":1,"d":""}]},{"page":"Outputs","pars":[{"n":"Outputs","l":"Outputs","s":"Int","t":"Outputs","d":1,"r":[1.0,6.0]},{"n":"Changemode","l":"Change Mode","s":"Menu","t":"Changemode","d":"together","m":["Together","Stagger (spread over Every)","One at a Time (round robin)"],"mn":["together","stagger","onebyone"]},{"n":"Unique","l":"Different Files per Output","s":"Toggle","t":"Unique","d":true}]},{"page":"Trigger","pars":[{"n":"Trigger","l":"Trigger","s":"Menu","t":"Trigger","d":"beat","m":["Beat","Input (in1 pulses)","Beat + Input","Manual (Next only)","Audio Hit (in1)","Beat + Audio Hit"],"mn":["beat","input","both","manual","hit","beathit"]},{"n":"Every","l":"Every (beats)","s":"Menu","t":"Every","d":"1","m":["1/4","1/2","1","2","4","8"],"mn":["0.25","0.5","1","2","4","8"]},{"n":"Hitevery","l":"Every N Hits","s":"Int","t":"Hitevery","d":4,"r":[1.0,32.0]},{"n":"Sync","l":"Tempo Sync","s":"Menu","t":"Sync","sec":1,"d":"timeline","m":["Timeline Tempo","Manual BPM","Free (1 beat = 1 s)"],"mn":["timeline","manual","free"]},{"n":"Bpm","l":"Manual BPM","s":"Float","t":"Bpm","d":120.0,"r":[40.0,200.0]},{"n":"Fade","l":"Fade (s, 0 = cut; max 80% of Every)","s":"Float","t":"Fade","sec":1,"d":0.0,"r":[0.0,2.0]}]},{"page":"Transform","pars":[{"n":"Fit","l":"Fit","s":"Menu","t":"Fit","d":"fitoutside","m":["Fill (stretch)","Fit Best","Fit Outside","Native Resolution"],"mn":["fill","fit","fitoutside","native"]},{"n":"Scale","l":"Scale","s":"Float","t":"Scale","sec":1,"d":1.0,"r":[0.0,4.0]},{"n":"Rotate","l":"Rotate (deg)","s":"Float","t":"Rotate","d":0.0,"r":[-180.0,180.0]},{"n":"Posx","l":"Position X","s":"Float","t":"Posx","d":0.0,"r":[-1.0,1.0]},{"n":"Posy","l":"Position Y","s":"Float","t":"Posy","d":0.0,"r":[-1.0,1.0]},{"n":"Flipx","l":"Flip X","s":"Toggle","t":"Flipx","sec":1,"d":false},{"n":"Flipy","l":"Flip Y","s":"Toggle","t":"Flipy","d":false},{"n":"Extend","l":"Extend (outside the image)","s":"Menu","t":"Extend","d":"zero","m":["Zero (background)","Hold","Repeat","Mirror"],"mn":["zero","hold","repeat","mirror"]}]},{"page":"Motion","pars":[{"n":"Spin","l":"Spin (deg/beat)","s":"Float","t":"Spin","d":0.0,"r":[-90.0,90.0]},{"n":"Scrollx","l":"Scroll X (images/beat)","s":"Float","t":"Scrollx","sec":1,"d":0.0,"r":[-1.0,1.0]},{"n":"Scrolly","l":"Scroll Y (images/beat)","s":"Float","t":"Scrolly","d":0.0,"r":[-1.0,1.0]},{"n":"Pulse","l":"Zoom Pulse (amount)","s":"Float","t":"Pulse","sec":1,"d":0.0,"r":[0.0,1.0]},{"n":"Pulserate","l":"Pulse Rate (per beat)","s":"Float","t":"Pulserate","d":1.0,"r":[0.25,4.0]},{"n":"Randrotate","l":"Random Rotate ± (deg, on change)","s":"Float","t":"Randrotate","sec":1,"d":0.0,"r":[0.0,180.0]},{"n":"Randpos","l":"Random Position ± (on change)","s":"Float","t":"Randpos","d":0.0,"r":[0.0,1.0]},{"n":"Randscale","l":"Random Scale ± (on change)","s":"Float","t":"Randscale","d":0.0,"r":[0.0,1.0]},{"n":"Randflip","l":"Random Flip X (on change)","s":"Toggle","t":"Randflip","d":false}]},{"page":"Audio","pars":[{"n":"Audio","l":"Enable","s":"Toggle","t":"Audio","d":false},{"n":"Audiosource","l":"Source","s":"Menu","t":"Audiosource","sec":1,"d":"input","m":["Input (in1)","audioCTRL (no cable)"],"mn":["input","ctrl"]},{"n":"Audioctrl","l":"audioCTRL (empty = first found)","s":"StrMenu","t":"Audioctrl","d":"","m":["audioCTRL"],"mn":["audioCTRL"]},{"n":"Audioinput","l":"Input Type","s":"Menu","t":"Audioinput","d":"auto","m":["Auto","Level (0-1)","Raw Audio"],"mn":["auto","level","raw"]},{"n":"Audiochan","l":"Channel (empty = all / level)","s":"Str","t":"Audiochan","d":""},{"n":"Lowsplit","l":"Low / Mid Split (Hz)","s":"Float","t":"Lowsplit","sec":1,"d":200.0,"r":[40.0,1000.0]},{"n":"Highsplit","l":"Mid / High Split (Hz)","s":"Float","t":"Highsplit","d":2500.0,"r":[500.0,12000.0]},{"n":"Audiogain","l":"Gain (raw)","s":"Float","t":"Audiogain","d":2.0,"r":[0.0,20.0]},{"n":"Lowtrim","l":"Low Trim","s":"Float","t":"Lowtrim","sec":1,"d":1.0,"r":[0.0,4.0]},{"n":"Midtrim","l":"Mid Trim","s":"Float","t":"Midtrim","d":1.0,"r":[0.0,4.0]},{"n":"Hightrim","l":"High Trim","s":"Float","t":"Hightrim","d":1.0,"r":[0.0,4.0]},{"n":"Audiogate","l":"Gate","s":"Float","t":"Audiogate","d":0.02,"r":[0.0,0.5]},{"n":"Audiolag","l":"Smooth (s)","s":"Float","t":"Audiolag","d":0.08,"r":[0.0,1.0]},{"n":"Hitband","l":"Hit Band","s":"Menu","t":"Hitband","sec":1,"d":"low","m":["Low","Mid","High","Full"],"mn":["low","mid","high","full"]},{"n":"Hitlevel","l":"Hit Level","s":"Float","t":"Hitlevel","d":0.5,"r":[0.0,1.0]},{"n":"Breakpause","l":"Pause in Breaks","s":"Toggle","t":"Breakpause","sec":1,"d":false},{"n":"Breaktime","l":"Break After (s without hits)","s":"Float","t":"Breaktime","d":2.0,"r":[0.25,16.0]},{"n":"Breakdrop","l":"Fire on Return","s":"Toggle","t":"Breakdrop","d":true},{"n":"Inbreak","l":"In Break","s":"Toggle","t":"Inbreak","ro":1,"d":false},{"n":"Levellow","l":"Level Low","s":"Float","t":"Levellow","ro":1,"sec":1,"e":1,"r":[0.0,1.0]},{"n":"Levelmid","l":"Level Mid","s":"Float","t":"Levelmid","ro":1,"e":1,"r":[0.0,1.0]},{"n":"Levelhigh","l":"Level High","s":"Float","t":"Levelhigh","ro":1,"e":1,"r":[0.0,1.0]},{"n":"Levelfull","l":"Level Full","s":"Float","t":"Levelfull","ro":1,"e":1,"r":[0.0,1.0]},{"n":"Hits","l":"Hits","s":"Int","t":"Hits","ro":1,"d":0,"r":[0.0,1.0]}]},{"page":"Output","pars":[{"n":"Outres","l":"Output Resolution","s":"Menu","t":"Outres","d":"project","m":["Project","Custom"],"mn":["project","custom"]},{"n":"Outsize1","l":"Custom Size","s":"Int","t":"Outsize","d":1920,"r":[1.0,3840.0]},{"n":"Outsize2","l":"Custom Size","s":"Int","t":"Outsize","d":1080,"r":[1.0,3840.0]},{"n":"Backgroundr","l":"Background","s":"RGBA","t":"Background","d":0.0,"r":[0.0,1.0]},{"n":"Backgroundg","l":"Background","s":"RGBA","t":"Background","d":0.0,"r":[0.0,1.0]},{"n":"Backgroundb","l":"Background","s":"RGBA","t":"Background","d":0.0,"r":[0.0,1.0]},{"n":"Backgrounda","l":"Background","s":"RGBA","t":"Background","d":1.0,"r":[0.0,1.0]}]},{"page":"About","pars":[{"n":"Version","l":"Version","s":"Str","t":"Version","ro":1,"d":"1.3.1"},{"n":"Module","l":"Module","s":"Str","t":"Module","ro":1,"d":"mediaGEN · Módulo 22 · GEN (antes GIFPlayer)"},{"n":"Docs","l":"Docs","s":"Str","t":"Docs","ro":1,"d":"docs/modulos/mediaGEN_documentacion.md"},{"n":"Author","l":"Author","s":"Str","t":"Author","ro":1,"sec":1,"d":"l1vmet3s.av"},{"n":"License","l":"License","s":"Str","t":"License","ro":1,"d":"CC BY 4.0 · Creative Commons Attribution 4.0 International"},{"n":"Attribution","l":"Attribution","s":"Str","t":"Attribution","ro":1,"d":"mediaGEN 1.3.1 by l1vmet3s.av, CC BY 4.0"},{"n":"Licenseurl","l":"License URL","s":"Str","t":"Licenseurl","ro":1,"d":"https://creativecommons.org/licenses/by/4.0/"}]}],"net":[{"n":"hit","ty":"constantCHOP","f":"CHOP","x":700,"y":-950,"w":130,"h":90,"e":[["rate","me.time.rate"],["autoexportroot","parent()"]]},{"n":"in1","ty":"inCHOP","f":"CHOP","x":0,"y":-500,"w":130,"h":90,"e":[["autoexportroot","parent()"]]},{"n":"out1","ty":"outTOP","f":"TOP","x":700,"y":-75,"w":130,"h":90,"i":["null_out"]},{"n":"out2","ty":"outTOP","f":"TOP","x":1575,"y":-225,"w":130,"h":90,"i":["out_sw2"]},{"n":"out3","ty":"outTOP","f":"TOP","x":1575,"y":-375,"w":130,"h":90,"i":["out_sw3"]},{"n":"out4","ty":"outTOP","f":"TOP","x":1575,"y":-525,"w":130,"h":90,"i":["out_sw4"]},{"n":"out5","ty":"outTOP","f":"TOP","x":1575,"y":-675,"w":130,"h":90,"i":["out_sw5"]},{"n":"out6","ty":"outTOP","f":"TOP","x":1575,"y":-825,"w":130,"h":90,"i":["out_sw6"]},{"n":"util","ty":"textDAT","f":"DAT","x":0,"y":400,"w":130,"h":90},{"n":"am_cfg","ty":"tableDAT","f":"DAT","x":700,"y":-1100,"w":130,"h":90},{"n":"am_lag","ty":"lagCHOP","f":"CHOP","x":175,"y":-1100,"w":130,"h":90,"i":["am_levels"],"e":[["lag1","parent().par.Audiolag"],["lag2","parent().par.Audiolag"],["autoexportroot","parent()"]]},{"n":"am_low","ty":"audiofilterCHOP","f":"CHOP","x":525,"y":-1200,"w":130,"h":90,"i":["am_mono"],"e":[["cutofffrequency","parent().par.Lowsplit"],["autoexportroot","parent()"]]},{"n":"am_mid","ty":"audiofilterCHOP","f":"CHOP","x":700,"y":-1300,"w":130,"h":90,"i":["am_midhp"],"e":[["cutofffrequency","parent().par.Highsplit"],["autoexportroot","parent()"]]},{"n":"am_rms","ty":"analyzeCHOP","f":"CHOP","x":1050,"y":-1300,"w":130,"h":90,"i":["am_merge"],"e":[["autoexportroot","parent()"]]},{"n":"folder","ty":"folderDAT","f":"DAT","x":0,"y":250,"w":130,"h":90,"e":[["active","bool(parent().par.Folder.eval())"],["rootfolder","parent().par.Folder"]]},{"n":"am_high","ty":"audiofilterCHOP","f":"CHOP","x":525,"y":-1400,"w":130,"h":90,"i":["am_mono"],"e":[["cutofffrequency","parent().par.Highsplit"],["autoexportroot","parent()"]]},{"n":"am_mono","ty":"mathCHOP","f":"CHOP","x":350,"y":-1300,"w":130,"h":90,"i":["am_select"],"e":[["autoexportroot","parent()"]]},{"n":"exec_in","ty":"chopexecuteDAT","f":"DAT","x":175,"y":-500,"w":130,"h":90,"e":[["active","op('util').module.trigger_on(parent(), 'input')"],["fromop","parent()"]],"rf":["in1"]},{"n":"movie_a","ty":"moviefileinTOP","f":"TOP","x":0,"y":0,"w":130,"h":90,"e":[["speed","parent().par.Playspeed if op('null_mix')[0] < 0.999 else 0"],["index","me.time.frame"],["timecodeop","tdu.Timecode()"]]},{"n":"movie_b","ty":"moviefileinTOP","f":"TOP","x":0,"y":-150,"w":130,"h":90,"e":[["speed","parent().par.Playspeed if op('null_mix')[0] > 0.001 else 0"],["index","me.time.frame"],["timecodeop","tdu.Timecode()"]]},{"n":"out_sw2","ty":"switchTOP","f":"TOP","x":1400,"y":-225,"w":130,"h":90,"i":["out_blank","out_sel2"],"e":[["index","1 if parent().par.Outputs >= 2 else 0"]]},{"n":"out_sw3","ty":"switchTOP","f":"TOP","x":1400,"y":-375,"w":130,"h":90,"i":["out_blank","out_sel3"],"e":[["index","1 if parent().par.Outputs >= 3 else 0"]]},{"n":"out_sw4","ty":"switchTOP","f":"TOP","x":1400,"y":-525,"w":130,"h":90,"i":["out_blank","out_sel4"],"e":[["index","1 if parent().par.Outputs >= 4 else 0"]]},{"n":"out_sw5","ty":"switchTOP","f":"TOP","x":1400,"y":-675,"w":130,"h":90,"i":["out_blank","out_sel5"],"e":[["index","1 if parent().par.Outputs >= 5 else 0"]]},{"n":"out_sw6","ty":"switchTOP","f":"TOP","x":1400,"y":-825,"w":130,"h":90,"i":["out_blank","out_sel6"],"e":[["index","1 if parent().par.Outputs >= 6 else 0"]]},{"n":"am_hitin","ty":"constantCHOP","f":"CHOP","x":0,"y":-950,"w":130,"h":90,"e":[["const0value","op('audiomod').module.hit_in(parent())"],["rate","me.time.rate"],["autoexportroot","parent()"]]},{"n":"am_level","ty":"nullCHOP","f":"CHOP","x":350,"y":-1100,"w":130,"h":90,"i":["am_lag"],"e":[["autoexportroot","parent()"]]},{"n":"am_merge","ty":"mergeCHOP","f":"CHOP","x":875,"y":-1300,"w":130,"h":90,"i":["am_low","am_mid","am_high","am_mono"],"e":[["autoexportroot","parent()"]]},{"n":"am_midhp","ty":"audiofilterCHOP","f":"CHOP","x":525,"y":-1300,"w":130,"h":90,"i":["am_mono"],"e":[["cutofffrequency","parent().par.Lowsplit"],["autoexportroot","parent()"]]},{"n":"audiomod","ty":"textDAT","f":"DAT","x":1050,"y":-950,"w":130,"h":90},{"n":"beat_lib","ty":"constantCHOP","f":"CHOP","x":175,"y":-770,"w":130,"h":90,"e":[["const0value","op('libclock').module.held(parent(), op('beat_rate')[0].eval() > 0)"],["rate","me.time.rate"],["autoexportroot","parent()"]]},{"n":"beat_src","ty":"switchCHOP","f":"CHOP","x":350,"y":-770,"w":130,"h":90,"i":["beat_speed","beat_lib"],"e":[["index","1 if parent().par.Sync.eval() == 'timeline' else 0"],["autoexportroot","parent()"]]},{"n":"in_sw_a1","ty":"switchTOP","f":"TOP","x":-1050,"y":-300,"w":130,"h":90,"i":["lane_blank","movie_a"],"e":[["index","1 if (parent().par.Outputs >= 1 and op('movie_a').par.file.eval()) else 0"]]},{"n":"in_sw_a2","ty":"switchTOP","f":"TOP","x":-175,"y":-300,"w":130,"h":90,"i":["lane_blank","movie_a2"],"e":[["index","1 if (parent().par.Outputs >= 2 and op('movie_a2').par.file.eval()) else 0"]]},{"n":"in_sw_a3","ty":"switchTOP","f":"TOP","x":-350,"y":-300,"w":130,"h":90,"i":["lane_blank","movie_a3"],"e":[["index","1 if (parent().par.Outputs >= 3 and op('movie_a3').par.file.eval()) else 0"]]},{"n":"in_sw_a4","ty":"switchTOP","f":"TOP","x":-525,"y":-300,"w":130,"h":90,"i":["lane_blank","movie_a4"],"e":[["index","1 if (parent().par.Outputs >= 4 and op('movie_a4').par.file.eval()) else 0"]]},{"n":"in_sw_a5","ty":"switchTOP","f":"TOP","x":-700,"y":-300,"w":130,"h":90,"i":["lane_blank","movie_a5"],"e":[["index","1 if (parent().par.Outputs >= 5 and op('movie_a5').par.file.eval()) else 0"]]},{"n":"in_sw_a6","ty":"switchTOP","f":"TOP","x":-875,"y":-300,"w":130,"h":90,"i":["lane_blank","movie_a6"],"e":[["index","1 if (parent().par.Outputs >= 6 and op('movie_a6').par.file.eval()) else 0"]]},{"n":"in_sw_b1","ty":"switchTOP","f":"TOP","x":-1050,"y":-450,"w":130,"h":90,"i":["lane_blank","movie_b"],"e":[["index","1 if (parent().par.Outputs >= 1 and op('movie_b').par.file.eval()) else 0"]]},{"n":"in_sw_b2","ty":"switchTOP","f":"TOP","x":-175,"y":-450,"w":130,"h":90,"i":["lane_blank","movie_b2"],"e":[["index","1 if (parent().par.Outputs >= 2 and op('movie_b2').par.file.eval()) else 0"]]},{"n":"in_sw_b3","ty":"switchTOP","f":"TOP","x":-350,"y":-450,"w":130,"h":90,"i":["lane_blank","movie_b3"],"e":[["index","1 if (parent().par.Outputs >= 3 and op('movie_b3').par.file.eval()) else 0"]]},{"n":"in_sw_b4","ty":"switchTOP","f":"TOP","x":-525,"y":-450,"w":130,"h":90,"i":["lane_blank","movie_b4"],"e":[["index","1 if (parent().par.Outputs >= 4 and op('movie_b4').par.file.eval()) else 0"]]},{"n":"in_sw_b5","ty":"switchTOP","f":"TOP","x":-700,"y":-450,"w":130,"h":90,"i":["lane_blank","movie_b5"],"e":[["index","1 if (parent().par.Outputs >= 5 and op('movie_b5').par.file.eval()) else 0"]]},{"n":"in_sw_b6","ty":"switchTOP","f":"TOP","x":-875,"y":-450,"w":130,"h":90,"i":["lane_blank","movie_b6"],"e":[["index","1 if (parent().par.Outputs >= 6 and op('movie_b6').par.file.eval()) else 0"]]},{"n":"libclock","ty":"textDAT","f":"DAT","x":525,"y":-770,"w":130,"h":90},{"n":"mix_ramp","ty":"speedCHOP","f":"CHOP","x":350,"y":-650,"w":130,"h":90,"i":["mix_rate"],"e":[["autoexportroot","parent()"]]},{"n":"mix_rate","ty":"constantCHOP","f":"CHOP","x":175,"y":-650,"w":130,"h":90,"e":[["const0value","(1.0 if op('mix_target')[0] > 0.5 else -1.0) / max(op('util').module.fade(parent()), 0.0001)"],["rate","me.time.rate"],["autoexportroot","parent()"],["const1value","(1.0 if op('mix_target')[1] > 0.5 else -1.0) / max(op('util').module.fade(parent()), 0.0001)"],["const2value","(1.0 if op('mix_target')[2] > 0.5 else -1.0) / max(op('util').module.fade(parent()), 0.0001)"],["const3value","(1.0 if op('mix_target')[3] > 0.5 else -1.0) / max(op('util').module.fade(parent()), 0.0001)"],["const4value","(1.0 if op('mix_target')[4] > 0.5 else -1.0) / max(op('util').module.fade(parent()), 0.0001)"],["const5value","(1.0 if op('mix_target')[5] > 0.5 else -1.0) / max(op('util').module.fade(parent()), 0.0001)"]]},{"n":"movie_a2","ty":"moviefileinTOP","f":"TOP","x":-175,"y":0,"w":130,"h":90,"e":[["speed","parent().par.Playspeed if op('null_mix')[1] < 0.999 else 0"],["index","me.time.frame"],["timecodeop","tdu.Timecode()"]]},{"n":"movie_a3","ty":"moviefileinTOP","f":"TOP","x":-350,"y":0,"w":130,"h":90,"e":[["speed","parent().par.Playspeed if op('null_mix')[2] < 0.999 else 0"],["index","me.time.frame"],["timecodeop","tdu.Timecode()"]]},{"n":"movie_a4","ty":"moviefileinTOP","f":"TOP","x":-525,"y":0,"w":130,"h":90,"e":[["speed","parent().par.Playspeed if op('null_mix')[3] < 0.999 else 0"],["index","me.time.frame"],["timecodeop","tdu.Timecode()"]]},{"n":"movie_a5","ty":"moviefileinTOP","f":"TOP","x":-700,"y":0,"w":130,"h":90,"e":[["speed","parent().par.Playspeed if op('null_mix')[4] < 0.999 else 0"],["index","me.time.frame"],["timecodeop","tdu.Timecode()"]]},{"n":"movie_a6","ty":"moviefileinTOP","f":"TOP","x":-875,"y":0,"w":130,"h":90,"e":[["speed","parent().par.Playspeed if op('null_mix')[5] < 0.999 else 0"],["index","me.time.frame"],["timecodeop","tdu.Timecode()"]]},{"n":"movie_b2","ty":"moviefileinTOP","f":"TOP","x":-175,"y":-150,"w":130,"h":90,"e":[["speed","parent().par.Playspeed if op('null_mix')[1] > 0.001 else 0"],["index","me.time.frame"],["timecodeop","tdu.Timecode()"]]},{"n":"movie_b3","ty":"moviefileinTOP","f":"TOP","x":-350,"y":-150,"w":130,"h":90,"e":[["speed","parent().par.Playspeed if op('null_mix')[2] > 0.001 else 0"],["index","me.time.frame"],["timecodeop","tdu.Timecode()"]]},{"n":"movie_b4","ty":"moviefileinTOP","f":"TOP","x":-525,"y":-150,"w":130,"h":90,"e":[["speed","parent().par.Playspeed if op('null_mix')[3] > 0.001 else 0"],["index","me.time.frame"],["timecodeop","tdu.Timecode()"]]},{"n":"movie_b5","ty":"moviefileinTOP","f":"TOP","x":-700,"y":-150,"w":130,"h":90,"e":[["speed","parent().par.Playspeed if op('null_mix')[4] > 0.001 else 0"],["index","me.time.frame"],["timecodeop","tdu.Timecode()"]]},{"n":"movie_b6","ty":"moviefileinTOP","f":"TOP","x":-875,"y":-150,"w":130,"h":90,"e":[["speed","parent().par.Playspeed if op('null_mix')[5] > 0.001 else 0"],["index","me.time.frame"],["timecodeop","tdu.Timecode()"]]},{"n":"null_mix","ty":"nullCHOP","f":"CHOP","x":525,"y":-650,"w":130,"h":90,"i":["mix_ramp"],"e":[["autoexportroot","parent()"]]},{"n":"null_out","ty":"nullTOP","f":"TOP","x":525,"y":-75,"w":130,"h":90,"i":["glsl_media"]},{"n":"out_sel2","ty":"renderselectTOP","f":"TOP","x":1225,"y":-225,"w":130,"h":90,"rf":["glsl_media"]},{"n":"out_sel3","ty":"renderselectTOP","f":"TOP","x":1225,"y":-375,"w":130,"h":90,"rf":["glsl_media"]},{"n":"out_sel4","ty":"renderselectTOP","f":"TOP","x":1225,"y":-525,"w":130,"h":90,"rf":["glsl_media"]},{"n":"out_sel5","ty":"renderselectTOP","f":"TOP","x":1225,"y":-675,"w":130,"h":90,"rf":["glsl_media"]},{"n":"out_sel6","ty":"renderselectTOP","f":"TOP","x":1225,"y":-825,"w":130,"h":90,"rf":["glsl_media"]},{"n":"rand_tex","ty":"choptoTOP","f":"TOP","x":1050,"y":-650,"w":130,"h":90,"rf":["rand_chop"]},{"n":"am_levels","ty":"constantCHOP","f":"CHOP","x":0,"y":-1100,"w":130,"h":90,"e":[["const0value","op('audiomod').module.gated(parent(), 0)"],["rate","me.time.rate"],["autoexportroot","parent()"],["const1value","op('audiomod').module.gated(parent(), 1)"],["const2value","op('audiomod').module.gated(parent(), 2)"],["const3value","op('audiomod').module.gated(parent(), 3)"]]},{"n":"am_select","ty":"selectCHOP","f":"CHOP","x":175,"y":-1300,"w":130,"h":90,"i":["in1"],"e":[["channames","parent().par.Audiochan.eval().strip() or '*'"],["autoexportroot","parent()"]]},{"n":"beat_rate","ty":"constantCHOP","f":"CHOP","x":0,"y":-350,"w":130,"h":90,"e":[["const0value","op('util').module.rate(parent())"],["rate","me.time.rate"],["autoexportroot","parent()"]]},{"n":"beat_tick","ty":"constantCHOP","f":"CHOP","x":0,"y":-1450,"w":130,"h":90,"e":[["const0value","int(op('null_beats')[0]) if parent().par.Breakpause and parent().par.Audio else 0"],["rate","me.time.rate"],["autoexportroot","parent()"]]},{"n":"exec_beat","ty":"chopexecuteDAT","f":"DAT","x":1050,"y":-350,"w":130,"h":90,"e":[["active","op('util').module.trigger_on(parent(), 'beat')"],["fromop","parent()"]],"rf":["null_step"]},{"n":"exec_tick","ty":"chopexecuteDAT","f":"DAT","x":350,"y":-1450,"w":130,"h":90,"e":[["fromop","parent()"]],"rf":["null_tick"]},{"n":"null_step","ty":"nullCHOP","f":"CHOP","x":875,"y":-350,"w":130,"h":90,"i":["slope_every"],"e":[["autoexportroot","parent()"]]},{"n":"null_tick","ty":"nullCHOP","f":"CHOP","x":175,"y":-1450,"w":130,"h":90,"i":["beat_tick"],"e":[["autoexportroot","parent()"]]},{"n":"out_blank","ty":"constantTOP","f":"TOP","x":1400,"y":100,"w":130,"h":90},{"n":"rand_chop","ty":"dattoCHOP","f":"CHOP","x":875,"y":-650,"w":130,"h":90,"e":[["rowindexend","me.inputTable.numRows - 1"],["rowexpr","re.match('.*',me.inputCell.val) != None"],["colindexend","me.inputTable.numCols - 1"],["colexpr","re.match('.*',me.inputCell.val) != None"],["autoexportroot","parent()"]],"rf":["rand_state"]},{"n":"am_hitnull","ty":"nullCHOP","f":"CHOP","x":350,"y":-950,"w":130,"h":90,"i":["am_hitlogic"],"e":[["cooktype","'always' if parent().par.Audio else 'selective'"],["autoexportroot","parent()"]]},{"n":"beat_speed","ty":"speedCHOP","f":"CHOP","x":175,"y":-350,"w":130,"h":90,"i":["beat_rate"],"e":[["autoexportroot","parent()"]]},{"n":"exec_start","ty":"executeDAT","f":"DAT","x":350,"y":400,"w":130,"h":90,"e":[["fromop","parent()"]]},{"n":"glsl_media","ty":"glslmultiTOP","f":"TOP","x":350,"y":-75,"w":130,"h":90,"i":["in_sw_a1","in_sw_b1","in_sw_a2","in_sw_b2","in_sw_a3","in_sw_b3","in_sw_a4","in_sw_b4","in_sw_a5","in_sw_b5","in_sw_a6","in_sw_b6","rand_tex"],"e":[["numcolorbufs","parent().par.Outputs"],["vec0valuex","parent().par.Scale"],["vec0valuey","parent().par.Rotate * 0.01745329"],["vec0valuez","parent().par.Posx"],["vec0valuew","parent().par.Posy"],["resolutionw","mod('util').size(parent())[0]"],["resolutionh","mod('util').size(parent())[1]"],["vec1valuex","['fill', 'fit', 'fitoutside', 'native'].index(parent().par.Fit.eval())"],["vec1valuey","['zero', 'hold', 'repeat', 'mirror'].index(parent().par.Extend.eval())"],["vec1valuez","float(parent().par.Flipx)"],["vec1valuew","float(parent().par.Flipy)"],["vec2valuex","parent().par.Backgroundr"]],"rf":["glsl_media_pixel"]},{"n":"lane_blank","ty":"constantTOP","f":"TOP","x":-1050,"y":-600,"w":130,"h":90},{"n":"mix_target","ty":"constantCHOP","f":"CHOP","x":0,"y":-650,"w":130,"h":90,"e":[["rate","me.time.rate"],["autoexportroot","parent()"]]},{"n":"null_beats","ty":"nullCHOP","f":"CHOP","x":350,"y":-350,"w":130,"h":90,"i":["beat_src"],"e":[["autoexportroot","parent()"]]},{"n":"param_exec","ty":"parameterexecuteDAT","f":"DAT","x":175,"y":400,"w":130,"h":90,"e":[["fromop","parent()"]],"rf":[".."]},{"n":"rand_state","ty":"tableDAT","f":"DAT","x":700,"y":-650,"w":130,"h":90},{"n":"am_exec_hit","ty":"chopexecuteDAT","f":"DAT","x":525,"y":-950,"w":130,"h":90,"e":[["fromop","parent()"]],"rf":["am_hitnull"]},{"n":"am_hitlogic","ty":"logicCHOP","f":"CHOP","x":175,"y":-950,"w":130,"h":90,"i":["am_hitin"],"e":[["autoexportroot","parent()"]]},{"n":"limit_every","ty":"limitCHOP","f":"CHOP","x":525,"y":-350,"w":130,"h":90,"i":["null_beats"],"e":[["vstep","float(parent().par.Every.eval())"],["autoexportroot","parent()"]]},{"n":"slope_every","ty":"slopeCHOP","f":"CHOP","x":700,"y":-350,"w":130,"h":90,"i":["limit_every"],"e":[["autoexportroot","parent()"]]},{"n":"am_param_exec","ty":"parameterexecuteDAT","f":"DAT","x":525,"y":-1100,"w":130,"h":90,"e":[["fromop","parent()"]],"rf":[".."]},{"n":"glsl_media_info","ty":"infoDAT","f":"DAT","x":525,"y":250,"w":130,"h":90,"rf":["glsl_media"]},{"n":"glsl_media_pixel","ty":"textDAT","f":"DAT","x":350,"y":250,"w":130,"h":90}],"notes":{"Folder":"Vacío = no carga nada (un Folder DAT vacío listaría la carpeta del proyecto)","Order":"Random (nunca repite el actual) / Sequential","Next":"Cambio manual (con cualquier Trigger)","Rescan":"Vuelve a leer la carpeta y arranca","Playspeed":"Todas las salidas","Current":"Solo lectura","Files":"Solo lectura, por expresión","Warning":"Solo lectura: nº de GIF / imágenes &gt; 2 MB y sugerencia de convertir a HAP","Outputs":"1–6 salidas (<code>out1<\/code>…<code>out6<\/code>); las de más no cocinan","Changemode":"Together (todas en cada cambio) / Stagger (la vía k, (k − 1) / N del intervalo Every después) / One at a Time (una por cambio, por turnos)","Unique":"Ninguna vía muestra ni precarga un archivo que tenga otra; con pocos archivos se permite repetir","Trigger":"Beat / Input (in1 pulses) / Beat + Input / Manual (Next only) / Audio Hit (in1) / Beat + Audio Hit. Con Audio off, los de golpe van por Beat; con Audio on, Input = Audio Hit","Hitevery":"1.2. 1–32: un cambio cada N golpes (Stagger los reparte al ritmo medio de los golpes)","Bpm":"Tempo propio, solo con Sync = Manual","Fade":"Fundido lineal A↔B; con Beat se limita al 80 % del intervalo","Fit":"Fill (estirar) / Fit Best / Fit Outside / Native Resolution","Scale":"Sobre el encaje","Rotate":"Antihorario","Posx":"Normalizado: 0 = centro, ±1 = bordes","Posy":"Normalizado: 0 = centro, ±1 = bordes","Flipx":"Espejo, como se ve","Flipy":"Espejo, como se ve","Extend":"Zero (fondo, borde antialiasado) / Hold / Repeat / Mirror","Spin":"Giro de cada forma","Scrollx":"Con Repeat / Mirror = mosaico infinito","Scrolly":"Con Repeat / Mirror = mosaico infinito","Pulse":"Escala × (1 + Pulse · (1 − fase)²): golpe en el beat y cae","Randrotate":"Sorteado en cada cambio para la fuente que entra","Randpos":"Normalizado","Randscale":"Se suma a Scale","Randflip":"50 % de las veces","Audio":"Off: los slots de audio dejan el par tal cual; los modos de golpe vuelven a beats","Audiosource":"Input (in N) / audioCTRL (no cable)","Audioctrl":"Menú vivo: hermanos primero, después el resto del proyecto","Audioinput":"Auto (Raw si &gt; 1 kHz) / Level (0-1) / Raw Audio","Audiochan":"Con Level: canal del nivel; <code>band1..3<\/code> se usan si existen","Lowsplit":"Solo Raw","Highsplit":"Solo Raw","Audiogain":"Solo Raw; × compensación interna por banda (1 / 2,5 / 10 / 1)","Lowtrim":"Por banda, también con audioCTRL","Midtrim":"Por banda, también con audioCTRL","Hightrim":"Por banda, también con audioCTRL","Audiogate":"Por debajo, 0; encima se reescala a 0..1","Audiolag":"Lag de subida y bajada","Hitlevel":"Umbral del golpe (mínimo 0,12 s entre golpes)","Breakpause":"Opcional: Off = sigue a beat siempre","Breaktime":"0,25–16","Breakdrop":"El primer golpe tras el break cambia al momento","Inbreak":"Se actualiza una vez por beat","Levellow":"Lectura","Levelmid":"Lectura","Levelhigh":"Lectura","Levelfull":"Lectura","Hits":"Nº de golpes","Outres":"<code>Project<\/code>: la resolución del proyecto · <code>Custom<\/code>: la de Output Size","Outsize1":"Con Canvas Custom","Outsize2":"Con Canvas Custom","Backgroundr":"Visible en las bandas de Fit","Backgroundg":"Visible en las bandas de Fit","Backgroundb":"Visible en las bandas de Fit","Backgrounda":"Visible en las bandas de Fit","Version":"Versión del módulo","Module":"Nombre original del módulo","Docs":"Solo lectura","Author":"Firma","License":"Puedes usarlo, cambiarlo y compartirlo citando a l1vmet3s.av","Attribution":"Texto para citar","Licenseurl":"La licencia entera"},"types":{"analyzeCHOP":["Resumeix molts valors en un: mitjana, màxim, potència.","Resume muchos valores en uno: media, máximo, potencia.","Sums up many values into one: average, maximum, power."],"audiofilterCHOP":["Deixa passar una part del so: greus, mitjos o aguts.","Deja pasar una parte del sonido: graves, medios o agudos.","Lets part of the sound through: lows, mids or highs."],"chopexecuteDAT":["Executa Python quan canvia un canal: el cop d'un beat, per exemple.","Ejecuta Python cuando cambia un canal: el golpe de un beat, por ejemplo.","Runs Python when a channel changes: a beat hit, for instance."],"choptoTOP":["Converteix canals en una textura perquè un shader els llegeixi.","Convierte canales en una textura para que un shader los lea.","Turns channels into a texture so a shader can read them."],"constantCHOP":["Números fixos o calculats amb una expressió.","Números fijos o calculados con una expresión.","Fixed numbers, or numbers computed by an expression."],"constantTOP":["Un color pla, o una imatge buida d'un píxel que no costa res.","Un color plano, o una imagen vacía que no cuesta nada.","A flat colour, or an empty image that costs nothing."],"dattoCHOP":["Converteix una taula en canals.","Convierte una tabla en canales.","Turns a table into channels."],"executeDAT":["Executa Python al començament o al final de cada frame, o en carregar.","Ejecuta Python al principio o al final de cada frame, o al cargar.","Runs Python at the start or end of each frame, or on load."],"folderDAT":["Llista els fitxers d'una carpeta.","Lista los archivos de una carpeta.","Lists the files in a folder."],"glslmultiTOP":["Un shader amb moltes entrades o diverses sortides.","Un shader con muchas entradas o varias salidas.","A shader with many inputs or several outputs."],"inCHOP":["Entrada de números del mòdul.","Entrada de números del módulo.","The module's number input."],"infoDAT":["Informa d'un altre operador: aquí, els errors de compilació del shader.","Informa de otro operador: aquí, los errores de compilación del shader.","Reports on another operator: here, the shader's compile errors."],"lagCHOP":["Suavitza un senyal: atac i caiguda.","Suaviza una señal: ataque y caída.","Smooths a signal: attack and release."],"limitCHOP":["Limita o arrodoneix un valor.","Limita o redondea un valor.","Clamps or rounds a value."],"logicCHOP":["Converteix un valor en 0 o 1 segons un llindar.","Convierte un valor en 0 o 1 según un umbral.","Turns a value into 0 or 1 by a threshold."],"mathCHOP":["Opera amb canals: multiplica, suma, canvia de rang.","Opera con canales: multiplica, suma, cambia de rango.","Operates on channels: multiplies, adds, remaps."],"mergeCHOP":["Ajunta canals de diversos CHOP.","Junta canales de varios CHOP.","Joins channels from several CHOPs."],"moviefileinTOP":["Reprodueix un vídeo o obre una imatge.","Reproduce un vídeo o abre una imagen.","Plays a video or opens an image."],"nullCHOP":["No fa res: és el punt net d'on llegeixen els altres.","No hace nada: es el punto limpio de donde leen los demás.","Does nothing: it's the clean point others read from."],"nullTOP":["No fa res: el punt net d'on llegeixen els altres.","No hace nada: el punto limpio de donde leen los demás.","Does nothing: the clean point others read from."],"outTOP":["Sortida d'imatge del mòdul.","Salida de imagen del módulo.","The module's image output."],"parameterexecuteDAT":["Executa Python quan canvia un paràmetre del panell.","Ejecuta Python cuando cambia un parámetro del panel.","Runs Python when a panel parameter changes."],"renderselectTOP":["Agafa una altra de les imatges que va deixar un render o un shader.","Coge otra de las imágenes que dejó un render o un shader.","Takes another of the images left by a render or shader."],"selectCHOP":["Tria canals d'un altre CHOP.","Elige canales de otro CHOP.","Picks channels from another CHOP."],"slopeCHOP":["Mesura quant canvia un valor d'un frame al següent.","Mide cuánto cambia un valor de un frame al siguiente.","Measures how much a value changes between frames."],"speedCHOP":["Suma amb el temps: converteix velocitat en posició. Així es compten els beats.","Suma con el tiempo: convierte velocidad en posición. Así se cuentan los beats.","Adds up over time: turns speed into position. That's how beats are counted."],"switchCHOP":["Tria una de les entrades.","Elige una de las entradas.","Picks one of its inputs."],"switchTOP":["Tria una imatge. La que no es tria no es calcula.","Elige una imagen. La que no se elige no se calcula.","Picks an image. The one not picked isn't computed."],"tableDAT":["Una taula de files i columnes.","Una tabla de filas y columnas.","A table of rows and columns."],"textDAT":["Text: codi Python, un shader o una nota.","Texto: código Python, un shader o una nota.","Text: Python code, a shader or a note."]}}</script>
+</main>
+<div class="wrap"><footer><span>l1vmet3s.av · <a href="https://github.com/l1vmet3s/touchdesigner">GitHub</a></span><span class="cc"><b>CC BY 4.0</b> <span data-l="ca" lang="ca"><a href="https://creativecommons.org/licenses/by/4.0/deed.ca">Creative Commons Reconeixement 4.0</a></span><span data-l="es" lang="es"><a href="https://creativecommons.org/licenses/by/4.0/deed.es">Creative Commons Reconocimiento 4.0</a></span><span data-l="en" lang="en"><a href="https://creativecommons.org/licenses/by/4.0/deed.en">Creative Commons Attribution 4.0</a></span></span></footer></div>
+<script src="docs.js"></script>
+</body>
+</html>

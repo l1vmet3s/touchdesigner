@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ditherFX · l1vmet3s.av</title>
+<meta name="description" content="Reduces the image to a few colours with eight patterns: Bayer, noise, halftone dots, lines and crosshatch.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Redaction+35:ital,wght@0,400;0,700;1,400&family=Datatype:wdth,wght@50..100,100..900&display=swap">
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+<div class="top"><div class="wrap"><a class="brand" href="index.html">l1vmet3s<span>.av</span></a><nav><a href="index.html" aria-current="page"><span data-l="ca" lang="ca">Mòduls</span><span data-l="es" lang="es">Módulos</span><span data-l="en" lang="en">Modules</span></a><a href="news.html"><span data-l="ca" lang="ca">Novetats</span><span data-l="es" lang="es">Novedades</span><span data-l="en" lang="en">News</span></a><a href="start.html"><span data-l="ca" lang="ca">Començar</span><span data-l="es" lang="es">Empezar</span><span data-l="en" lang="en">Start</span></a><a href="concepts.html"><span data-l="ca" lang="ca">Idees</span><span data-l="es" lang="es">Ideas</span><span data-l="en" lang="en">Ideas</span></a><a href="method.html"><span data-l="ca" lang="ca">Taller</span><span data-l="es" lang="es">Taller</span><span data-l="en" lang="en">Workshop</span></a></nav>
+<div class="langs" role="group" aria-label="Idioma"><button data-lang="ca">CA</button><button data-lang="es">ES</button><button data-lang="en">EN</button></div></div></div>
+<main>
+<div class="r-fx"><header class="wrap mh"><div class="crumb"><a href="index.html"><span data-l="ca" lang="ca">Mòduls</span><span data-l="es" lang="es">Módulos</span><span data-l="en" lang="en">Modules</span></a><span>/</span><a href="index.html?fam=FX#moduls">FX</a></div>
+<h1>dither<i>FX</i></h1><p class="lead"><span data-l="ca" lang="ca">Redueix la imatge a pocs colors amb vuit trames: Bayer, soroll, punts d&#x27;impressió, línies i crosshatch.</span><span data-l="es" lang="es">Reduce la imagen a pocos colores con ocho tramas: Bayer, ruido, puntos de impresión, líneas y crosshatch.</span><span data-l="en" lang="en">Reduces the image to a few colours with eight patterns: Bayer, noise, halftone dots, lines and crosshatch.</span></p>
+<div class="facts"><span>v<b>2.0.0</b></span><span><b>27</b> <span data-l="ca" lang="ca">controls</span><span data-l="es" lang="es">controles</span><span data-l="en" lang="en">controls</span></span><span><b>9</b> <span data-l="ca" lang="ca">operadors</span><span data-l="es" lang="es">operadores</span><span data-l="en" lang="en">operators</span></span><span><b>121</b> <span data-l="ca" lang="ca">línies de codi</span><span data-l="es" lang="es">líneas de código</span><span data-l="en" lang="en">lines of code</span></span><span><b>8</b> KB</span></div><div class="getbar"><a class="btn primary" href="../tox/FX/ditherFX.tox" download><span data-l="ca" lang="ca">Baixa</span><span data-l="es" lang="es">Descargar</span><span data-l="en" lang="en">Download</span> ditherFX.tox</a></div></header>
+<div class="wrap mbody"><aside class="rail"><ol><li><a href="#look"><span data-l="ca" lang="ca">Mirar</span><span data-l="es" lang="es">Mirar</span><span data-l="en" lang="en">Look</span></a></li><li><a href="#use"><span data-l="ca" lang="ca">Usar</span><span data-l="es" lang="es">Usar</span><span data-l="en" lang="en">Use</span></a></li><li><a href="#pars"><span data-l="ca" lang="ca">Paràmetres</span><span data-l="es" lang="es">Parámetros</span><span data-l="en" lang="en">Parameters</span></a></li><li><a href="#understand"><span data-l="ca" lang="ca">Entendre</span><span data-l="es" lang="es">Entender</span><span data-l="en" lang="en">Understand</span></a></li><li><a href="#inside"><span data-l="ca" lang="ca">Per dins</span><span data-l="es" lang="es">Por dentro</span><span data-l="en" lang="en">Inside</span></a></li><li><a href="#workshop"><span data-l="ca" lang="ca">Taller</span><span data-l="es" lang="es">Taller</span><span data-l="en" lang="en">Workshop</span></a></li></ol></aside><div>
+<section id="look" aria-label="Look">
+<div class="mimg"><img src="img/ditherFX.webp" width="1120" height="630" alt="ditherFX"></div>
+<div class="ports"><ul><li><b>in1</b><span class="fm">TOP</span></li></ul><div class="bx">ditherFX</div><ul class="o"><li><b>out1</b><span class="fm">TOP</span><em>dither</em></li></ul></div></section>
+<section id="use"><div class="sec-head"><h2><span data-l="ca" lang="ca">Usar</span><span data-l="es" lang="es">Usar</span><span data-l="en" lang="en">Use</span></h2></div><div class="stackv">
+<div class="try"><b><span data-l="ca" lang="ca">Prova això</span><span data-l="es" lang="es">Prueba esto</span><span data-l="en" lang="en">Try this</span></b><p><span data-l="ca" lang="ca">Connecta-hi un degradat i passa per tots els <code>Pattern</code>: cada trama és una manera de repartir els mateixos llindars.</span><span data-l="es" lang="es">Conéctale un degradado y pasa por todos los <code>Pattern</code>: cada trama es una forma de repartir los mismos umbrales.</span><span data-l="en" lang="en">Feed it a gradient and go through every <code>Pattern</code>: each one is a way of spreading the same thresholds.</span></p></div>
+<p class="esn"><span data-l="ca" lang="ca">Aquesta part és en castellà.</span><span data-l="es" lang="es"></span><span data-l="en" lang="en">This part is in Spanish.</span></p>
+<div class="md" lang="es"><ol><li>Arrastrar <code>tox/FX/ditherFX.tox</code> y cablear la imagen a <code>in1</code>; la salida mantiene la resolución y el alpha de la entrada.</li><li>Dither: Pattern, Pixel Size (resolución) y Pattern Scale / Angle (tamaño y giro de la trama).</li><li>Tone para llevar la imagen al rango útil antes de tramar (Contrast, Gamma; Threshold desplaza el reparto entre claro y oscuro).</li><li>Color: Mono (Shadows / Lights, Levels para grises), RGB (Levels por canal) o Inks 2–4. Para fondo transparente, alpha 0 en Lights (o en Shadows). Previsualizar sobre un fondo de color: el visor de TOPs ignora el alpha.</li></ol></div>
+<h3><span data-l="ca" lang="ca">Va bé amb</span><span data-l="es" lang="es">Va bien con</span><span data-l="en" lang="en">Goes well with</span></h3><div class="mate"><a class="r-fx" href="bwFX.html">bwFX</a></div>
+</div></section>
+<section id="pars"><div class="sec-head"><h2><span data-l="ca" lang="ca">Paràmetres</span><span data-l="es" lang="es">Parámetros</span><span data-l="en" lang="en">Parameters</span></h2></div><p class="hint" style="margin-bottom:16px"><span data-l="ca" lang="ca">El panell real del mòdul amb els seus valors per defecte. Prem una fila per saber què fa; les notes són en castellà.</span><span data-l="es" lang="es">El panel real del módulo con sus valores por defecto. Pulsa una fila para saber qué hace.</span><span data-l="en" lang="en">The module's real panel with its default values. Press a row to see what it does; notes are in Spanish.</span></p><div class="pp" id="panel"></div></section>
+<section id="understand"><div class="sec-head"><h2><span data-l="ca" lang="ca">Entendre</span><span data-l="es" lang="es">Entender</span><span data-l="en" lang="en">Understand</span></h2></div><div class="stackv"><p class="big"><span data-l="ca" lang="ca">Cada píxel es compara amb un llindar que canvia segons la seva posició. L&#x27;ull barreja els punts i veu el to original, encara que només hi hagi dos colors.</span><span data-l="es" lang="es">Cada píxel se compara con un umbral que cambia según su posición. El ojo mezcla los puntos y ve el tono original, aunque solo haya dos colores.</span><span data-l="en" lang="en">Each pixel is compared with a threshold that changes with its position. The eye blends the dots and sees the original tone even with only two colours.</span></p>
+<p class="esn"><span data-l="ca" lang="ca">Aquesta part és en castellà.</span><span data-l="es" lang="es"></span><span data-l="en" lang="en">This part is in Spanish.</span></p><div class="cards" lang="es"><div class="card"><h3>Con más detalle</h3><p>Una rejilla de celdas (la media de cada una por mipmap) y un shader que hace una sola lectura por píxel: &lt; 0,1 ms. Todos los patrones están diseñados para que el tono salga lineal (comprobado con una rampa), y la salida va premultiplicada y respeta el alpha de la entrada.</p></div><div class="card"><h3>La idea</h3><p>El aspecto de pantalla de 1 bit, impresión o pixel art sobre cualquier imagen, con el fondo transparente para componerlo encima de otra cosa.</p></div></div>
+<h3><span data-l="ca" lang="ca">Les idees que hi ha a sota</span><span data-l="es" lang="es">Las ideas que hay debajo</span><span data-l="en" lang="en">The ideas underneath</span></h3><div class="mate"><a href="concepts.html#alfa"><span data-l="ca" lang="ca">Vores netes</span><span data-l="es" lang="es">Bordes limpios</span><span data-l="en" lang="en">Clean edges</span></a><a href="concepts.html#atzar"><span data-l="ca" lang="ca">Atzar repetible</span><span data-l="es" lang="es">Azar repetible</span><span data-l="en" lang="en">Repeatable randomness</span></a></div>
+</div></section>
+<section id="inside"><div class="sec-head"><h2><span data-l="ca" lang="ca">Per dins</span><span data-l="es" lang="es">Por dentro</span><span data-l="en" lang="en">Inside</span></h2></div><div class="netbar" id="netbar"></div><div class="inside"><div class="net" id="net"></div><aside class="info" id="netinfo" aria-live="polite"></aside></div>
+<div style="margin-top:24px"><p class="esn"><span data-l="ca" lang="ca">Aquesta part és en castellà.</span><span data-l="es" lang="es"></span><span data-l="en" lang="en">This part is in Spanish.</span></p>
+<details class="fold "><summary>El recorrido de la señal <small>esquema en texto</small></summary><div class="in md"><pre class="code">in1 ─┬→ grid (Resolution TOP: ⌈w / Pixel Size⌉ × ⌈h / Pixel Size⌉, mipmap, rgba16float)
+     │        │
+     └────────┴→ dither (GLSL TOP, 2 entradas; pixeldat = dither_shader) → null_fx
+null_fx → cross1 (Dry/Wet) → switch1 (Bypass) → out1
+dither_info (Info DAT del GLSL) · build1 · build2</pre>
+<p>Entradas del shader <code>dither</code>: 0 = <code>in1</code> (marca la resolución de salida), 1 = <code>grid</code> (una muestra por celda, la media de la celda).</p></div></details>
+<details class="fold "><summary>Operador a operador <small>configuración clave</small></summary><div class="in md"><div class="table-wrap"><table><thead><tr><th>Operador</th><th>Configuración clave</th></tr></thead><tbody><tr><td><code>grid</code></td><td>Resolution TOP, Output Resolution Custom; <code>resolutionw/h</code> = <code>ceil(op(&#x27;in1&#x27;).width / Pixelsize)</code>; Input Filter <b>mipmap</b> (cada celda ≈ la media de sus píxeles); <b>rgba16float</b> (en 8 bit el tono pierde escalones antes de tramar)</td></tr><tr><td><code>dither</code></td><td>GLSL TOP, <code>pixeldat = dither_shader</code>, <code>computedat</code> vacío, Output Resolution = Use Input (la de <code>in1</code>), rgba8fixed; 8 uniforms en Vectors (tabla abajo)</td></tr><tr><td><code>dither_info</code></td><td>Info DAT apuntando a <code>dither</code> (log de compilación)</td></tr><tr><td><code>cross1</code></td><td>Cross = Dry/Wet; input 0 = <code>in1</code> (seco), input 1 = <code>null_fx</code></td></tr><tr><td><code>switch1</code></td><td>Index = Bypass; input 1 = <code>in1</code></td></tr></tbody></table></div>
+<p>Uniforms (<code>parent().par.X</code>):</p>
+<div class="table-wrap"><table><thead><tr><th>Uniform</th><th>x</th><th>y</th><th>z</th><th>w</th></tr></thead><tbody><tr><td><code>uGrid</code></td><td>Pixelsize</td><td>Patternscale</td><td>radians(Patternangle)</td><td>índice de Pattern (lista en la expresión)</td></tr><tr><td><code>uTone</code></td><td>Brightness</td><td>Contrast</td><td>Gamma</td><td>Threshold</td></tr><tr><td><code>uMode</code></td><td>índice de Colormode</td><td>Levels</td><td><code>int(Inkcount.eval())</code></td><td>Invert</td></tr><tr><td><code>uSeed</code></td><td><code>absTime.frame % 100000</code> con Animate, si no Seed</td><td></td><td></td><td></td></tr><tr><td><code>uInk0</code>–<code>uInk3</code></td><td>Shadows / Mid1 / Mid2 / Lights (RGBA)</td><td></td><td></td><td></td></tr></tbody></table></div>
+<p>Los menús se pasan con <code>[&#x27;a&#x27;, &#x27;b&#x27;].index(par.eval())</code> y <code>int(par.eval())</code>, nunca <code>int(par)</code> (§7).</p></div></details>
+</div>
+</section>
+<section id="workshop"><div class="sec-head"><h2><span data-l="ca" lang="ca">Taller</span><span data-l="es" lang="es">Taller</span><span data-l="en" lang="en">Workshop</span></h2></div><div class="stackv">
+<h3><span data-l="ca" lang="ca">El codi</span><span data-l="es" lang="es">El código</span><span data-l="en" lang="en">The code</span></h3><div><details class="fold src" id="src-dither_shader"><summary><code>dither_shader</code> <small>glsl · 121 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="glsl">// dither: una lectura de la rejilla por píxel; umbral del patrón por celda; tono; color.
+// Entradas: 0 = in1 (resolución de salida), 1 = grid (una muestra por celda, premultiplicada)
+out vec4 fragColor;
+uniform vec4 uGrid;    // x = Pixel Size px, y = Pattern Scale (celdas), z = ángulo (rad), w = patrón
+uniform vec4 uTone;    // x = Brightness, y = Contrast, z = Gamma, w = Threshold
+uniform vec4 uMode;    // x = modo (0 mono, 1 rgb, 2 inks), y = Levels, z = nº de tintas, w = Invert
+uniform vec4 uSeed;    // x = semilla (Seed, o el frame con Animate)
+uniform vec4 uInk0;    // RGBA: Shadows
+uniform vec4 uInk1;    // Mid 1
+uniform vec4 uInk2;    // Mid 2
+uniform vec4 uInk3;    // Lights
+
+float Bayer2(ivec2 p) { return float(((p.x ^ p.y) &amp; 1) * 2 + (p.y &amp; 1)) / 4.0; }   // [[0 2] [3 1]]
+float Bayer4(ivec2 p)
+{
+	return (Bayer2(p) + Bayer2(p &gt;&gt; 1) / 4.0);
+}
+float Bayer8(ivec2 p)
+{
+	return (Bayer2(p) + Bayer2(p &gt;&gt; 1) / 4.0 + Bayer2(p &gt;&gt; 2) / 16.0);
+}
+uint Hash(uint x)
+{
+	x ^= x &gt;&gt; 16; x *= 0x7feb352du;
+	x ^= x &gt;&gt; 15; x *= 0x846ca68bu;
+	x ^= x &gt;&gt; 16; return x;
+}
+vec2 Rot(vec2 v, float a) { float c = cos(a), s = sin(a); return vec2(c * v.x - s * v.y, s * v.x + c * v.y); }
+// área de un círculo de radio r (en celdas) recortado a su celda: lineal en cobertura hasta tapar las esquinas
+float DiskArea(float r)
+{
+	float A = 3.14159265 * r * r;
+	if (r &gt; 0.5)
+		A -= 4.0 * (r * r * acos(min(0.5 / r, 1.0)) - 0.5 * sqrt(r * r - 0.25));
+	return clamp(A, 0.0, 0.9999);
+}
+
+// umbral del patrón en [0, 1) para la celda (coordenadas de celda); 1 = hace falta mucha luz
+float Threshold(vec2 cell)
+{
+	int k = int(uGrid.w + 0.5);
+	float sc = max(uGrid.y, 1.0);
+	if (k &lt;= 2)
+	{
+		ivec2 q = ivec2(floor(cell / sc));
+		float t = k == 0 ? Bayer2(q) : k == 1 ? Bayer4(q) : Bayer8(q);
+		float n = k == 0 ? 4.0 : k == 1 ? 16.0 : 64.0;
+		return t + 0.5 / n;                       // centro del escalón
+	}
+	if (k == 3)
+	{
+		vec2 q = floor(cell / sc);
+		return fract(52.9829189 * fract(dot(q, vec2(0.06711056, 0.00583715))));   // IGN
+	}
+	if (k == 4)
+	{
+		uvec2 q = uvec2(ivec2(floor(cell / sc)) + 32768);
+		return float(Hash(q.x * 1973u + q.y * 9277u + uint(uSeed.x) * 26699u) &amp; 0xFFFFFFu) / 16777216.0;
+	}
+	// tramas: oscuro donde t &lt; 1 − tono → t = fracción del elemento ya cubierta a esa distancia
+	vec2 p = Rot(cell + 0.5, uGrid.z) / sc;
+	vec2 f = fract(p) - 0.5;
+	if (k == 5) return DiskArea(length(f));                              // puntos: área = oscuridad
+	float a = 2.0 * abs(f.y), b = 2.0 * abs(f.x);
+	if (k == 6) return a;                                                // líneas: ancho = oscuridad
+	return a &lt; 0.5 ? a : 0.5 + 0.5 * b;    // crosshatch: 1.ª trama hasta media celda, la 2.ª desde el 50 % (lineal)
+}
+
+float Tone(float v)
+{
+	v = (v - 0.5) * uTone.y + 0.5 + uTone.x;
+	v = pow(clamp(v, 0.0, 1.0), 1.0 / max(uTone.z, 0.01));
+	return uMode.w &gt; 0.5 ? 1.0 - v : v;
+}
+
+// cuantización con dither: L niveles, t = umbral
+float Quant(float v, float L, float t)
+{
+	return clamp(floor(v * (L - 1.0) + t), 0.0, L - 1.0) / (L - 1.0);
+}
+
+// tinta i de n, de oscura a clara: Shadows, (Mid 1), (Mid 2), Lights
+vec4 Ink(int i, int n) { return i == 0 ? uInk0 : i == n - 1 ? uInk3 : i == 1 ? uInk1 : uInk2; }
+
+void main()
+{
+	vec2 px = gl_FragCoord.xy;
+	vec2 cell = floor(px / max(uGrid.x, 1.0));
+	ivec2 gs = textureSize(sTD2DInputs[1], 0);
+	vec4 g = texelFetch(sTD2DInputs[1], clamp(ivec2(cell), ivec2(0), gs - 1), 0);
+	vec3 rgb = g.a &gt; 0.0 ? g.rgb / g.a : vec3(0.0);
+	float t = clamp(Threshold(cell) - uTone.w, 0.0, 0.9999);
+	float a = step(t, g.a);                                           // el alpha de la entrada, trameado
+	int mode = int(uMode.x + 0.5);
+	vec4 col;
+	if (mode == 1)
+	{
+		float L = max(uMode.y, 2.0);
+		vec3 v = vec3(Tone(rgb.r), Tone(rgb.g), Tone(rgb.b));
+		col = vec4(Quant(v.r, L, t), Quant(v.g, L, t), Quant(v.b, L, t), 1.0);
+	}
+	else
+	{
+		float v = Tone(dot(rgb, vec3(0.299, 0.587, 0.114)));
+		if (mode == 0)
+		{
+			float q = Quant(v, max(uMode.y, 2.0), t);
+			col = mix(uInk0, uInk3, q);
+		}
+		else
+		{
+			int n = clamp(int(uMode.z + 0.5), 2, 4);
+			float s = v * float(n - 1);
+			int i = min(int(floor(s)), n - 2);
+			col = Ink(s - float(i) &gt; t ? i + 1 : i, n);
+		}
+	}
+	a *= col.a;
+	fragColor = TDOutputSwizzle(vec4(col.rgb * a, a));
+}
+</pre></details></div>
+<div><p class="esn"><span data-l="ca" lang="ca">Aquesta part és en castellà.</span><span data-l="es" lang="es"></span><span data-l="en" lang="en">This part is in Spanish.</span></p>
+<details class="fold "><summary>Decisiones de diseño</summary><div class="in md"><ul><li><b>Rejilla precalculada + una lectura por píxel.</b> La v1 hacía Resolution abajo → Resolution arriba → GLSL. Ahora el Resolution TOP solo baja a la rejilla de celdas (mipmap ≈ media de la celda) y el shader, a resolución de salida, lee con <code>texelFetch</code> la celda de cada píxel: los bordes de celda quedan nítidos sin otro reescalado.</li><li><b>Todos los patrones como umbral sin estado</b> t ∈ [0, 1) por celda: <code>Quant(v, L, t) = floor(v·(L − 1) + t) / (L − 1)</code>. Si t se reparte de forma <b>uniforme</b> dentro de un elemento del patrón, la media de la salida es el tono de entrada (cobertura lineal). Así se diseñó cada patrón:<ul><li>Bayer recursivo <code>[[0 2] [3 1]]</code> (+ ½ escalón para centrar);</li><li>Halftone: t = área ya cubierta por un círculo de radio r recortado a la celda (los puntos crecen hasta tapar las esquinas);</li><li>Lines: t = 2·|y| (ancho = oscuridad); Crosshatch: la 1.ª trama hasta media celda y la 2.ª, en perpendicular, desde el 50 % de oscuridad.</li></ul></li><li><b>Pixel Size ≠ Pattern Scale.</b> Pixel Size es la resolución del dither (px por celda); Pattern Scale, cuántas celdas ocupa cada elemento del patrón. Con Bayer y Scale &gt; 1 la matriz se agranda en bloques.</li><li><b>Tintas en orden de tono</b> (Shadows → Mid 1 → Mid 2 → Lights): con la numeración Ink 1–4, 3 tintas quedaban oscura → blanca → amarilla por defecto. Mono usa Shadows y Lights, igual que Inks con 2.</li><li><b>Transparencia por tinta</b>: cada tinta es RGBA; la salida va premultiplicada y el alpha de la entrada se tramea con el mismo umbral (el borde de un recorte se dithera en vez de cortarse).</li><li><b>Levels</b> solo en Mono y RGB: en Inks el tono ya se reparte entre las tintas.</li><li>Sin difusión de error (necesita orden secuencial) ni tempo / audio en esta versión (pendiente de que el autor lo pida).</li></ul></div></details>
+<details class="fold "><summary>Lo que falló y cómo se arregló</summary><div class="in md"><div class="table-wrap"><table><thead><tr><th>Síntoma</th><th>Causa</th><th>Solución</th></tr></thead><tbody><tr><td>Bayer 2×2 en rayas verticales; Bayer 4 / 8 en columnas</td><td>Matriz 2×2 mal ordenada (<code>[[0 3] [1 2]]</code>): al 50 % se encendía una columna sí y otra no</td><td><code>((x ^ y) &amp; 1)·2 + (y &amp; 1)</code> = <code>[[0 2] [3 1]]</code> (damero al 50 %)</td></tr><tr><td>Halftone demasiado claro en los medios</td><td>t = 1 − 2r²: el punto crecía en radio, no en área</td><td>t = área del círculo recortado a la celda</td></tr><tr><td>Crosshatch más oscuro de lo debido (error 0,13 en la rampa)</td><td>La 2.ª trama se sumaba a la 1.ª, que seguía creciendo</td><td>1.ª trama hasta media celda; la 2.ª, solo fuera de ella, desde el 50 % (error 0,05 con Shadows ≠ negro)</td></tr><tr><td>Mid 1 / Mid 2 no se podían editar</td><td><code>enableExpr</code> con <code>int(me.par.Inkcount)</code>: sobre un menú da el <b>índice</b> (0–2), no el valor</td><td><code>int(me.par.Inkcount.eval())</code></td></tr><tr><td>Con 3 tintas, gradiente oscuro → blanco → amarillo</td><td>Tintas numeradas Ink 1–4 con la 4 como &quot;luces&quot;</td><td>Shadows / Mid 1 / Mid 2 / Lights</td></tr><tr><td>En pruebas a 1080p la salida seguía a 1280 × 720</td><td>Licencia no comercial: ningún TOP pasa de 1280 px</td><td>Medir a 1280 × 720</td></tr></tbody></table></div></div></details>
+<details class="fold "><summary>Cuánto cuesta</summary><div class="in md"><p>1280 × 720 (tope de la licencia), RTX 3060 laptop, media de 30 frames con cook forzado:</p>
+<div class="table-wrap"><table><thead><tr><th>Caso</th><th><code>grid</code> GPU</th><th><code>dither</code> GPU</th></tr></thead><tbody><tr><td>Pixel Size 1, Halftone, Inks 4</td><td>0,032 ms</td><td>0,042 ms</td></tr><tr><td>Pixel Size 2, Random, RGB</td><td>0,014 ms</td><td>0,038 ms</td></tr><tr><td>Pixel Size 4, Bayer 8, Mono</td><td>0,012 ms</td><td>0,033 ms</td></tr></tbody></table></div>
+<p>Total &lt; 0,08 ms; a 1080p (2,25× píxeles) del orden de 0,15 ms. Tono comprobado con una rampa negro → blanco (media en 16 franjas frente al tono): error máximo 0,002–0,01 en todos los patrones salvo Bayer 2×2 (0,09: solo 5 tonos).</p></div></details>
+</div>
+</div></section>
+<div class="pn"><a class="r-fx" href="sliceRadialFX.html">← sliceRadialFX</a><a class="r-fx" href="decayFX.html">decayFX →</a></div></div></div></div>
+<script type="application/json" id="mod-data">{"name":"ditherFX","ver":"2.0.0","pages":[{"page":"Dither","pars":[{"n":"Pattern","l":"Pattern","s":"Menu","t":"Pattern","d":"bayer8","m":["Bayer 2×2","Bayer 4×4","Bayer 8×8","Noise (blue-ish)","Random (white)","Halftone (dots)","Lines","Crosshatch"],"mn":["bayer2","bayer4","bayer8","noise","random","halftone","lines","crosshatch"]},{"n":"Pixelsize","l":"Pixel Size (px)","s":"Int","t":"Pixelsize","d":2,"r":[1.0,32.0]},{"n":"Patternscale","l":"Pattern Scale (cells)","s":"Float","t":"Patternscale","d":1.0,"r":[1.0,16.0]},{"n":"Patternangle","l":"Pattern Angle (deg)","s":"Float","t":"Patternangle","d":45.0,"r":[-90.0,90.0]},{"n":"Levels","l":"Levels","s":"Int","t":"Levels","d":2,"r":[2.0,16.0]},{"n":"Seed","l":"Seed","s":"Int","t":"Seed","d":1,"r":[0.0,9999.0]},{"n":"Animate","l":"Animate Random","s":"Toggle","t":"Animate","d":false}]},{"page":"Tone","pars":[{"n":"Brightness","l":"Brightness","s":"Float","t":"Brightness","d":0.0,"r":[-1.0,1.0]},{"n":"Contrast","l":"Contrast","s":"Float","t":"Contrast","d":1.0,"r":[0.0,3.0]},{"n":"Gamma","l":"Gamma","s":"Float","t":"Gamma","d":1.0,"r":[0.2,3.0]},{"n":"Threshold","l":"Threshold","s":"Float","t":"Threshold","d":0.0,"r":[-0.5,0.5]},{"n":"Invert","l":"Invert","s":"Toggle","t":"Invert","d":false}]},{"page":"Color","pars":[{"n":"Colormode","l":"Color Mode","s":"Menu","t":"Colormode","d":"mono","m":["Mono","RGB","Inks"],"mn":["mono","rgb","inks"]},{"n":"Inkcount","l":"Inks","s":"Menu","t":"Inkcount","d":"3","m":["2","3","4"],"mn":["2","3","4"]},{"n":"Shadowsr","l":"Shadows","s":"RGBA","t":"Shadows","d":0.05,"r":[0.0,1.0]},{"n":"Shadowsg","l":"Shadows","s":"RGBA","t":"Shadows","d":0.05,"r":[0.0,1.0]},{"n":"Shadowsb","l":"Shadows","s":"RGBA","t":"Shadows","d":0.1,"r":[0.0,1.0]},{"n":"Shadowsa","l":"Shadows","s":"RGBA","t":"Shadows","d":1.0,"r":[0.0,1.0]},{"n":"Mid1r","l":"Mid 1","s":"RGBA","t":"Mid1","d":0.9,"r":[0.0,1.0]},{"n":"Mid1g","l":"Mid 1","s":"RGBA","t":"Mid1","d":0.2,"r":[0.0,1.0]},{"n":"Mid1b","l":"Mid 1","s":"RGBA","t":"Mid1","d":0.25,"r":[0.0,1.0]},{"n":"Mid1a","l":"Mid 1","s":"RGBA","t":"Mid1","d":1.0,"r":[0.0,1.0]},{"n":"Mid2r","l":"Mid 2","s":"RGBA","t":"Mid2","d":1.0,"r":[0.0,1.0]},{"n":"Mid2g","l":"Mid 2","s":"RGBA","t":"Mid2","d":0.8,"r":[0.0,1.0]},{"n":"Mid2b","l":"Mid 2","s":"RGBA","t":"Mid2","d":0.15,"r":[0.0,1.0]},{"n":"Mid2a","l":"Mid 2","s":"RGBA","t":"Mid2","d":1.0,"r":[0.0,1.0]},{"n":"Lightsr","l":"Lights","s":"RGBA","t":"Lights","d":1.0,"r":[0.0,1.0]},{"n":"Lightsg","l":"Lights","s":"RGBA","t":"Lights","d":1.0,"r":[0.0,1.0]},{"n":"Lightsb","l":"Lights","s":"RGBA","t":"Lights","d":1.0,"r":[0.0,1.0]},{"n":"Lightsa","l":"Lights","s":"RGBA","t":"Lights","d":1.0,"r":[0.0,1.0]}]},{"page":"FX","pars":[{"n":"Drywet","l":"Dry/Wet","s":"Float","t":"Drywet","d":1.0,"r":[0.0,1.0]},{"n":"Bypass","l":"Bypass","s":"Toggle","t":"Bypass","d":false}]},{"page":"About","pars":[{"n":"Version","l":"Version","s":"Str","t":"Version","ro":1,"d":"2.0.0"},{"n":"Module","l":"Module","s":"Str","t":"Module","ro":1,"d":"ditherFX · Módulo 1 · FX"},{"n":"Docs","l":"Docs","s":"Str","t":"Docs","ro":1,"d":"docs/modulos/ditherFX_documentacion.md"},{"n":"Author","l":"Author","s":"Str","t":"Author","ro":1,"sec":1,"d":"l1vmet3s.av"},{"n":"License","l":"License","s":"Str","t":"License","ro":1,"d":"CC BY 4.0 · Creative Commons Attribution 4.0 International"},{"n":"Attribution","l":"Attribution","s":"Str","t":"Attribution","ro":1,"d":"ditherFX 2.0.0 by l1vmet3s.av, CC BY 4.0"},{"n":"Licenseurl","l":"License URL","s":"Str","t":"Licenseurl","ro":1,"d":"https://creativecommons.org/licenses/by/4.0/"}]}],"net":[{"n":"in1","ty":"inTOP","f":"TOP","x":-600,"y":0,"w":130,"h":90},{"n":"grid","ty":"resolutionTOP","f":"TOP","x":-425,"y":-150,"w":130,"h":90,"i":["in1"],"e":[["resolutionw","max(1, int(math.ceil(op('in1').width / max(parent().par.Pixelsize.eval(), 1))))"],["resolutionh","max(1, int(math.ceil(op('in1').height / max(parent().par.Pixelsize.eval(), 1))))"]]},{"n":"out1","ty":"outTOP","f":"TOP","x":450,"y":0,"w":130,"h":90,"i":["switch1"]},{"n":"cross1","ty":"crossTOP","f":"TOP","x":100,"y":0,"w":130,"h":90,"i":["in1","null_fx"],"e":[["cross","parent().par.Drywet"]]},{"n":"dither","ty":"glslTOP","f":"TOP","x":-250,"y":0,"w":130,"h":90,"i":["in1","grid"],"e":[["vec0valuex","parent().par.Pixelsize"],["vec0valuey","parent().par.Patternscale"],["vec0valuez","math.radians(parent().par.Patternangle.eval())"],["vec0valuew","['bayer2', 'bayer4', 'bayer8', 'noise', 'random', 'halftone', 'lines', 'crosshatch'].index(parent().par.Pattern.eval())"],["vec1valuex","parent().par.Brightness"],["vec1valuey","parent().par.Contrast"],["vec1valuez","parent().par.Gamma"],["vec1valuew","parent().par.Threshold"],["vec2valuex","['mono', 'rgb', 'inks'].index(parent().par.Colormode.eval())"],["vec2valuey","parent().par.Levels"],["vec2valuez","int(parent().par.Inkcount.eval())"],["vec2valuew","float(parent().par.Invert)"]],"rf":["dither_shader"]},{"n":"null_fx","ty":"nullTOP","f":"TOP","x":-75,"y":0,"w":130,"h":90,"i":["dither"]},{"n":"switch1","ty":"switchTOP","f":"TOP","x":275,"y":0,"w":130,"h":90,"i":["cross1","in1"],"e":[["index","int(parent().par.Bypass)"]]},{"n":"dither_info","ty":"infoDAT","f":"DAT","x":-75,"y":150,"w":130,"h":90,"rf":["dither"]},{"n":"dither_shader","ty":"textDAT","f":"DAT","x":-250,"y":150,"w":130,"h":90}],"notes":{"Pattern":"<code>bayer2<\/code>, <code>bayer4<\/code>, <code>bayer8<\/code>, <code>noise<\/code>, <code>random<\/code>, <code>halftone<\/code>, <code>lines<\/code>, <code>crosshatch<\/code>","Pixelsize":"1–32 (sin techo). Lado de la celda del dither en px de salida","Patternscale":"1–16. Celdas por elemento del patrón (agranda también Bayer y ruido)","Patternangle":"−90..90. Solo Halftone / Lines / Crosshatch","Levels":"2–16. 2 = 1 bit. Mono y RGB","Seed":"Solo Random","Animate":"Random con otra semilla cada frame","Brightness":"−1..1","Contrast":"0–3, alrededor de 0,5","Gamma":"0,2–3","Threshold":"−0,5..0,5. Desplaza el umbral del patrón (más / menos tinta clara)","Invert":"Invierte el tono antes del color","Inkcount":"<code>2<\/code> / <code>3<\/code> / <code>4<\/code>. Solo Inks","Shadowsr":"Mono e Inks","Shadowsg":"Mono e Inks","Shadowsb":"Mono e Inks","Shadowsa":"Mono e Inks","Mid1r":"Inks con 3 o 4","Mid1g":"Inks con 3 o 4","Mid1b":"Inks con 3 o 4","Mid1a":"Inks con 3 o 4","Mid2r":"Inks con 4","Mid2g":"Inks con 4","Mid2b":"Inks con 4","Mid2a":"Inks con 4","Lightsr":"Mono e Inks","Lightsg":"Mono e Inks","Lightsb":"Mono e Inks","Lightsa":"Mono e Inks","Drywet":"Mezcla entre la imagen original (0) y el efecto (1)","Bypass":"Deja pasar la entrada tal cual: el efecto no se procesa","Version":"Versión del módulo","Module":"Nombre original del módulo","Docs":"Solo lectura","Author":"Firma","License":"Puedes usarlo, cambiarlo y compartirlo citando a l1vmet3s.av","Attribution":"Texto para citar","Licenseurl":"La licencia entera"},"types":{"crossTOP":["Fos entre dues imatges: el Dry/Wet.","Fundido entre dos imágenes: el Dry/Wet.","Crossfades two images: the Dry/Wet."],"glslTOP":["Un shader: un petit programa que s'executa per a cada píxel a la GPU.","Un shader: un pequeño programa que se ejecuta para cada píxel en la GPU.","A shader: a small program run for every pixel on the GPU."],"inTOP":["Entrada d'imatge del mòdul.","Entrada de imagen del módulo.","The module's image input."],"infoDAT":["Informa d'un altre operador: aquí, els errors de compilació del shader.","Informa de otro operador: aquí, los errores de compilación del shader.","Reports on another operator: here, the shader's compile errors."],"nullTOP":["No fa res: el punt net d'on llegeixen els altres.","No hace nada: el punto limpio de donde leen los demás.","Does nothing: the clean point others read from."],"outTOP":["Sortida d'imatge del mòdul.","Salida de imagen del módulo.","The module's image output."],"resolutionTOP":["Canvia la mida de la imatge.","Cambia el tamaño de la imagen.","Changes the image size."],"switchTOP":["Tria una imatge. La que no es tria no es calcula.","Elige una imagen. La que no se elige no se calcula.","Picks an image. The one not picked isn't computed."],"textDAT":["Text: codi Python, un shader o una nota.","Texto: código Python, un shader o una nota.","Text: Python code, a shader or a note."]}}</script>
+</main>
+<div class="wrap"><footer><span>l1vmet3s.av · <a href="https://github.com/l1vmet3s/touchdesigner">GitHub</a></span><span class="cc"><b>CC BY 4.0</b> <span data-l="ca" lang="ca"><a href="https://creativecommons.org/licenses/by/4.0/deed.ca">Creative Commons Reconeixement 4.0</a></span><span data-l="es" lang="es"><a href="https://creativecommons.org/licenses/by/4.0/deed.es">Creative Commons Reconocimiento 4.0</a></span><span data-l="en" lang="en"><a href="https://creativecommons.org/licenses/by/4.0/deed.en">Creative Commons Attribution 4.0</a></span></span></footer></div>
+<script src="docs.js"></script>
+</body>
+</html>

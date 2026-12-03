@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>strobeFX · l1vmet3s.av</title>
+<meta name="description" content="A strobe in tempo or in Hz with a fader from off to maximum, for build-ups that always land on the beat.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Redaction+35:ital,wght@0,400;0,700;1,400&family=Datatype:wdth,wght@50..100,100..900&display=swap">
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+<div class="top"><div class="wrap"><a class="brand" href="index.html">l1vmet3s<span>.av</span></a><nav><a href="index.html" aria-current="page"><span data-l="ca" lang="ca">Mòduls</span><span data-l="es" lang="es">Módulos</span><span data-l="en" lang="en">Modules</span></a><a href="news.html"><span data-l="ca" lang="ca">Novetats</span><span data-l="es" lang="es">Novedades</span><span data-l="en" lang="en">News</span></a><a href="start.html"><span data-l="ca" lang="ca">Començar</span><span data-l="es" lang="es">Empezar</span><span data-l="en" lang="en">Start</span></a><a href="concepts.html"><span data-l="ca" lang="ca">Idees</span><span data-l="es" lang="es">Ideas</span><span data-l="en" lang="en">Ideas</span></a><a href="method.html"><span data-l="ca" lang="ca">Taller</span><span data-l="es" lang="es">Taller</span><span data-l="en" lang="en">Workshop</span></a></nav>
+<div class="langs" role="group" aria-label="Idioma"><button data-lang="ca">CA</button><button data-lang="es">ES</button><button data-lang="en">EN</button></div></div></div>
+<main>
+<div class="r-fx"><header class="wrap mh"><div class="crumb"><a href="index.html"><span data-l="ca" lang="ca">Mòduls</span><span data-l="es" lang="es">Módulos</span><span data-l="en" lang="en">Modules</span></a><span>/</span><a href="index.html?fam=FX#moduls">FX</a></div>
+<h1>strobe<i>FX</i></h1><p class="lead"><span data-l="ca" lang="ca">Un estrobo a tempo o en Hz amb un fader que el porta d&#x27;apagat al màxim, per a build-ups que sempre cauen al beat.</span><span data-l="es" lang="es">Un strobo a tempo o en Hz con un fader que lo lleva de apagado al máximo, para build-ups que siempre caen en el beat.</span><span data-l="en" lang="en">A strobe in tempo or in Hz with a fader from off to maximum, for build-ups that always land on the beat.</span></p>
+<div class="facts"><span>v<b>1.1.1</b></span><span><b>110</b> <span data-l="ca" lang="ca">controls</span><span data-l="es" lang="es">controles</span><span data-l="en" lang="en">controls</span></span><span><b>42</b> <span data-l="ca" lang="ca">operadors</span><span data-l="es" lang="es">operadores</span><span data-l="en" lang="en">operators</span></span><span><b>340</b> <span data-l="ca" lang="ca">línies de codi</span><span data-l="es" lang="es">líneas de código</span><span data-l="en" lang="en">lines of code</span></span><span><b>46</b> KB</span></div><div class="getbar"><a class="btn primary" href="../tox/FX/strobeFX.tox" download><span data-l="ca" lang="ca">Baixa</span><span data-l="es" lang="es">Descargar</span><span data-l="en" lang="en">Download</span> strobeFX.tox</a><a class="btn" href="news.html#city3D-1.1.1"><span data-l="ca" lang="ca">Què hi ha de nou</span><span data-l="es" lang="es">Qué hay de nuevo</span><span data-l="en" lang="en">What's new</span></a></div></header>
+<div class="wrap mbody"><aside class="rail"><ol><li><a href="#look"><span data-l="ca" lang="ca">Mirar</span><span data-l="es" lang="es">Mirar</span><span data-l="en" lang="en">Look</span></a></li><li><a href="#use"><span data-l="ca" lang="ca">Usar</span><span data-l="es" lang="es">Usar</span><span data-l="en" lang="en">Use</span></a></li><li><a href="#pars"><span data-l="ca" lang="ca">Paràmetres</span><span data-l="es" lang="es">Parámetros</span><span data-l="en" lang="en">Parameters</span></a></li><li><a href="#understand"><span data-l="ca" lang="ca">Entendre</span><span data-l="es" lang="es">Entender</span><span data-l="en" lang="en">Understand</span></a></li><li><a href="#inside"><span data-l="ca" lang="ca">Per dins</span><span data-l="es" lang="es">Por dentro</span><span data-l="en" lang="en">Inside</span></a></li><li><a href="#workshop"><span data-l="ca" lang="ca">Taller</span><span data-l="es" lang="es">Taller</span><span data-l="en" lang="en">Workshop</span></a></li></ol></aside><div>
+<section id="look" aria-label="Look">
+<div class="mimg"><img src="img/strobeFX.webp" width="1120" height="630" alt="strobeFX"></div>
+<div class="ports"><ul><li><b>in1</b><span class="fm">TOP</span></li><li><b>in2</b><span class="fm">CHOP</span><em>audio</em></li></ul><div class="bx">strobeFX</div><ul class="o"><li><b>out1</b><span class="fm">TOP</span><em>strobe</em></li></ul></div></section>
+<section id="use"><div class="sec-head"><h2><span data-l="ca" lang="ca">Usar</span><span data-l="es" lang="es">Usar</span><span data-l="en" lang="en">Use</span></h2></div><div class="stackv">
+<div class="try"><b><span data-l="ca" lang="ca">Prova això</span><span data-l="es" lang="es">Prueba esto</span><span data-l="en" lang="en">Try this</span></b><p><span data-l="ca" lang="ca">Puja <code>Build</code> amb un metrònom sonant i mira <code>Rate Now</code>: salta de divisió en divisió.</span><span data-l="es" lang="es">Sube <code>Build</code> con un metrónomo sonando y mira <code>Rate Now</code>: salta de división en división.</span><span data-l="en" lang="en">Raise <code>Build</code> with a metronome playing and watch <code>Rate Now</code>: it steps from division to division.</span></p></div>
+<p class="esn"><span data-l="ca" lang="ca">Aquesta part és en castellà.</span><span data-l="es" lang="es"></span><span data-l="en" lang="en">This part is in Spanish.</span></p>
+<div class="md" lang="es"><ol><li>Arrastrar <code>tox/FX/strobeFX.tox</code>; con imagen en <code>in1</code> el strobo va encima; sin entrada, una capa de destellos con alpha para componer.</li><li><b>Build</b> a un fader MIDI: 0 = apagado, arriba = To. Para un build-up a tempo: From 1 beat, To 1/16, Build Curve &gt; 1 para que acelere al final.</li><li><b>Safety Max Rate</b>: por defecto 12 Hz. Subirlo a conciencia: el strobo rápido puede provocar crisis en personas fotosensibles. Rate Now dice la división y los Hz reales.</li><li><b>Hold</b> a un pad (strobo a To mientras se pulsa) y <b>Flash</b> a otro (un destello).</li><li>Modos: Color Flash (blanco, color, tono al azar, paleta) sobre la imagen; Blackout / Image Gate para cortar la imagen al ritmo; Invert.</li><li>Split para repartir los destellos por la pantalla; Chance para un strobo irregular; Accent para marcar el beat.</li><li>Audio: un CHOP de nivel (audioCTRL) o audio en bruto en <code>in2</code>, Enable; Flash on Audio Hit y Level → Build (el build-up sigue a la música).</li></ol></div>
+<h3><span data-l="ca" lang="ca">Va bé amb</span><span data-l="es" lang="es">Va bien con</span><span data-l="en" lang="en">Goes well with</span></h3><div class="mate"><a class="r-ctrl" href="audioCTRL.html">audioCTRL</a><a class="r-ctrl" href="midiCTRL.html">midiCTRL</a><a class="r-fx" href="decayFX.html">decayFX</a><a class="r-fx" href="gridmaskFX.html">gridmaskFX</a></div>
+</div></section>
+<section id="pars"><div class="sec-head"><h2><span data-l="ca" lang="ca">Paràmetres</span><span data-l="es" lang="es">Parámetros</span><span data-l="en" lang="en">Parameters</span></h2></div><p class="hint" style="margin-bottom:16px"><span data-l="ca" lang="ca">El panell real del mòdul amb els seus valors per defecte. Prem una fila per saber què fa; les notes són en castellà.</span><span data-l="es" lang="es">El panel real del módulo con sus valores por defecto. Pulsa una fila para saber qué hace.</span><span data-l="en" lang="en">The module's real panel with its default values. Press a row to see what it does; notes are in Spanish.</span></p><div class="pp" id="panel"></div></section>
+<section id="understand"><div class="sec-head"><h2><span data-l="ca" lang="ca">Entendre</span><span data-l="es" lang="es">Entender</span><span data-l="en" lang="en">Understand</span></h2></div><div class="stackv"><p class="big"><span data-l="ca" lang="ca">El fader no recorre una velocitat contínua sinó divisions del beat, i un sostre de seguretat en Hz protegeix qui mira.</span><span data-l="es" lang="es">El fader no recorre una velocidad continua sino divisiones del beat, y un techo de seguridad en Hz protege a quien mira.</span><span data-l="en" lang="en">The fader doesn&#x27;t sweep a continuous speed but beat divisions, and a safety ceiling in Hz protects whoever is watching.</span></p>
+<p class="esn"><span data-l="ca" lang="ca">Aquesta part és en castellà.</span><span data-l="es" lang="es"></span><span data-l="en" lang="en">This part is in Spanish.</span></p><div class="cards" lang="es"><div class="card"><h3>Con más detalle</h3><p>A tempo, el fader recorre divisiones del beat cuantizadas, así un build-up que acelera siempre cae en el ritmo. Cada destello se garantiza al menos un frame aunque sea muy corto, y un techo en Hz (12 por defecto) protege a quien mire. Flash y Hold para pads MIDI, y el golpe de audio o el nivel pueden dispararlo o subir el fader.</p></div><div class="card"><h3>La idea</h3><p>Los build-ups y drops del directo: subir un fader y que el strobo acelere a tempo hasta el golpe.</p></div></div>
+<h3><span data-l="ca" lang="ca">Les idees que hi ha a sota</span><span data-l="es" lang="es">Las ideas que hay debajo</span><span data-l="en" lang="en">The ideas underneath</span></h3><div class="mate"><a href="concepts.html#rellotge"><span data-l="ca" lang="ca">Un sol rellotge</span><span data-l="es" lang="es">Un solo reloj</span><span data-l="en" lang="en">One clock</span></a><a href="concepts.html#modular"><span data-l="ca" lang="ca">El so mou un control</span><span data-l="es" lang="es">El sonido mueve un control</span><span data-l="en" lang="en">Sound moves a control</span></a><a href="concepts.html#atzar"><span data-l="ca" lang="ca">Atzar repetible</span><span data-l="es" lang="es">Azar repetible</span><span data-l="en" lang="en">Repeatable randomness</span></a></div>
+</div></section>
+<section id="inside"><div class="sec-head"><h2><span data-l="ca" lang="ca">Per dins</span><span data-l="es" lang="es">Por dentro</span><span data-l="en" lang="en">Inside</span></h2></div><div class="netbar" id="netbar"></div><div class="inside"><div class="net" id="net"></div><aside class="info" id="netinfo" aria-live="polite"></aside></div>
+<div style="margin-top:24px"><p class="esn"><span data-l="ca" lang="ca">Aquesta part és en castellà.</span><span data-l="es" lang="es"></span><span data-l="en" lang="en">This part is in Spanish.</span></p>
+<details class="fold "><summary>El recorrido de la señal <small>esquema en texto</small></summary><div class="in md"><pre class="code">in1 → strobe (GLSL) → null_fx → cross1 (Dry/Wet) → switch1 (Bypass) → out1
+st_exec (Execute, inicio de frame) → util.tick → st_state → null_state (env, count, opacity, rate)
+libclock / beat_rate → beat_speed → beat_src → null_beats           (Rate Tempo)
+hz_rate → hz_speed → null_cycles                                     (Rate Free: Hz integrados)
+in2 → audio_select → audio_mono → audio_lowpass → audio_band → audio_rms → audio_gain → null_audio
+audio_level (Gate) → audio_lag → null_level · hit_sub → hit_logic → null_hit → exec_hit → hit
+param_exec (Flash, Resync)</pre></div></details>
+<details class="fold "><summary>Operador a operador <small>configuración clave</small></summary><div class="in md"><div class="table-wrap"><table><thead><tr><th>Operador</th><th>Configuración clave</th></tr></thead><tbody><tr><td><code>st_exec</code> / <code>util.tick</code></td><td>Execute en el inicio de frame: división o Hz según Build y el techo, fase, envolvente, nº de destello, Chance / Accent (<code>flash_gain</code>), Flash → <code>st_state</code> (solo lo que cambia) y <code>Rateinfo</code></td></tr><tr><td><code>beat_*</code> / <code>null_beats</code></td><td>Reloj común (libclock) o Speed CHOP del BPM</td></tr><tr><td><code>hz_rate</code> → <code>hz_speed</code> → <code>null_cycles</code></td><td>Rate Free: <code>util.free_hz</code> integrado (cambiar el Build no salta de fase)</td></tr><tr><td><code>strobe</code></td><td>GLSL TOP, resolución <code>util.out_res</code> (con entrada, la suya; sin ella, la del proyecto), formato <code>useinput</code> o <code>rgba8fixed</code> sin entrada</td></tr><tr><td><code>cross1</code></td><td>Resolución custom = <code>util.out_res</code> (sin entrada, <code>in1</code> no manda)</td></tr><tr><td><code>param_exec</code></td><td>Flash → <code>util.flash</code>; Resync</td></tr><tr><td>Audio</td><td>Bloque común; <code>exec_hit</code> → <code>util.on_hit</code> (con Flash on Audio Hit, un destello)</td></tr></tbody></table></div>
+<p>Uniforms de <code>strobe</code>:</p>
+<div class="table-wrap"><table><thead><tr><th>Uniform</th><th>x</th><th>y</th><th>z</th><th>w</th></tr></thead><tbody><tr><td>uSt</td><td>envolvente</td><td>opacidad</td><td>nº de destello</td><td>hay entrada</td></tr><tr><td>uMode</td><td>modo</td><td>blend</td><td>color</td><td>saturación del tono</td></tr><tr><td>uCol</td><td>color custom</td><td></td><td></td><td></td></tr><tr><td>uPal0–uPal3</td><td>paleta</td><td></td><td></td><td></td></tr><tr><td>uPalSet</td><td>nº de colores</td><td>orden</td><td>semilla</td><td></td></tr><tr><td>uSplit</td><td>split</td><td>columnas</td><td>filas</td><td>Cells Lit</td></tr><tr><td>uSplit2</td><td>feather (px)</td><td></td><td></td><td></td></tr></tbody></table></div></div></details>
+</div>
+</section>
+<section id="workshop"><div class="sec-head"><h2><span data-l="ca" lang="ca">Taller</span><span data-l="es" lang="es">Taller</span><span data-l="en" lang="en">Workshop</span></h2></div><div class="stackv">
+<h3><span data-l="ca" lang="ca">El codi</span><span data-l="es" lang="es">El código</span><span data-l="en" lang="en">The code</span></h3><div><details class="fold src" id="src-util"><summary><code>util</code> <small>python · 235 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python"># util: el estado del strobo en cada frame (tick, desde st_exec) y valores para expresiones.
+import math
+
+DIVS = [16.0, 8.0, 4.0, 2.0, 1.0, 0.5, 0.25, 0.125, 0.0625, 0.03125, 0.015625]
+CHANS = [&#x27;env&#x27;, &#x27;count&#x27;, &#x27;opacity&#x27;, &#x27;rate&#x27;]
+STATE = {}                     # por ruta del COMP
+
+
+def project_size():
+	win = op(&#x27;/perform&#x27;)
+	c = win.par.winop.eval() if win is not None else None
+	if c is not None and hasattr(c.par, &#x27;w&#x27;):
+		return int(c.par.w.eval()), int(c.par.h.eval())
+	return 1280, 720
+
+
+def has_input(comp):
+	return len(comp.inputConnectors[0].connections) &gt; 0
+
+
+def out_res(comp):
+	&quot;&quot;&quot;Con entrada, su resolución; sin ella, la del proyecto (destellos sobre transparente).&quot;&quot;&quot;
+	if has_input(comp):
+		i = comp.op(&#x27;in1&#x27;)
+		return i.width, i.height
+	return project_size()
+
+
+def tempo(comp):
+	p = comp.par
+	mode = p.Sync.eval()
+	if mode == &#x27;manual&#x27;:
+		return max(p.Bpm.eval(), 1.0)
+	if mode == &#x27;free&#x27;:
+		return 60.0
+	try:
+		return float(op(&#x27;/local/time&#x27;).par.tempo.eval())
+	except Exception:
+		return 120.0
+
+
+def bps(comp):
+	return tempo(comp) / 60.0
+
+
+def beats(comp):
+	n = comp.op(&#x27;null_beats&#x27;)
+	return float(n[0].eval()) if n is not None and n.numChans else 0.0
+
+
+def resync(comp):
+	lc = comp.op(&#x27;libclock&#x27;)
+	if comp.par.Sync.eval() == &#x27;timeline&#x27; and lc is not None:
+		lc.module.resync()
+	else:
+		comp.op(&#x27;beat_speed&#x27;).par.resetpulse.pulse()
+
+
+# accesores que la fase 2 redefine al final del módulo (Python busca el nombre al llamarlo)
+def val(comp, name):
+	&quot;&quot;&quot;Valor de un par que puede llevar Modulate (build2: audiomod.val).&quot;&quot;&quot;
+	return comp.par[name].eval()
+
+
+def build(comp):
+	return 1.0 if comp.par.Hold.eval() else val(comp, &#x27;Build&#x27;)
+
+
+def flash_gain(comp, s, k, div):
+	&quot;&quot;&quot;Brillo de un destello nuevo (k = su nº de ciclo, div = beats por destello o None en Free): 1 en la fase 1.&quot;&quot;&quot;
+	return 1.0
+
+
+def curve(comp, b):
+	return max(0.0, min(1.0, b)) ** max(val(comp, &#x27;Buildcurve&#x27;), 1e-3)
+
+
+def tempo_divs(comp):
+	&quot;&quot;&quot;Divisiones de From a To, en el orden del recorrido del Build (× 2/3 con Triplets).&quot;&quot;&quot;
+	a = DIVS.index(float(comp.par.Fromdiv.eval()))
+	b = DIVS.index(float(comp.par.Todiv.eval()))
+	ds = DIVS[a:b + 1] if a &lt;= b else DIVS[b:a + 1][::-1]
+	k = 2.0 / 3.0 if comp.par.Triplets.eval() else 1.0
+	return [d * k for d in ds]
+
+
+def current_div(comp, b):
+	&quot;&quot;&quot;Beats por destello según el Build (cuantizado) y el techo de seguridad (sigue en la rejilla).&quot;&quot;&quot;
+	ds = tempo_divs(comp)
+	i = min(len(ds) - 1, int(curve(comp, b) * len(ds)))
+	d = ds[i]
+	mx = max(val(comp, &#x27;Maxrate&#x27;), 0.1)
+	while bps(comp) / d &gt; mx:
+		d *= 2.0
+	return d
+
+
+def free_hz(comp):
+	&quot;&quot;&quot;Hz en Rate Free (0 con el Build a 0): From → To en exponencial, con el techo de seguridad.&quot;&quot;&quot;
+	b = build(comp)
+	if comp.par.Ratemode.eval() != &#x27;free&#x27; or b &lt;= 0.0 or comp.par.Bypass.eval():
+		return 0.0
+	f0, f1 = max(val(comp, &#x27;Fromhz&#x27;), 0.01), max(val(comp, &#x27;Tohz&#x27;), 0.01)
+	return min(f0 * (f1 / f0) ** curve(comp, b), val(comp, &#x27;Maxrate&#x27;))
+
+
+def envelope(comp, t, period):
+	&quot;&quot;&quot;Brillo en el instante t (s) del periodo: encendido Duty × periodo (con Attack) y cola de Decay.&quot;&quot;&quot;
+	p = comp.par
+	on = val(comp, &#x27;Duty&#x27;) * period
+	a, d = val(comp, &#x27;Attack&#x27;) / 1000.0, val(comp, &#x27;Decay&#x27;) / 1000.0
+	if t &lt; on:
+		return min(1.0, t / a) if a &gt; 0.0 else 1.0
+	return max(0.0, 1.0 - (t - on) / d) if d &gt; 0.0 else 0.0
+
+
+def flash(comp):
+	&quot;&quot;&quot;Pulso Flash: un destello suelto (lo pinta el siguiente tick).&quot;&quot;&quot;
+	s = STATE.setdefault(comp.path, {})
+	s[&#x27;flash_t&#x27;] = absTime.seconds
+	s[&#x27;flash_new&#x27;] = True
+
+
+def label_div(d):
+	for v, n in ((1.0, &#x27;1&#x27;), (0.5, &#x27;1/2&#x27;), (0.25, &#x27;1/4&#x27;), (0.125, &#x27;1/8&#x27;), (0.0625, &#x27;1/16&#x27;), (0.03125, &#x27;1/32&#x27;), (0.015625, &#x27;1/64&#x27;)):
+		if abs(d - v) &lt; 1e-6:
+			return n
+		if abs(d - v * 2.0 / 3.0) &lt; 1e-6:
+			return n + &#x27;T&#x27;
+	return &#x27;%g&#x27; % d
+
+
+def tick(comp):
+	p = comp.par
+	s = STATE.setdefault(comp.path, {})
+	if p.Bypass.eval():
+		return
+	b = build(comp)
+	env, rate, info = 0.0, 0.0, &#x27;off&#x27;
+	if b &gt; 0.0:
+		d = None
+		if p.Ratemode.eval() == &#x27;tempo&#x27;:
+			d = current_div(comp, b)
+			cyc = beats(comp) / d
+			rate = bps(comp) / d
+			info = &#x27;%s beat · %.1f Hz&#x27; % (label_div(d), rate)
+		else:
+			n = comp.op(&#x27;null_cycles&#x27;)
+			cyc = float(n[0].eval()) if n.numChans else 0.0
+			rate = free_hz(comp)
+			info = &#x27;%.1f Hz&#x27; % rate
+		if rate &gt;= val(comp, &#x27;Maxrate&#x27;) - 1e-6:
+			info += &#x27; (safety max)&#x27;
+		period = 1.0 / max(rate, 1e-3)
+		k = math.floor(cyc)
+		env = envelope(comp, (cyc - k) * period, period)
+		if s.get(&#x27;k&#x27;) is not None and k != s[&#x27;k&#x27;]:
+			s[&#x27;count&#x27;] = s.get(&#x27;count&#x27;, 0) + 1
+			s[&#x27;gain&#x27;] = flash_gain(comp, s, k, d if p.Ratemode.eval() == &#x27;tempo&#x27; else None)
+			env = max(env, 1.0)                    # empezó entre dos frames: que se vea al menos uno
+		s[&#x27;k&#x27;] = k
+		env *= s.get(&#x27;gain&#x27;, 1.0)
+	else:
+		s[&#x27;k&#x27;] = None
+	# Flash manual
+	if s.pop(&#x27;flash_new&#x27;, False):
+		s[&#x27;count&#x27;] = s.get(&#x27;count&#x27;, 0) + 1
+		env = 1.0
+	else:
+		dt = absTime.seconds - s.get(&#x27;flash_t&#x27;, -1e9)
+		fl = max(val(comp, &#x27;Flashlength&#x27;) / 1000.0, 1e-3)
+		if dt &lt; fl:
+			env = max(env, 1.0 - dt / fl)
+	op_ = val(comp, &#x27;Opacity&#x27;) * (1.0 + (curve(comp, b) - 1.0) * val(comp, &#x27;Buildopacity&#x27;))
+	vals = [env, float(s.get(&#x27;count&#x27;, 0) % 65536), op_, rate]
+	last = s.get(&#x27;last&#x27;)
+	sc = comp.op(&#x27;st_state&#x27;)
+	for i, v in enumerate(vals):
+		if last is None or last[i] != v:
+			sc.par[&#x27;const%dvalue&#x27; % i] = v
+	s[&#x27;last&#x27;] = vals
+	if s.get(&#x27;info&#x27;) != info:
+		s[&#x27;info&#x27;] = info
+		p.Rateinfo.val = info
+
+
+# ---- fase 2 ----
+import random
+
+
+def am(comp):
+	return comp.op(&#x27;audiomod&#x27;).module
+
+
+def hits(comp):
+	return am(comp).hit_count(comp) if comp.par.Audio.eval() else 0
+
+
+def on_hit_extra(comp):
+	&quot;&quot;&quot;audiomod.on_hit lo llama en cada golpe: con Flash on Audio Hit, un destello.&quot;&quot;&quot;
+	if comp.par.Flashonhit.eval():
+		flash(comp)
+
+
+# ---- accesores redefinidos ----
+def val(comp, name):
+	&quot;&quot;&quot;El par tal cual, o su Modulate (lo resuelve audiomod).&quot;&quot;&quot;
+	return am(comp).val(comp, name)
+
+
+def build(comp):
+	if comp.par.Hold.eval():
+		return 1.0
+	return min(max(val(comp, &#x27;Build&#x27;), 0.0), 1.0)
+
+
+def flash_gain(comp, s, k, div):
+	&quot;&quot;&quot;Chance: el destello ocurre o no (sorteo por nº de destello y semilla). Accent: los que no caen en
+	el beat (o el compás) × (1 − Accent); en Free, cada 4 (o 16) destellos.&quot;&quot;&quot;
+	p = comp.par
+	n = s.get(&#x27;count&#x27;, 0)
+	ch = val(comp, &#x27;Chance&#x27;)
+	if ch &lt; 1.0 and random.Random(int(p.Seed.eval()) * 7919 + n).random() &gt;= ch:
+		return 0.0
+	acc = val(comp, &#x27;Accent&#x27;)
+	if acc &lt;= 0.0:
+		return 1.0
+	bar = p.Accentevery.eval() == &#x27;bar&#x27;
+	if div is None:
+		down = k % (16 if bar else 4) == 0
+	else:
+		t = k * div                                   # beat en el que empieza este destello
+		down = abs(t / (4.0 if bar else 1.0) - round(t / (4.0 if bar else 1.0))) &lt; 1e-4
+	return 1.0 if down else 1.0 - acc
+</pre></details><details class="fold src" id="src-st_exec"><summary><code>st_exec</code> <small>python · 5 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python"># st_exec: el estado del strobo una vez por frame
+def onFrameStart(frame):
+	op(&#x27;util&#x27;).module.tick(me.parent())
+	return
+</pre></details><details class="fold src" id="src-param_exec"><summary><code>param_exec</code> <small>python · 8 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python"># param_exec: Flash y Resync
+def onPulse(par):
+	if par.name == &#x27;Flash&#x27;:
+		op(&#x27;util&#x27;).module.flash(me.parent())
+	elif par.name == &#x27;Resync&#x27;:
+		op(&#x27;util&#x27;).module.resync(me.parent())
+	return
+</pre></details><details class="fold src" id="src-strobe_shader"><summary><code>strobe_shader</code> <small>glsl · 92 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="glsl">// strobe: Color Flash (Over / Add / Screen) / Blackout / Image Gate / Invert, premultiplicado.
+// El brillo del destello (envolvente, Chance, Accent) lo calcula util.tick por frame; aquí se aplica,
+// recortado a la zona del Split, con el color de este destello (White / Custom / Random Hue / Palette).
+out vec4 fragColor;
+uniform vec4 uSt;       // x = envolvente (0..1), y = opacidad máxima, z = nº de destello, w = hay entrada
+uniform vec4 uMode;     // x = modo (0 flash, 1 blackout, 2 gate, 3 invert), y = blend (0 over, 1 add, 2 screen), z = color (0 blanco, 1 custom, 2 tono al azar, 3 paleta), w = saturación del tono
+uniform vec4 uCol;      // rgb = color custom
+uniform vec4 uPal0;     // paleta: 4 colores
+uniform vec4 uPal1;
+uniform vec4 uPal2;
+uniform vec4 uPal3;
+uniform vec4 uPalSet;   // x = nº de colores, y = orden (0 en orden, 1 al azar), z = semilla
+uniform vec4 uSplit;    // x = split (0 off, 1 izq / der, 2 arriba / abajo, 3 cuadrantes en orden, 4 cuadrantes al azar, 5 celdas), y = columnas, z = filas, w = fracción de celdas
+uniform vec4 uSplit2;   // x = feather (px)
+
+uint Hash(uint x)
+{
+	x ^= x &gt;&gt; 16; x *= 0x7feb352du;
+	x ^= x &gt;&gt; 15; x *= 0x846ca68bu;
+	x ^= x &gt;&gt; 16; return x;
+}
+float H(uint k, uint salt) { return float(Hash(k * 2654435761u + salt * 40503u + uint(uPalSet.z) * 9973u) &amp; 0xFFFFu) / 65535.0; }
+vec3 Hue(float h, float s)
+{
+	vec3 c = clamp(abs(mod(h * 6.0 + vec3(0.0, 4.0, 2.0), 6.0) - 3.0) - 1.0, 0.0, 1.0);
+	return mix(vec3(1.0), c, s);
+}
+// color de este destello
+vec3 FlashColor(uint k)
+{
+	int m = int(uMode.z + 0.5);
+	if (m == 1) return uCol.rgb;
+	if (m == 2) return Hue(H(k, 7u), uMode.w);
+	if (m == 3)
+	{
+		int n = int(uPalSet.x + 0.5);
+		int i = uPalSet.y &lt; 0.5 ? int(k % uint(n)) : int(H(k, 11u) * float(n) * 0.9999);
+		return i == 0 ? uPal0.rgb : i == 1 ? uPal1.rgb : i == 2 ? uPal2.rgb : uPal3.rgb;
+	}
+	return vec3(1.0);
+}
+// borde suave: d = distancia hacia dentro de la zona (px)
+float Edge(float d) { return uSplit2.x &gt; 0.0 ? clamp(d / uSplit2.x + 0.5, 0.0, 1.0) : clamp(d + 0.5, 0.0, 1.0); }
+
+// zona del destello k: 1 dentro, 0 fuera
+float SplitMask(vec2 uv, uint k)
+{
+	int m = int(uSplit.x + 0.5);
+	if (m == 0) return 1.0;
+	vec2 res = uTDOutputInfo.res.zw;
+	vec2 p = uv * res, h = res * 0.5;
+	if (m == 1) return Edge((k &amp; 1u) == 0u ? h.x - p.x : p.x - h.x);
+	if (m == 2) return Edge((k &amp; 1u) == 0u ? p.y - h.y : h.y - p.y);           // primero arriba
+	if (m == 3 || m == 4)
+	{
+		int q = m == 3 ? int(k % 4u) : int(H(k, 13u) * 3.9999);
+		ivec2 c = q == 0 ? ivec2(0, 1) : q == 1 ? ivec2(1, 1) : q == 2 ? ivec2(1, 0) : ivec2(0, 0);   // en el sentido del reloj
+		float dx = c.x == 0 ? h.x - p.x : p.x - h.x;
+		float dy = c.y == 0 ? h.y - p.y : p.y - h.y;
+		return Edge(min(dx, dy));
+	}
+	// celdas: una fracción al azar en cada destello
+	vec2 n = max(uSplit.yz, vec2(1.0));
+	vec2 g = uv * n;
+	ivec2 ci = ivec2(floor(g));
+	if (H(uint(ci.x + ci.y * 4096) + k * 131071u, 17u) &gt;= uSplit.w) return 0.0;
+	vec2 f = fract(g) * res / n;
+	vec2 e = min(f, res / n - f);
+	return Edge(min(e.x, e.y));
+}
+
+void main()
+{
+	vec4 img = uSt.w &gt; 0.5 ? texture(sTD2DInputs[0], vUV.st) : vec4(0.0);
+	uint k = uint(uSt.z);
+	float a = clamp(uSt.x * uSt.y, 0.0, 1.0) * SplitMask(vUV.st, k);   // cuánto destello en este píxel
+	int mode = int(uMode.x + 0.5);
+	vec4 o = img;
+	if (mode == 0)
+	{
+		vec3 c = FlashColor(k);
+		int b = int(uMode.y + 0.5);
+		if (b == 0)      o = vec4(c, 1.0) * a + img * (1.0 - a);
+		else if (b == 1) o = vec4(min(img.rgb + c * a, vec3(max(img.a, a))), max(img.a, a));
+		else             o = vec4(1.0 - (1.0 - img.rgb) * (1.0 - c * a), max(img.a, a));
+	}
+	else if (mode == 1) o = img * (1.0 - a);                          // Blackout: la imagen se apaga en el destello
+	else if (mode == 2) o = img * a;                                  // Image Gate: la imagen solo en el destello
+	else                o = vec4(mix(img.rgb, img.a - img.rgb, a), img.a);   // Invert (premultiplicado)
+	fragColor = TDOutputSwizzle(o);
+}
+</pre></details></div>
+<div><p class="esn"><span data-l="ca" lang="ca">Aquesta part és en castellà.</span><span data-l="es" lang="es"></span><span data-l="en" lang="en">This part is in Spanish.</span></p>
+<details class="fold "><summary>Decisiones de diseño</summary><div class="in md"><ul><li><b>La envolvente en Python, una vez por frame</b> (<code>util.tick</code>, 0,04 ms): el shader solo aplica brillo, color y zona. Permite garantizar que <b>un destello que empieza entre dos frames se ve al menos uno</b>: si el nº de ciclo cambió desde el último frame, ese frame va encendido aunque la fase ya haya pasado la parte encendida (con Duty corto y frecuencia alta, muestrear la fase saltaba destellos).</li><li><b>Tempo</b>: ciclo = beats / división con el reloj común; los destellos caen en la rejilla aunque cambie la división. <b>Build cuantizado</b>: índice = curva(Build) × nº de divisiones entre From y To → el build-up siempre va a tempo.</li><li><b>Free</b>: Hz = From × (To / From)^curva(Build), integrados con un Speed CHOP.</li><li><b>Seguridad</b>: Safety Max Rate (12 Hz) como techo; en Tempo la división se duplica hasta quedar por debajo (sigue en la rejilla); Rate Now lo muestra. El tope físico es la mitad de los fps (30 Hz a 60). Build 0 fijo en el export: el módulo no parpadea al cargarlo.</li><li><b>Sin entrada</b>: capa de destellos con alpha a la resolución del proyecto (<code>has_input</code> por los conectores del COMP; Cross con resolución custom).</li><li><b>Split en el shader</b> recortando la cantidad de destello: vale para los cuatro modos (Blackout por cuadrantes, Invert en celdas…).</li><li><b>Chance y Accent por destello</b> (un valor por destello nuevo, no por frame), con el accesor <code>flash_gain</code> que build2 redefine; Level → Build por el accesor <code>build</code>.</li></ul></div></details>
+<details class="fold "><summary>Lo que falló y cómo se arregló</summary><div class="in md"><div class="table-wrap"><table><thead><tr><th>Síntoma</th><th>Causa</th><th>Solución</th></tr></thead><tbody><tr><td>(prevenido) Destellos que desaparecen con Duty corto a alta frecuencia</td><td>La fase se muestrea una vez por frame y la parte encendida cae entre dos</td><td>Si cambió el nº de ciclo, ese frame encendido</td></tr><tr><td>(prevenido) Sin entrada, la salida a 128 px</td><td><code>cross1</code> toma la resolución de <code>in1</code> vacío</td><td>Resolución custom = <code>util.out_res</code></td></tr><tr><td>La cola del Flash parecía muy larga en la prueba</td><td>La copia traía el Flash Length 500 ms del autor</td><td>No era un fallo; revisar los valores de la copia</td></tr><tr><td><code>beat_lib</code> y <code>libclock</code> solapados en la red</td><td>Posición del DAT</td><td><code>libclock</code> a (−425, −800)</td></tr></tbody></table></div></div></details>
+<details class="fold "><summary>Cuánto cuesta</summary><div class="in md"><ul><li><code>strobe</code>: GLSL de una lectura, coste despreciable a 1280 × 720.</li><li><code>util.tick</code>: 0,04 ms de Python por frame. Sin Build, Hold ni Flash, solo escribe valores que no cambian.</li></ul></div></details>
+</div>
+</div></section>
+<div class="pn"><a class="r-fx" href="timeMachineFX.html">← timeMachineFX</a><a class="r-fx" href="loopFX.html">loopFX →</a></div></div></div></div>
+<script type="application/json" id="mod-data">{"name":"strobeFX","ver":"1.1.1","pages":[{"page":"Strobe","pars":[{"n":"Mode","l":"Mode","s":"Menu","t":"Mode","d":"flash","m":["Color Flash","Blackout (image off on flash)","Image Gate (image only on flash)","Invert"],"mn":["flash","blackout","gate","invert"]},{"n":"Blend","l":"Flash Blend","s":"Menu","t":"Blend","d":"over","m":["Over","Add","Screen"],"mn":["over","add","screen"]},{"n":"Opacity","l":"Max Opacity","s":"Float","t":"Opacity","d":1.0,"r":[0.0,1.0]},{"n":"Duty","l":"Duty (on part of period)","s":"Float","t":"Duty","d":0.061,"r":[0.01,1.0]},{"n":"Attack","l":"Attack (ms)","s":"Float","t":"Attack","d":0.0,"r":[0.0,200.0]},{"n":"Decay","l":"Decay (ms)","s":"Float","t":"Decay","d":0.0,"r":[0.0,500.0]},{"n":"Chance","l":"Chance (per flash)","s":"Float","t":"Chance","d":1.0,"r":[0.0,1.0]},{"n":"Accent","l":"Accent","s":"Float","t":"Accent","d":0.0,"r":[0.0,1.0]},{"n":"Accentevery","l":"Accent On","s":"Menu","t":"Accentevery","d":"beat","m":["Each Beat (Free: every 4 flashes)","Each Bar (Free: every 16)"],"mn":["beat","bar"]},{"n":"Seed","l":"Seed","s":"Int","t":"Seed","d":1,"r":[0.0,9999.0]}]},{"page":"Rate","pars":[{"n":"Ratemode","l":"Rate Mode","s":"Menu","t":"Ratemode","d":"tempo","m":["Tempo (beat divisions)","Free (Hz)"],"mn":["tempo","free"]},{"n":"Build","l":"Build","s":"Float","t":"Build","d":0.0,"r":[0.0,1.0]},{"n":"Buildcurve","l":"Build Curve","s":"Float","t":"Buildcurve","d":4.0,"r":[0.25,4.0]},{"n":"Buildopacity","l":"Build → Opacity","s":"Float","t":"Buildopacity","d":0.0,"r":[0.0,1.0]},{"n":"Fromdiv","l":"From (beats)","s":"Menu","t":"Fromdiv","d":"1","m":["16 beats (4 bars)","8 beats (2 bars)","4 beats (1 bar)","2 beats","1 beat","1/2","1/4","1/8","1/16","1/32","1/64"],"mn":["16","8","4","2","1","0.5","0.25","0.125","0.0625","0.03125","0.015625"]},{"n":"Todiv","l":"To (beats)","s":"Menu","t":"Todiv","d":"0.015625","m":["16 beats (4 bars)","8 beats (2 bars)","4 beats (1 bar)","2 beats","1 beat","1/2","1/4","1/8","1/16","1/32","1/64"],"mn":["16","8","4","2","1","0.5","0.25","0.125","0.0625","0.03125","0.015625"]},{"n":"Triplets","l":"Triplets (× 2/3)","s":"Toggle","t":"Triplets","d":false},{"n":"Fromhz","l":"From (Hz)","s":"Float","t":"Fromhz","d":1.0,"r":[0.1,30.0]},{"n":"Tohz","l":"To (Hz)","s":"Float","t":"Tohz","d":10.0,"r":[0.1,30.0]},{"n":"Maxrate","l":"Safety Max Rate (Hz)","s":"Float","t":"Maxrate","d":12.0,"r":[0.5,30.0]},{"n":"Rateinfo","l":"Rate Now","s":"Str","t":"Rateinfo","ro":1,"d":""},{"n":"Sync","l":"Tempo Sync","s":"Menu","t":"Sync","d":"timeline","m":["Timeline Tempo","Manual BPM","Free (1 beat = 1 s)"],"mn":["timeline","manual","free"]},{"n":"Bpm","l":"Manual BPM","s":"Float","t":"Bpm","d":124.0,"r":[40.0,200.0]},{"n":"Resync","l":"Resync (beat = now)","s":"Pulse","t":"Resync"}]},{"page":"Color","pars":[{"n":"Colormode","l":"Color","s":"Menu","t":"Colormode","d":"white","m":["White","Custom","Random Hue (per flash)","Palette"],"mn":["white","custom","randomhue","palette"]},{"n":"Colorr","l":"Custom Color","s":"RGBA","t":"Color","d":0.1,"r":[0.0,1.0]},{"n":"Colorg","l":"Custom Color","s":"RGBA","t":"Color","d":1.0,"r":[0.0,1.0]},{"n":"Colorb","l":"Custom Color","s":"RGBA","t":"Color","d":0.94,"r":[0.0,1.0]},{"n":"Huesat","l":"Random Hue Saturation","s":"Float","t":"Huesat","d":1.0,"r":[0.0,1.0]},{"n":"Palcount","l":"Palette Colors","s":"Menu","t":"Palcount","d":"4","m":["2","3","4"],"mn":["2","3","4"]},{"n":"Palorder","l":"Palette Order","s":"Menu","t":"Palorder","d":"cycle","m":["Cycle","Random"],"mn":["cycle","random"]},{"n":"Pal1r","l":"Palette 1","s":"RGBA","t":"Pal1","d":1.0,"r":[0.0,1.0]},{"n":"Pal1g","l":"Palette 1","s":"RGBA","t":"Pal1","d":1.0,"r":[0.0,1.0]},{"n":"Pal1b","l":"Palette 1","s":"RGBA","t":"Pal1","d":1.0,"r":[0.0,1.0]},{"n":"Pal2r","l":"Palette 2","s":"RGBA","t":"Pal2","d":1.0,"r":[0.0,1.0]},{"n":"Pal2g","l":"Palette 2","s":"RGBA","t":"Pal2","d":0.15,"r":[0.0,1.0]},{"n":"Pal2b","l":"Palette 2","s":"RGBA","t":"Pal2","d":0.3,"r":[0.0,1.0]},{"n":"Pal3r","l":"Palette 3","s":"RGBA","t":"Pal3","d":0.2,"r":[0.0,1.0]},{"n":"Pal3g","l":"Palette 3","s":"RGBA","t":"Pal3","d":0.5,"r":[0.0,1.0]},{"n":"Pal3b","l":"Palette 3","s":"RGBA","t":"Pal3","d":1.0,"r":[0.0,1.0]},{"n":"Pal4r","l":"Palette 4","s":"RGBA","t":"Pal4","d":1.0,"r":[0.0,1.0]},{"n":"Pal4g","l":"Palette 4","s":"RGBA","t":"Pal4","d":0.85,"r":[0.0,1.0]},{"n":"Pal4b","l":"Palette 4","s":"RGBA","t":"Pal4","d":0.2,"r":[0.0,1.0]}]},{"page":"Split","pars":[{"n":"Splitmode","l":"Split","s":"Menu","t":"Splitmode","d":"off","m":["Off (full frame)","Left / Right (alternate)","Top / Bottom (alternate)","Quadrants (clockwise)","Quadrants (random)","Cells (random)"],"mn":["off","lr","tb","quad","quadrandom","cells"]},{"n":"Splitcols","l":"Cells Columns","s":"Int","t":"Splitcols","d":4,"r":[1.0,32.0]},{"n":"Splitrows","l":"Cells Rows","s":"Int","t":"Splitrows","d":4,"r":[1.0,32.0]},{"n":"Splitlit","l":"Cells Lit","s":"Float","t":"Splitlit","d":0.284,"r":[0.0,1.0]},{"n":"Splitfeather","l":"Feather (px)","s":"Float","t":"Splitfeather","d":0.0,"r":[0.0,100.0]}]},{"page":"Trigger","pars":[{"n":"Flash","l":"Flash (one)","s":"Pulse","t":"Flash"},{"n":"Hold","l":"Hold (strobe at To while pressed)","s":"Momentary","t":"Hold"},{"n":"Flashlength","l":"Flash Length (ms)","s":"Float","t":"Flashlength","d":500.0,"r":[10.0,500.0]}]},{"page":"Audio","pars":[{"n":"Audio","l":"Enable","s":"Toggle","t":"Audio","d":false},{"n":"Audiosource","l":"Source","s":"Menu","t":"Audiosource","sec":1,"d":"ctrl","m":["Input (in2)","audioCTRL (no cable)"],"mn":["input","ctrl"]},{"n":"Audioctrl","l":"audioCTRL (empty = first found)","s":"StrMenu","t":"Audioctrl","d":"","m":["audioCTRL"],"mn":["audioCTRL"]},{"n":"Audioinput","l":"Input Type","s":"Menu","t":"Audioinput","d":"auto","m":["Auto","Level (0-1)","Raw Audio"],"mn":["auto","level","raw"]},{"n":"Audiochan","l":"Channel (empty = all / level)","s":"Str","t":"Audiochan","d":""},{"n":"Lowsplit","l":"Low / Mid Split (Hz)","s":"Float","t":"Lowsplit","sec":1,"d":200.0,"r":[40.0,1000.0]},{"n":"Highsplit","l":"Mid / High Split (Hz)","s":"Float","t":"Highsplit","d":2500.0,"r":[500.0,12000.0]},{"n":"Audiogain","l":"Gain (raw)","s":"Float","t":"Audiogain","d":4.0,"r":[0.0,20.0]},{"n":"Lowtrim","l":"Low Trim","s":"Float","t":"Lowtrim","sec":1,"d":1.0,"r":[0.0,4.0]},{"n":"Midtrim","l":"Mid Trim","s":"Float","t":"Midtrim","d":1.0,"r":[0.0,4.0]},{"n":"Hightrim","l":"High Trim","s":"Float","t":"Hightrim","d":1.0,"r":[0.0,4.0]},{"n":"Audiogate","l":"Gate","s":"Float","t":"Audiogate","d":0.02,"r":[0.0,0.5]},{"n":"Audiolag","l":"Smooth (s)","s":"Float","t":"Audiolag","d":0.08,"r":[0.0,1.0]},{"n":"Hitband","l":"Hit Band","s":"Menu","t":"Hitband","sec":1,"d":"low","m":["Low","Mid","High","Full"],"mn":["low","mid","high","full"]},{"n":"Hitlevel","l":"Hit Level","s":"Float","t":"Hitlevel","d":0.5,"r":[0.0,1.0]},{"n":"Flashonhit","l":"Flash on Audio Hit","s":"Toggle","t":"Flashonhit","sec":1,"d":true},{"n":"Levellow","l":"Level Low","s":"Float","t":"Levellow","ro":1,"sec":1,"e":1,"r":[0.0,1.0]},{"n":"Levelmid","l":"Level Mid","s":"Float","t":"Levelmid","ro":1,"e":1,"r":[0.0,1.0]},{"n":"Levelhigh","l":"Level High","s":"Float","t":"Levelhigh","ro":1,"e":1,"r":[0.0,1.0]},{"n":"Levelfull","l":"Level Full","s":"Float","t":"Levelfull","ro":1,"e":1,"r":[0.0,1.0]},{"n":"Hits","l":"Hits","s":"Int","t":"Hits","ro":1,"d":0,"r":[0.0,1.0]}]},{"page":"Modulate","pars":[{"n":"M1target","l":"Mod 1 Target","s":"Menu","t":"M1target","d":"build","m":["Rate · Build","Strobe · Max Opacity","Rate · Build → Opacity","Strobe · Duty","Strobe · Attack","Strobe · Decay","Strobe · Chance","Strobe · Accent","Color · Random Hue Saturation","Split · Cells Lit","Split · Split Feather","FX · Dry/Wet","Rate · Build Curve","Rate · From (Hz)","Rate · To (Hz)","Rate · Safety Max Rate (Hz)","Trigger · Flash Length (ms)"],"mn":["build","opacity","buildopacity","duty","attack","decay","chance","accent","huesat","splitlit","splitfeather","drywet","buildcurve","fromhz","tohz","maxrate","flashlength"]},{"n":"M1src","l":"Mod 1 Source","s":"Menu","t":"M1src","d":"low","m":["Off","Audio Low","Audio Mid","Audio High","Audio Full","Beat Pulse","Beat Random","LFO","Ramp"],"mn":["off","low","mid","high","full","pulse","random","lfo","ramp"]},{"n":"M1min","l":"Mod 1 Min","s":"Float","t":"M1min","d":0.0,"r":[0.0,1.0]},{"n":"M1max","l":"Mod 1 Max","s":"Float","t":"M1max","d":1.0,"r":[0.0,1.0]},{"n":"M1every","l":"Mod 1 Every (beats)","s":"Menu","t":"M1every","d":"1","m":["1/4","1/2","1","2","4","8","16","32"],"mn":["0.25","0.5","1","2","4","8","16","32"]},{"n":"M1steps","l":"Mod 1 Steps (0 = smooth)","s":"Int","t":"M1steps","d":0,"r":[0.0,16.0]},{"n":"M2target","l":"Mod 2 Target","s":"Menu","t":"M2target","sec":1,"d":"opacity","m":["Rate · Build","Strobe · Max Opacity","Rate · Build → Opacity","Strobe · Duty","Strobe · Attack","Strobe · Decay","Strobe · Chance","Strobe · Accent","Color · Random Hue Saturation","Split · Cells Lit","Split · Split Feather","FX · Dry/Wet","Rate · Build Curve","Rate · From (Hz)","Rate · To (Hz)","Rate · Safety Max Rate (Hz)","Trigger · Flash Length (ms)"],"mn":["build","opacity","buildopacity","duty","attack","decay","chance","accent","huesat","splitlit","splitfeather","drywet","buildcurve","fromhz","tohz","maxrate","flashlength"]},{"n":"M2src","l":"Mod 2 Source","s":"Menu","t":"M2src","d":"off","m":["Off","Audio Low","Audio Mid","Audio High","Audio Full","Beat Pulse","Beat Random","LFO","Ramp"],"mn":["off","low","mid","high","full","pulse","random","lfo","ramp"]},{"n":"M2min","l":"Mod 2 Min","s":"Float","t":"M2min","d":0.0,"r":[0.0,1.0]},{"n":"M2max","l":"Mod 2 Max","s":"Float","t":"M2max","d":1.0,"r":[0.0,1.0]},{"n":"M2every","l":"Mod 2 Every (beats)","s":"Menu","t":"M2every","d":"1","m":["1/4","1/2","1","2","4","8","16","32"],"mn":["0.25","0.5","1","2","4","8","16","32"]},{"n":"M2steps","l":"Mod 2 Steps (0 = smooth)","s":"Int","t":"M2steps","d":0,"r":[0.0,16.0]},{"n":"M3target","l":"Mod 3 Target","s":"Menu","t":"M3target","sec":1,"d":"duty","m":["Rate · Build","Strobe · Max Opacity","Rate · Build → Opacity","Strobe · Duty","Strobe · Attack","Strobe · Decay","Strobe · Chance","Strobe · Accent","Color · Random Hue Saturation","Split · Cells Lit","Split · Split Feather","FX · Dry/Wet","Rate · Build Curve","Rate · From (Hz)","Rate · To (Hz)","Rate · Safety Max Rate (Hz)","Trigger · Flash Length (ms)"],"mn":["build","opacity","buildopacity","duty","attack","decay","chance","accent","huesat","splitlit","splitfeather","drywet","buildcurve","fromhz","tohz","maxrate","flashlength"]},{"n":"M3src","l":"Mod 3 Source","s":"Menu","t":"M3src","d":"off","m":["Off","Audio Low","Audio Mid","Audio High","Audio Full","Beat Pulse","Beat Random","LFO","Ramp"],"mn":["off","low","mid","high","full","pulse","random","lfo","ramp"]},{"n":"M3min","l":"Mod 3 Min","s":"Float","t":"M3min","d":0.01,"r":[0.01,1.0]},{"n":"M3max","l":"Mod 3 Max","s":"Float","t":"M3max","d":1.0,"r":[0.01,1.0]},{"n":"M3every","l":"Mod 3 Every (beats)","s":"Menu","t":"M3every","d":"1","m":["1/4","1/2","1","2","4","8","16","32"],"mn":["0.25","0.5","1","2","4","8","16","32"]},{"n":"M3steps","l":"Mod 3 Steps (0 = smooth)","s":"Int","t":"M3steps","d":0,"r":[0.0,16.0]},{"n":"M4target","l":"Mod 4 Target","s":"Menu","t":"M4target","sec":1,"d":"chance","m":["Rate · Build","Strobe · Max Opacity","Rate · Build → Opacity","Strobe · Duty","Strobe · Attack","Strobe · Decay","Strobe · Chance","Strobe · Accent","Color · Random Hue Saturation","Split · Cells Lit","Split · Split Feather","FX · Dry/Wet","Rate · Build Curve","Rate · From (Hz)","Rate · To (Hz)","Rate · Safety Max Rate (Hz)","Trigger · Flash Length (ms)"],"mn":["build","opacity","buildopacity","duty","attack","decay","chance","accent","huesat","splitlit","splitfeather","drywet","buildcurve","fromhz","tohz","maxrate","flashlength"]},{"n":"M4src","l":"Mod 4 Source","s":"Menu","t":"M4src","d":"off","m":["Off","Audio Low","Audio Mid","Audio High","Audio Full","Beat Pulse","Beat Random","LFO","Ramp"],"mn":["off","low","mid","high","full","pulse","random","lfo","ramp"]},{"n":"M4min","l":"Mod 4 Min","s":"Float","t":"M4min","d":0.0,"r":[0.0,1.0]},{"n":"M4max","l":"Mod 4 Max","s":"Float","t":"M4max","d":1.0,"r":[0.0,1.0]},{"n":"M4every","l":"Mod 4 Every (beats)","s":"Menu","t":"M4every","d":"1","m":["1/4","1/2","1","2","4","8","16","32"],"mn":["0.25","0.5","1","2","4","8","16","32"]},{"n":"M4steps","l":"Mod 4 Steps (0 = smooth)","s":"Int","t":"M4steps","d":0,"r":[0.0,16.0]},{"n":"M5target","l":"Mod 5 Target","s":"Menu","t":"M5target","sec":1,"d":"accent","m":["Rate · Build","Strobe · Max Opacity","Rate · Build → Opacity","Strobe · Duty","Strobe · Attack","Strobe · Decay","Strobe · Chance","Strobe · Accent","Color · Random Hue Saturation","Split · Cells Lit","Split · Split Feather","FX · Dry/Wet","Rate · Build Curve","Rate · From (Hz)","Rate · To (Hz)","Rate · Safety Max Rate (Hz)","Trigger · Flash Length (ms)"],"mn":["build","opacity","buildopacity","duty","attack","decay","chance","accent","huesat","splitlit","splitfeather","drywet","buildcurve","fromhz","tohz","maxrate","flashlength"]},{"n":"M5src","l":"Mod 5 Source","s":"Menu","t":"M5src","d":"off","m":["Off","Audio Low","Audio Mid","Audio High","Audio Full","Beat Pulse","Beat Random","LFO","Ramp"],"mn":["off","low","mid","high","full","pulse","random","lfo","ramp"]},{"n":"M5min","l":"Mod 5 Min","s":"Float","t":"M5min","d":0.0,"r":[0.0,1.0]},{"n":"M5max","l":"Mod 5 Max","s":"Float","t":"M5max","d":1.0,"r":[0.0,1.0]},{"n":"M5every","l":"Mod 5 Every (beats)","s":"Menu","t":"M5every","d":"1","m":["1/4","1/2","1","2","4","8","16","32"],"mn":["0.25","0.5","1","2","4","8","16","32"]},{"n":"M5steps","l":"Mod 5 Steps (0 = smooth)","s":"Int","t":"M5steps","d":0,"r":[0.0,16.0]},{"n":"M6target","l":"Mod 6 Target","s":"Menu","t":"M6target","sec":1,"d":"splitlit","m":["Rate · Build","Strobe · Max Opacity","Rate · Build → Opacity","Strobe · Duty","Strobe · Attack","Strobe · Decay","Strobe · Chance","Strobe · Accent","Color · Random Hue Saturation","Split · Cells Lit","Split · Split Feather","FX · Dry/Wet","Rate · Build Curve","Rate · From (Hz)","Rate · To (Hz)","Rate · Safety Max Rate (Hz)","Trigger · Flash Length (ms)"],"mn":["build","opacity","buildopacity","duty","attack","decay","chance","accent","huesat","splitlit","splitfeather","drywet","buildcurve","fromhz","tohz","maxrate","flashlength"]},{"n":"M6src","l":"Mod 6 Source","s":"Menu","t":"M6src","d":"off","m":["Off","Audio Low","Audio Mid","Audio High","Audio Full","Beat Pulse","Beat Random","LFO","Ramp"],"mn":["off","low","mid","high","full","pulse","random","lfo","ramp"]},{"n":"M6min","l":"Mod 6 Min","s":"Float","t":"M6min","d":0.0,"r":[0.0,1.0]},{"n":"M6max","l":"Mod 6 Max","s":"Float","t":"M6max","d":1.0,"r":[0.0,1.0]},{"n":"M6every","l":"Mod 6 Every (beats)","s":"Menu","t":"M6every","d":"1","m":["1/4","1/2","1","2","4","8","16","32"],"mn":["0.25","0.5","1","2","4","8","16","32"]},{"n":"M6steps","l":"Mod 6 Steps (0 = smooth)","s":"Int","t":"M6steps","d":0,"r":[0.0,16.0]},{"n":"Modtrigger","l":"Pulse / Random Trigger","s":"Menu","t":"Modtrigger","sec":1,"d":"beat","m":["Beats","Audio Hit"],"mn":["beat","hit"]},{"n":"Moddecay","l":"Pulse Decay (of interval)","s":"Float","t":"Moddecay","d":1.0,"r":[0.05,1.0]},{"n":"Modglide","l":"Random Glide (of interval)","s":"Float","t":"Modglide","d":0.0,"r":[0.0,1.0]}]},{"page":"FX","pars":[{"n":"Drywet","l":"Dry/Wet","s":"Float","t":"Drywet","d":1.0,"r":[0.0,1.0]},{"n":"Bypass","l":"Bypass","s":"Toggle","t":"Bypass","d":false}]},{"page":"About","pars":[{"n":"Version","l":"Version","s":"Str","t":"Version","ro":1,"d":"1.1.1"},{"n":"Module","l":"Module","s":"Str","t":"Module","ro":1,"d":"strobeFX · Módulo 33 · FX"},{"n":"Docs","l":"Docs","s":"Str","t":"Docs","ro":1,"d":"docs/modulos/strobeFX_documentacion.md"},{"n":"Author","l":"Author","s":"Str","t":"Author","ro":1,"sec":1,"d":"l1vmet3s.av"},{"n":"License","l":"License","s":"Str","t":"License","ro":1,"d":"CC BY 4.0 · Creative Commons Attribution 4.0 International"},{"n":"Attribution","l":"Attribution","s":"Str","t":"Attribution","ro":1,"d":"strobeFX 1.1.1 by l1vmet3s.av, CC BY 4.0"},{"n":"Licenseurl","l":"License URL","s":"Str","t":"Licenseurl","ro":1,"d":"https://creativecommons.org/licenses/by/4.0/"}]}],"net":[{"n":"hit","ty":"constantCHOP","f":"CHOP","x":-75,"y":950,"w":130,"h":90,"e":[["rate","me.time.rate"],["autoexportroot","parent()"]]},{"n":"in1","ty":"inTOP","f":"TOP","x":-775,"y":0,"w":130,"h":90},{"n":"in2","ty":"inCHOP","f":"CHOP","x":-775,"y":600,"w":130,"h":90,"e":[["autoexportroot","parent()"]]},{"n":"out1","ty":"outTOP","f":"TOP","x":100,"y":0,"w":130,"h":90,"i":["switch1"]},{"n":"util","ty":"textDAT","f":"DAT","x":-775,"y":-450,"w":130,"h":90},{"n":"am_cfg","ty":"tableDAT","f":"DAT","x":-75,"y":800,"w":130,"h":90},{"n":"am_lag","ty":"lagCHOP","f":"CHOP","x":-600,"y":800,"w":130,"h":90,"i":["am_levels"],"e":[["lag1","parent().par.Audiolag"],["lag2","parent().par.Audiolag"],["autoexportroot","parent()"]]},{"n":"am_low","ty":"audiofilterCHOP","f":"CHOP","x":-250,"y":700,"w":130,"h":90,"i":["am_mono"],"e":[["cutofffrequency","parent().par.Lowsplit"],["autoexportroot","parent()"]]},{"n":"am_mid","ty":"audiofilterCHOP","f":"CHOP","x":-75,"y":600,"w":130,"h":90,"i":["am_midhp"],"e":[["cutofffrequency","parent().par.Highsplit"],["autoexportroot","parent()"]]},{"n":"am_rms","ty":"analyzeCHOP","f":"CHOP","x":275,"y":600,"w":130,"h":90,"i":["am_merge"],"e":[["autoexportroot","parent()"]]},{"n":"cross1","ty":"crossTOP","f":"TOP","x":-250,"y":0,"w":130,"h":90,"i":["in1","null_fx"],"e":[["cross","parent().par.Drywet"],["resolutionw","op('util').module.out_res(parent())[0]"],["resolutionh","op('util').module.out_res(parent())[1]"]]},{"n":"strobe","ty":"glslTOP","f":"TOP","x":-600,"y":0,"w":130,"h":90,"i":["in1"],"e":[["vec0valuex","op('null_state')['env']"],["vec0valuey","op('null_state')['opacity']"],["vec0valuez","op('null_state')['count']"],["vec0valuew","float(op('util').module.has_input(parent()))"],["resolutionw","op('util').module.out_res(parent())[0]"],["resolutionh","op('util').module.out_res(parent())[1]"],["format","'useinput' if op('util').module.has_input(parent()) else 'rgba8fixed'"],["vec1valuex","['flash', 'blackout', 'gate', 'invert'].index(parent().par.Mode.eval())"],["vec1valuey","['over', 'add', 'screen'].index(parent().par.Blend.eval())"],["vec1valuez","['white', 'custom', 'randomhue', 'palette'].index(parent().par.Colormode.eval())"],["vec1valuew","parent().par.Huesat"],["vec2valuex","parent().par.Colorr"]],"rf":["strobe_shader"]},{"n":"am_high","ty":"audiofilterCHOP","f":"CHOP","x":-250,"y":500,"w":130,"h":90,"i":["am_mono"],"e":[["cutofffrequency","parent().par.Highsplit"],["autoexportroot","parent()"]]},{"n":"am_mono","ty":"mathCHOP","f":"CHOP","x":-425,"y":600,"w":130,"h":90,"i":["am_select"],"e":[["autoexportroot","parent()"]]},{"n":"hz_rate","ty":"constantCHOP","f":"CHOP","x":-775,"y":-550,"w":130,"h":90,"e":[["const0value","op('util').module.free_hz(parent())"],["rate","me.time.rate"],["autoexportroot","parent()"]]},{"n":"null_fx","ty":"nullTOP","f":"TOP","x":-425,"y":0,"w":130,"h":90,"i":["strobe"]},{"n":"st_exec","ty":"executeDAT","f":"DAT","x":-600,"y":-450,"w":130,"h":90,"e":[["fromop","parent()"]]},{"n":"switch1","ty":"switchTOP","f":"TOP","x":-75,"y":0,"w":130,"h":90,"i":["cross1","in1"],"e":[["index","int(parent().par.Bypass)"]]},{"n":"am_hitin","ty":"constantCHOP","f":"CHOP","x":-775,"y":950,"w":130,"h":90,"e":[["const0value","op('audiomod').module.hit_in(parent())"],["rate","me.time.rate"],["autoexportroot","parent()"]]},{"n":"am_level","ty":"nullCHOP","f":"CHOP","x":-425,"y":800,"w":130,"h":90,"i":["am_lag"],"e":[["autoexportroot","parent()"]]},{"n":"am_merge","ty":"mergeCHOP","f":"CHOP","x":100,"y":600,"w":130,"h":90,"i":["am_low","am_mid","am_high","am_mono"],"e":[["autoexportroot","parent()"]]},{"n":"am_midhp","ty":"audiofilterCHOP","f":"CHOP","x":-250,"y":600,"w":130,"h":90,"i":["am_mono"],"e":[["cutofffrequency","parent().par.Lowsplit"],["autoexportroot","parent()"]]},{"n":"audiomod","ty":"textDAT","f":"DAT","x":100,"y":-450,"w":130,"h":90},{"n":"beat_lib","ty":"constantCHOP","f":"CHOP","x":-775,"y":-750,"w":130,"h":90,"e":[["const0value","op('libclock').module.held(parent(), True)"],["rate","me.time.rate"],["autoexportroot","parent()"]]},{"n":"beat_src","ty":"switchCHOP","f":"CHOP","x":-425,"y":-650,"w":130,"h":90,"i":["beat_speed","beat_lib"],"e":[["index","1 if parent().par.Sync.eval() == 'timeline' else 0"],["autoexportroot","parent()"]]},{"n":"hz_speed","ty":"speedCHOP","f":"CHOP","x":-600,"y":-550,"w":130,"h":90,"i":["hz_rate"],"e":[["autoexportroot","parent()"]]},{"n":"libclock","ty":"textDAT","f":"DAT","x":-425,"y":-800,"w":130,"h":90},{"n":"st_state","ty":"constantCHOP","f":"CHOP","x":-425,"y":-450,"w":130,"h":90,"e":[["rate","me.time.rate"],["autoexportroot","parent()"]]},{"n":"am_levels","ty":"constantCHOP","f":"CHOP","x":-775,"y":800,"w":130,"h":90,"e":[["const0value","op('audiomod').module.gated(parent(), 0)"],["rate","me.time.rate"],["autoexportroot","parent()"],["const1value","op('audiomod').module.gated(parent(), 1)"],["const2value","op('audiomod').module.gated(parent(), 2)"],["const3value","op('audiomod').module.gated(parent(), 3)"]]},{"n":"am_select","ty":"selectCHOP","f":"CHOP","x":-600,"y":600,"w":130,"h":90,"i":["in2"],"e":[["channames","parent().par.Audiochan.eval().strip() or '*'"],["autoexportroot","parent()"]]},{"n":"beat_rate","ty":"constantCHOP","f":"CHOP","x":-775,"y":-650,"w":130,"h":90,"e":[["const0value","op('util').module.bps(parent())"],["rate","me.time.rate"],["autoexportroot","parent()"]]},{"n":"am_hitnull","ty":"nullCHOP","f":"CHOP","x":-425,"y":950,"w":130,"h":90,"i":["am_hitlogic"],"e":[["cooktype","'always' if parent().par.Audio else 'selective'"],["autoexportroot","parent()"]]},{"n":"beat_speed","ty":"speedCHOP","f":"CHOP","x":-600,"y":-650,"w":130,"h":90,"i":["beat_rate"],"e":[["autoexportroot","parent()"]]},{"n":"null_beats","ty":"nullCHOP","f":"CHOP","x":-250,"y":-650,"w":130,"h":90,"i":["beat_src"],"e":[["autoexportroot","parent()"]]},{"n":"null_state","ty":"nullCHOP","f":"CHOP","x":-250,"y":-450,"w":130,"h":90,"i":["st_state"],"e":[["autoexportroot","parent()"]]},{"n":"param_exec","ty":"parameterexecuteDAT","f":"DAT","x":-75,"y":-450,"w":130,"h":90,"e":[["fromop","parent()"]],"rf":[".."]},{"n":"am_exec_hit","ty":"chopexecuteDAT","f":"DAT","x":-250,"y":950,"w":130,"h":90,"e":[["fromop","parent()"]],"rf":["am_hitnull"]},{"n":"am_hitlogic","ty":"logicCHOP","f":"CHOP","x":-600,"y":950,"w":130,"h":90,"i":["am_hitin"],"e":[["autoexportroot","parent()"]]},{"n":"null_cycles","ty":"nullCHOP","f":"CHOP","x":-425,"y":-550,"w":130,"h":90,"i":["hz_speed"],"e":[["autoexportroot","parent()"]]},{"n":"strobe_info","ty":"infoDAT","f":"DAT","x":-425,"y":150,"w":130,"h":90,"rf":["strobe"]},{"n":"am_param_exec","ty":"parameterexecuteDAT","f":"DAT","x":-250,"y":800,"w":130,"h":90,"e":[["fromop","parent()"]],"rf":[".."]},{"n":"strobe_shader","ty":"textDAT","f":"DAT","x":-600,"y":150,"w":130,"h":90}],"notes":{"Mode":"<code>flash<\/code> (Color Flash) / <code>blackout<\/code> (la imagen se apaga en el destello) / <code>gate<\/code> (la imagen solo en el destello) / <code>invert<\/code>","Blend":"<code>over<\/code> / <code>add<\/code> / <code>screen<\/code> (Color Flash)","Opacity":"Fades como fracción de la vida","Duty":"Parte encendida del periodo","Attack":"Subida y cola tras la parte encendida","Decay":"Subida y cola tras la parte encendida","Chance":"Prob. de que cada destello ocurra","Accent":"Los que no caen en el beat (o compás) × (1 − Accent); en Free, cada 4 (16) destellos","Accentevery":"Los que no caen en el beat (o compás) × (1 − Accent); en Free, cada 4 (16) destellos","Seed":"Chance, tono, paleta y split al azar","Ratemode":"<code>tempo<\/code> (divisiones) / <code>free<\/code> (Hz)","Build":"El fader: 0 = apagado, 1 = To","Buildcurve":"Exponente del recorrido: &gt; 1 acelera al final","Buildopacity":"1 = la opacidad sube con el fader","Fromdiv":"16 beats … 1/64; Build recorre las divisiones entre las dos, cuantizadas","Todiv":"16 beats … 1/64; Build recorre las divisiones entre las dos, cuantizadas","Fromhz":"Free, recorrido exponencial","Tohz":"Free, recorrido exponencial","Maxrate":"Techo; en Tempo, la división se duplica hasta quedar por debajo","Rateinfo":"Solo lectura: división, Hz y &quot;(safety max)&quot;","Sync":"<code>Timeline<\/code>: el reloj común de la librería · <code>Manual<\/code>: el BPM del módulo · <code>Free<\/code>: sin tempo","Bpm":"Tempo propio, solo con Sync = Manual","Resync":"Vuelve a poner el contador en fase: el siguiente golpe cae donde lo pulses","Colormode":"<code>white<\/code> / <code>custom<\/code> / <code>randomhue<\/code> (por destello) / <code>palette<\/code>","Colorr":"RGBA recto; la salida es premultiplicada","Colorg":"RGBA recto; la salida es premultiplicada","Colorb":"Luces","Palcount":"<code>cycle<\/code> / <code>random<\/code>","Pal1r":"RGB","Pal1g":"RGB","Pal1b":"RGB","Pal2r":"RGB","Pal2g":"RGB","Pal2b":"RGB","Pal3r":"RGB","Pal3g":"RGB","Pal3b":"RGB","Pal4r":"RGB","Pal4g":"RGB","Pal4b":"RGB","Splitmode":"<code>off<\/code> / <code>lr<\/code> / <code>tb<\/code> (alternas) / <code>quad<\/code> (en el sentido del reloj) / <code>quadrandom<\/code> / <code>cells<\/code>","Splitlit":"Fracción de celdas por destello","Flash":"Un destello suelto","Hold":"Build 1 mientras se pulsa (pad MIDI)","Flashlength":"Caída del Flash suelto","Audio":"Off: los slots de audio dejan el par tal cual; los modos de golpe vuelven a beats","Audiosource":"Input (in N) / audioCTRL (no cable)","Audioctrl":"Menú vivo: hermanos primero, después el resto del proyecto","Audioinput":"Auto (Raw si &gt; 1 kHz) / Level (0-1) / Raw Audio","Audiochan":"Con Level: canal del nivel; <code>band1..3<\/code> se usan si existen","Lowsplit":"Solo Raw","Highsplit":"Solo Raw","Audiogain":"Solo Raw; × compensación interna por banda (1 / 2,5 / 10 / 1)","Lowtrim":"Por banda, también con audioCTRL","Midtrim":"Por banda, también con audioCTRL","Hightrim":"Por banda, también con audioCTRL","Audiogate":"Por debajo, 0; encima se reescala a 0..1","Audiolag":"Lag de subida y bajada","Hitlevel":"Umbral del golpe (mínimo 0,12 s entre golpes)","Levellow":"Lectura","Levelmid":"Lectura","Levelhigh":"Lectura","Levelfull":"Lectura","Hits":"Nº de golpes","M1target":"Destinos del módulo; al cambiar, Min / Max al rango del par","M1src":"Off / Audio Low / Mid / High / Full / Beat Pulse / Beat Random / LFO / Ramp","M1min":"Sin tope (el par sí recorta si su clampMax lo hace)","M1max":"Sin tope (el par sí recorta si su clampMax lo hace)","M1every":"1/4 … 32; solo Pulse / Random / LFO / Ramp","M1steps":"Cuantiza la salida en N pasos","M2target":"Destinos del módulo; al cambiar, Min / Max al rango del par","M2src":"Off / Audio Low / Mid / High / Full / Beat Pulse / Beat Random / LFO / Ramp","M2min":"Sin tope (el par sí recorta si su clampMax lo hace)","M2max":"Sin tope (el par sí recorta si su clampMax lo hace)","M2every":"1/4 … 32; solo Pulse / Random / LFO / Ramp","M2steps":"Cuantiza la salida en N pasos","M3target":"Destinos del módulo; al cambiar, Min / Max al rango del par","M3src":"Off / Audio Low / Mid / High / Full / Beat Pulse / Beat Random / LFO / Ramp","M3min":"Sin tope (el par sí recorta si su clampMax lo hace)","M3max":"Sin tope (el par sí recorta si su clampMax lo hace)","M3every":"1/4 … 32; solo Pulse / Random / LFO / Ramp","M3steps":"Cuantiza la salida en N pasos","M4target":"Destinos del módulo; al cambiar, Min / Max al rango del par","M4src":"Off / Audio Low / Mid / High / Full / Beat Pulse / Beat Random / LFO / Ramp","M4min":"Sin tope (el par sí recorta si su clampMax lo hace)","M4max":"Sin tope (el par sí recorta si su clampMax lo hace)","M4every":"1/4 … 32; solo Pulse / Random / LFO / Ramp","M4steps":"Cuantiza la salida en N pasos","M5target":"Destinos del módulo; al cambiar, Min / Max al rango del par","M5src":"Off / Audio Low / Mid / High / Full / Beat Pulse / Beat Random / LFO / Ramp","M5min":"Sin tope (el par sí recorta si su clampMax lo hace)","M5max":"Sin tope (el par sí recorta si su clampMax lo hace)","M5every":"1/4 … 32; solo Pulse / Random / LFO / Ramp","M5steps":"Cuantiza la salida en N pasos","M6target":"Destinos del módulo; al cambiar, Min / Max al rango del par","M6src":"Off / Audio Low / Mid / High / Full / Beat Pulse / Beat Random / LFO / Ramp","M6min":"Sin tope (el par sí recorta si su clampMax lo hace)","M6max":"Sin tope (el par sí recorta si su clampMax lo hace)","M6every":"1/4 … 32; solo Pulse / Random / LFO / Ramp","M6steps":"Cuantiza la salida en N pasos","Modtrigger":"Beats / Audio Hit (sin golpes posibles, beats)","Moddecay":"Beat Pulse = (1 − fase / Decay)²","Modglide":"Fundido entre el valor anterior y el nuevo","Drywet":"Mezcla entre la imagen original (0) y el efecto (1)","Bypass":"Deja pasar la entrada tal cual: el efecto no se procesa","Version":"Versión del módulo","Module":"Nombre original del módulo","Docs":"Solo lectura","Author":"Firma","License":"Puedes usarlo, cambiarlo y compartirlo citando a l1vmet3s.av","Attribution":"Texto para citar","Licenseurl":"La licencia entera"},"types":{"analyzeCHOP":["Resumeix molts valors en un: mitjana, màxim, potència.","Resume muchos valores en uno: media, máximo, potencia.","Sums up many values into one: average, maximum, power."],"audiofilterCHOP":["Deixa passar una part del so: greus, mitjos o aguts.","Deja pasar una parte del sonido: graves, medios o agudos.","Lets part of the sound through: lows, mids or highs."],"chopexecuteDAT":["Executa Python quan canvia un canal: el cop d'un beat, per exemple.","Ejecuta Python cuando cambia un canal: el golpe de un beat, por ejemplo.","Runs Python when a channel changes: a beat hit, for instance."],"constantCHOP":["Números fixos o calculats amb una expressió.","Números fijos o calculados con una expresión.","Fixed numbers, or numbers computed by an expression."],"crossTOP":["Fos entre dues imatges: el Dry/Wet.","Fundido entre dos imágenes: el Dry/Wet.","Crossfades two images: the Dry/Wet."],"executeDAT":["Executa Python al començament o al final de cada frame, o en carregar.","Ejecuta Python al principio o al final de cada frame, o al cargar.","Runs Python at the start or end of each frame, or on load."],"glslTOP":["Un shader: un petit programa que s'executa per a cada píxel a la GPU.","Un shader: un pequeño programa que se ejecuta para cada píxel en la GPU.","A shader: a small program run for every pixel on the GPU."],"inCHOP":["Entrada de números del mòdul.","Entrada de números del módulo.","The module's number input."],"inTOP":["Entrada d'imatge del mòdul.","Entrada de imagen del módulo.","The module's image input."],"infoDAT":["Informa d'un altre operador: aquí, els errors de compilació del shader.","Informa de otro operador: aquí, los errores de compilación del shader.","Reports on another operator: here, the shader's compile errors."],"lagCHOP":["Suavitza un senyal: atac i caiguda.","Suaviza una señal: ataque y caída.","Smooths a signal: attack and release."],"logicCHOP":["Converteix un valor en 0 o 1 segons un llindar.","Convierte un valor en 0 o 1 según un umbral.","Turns a value into 0 or 1 by a threshold."],"mathCHOP":["Opera amb canals: multiplica, suma, canvia de rang.","Opera con canales: multiplica, suma, cambia de rango.","Operates on channels: multiplies, adds, remaps."],"mergeCHOP":["Ajunta canals de diversos CHOP.","Junta canales de varios CHOP.","Joins channels from several CHOPs."],"nullCHOP":["No fa res: és el punt net d'on llegeixen els altres.","No hace nada: es el punto limpio de donde leen los demás.","Does nothing: it's the clean point others read from."],"nullTOP":["No fa res: el punt net d'on llegeixen els altres.","No hace nada: el punto limpio de donde leen los demás.","Does nothing: the clean point others read from."],"outTOP":["Sortida d'imatge del mòdul.","Salida de imagen del módulo.","The module's image output."],"parameterexecuteDAT":["Executa Python quan canvia un paràmetre del panell.","Ejecuta Python cuando cambia un parámetro del panel.","Runs Python when a panel parameter changes."],"selectCHOP":["Tria canals d'un altre CHOP.","Elige canales de otro CHOP.","Picks channels from another CHOP."],"speedCHOP":["Suma amb el temps: converteix velocitat en posició. Així es compten els beats.","Suma con el tiempo: convierte velocidad en posición. Así se cuentan los beats.","Adds up over time: turns speed into position. That's how beats are counted."],"switchCHOP":["Tria una de les entrades.","Elige una de las entradas.","Picks one of its inputs."],"switchTOP":["Tria una imatge. La que no es tria no es calcula.","Elige una imagen. La que no se elige no se calcula.","Picks an image. The one not picked isn't computed."],"tableDAT":["Una taula de files i columnes.","Una tabla de filas y columnas.","A table of rows and columns."],"textDAT":["Text: codi Python, un shader o una nota.","Texto: código Python, un shader o una nota.","Text: Python code, a shader or a note."]}}</script>
+</main>
+<div class="wrap"><footer><span>l1vmet3s.av · <a href="https://github.com/l1vmet3s/touchdesigner">GitHub</a></span><span class="cc"><b>CC BY 4.0</b> <span data-l="ca" lang="ca"><a href="https://creativecommons.org/licenses/by/4.0/deed.ca">Creative Commons Reconeixement 4.0</a></span><span data-l="es" lang="es"><a href="https://creativecommons.org/licenses/by/4.0/deed.es">Creative Commons Reconocimiento 4.0</a></span><span data-l="en" lang="en"><a href="https://creativecommons.org/licenses/by/4.0/deed.en">Creative Commons Attribution 4.0</a></span></span></footer></div>
+<script src="docs.js"></script>
+</body>
+</html>

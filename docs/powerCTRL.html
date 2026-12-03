@@ -1,0 +1,1136 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>powerCTRL · l1vmet3s.av</title>
+<meta name="description" content="Puts modules to sleep and wakes them, by hand or by scenes, so what isn&#x27;t seen costs nothing, and tells you what each one costs.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Redaction+35:ital,wght@0,400;0,700;1,400&family=Datatype:wdth,wght@50..100,100..900&display=swap">
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+<div class="top"><div class="wrap"><a class="brand" href="index.html">l1vmet3s<span>.av</span></a><nav><a href="index.html" aria-current="page"><span data-l="ca" lang="ca">Mòduls</span><span data-l="es" lang="es">Módulos</span><span data-l="en" lang="en">Modules</span></a><a href="news.html"><span data-l="ca" lang="ca">Novetats</span><span data-l="es" lang="es">Novedades</span><span data-l="en" lang="en">News</span></a><a href="start.html"><span data-l="ca" lang="ca">Començar</span><span data-l="es" lang="es">Empezar</span><span data-l="en" lang="en">Start</span></a><a href="concepts.html"><span data-l="ca" lang="ca">Idees</span><span data-l="es" lang="es">Ideas</span><span data-l="en" lang="en">Ideas</span></a><a href="method.html"><span data-l="ca" lang="ca">Taller</span><span data-l="es" lang="es">Taller</span><span data-l="en" lang="en">Workshop</span></a></nav>
+<div class="langs" role="group" aria-label="Idioma"><button data-lang="ca">CA</button><button data-lang="es">ES</button><button data-lang="en">EN</button></div></div></div>
+<main>
+<div class="r-ctrl"><header class="wrap mh"><div class="crumb"><a href="index.html"><span data-l="ca" lang="ca">Mòduls</span><span data-l="es" lang="es">Módulos</span><span data-l="en" lang="en">Modules</span></a><span>/</span><a href="index.html?fam=CTRL#moduls">CTRL</a></div>
+<h1>power<i>CTRL</i></h1><p class="lead"><span data-l="ca" lang="ca">Adorm i desperta mòduls a mà o per escenes perquè el que no es veu no gasti, i diu quant costa cadascun.</span><span data-l="es" lang="es">Duerme y despierta módulos a mano o por escenas para que lo que no se ve no gaste, y dice cuánto cuesta cada uno.</span><span data-l="en" lang="en">Puts modules to sleep and wakes them, by hand or by scenes, so what isn&#x27;t seen costs nothing, and tells you what each one costs.</span></p>
+<div class="facts"><span>v<b>1.1.0</b></span><span><b>55</b> <span data-l="ca" lang="ca">controls</span><span data-l="es" lang="es">controles</span><span data-l="en" lang="en">controls</span></span><span><b>17</b> <span data-l="ca" lang="ca">operadors</span><span data-l="es" lang="es">operadores</span><span data-l="en" lang="en">operators</span></span><span><b>1078</b> <span data-l="ca" lang="ca">línies de codi</span><span data-l="es" lang="es">líneas de código</span><span data-l="en" lang="en">lines of code</span></span><span><b>27</b> KB</span></div><div class="getbar"><a class="btn primary" href="../tox/CTRL/powerCTRL.tox" download><span data-l="ca" lang="ca">Baixa</span><span data-l="es" lang="es">Descargar</span><span data-l="en" lang="en">Download</span> powerCTRL.tox</a></div></header>
+<div class="wrap mbody"><aside class="rail"><ol><li><a href="#look"><span data-l="ca" lang="ca">Mirar</span><span data-l="es" lang="es">Mirar</span><span data-l="en" lang="en">Look</span></a></li><li><a href="#use"><span data-l="ca" lang="ca">Usar</span><span data-l="es" lang="es">Usar</span><span data-l="en" lang="en">Use</span></a></li><li><a href="#pars"><span data-l="ca" lang="ca">Paràmetres</span><span data-l="es" lang="es">Parámetros</span><span data-l="en" lang="en">Parameters</span></a></li><li><a href="#understand"><span data-l="ca" lang="ca">Entendre</span><span data-l="es" lang="es">Entender</span><span data-l="en" lang="en">Understand</span></a></li><li><a href="#inside"><span data-l="ca" lang="ca">Per dins</span><span data-l="es" lang="es">Por dentro</span><span data-l="en" lang="en">Inside</span></a></li><li><a href="#workshop"><span data-l="ca" lang="ca">Taller</span><span data-l="es" lang="es">Taller</span><span data-l="en" lang="en">Workshop</span></a></li></ol></aside><div>
+<section id="look" aria-label="Look">
+<div class="mimg tile"><img src="img/powerCTRL.webp" width="480" height="366" alt="powerCTRL"></div>
+<div class="ports"><ul><li><em><span data-l="ca" lang="ca">sense entrades</span><span data-l="es" lang="es">sin entradas</span><span data-l="en" lang="en">no inputs</span></em></li></ul><div class="bx">powerCTRL</div><ul class="o"><li><b>out1</b><span class="fm">CHOP</span><em>state</em></li></ul></div></section>
+<section id="use"><div class="sec-head"><h2><span data-l="ca" lang="ca">Usar</span><span data-l="es" lang="es">Usar</span><span data-l="en" lang="en">Use</span></h2></div><div class="stackv">
+<div class="try"><b><span data-l="ca" lang="ca">Prova això</span><span data-l="es" lang="es">Prueba esto</span><span data-l="en" lang="en">Try this</span></b><p><span data-l="ca" lang="ca">Afegeix-hi tots els mòduls del projecte i mira la columna de ms: sovint el més car no és el que et pensaves.</span><span data-l="es" lang="es">Añade todos los módulos del proyecto y mira la columna de ms: a menudo el más caro no es el que pensabas.</span><span data-l="en" lang="en">Add every module in the project and look at the ms column: the most expensive one is often not the one you thought.</span></p></div>
+<p class="esn"><span data-l="ca" lang="ca">Aquesta part és en castellà.</span><span data-l="es" lang="es"></span><span data-l="en" lang="en">This part is in Spanish.</span></p>
+<div class="md" lang="es"><ol><li>Arrastrar <code>tox/CTRL/powerCTRL.tox</code> a la <b>misma red que los módulos</b> (los objetivos son sus hermanos).</li><li><b>Add Module</b> (o seleccionar COMPs y <b>Add Selected</b>). Cada fila: Mode (Auto suele bastar) y en qué escenas está despierto.</li><li>Escenas: <b>Scenes</b>, nombres y <b>Go 1…N</b> (pads con midiCTRL), Prev / Next o los botones del tile. <b>All On</b> despierta todo.</li><li>El tile: pulsar una fila la despierta / duerme; arriba lo que se ahorra; el coste de cada módulo a la derecha.</li><li><b>Warnings</b>: ámbar / rojo según <b>Warn at / Alert at</b> (% del frame; Limits da los ms). <code>↑pico</code> = va bien de media pero a ratos se dispara; la franja <b>TOP</b> dice a quién dormir primero. <code>out1</code> <code>level</code> (0 / 1 / 2) para un LED.</li><li><b>Enable Off</b> para trabajar con todo despierto sin perder la lista ni las escenas.</li></ol></div>
+<h3><span data-l="ca" lang="ca">Va bé amb</span><span data-l="es" lang="es">Va bien con</span><span data-l="en" lang="en">Goes well with</span></h3><div class="mate"><a class="r-fx" href="mixer6MIX.html">mixer6MIX</a><a class="r-src" href="gridGEN.html">gridGEN</a><a class="r-fx" href="timeMachineFX.html">timeMachineFX</a><a class="r-ctrl" href="midiCTRL.html">midiCTRL</a></div>
+</div></section>
+<section id="pars"><div class="sec-head"><h2><span data-l="ca" lang="ca">Paràmetres</span><span data-l="es" lang="es">Parámetros</span><span data-l="en" lang="en">Parameters</span></h2></div><p class="hint" style="margin-bottom:16px"><span data-l="ca" lang="ca">El panell real del mòdul amb els seus valors per defecte. Prem una fila per saber què fa; les notes són en castellà.</span><span data-l="es" lang="es">El panel real del módulo con sus valores por defecto. Pulsa una fila para saber qué hace.</span><span data-l="en" lang="en">The module's real panel with its default values. Press a row to see what it does; notes are in Spanish.</span></p><div class="pp" id="panel"></div></section>
+<section id="understand"><div class="sec-head"><h2><span data-l="ca" lang="ca">Entendre</span><span data-l="es" lang="es">Entender</span><span data-l="en" lang="en">Understand</span></h2></div><div class="stackv"><p class="big"><span data-l="ca" lang="ca">Un mòdul adormit no processa ni un sol operador. El cost es mesura mòdul a mòdul, per torns, perquè la mateixa mesura no pesi.</span><span data-l="es" lang="es">Un módulo dormido no procesa ni un solo operador. El coste se mide módulo a módulo, por turnos, para que la propia medida no pese.</span><span data-l="en" lang="en">A sleeping module doesn&#x27;t process a single operator. Cost is measured one module at a time, in turns, so the measuring itself doesn&#x27;t weigh.</span></p>
+<p class="esn"><span data-l="ca" lang="ca">Aquesta part és en castellà.</span><span data-l="es" lang="es"></span><span data-l="en" lang="en">This part is in Spanish.</span></p><div class="cards" lang="es"><div class="card"><h3>Con más detalle</h3><p>Un módulo dormido no procesa nada (comprobado en todo el proyecto: 0 operadores, 0 ms); también puede ir a su propio Bypass si está en mitad de una cadena. En automático decide según la familia y los cables: no duerme mixers, salidas ni controles, y avisa de a quién dejaría en negro. Mide un módulo por turno (~0,04 ms por frame) y no se deja engañar por las entradas, que cargaban a un módulo el trabajo del de delante.</p></div><div class="card"><h3>La idea</h3><p>Ganar frames en directo apagando lo que no se ve, y saber en todo momento qué módulo es el que pesa.</p></div></div>
+<h3><span data-l="ca" lang="ca">Les idees que hi ha a sota</span><span data-l="es" lang="es">Las ideas que hay debajo</span><span data-l="en" lang="en">The ideas underneath</span></h3><div class="mate"><a href="concepts.html#cost"><span data-l="ca" lang="ca">El que no es veu no gasta</span><span data-l="es" lang="es">Lo que no se ve no gasta</span><span data-l="en" lang="en">What isn't seen costs nothing</span></a><a href="concepts.html#textures"><span data-l="ca" lang="ca">Imatges com a dades</span><span data-l="es" lang="es">Imágenes como datos</span><span data-l="en" lang="en">Images as data</span></a></div>
+</div></section>
+<section id="inside"><div class="sec-head"><h2><span data-l="ca" lang="ca">Per dins</span><span data-l="es" lang="es">Por dentro</span><span data-l="en" lang="en">Inside</span></h2></div><div class="netbar" id="netbar"></div><div class="inside"><div class="net" id="net"></div><aside class="info" id="netinfo" aria-live="polite"></aside></div>
+<div style="margin-top:24px"><p class="esn"><span data-l="ca" lang="ca">Aquesta part és en castellà.</span><span data-l="es" lang="es"></span><span data-l="en" lang="en">This part is in Spanish.</span></p>
+<details class="fold "><summary>El recorrido de la señal <small>esquema en texto</small></summary><div class="in md"><pre class="code">list_exec (Parameter Execute sobre los pars propios) → util.on_change / on_pulse → util.schedule (un frame después) → util.apply
+start (Execute): onStart / onCreate → util.on_start · onFrameStart cada 30 frames → util.check (lista, cables, estado real)
+util.apply → allowCooking / Bypass de cada módulo · Status · Info · state (Constant CHOP) → null_out → out1
+           → tile_draw (APPLY_HOOKS): tile_spec (textos) + rects en el estado + tile_size (w, h, n, tick)
+tile_exec (Execute, onFrameEnd) → util.cost_tick: un módulo por turno (apuntar un frame, leer el siguiente)
+                                → cada 60 frames: pw_cost (storage), Limits, out1 (niveles) y tile_draw
+tile_size ─┬→ tile_data (Script TOP: N rects × 3 texels, rgba32f) ─┐
+           └→ tile_txt (Text TOP con Spec DAT tile_spec) ────────────┴→ tile_glsl → null_tile → tile (Container) = opviewer
+tile_click (Panel Execute sobre tile, lselect) → util.tile_click: escena, fila (Awake), All On</pre></div></details>
+<details class="fold "><summary>Operador a operador <small>configuración clave</small></summary><div class="in md"><div class="table-wrap"><table><thead><tr><th>Operador</th><th>Configuración clave</th></tr></thead><tbody><tr><td><code>util</code></td><td>Texto Python: build1 + build2 (tras <code># ---- build2: tile ----</code>) + build4 (tras <code># ---- build4: avisos ----</code>)</td></tr><tr><td><code>list_exec</code></td><td>Parameter Execute: <code>op = ..</code>, <code>pars = *</code>, custom On, builtin Off, valuechange y onpulse → <code>util.on_change</code> / <code>on_pulse</code></td></tr><tr><td><code>start</code></td><td>Execute: onStart / onCreate → <code>util.on_start</code>; onFrameStart cada 30 frames → <code>util.check</code></td></tr><tr><td><code>state</code> → <code>null_out</code> → <code>out1</code></td><td>Constant CHOP escrito por <code>write_out</code> (solo lo que cambia); <code>out1</code> con label <code>state</code></td></tr><tr><td><code>tile_size</code></td><td>Constant CHOP <code>w h n tick</code>: ancho 480, alto, nº de rects, contador que cambia al redibujar</td></tr><tr><td><code>tile_data</code></td><td>Script TOP rgba32f con <code>tile_data_callbacks</code>: <code>util.tile_array</code> (N × 3: caja, relleno, tinta); lee <code>tick</code>, cocina solo al redibujar</td></tr><tr><td><code>tile_spec</code> → <code>tile_txt</code></td><td>Table <code>x y text</code> → Text TOP 480 × alto, Arial bold 15 px, blanco sobre transparente, <code>alignx left</code>, <code>aligny bottom</code></td></tr><tr><td><code>tile_glsl</code> → <code>null_tile</code></td><td>GLSL TOP con <code>tile_shader</code>, entradas rects + textos, <code>inputfiltertype nearest</code>, uniform <code>uN</code></td></tr><tr><td><code>tile</code></td><td>Container COMP <code>top = null_tile</code>, <code>topfill best</code>, w / h de <code>tile_size</code>; <code>opviewer = ./tile</code></td></tr><tr><td><code>tile_click</code></td><td>Panel Execute sobre <code>tile</code>, <code>lselect</code>, offtoon → <code>util.tile_click(u, v)</code></td></tr><tr><td><code>tile_exec</code></td><td>Execute onFrameEnd → <code>util.cost_tick</code></td></tr><tr><td>COMP</td><td>Tag <a href="powerCTRL.html"><code>powerCTRL</code></a> (otro powerCTRL no lo puede dormir); <code>showCustomOnly</code></td></tr></tbody></table></div></div></details>
+</div>
+</section>
+<section id="workshop"><div class="sec-head"><h2><span data-l="ca" lang="ca">Taller</span><span data-l="es" lang="es">Taller</span><span data-l="en" lang="en">Workshop</span></h2></div><div class="stackv">
+<h3><span data-l="ca" lang="ca">El codi</span><span data-l="es" lang="es">El código</span><span data-l="en" lang="en">The code</span></h3><div><details class="fold src" id="src-util"><summary><code>util</code> <small>python · 941 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python"># powerCTRL util — fase 1: lista, Sleep / Bypass, escenas y out1. Todo por evento (cambio de un par, pulso) y una
+# revisión cada 30 frames (bloques nuevos de la secuencia, cables, módulos renombrados o tocados a mano).
+import re
+
+NSC = 8
+F = [&#x27;target&#x27;, &#x27;mode&#x27;, &#x27;awake&#x27;] + [&#x27;s%d&#x27; % i for i in range(1, NSC + 1)]
+PROTECT = (&#x27;CTRL&#x27;, &#x27;OUT&#x27;, &#x27;XPORT&#x27;, &#x27;MIX&#x27;)        # Auto no los duerme: otros leen de ellos o son la salida
+STATE = {}                                       # por ruta del COMP: apply pendiente, última clave de check
+APPLY_HOOKS = []                                 # funciones (comp) que corren al final de cada apply (build2: tile)
+
+
+def state(comp):
+	return STATE.setdefault(comp.path, {})
+
+
+def info(comp, msg):
+	if comp.par.Info.eval() != msg:
+		comp.par.Info.val = msg
+
+
+# ---- la lista (secuencia Mod)
+def nrows(comp):
+	n = comp.seq.Mod.numBlocks
+	if n == 1 and not comp.par.Mod0target.eval():
+		return 0
+	return n
+
+
+def get_row(comp, k):
+	d = {}
+	for f in F:
+		p = getattr(comp.par, &#x27;Mod%d%s&#x27; % (k, f), None)
+		d[f] = p.eval() if p is not None else None
+	return d
+
+
+def set_row(comp, k, d):
+	for f, v in d.items():
+		p = getattr(comp.par, &#x27;Mod%d%s&#x27; % (k, f), None)
+		if p is not None and v is not None and p.eval() != v:
+			p.val = v
+
+
+def empty_row():
+	d = {&#x27;target&#x27;: &#x27;&#x27;, &#x27;mode&#x27;: &#x27;auto&#x27;, &#x27;awake&#x27;: True}
+	for i in range(1, NSC + 1):
+		d[&#x27;s%d&#x27; % i] = True
+	return d
+
+
+def base(comp):
+	return comp.parent()
+
+
+def category(o):
+	m = re.findall(&#x27;(XPORT|CTRL|GEN|MIX|OUT|FX|3D)&#x27;, o.name)
+	return m[-1] if m else &#x27;&#x27;
+
+
+def forbidden(comp, o):
+	&quot;&quot;&quot;Ni el propio powerCTRL ni un COMP que lo contenga (se dormiría a sí mismo).&quot;&quot;&quot;
+	return o.path == comp.path or comp.path.startswith(o.path + &#x27;/&#x27;) or &#x27;powerCTRL&#x27; in o.tags
+
+
+def target_of(comp, name):
+	if not name:
+		return None
+	o = base(comp).op(name)
+	if o is None or not o.isCOMP or forbidden(comp, o):
+		return None
+	return o
+
+
+def candidates(comp):
+	out = []
+	for o in base(comp).children:
+		if o.isCOMP and not forbidden(comp, o):
+			out.append(o)
+	out.sort(key=lambda o: (category(o) == &#x27;&#x27;, o.name.lower()))   # los de la librería primero
+	return out
+
+
+def refresh_menu(comp):
+	listed = set(get_row(comp, k)[&#x27;target&#x27;] for k in range(nrows(comp)))
+	names, labels = [&#x27;add&#x27;], [&#x27;Add…&#x27;]
+	for o in candidates(comp):
+		if o.name in listed:
+			continue
+		names.append(o.name)
+		c = category(o)
+		labels.append(o.name + (&#x27;  (protected in Auto)&#x27; if c in PROTECT else &#x27;&#x27;))
+	p = comp.par.Addmodule
+	if list(p.menuNames) != names or list(p.menuLabels) != labels:
+		p.menuNames, p.menuLabels = names, labels
+	if p.eval() != &#x27;add&#x27;:
+		p.val = &#x27;add&#x27;
+
+
+def labels(comp):
+	n = int(comp.par.Scenes.eval())
+	names = [&#x27;manual&#x27;] + [str(i) for i in range(1, n + 1)]
+	labs = [&#x27;Manual&#x27;] + [&#x27;%d · %s&#x27; % (i, getattr(comp.par, &#x27;Scenename%d&#x27; % i).eval() or &#x27;Scene %d&#x27; % i)
+						 for i in range(1, n + 1)]
+	p = comp.par.Scene
+	cur = p.eval()
+	if list(p.menuNames) != names or list(p.menuLabels) != labs:
+		p.menuNames, p.menuLabels = names, labs
+		if cur not in names:
+			p.val = &#x27;manual&#x27;
+		elif p.eval() != cur:
+			p.val = cur
+
+
+def add_row(comp, o):
+	for k in range(nrows(comp)):
+		if get_row(comp, k)[&#x27;target&#x27;] == o.name:
+			info(comp, &#x27;already in the list: %s&#x27; % o.name)
+			return False
+	k = nrows(comp)
+	if k &gt;= comp.seq.Mod.numBlocks:
+		comp.seq.Mod.numBlocks = k + 1           # si no, reutiliza el bloque vacío
+	d = empty_row()
+	d[&#x27;target&#x27;] = o.name
+	set_row(comp, k, d)
+	return True
+
+
+def add_selected(comp):
+	n = 0
+	for o in base(comp).selectedChildren:
+		if o.isCOMP and not forbidden(comp, o) and add_row(comp, o):
+			n += 1
+	info(comp, &#x27;added %d selected module%s&#x27; % (n, &#x27;&#x27; if n == 1 else &#x27;s&#x27;))
+	schedule(comp)
+
+
+def delete_row(comp, k):
+	n = nrows(comp)
+	for j in range(k, n - 1):                    # desplaza los de detrás y quita el último
+		set_row(comp, j, get_row(comp, j + 1))
+	if n &gt; 1:
+		comp.seq.Mod.numBlocks = n - 1
+	else:
+		set_row(comp, 0, empty_row())            # el último: queda el bloque vacío
+	schedule(comp)                               # apply despierta lo que ya no está en la lista
+
+
+def move_row(comp, k, dk):
+	j = k + dk
+	if k &gt;= nrows(comp) or j &lt; 0 or j &gt;= nrows(comp):
+		return
+	a, b = get_row(comp, k), get_row(comp, j)
+	set_row(comp, k, b)
+	set_row(comp, j, a)
+	schedule(comp)
+
+
+def clear_all(comp):
+	comp.seq.Mod.numBlocks = 1
+	set_row(comp, 0, empty_row())
+	info(comp, &#x27;list cleared: all modules awake&#x27;)
+	schedule(comp)
+
+
+# ---- escenas
+def cur_scene(comp):
+	s = comp.par.Scene.eval()
+	return 0 if s == &#x27;manual&#x27; else int(s)
+
+
+def go_scene(comp, n):
+	&quot;&quot;&quot;Pone Awake de cada fila según su casilla de la escena n (0 = Manual: no toca nada).&quot;&quot;&quot;
+	if n &lt; 1 or n &gt; int(comp.par.Scenes.eval()):
+		return
+	if comp.par.Scene.eval() != str(n):
+		comp.par.Scene.val = str(n)
+	for k in range(nrows(comp)):
+		v = bool(getattr(comp.par, &#x27;Mod%ds%d&#x27; % (k, n)).eval())
+		p = getattr(comp.par, &#x27;Mod%dawake&#x27; % k)
+		if bool(p.eval()) != v:
+			p.val = v
+	schedule(comp)
+
+
+def step_scene(comp, d):
+	n = int(comp.par.Scenes.eval())
+	s = cur_scene(comp)
+	if s == 0:
+		s = 1 if d &gt; 0 else n
+	else:
+		s = (s - 1 + d) % n + 1
+	go_scene(comp, s)
+
+
+def all_on(comp):
+	comp.par.Scene.val = &#x27;manual&#x27;
+	for k in range(nrows(comp)):
+		p = getattr(comp.par, &#x27;Mod%dawake&#x27; % k)
+		if not p.eval():
+			p.val = True
+	info(comp, &#x27;all on&#x27;)
+	schedule(comp)
+
+
+# ---- aplicar
+def schedule(comp):
+	s = state(comp)
+	if s.get(&#x27;pending&#x27;):
+		return
+	s[&#x27;pending&#x27;] = True
+	run(&quot;args[0].op(&#x27;util&#x27;).module.apply(args[0])&quot;, comp, delayFrames=1)
+
+
+def resolve(comp, o, mode):
+	&quot;&quot;&quot;Cómo se pone en reposo este módulo: (&#x27;sleep&#x27; | &#x27;bypass&#x27; | &#x27;none&#x27;, motivo).&quot;&quot;&quot;
+	hasb = getattr(o.par, &#x27;Bypass&#x27;, None) is not None
+	if mode == &#x27;sleep&#x27;:
+		return &#x27;sleep&#x27;, &#x27;&#x27;
+	if mode == &#x27;bypass&#x27;:
+		return (&#x27;bypass&#x27;, &#x27;&#x27;) if hasb else (&#x27;none&#x27;, &#x27;no Bypass parameter&#x27;)
+	c = category(o)
+	if c in PROTECT:
+		return &#x27;none&#x27;, &#x27;protected (%s): use Mode Sleep to force&#x27; % c
+	feeds = [x for x in consumers(o) if category(x) != &#x27;MIX&#x27;]
+	if not feeds:
+		return &#x27;sleep&#x27;, &#x27;&#x27;                       # va a un MIX o a nada: dormido, la capa queda vacía
+	if hasb:
+		return &#x27;bypass&#x27;, &#x27;&#x27;                      # FX en mitad de una cadena: la imagen sigue pasando
+	return &#x27;sleep&#x27;, &#x27;&#x27;
+
+
+def consumers(o):
+	out = []
+	for oc in o.outputConnectors:
+		for c in oc.connections:
+			x = c.owner
+			if x.path != o.path and x not in out:
+				out.append(x)
+	return out
+
+
+def undo(o, prev):
+	if prev.get(&#x27;how&#x27;) == &#x27;sleep&#x27;:
+		o.allowCooking = True
+	elif prev.get(&#x27;how&#x27;) == &#x27;bypass&#x27;:
+		p = getattr(o.par, &#x27;Bypass&#x27;, None)
+		if p is not None and p.mode == ParMode.CONSTANT:
+			p.val = prev.get(&#x27;orig&#x27;, False)
+
+
+def apply(comp):
+	s = state(comp)
+	s[&#x27;pending&#x27;] = False
+	man = dict(comp.fetch(&#x27;pw_managed&#x27;, {}))
+	enabled = bool(comp.par.Enable.eval())
+	seen = {}
+	res = []                                     # (k, op o None, cómo, despierto, motivo)
+	for k in range(nrows(comp)):
+		d = get_row(comp, k)
+		o = target_of(comp, d[&#x27;target&#x27;])
+		if o is None:
+			why = &#x27;not found&#x27; if d[&#x27;target&#x27;] else &#x27;empty&#x27;
+			if d[&#x27;target&#x27;] and base(comp).op(d[&#x27;target&#x27;]) is not None:
+				why = &#x27;not allowed (powerCTRL or its parent)&#x27;
+			res.append((k, None, &#x27;none&#x27;, True, why))
+			continue
+		if o.path in seen:
+			res.append((k, o, &#x27;none&#x27;, True, &#x27;duplicate of row %d&#x27; % (seen[o.path] + 1)))
+			continue
+		seen[o.path] = k
+		how, why = resolve(comp, o, d[&#x27;mode&#x27;])
+		awake = (not enabled) or bool(d[&#x27;awake&#x27;]) or how == &#x27;none&#x27;
+		if how == &#x27;bypass&#x27; and not awake and o.par.Bypass.mode != ParMode.CONSTANT:
+			how, why, awake = &#x27;none&#x27;, &#x27;Bypass is driven by an expression or export&#x27;, True
+		prev = man.get(o.path)
+		if prev is not None and (awake or prev.get(&#x27;how&#x27;) != how):
+			undo(o, prev)
+			man.pop(o.path, None)
+		if not awake:
+			if how == &#x27;sleep&#x27;:
+				man[o.path] = {&#x27;how&#x27;: &#x27;sleep&#x27;}
+				if o.allowCooking:
+					o.allowCooking = False
+			elif how == &#x27;bypass&#x27;:
+				if o.path not in man:
+					man[o.path] = {&#x27;how&#x27;: &#x27;bypass&#x27;, &#x27;orig&#x27;: bool(o.par.Bypass.eval())}
+				if not o.par.Bypass.eval():
+					o.par.Bypass.val = True
+		res.append((k, o, how, awake, why))
+	for path, prev in list(man.items()):         # ya no están en la lista (borrados, renombrados): despertarlos
+		if path not in seen:
+			o = op(path)
+			if o is not None:
+				undo(o, prev)
+			man.pop(path, None)
+	comp.store(&#x27;pw_managed&#x27;, man)
+	write_status(comp, res)
+	write_out(comp, res)
+	s[&#x27;key&#x27;] = key(comp)
+	s[&#x27;res&#x27;] = [(k, None if o is None else o.path, how, awake, why) for k, o, how, awake, why in res]
+	for h in APPLY_HOOKS:                        # build2: el tile
+		h(comp)
+
+
+def write_status(comp, res):
+	nawake = nsleep = nbyp = 0
+	for k, o, how, awake, why in res:
+		if o is None:
+			txt = why.upper() if why != &#x27;empty&#x27; else &#x27;&#x27;
+		else:
+			if how == &#x27;none&#x27;:
+				txt = &#x27;AWAKE&#x27;
+			elif awake:
+				txt = &#x27;AWAKE · rests by %s&#x27; % how
+			elif how == &#x27;sleep&#x27;:
+				txt = &#x27;ASLEEP&#x27;
+			else:
+				txt = &#x27;BYPASSED&#x27;
+			if awake:
+				nawake += 1
+			elif how == &#x27;sleep&#x27;:
+				nsleep += 1
+			else:
+				nbyp += 1
+			if not awake and how == &#x27;sleep&#x27;:
+				black = [x.name for x in consumers(o) if x.allowCooking and category(x) != &#x27;MIX&#x27;]
+				if black:
+					why = (why + &#x27; · &#x27; if why else &#x27;&#x27;) + &#x27;black into &#x27; + &#x27;, &#x27;.join(black)
+			if why:
+				txt += &#x27; · &#x27; + why
+		p = getattr(comp.par, &#x27;Mod%dstatus&#x27; % k)
+		if p.eval() != txt:
+			p.val = txt
+	n = sum(1 for r in res if r[1] is not None)
+	if comp.par.Count.eval() != n:
+		comp.par.Count.val = n
+	sc = cur_scene(comp)
+	scene = &#x27;Manual&#x27; if sc == 0 else (getattr(comp.par, &#x27;Scenename%d&#x27; % sc).eval() or &#x27;Scene %d&#x27; % sc)
+	off = &#x27;&#x27; if comp.par.Enable.eval() else &#x27; · Enable Off: all awake&#x27;
+	info(comp, &#x27;%s · %d awake · %d asleep · %d bypassed%s&#x27; % (scene, nawake, nsleep, nbyp, off))
+
+
+def chan_name(name, used):
+	c = re.sub(&#x27;[^A-Za-z0-9_]&#x27;, &#x27;_&#x27;, name) or &#x27;module&#x27;
+	if c[0].isdigit():
+		c = &#x27;m_&#x27; + c
+	b, i = c, 2
+	while c in used:
+		c = &#x27;%s_%d&#x27; % (b, i)
+		i += 1
+	used.add(c)
+	return c
+
+
+def write_out(comp, res):
+	chans = [(&#x27;scene&#x27;, float(cur_scene(comp)))]
+	used = set([&#x27;scene&#x27;])
+	for k, o, how, awake, why in res:
+		if o is None:
+			continue
+		chans.append((chan_name(o.name, used), 1.0 if awake else 0.0))
+	c = comp.op(&#x27;state&#x27;)
+	if c.seq.const.numBlocks != len(chans):
+		c.seq.const.numBlocks = len(chans)
+	for i, (n, v) in enumerate(chans):
+		pn, pv = getattr(c.par, &#x27;const%dname&#x27; % i), getattr(c.par, &#x27;const%dvalue&#x27; % i)
+		if pn.eval() != n:
+			pn.val = n
+		if pv.eval() != v:
+			pv.val = v
+
+
+# ---- vigilancia (cada 30 frames): bloques nuevos (#462), cables, renombres y cambios a mano del cooking / Bypass
+def key(comp):
+	parts = [comp.seq.Mod.numBlocks]
+	for k in range(nrows(comp)):
+		o = target_of(comp, get_row(comp, k)[&#x27;target&#x27;])
+		if o is None:
+			parts.append(None)
+			continue
+		b = getattr(o.par, &#x27;Bypass&#x27;, None)
+		parts.append((o.path, o.allowCooking, None if b is None else bool(b.eval()),
+					  tuple(x.path for x in consumers(o))))
+	return tuple(parts)
+
+
+def check(comp):
+	refresh_menu(comp)
+	s = state(comp)
+	if not s.get(&#x27;pending&#x27;) and key(comp) != s.get(&#x27;key&#x27;):
+		schedule(comp)
+
+
+def on_start(comp):
+	refresh_menu(comp)
+	labels(comp)
+	if comp.par.Onstart.eval() == &#x27;allon&#x27;:
+		all_on(comp)
+	schedule(comp)
+
+
+# ---- eventos de los pars propios (list_exec)
+def on_change(comp, par, prev):
+	if par.readOnly:
+		return                                   # Status, Info, Count: los escribe apply
+	n = par.name
+	if n == &#x27;Addmodule&#x27;:
+		v = par.eval()
+		if v != &#x27;add&#x27;:
+			o = target_of(comp, v)
+			if o is not None and add_row(comp, o):
+				info(comp, &#x27;added: %s&#x27; % o.name)
+			par.val = &#x27;add&#x27;
+			run(&quot;args[0].op(&#x27;util&#x27;).module.refresh_menu(args[0])&quot;, comp, delayFrames=1)
+			schedule(comp)
+		return
+	if n == &#x27;Scene&#x27;:
+		go_scene(comp, cur_scene(comp))
+		schedule(comp)
+		return
+	if n == &#x27;Scenes&#x27; or n.startswith(&#x27;Scenename&#x27;):
+		labels(comp)
+		schedule(comp)
+		return
+	b = par.sequenceBlock
+	if b is not None:
+		f = n[len(&#x27;Mod%d&#x27; % b.index):]
+		sc = cur_scene(comp)
+		if sc and f == &#x27;s%d&#x27; % sc:               # la casilla de la escena activa: se aplica al momento
+			p = getattr(comp.par, &#x27;Mod%dawake&#x27; % b.index)
+			if bool(p.eval()) != bool(par.eval()):
+				p.val = bool(par.eval())
+		if f == &#x27;target&#x27;:
+			run(&quot;args[0].op(&#x27;util&#x27;).module.refresh_menu(args[0])&quot;, comp, delayFrames=1)
+		schedule(comp)
+		return
+	if n in (&#x27;Enable&#x27;,):
+		schedule(comp)
+
+
+def on_pulse(comp, par):
+	n = par.name
+	b = par.sequenceBlock
+	if b is not None:
+		k = b.index
+		what = n[len(&#x27;Mod%d&#x27; % k):]
+		if what == &#x27;delete&#x27;:
+			delete_row(comp, k)
+			return                               # el par puede no existir ya (#311)
+		if what == &#x27;up&#x27;:
+			move_row(comp, k, -1)
+		elif what == &#x27;down&#x27;:
+			move_row(comp, k, 1)
+		return
+	if n == &#x27;Allon&#x27;:
+		all_on(comp)
+	elif n == &#x27;Prev&#x27;:
+		step_scene(comp, -1)
+	elif n == &#x27;Next&#x27;:
+		step_scene(comp, 1)
+	elif n.startswith(&#x27;Go&#x27;) and n[2:].isdigit():
+		go_scene(comp, int(n[2:]))
+	elif n == &#x27;Addselected&#x27;:
+		add_selected(comp)
+	elif n == &#x27;Clearall&#x27;:
+		clear_all(comp)
+
+# ---- build2: tile ----
+import numpy as np
+
+TW = 480                                         # ancho del tile (px)
+HEAD, SCN, ROWH, FOOT, PAD = 44, 44, 32, 48, 12
+BG = (0.07, 0.07, 0.07)
+ROWBG = (0.105, 0.105, 0.105)
+BTN = (0.16, 0.16, 0.16)
+LINE = (0.22, 0.22, 0.22)
+ACC = (0.863, 1.0, 0.18)                         # flúor de la librería (#dcff2e)
+INK = (0.05, 0.05, 0.05)
+TXT = (0.92, 0.92, 0.92)
+DIM = (0.5, 0.5, 0.5)
+OFF = (0.3, 0.3, 0.3)
+AMB = (1.0, 0.68, 0.0)
+ERR = (1.0, 0.4, 0.33)
+DOT = &#x27;  &#x27; + chr(183) + &#x27;  &#x27;
+MINUS = chr(8722)
+
+
+def tstate(comp):
+	s = state(comp)
+	s.setdefault(&#x27;tw&#x27;, {})
+	return s
+
+
+def text_w(comp, t):
+	cache = tstate(comp)[&#x27;tw&#x27;]
+	if t not in cache:
+		try:
+			cache[t] = float(comp.op(&#x27;tile_txt&#x27;).evalTextSize(t)[0])
+		except Exception:
+			cache[t] = 8.0 * len(t)
+		if len(cache) &gt; 2000:
+			cache.clear()
+	return cache[t]
+
+
+def fit(comp, t, w):
+	if text_w(comp, t) &lt;= w:
+		return t
+	while len(t) &gt; 1 and text_w(comp, t + chr(8230)) &gt; w:
+		t = t[:-1]
+	return t + chr(8230)
+
+
+# ---- coste: cada 60 frames, un frame de cada módulo que cocina (CPU + GPU de sus OPs, sin COMPs: no se cuenta dos veces)
+# In / Select: solo CPU. Su reloj de GPU abarca la cocción del módulo de arriba cuando son los primeros en pedirle
+# la imagen (la GPU parada esperando a la CPU de ese módulo): gridGEN → mixer6MIX/in3 sumaba ~11 ms que no eran del mixer.
+NOGPU = (&#x27;in&#x27;, &#x27;select&#x27;)
+def cost_tick(comp, frame):
+	s = tstate(comp)
+	ph = s.get(&#x27;cphase&#x27;)
+	if ph is None:
+		if frame % 60 != 0:
+			return
+		mods = []
+		for k, path, how, awake, why in s.get(&#x27;res&#x27;, []):
+			o = op(path) if path else None
+			if o is not None and o.allowCooking:
+				ops = [x for x in o.findChildren() if not x.isCOMP]
+				mods.append((path, ops, [x.totalCooks for x in ops]))
+		s[&#x27;cphase&#x27;] = (frame, mods)
+		return
+	f0, mods = ph
+	if frame == f0:
+		return
+	s[&#x27;cphase&#x27;] = None
+	costs = dict(comp.fetch(&#x27;pw_cost&#x27;, {}))
+	man = comp.fetch(&#x27;pw_managed&#x27;, {})
+	for path, ops, counts in mods:
+		ms = 0.0
+		try:
+			for x, c in zip(ops, counts):
+				if x.totalCooks != c:
+					ms += x.cpuCookTime + (0.0 if x.type in NOGPU else x.gpuCookTime)
+		except Exception:
+			continue                             # un OP borrado entre los dos frames
+		e = dict(costs.get(path, {}))
+		kind = &#x27;byp&#x27; if man.get(path, {}).get(&#x27;how&#x27;) == &#x27;bypass&#x27; else &#x27;full&#x27;
+		hist = (list(e.get(kind + &#x27;_s&#x27;, [])) + [ms])[-5:]   # mediana de las 5 últimas: sin los picos (compilar un shader)
+		e[kind + &#x27;_s&#x27;] = hist
+		if len(hist) &gt;= 3:
+			e[kind] = sorted(hist)[len(hist) // 2]
+		costs[path] = e
+	comp.store(&#x27;pw_cost&#x27;, costs)
+	tile_draw(comp)
+
+
+def cost_text(comp, path, how, awake):
+	e = comp.fetch(&#x27;pw_cost&#x27;, {}).get(path, {})
+	full, byp = e.get(&#x27;full&#x27;), e.get(&#x27;byp&#x27;)
+	if awake:
+		return (&#x27;%.1f ms&#x27; % full) if full is not None else chr(8212), 0.0
+	if how == &#x27;sleep&#x27;:
+		return (MINUS + &#x27;%.1f ms&#x27; % full, full) if full is not None else (MINUS + &#x27; ms&#x27;, 0.0)
+	if byp is not None and full is not None:
+		return &#x27;%.1f ms  (%s%.1f)&#x27; % (byp, MINUS, max(0.0, full - byp)), max(0.0, full - byp)
+	return (&#x27;%.1f ms&#x27; % byp) if byp is not None else chr(8212), 0.0
+
+
+# ---- enganches del tile que redefine build4 (avisos de consumo); aquí no hacen nada
+def cost_ink(comp, path, how, awake):
+	return DIM
+
+
+def row_extra(comp, path, how, awake, yc, ctext, label):
+	return
+
+
+def extra_h(comp, rows):
+	return 0
+
+
+def extra_draw(comp, rows, y0, rect, label):
+	return
+
+
+# ---- maqueta: rects (y hacia abajo) con relleno y tinta del texto; textos para el Text TOP (y desde abajo)
+def tile_draw(comp):
+	s = tstate(comp)
+	res = s.get(&#x27;res&#x27;, [])
+	rows = [r for r in res if r[1] is not None or (r[4] and r[4] != &#x27;empty&#x27;)]
+	n = max(1, len(rows))
+	XH = extra_h(comp, rows)
+	H = HEAD + SCN + n * ROWH + 8 + XH + FOOT
+	rects, texts, hits = [], [], []
+
+	def rect(x0, y0, x1, y1, fill=None, ink=None):
+		rects.append((x0, y0, x1, y1, fill, ink))
+
+	def label(x, yc, t, ink=TXT, right=False):
+		w = text_w(comp, t)
+		x0 = x - w if right else x
+		texts.append((x0, H - yc - 5, t))
+		rect(x0 - 1, yc - 10, x0 + w + 2, yc + 10, None, ink)
+
+	rect(0, 0, TW, H, BG)
+	# cabecera: escena activa y ahorro
+	sc = cur_scene(comp)
+	scene = &#x27;MANUAL&#x27; if sc == 0 else (getattr(comp.par, &#x27;Scenename%d&#x27; % sc).eval() or &#x27;Scene %d&#x27; % sc)
+	label(PAD, HEAD / 2, &#x27;powerCTRL&#x27;, DIM)
+	if not comp.par.Enable.eval():
+		label(PAD + 96, HEAD / 2, &#x27;ENABLE OFF &#x27; + chr(183) + &#x27; all awake&#x27;, AMB)
+	else:
+		label(PAD + 96, HEAD / 2, fit(comp, scene, 200), TXT)
+	saving = 0.0
+	ctexts = []
+	for r in rows:
+		k, path, how, awake, why = r
+		t, sv = cost_text(comp, path, how, awake) if path else (&#x27;&#x27;, 0.0)
+		saving += sv
+		ctexts.append(t)
+	if saving &gt; 0.05:
+		label(TW - PAD, HEAD / 2, &#x27;saving &#x27; + chr(8776) + &#x27; %.1f ms&#x27; % saving, ACC, right=True)
+	rect(0, HEAD - 1, TW, HEAD, LINE)
+	# escenas: Manual + 1…N
+	ns = int(comp.par.Scenes.eval())
+	nb = ns + 1
+	gap = 6
+	bw = (TW - 2 * PAD - gap * (nb - 1)) / nb
+	y0, y1 = HEAD + 8, HEAD + SCN - 4
+	for i in range(nb):
+		x0 = PAD + i * (bw + gap)
+		x1 = x0 + bw
+		on = (i == sc)
+		rect(x0, y0, x1, y1, ACC if on else BTN)
+		if i == 0:
+			t = &#x27;Manual&#x27;
+		else:
+			nm = getattr(comp.par, &#x27;Scenename%d&#x27; % i).eval() or &#x27;Scene %d&#x27; % i
+			t = &#x27;%d %s&#x27; % (i, nm) if nm != &#x27;Scene %d&#x27; % i else str(i)
+		t = fit(comp, t, bw - 10)
+		label(x0 + (bw - text_w(comp, t)) / 2, (y0 + y1) / 2, t, INK if on else TXT)
+		hits.append((x0, y0, x1, y1, &#x27;scene&#x27;, i))
+	# módulos
+	top = HEAD + SCN + 4
+	if not rows:
+		label(PAD, top + ROWH / 2, &#x27;No modules: Add Module on the Modules page&#x27;, DIM)
+	for j, r in enumerate(rows):
+		k, path, how, awake, why = r
+		ya, yb = top + j * ROWH + 1, top + (j + 1) * ROWH - 1
+		yc = (ya + yb) / 2
+		rect(PAD, ya, TW - PAD, yb, ROWBG)
+		name = getattr(comp.par, &#x27;Mod%dtarget&#x27; % k).eval()
+		if path is None:
+			word, led, nink = (why or &#x27;&#x27;).split(&#x27;:&#x27;)[0].upper(), ERR, DIM
+		elif how == &#x27;none&#x27;:
+			word, led, nink = (&#x27;PROTECTED&#x27; if why.startswith(&#x27;protected&#x27;) else &#x27;AWAKE&#x27;), ACC, TXT
+			if why and not why.startswith(&#x27;protected&#x27;):
+				word = &#x27;NO REST&#x27;
+		elif awake:
+			word, led, nink = &#x27;AWAKE&#x27;, ACC, TXT
+		elif how == &#x27;sleep&#x27;:
+			word, led, nink = &#x27;ASLEEP&#x27;, OFF, DIM
+		else:
+			word, led, nink = &#x27;BYPASS&#x27;, AMB, TXT
+		rect(PAD + 10, yc - 6, PAD + 22, yc + 6, led)
+		label(PAD + 32, yc, fit(comp, name, 180), nink)
+		label(PAD + 228, yc, word, led if word not in (&#x27;ASLEEP&#x27;,) else DIM)
+		if ctexts[j]:
+			label(TW - PAD - 10, yc, ctexts[j], cost_ink(comp, path, how, awake), right=True)
+			row_extra(comp, path, how, awake, yc, ctexts[j], label)
+		if path is not None and how != &#x27;none&#x27;:
+			hits.append((PAD, ya, TW - PAD, yb, &#x27;row&#x27;, k))
+	if XH:
+		extra_draw(comp, rows, top + n * ROWH + 4, rect, label)
+	# pie: All On y resumen
+	fy0, fy1 = H - FOOT + 8, H - 10
+	rect(0, H - FOOT, TW, H - FOOT + 1, LINE)
+	rect(PAD, fy0, PAD + 104, fy1, BTN)
+	label(PAD + (104 - text_w(comp, &#x27;ALL ON&#x27;)) / 2, (fy0 + fy1) / 2, &#x27;ALL ON&#x27;, TXT)
+	hits.append((PAD, fy0, PAD + 104, fy1, &#x27;allon&#x27;, 0))
+	na = sum(1 for r in rows if r[1] and r[3])
+	nz = sum(1 for r in rows if r[1] and not r[3] and r[2] == &#x27;sleep&#x27;)
+	nby = sum(1 for r in rows if r[1] and not r[3] and r[2] == &#x27;bypass&#x27;)
+	label(TW - PAD, (fy0 + fy1) / 2, &#x27;%d awake%s%d asleep%s%d bypass&#x27; % (na, DOT, nz, DOT, nby), DIM, right=True)
+
+	# escribir solo lo que cambia
+	s[&#x27;hits&#x27;] = hits
+	s[&#x27;H&#x27;] = H
+	key = tuple(texts)
+	if s.get(&#x27;tkey&#x27;) != key:
+		s[&#x27;tkey&#x27;] = key
+		d = comp.op(&#x27;tile_spec&#x27;)
+		d.clear()
+		d.appendRow([&#x27;x&#x27;, &#x27;y&#x27;, &#x27;text&#x27;])
+		for x, y, t in texts:
+			d.appendRow([&#x27;%.1f&#x27; % x, &#x27;%.1f&#x27; % y, t])
+	arr = np.zeros((3, max(1, len(rects)), 4), dtype=np.float32)
+	for i, (x0, y0, x1, y1, fill, ink) in enumerate(rects):
+		arr[0, i] = (x0, y0, x1, y1)
+		if fill is not None:
+			arr[1, i] = (fill[0], fill[1], fill[2], 1.0)
+		if ink is not None:
+			arr[2, i] = (ink[0], ink[1], ink[2], 1.0)
+	old = s.get(&#x27;tarr&#x27;)
+	if old is None or old.shape != arr.shape or not np.array_equal(old, arr):
+		s[&#x27;tarr&#x27;] = arr
+		ts = comp.op(&#x27;tile_size&#x27;)
+		if ts.par.const1value.eval() != H:
+			ts.par.const1value = H
+		if ts.par.const2value.eval() != len(rects):
+			ts.par.const2value = len(rects)
+		ts.par.const3value = (ts.par.const3value.eval() + 1) % 100000
+
+
+def tile_array(comp):
+	a = tstate(comp).get(&#x27;tarr&#x27;)
+	return a if a is not None else np.zeros((3, 1, 4), dtype=np.float32)
+
+
+def tile_click(comp, u, v):
+	s = tstate(comp)
+	H = s.get(&#x27;H&#x27;)
+	if not H:
+		return
+	x, y = u * TW, (1.0 - v) * H
+	for x0, y0, x1, y1, kind, arg in s.get(&#x27;hits&#x27;, []):
+		if x0 &lt;= x &lt; x1 and y0 &lt;= y &lt; y1:
+			if kind == &#x27;scene&#x27;:
+				if arg == 0:
+					comp.par.Scene.val = &#x27;manual&#x27;
+				else:
+					go_scene(comp, arg)
+			elif kind == &#x27;row&#x27;:
+				p = getattr(comp.par, &#x27;Mod%dawake&#x27; % arg)
+				p.val = not bool(p.eval())
+			elif kind == &#x27;allon&#x27;:
+				all_on(comp)
+			schedule(comp)
+			return
+
+
+if tile_draw not in APPLY_HOOKS:
+	APPLY_HOOKS.append(tile_draw)
+
+# ---- build4: avisos ----
+WIN_S = 3.0                                      # ventana de muestras por módulo (mediana y pico)
+REFRESH = 60                                     # cada cuántos frames: pw_cost, Limits, out1 y tile
+OPS_TTL = 600                                    # frames que vale la lista de OPs de un módulo
+UP = chr(8593)
+WPARS = (&#x27;Warnings&#x27;, &#x27;Warnlevel&#x27;, &#x27;Alertlevel&#x27;)
+
+
+def budget():
+	return 1000.0 / max(1.0, float(project.cookRate))
+
+
+def limits(comp):
+	# (warn, alert) en ms, o None con Warnings Off
+	if not comp.par.Warnings.eval():
+		return None
+	b = budget()
+	w = b * float(comp.par.Warnlevel.eval()) / 100.0
+	return w, max(w, b * float(comp.par.Alertlevel.eval()) / 100.0)
+
+
+def level_of(comp, ms, lim=None):
+	if lim is None:
+		lim = limits(comp)
+	if lim is None or ms is None:
+		return 0
+	return 2 if ms &gt;= lim[1] else (1 if ms &gt;= lim[0] else 0)
+
+
+def costs_of(comp):
+	s = tstate(comp)
+	if &#x27;costs&#x27; not in s:
+		s[&#x27;costs&#x27;] = dict(comp.fetch(&#x27;pw_cost&#x27;, {}))
+	return s[&#x27;costs&#x27;]
+
+
+def now_cost(comp, path, how, awake):
+	# (mediana, pico) del estado actual: despierto = full, en Bypass = byp, dormido = nada (no gasta)
+	if not path:
+		return None, None
+	kind = &#x27;full&#x27; if awake else (&#x27;byp&#x27; if how == &#x27;bypass&#x27; else None)
+	if kind is None:
+		return None, None
+	e = costs_of(comp).get(path, {})
+	return e.get(kind), e.get(kind + &#x27;_pk&#x27;, e.get(kind))
+
+
+def cost_tick(comp, frame):
+	s = tstate(comp)
+	rr = s.setdefault(&#x27;rr&#x27;, {&#x27;i&#x27;: 0, &#x27;pend&#x27;: None, &#x27;ops&#x27;: {}})
+	costs = costs_of(comp)
+	man = comp.fetch(&#x27;pw_managed&#x27;, {})
+	live = []
+	for k, path, how, awake, why in s.get(&#x27;res&#x27;, []):
+		o = op(path) if path else None
+		if o is not None and o.allowCooking:
+			live.append(path)
+	pend = rr[&#x27;pend&#x27;]
+	if pend is not None:
+		# frame de leer: lo que cocinó el módulo desde el frame en que se apuntó (un frame entero)
+		if pend[4] != frame:
+			path, kind, ops, gpu, counts, f0 = pend[0], pend[1], pend[2], pend[3], pend[5], pend[4]
+			rr[&#x27;pend&#x27;] = None
+			o = op(path)
+			now = &#x27;byp&#x27; if man.get(path, {}).get(&#x27;how&#x27;) == &#x27;bypass&#x27; else &#x27;full&#x27;
+			if o is not None and o.allowCooking and now == kind:     # si se durmió o cambió de modo, no vale
+				try:
+					ms = 0.0
+					for x, g, c in zip(ops, gpu, counts):
+						if x.totalCooks != c:
+							ms += x.cpuCookTime + (x.gpuCookTime if g else 0.0)
+					e = costs.setdefault(path, {})
+					n = max(5, int(WIN_S * float(project.cookRate) / (2 * max(1, len(live)))))
+					h = (list(e.get(kind + &#x27;_h&#x27;, [])) + [ms])[-n:]
+					e[kind + &#x27;_h&#x27;] = h
+					if len(h) &gt;= 3:
+						e[kind] = sorted(h)[len(h) // 2]
+						e[kind + &#x27;_pk&#x27;] = max(h)
+				except Exception:
+					rr[&#x27;ops&#x27;].pop(path, None)            # un OP borrado entre los dos frames: lista nueva en su turno
+	elif live:
+		# frame de apuntar (se alterna con el de leer: la mitad de coste por frame)
+		path = live[rr[&#x27;i&#x27;] % len(live)]
+		rr[&#x27;i&#x27;] = (rr[&#x27;i&#x27;] + 1) % len(live)
+		c = rr[&#x27;ops&#x27;].get(path)
+		if c is None or frame - c[0] &gt; OPS_TTL or frame &lt; c[0]:
+			ops = [x for x in op(path).findChildren() if not x.isCOMP]
+			c = (frame, ops, [x.type not in NOGPU for x in ops])
+			rr[&#x27;ops&#x27;][path] = c
+		kind = &#x27;byp&#x27; if man.get(path, {}).get(&#x27;how&#x27;) == &#x27;bypass&#x27; else &#x27;full&#x27;
+		try:
+			rr[&#x27;pend&#x27;] = (path, kind, c[1], c[2], frame, [x.totalCooks for x in c[1]])
+		except Exception:
+			rr[&#x27;ops&#x27;].pop(path, None)
+	if frame % REFRESH == 0:
+		comp.store(&#x27;pw_cost&#x27;, dict(costs))
+		refresh_warn(comp)
+
+
+def refresh_warn(comp):
+	lim = limits(comp)
+	t = &#x27;&#x27; if lim is None else &#x27;frame %.1f ms  %s  warn %.1f ms  %s  alert %.1f ms&#x27; % (
+		budget(), chr(183), lim[0], chr(183), lim[1])
+	p = comp.par.Limits
+	if p.eval() != t:
+		p.val = t
+	s = tstate(comp)
+	write_out(comp, [(k, op(path) if path else None, how, awake, why) for k, path, how, awake, why in s.get(&#x27;res&#x27;, [])])
+	tile_draw(comp)
+
+
+def write_out(comp, res):
+	# build1 + niveles: scene, un canal por módulo (1 despierto / 0 en reposo) y, con Warnings, &lt;módulo&gt;_level y level
+	chans = [(&#x27;scene&#x27;, float(cur_scene(comp)))]
+	used = set([&#x27;scene&#x27;])
+	lim = limits(comp)
+	lv = []
+	for k, o, how, awake, why in res:
+		if o is None:
+			continue
+		nm = chan_name(o.name, used)
+		chans.append((nm, 1.0 if awake else 0.0))
+		if lim is not None:
+			lv.append((nm + &#x27;_level&#x27;, float(level_of(comp, now_cost(comp, o.path, how, awake)[0], lim))))
+	if lim is not None:
+		for n, v in lv:
+			chans.append((chan_name(n, used), v))
+		chans.append((chan_name(&#x27;level&#x27;, used), max([v for n, v in lv] + [0.0])))
+	c = comp.op(&#x27;state&#x27;)
+	if c.seq.const.numBlocks != len(chans):
+		c.seq.const.numBlocks = len(chans)
+	for i, (n, v) in enumerate(chans):
+		pn, pv = getattr(c.par, &#x27;const%dname&#x27; % i), getattr(c.par, &#x27;const%dvalue&#x27; % i)
+		if pn.eval() != n:
+			pn.val = n
+		if pv.eval() != v:
+			pv.val = v
+
+
+# ---- tile: tinta del coste, pico, franja TOP
+INKS = (DIM, AMB, ERR)
+
+
+def cost_ink(comp, path, how, awake):
+	return INKS[level_of(comp, now_cost(comp, path, how, awake)[0])]
+
+
+def row_extra(comp, path, how, awake, yc, ctext, label):
+	if not awake:
+		return
+	lim = limits(comp)
+	med, pk = now_cost(comp, path, how, awake)
+	lv = level_of(comp, pk, lim)
+	if lv == 0 or med is None or pk &lt; med * 1.25 + 0.05:
+		return
+	label(TW - PAD - 10 - text_w(comp, ctext) - 12, yc, UP + &#x27;%.1f&#x27; % pk, INKS[lv], right=True)
+
+
+def heaviest(comp, rows):
+	items = []
+	for k, path, how, awake, why in rows:
+		med = now_cost(comp, path, how, awake)[0]
+		if med is not None and med &gt; 0.0:
+			items.append((med, getattr(comp.par, &#x27;Mod%dtarget&#x27; % k).eval()))
+	items.sort(reverse=True)
+	return items[:3]
+
+
+def extra_h(comp, rows):
+	return 30 if limits(comp) is not None and heaviest(comp, rows) else 0
+
+
+def extra_draw(comp, rows, y0, rect, label):
+	lim = limits(comp)
+	yc = y0 + 15
+	label(PAD + 10, yc, &#x27;TOP&#x27;, DIM)
+	x = PAD + 10 + text_w(comp, &#x27;TOP&#x27;) + 16
+	slot = (TW - PAD - 10 - x) / 3.0
+	for med, name in heaviest(comp, rows):
+		lv = level_of(comp, med, lim)
+		v = &#x27;%.1f&#x27; % med
+		nm = fit(comp, name, slot - text_w(comp, v) - 18)
+		label(x, yc, nm, TXT if lv else DIM)
+		label(x + text_w(comp, nm) + 6, yc, v, INKS[lv])
+		x += slot
+
+
+# ---- los pars de Warnings redibujan al momento
+_on_change_b1 = on_change
+
+
+def on_change(comp, par, prev):
+	if par.name in WPARS:
+		refresh_warn(comp)
+		return
+	_on_change_b1(comp, par, prev)
+</pre></details><details class="fold src" id="src-start"><summary><code>start</code> <small>python · 32 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python"># start: al abrir el proyecto o soltar el .tox, y revisión cada 30 frames
+def onStart():
+	op(&#x27;util&#x27;).module.on_start(me.parent())
+	return
+
+def onCreate():
+	op(&#x27;util&#x27;).module.on_start(me.parent())
+	return
+
+def onExit():
+	return
+
+def onFrameStart(frame):
+	if frame % 30 == 0:
+		op(&#x27;util&#x27;).module.check(me.parent())
+	return
+
+def onFrameEnd(frame):
+	return
+
+def onPlayStateChange(state):
+	return
+
+def onDeviceChange():
+	return
+
+def onProjectPreSave():
+	return
+
+def onProjectPostSave():
+	return
+</pre></details><details class="fold src" id="src-list_exec"><summary><code>list_exec</code> <small>python · 21 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python"># list_exec: pars del propio powerCTRL → util
+def onValueChange(par, prev):
+	op(&#x27;util&#x27;).module.on_change(me.parent(), par, prev)
+	return
+
+def onPulse(par):
+	op(&#x27;util&#x27;).module.on_pulse(me.parent(), par)
+	return
+
+def onExpressionChange(par, val, prev):
+	return
+
+def onExportChange(par, val, prev):
+	return
+
+def onEnableChange(par, val, prev):
+	return
+
+def onModeChange(par, val, prev):
+	return
+</pre></details><details class="fold src" id="src-tile_exec"><summary><code>tile_exec</code> <small>python · 29 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python"># tile_exec: coste de los módulos (util.cost_tick: un frame de cada 60)
+def onFrameEnd(frame):
+	op(&#x27;util&#x27;).module.cost_tick(me.parent(), frame)
+	return
+
+def onStart():
+	return
+
+def onCreate():
+	return
+
+def onExit():
+	return
+
+def onFrameStart(frame):
+	return
+
+def onPlayStateChange(state):
+	return
+
+def onDeviceChange():
+	return
+
+def onProjectPreSave():
+	return
+
+def onProjectPostSave():
+	return
+</pre></details><details class="fold src" id="src-tile_click"><summary><code>tile_click</code> <small>python · 18 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python"># tile_click: un clic en el tile (escena, fila, All On)
+def onOffToOn(panelValue):
+	t = me.parent().op(&#x27;tile&#x27;)
+	op(&#x27;util&#x27;).module.tile_click(me.parent(), float(t.panel.u), float(t.panel.v))
+	return
+
+def whileOn(panelValue):
+	return
+
+def onOnToOff(panelValue):
+	return
+
+def whileOff(panelValue):
+	return
+
+def onValueChange(panelValue, prev):
+	return
+</pre></details><details class="fold src" id="src-tile_shader"><summary><code>tile_shader</code> <small>glsl · 25 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="glsl">// powerCTRL: tile. Entrada 0 = rects (N x 3: fila 0 caja x0 y0 x1 y1 en px con y hacia abajo, fila 1 relleno,
+// fila 2 tinta del texto; alfa 0 = no cambia), entrada 1 = textos en blanco (Text TOP). El último rect manda.
+uniform vec4 uN;    // x: nº de rects
+out vec4 fragColor;
+void main() {
+	vec2 R = uTDOutputInfo.res.zw;
+	vec2 p = vUV.st * R;
+	float yd = R.y - p.y;
+	vec3 c = vec3(0.07);
+	vec3 ink = vec3(0.92);
+	int n = int(uN.x + 0.5);
+	for (int i = 0; i &lt; n; i++) {
+		vec4 r = texelFetch(sTD2DInputs[0], ivec2(i, 0), 0);
+		if (p.x &gt;= r.x &amp;&amp; p.x &lt; r.z &amp;&amp; yd &gt;= r.y &amp;&amp; yd &lt; r.w) {
+			vec4 f = texelFetch(sTD2DInputs[0], ivec2(i, 1), 0);
+			vec4 k = texelFetch(sTD2DInputs[0], ivec2(i, 2), 0);
+			if (f.a &gt; 0.0) c = f.rgb;
+			if (k.a &gt; 0.0) ink = k.rgb;
+		}
+	}
+	vec4 t = texture(sTD2DInputs[1], vUV.st);
+	c = mix(c, ink, t.a);
+	fragColor = TDOutputSwizzle(vec4(c, 1.0));
+}
+</pre></details><details class="fold src" id="src-tile_data_callbacks"><summary><code>tile_data_callbacks</code> <small>python · 12 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python"># powerCTRL: rects del tile (util.tile_array) a la textura; solo cocina cuando cambia tile_size (tick)
+def onSetupParameters(scriptOp):
+	return
+
+def onPulse(par):
+	return
+
+def onCook(scriptOp):
+	scriptOp.parent().op(&#x27;tile_size&#x27;)[&#x27;tick&#x27;].eval()
+	scriptOp.copyNumpyArray(scriptOp.parent().op(&#x27;util&#x27;).module.tile_array(scriptOp.parent()))
+	return
+</pre></details></div>
+<div><p class="esn"><span data-l="ca" lang="ca">Aquesta part és en castellà.</span><span data-l="es" lang="es"></span><span data-l="en" lang="en">This part is in Spanish.</span></p>
+<details class="fold "><summary>Decisiones de diseño</summary><div class="in md"><ul><li><b>Sleep = <code>allowCooking</code> Off del COMP</b>: no cocina nada dentro (verificado en los 1070 OPs del proyecto: 0 OPs, 0 ms de CPU y de GPU dormido). No libera la memoria de sus texturas: dormir quita el trabajo, no la memoria.</li><li><b>Bypass = el par Bypass del propio módulo</b> y se devuelve el valor que tenía al despertarlo (en <code>pw_managed</code>, que sobrevive a reconstruir y al <code>.toe</code>).</li><li><b>Auto</b> decide por la categoría y los cables: CTRL / OUT / XPORT / MIX no se duermen (otros leen de ellos o son la salida; Mode Sleep lo fuerza); si va a un MIX o a nada, Sleep (la capa queda vacía); un FX en mitad de una cadena con Bypass, Bypass (la imagen sigue pasando); si no, Sleep y Status avisa de a quién deja en negro.</li><li><b>Todo por evento</b> (un cambio de par, un pulso) y una revisión cada 30 frames que ve bloques nuevos de la secuencia, cables, renombres y a quien enciende a mano un módulo dormido (lo vuelve a dormir).</li><li><b>Escenas como casillas por fila</b> (S1…S8): elegir una escena pone Awake según su casilla; tocar Awake a mano vale hasta la siguiente escena; la casilla de la escena activa se aplica al momento.</li><li><b>Tile clicable sin paneles por fila</b>: rects en una textura + un Text TOP con todos los textos, coloreados por zona en el GLSL; los clics, por zonas guardadas al dibujar (nada que re-enganchar al reconstruir).</li><li><b>Coste en el estado en que está</b>: despierto = <code>full</code>, en Bypass = <code>byp</code>; dormido enseña lo que ahorra (−X ms).</li><li><b>In / Select solo CPU</b> (1.0.0 corregida): su reloj de GPU abarca la cocción del módulo de arriba cuando son los primeros en pedirle la imagen; con la GPU sumaba a un módulo el trabajo (y las esperas) de otro.</li><li><b>Coste por turnos</b> (1.1): un módulo por turno, apuntar un frame y leer el siguiente, en vez de todos en un frame cada segundo: el peor frame pasa de ~0,9 ms a ~0,1 ms, hay ~20 muestras por módulo en 3 s (mediana estable y pico) y no cae siempre en el mismo frame de cada segundo.</li><li><b>Nivel con la mediana, el pico solo como texto</b>: un pico suelto (compilar un shader) no debe encender un LED; se ve en la fila (↑pico) cuando pasa de Warn y de 1,25 × la mediana.</li><li><b>Umbrales en % del frame</b> (no en ms): valen a 30 y a 60 fps. Los ms reales, en Limits.</li><li><b>Franja TOP con los 3 que más gastan</b>: responde a &quot;¿a quién duermo?&quot; sin leer toda la lista.</li></ul></div></details>
+<details class="fold "><summary>Lo que falló y cómo se arregló</summary><div class="in md"><div class="table-wrap"><table><thead><tr><th>Síntoma</th><th>Causa</th><th>Solución</th></tr></thead><tbody><tr><td>mixer6MIX marcaba 7,4 ms (y timeMachineFX 4,7) con ~2 ms reales</td><td>El GPU de su In TOP (11–13 ms) era la cocción de gridGEN, que el In pedía primero: la GPU parada esperando a la CPU de arriba. A/B: cocinar gridGEN antes dejaba el In a 0 y el frame igual</td><td>In / Select solo CPU (<code>NOGPU</code>)</td></tr><tr><td>Un pico de compilar un shader (20 ms) disparaba el coste</td><td>La media se lo comía</td><td>Mediana (5 muestras en la 1.0; ~3 s de muestras en la 1.1)</td></tr><tr><td>Leer <code>childrenCPUCookTime</code> del COMP cada frame (barato) no servía para los picos</td><td><code>childrenCPUCookAbsFrame</code> no se actualiza en cada frame en la mayoría de módulos (119 de 120 frames sin dato)</td><td>Sumar los OPs del módulo, uno por turno</td></tr><tr><td>Medir por turnos en todos los frames costaba más por segundo que antes</td><td>Apuntar y leer en el mismo frame: ~0,08 ms cada frame</td><td>Alternar un frame de apuntar y otro de leer y guardar de antemano qué OPs son In / Select: ~0,04 ms de media</td></tr><tr><td>Un módulo de prueba &quot;pesado&quot; medía 0,004 ms</td><td>El Script CHOP que gastaba CPU solo cocinó una vez: leer <code>absTime</code> dentro del callback no lo hace depender del tiempo</td><td>Una entrada que cambia cada frame (Constant con <code>absTime.frame</code>), como #46</td></tr><tr><td>El export no guardaba: &quot;storage no vacío&quot;</td><td><code>apply</code> al final de build3 vuelve a guardar <code>pw_managed</code> (vacío)</td><td>Aceptar <code>pw_managed = {}</code>, como la 1.0</td></tr></tbody></table></div></div></details>
+<details class="fold "><summary>Cuánto cuesta</summary><div class="in md"><p>Medido a 60 fps (TouchDesigner 2025.33230, i7-10750H, RTX 3060 Laptop):</p>
+<div class="table-wrap"><table><thead><tr><th>Pieza</th><th>Coste</th></tr></thead><tbody><tr><td>Medida por turnos (8 módulos, 40–60 OPs cada uno)</td><td>Peor frame ~0,11 ms, ~0,04 ms de media (la 1.0: ~0,9 ms de golpe una vez por segundo)</td></tr><tr><td><code>apply</code></td><td>Solo con un cambio (un frame después)</td></tr><tr><td><code>check</code></td><td>Cada 30 frames: lista, cables y estado real</td></tr><tr><td><code>tile_draw</code></td><td>0,22 ms; los TOPs del tile solo cocinan si cambia lo dibujado (2 redibujos en 300 frames con el coste estable)</td></tr><tr><td>Lo que ahorra dormir</td><td>blobtrackFX (copia, Noise 1280 × 720): 2,74 ms de CPU + 1,27 de GPU → 0 / 0</td></tr></tbody></table></div>
+<p>Medida verificada con módulos de prueba de CPU conocida: 4 ms → 4,04; 7 ms → 7,04; 0,5 ms con 12 ms cada 20 frames → mediana 0,53 y pico 12,06; 0,2 → 0,22.</p></div></details>
+</div>
+</div></section>
+<div class="pn"><a class="r-ctrl" href="perfmonCTRL.html">← perfmonCTRL</a><a class="r-ctrl" href="pulsesyncCTRL.html">pulsesyncCTRL →</a></div></div></div></div>
+<script type="application/json" id="mod-data">{"name":"powerCTRL","ver":"1.1.0","pages":[{"page":"Modules","pars":[{"n":"Addmodule","l":"Add Module","s":"Menu","t":"Addmodule","d":"add","m":["Add…"],"mn":["add"]},{"n":"Addselected","l":"Add Selected","s":"Pulse","t":"Addselected"},{"n":"Clearall","l":"Clear List (wakes all)","s":"Pulse","t":"Clearall"},{"n":"Mod","l":"Module","s":"Sequence","t":"Mod","sec":1},{"n":"Mod0target","l":"Target (module)","s":"Str","t":"Mod0target","blk":1,"d":""},{"n":"Mod0mode","l":"Mode","s":"Menu","t":"Mod0mode","blk":1,"d":"auto","m":["Auto","Sleep (stop cooking)","Bypass (module Bypass)"],"mn":["auto","sleep","bypass"]},{"n":"Mod0awake","l":"Awake","s":"Toggle","t":"Mod0awake","blk":1,"d":true},{"n":"Mod0s1","l":"In Scene 1","s":"Toggle","t":"Mod0s1","blk":1,"d":true},{"n":"Mod0s2","l":"In Scene 2","s":"Toggle","t":"Mod0s2","blk":1,"d":true},{"n":"Mod0s3","l":"In Scene 3","s":"Toggle","t":"Mod0s3","blk":1,"d":true},{"n":"Mod0s4","l":"In Scene 4","s":"Toggle","t":"Mod0s4","blk":1,"d":true},{"n":"Mod0s5","l":"In Scene 5","s":"Toggle","t":"Mod0s5","blk":1,"d":true},{"n":"Mod0s6","l":"In Scene 6","s":"Toggle","t":"Mod0s6","blk":1,"d":true},{"n":"Mod0s7","l":"In Scene 7","s":"Toggle","t":"Mod0s7","blk":1,"d":true},{"n":"Mod0s8","l":"In Scene 8","s":"Toggle","t":"Mod0s8","blk":1,"d":true},{"n":"Mod0status","l":"Status","s":"Str","t":"Mod0status","ro":1,"blk":1,"d":""},{"n":"Mod0up","l":"Move Up","s":"Pulse","t":"Mod0up","blk":1},{"n":"Mod0down","l":"Move Down","s":"Pulse","t":"Mod0down","blk":1},{"n":"Mod0delete","l":"Delete (wakes it)","s":"Pulse","t":"Mod0delete","blk":1}]},{"page":"Scenes","pars":[{"n":"Scenes","l":"Scenes","s":"Int","t":"Scenes","d":3,"r":[2.0,8.0]},{"n":"Scene","l":"Scene","s":"Menu","t":"Scene","d":"manual","m":["Manual","1 · Scene 1","2 · Scene 2","3 · Scene 3"],"mn":["manual","1","2","3"]},{"n":"Prev","l":"Prev Scene","s":"Pulse","t":"Prev","sec":1},{"n":"Next","l":"Next Scene","s":"Pulse","t":"Next"},{"n":"Go1","l":"Go Scene 1","s":"Pulse","t":"Go1","sec":1},{"n":"Go2","l":"Go Scene 2","s":"Pulse","t":"Go2"},{"n":"Go3","l":"Go Scene 3","s":"Pulse","t":"Go3"},{"n":"Go4","l":"Go Scene 4","s":"Pulse","t":"Go4"},{"n":"Go5","l":"Go Scene 5","s":"Pulse","t":"Go5"},{"n":"Go6","l":"Go Scene 6","s":"Pulse","t":"Go6"},{"n":"Go7","l":"Go Scene 7","s":"Pulse","t":"Go7"},{"n":"Go8","l":"Go Scene 8","s":"Pulse","t":"Go8"},{"n":"Scenename1","l":"Scene 1 Name","s":"Str","t":"Scenename1","sec":1,"d":"Scene 1"},{"n":"Scenename2","l":"Scene 2 Name","s":"Str","t":"Scenename2","d":"Scene 2"},{"n":"Scenename3","l":"Scene 3 Name","s":"Str","t":"Scenename3","d":"Scene 3"},{"n":"Scenename4","l":"Scene 4 Name","s":"Str","t":"Scenename4","d":"Scene 4"},{"n":"Scenename5","l":"Scene 5 Name","s":"Str","t":"Scenename5","d":"Scene 5"},{"n":"Scenename6","l":"Scene 6 Name","s":"Str","t":"Scenename6","d":"Scene 6"},{"n":"Scenename7","l":"Scene 7 Name","s":"Str","t":"Scenename7","d":"Scene 7"},{"n":"Scenename8","l":"Scene 8 Name","s":"Str","t":"Scenename8","d":"Scene 8"}]},{"page":"Control","pars":[{"n":"Enable","l":"Enable","s":"Toggle","t":"Enable","d":true},{"n":"Allon","l":"All On (wake all)","s":"Pulse","t":"Allon"},{"n":"Onstart","l":"On Start","s":"Menu","t":"Onstart","d":"restore","m":["Restore Saved State","All On"],"mn":["restore","allon"]},{"n":"Info","l":"Info","s":"Str","t":"Info","ro":1,"sec":1,"d":"Manual · 0 awake · 0 asleep · 0 bypassed"},{"n":"Count","l":"Modules","s":"Int","t":"Count","ro":1,"d":0,"r":[0.0,1.0]}]},{"page":"Warnings","pars":[{"n":"Warnings","l":"Warnings","s":"Toggle","t":"Warnings","d":true},{"n":"Warnlevel","l":"Warn at (% of frame)","s":"Float","t":"Warnlevel","d":15.0,"r":[1.0,100.0]},{"n":"Alertlevel","l":"Alert at (% of frame)","s":"Float","t":"Alertlevel","d":30.0,"r":[1.0,100.0]},{"n":"Limits","l":"Limits","s":"Str","t":"Limits","ro":1,"d":"frame 16.7 ms  ·  warn 2.5 ms  ·  alert 5.0 ms"}]},{"page":"About","pars":[{"n":"Version","l":"Version","s":"Str","t":"Version","ro":1,"d":"1.1.0"},{"n":"Module","l":"Module","s":"Str","t":"Module","ro":1,"d":"powerCTRL · Módulo 54 · CTRL"},{"n":"Docs","l":"Docs","s":"Str","t":"Docs","ro":1,"d":"docs/modulos/powerCTRL_documentacion.md"},{"n":"Author","l":"Author","s":"Str","t":"Author","ro":1,"sec":1,"d":"l1vmet3s.av"},{"n":"License","l":"License","s":"Str","t":"License","ro":1,"d":"CC BY 4.0 · Creative Commons Attribution 4.0 International"},{"n":"Attribution","l":"Attribution","s":"Str","t":"Attribution","ro":1,"d":"powerCTRL 1.1.0 by l1vmet3s.av, CC BY 4.0"},{"n":"Licenseurl","l":"License URL","s":"Str","t":"Licenseurl","ro":1,"d":"https://creativecommons.org/licenses/by/4.0/"}]}],"net":[{"n":"out1","ty":"outCHOP","f":"CHOP","x":50,"y":0,"w":130,"h":90,"i":["null_out"],"e":[["autoexportroot","parent()"]]},{"n":"tile","ty":"containerCOMP","f":"COMP","x":1000,"y":150,"w":160,"h":130,"e":[["w","op('tile_size')['w']"],["h","op('tile_size')['h']"],["resizecomp","me"],["repocomp","me"]],"rf":["null_tile","/sys/drag","/sys/drop","./out1"]},{"n":"util","ty":"textDAT","f":"DAT","x":-600,"y":300,"w":130,"h":90},{"n":"start","ty":"executeDAT","f":"DAT","x":-600,"y":0,"w":130,"h":90,"e":[["fromop","parent()"]]},{"n":"state","ty":"constantCHOP","f":"CHOP","x":-300,"y":0,"w":130,"h":90,"e":[["rate","me.time.rate"],["autoexportroot","parent()"]]},{"n":"null_out","ty":"nullCHOP","f":"CHOP","x":-125,"y":0,"w":130,"h":90,"i":["state"],"e":[["autoexportroot","parent()"]]},{"n":"tile_txt","ty":"textTOP","f":"TOP","x":475,"y":150,"w":130,"h":90,"e":[["resolutionw","op('tile_size')['w']"],["resolutionh","op('tile_size')['h']"]],"rf":["tile_spec"]},{"n":"list_exec","ty":"parameterexecuteDAT","f":"DAT","x":-600,"y":150,"w":130,"h":90,"e":[["fromop","parent()"]],"rf":[".."]},{"n":"null_tile","ty":"nullTOP","f":"TOP","x":825,"y":150,"w":130,"h":90,"i":["tile_glsl"]},{"n":"tile_data","ty":"scriptTOP","f":"TOP","x":475,"y":300,"w":130,"h":90,"rf":["tile_data_callbacks"]},{"n":"tile_exec","ty":"executeDAT","f":"DAT","x":825,"y":0,"w":130,"h":90,"e":[["fromop","parent()"]]},{"n":"tile_glsl","ty":"glslTOP","f":"TOP","x":650,"y":150,"w":130,"h":90,"i":["tile_data","tile_txt"],"e":[["vec0valuex","op('tile_size')['n']"],["resolutionw","op('tile_size')['w']"],["resolutionh","op('tile_size')['h']"]],"rf":["tile_shader"]},{"n":"tile_size","ty":"constantCHOP","f":"CHOP","x":300,"y":300,"w":130,"h":90,"e":[["rate","me.time.rate"],["autoexportroot","parent()"]]},{"n":"tile_spec","ty":"tableDAT","f":"DAT","x":300,"y":150,"w":130,"h":90},{"n":"tile_click","ty":"panelexecuteDAT","f":"DAT","x":1000,"y":0,"w":130,"h":90,"e":[["fromop","parent()"]],"rf":["tile"]},{"n":"tile_shader","ty":"textDAT","f":"DAT","x":650,"y":300,"w":130,"h":90,"dk":"tile_glsl"},{"n":"tile_data_callbacks","ty":"textDAT","f":"DAT","x":475,"y":450,"w":130,"h":90,"dk":"tile_data"}],"notes":{"Addmodule":"Los COMPs hermanos (los de la librería primero; &quot;protected in Auto&quot; en CTRL / OUT / XPORT / MIX). Elegir uno lo añade y vuelve a Add…","Addselected":"Añade los COMPs seleccionados en la red","Clearall":"Vacía la lista y despierta todo","Mod":"Una fila por módulo (bloques de 15 pars)","Mod0target":"Nombre del COMP hermano","Mod0awake":"Off = en reposo; lo cambian las escenas, el tile y la mano","Mod0status":"AWAKE / ASLEEP / BYPASSED, motivo y &quot;black into …&quot;","Mod0up":"Borrar una fila despierta el módulo","Mod0down":"Borrar una fila despierta el módulo","Mod0delete":"Borrar una fila despierta el módulo","Scenes":"2–8","Scene":"Manual · <code>N · nombre<\/code>. Manual = no toca Awake","Prev":"En ciclo (desde Manual: la 1 o la última)","Next":"En ciclo (desde Manual: la 1 o la última)","Go1":"Para pads (atenuados por encima de Scenes)","Go2":"Para pads (atenuados por encima de Scenes)","Go3":"Para pads (atenuados por encima de Scenes)","Go4":"Para pads (atenuados por encima de Scenes)","Go5":"Para pads (atenuados por encima de Scenes)","Go6":"Para pads (atenuados por encima de Scenes)","Go7":"Para pads (atenuados por encima de Scenes)","Go8":"Para pads (atenuados por encima de Scenes)","Scenename1":"En el menú, los botones del tile e Info","Scenename2":"En el menú, los botones del tile e Info","Scenename3":"En el menú, los botones del tile e Info","Scenename4":"En el menú, los botones del tile e Info","Scenename5":"En el menú, los botones del tile e Info","Scenename6":"En el menú, los botones del tile e Info","Scenename7":"En el menú, los botones del tile e Info","Scenename8":"En el menú, los botones del tile e Info","Enable":"Off = todo despierto, no toca nada (la lista se conserva)","Allon":"Scene Manual y Awake On en todas las filas","Onstart":"Al abrir el proyecto: Restore Saved State · All On","Info":"Escena y recuento (awake / asleep / bypassed)","Count":"Módulos en la lista","Warnings":"Off = tile y <code>out1<\/code> como en la 1.0 (sin colores, picos, TOP ni niveles)","Warnlevel":"Ámbar desde ese % del presupuesto (a 60 fps, 2,5 ms)","Alertlevel":"Rojo desde ese % (a 60 fps, 5 ms; nunca por debajo de Warn)","Limits":"<code>frame 16.7 ms · warn 2.5 ms · alert 5.0 ms<\/code>","Version":"Versión del módulo","Module":"Nombre original del módulo","Docs":"Solo lectura","Author":"Firma","License":"Puedes usarlo, cambiarlo y compartirlo citando a l1vmet3s.av","Attribution":"Texto para citar","Licenseurl":"La licencia entera"},"types":{"constantCHOP":["Números fixos o calculats amb una expressió.","Números fijos o calculados con una expresión.","Fixed numbers, or numbers computed by an expression."],"containerCOMP":["Un tros d'interfície.","Un trozo de interfaz.","A piece of interface."],"executeDAT":["Executa Python al començament o al final de cada frame, o en carregar.","Ejecuta Python al principio o al final de cada frame, o al cargar.","Runs Python at the start or end of each frame, or on load."],"glslTOP":["Un shader: un petit programa que s'executa per a cada píxel a la GPU.","Un shader: un pequeño programa que se ejecuta para cada píxel en la GPU.","A shader: a small program run for every pixel on the GPU."],"nullCHOP":["No fa res: és el punt net d'on llegeixen els altres.","No hace nada: es el punto limpio de donde leen los demás.","Does nothing: it's the clean point others read from."],"nullTOP":["No fa res: el punt net d'on llegeixen els altres.","No hace nada: el punto limpio de donde leen los demás.","Does nothing: the clean point others read from."],"outCHOP":["Sortida de números del mòdul.","Salida de números del módulo.","The module's number output."],"panelexecuteDAT":["Executa Python quan es toca una interfície.","Ejecuta Python cuando se toca una interfaz.","Runs Python when an interface is touched."],"parameterexecuteDAT":["Executa Python quan canvia un paràmetre del panell.","Ejecuta Python cuando cambia un parámetro del panel.","Runs Python when a panel parameter changes."],"scriptTOP":["Una imatge calculada amb numpy: gairebé sempre dades.","Una imagen calculada con numpy: casi siempre datos.","An image computed with numpy: nearly always data."],"tableDAT":["Una taula de files i columnes.","Una tabla de filas y columnas.","A table of rows and columns."],"textDAT":["Text: codi Python, un shader o una nota.","Texto: código Python, un shader o una nota.","Text: Python code, a shader or a note."],"textTOP":["Dibuixa text com a imatge.","Dibuja texto como imagen.","Draws text as an image."]}}</script>
+</main>
+<div class="wrap"><footer><span>l1vmet3s.av · <a href="https://github.com/l1vmet3s/touchdesigner">GitHub</a></span><span class="cc"><b>CC BY 4.0</b> <span data-l="ca" lang="ca"><a href="https://creativecommons.org/licenses/by/4.0/deed.ca">Creative Commons Reconeixement 4.0</a></span><span data-l="es" lang="es"><a href="https://creativecommons.org/licenses/by/4.0/deed.es">Creative Commons Reconocimiento 4.0</a></span><span data-l="en" lang="en"><a href="https://creativecommons.org/licenses/by/4.0/deed.en">Creative Commons Attribution 4.0</a></span></span></footer></div>
+<script src="docs.js"></script>
+</body>
+</html>

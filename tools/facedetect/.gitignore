@@ -1,0 +1,5 @@
+﻿.venv/
+__pycache__/
+*.log
+
+install_report.txt

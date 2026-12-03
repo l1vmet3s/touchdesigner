@@ -1,0 +1,1403 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>carouselGEN · l1vmet3s.av</title>
+<meta name="description" content="Looping live signage on transparent: the logos in a folder and up to three texts, one after another in tempo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Redaction+35:ital,wght@0,400;0,700;1,400&family=Datatype:wdth,wght@50..100,100..900&display=swap">
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+<div class="top"><div class="wrap"><a class="brand" href="index.html">l1vmet3s<span>.av</span></a><nav><a href="index.html" aria-current="page"><span data-l="ca" lang="ca">Mòduls</span><span data-l="es" lang="es">Módulos</span><span data-l="en" lang="en">Modules</span></a><a href="news.html"><span data-l="ca" lang="ca">Novetats</span><span data-l="es" lang="es">Novedades</span><span data-l="en" lang="en">News</span></a><a href="start.html"><span data-l="ca" lang="ca">Començar</span><span data-l="es" lang="es">Empezar</span><span data-l="en" lang="en">Start</span></a><a href="concepts.html"><span data-l="ca" lang="ca">Idees</span><span data-l="es" lang="es">Ideas</span><span data-l="en" lang="en">Ideas</span></a><a href="method.html"><span data-l="ca" lang="ca">Taller</span><span data-l="es" lang="es">Taller</span><span data-l="en" lang="en">Workshop</span></a></nav>
+<div class="langs" role="group" aria-label="Idioma"><button data-lang="ca">CA</button><button data-lang="es">ES</button><button data-lang="en">EN</button></div></div></div>
+<main>
+<div class="r-src"><header class="wrap mh"><div class="crumb"><a href="index.html"><span data-l="ca" lang="ca">Mòduls</span><span data-l="es" lang="es">Módulos</span><span data-l="en" lang="en">Modules</span></a><span>/</span><a href="index.html?fam=GEN#moduls">GEN</a></div>
+<h1>carousel<i>GEN</i></h1><p class="lead"><span data-l="ca" lang="ca">Rètols del directe en bucle sobre fons transparent: els logos d&#x27;una carpeta i fins a tres textos, un darrere l&#x27;altre a tempo.</span><span data-l="es" lang="es">Rótulos del directo en bucle sobre fondo transparente: los logos de una carpeta y hasta tres textos, uno tras otro a tempo.</span><span data-l="en" lang="en">Looping live signage on transparent: the logos in a folder and up to three texts, one after another in tempo.</span></p>
+<div class="facts"><span>v<b>1.0.0</b></span><span><b>119</b> <span data-l="ca" lang="ca">controls</span><span data-l="es" lang="es">controles</span><span data-l="en" lang="en">controls</span></span><span><b>59</b> <span data-l="ca" lang="ca">operadors</span><span data-l="es" lang="es">operadores</span><span data-l="en" lang="en">operators</span></span><span><b>1324</b> <span data-l="ca" lang="ca">línies de codi</span><span data-l="es" lang="es">líneas de código</span><span data-l="en" lang="en">lines of code</span></span><span><b>50</b> KB</span></div><div class="getbar"><a class="btn primary" href="../tox/GEN/carouselGEN.tox" download><span data-l="ca" lang="ca">Baixa</span><span data-l="es" lang="es">Descargar</span><span data-l="en" lang="en">Download</span> carouselGEN.tox</a></div></header>
+<div class="wrap mbody"><aside class="rail"><ol><li><a href="#look"><span data-l="ca" lang="ca">Mirar</span><span data-l="es" lang="es">Mirar</span><span data-l="en" lang="en">Look</span></a></li><li><a href="#use"><span data-l="ca" lang="ca">Usar</span><span data-l="es" lang="es">Usar</span><span data-l="en" lang="en">Use</span></a></li><li><a href="#pars"><span data-l="ca" lang="ca">Paràmetres</span><span data-l="es" lang="es">Parámetros</span><span data-l="en" lang="en">Parameters</span></a></li><li><a href="#understand"><span data-l="ca" lang="ca">Entendre</span><span data-l="es" lang="es">Entender</span><span data-l="en" lang="en">Understand</span></a></li><li><a href="#inside"><span data-l="ca" lang="ca">Per dins</span><span data-l="es" lang="es">Por dentro</span><span data-l="en" lang="en">Inside</span></a></li><li><a href="#workshop"><span data-l="ca" lang="ca">Taller</span><span data-l="es" lang="es">Taller</span><span data-l="en" lang="en">Workshop</span></a></li></ol></aside><div>
+<section id="look" aria-label="Look">
+<div class="mimg"><img src="img/carouselGEN.webp" width="1120" height="630" alt="carouselGEN"></div>
+<div class="ports"><ul><li><b>in1</b><span class="fm">TOP</span><em>in (liquidtype…)</em></li></ul><div class="bx">carouselGEN</div><ul class="o"><li><b>out1</b><span class="fm">TOP</span><em>carousel</em></li><li><b>out2</b><span class="fm">TOP</span><em>monitor</em></li><li><b>out3</b><span class="fm">CHOP</span><em>state</em></li></ul></div></section>
+<section id="use"><div class="sec-head"><h2><span data-l="ca" lang="ca">Usar</span><span data-l="es" lang="es">Usar</span><span data-l="en" lang="en">Use</span></h2></div><div class="stackv">
+<div class="try"><b><span data-l="ca" lang="ca">Prova això</span><span data-l="es" lang="es">Prueba esto</span><span data-l="en" lang="en">Try this</span></b><p><span data-l="ca" lang="ca">Canvia <code>Normalize</code> entre Fit, Area i Ink amb logos de formes molt diferents.</span><span data-l="es" lang="es">Cambia <code>Normalize</code> entre Fit, Area e Ink con logos de formas muy distintas.</span><span data-l="en" lang="en">Switch <code>Normalize</code> between Fit, Area and Ink with logos of very different shapes.</span></p></div>
+<p class="esn"><span data-l="ca" lang="ca">Aquesta part és en castellà.</span><span data-l="es" lang="es"></span><span data-l="en" lang="en">This part is in Spanish.</span></p>
+<div class="md" lang="es"><ol><li>Arrastrar <code>tox/GEN/carouselGEN.tox</code> y poner <code>out1</code> encima del visual (Composite / Over: sale premultiplicado).</li><li><b>Content → Logo Folder</b> con la carpeta de logos (PNG con alfa). Status dice cuántos cargó. Tras añadir o renombrar archivos, <b>Reload Logos</b>.</li><li><b>Logos</b>: Normalize Area o Ink y Logo Size (~0,5); si uno sigue grande o pequeño, renombrarlo <code>nombre@80.png</code> / <code>nombre@120.png</code> y Reload. Max Width / Height como topes.</li><li><b>Textos</b>: escribir con <code>|</code> entre segmentos (&quot;PLAYING NOW | DJ NAME&quot;), elegir Layout, tamaño, Line Spacing y margen.</li><li><b>Time</b>: duraciones por tipo, Blank, Order, transición. Next / Prev / Hold / Restart / Trigger In se pueden mapear a pads con midiCTRL.</li><li><b>Entrada externa</b>: cablear el módulo (liquidtypeGEN…) a la entrada; In Mode Every N Slots / In Order / Manual, duración, Fit y Preroll (para contenido con estado).</li><li><b>Monitor</b> en el nodo (o <code>out2</code> a una ventana de control): verde = en pantalla, ámbar = siguiente, barra en medio = Blank. <code>out3</code> para enganchar otros módulos (pulso <code>slot</code> en cada cambio).</li></ol></div>
+<h3><span data-l="ca" lang="ca">Va bé amb</span><span data-l="es" lang="es">Va bien con</span><span data-l="en" lang="en">Goes well with</span></h3><div class="mate"><a class="r-src" href="typeGEN.html">typeGEN</a><a class="r-src" href="liquidtypeGEN.html">liquidtypeGEN</a><a class="r-ctrl" href="midiCTRL.html">midiCTRL</a></div>
+</div></section>
+<section id="pars"><div class="sec-head"><h2><span data-l="ca" lang="ca">Paràmetres</span><span data-l="es" lang="es">Parámetros</span><span data-l="en" lang="en">Parameters</span></h2></div><p class="hint" style="margin-bottom:16px"><span data-l="ca" lang="ca">El panell real del mòdul amb els seus valors per defecte. Prem una fila per saber què fa; les notes són en castellà.</span><span data-l="es" lang="es">El panel real del módulo con sus valores por defecto. Pulsa una fila para saber qué hace.</span><span data-l="en" lang="en">The module's real panel with its default values. Press a row to see what it does; notes are in Spanish.</span></p><div class="pp" id="panel"></div></section>
+<section id="understand"><div class="sec-head"><h2><span data-l="ca" lang="ca">Entendre</span><span data-l="es" lang="es">Entender</span><span data-l="en" lang="en">Understand</span></h2></div><div class="stackv"><p class="big"><span data-l="ca" lang="ca">Els logos es carreguen un cop en una pila de textures i s&#x27;igualen sols: es retalla el marge buit i tots ocupen la mateixa superfície visual.</span><span data-l="es" lang="es">Los logos se cargan una vez en una pila de texturas y se igualan solos: se recorta el margen vacío y todos ocupan la misma superficie visual.</span><span data-l="en" lang="en">Logos are loaded once into a stack of textures and levelled automatically: the empty margin is trimmed and all of them take up the same visual area.</span></p>
+<p class="esn"><span data-l="ca" lang="ca">Aquesta part és en castellà.</span><span data-l="es" lang="es"></span><span data-l="en" lang="en">This part is in Spanish.</span></p><div class="cards" lang="es"><div class="card"><h3>Con más detalle</h3><p>Los logos se cargan una vez y se igualan solos: se recorta el margen transparente y todos ocupan la misma superficie (o además el mismo relleno), con un sufijo en el nombre (logo@120.png) para afinar uno. Corte, fundido, empuje, zoom, cortinilla o disolución; giro y latido de los logos, pulso, parpadeo y aparición por partes de los textos, todo a beat, y tinte por familia. Quieto no gasta nada; una transición, ~0,16 ms. El nodo es un monitor con todo lo que rota: verde lo que se ve, ámbar lo siguiente, una barra en medio durante el blanco.</p></div><div class="card"><h3>La idea</h3><p>Poner los logos y los nombres de la noche encima de cualquier visual sin preparar nada, aunque cada logo llegue con un tamaño distinto.</p></div></div>
+<h3><span data-l="ca" lang="ca">Les idees que hi ha a sota</span><span data-l="es" lang="es">Las ideas que hay debajo</span><span data-l="en" lang="en">The ideas underneath</span></h3><div class="mate"><a href="concepts.html#rellotge"><span data-l="ca" lang="ca">Un sol rellotge</span><span data-l="es" lang="es">Un solo reloj</span><span data-l="en" lang="en">One clock</span></a><a href="concepts.html#alfa"><span data-l="ca" lang="ca">Vores netes</span><span data-l="es" lang="es">Bordes limpios</span><span data-l="en" lang="en">Clean edges</span></a><a href="concepts.html#textures"><span data-l="ca" lang="ca">Imatges com a dades</span><span data-l="es" lang="es">Imágenes como datos</span><span data-l="en" lang="en">Images as data</span></a></div>
+</div></section>
+<section id="inside"><div class="sec-head"><h2><span data-l="ca" lang="ca">Per dins</span><span data-l="es" lang="es">Por dentro</span><span data-l="en" lang="en">Inside</span></h2></div><div class="netbar" id="netbar"></div><div class="inside"><div class="net" id="net"></div><aside class="info" id="netinfo" aria-live="polite"></aside></div>
+<div style="margin-top:24px"><p class="esn"><span data-l="ca" lang="ca">Aquesta part és en castellà.</span><span data-l="es" lang="es"></span><span data-l="en" lang="en">This part is in Spanish.</span></p>
+<details class="fold "><summary>El recorrido de la señal <small>esquema en texto</small></summary><div class="in md"><pre class="code">LOGOS (al cargar la carpeta, un archivo por frame)
+  mv_load (Movie File In, premultiplica) → sw_load (sin archivo: in_empty) → crop_trim (Crop: margen transparente)
+    → fit_cell (celda cuadrada Logo Resolution, Fit Best) → tex_logos (Texture 3D 2D array, una capa por logo)
+  tab_logos (nombre, ruta, w, h, proporción, capa, relleno, escala)
+
+TEXTOS (solo al cambiar un par)
+  spec1..3 (Spec DAT: x, línea base y, texto) → text1..3 (Text TOP a la resolución del lienzo)
+  spec_measure → text_measure (una H a 160 px: altura de las mayúsculas por fuente)
+  seg_rects (caja de cada segmento, 16 por campo) → seg_chop → seg_tex (48 × 1, 32f)
+
+ENTRADA
+  in1 → sw_in (Switch: in_empty salvo con la In en pantalla o en preroll)
+
+RELOJES
+  beat_rate → beat_speed ┐
+  beat_lib (libclock) ───┴→ beat_src → null_beats ┐
+  sec_rate → sec_speed → null_secs ───────────────┼→ clock_live → null_clock (Cook Always; lo lee Python)
+  spin_rate → spin_speed (bucle 0..1) → null_spin ┘        clock_frozen ┘→ clock_sw → null_clock_gl
+  (clock_sw en vivo durante una transición o si la capa visible tiene animación; si no, quieto)
+
+CAPAS  slot_a / slot_b (tipo, índice, proporción, escala) · slot_t (t0, duración, unidad, modo, moving)
+       slot_s (inicio en beats de A y B, in_on)
+
+RENDER  tex_logos, text1..3, sw_in, seg_tex → glsl_carousel (GLSL Multi, A → B) → null_out → out1
+MONITOR tex_logos, text1..3, sw_in, mon_tex → glsl_monitor → null_monitor → out2 (y tile del nodo)
+        mon_items (una fila por celda) → mon_chop → mon_tex
+ESTADO  state_out (item, next, progress, kind, type, slot, count) → null_state → out3
+
+util (contenido, maquetación, secuenciador) · libclock · param_exec (build1) · param_exec3 (In) · exec_frame</pre>
+<p><code>in_empty</code> es un Constant 16 × 16 transparente: lo que ve una rama cerrada, así que lo de aguas arriba no se procesa.</p></div></details>
+<details class="fold "><summary>Operador a operador <small>configuración clave</small></summary><div class="in md"><div class="table-wrap"><table><thead><tr><th>Operador</th><th>Configuración clave</th></tr></thead><tbody><tr><td><code>mv_load</code></td><td>Movie File In, <code>premultrgbbyalpha = on</code> (los PNG traen alfa recta), <code>loadingerrorimage = zero</code>; <code>file</code> lo escribe <code>util.load_step</code></td></tr><tr><td><code>sw_load</code></td><td>Switch TOP, <code>index = 1 si mv_load tiene archivo</code> (entrada 0 = <code>in_empty</code>): sin archivo nadie pide el Movie File In</td></tr><tr><td><code>crop_trim</code></td><td>Crop TOP con las cuatro unidades en <code>fraction</code>; <code>load_step</code> escribe la caja de la tinta</td></tr><tr><td><code>fit_cell</code></td><td>Fit TOP <code>fitbest</code>, <code>custom</code> Logo Resolution², <code>inputfiltertype = mipmap</code>, rgba8</td></tr><tr><td><code>tex_logos</code></td><td>Texture 3D <code>type = texture2darray</code>, <b>Active Off + Replace Single</b>, <code>cachesize</code> = nº de archivos, <code>replaceindex</code> por logo</td></tr><tr><td><code>text1..3</code></td><td>Text TOP con <code>specdat = specN</code>, <code>text = &#x27;&#x27;</code>, resolución = lienzo, <code>fontsizexunit = pixels</code>, <code>keepfontratio</code>, <code>bgalpha = 0</code>; fuente / tamaño / color / <code>trackingx</code> desde Python</td></tr><tr><td><code>text_measure</code></td><td>Text TOP 256², una H a 160 px en (20, 40): <code>util.cap_ratio</code> mide la altura de las mayúsculas</td></tr><tr><td><code>seg_chop</code> / <code>mon_chop</code></td><td>DAT to CHOP <code>chanpercol</code>, <code>firstrow = names</code>, <code>firstcolumn = values</code></td></tr><tr><td><code>seg_tex</code> / <code>mon_tex</code></td><td>CHOP to TOP <code>dataformat = rgba</code>, rgba32float (un texel por fila)</td></tr><tr><td><code>in1</code> / <code>sw_in</code></td><td>In TOP; Switch TOP <code>index = slot_s[&#x27;in_on&#x27;]</code> (0 = <code>in_empty</code>)</td></tr><tr><td><code>beat_*</code>, <code>null_beats</code></td><td>Reloj de beats común de la librería (libclock con Timeline; Speed CHOP con Manual / Free)</td></tr><tr><td><code>sec_speed</code></td><td>Speed CHOP de una constante 1 → segundos</td></tr><tr><td><code>spin_speed</code></td><td>Speed CHOP de <code>Logospin × bps / 4</code>, <b>Limit Type Loop 0..1</b> (vueltas, sin perder precisión)</td></tr><tr><td><code>clock_live</code> / <code>null_clock</code></td><td>Constant con <code>beats</code>, <code>seconds</code>, <code>spin</code> por expresión → Null <b>Cook Always</b></td></tr><tr><td><code>clock_sw</code></td><td>Switch CHOP, <code>index = 1 si slot_t.moving o util.anim_on(capa B)</code>, si no <code>clock_frozen</code></td></tr><tr><td><code>slot_a</code> / <code>slot_b</code> / <code>slot_t</code> / <code>slot_s</code></td><td>Constant CHOPs que escribe Python solo al cambiar de estado → arrays <code>uA</code>, <code>uB</code>, <code>uT</code>, <code>uS</code> (vec4[1])</td></tr><tr><td><code>glsl_carousel</code></td><td>GLSL Multi, <code>custom</code> = lienzo, rgba8, <code>inputfiltertype = mipmap</code>, <code>inputextenduv = zero</code>; entradas: tex_logos, text1..3, sw_in, seg_tex; vectors <code>uRes</code>, <code>uLogo</code>, <code>uLogo2</code>, <code>uAnimL</code>, <code>uAnimT</code>, <code>uAnimT2</code>, <code>uTintL</code>, <code>uTintT</code>, <code>uTrans</code>, <code>uIn</code>; arrays <code>uClock</code>, <code>uA</code>, <code>uB</code>, <code>uT</code>, <code>uS</code></td></tr><tr><td><code>glsl_monitor</code></td><td>GLSL Multi, <code>custom</code> = <code>util.mon_size</code>; entradas: tex_logos, text1..3, sw_in, mon_tex; vectors <code>uRes</code>, <code>uLogo</code>, <code>uLogo2</code>, <code>uMon</code>, <code>uIn</code>; array <code>uM</code> = <code>state_out</code></td></tr><tr><td><code>state_out</code></td><td>Constant CHOP; <code>progress</code> por expresión (<code>util.progress</code>), el resto lo escribe Python al cambiar</td></tr><tr><td><code>param_exec</code></td><td>Parameter Execute sobre <code>..</code>: textos (T*, Text*), Outres / Outsize, Folder / Logores / Maxlogos / Trim (recarga), Normalize, Mix / Order; pulsos Reload, Next, Prev, Restart, Resync</td></tr><tr><td><code>param_exec3</code></td><td>Parameter Execute: Inmode (invalida el sorteo) y Trigger In</td></tr><tr><td><code>exec_frame</code></td><td>Execute DAT: onStart / onCreate → <code>util.init</code> (textos, recarga de logos, Restart); onFrameStart → <code>util.tick</code> (~48 µs)</td></tr><tr><td>COMP</td><td><code>opviewer = &#x27;./out2&#x27; si Tile = monitor, si no &#x27;./out1&#x27;</code>; páginas nativas ocultas</td></tr></tbody></table></div></div></details>
+</div>
+</section>
+<section id="workshop"><div class="sec-head"><h2><span data-l="ca" lang="ca">Taller</span><span data-l="es" lang="es">Taller</span><span data-l="en" lang="en">Workshop</span></h2></div><div class="stackv">
+<h3><span data-l="ca" lang="ca">El codi</span><span data-l="es" lang="es">El código</span><span data-l="en" lang="en">The code</span></h3><div><details class="fold src" id="src-util"><summary><code>util</code> <small>python · 953 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python"># util de carouselGEN: contenido (logos, textos), maquetación de textos y secuenciador.
+# El estado del secuenciador vive en comp.storage[&#x27;cg_seq&#x27;] (los uniforms leen slot_a / slot_b / slot_t).
+import math
+import os
+import random
+
+import numpy as np
+
+LOGO_COLS = [&#x27;name&#x27;, &#x27;path&#x27;, &#x27;w&#x27;, &#x27;h&#x27;, &#x27;aspect&#x27;, &#x27;layer&#x27;, &#x27;ink&#x27;, &#x27;scale&#x27;]
+EXTS = (&#x27;.png&#x27;, &#x27;.jpg&#x27;, &#x27;.jpeg&#x27;, &#x27;.tif&#x27;, &#x27;.tiff&#x27;, &#x27;.tga&#x27;, &#x27;.bmp&#x27;, &#x27;.exr&#x27;, &#x27;.webp&#x27;)
+NONE, LOGO, TEXT, IN = 0, 1, 2, 3
+TRANS = [&#x27;cut&#x27;, &#x27;fade&#x27;, &#x27;slide&#x27;, &#x27;zoom&#x27;, &#x27;wipe&#x27;, &#x27;dissolve&#x27;]   # el shader de build1 hace Fade con todos
+ROWS = {}                     # filas maquetadas por (comp, campo): (tamaño, [(x, y, texto, nº de segmento)])
+CAP = {}                      # altura de mayúsculas / tamaño, por (fuente, estilo, archivo)
+
+
+def pv(comp, name, default):
+	p = getattr(comp.par, name, None)
+	return p.eval() if p is not None else default
+
+
+def set_ro(comp, name, val):
+	p = getattr(comp.par, name, None)
+	if p is None or p.eval() == val:
+		return
+	p.readOnly = False
+	p.val = val
+	p.readOnly = True
+
+
+def canvas(comp):
+	if pv(comp, &#x27;Outres&#x27;, &#x27;project&#x27;) == &#x27;custom&#x27;:
+		return max(16, int(comp.par.Outsize1.eval())), max(16, int(comp.par.Outsize2.eval()))
+	win = op(&#x27;/perform&#x27;)
+	c = win.par.winop.eval() if win is not None else None
+	if c is not None and hasattr(c.par, &#x27;w&#x27;):
+		return max(16, int(c.par.w.eval())), max(16, int(c.par.h.eval()))
+	return 1280, 720
+
+
+def rate(comp):
+	&quot;&quot;&quot;Beats por segundo del reloj propio (Manual / Free; Timeline usa libclock).&quot;&quot;&quot;
+	mode = pv(comp, &#x27;Sync&#x27;, &#x27;timeline&#x27;)
+	if mode == &#x27;manual&#x27;:
+		return max(float(pv(comp, &#x27;Bpm&#x27;, 120.0)), 1.0) / 60.0
+	if mode == &#x27;free&#x27;:
+		return 1.0
+	t = op(&#x27;/local/time&#x27;)
+	try:
+		return float(t.par.tempo.eval()) / 60.0
+	except Exception:
+		return 2.0
+
+
+# ---- contenido: logos ----
+def nlogos(comp):
+	return max(0, comp.op(&#x27;tab_logos&#x27;).numRows - 1)
+
+
+def logo_row(comp, i):
+	t = comp.op(&#x27;tab_logos&#x27;)
+	r = i + 1
+	return t[r, &#x27;name&#x27;].val, float(t[r, &#x27;aspect&#x27;].val), int(t[r, &#x27;layer&#x27;].val)
+
+
+def reload(comp):
+	&quot;&quot;&quot;Lista la carpeta y carga un logo por frame (cada PNG se decodifica en el hilo principal).&quot;&quot;&quot;
+	tok = int(comp.fetch(&#x27;cg_tok&#x27;, 0, search=False)) + 1
+	comp.store(&#x27;cg_tok&#x27;, tok)
+	folder = str(pv(comp, &#x27;Folder&#x27;, &#x27;&#x27;)).strip()
+	files = []
+	if folder and os.path.isdir(folder):
+		files = sorted([f for f in os.listdir(folder) if f.lower().endswith(EXTS)], key=str.lower)
+	files = files[:max(1, int(pv(comp, &#x27;Maxlogos&#x27;, 32)))]
+	comp.store(&#x27;cg_files&#x27;, [folder.rstrip(&#x27;/&#x27;) + &#x27;/&#x27; + f for f in files])
+	tab = comp.op(&#x27;tab_logos&#x27;)
+	tab.clear()
+	tab.appendRow(LOGO_COLS)
+	tex = comp.op(&#x27;tex_logos&#x27;)
+	tex.par.cachesize = max(1, len(files))
+	tex.par.resetpulse.pulse()
+	invalidate(comp)
+	if not folder:
+		status(comp, None)
+	elif not os.path.isdir(folder):
+		status(comp, &#x27;Folder not found&#x27;)
+	elif not files:
+		status(comp, &#x27;No images in folder&#x27;)
+	else:
+		status(comp, &#x27;Loading 0/%d&#x27; % len(files))
+		run(&quot;args[0].op(&#x27;util&#x27;).module.load_step(args[0], 0, args[1])&quot;, comp, tok, delayFrames=3)
+
+
+def load_step(comp, i, tok):
+	if int(comp.fetch(&#x27;cg_tok&#x27;, 0, search=False)) != tok:
+		return
+	files = comp.fetch(&#x27;cg_files&#x27;, [], search=False)
+	if i &gt;= len(files):
+		status(comp, None)
+		refresh_layers(comp)
+		return
+	mv, crop, fit, tex = comp.op(&#x27;mv_load&#x27;), comp.op(&#x27;crop_trim&#x27;), comp.op(&#x27;fit_cell&#x27;), comp.op(&#x27;tex_logos&#x27;)
+	tex.par.replaceindex = i
+	mv.par.file = files[i]
+	mv.cook(force=True)
+	w, h = mv.width, mv.height
+	if w &gt; 1 and h &gt; 1 and not mv.errors():
+		x0, y0, x1, y1, ink = measure(mv, w, h, bool(pv(comp, &#x27;Trim&#x27;, True)))
+		crop.par.cropleft, crop.par.cropright = x0 / float(w), x1 / float(w)
+		crop.par.cropbottom, crop.par.croptop = y0 / float(h), y1 / float(h)
+		crop.cook(force=True)
+		fit.cook(force=True)
+		tex.cook(force=True)
+		name = files[i].split(&#x27;/&#x27;)[-1]
+		tw, th = x1 - x0, y1 - y0
+		comp.op(&#x27;tab_logos&#x27;).appendRow([name, files[i], tw, th, round(tw / float(th), 5), i, round(ink, 4),
+										name_scale(name)])
+	else:
+		print(&#x27;carouselGEN: no se pudo cargar&#x27;, files[i])
+	status(comp, &#x27;Loading %d/%d&#x27; % (i + 1, len(files)))
+	run(&quot;args[0].op(&#x27;util&#x27;).module.load_step(args[0], args[1], args[2])&quot;, comp, i + 1, tok, delayFrames=1)
+
+
+def measure(mv, w, h, trim):
+	&quot;&quot;&quot;Caja de la tinta (alfa &gt; 2 %, px desde abajo-izquierda) y relleno medio dentro de ella. Solo al cargar.&quot;&quot;&quot;
+	x0, y0, x1, y1, ink = 0, 0, w, h, 1.0
+	try:
+		a = mv.numpyArray(delayed=False)[..., 3]
+		on = a &gt; 0.02
+		rows = np.nonzero(on.any(axis=1))[0]
+		cols = np.nonzero(on.any(axis=0))[0]
+		if len(rows) and len(cols):
+			if trim:
+				x0, x1, y0, y1 = int(cols[0]), int(cols[-1]) + 1, int(rows[0]), int(rows[-1]) + 1
+			ink = float(a[y0:y1, x0:x1].mean())
+	except Exception as e:
+		print(&#x27;carouselGEN: medida del logo&#x27;, e)
+	return x0, y0, x1, y1, max(ink, 0.01)
+
+
+def name_scale(name):
+	&quot;&quot;&quot;Escala por logo en el nombre: sponsor@120.png = 120 %.&quot;&quot;&quot;
+	base = name.rsplit(&#x27;.&#x27;, 1)[0]
+	if &#x27;@&#x27; not in base:
+		return 1.0
+	try:
+		return max(0.05, min(10.0, float(base.rsplit(&#x27;@&#x27;, 1)[1].strip()) / 100.0))
+	except ValueError:
+		return 1.0
+
+
+def ink_ref(comp):
+	t = comp.op(&#x27;tab_logos&#x27;)
+	v = sorted(float(t[r, &#x27;ink&#x27;].val) for r in range(1, t.numRows))
+	return v[len(v) // 2] if v else 0.5
+
+
+def status(comp, msg):
+	if msg is None:
+		nl = nlogos(comp)
+		nt = len([k for k in (1, 2, 3) if text_on(comp, k)])
+		msg = &#x27;%d logo%s · %d text%s&#x27; % (nl, &#x27;&#x27; if nl == 1 else &#x27;s&#x27;, nt, &#x27;&#x27; if nt == 1 else &#x27;s&#x27;)
+	set_ro(comp, &#x27;Status&#x27;, msg)
+
+
+# ---- contenido: textos ----
+def segs(comp, k):
+	raw = str(pv(comp, &#x27;Text%d&#x27; % k, &#x27;&#x27;))
+	return [s.strip() for s in raw.split(&#x27;|&#x27;) if s.strip()]
+
+
+def text_on(comp, k):
+	return bool(pv(comp, &#x27;Text%denable&#x27; % k, True)) and len(segs(comp, k)) &gt; 0
+
+
+def _font_to(t, comp, P):
+	ff = str(pv(comp, P + &#x27;fontfile&#x27;, &#x27;&#x27;)).strip()
+	if t.par.fontfile.eval() != ff:
+		t.par.fontfile = ff
+	font = str(pv(comp, P + &#x27;font&#x27;, &#x27;Arial&#x27;)).strip() or &#x27;Arial&#x27;
+	if t.par.font.eval() != font:
+		t.par.font = font
+	tf = str(pv(comp, P + &#x27;typeface&#x27;, &#x27;Regular&#x27;))
+	names = list(t.par.typeface.menuNames)
+	if names and tf not in names:
+		tf = &#x27;Regular&#x27; if &#x27;Regular&#x27; in names else names[0]
+	if t.par.typeface.eval() != tf:
+		t.par.typeface = tf
+
+
+def cap_ratio(comp, k):
+	&quot;&quot;&quot;Altura de las mayúsculas / tamaño de la fuente, medida con una H (una vez por fuente).&quot;&quot;&quot;
+	t = comp.op(&#x27;text%d&#x27; % k)
+	key = (t.par.font.eval(), t.par.typeface.eval(), t.par.fontfile.eval())
+	if key in CAP:
+		return CAP[key]
+	m = comp.op(&#x27;text_measure&#x27;)
+	m.par.fontfile = key[2]
+	m.par.font = key[0]
+	if key[1] in list(m.par.typeface.menuNames):
+		m.par.typeface = key[1]
+	r = 0.72
+	try:
+		m.cook(force=True)
+		a = m.numpyArray(delayed=False)[..., 3]
+		rows = np.nonzero((a &gt; 0.5).any(axis=1))[0]
+		if len(rows):
+			r = (rows.max() - 40 + 1) / 160.0
+	except Exception as e:
+		print(&#x27;carouselGEN: medida de fuente&#x27;, e)
+	r = r if 0.3 &lt; r &lt; 1.2 else 0.72
+	CAP[key] = r
+	return r
+
+
+def apply_text(comp, k):
+	&quot;&quot;&quot;Fuente, tamaño y color del Text TOP k + maqueta de sus segmentos en spec k.&quot;&quot;&quot;
+	t, sp = comp.op(&#x27;text%d&#x27; % k), comp.op(&#x27;spec%d&#x27; % k)
+	P = &#x27;T%d&#x27; % k
+	W, H = canvas(comp)
+	_font_to(t, comp, P)
+	t.par.fontsizex = max(4.0, float(pv(comp, P + &#x27;size&#x27;, 0.1)) * H)
+	t.par.trackingx = float(pv(comp, P + &#x27;tracking&#x27;, 0.0))
+	t.par.fontcolorr = pv(comp, P + &#x27;colorr&#x27;, 1.0)
+	t.par.fontcolorg = pv(comp, P + &#x27;colorg&#x27;, 1.0)
+	t.par.fontcolorb = pv(comp, P + &#x27;colorb&#x27;, 1.0)
+	rows = layout(comp, k, W, H) if pv(comp, &#x27;Text%denable&#x27; % k, True) else []
+	ROWS[(comp.path, k)] = (float(t.par.fontsizex.eval()), rows)
+	new = [[&#x27;x&#x27;, &#x27;y&#x27;, &#x27;text&#x27;]] + [[&#x27;%.1f&#x27; % r[0], &#x27;%.1f&#x27; % r[1], r[2]] for r in rows]
+	old = [[c.val for c in sp.row(r)] for r in range(sp.numRows)]
+	if new != old:
+		sp.clear()
+		for r in new:
+			sp.appendRow(r)
+	if t.errors():
+		print(&#x27;carouselGEN: text%d&#x27; % k, t.errors())
+
+
+def apply_texts(comp):
+	for k in (1, 2, 3):
+		apply_text(comp, k)
+	comp.store(&#x27;cg_canvas&#x27;, canvas(comp))
+
+
+def layout(comp, k, W, H):
+	&quot;&quot;&quot;Segmentos → filas (x, línea base y, texto) en px, origen abajo-izquierda.&quot;&quot;&quot;
+	t = comp.op(&#x27;text%d&#x27; % k)
+	P = &#x27;T%d&#x27; % k
+	sg = segs(comp, k)
+	if not sg:
+		return []
+	size = float(t.par.fontsizex.eval())
+	cap = cap_ratio(comp, k) * size
+	pitch = size * float(pv(comp, P + &#x27;linespacing&#x27;, 1.2))
+	m = float(pv(comp, P + &#x27;margin&#x27;, 0.06)) * min(W, H)
+	ox = float(pv(comp, P + &#x27;posx&#x27;, 0.0)) * W
+	oy = float(pv(comp, P + &#x27;posy&#x27;, 0.0)) * H
+	ws = [float(t.evalTextSize(s)[0]) for s in sg]
+	n = len(sg)
+	cx, cy = W / 2.0, H / 2.0
+	top, bot = H - m - cap / 2.0, m + cap / 2.0      # centros de línea pegados a los márgenes
+	mode = pv(comp, P + &#x27;layout&#x27;, &#x27;center&#x27;)
+	rows = []
+
+	def put(x, yc, i):                              # yc = centro visual de la línea (mayúsculas)
+		rows.append((x + ox, yc - cap / 2.0 + oy, sg[i], i))
+
+	def stacked(i):
+		return cy + ((n - 1) / 2.0 - i) * pitch
+
+	al = pv(comp, P + &#x27;align&#x27;, &#x27;center&#x27;)
+
+	def ax(i):                                      # x según Align (Spread Vertical, Top / Bottom)
+		if al == &#x27;left&#x27;:
+			return m
+		if al == &#x27;right&#x27;:
+			return W - m - ws[i]
+		return cx - ws[i] / 2.0
+
+	if mode == &#x27;flagleft&#x27;:
+		for i in range(n):
+			put(m, stacked(i), i)
+	elif mode == &#x27;flagright&#x27;:
+		for i in range(n):
+			put(W - m - ws[i], stacked(i), i)
+	elif mode == &#x27;corners&#x27;:
+		for c in range(4):
+			g = [i for i in range(n) if i % 4 == c]
+			for r, i in enumerate(g):
+				x = m if c in (0, 2) else W - m - ws[i]
+				yc = top - r * pitch if c &lt; 2 else bot + (len(g) - 1 - r) * pitch
+				put(x, yc, i)
+	elif mode == &#x27;spread&#x27;:
+		if n == 1:
+			put(cx - ws[0] / 2.0, cy, 0)
+		else:
+			gap = (W - 2.0 * m - sum(ws)) / (n - 1)
+			x = m
+			for i in range(n):
+				put(x, cy, i)
+				x += ws[i] + gap
+	elif mode == &#x27;topbottom&#x27;:
+		put(ax(0), top, 0)
+		rest = list(range(1, n))
+		for r, i in enumerate(rest):
+			put(ax(i), bot + (len(rest) - 1 - r) * pitch, i)
+	elif mode == &#x27;spreadv&#x27;:
+		for i in range(n):
+			yc = cy if n == 1 else top + (bot - top) * i / (n - 1.0)
+			put(ax(i), yc, i)
+	elif mode == &#x27;staircase&#x27;:
+		for i in range(n):
+			f = 0.5 if n == 1 else i / (n - 1.0)
+			put(m + f * (W - 2.0 * m - ws[i]), stacked(i), i)
+	else:                                           # center
+		for i in range(n):
+			put(cx - ws[i] / 2.0, stacked(i), i)
+	return rows
+
+
+# ---- secuenciador ----
+def seq(comp):
+	s = comp.fetch(&#x27;cg_seq&#x27;, None, search=False)
+	if not isinstance(s, dict):
+		s = {}
+		comp.store(&#x27;cg_seq&#x27;, s)
+	return s
+
+
+def now(comp, unit):
+	c = comp.op(&#x27;null_clock&#x27;)
+	return float(c[&#x27;beats&#x27;][0] if unit == &#x27;beats&#x27; else c[&#x27;seconds&#x27;][0])
+
+
+def bps(comp):
+	return rate(comp)
+
+
+def convert(v, a, b, comp):
+	if a == b:
+		return v
+	r = max(bps(comp), 1e-3)
+	return v / r if a == &#x27;beats&#x27; else v * r
+
+
+def groups(comp):
+	L = [(LOGO, i) for i in range(nlogos(comp))]
+	T = [(TEXT, k) for k in (1, 2, 3) if text_on(comp, k)]
+	mix = pv(comp, &#x27;Mix&#x27;, &#x27;all&#x27;)
+	if mix == &#x27;logos&#x27;:
+		T = []
+	elif mix == &#x27;texts&#x27;:
+		L = []
+	return mix, L, T
+
+
+def pick(s, key, n, order):
+	g = s.setdefault(&#x27;pk&#x27;, {}).setdefault(key, {&#x27;last&#x27;: -1, &#x27;dir&#x27;: 1, &#x27;bag&#x27;: []})
+	last = g[&#x27;last&#x27;] if g[&#x27;last&#x27;] &lt; n else -1
+	if n &lt;= 1:
+		i = 0
+	elif order == &#x27;random&#x27;:
+		if last &lt; 0:
+			i = random.randrange(n)
+		else:
+			i = random.randrange(n - 1)
+			i = i + 1 if i &gt;= last else i
+	elif order == &#x27;shuffle&#x27;:
+		bag = [b for b in g[&#x27;bag&#x27;] if b &lt; n]
+		if not bag:
+			bag = list(range(n))
+			random.shuffle(bag)
+			if bag[0] == last:                      # sin repetir en la unión entre vueltas
+				bag.append(bag.pop(0))
+		i = bag.pop(0)
+		g[&#x27;bag&#x27;] = bag
+	elif order == &#x27;pingpong&#x27;:
+		d = g[&#x27;dir&#x27;]
+		i = last + d
+		if i &gt;= n or i &lt; 0:
+			d = -d
+			i = last + d
+		i = max(0, min(n - 1, i))
+		g[&#x27;dir&#x27;] = d
+	else:
+		i = (last + 1) % n
+	g[&#x27;last&#x27;] = i
+	return i
+
+
+def draw_item(comp, s):
+	&quot;&quot;&quot;Sortea el siguiente item según Mix y Order (cambia el estado de los sorteos).&quot;&quot;&quot;
+	mix, L, T = groups(comp)
+	order = pv(comp, &#x27;Order&#x27;, &#x27;sequential&#x27;)
+	if mix == &#x27;alternate&#x27; and L and T:
+		kind = &#x27;T&#x27; if s.get(&#x27;alt&#x27;) == &#x27;L&#x27; else &#x27;L&#x27;
+		s[&#x27;alt&#x27;] = kind
+		grp = L if kind == &#x27;L&#x27; else T
+		return list(grp[pick(s, kind, len(grp), order)])
+	allx = L + T
+	if not allx:
+		return [NONE, 0]
+	return list(allx[pick(s, &#x27;all&#x27;, len(allx), order)])
+
+
+def valid(comp, item):
+	if item is None:
+		return False
+	t, i = item
+	if t == LOGO:
+		return i &lt; nlogos(comp)
+	if t == TEXT:
+		return text_on(comp, i)
+	if t == NONE:
+		mix, L, T = groups(comp)
+		return not (L or T)
+	return True
+
+
+def peek_next(comp, s):
+	if not valid(comp, s.get(&#x27;next&#x27;)):
+		s[&#x27;next&#x27;] = draw_item(comp, s)
+	return s[&#x27;next&#x27;]
+
+
+def invalidate(comp):
+	s = seq(comp)
+	s[&#x27;next&#x27;] = None
+	s[&#x27;pk&#x27;] = {}
+
+
+def layer_of(comp, item):
+	&quot;&quot;&quot;Datos de una capa para el shader: tipo, índice (capa del array / campo), proporción, escala.&quot;&quot;&quot;
+	if item is None:
+		return [NONE, 0, 1.0, 1.0]
+	t, i = item
+	if t == LOGO and i &lt; nlogos(comp):
+		tab = comp.op(&#x27;tab_logos&#x27;)
+		r = i + 1
+		mult = float(tab[r, &#x27;scale&#x27;].val)
+		if pv(comp, &#x27;Normalize&#x27;, &#x27;area&#x27;) == &#x27;ink&#x27;:  # relleno: menos tinta → algo más grande (respecto a la mediana)
+			mult *= min(1.4, max(0.7, math.sqrt(ink_ref(comp) / max(float(tab[r, &#x27;ink&#x27;].val), 0.01))))
+		return [LOGO, int(tab[r, &#x27;layer&#x27;].val), float(tab[r, &#x27;aspect&#x27;].val), round(mult, 4)]
+	if t == TEXT:
+		return [TEXT, i, 1.0, 1.0]
+	return [NONE, 0, 1.0, 1.0]
+
+
+def refresh_layers(comp):
+	&quot;&quot;&quot;Reescribe A / B con los datos actuales (al cambiar Normalize o al terminar una recarga).&quot;&quot;&quot;
+	s = seq(comp)
+	if &#x27;cur&#x27; not in s:
+		return
+	A, B = layer_of(comp, s.get(&#x27;prev_item&#x27;)), layer_of(comp, s.get(&#x27;vis_item&#x27;))
+	s[&#x27;vis&#x27;] = B
+	t = comp.op(&#x27;slot_t&#x27;)
+	vals = [t.par[&#x27;const%dvalue&#x27; % j].eval() for j in range(5)]
+	if not vals[4]:
+		A = B
+	write(comp, A, B, vals[0], vals[1], &#x27;beats&#x27; if vals[2] &lt; 0.5 else &#x27;seconds&#x27;, int(vals[3]), int(vals[4]))
+
+
+def dur_of(comp, pre, beats, secs):
+	&quot;&quot;&quot;Duración de un prefijo (Logo, Text, Blank, Trans): menú de beats o segundos según su Unit.&quot;&quot;&quot;
+	u = pv(comp, pre + &#x27;unit&#x27;, &#x27;beats&#x27;)
+	if u == &#x27;seconds&#x27;:
+		return max(0.01, float(pv(comp, pre + &#x27;secs&#x27;, secs))), u
+	return max(0.01, float(pv(comp, pre + &#x27;beats&#x27;, beats))), u
+
+
+def item_dur(comp, kind, item):
+	if kind == &#x27;blank&#x27;:
+		return dur_of(comp, &#x27;Blank&#x27;, &#x27;1&#x27;, 0.5)
+	if item is not None and item[0] == TEXT:
+		return dur_of(comp, &#x27;Text&#x27;, &#x27;4&#x27;, 2.0)
+	return dur_of(comp, &#x27;Logo&#x27;, &#x27;4&#x27;, 2.0)
+
+
+def write(comp, A, B, t0, td, tu, mode, moving):
+	for name, v in ((&#x27;slot_a&#x27;, A), (&#x27;slot_b&#x27;, B)):
+		c = comp.op(name)
+		c.par.const0value, c.par.const1value, c.par.const2value = v[0], v[1], v[2]
+		c.par.const3value = v[3] if len(v) &gt; 3 else 1.0
+	t = comp.op(&#x27;slot_t&#x27;)
+	t.par.const0value, t.par.const1value = t0, td
+	t.par.const2value = 0 if tu == &#x27;beats&#x27; else 1
+	t.par.const3value, t.par.const4value = mode, moving
+
+
+def show(comp, s, item, state_len, state_unit):
+	&quot;&quot;&quot;Capa nueva: transición desde la visible (A) a la nueva (B).&quot;&quot;&quot;
+	vis = layer_of(comp, item)
+	prev = s.get(&#x27;vis&#x27;) or [NONE, 0, 1.0, 1.0]
+	s[&#x27;prev_item&#x27;] = s.get(&#x27;vis_item&#x27;)
+	s[&#x27;vis_item&#x27;] = item
+	s[&#x27;vis&#x27;] = vis
+	mode = pv(comp, &#x27;Trans&#x27;, &#x27;fade&#x27;)
+	mi = TRANS.index(mode) if mode in TRANS else 0
+	td, tu = dur_of(comp, &#x27;Trans&#x27;, &#x27;0.5&#x27;, 0.25)
+	td = min(td, convert(state_len, state_unit, tu, comp))
+	if mode == &#x27;cut&#x27; or td &lt;= 0 or prev == vis:
+		write(comp, vis, vis, 0.0, 0.0, &#x27;beats&#x27;, mi, 0)
+		s[&#x27;tend&#x27;] = None
+		return
+	t0 = now(comp, tu)
+	write(comp, prev, vis, t0, td, tu, mi, 1)
+	s[&#x27;tend&#x27;] = [tu, t0 + td]
+
+
+def begin(comp, s, kind, item, t0=None):
+	dval, unit = item_dur(comp, kind, item)
+	if t0 is None:
+		t0 = now(comp, unit)
+		if unit == &#x27;beats&#x27; and pv(comp, &#x27;Quantize&#x27;, True):
+			t0 = math.floor(t0 + 1e-6)
+	end = t0 + dval
+	if unit == &#x27;beats&#x27; and pv(comp, &#x27;Snap&#x27;, False):
+		end = math.floor(t0 / dval + 1e-6) * dval + dval
+		if end - t0 &lt; 0.5 * dval:
+			end += dval
+	s[&#x27;cur&#x27;] = {&#x27;kind&#x27;: kind, &#x27;item&#x27;: item, &#x27;unit&#x27;: unit, &#x27;t0&#x27;: t0, &#x27;end&#x27;: end}
+	if kind == &#x27;slot&#x27;:
+		h = s.setdefault(&#x27;hist&#x27;, [])
+		h.append(item)
+		del h[:-32]
+	show(comp, s, item if kind == &#x27;slot&#x27; else None, end - t0, unit)
+
+
+def advance(comp, s, skip_blank=False):
+	cur = s[&#x27;cur&#x27;]
+	if cur[&#x27;kind&#x27;] == &#x27;slot&#x27; and pv(comp, &#x27;Blank&#x27;, False) and not skip_blank:
+		kind, item = &#x27;blank&#x27;, None
+	else:
+		kind, item = &#x27;slot&#x27;, peek_next(comp, s)
+	dval, unit = item_dur(comp, kind, item)
+	if (pv(comp, &#x27;Quantize&#x27;, True) and unit == &#x27;beats&#x27; and cur[&#x27;unit&#x27;] == &#x27;seconds&#x27;
+			and not cur.get(&#x27;waited&#x27;) and not skip_blank):
+		cur[&#x27;unit&#x27;] = &#x27;beats&#x27;                       # segundos → beats: espera al siguiente beat entero
+		cur[&#x27;end&#x27;] = math.ceil(now(comp, &#x27;beats&#x27;) - 1e-6)
+		cur[&#x27;waited&#x27;] = True
+		return
+	t0 = None
+	if unit == cur[&#x27;unit&#x27;] and not skip_blank:
+		late = now(comp, unit) - cur[&#x27;end&#x27;]
+		if late &lt; min(0.25 * dval, 0.5):            # encadenado exacto: sin deriva
+			t0 = cur[&#x27;end&#x27;]
+	begin(comp, s, kind, item, t0)
+	if kind == &#x27;slot&#x27;:
+		s[&#x27;next&#x27;] = draw_item(comp, s)
+
+
+def restart(comp):
+	s = seq(comp)
+	s.clear()
+	item = draw_item(comp, s)
+	begin(comp, s, &#x27;slot&#x27;, item)
+	s[&#x27;next&#x27;] = draw_item(comp, s)
+	comp.store(&#x27;cg_seq&#x27;, s)
+
+
+def next_now(comp):
+	s = seq(comp)
+	if &#x27;cur&#x27; not in s:
+		restart(comp)
+		return
+	advance(comp, s, skip_blank=True)
+
+
+def prev_now(comp):
+	s = seq(comp)
+	h = s.get(&#x27;hist&#x27;, [])
+	if len(h) &lt; 2:
+		return
+	h.pop()
+	item = h.pop()
+	if not valid(comp, item):
+		return
+	begin(comp, s, &#x27;slot&#x27;, item)
+	seat(comp, s, item)
+
+
+def seat(comp, s, item):
+	&quot;&quot;&quot;Tras Prev, Sequential / Ping-Pong siguen desde el item al que se ha vuelto.&quot;&quot;&quot;
+	s[&#x27;next&#x27;] = None
+	if pv(comp, &#x27;Order&#x27;, &#x27;sequential&#x27;) not in (&#x27;sequential&#x27;, &#x27;pingpong&#x27;):
+		return
+	mix, L, T = groups(comp)
+	if mix == &#x27;alternate&#x27; and L and T:
+		key, grp = (&#x27;L&#x27;, L) if item[0] == LOGO else (&#x27;T&#x27;, T)
+		s[&#x27;alt&#x27;] = key
+	else:
+		key, grp = &#x27;all&#x27;, L + T
+	grp = [tuple(x) for x in grp]
+	if tuple(item) in grp:
+		g = s.setdefault(&#x27;pk&#x27;, {}).setdefault(key, {&#x27;last&#x27;: -1, &#x27;dir&#x27;: 1, &#x27;bag&#x27;: []})
+		g[&#x27;last&#x27;] = grp.index(tuple(item))
+
+
+def tick(comp):
+	s = seq(comp)
+	if &#x27;cur&#x27; not in s:
+		restart(comp)
+		return
+	if absTime.frame % 30 == 0 and comp.fetch(&#x27;cg_canvas&#x27;, None, search=False) != canvas(comp):
+		apply_texts(comp)
+	te = s.get(&#x27;tend&#x27;)
+	if te and now(comp, te[0]) &gt;= te[1]:            # fin de la transición: solo B, reloj del shader quieto
+		vis = s.get(&#x27;vis&#x27;) or [NONE, 0, 1.0, 1.0]
+		write(comp, vis, vis, 0.0, 0.0, &#x27;beats&#x27;, int(comp.op(&#x27;slot_t&#x27;).par.const3value.eval()), 0)
+		s[&#x27;tend&#x27;] = None
+	cur = s[&#x27;cur&#x27;]
+	if cur[&#x27;kind&#x27;] == &#x27;slot&#x27; and not valid(comp, cur[&#x27;item&#x27;]):
+		advance(comp, s, skip_blank=True)           # el item ha desaparecido (recarga, texto vacío)
+		return
+	if s.get(&#x27;vis&#x27;, [NONE])[0] == NONE and cur[&#x27;kind&#x27;] == &#x27;slot&#x27; and cur[&#x27;item&#x27;][0] == NONE:
+		mix, L, T = groups(comp)
+		if L or T:                                  # llegó contenido: empezar
+			restart(comp)
+			return
+	if pv(comp, &#x27;Hold&#x27;, False):
+		return
+	if now(comp, cur[&#x27;unit&#x27;]) &gt;= cur[&#x27;end&#x27;]:
+		advance(comp, s)
+
+
+def init(comp):
+	apply_texts(comp)
+	reload(comp)
+	restart(comp)
+
+# ---- build2: animación, cajas de segmentos, inicio de las capas ----
+
+def spin_rate(comp):
+	&quot;&quot;&quot;Vueltas por segundo del Spin (vueltas por compás de 4 beats).&quot;&quot;&quot;
+	return float(pv(comp, &#x27;Logospin&#x27;, 0.0)) * rate(comp) / 4.0
+
+
+def anim_on(comp, btype):
+	&quot;&quot;&quot;¿La capa visible (B) tiene animación? Si no, el reloj del shader se queda quieto.&quot;&quot;&quot;
+	if btype == LOGO:
+		return float(pv(comp, &#x27;Logospin&#x27;, 0.0)) != 0.0 or float(pv(comp, &#x27;Logopulse&#x27;, 0.0)) * float(pv(comp, &#x27;Animamount&#x27;, 1.0)) &gt; 0.0
+	if btype == TEXT:
+		return (float(pv(comp, &#x27;Textpulse&#x27;, 0.0)) * float(pv(comp, &#x27;Animamount&#x27;, 1.0)) &gt; 0.0
+				or bool(pv(comp, &#x27;Textblink&#x27;, False)) or bool(pv(comp, &#x27;Textreveal&#x27;, False)))
+	return False
+
+
+def write_rects(comp):
+	&quot;&quot;&quot;Caja de cada segmento (px, origen abajo-izquierda), 16 por campo, para Pulse y Reveal.&quot;&quot;&quot;
+	t = comp.op(&#x27;seg_rects&#x27;)
+	if t is None:
+		return
+	new = [[&#x27;x0&#x27;, &#x27;y0&#x27;, &#x27;x1&#x27;, &#x27;y1&#x27;]]
+	for k in (1, 2, 3):
+		size, rows = ROWS.get((comp.path, k), (0.0, []))
+		tt = comp.op(&#x27;text%d&#x27; % k)
+		R = [[&#x27;0&#x27;, &#x27;0&#x27;, &#x27;0&#x27;, &#x27;0&#x27;] for i in range(16)]
+		for r in rows:
+			x, y, s, i = r
+			if i &lt; 16:
+				w = float(tt.evalTextSize(s)[0])
+				R[i] = [&#x27;%.1f&#x27; % v for v in (x - 0.15 * size, y - 0.3 * size, x + w + 0.15 * size, y + 1.05 * size)]
+		new += R
+	old = [[c.val for c in t.row(r)] for r in range(t.numRows)]
+	if new != old:
+		t.clear()
+		for r in new:
+			t.appendRow(r)
+
+
+_apply_text_b1 = apply_text
+
+
+def apply_text(comp, k):
+	_apply_text_b1(comp, k)
+	write_rects(comp)
+
+
+_show_b1 = show
+
+
+def show(comp, s, item, state_len, state_unit):
+	&quot;&quot;&quot;Además: inicio en beats de las capas A / B (Reveal cuenta desde el inicio de su capa).&quot;&quot;&quot;
+	bt = now(comp, &#x27;beats&#x27;)
+	cur = s.get(&#x27;cur&#x27;) or {}
+	if cur.get(&#x27;unit&#x27;) == &#x27;beats&#x27; and abs(float(cur.get(&#x27;t0&#x27;, bt)) - bt) &lt; 1.0:
+		bt = float(cur[&#x27;t0&#x27;])                       # el inicio exacto del estado (Quantize, encadenado)
+	s[&#x27;a_t0&#x27;] = s.get(&#x27;b_t0&#x27;, bt)
+	s[&#x27;b_t0&#x27;] = bt
+	c = comp.op(&#x27;slot_s&#x27;)
+	if c is not None:
+		c.par.const0value, c.par.const1value = s[&#x27;a_t0&#x27;], s[&#x27;b_t0&#x27;]
+	_show_b1(comp, s, item, state_len, state_unit)
+
+# ---- build3: entrada In ----
+
+def in_ready(comp):
+	&quot;&quot;&quot;¿Hay algo cableado en in1 y la In no está en Off?&quot;&quot;&quot;
+	if pv(comp, &#x27;Inmode&#x27;, &#x27;off&#x27;) == &#x27;off&#x27;:
+		return False
+	try:
+		return len(comp.inputConnectors[0].connections) &gt; 0
+	except Exception:
+		return False
+
+
+_groups_b2 = groups
+
+
+def groups(comp):
+	&quot;&quot;&quot;In Order: la In es un item más (con los textos; con Logos Only, con los logos).&quot;&quot;&quot;
+	mix, L, T = _groups_b2(comp)
+	if pv(comp, &#x27;Inmode&#x27;, &#x27;off&#x27;) == &#x27;order&#x27; and in_ready(comp):
+		if mix == &#x27;logos&#x27;:
+			L = L + [(IN, 0)]
+		else:
+			T = T + [(IN, 0)]
+	return mix, L, T
+
+
+_valid_b2 = valid
+
+
+def valid(comp, item):
+	if item is not None and item[0] == IN:
+		return in_ready(comp)
+	return _valid_b2(comp, item)
+
+
+_layer_of_b2 = layer_of
+
+
+def layer_of(comp, item):
+	if item is not None and item[0] == IN:
+		return [IN, 0, 1.0, 1.0]
+	return _layer_of_b2(comp, item)
+
+
+_item_dur_b2 = item_dur
+
+
+def item_dur(comp, kind, item):
+	if kind == &#x27;slot&#x27; and item is not None and item[0] == IN:
+		return dur_of(comp, &#x27;In&#x27;, &#x27;8&#x27;, 4.0)
+	return _item_dur_b2(comp, kind, item)
+
+
+_begin_b2 = begin
+
+
+def begin(comp, s, kind, item, t0=None):
+	_begin_b2(comp, s, kind, item, t0)
+	if kind == &#x27;slot&#x27; and item is not None:
+		if item[0] == IN:
+			s[&#x27;since&#x27;] = 0
+		elif item[0] in (LOGO, TEXT):
+			s[&#x27;since&#x27;] = int(s.get(&#x27;since&#x27;, 0)) + 1
+
+
+def upcoming(comp, s):
+	&quot;&quot;&quot;Lo que entrará en el próximo cambio de slot (con la In de Every N / Trigger).&quot;&quot;&quot;
+	if in_ready(comp):
+		if s.get(&#x27;armed&#x27;):
+			return [IN, 0], True
+		if pv(comp, &#x27;Inmode&#x27;, &#x27;off&#x27;) == &#x27;every&#x27; and int(s.get(&#x27;since&#x27;, 0)) &gt;= int(pv(comp, &#x27;Inevery&#x27;, 4)):
+			return [IN, 0], True
+	return peek_next(comp, s), False
+
+
+def advance(comp, s, skip_blank=False):
+	&quot;&quot;&quot;Como el de build1, con la In: Every N / Trigger la meten sin gastar el siguiente sorteado.&quot;&quot;&quot;
+	cur = s[&#x27;cur&#x27;]
+	special = False
+	if cur[&#x27;kind&#x27;] == &#x27;slot&#x27; and pv(comp, &#x27;Blank&#x27;, False) and not skip_blank:
+		kind, item = &#x27;blank&#x27;, None
+	else:
+		kind = &#x27;slot&#x27;
+		item, special = upcoming(comp, s)
+	dval, unit = item_dur(comp, kind, item)
+	if (pv(comp, &#x27;Quantize&#x27;, True) and unit == &#x27;beats&#x27; and cur[&#x27;unit&#x27;] == &#x27;seconds&#x27;
+			and not cur.get(&#x27;waited&#x27;) and not skip_blank):
+		cur[&#x27;unit&#x27;] = &#x27;beats&#x27;
+		cur[&#x27;end&#x27;] = math.ceil(now(comp, &#x27;beats&#x27;) - 1e-6)
+		cur[&#x27;waited&#x27;] = True
+		return
+	t0 = None
+	if unit == cur[&#x27;unit&#x27;] and not skip_blank:
+		late = now(comp, unit) - cur[&#x27;end&#x27;]
+		if late &lt; min(0.25 * dval, 0.5):
+			t0 = cur[&#x27;end&#x27;]
+	begin(comp, s, kind, item, t0)
+	if kind == &#x27;slot&#x27;:
+		if special:
+			s[&#x27;armed&#x27;] = False
+		else:
+			s[&#x27;next&#x27;] = draw_item(comp, s)
+
+
+def arm_in(comp):
+	s = seq(comp)
+	if in_ready(comp):
+		s[&#x27;armed&#x27;] = True
+
+
+def _in_layer(comp, name):
+	try:
+		return int(comp.op(name)[&#x27;type&#x27;].eval()) == IN
+	except Exception:
+		return False
+
+
+_tick_b2 = tick
+
+
+def tick(comp):
+	&quot;&quot;&quot;Además: sw_in abierto con la In en pantalla (A o B) o en preroll; estado de la entrada.&quot;&quot;&quot;
+	_tick_b2(comp)
+	s = seq(comp)
+	cur = s.get(&#x27;cur&#x27;)
+	if not cur:
+		return
+	on = _in_layer(comp, &#x27;slot_b&#x27;) or (_in_layer(comp, &#x27;slot_a&#x27;) and comp.op(&#x27;slot_t&#x27;)[&#x27;moving&#x27;].eval() &gt;= 0.5)
+	pre = float(pv(comp, &#x27;Inpreroll&#x27;, &#x27;1&#x27;))
+	if not on and pre &gt; 0 and in_ready(comp):
+		up, special = upcoming(comp, s)
+		if up[0] == IN:
+			left = convert(cur[&#x27;end&#x27;] - now(comp, cur[&#x27;unit&#x27;]), cur[&#x27;unit&#x27;], &#x27;beats&#x27;, comp)
+			if cur[&#x27;kind&#x27;] == &#x27;slot&#x27; and pv(comp, &#x27;Blank&#x27;, False):
+				left += convert(*dur_of(comp, &#x27;Blank&#x27;, &#x27;1&#x27;, 0.5), &#x27;beats&#x27;, comp)
+			on = left &lt;= pre
+	c = comp.op(&#x27;slot_s&#x27;)
+	v = 1 if on else 0
+	if int(c.par.const2value.eval()) != v:
+		c.par.const2value = v
+		in_status(comp)
+	elif absTime.frame % 30 == 0:
+		in_status(comp)
+
+
+def in_status(comp):
+	&quot;&quot;&quot;Leer la resolución hace procesar la entrada: solo con la In abierta (en pantalla o en preroll).&quot;&quot;&quot;
+	if not len(comp.inputConnectors[0].connections):
+		msg = &#x27;No input&#x27;
+	elif comp.op(&#x27;slot_s&#x27;)[&#x27;in_on&#x27;].eval() &gt;= 0.5:
+		t = comp.op(&#x27;in1&#x27;)
+		msg = &#x27;On air · %d x %d&#x27; % (t.width, t.height)
+	else:
+		msg = &#x27;Connected · waiting&#x27; if pv(comp, &#x27;Inmode&#x27;, &#x27;off&#x27;) != &#x27;off&#x27; else &#x27;Connected · In Mode Off&#x27;
+	set_ro(comp, &#x27;Instatus&#x27;, msg)
+
+# ---- build4: monitor y estado ----
+
+def mon_list(comp):
+	&quot;&quot;&quot;Celdas del monitor: lo que está en rotación (Mix, In Order) y la In si su modo no es Off.&quot;&quot;&quot;
+	mix, L, T = groups(comp)
+	lst = [tuple(x) for x in L + T]
+	if pv(comp, &#x27;Inmode&#x27;, &#x27;off&#x27;) != &#x27;off&#x27; and (IN, 0) not in lst:
+		lst.append((IN, 0))
+	return lst
+
+
+def mon_refresh(comp, force=False):
+	&quot;&quot;&quot;Reescribe mon_items solo si cambió la lista o los datos de los logos.&quot;&quot;&quot;
+	lst = mon_list(comp)
+	rows = [[&#x27;type&#x27;, &#x27;index&#x27;, &#x27;aspect&#x27;, &#x27;scale&#x27;]]
+	for it in lst:
+		L = layer_of(comp, list(it)) if it[0] != IN else [IN, 0, 1.0, 1.0]
+		rows.append([str(L[0]), str(L[1]), &#x27;%.5f&#x27; % L[2], &#x27;%.4f&#x27; % L[3]])
+	t = comp.op(&#x27;mon_items&#x27;)
+	old = [[c.val for c in t.row(r)] for r in range(t.numRows)]
+	if rows != old or force:
+		t.clear()
+		for r in rows:
+			t.appendRow(r)
+		comp.store(&#x27;cg_mon&#x27;, lst)
+		seq(comp)[&#x27;mon_sig&#x27;] = None
+
+
+def mon_grid(comp):
+	&quot;&quot;&quot;Columnas y filas: Monitor Columns, o las que dan miniaturas más grandes.&quot;&quot;&quot;
+	n = max(1, comp.op(&#x27;mon_items&#x27;).numRows - 1)
+	W, H = canvas(comp)
+	mw = float(pv(comp, &#x27;Monitorw&#x27;, 640))
+	mh = round(mw * H / float(W))
+	a = W / float(H)
+	cols = int(pv(comp, &#x27;Moncols&#x27;, 0))
+	if cols &lt;= 0:
+		best = 0.0
+		for c in range(1, n + 1):
+			r = int(math.ceil(n / float(c)))
+			w = min(mw / c, (mh / r) * a)
+			if w &gt; best + 1e-6:
+				best, cols = w, c
+	cols = max(1, min(cols, n))
+	return cols, int(math.ceil(n / float(cols)))
+
+
+def mon_size(comp):
+	W, H = canvas(comp)
+	mw = int(pv(comp, &#x27;Monitorw&#x27;, 640))
+	return mw, max(16, int(round(mw * H / float(W))))
+
+
+def mon_index(comp, item):
+	if item is None:
+		return -1
+	lst = comp.fetch(&#x27;cg_mon&#x27;, [], search=False)
+	t = tuple(item)
+	return lst.index(t) if t in lst else -1
+
+
+def progress(comp):
+	&quot;&quot;&quot;0–1 del estado actual (para out3 y la barra del monitor).&quot;&quot;&quot;
+	s = seq(comp)
+	cur = s.get(&#x27;cur&#x27;)
+	if not cur:
+		return 0.0
+	d = float(cur[&#x27;end&#x27;]) - float(cur[&#x27;t0&#x27;])
+	if d &lt;= 0:
+		return 1.0
+	return max(0.0, min(1.0, (now(comp, cur[&#x27;unit&#x27;]) - float(cur[&#x27;t0&#x27;])) / d))
+
+
+_tick_b3 = tick
+
+
+def tick(comp):
+	&quot;&quot;&quot;Además: celdas del monitor y canales de out3, escritos solo cuando cambian.&quot;&quot;&quot;
+	_tick_b3(comp)
+	s = seq(comp)
+	cur = s.get(&#x27;cur&#x27;)
+	if not cur:
+		return
+	if absTime.frame % 30 == 7:                  # ~100 µs: dos veces por segundo basta (contenido que cambia)
+		mon_refresh(comp)
+	nxt, special = upcoming(comp, s)
+	item = tuple(cur[&#x27;item&#x27;]) if cur[&#x27;kind&#x27;] == &#x27;slot&#x27; and cur[&#x27;item&#x27;] else None
+	sig = (cur[&#x27;kind&#x27;], item, float(cur[&#x27;t0&#x27;]), tuple(nxt), len(comp.fetch(&#x27;cg_mon&#x27;, [], search=False)))
+	c = comp.op(&#x27;state_out&#x27;)
+	old = s.get(&#x27;mon_sig&#x27;)
+	if sig != old:
+		s[&#x27;mon_sig&#x27;] = sig
+		c.par.const0value = mon_index(comp, item)
+		c.par.const1value = mon_index(comp, nxt)
+		c.par.const3value = 0 if cur[&#x27;kind&#x27;] == &#x27;slot&#x27; else 1
+		c.par.const4value = item[0] if item else 0
+		c.par.const6value = len(comp.fetch(&#x27;cg_mon&#x27;, [], search=False))
+		if item and (old is None or old[:3] != sig[:3]):
+			c.par.const5value = 1                   # pulso de un frame: slot nuevo
+			s[&#x27;pulse_f&#x27;] = absTime.frame
+	elif c.par.const5value.eval() and absTime.frame != s.get(&#x27;pulse_f&#x27;):
+		c.par.const5value = 0
+</pre></details><details class="fold src" id="src-exec_frame"><summary><code>exec_frame</code> <small>python · 30 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python">def onStart():
+	op(&#x27;util&#x27;).module.init(parent())
+	return
+
+def onCreate():
+	op(&#x27;util&#x27;).module.init(parent())
+	return
+
+def onExit():
+	return
+
+def onFrameStart(frame):
+	op(&#x27;util&#x27;).module.tick(parent())
+	return
+
+def onFrameEnd(frame):
+	return
+
+def onPlayStateChange(state):
+	return
+
+def onDeviceChange():
+	return
+
+def onProjectPreSave():
+	return
+
+def onProjectPostSave():
+	return
+</pre></details><details class="fold src" id="src-monitor_px"><summary><code>monitor_px</code> <small>glsl · 98 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="glsl">// carouselGEN — Monitor: miniaturas de lo que está en rotación; barra verde = en pantalla (con progreso),
+// barra ámbar = siguiente; Blank: miniaturas atenuadas y una barra en medio con su duración.
+uniform vec4 uRes;       // lienzo del carrusel (px)
+uniform vec4 uLogo;      // como en el carrusel: tamaño, posición, Normalize
+uniform vec4 uLogo2;     // Max Width / Max Height
+uniform vec4 uMon;       // x = columnas, y = filas, z = nº de celdas
+uniform vec4 uM[1];      // x = celda actual (−1 = blank), y = siguiente, z = progreso, w = kind
+uniform vec4 uIn;        // x = In abierta
+out vec4 fragColor;
+
+const vec3 GREEN = vec3(0.20, 0.88, 0.35);    // en pantalla
+const vec3 AMBER = vec3(1.00, 0.62, 0.10);    // siguiente
+
+vec2 logoSize(float aspect, float scale) {
+	float a = max(aspect, 0.01);
+	vec2 wh;
+	if (uLogo.w &lt; 0.5) {
+		vec2 box = max(uLogo.x, 0.001) * uRes.xy;
+		wh = (a &gt; box.x / box.y) ? vec2(box.x, box.x / a) : vec2(box.y * a, box.y);
+	} else {
+		float q = sqrt(a);
+		wh = max(uLogo.x, 0.001) * min(uRes.x, uRes.y) * vec2(q, 1.0 / q);
+	}
+	wh *= max(scale, 0.01);
+	vec2 cap = max(uLogo2.xy, 0.01) * uRes.xy;
+	return wh * min(1.0, min(cap.x / wh.x, cap.y / wh.y));
+}
+
+vec4 thumb(vec4 it, vec2 q, float k) {       // q = uv del lienzo; k = px de lienzo por px de monitor
+	int t = int(it.x + 0.5);
+	vec2 px = q * uRes.xy;
+	if (t == 1) {
+		vec2 wh = logoSize(it.z, it.w);
+		float side = max(wh.x, wh.y);
+		vec2 uv = (px - uRes.xy * (0.5 + uLogo.yz)) / side + 0.5;
+		if (uv.x &lt; 0.0 || uv.y &lt; 0.0 || uv.x &gt; 1.0 || uv.y &gt; 1.0) return vec4(0.0);
+		float g = k / side;
+		return textureGrad(sTD2DArrayInputs[0], vec3(uv, it.y), vec2(g, 0.0), vec2(0.0, g));
+	}
+	vec2 g2 = vec2(k / uRes.x, 0.0);
+	if (t == 2) {
+		int f = int(it.y + 0.5);
+		if (f == 1) return textureGrad(sTD2DInputs[0], q, g2, g2.yx);
+		if (f == 2) return textureGrad(sTD2DInputs[1], q, g2, g2.yx);
+		return textureGrad(sTD2DInputs[2], q, g2, g2.yx);
+	}
+	if (t == 3) {
+		if (uIn.x &gt; 0.5) return texture(sTD2DInputs[3], q);
+		float st = step(0.5, fract((px.x + px.y) / (uRes.y * 0.08)));
+		return vec4(vec3(0.22 * st), 0.22 * st);   // rayas: In cerrada
+	}
+	return vec4(0.0);
+}
+
+void main() {
+	vec2 MR = uTDOutputInfo.res.zw;
+	vec2 px = vUV.st * MR;
+	float cols = max(uMon.x, 1.0), rows = max(uMon.y, 1.0);
+	vec2 cs = MR / vec2(cols, rows);
+	vec2 cell = min(floor(px / cs), vec2(cols - 1.0, rows - 1.0));
+	int i = int((rows - 1.0 - cell.y) * cols + cell.x);
+	vec3 col = vec3(0.043);
+	if (i &lt; int(uMon.z + 0.5)) {
+		vec2 lp = px - cell * cs;
+		float pad = max(3.0, 0.06 * min(cs.x, cs.y));
+		vec2 inner = cs - 2.0 * pad;
+		float a = uRes.x / uRes.y;
+		vec2 th = (inner.x / inner.y &gt; a) ? vec2(inner.y * a, inner.y) : vec2(inner.x, inner.x / a);
+		vec2 o = 0.5 * (cs - th);
+		vec2 q = (lp - o) / th;
+		col = vec3(0.075);
+		if (q.x &gt;= 0.0 &amp;&amp; q.y &gt;= 0.0 &amp;&amp; q.x &lt;= 1.0 &amp;&amp; q.y &lt;= 1.0) {
+			vec2 ck = floor(lp / 6.0);
+			vec3 bg = vec3(mod(ck.x + ck.y, 2.0) &lt; 1.0 ? 0.13 : 0.16);
+			vec4 c = thumb(texelFetch(sTD2DInputs[4], ivec2(i, 0), 0), q, uRes.x / th.x);
+			col = c.rgb + bg * (1.0 - c.a);
+		}
+		bool blank = uM[0].w &gt; 0.5;
+		if (blank) col *= 0.5;                    // Blank: la salida está vacía
+		// barra bajo la miniatura: verde = en pantalla (se llena con el progreso), ámbar = siguiente
+		float bh = min(4.0, max(2.0, pad - 2.0));
+		bool inbar = lp.y &gt;= o.y - bh - 1.5 &amp;&amp; lp.y &lt; o.y - 1.5 &amp;&amp; lp.x &gt;= o.x &amp;&amp; lp.x &lt;= o.x + th.x;
+		float f = (lp.x - o.x) / th.x;
+		if (inbar &amp;&amp; i == int(uM[0].x + 0.5) &amp;&amp; uM[0].x &gt; -0.5)
+			col = (f &lt;= uM[0].z) ? GREEN : vec3(0.2);
+		else if (inbar &amp;&amp; i == int(uM[0].y + 0.5) &amp;&amp; uM[0].y &gt; -0.5)
+			col = AMBER;
+	}
+	if (uM[0].w &gt; 0.5) {                          // Blank: barra en medio del monitor con su duración
+		float m = max(8.0, 0.05 * MR.x);
+		float dy = abs(px.y - 0.5 * MR.y);
+		if (dy &lt; 8.0 &amp;&amp; px.x &gt;= m - 6.0 &amp;&amp; px.x &lt;= MR.x - m + 6.0) col = vec3(0.02);
+		if (dy &lt; 3.0 &amp;&amp; px.x &gt;= m &amp;&amp; px.x &lt;= MR.x - m)
+			col = ((px.x - m) / (MR.x - 2.0 * m) &lt;= uM[0].z) ? vec3(0.9) : vec3(0.22);
+	}
+	fragColor = TDOutputSwizzle(vec4(col, 1.0));
+}
+</pre></details><details class="fold src" id="src-param_exec"><summary><code>param_exec</code> <small>python · 54 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python">import re
+
+def onValueChange(par, prev):
+	u = op(&#x27;util&#x27;).module
+	c = parent()
+	n = par.name
+	m = re.match(r&#x27;^T([123])&#x27;, n) or re.match(r&#x27;^Text([123])$&#x27;, n)
+	if m:
+		u.apply_text(c, int(m.group(1)))
+		u.status(c, None) if not c.par.Status.eval().startswith(&#x27;Loading&#x27;) else None
+	elif re.match(r&#x27;^Text[123]enable$&#x27;, n):
+		u.apply_text(c, int(n[4]))
+		u.invalidate(c)
+	elif n in (&#x27;Outres&#x27;, &#x27;Outsize1&#x27;, &#x27;Outsize2&#x27;):
+		u.apply_texts(c)
+	elif n in (&#x27;Folder&#x27;, &#x27;Logores&#x27;, &#x27;Maxlogos&#x27;, &#x27;Trim&#x27;):
+		u.reload(c)
+	elif n == &#x27;Normalize&#x27;:
+		u.refresh_layers(c)
+	elif n in (&#x27;Mix&#x27;, &#x27;Order&#x27;):
+		u.invalidate(c)
+	return
+
+def onPulse(par):
+	u = op(&#x27;util&#x27;).module
+	c = parent()
+	n = par.name
+	if n == &#x27;Reload&#x27;:
+		u.reload(c)
+	elif n == &#x27;Next&#x27;:
+		u.next_now(c)
+	elif n == &#x27;Prev&#x27;:
+		u.prev_now(c)
+	elif n == &#x27;Restart&#x27;:
+		u.restart(c)
+	elif n == &#x27;Resync&#x27;:
+		if c.par.Sync.eval() == &#x27;timeline&#x27;:
+			op(&#x27;libclock&#x27;).module.resync()
+		else:
+			op(&#x27;beat_speed&#x27;).par.resetpulse.pulse()
+	return
+
+def onValuesChanged(changes):
+	return
+
+def onExpressionChange(par, val, prev):
+	return
+
+def onExportChange(par, val, prev):
+	return
+
+def onEnableChange(par, val, prev):
+	return
+</pre></details><details class="fold src" id="src-carousel_px"><summary><code>carousel_px</code> <small>glsl · 166 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="glsl">// carouselGEN: capa A (sale) y capa B (entra) con animación, tint y transiciones; salida premultiplicada.
+uniform vec4 uRes;       // xy = lienzo (px)
+uniform vec4 uLogo;      // x = tamaño, yz = posición (× lienzo), w = Normalize (0 Fit, 1 Area, 2 Ink)
+uniform vec4 uLogo2;     // xy = Max Width / Max Height (× lienzo)
+uniform vec4 uAnimL;     // logos: x = pulso (× Intensity), y = cada (beats), z = caída (× intervalo), w = Spin on
+uniform vec4 uAnimT;     // textos: x = pulso, y = cada, z = caída
+uniform vec4 uAnimT2;    // textos: x = Blink on, y = cada, z = tiempo encendido, w = Reveal cada (0 = off)
+uniform vec4 uTintL;     // rgb + cantidad
+uniform vec4 uTintT;
+uniform vec4 uTrans;     // x = dirección (0 izquierda, 1 derecha, 2 arriba, 3 abajo)
+uniform vec4 uClock[1];  // x = beats, y = segundos, z = giro del Spin (vueltas 0..1)
+uniform vec4 uA[1];      // tipo (0 nada, 1 logo, 2 texto, 3 in), índice, proporción, escala
+uniform vec4 uB[1];
+uniform vec4 uT[1];      // t0, duración, unidad (0 beats, 1 s), modo
+uniform vec4 uS[1];      // x = inicio de A (beats), y = inicio de B
+out vec4 fragColor;
+
+const float TAU = 6.28318530718;
+
+float env(float every, float decay) {             // 1 en el golpe, cae a 0 en decay × intervalo
+	float ph = fract(uClock[0].x / max(every, 0.001));
+	float d = clamp(ph / max(decay, 0.001), 0.0, 1.0);
+	return (1.0 - d) * (1.0 - d);
+}
+
+vec4 tint(vec4 c, vec4 t) {
+	c.rgb = mix(c.rgb, t.rgb * c.a, t.w);
+	return c;
+}
+
+// &lt;&lt;inputs
+uniform vec4 uIn;        // x = Fit (0 Fit, 1 Fill, 2 Stretch, 3 Native)
+vec4 inAt(vec2 px) {
+	vec2 R = uRes.xy;
+	vec2 S = uTD2DInfos[3].res.zw;
+	int m = int(uIn.x + 0.5);
+	if (m == 2) return texture(sTD2DInputs[3], px / R);
+	float k = (m == 0) ? min(R.x / S.x, R.y / S.y) : (m == 1) ? max(R.x / S.x, R.y / S.y) : 1.0;
+	vec2 uv = (px - 0.5 * R) / (S * k) + 0.5;
+	if (uv.x &lt; 0.0 || uv.y &lt; 0.0 || uv.x &gt; 1.0 || uv.y &gt; 1.0) return vec4(0.0);
+	return texture(sTD2DInputs[3], uv);
+}
+// inputs&gt;&gt;
+
+vec2 logoSize(float aspect, float scale) {
+	float a = max(aspect, 0.01);
+	vec2 wh;
+	if (uLogo.w &lt; 0.5) {
+		vec2 box = max(uLogo.x, 0.001) * uRes.xy;
+		wh = (a &gt; box.x / box.y) ? vec2(box.x, box.x / a) : vec2(box.y * a, box.y);
+	} else {
+		float q = sqrt(a);
+		wh = max(uLogo.x, 0.001) * min(uRes.x, uRes.y) * vec2(q, 1.0 / q);
+	}
+	wh *= max(scale, 0.01);
+	vec2 cap = max(uLogo2.xy, 0.01) * uRes.xy;
+	return wh * min(1.0, min(cap.x / wh.x, cap.y / wh.y));
+}
+
+vec4 logoAt(vec4 L, vec2 px) {
+	vec2 wh = logoSize(L.z, L.w);
+	float side = max(wh.x, wh.y);                 // celda cuadrada con el logo encajado
+	float s = 1.0 + uAnimL.x * env(uAnimL.y, uAnimL.z);
+	vec2 d = (px - uRes.xy * (0.5 + uLogo.yz)) / s;
+	if (uAnimL.w &gt; 0.5) {
+		float a = uClock[0].z * TAU;                // positivo = sentido horario
+		d = vec2(cos(a) * d.x - sin(a) * d.y, sin(a) * d.x + cos(a) * d.y);
+	}
+	vec2 uv = d / side + 0.5;
+	if (uv.x &lt; 0.0 || uv.y &lt; 0.0 || uv.x &gt; 1.0 || uv.y &gt; 1.0) return vec4(0.0);
+	float g = 1.0 / (side * s);
+	return tint(textureGrad(sTD2DArrayInputs[0], vec3(uv, L.y), vec2(g, 0.0), vec2(0.0, g)), uTintL);
+}
+
+vec4 textTex(int k, vec2 q) {
+	vec2 uv = q / uRes.xy;
+	if (k == 1) return texture(sTD2DInputs[0], uv);
+	if (k == 2) return texture(sTD2DInputs[1], uv);
+	if (k == 3) return texture(sTD2DInputs[2], uv);
+	return vec4(0.0);
+}
+
+vec4 textAt(vec4 L, vec2 px, float t0) {
+	int k = int(L.y + 0.5);
+	if (uAnimT2.x &gt; 0.5 &amp;&amp; fract(uClock[0].x / max(uAnimT2.y, 0.001)) &gt;= uAnimT2.z) return vec4(0.0);   // Blink
+	float s = 1.0 + uAnimT.x * env(uAnimT.y, uAnimT.z);
+	bool rev = uAnimT2.w &gt; 0.0;
+	if (s == 1.0 &amp;&amp; !rev) return tint(textTex(k, px), uTintT);
+	int shown = rev ? int(floor(max(uClock[0].x - t0, 0.0) / uAnimT2.w + 0.001)) + 1 : 16;
+	for (int i = 0; i &lt; 16; i++) {                // cada segmento escala desde su centro; Reveal por orden
+		if (i &gt;= shown) break;
+		vec4 r = texelFetch(sTD2DInputs[4], ivec2((k - 1) * 16 + i, 0), 0);
+		if (r.z &lt;= r.x) break;
+		vec2 c = 0.5 * (r.xy + r.zw);
+		vec2 q = c + (px - c) / s;
+		if (q.x &gt;= r.x &amp;&amp; q.x &lt;= r.z &amp;&amp; q.y &gt;= r.y &amp;&amp; q.y &lt;= r.w) return tint(textTex(k, q), uTintT);
+	}
+	return vec4(0.0);
+}
+
+vec4 layerAt(vec4 L, vec2 px, float t0) {
+	int t = int(L.x + 0.5);
+	if (t == 1) return logoAt(L, px);
+	if (t == 2) return textAt(L, px, t0);
+	if (t == 3) return inAt(px);
+	return vec4(0.0);
+}
+
+float progress() {
+	if (uT[0].y &lt;= 0.0) return 1.0;
+	float t = (uT[0].z &lt; 0.5) ? uClock[0].x : uClock[0].y;
+	return clamp((t - uT[0].x) / uT[0].y, 0.0, 1.0);
+}
+
+vec2 dirv() {
+	int d = int(uTrans.x + 0.5);
+	if (d == 1) return vec2(1.0, 0.0);
+	if (d == 2) return vec2(0.0, 1.0);
+	if (d == 3) return vec2(0.0, -1.0);
+	return vec2(-1.0, 0.0);
+}
+
+float hash12(vec2 p) {
+	vec3 p3 = fract(vec3(p.xyx) * 0.1031);
+	p3 += dot(p3, p3.yzx + 33.33);
+	return fract((p3.x + p3.y) * p3.z);
+}
+
+// &lt;&lt;trans
+vec4 transition(vec2 px, float p, int mode) {
+	if (mode == 0 || p &gt;= 1.0) return layerAt(uB[0], px, uS[0].y);
+	vec2 R = uRes.xy;
+	float e = p * p * (3.0 - 2.0 * p);
+	if (mode == 2) {                              // Slide: B empuja a A en la dirección
+		vec2 dv = dirv() * R;
+		vec4 a = layerAt(uA[0], px - dv * e, uS[0].x);
+		vec4 b = layerAt(uB[0], px - dv * (e - 1.0), uS[0].y);
+		return b + a * (1.0 - b.a);
+	}
+	if (mode == 3) {                              // Zoom: A crece y se va, B llega desde pequeño
+		vec2 c = 0.5 * R;
+		vec4 a = layerAt(uA[0], c + (px - c) / (1.0 + 0.5 * e), uS[0].x);
+		vec4 b = layerAt(uB[0], c + (px - c) / (0.6 + 0.4 * e), uS[0].y);
+		return mix(a, b, e);
+	}
+	vec4 a = layerAt(uA[0], px, uS[0].x);
+	vec4 b = layerAt(uB[0], px, uS[0].y);
+	if (mode == 4) {                              // Wipe con borde suave, avanza en la dirección
+		float w = dot(px / R - 0.5, -dirv()) + 0.5;
+		float soft = 0.06;
+		float edge = mix(1.0 + soft, -soft, e);
+		return mix(a, b, smoothstep(edge - soft, edge + soft, w));
+	}
+	if (mode == 5) {                              // Dissolve en bloques
+		float blk = max(R.y / 60.0, 2.0);
+		return mix(a, b, step(hash12(floor(px / blk)), p));
+	}
+	return mix(a, b, p);                          // Fade
+}
+// trans&gt;&gt;
+
+void main() {
+	vec2 px = vUV.st * uRes.xy;
+	fragColor = TDOutputSwizzle(transition(px, progress(), int(uT[0].w + 0.5)));
+}
+</pre></details><details class="fold src" id="src-param_exec3"><summary><code>param_exec3</code> <small>python · 23 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python">def onValueChange(par, prev):
+	u = op(&#x27;util&#x27;).module
+	u.invalidate(parent())
+	u.in_status(parent())
+	return
+
+def onPulse(par):
+	if par.name == &#x27;Intrigger&#x27;:
+		op(&#x27;util&#x27;).module.arm_in(parent())
+	return
+
+def onValuesChanged(changes):
+	return
+
+def onExpressionChange(par, val, prev):
+	return
+
+def onExportChange(par, val, prev):
+	return
+
+def onEnableChange(par, val, prev):
+	return
+</pre></details></div>
+<div><p class="esn"><span data-l="ca" lang="ca">Aquesta part és en castellà.</span><span data-l="es" lang="es"></span><span data-l="en" lang="en">This part is in Spanish.</span></p>
+<details class="fold "><summary>Decisiones de diseño</summary><div class="in md"><ul><li><b>Una sola salida con dos capas (A sale, B entra) en un GLSL</b>: cualquier transición es mezclar A y B en el shader; los datos de cada capa (tipo, índice, proporción, escala) los escribe Python solo al cambiar de estado.</li><li><b>Logos precargados en un array (Texture 3D)</b>: el PNG se decodifica en el hilo principal, así que la carga reparte un archivo por frame (<code>Loading 3/12</code>) y después cambiar de logo no cuesta nada. Celda cuadrada con el logo encajado: el shader solo necesita la proporción para dibujarlo.</li><li><b>Normalizar sin opciones por logo</b> (el autor: los logos que entregan no tienen tamaños parecidos y al cargarse de una carpeta no hay opción por logo): Trim + Area / Ink + topes, y para afinar uno concreto, <code>@120</code> en el nombre.</li><li><b>Duraciones con menú de beats</b> (1/4–32) + segundos según Unit, como el resto de la librería (el autor: un slider para tempos &quot;no me cuadra&quot;).</li><li><b>Estados encadenados en su propio reloj</b> (beats o segundos): el siguiente empieza en el final exacto del anterior (sin deriva); si llega tarde (Hold, frame largo) empieza ahora. Quantize mantiene la rejilla al pasar de segundos a beats.</li><li><b>El siguiente se sortea al empezar el actual</b>: el Monitor y <code>out3</code> saben qué viene. Every N y Trigger meten la In sin gastar ese sorteo: tras la In, el carrusel sigue por donde iba.</li><li><b>Textos maquetados en Python, solo al cambiar un par</b> (Spec DAT, línea base medida con la altura de las mayúsculas de cada fuente); el pulso y el Reveal por segmento usan las cajas de cada segmento en una textura.</li><li><b>Nada se procesa sin motivo</b>: el reloj del shader se queda quieto sin transición ni animación; la entrada In y el Movie File In van detrás de Switches a un vacío; el Monitor solo cuando alguien lo mira.</li><li><b>Monitor con barras y código de color</b> (el autor: marcos y contornos discontinuos &quot;generan ruido&quot;): verde = en pantalla con progreso, ámbar = siguiente, Blank = miniaturas atenuadas y una barra en medio con su duración. Cada miniatura es el lienzo reducido con el mismo tamaño y normalización que la salida.</li><li><b>Fondo siempre transparente y premultiplicado</b>: los PNG se premultiplican al cargar; Tint = <code>mix(rgb, tint × a, Amount)</code>.</li><li><b>Export</b>: Folder vacío y fuentes que no vienen con Windows → Arial (en otra máquina avisaría &quot;font not found&quot;).</li></ul></div></details>
+<details class="fold "><summary>Lo que falló y cómo se arregló</summary><div class="in md"><div class="table-wrap"><table><thead><tr><th>Síntoma</th><th>Causa</th><th>Solución</th></tr></thead><tbody><tr><td><code>td.ParCollection has no attribute &#x27;tracking&#x27;</code></td><td>En 2025.33230 el tracking del Text TOP es <code>trackingx</code> / <code>trackingy</code></td><td><code>trackingx</code></td></tr><tr><td>Un <code>float u[8]</code> desde un Constant CHOP de 8 canales daba basura</td><td>Los arrays de uniforms se leen <b>por muestra</b> (un elemento por muestra; un vec4 toma los 4 primeros canales)</td><td>Un Constant de 4 canales por capa → <code>vec4 u[1]</code></td></tr><tr><td>Tras Prev la secuencia saltaba un logo (1 → 3)</td><td>El siguiente ya estaba sorteado</td><td><code>seat</code>: con Sequential / Ping-Pong el sorteo se recoloca en el item al que se vuelve</td></tr><tr><td><code>pg.sort</code> → <code>Cannot find parameter (T1colorr)</code></td><td><code>Page.sort</code> pide el nombre del tuplet (<code>T1color</code>)</td><td>Ordenar por nombres de tuplet</td></tr><tr><td>Slide iba al revés (Left movía el logo a la derecha)</td><td>Signo del desplazamiento al muestrear</td><td>Muestrear A en <code>px − dir × e</code> y B en <code>px − dir × (e − 1)</code>; medido en las 4 direcciones</td></tr><tr><td>Spin positivo giraba en sentido antihorario</td><td>Signo del ángulo al muestrear</td><td><code>a = +vueltas × 2π</code> (positivo = horario)</td></tr><tr><td>El shader dejó de compilar al conectar <code>sw_in</code> (<code>array index out of range &#x27;4&#x27;</code>)</td><td>Reconectar la entrada 4 del GLSL Multi desplazó las siguientes (#290)</td><td>Recablear todas las entradas en orden si no coinciden</td></tr><tr><td>La fuente de <code>in1</code> se procesaba con la In cerrada</td><td>In Status leía <code>in1.width</code> cada 30 frames (leer la resolución procesa el TOP)</td><td>Leer la resolución solo con la In abierta</td></tr><tr><td>El export avisaba <code>File not found</code> en <code>mv_load</code></td><td>Sin archivo, la cadena del array lo pedía igual (#176)</td><td><code>sw_load</code>: sin archivo, Switch a <code>in_empty</code></td></tr><tr><td>Dos nodos solapados (<code>in1</code> / <code>spec3</code>, <code>in_empty</code> / <code>text_measure</code>)</td><td>Posiciones de build1 y build3</td><td>Recolocados en los builds</td></tr></tbody></table></div></div></details>
+<details class="fold "><summary>Cuánto cuesta</summary><div class="in md"><p>Medido a 1280 × 720, 60 fps, TouchDesigner 2025.33230:</p>
+<div class="table-wrap"><table><thead><tr><th>Pieza</th><th>Coste</th></tr></thead><tbody><tr><td>Imagen quieta (sin transición ni animación)</td><td>GLSL 0 cooks</td></tr><tr><td>Transición</td><td>GLSL ~0,16 ms de CPU, ~0,15 ms de GPU, solo durante la transición (47 cooks en 212 frames con slots de 1 beat)</td></tr><tr><td>Animación en pantalla (Logo Pulse)</td><td>GLSL cada frame, ~0,19 ms CPU / 0,04 ms GPU</td></tr><tr><td>Secuenciador (<code>util.tick</code>)</td><td>~48 µs por frame (+ ~100 µs cada 30 frames al comprobar las celdas del monitor)</td></tr><tr><td>Monitor</td><td>~0,18 ms de CPU, solo cuando alguien lo mira</td></tr><tr><td>Carga de logos</td><td>un PNG por frame (decodificación en el hilo principal); después 0</td></tr><tr><td>Entrada In</td><td>0 cooks cerrada; 1 por frame en pantalla o en preroll</td></tr><tr><td>Memoria de logos</td><td>Logo Resolution² × 4 B por logo (512: 1 MB; 1024: 4 MB)</td></tr></tbody></table></div></div></details>
+</div>
+</div></section>
+<div class="pn"><a class="r-src" href="typeGEN.html">← typeGEN</a><a class="r-src" href="stackGEN.html">stackGEN →</a></div></div></div></div>
+<script type="application/json" id="mod-data">{"name":"carouselGEN","ver":"1.0.0","pages":[{"page":"Content","pars":[{"n":"Folder","l":"Logo Folder","s":"Folder","t":"Folder","d":""},{"n":"Reload","l":"Reload Logos","s":"Pulse","t":"Reload"},{"n":"Maxlogos","l":"Max Logos","s":"Int","t":"Maxlogos","d":32,"r":[1.0,64.0]},{"n":"Logores","l":"Logo Resolution","s":"Menu","t":"Logores","d":"512","m":["256","512","1024"],"mn":["256","512","1024"]},{"n":"Status","l":"Status","s":"Str","t":"Status","ro":1,"d":""},{"n":"Text1enable","l":"Text 1","s":"Toggle","t":"Text1enable","sec":1,"d":true},{"n":"Text1","l":"Text 1 (| = split)","s":"Str","t":"Text1","d":"PLAYING NOW | DJ NAME | RRR "},{"n":"Text2enable","l":"Text 2","s":"Toggle","t":"Text2enable","sec":1,"d":true},{"n":"Text2","l":"Text 2 (| = split)","s":"Str","t":"Text2","d":"l1vmet3s.av"},{"n":"Text3enable","l":"Text 3","s":"Toggle","t":"Text3enable","sec":1,"d":true},{"n":"Text3","l":"Text 3 (| = split)","s":"Str","t":"Text3","d":""},{"n":"Mix","l":"Mix","s":"Menu","t":"Mix","sec":1,"d":"all","m":["All (logos, then texts)","Alternate (logo, text…)","Logos Only","Texts Only"],"mn":["all","alternate","logos","texts"]}]},{"page":"Logos","pars":[{"n":"Logosize","l":"Logo Size (× canvas)","s":"Float","t":"Logosize","d":0.528,"r":[0.05,1.0]},{"n":"Logox","l":"Logo Position X","s":"Float","t":"Logox","d":0.0,"r":[-0.5,0.5]},{"n":"Logoy","l":"Logo Position Y","s":"Float","t":"Logoy","d":0.0,"r":[-0.5,0.5]},{"n":"Trim","l":"Trim Transparent Margins","s":"Toggle","t":"Trim","sec":1,"d":true},{"n":"Normalize","l":"Normalize","s":"Menu","t":"Normalize","d":"ink","m":["Fit (box)","Area (same surface)","Ink (same surface and fill)"],"mn":["fit","area","ink"]},{"n":"Maxw","l":"Max Width (× canvas)","s":"Float","t":"Maxw","d":1.0,"r":[0.1,1.0]},{"n":"Maxh","l":"Max Height (× canvas)","s":"Float","t":"Maxh","d":1.0,"r":[0.1,1.0]},{"n":"Scaletip","l":"Per Logo","s":"Str","t":"Scaletip","ro":1,"d":"name@120.png = 120 %"}]},{"page":"Text","pars":[{"n":"T1font","l":"T1 Font","s":"StrMenu","t":"T1font","sec":1,"d":"Arial"},{"n":"T1typeface","l":"T1 Style","s":"StrMenu","t":"T1typeface","d":"Bold","m":["Regular","Medium","Regular Oblique","Medium Oblique","Demi Bold","Demi Bold Oblique","Bold","Bold Oblique","Extra Bold","Extra Bold Oblique","Heavy","Heavy Oblique"],"mn":["Regular","Medium","Regular Oblique","Medium Oblique","Demi Bold","Demi Bold Oblique","Bold","Bold Oblique","Extra Bold","Extra Bold Oblique","Heavy","Heavy Oblique"]},{"n":"T1fontfile","l":"T1 Font File (optional)","s":"File","t":"T1fontfile","d":""},{"n":"T1size","l":"T1 Size (× height)","s":"Float","t":"T1size","d":0.031,"r":[0.01,0.5]},{"n":"T1colorr","l":"T1 Color","s":"RGBA","t":"T1color","d":1.0,"r":[0.0,1.0]},{"n":"T1colorg","l":"T1 Color","s":"RGBA","t":"T1color","d":1.0,"r":[0.0,1.0]},{"n":"T1colorb","l":"T1 Color","s":"RGBA","t":"T1color","d":1.0,"r":[0.0,1.0]},{"n":"T1layout","l":"T1 Layout","s":"Menu","t":"T1layout","d":"spreadv","m":["Center (stacked)","Flag Left","Flag Right","Corners","Spread (full width)","Top / Bottom","Spread Vertical","Staircase"],"mn":["center","flagleft","flagright","corners","spread","topbottom","spreadv","staircase"]},{"n":"T1align","l":"T1 Align","s":"Menu","t":"T1align","d":"center","m":["Left","Center","Right"],"mn":["left","center","right"]},{"n":"T1linespacing","l":"T1 Line Spacing (× size)","s":"Float","t":"T1linespacing","d":0.93,"r":[0.5,3.0]},{"n":"T1tracking","l":"T1 Tracking","s":"Float","t":"T1tracking","d":-0.029,"r":[-0.2,1.0]},{"n":"T1margin","l":"T1 Margin","s":"Float","t":"T1margin","d":0.046,"r":[0.0,0.3]},{"n":"T1posx","l":"T1 Position X","s":"Float","t":"T1posx","d":0.0,"r":[-0.5,0.5]},{"n":"T1posy","l":"T1 Position Y","s":"Float","t":"T1posy","d":0.0,"r":[-0.5,0.5]},{"n":"T2font","l":"T2 Font","s":"StrMenu","t":"T2font","sec":1,"d":"Arial"},{"n":"T2typeface","l":"T2 Style","s":"StrMenu","t":"T2typeface","d":"Bold","m":["Regular","Italic","Bold","Bold Italic","Narrow","Black","Narrow Italic","Narrow Bold","Narrow Bold Italic"],"mn":["Regular","Italic","Bold","Bold Italic","Narrow","Black","Narrow Italic","Narrow Bold","Narrow Bold Italic"]},{"n":"T2fontfile","l":"T2 Font File (optional)","s":"File","t":"T2fontfile","d":""},{"n":"T2size","l":"T2 Size (× height)","s":"Float","t":"T2size","d":0.1,"r":[0.01,0.5]},{"n":"T2colorr","l":"T2 Color","s":"RGBA","t":"T2color","d":1.0,"r":[0.0,1.0]},{"n":"T2colorg","l":"T2 Color","s":"RGBA","t":"T2color","d":1.0,"r":[0.0,1.0]},{"n":"T2colorb","l":"T2 Color","s":"RGBA","t":"T2color","d":1.0,"r":[0.0,1.0]},{"n":"T2layout","l":"T2 Layout","s":"Menu","t":"T2layout","d":"center","m":["Center (stacked)","Flag Left","Flag Right","Corners","Spread (full width)","Top / Bottom","Spread Vertical","Staircase"],"mn":["center","flagleft","flagright","corners","spread","topbottom","spreadv","staircase"]},{"n":"T2align","l":"T2 Align","s":"Menu","t":"T2align","d":"center","m":["Left","Center","Right"],"mn":["left","center","right"]},{"n":"T2linespacing","l":"T2 Line Spacing (× size)","s":"Float","t":"T2linespacing","d":1.2,"r":[0.5,3.0]},{"n":"T2tracking","l":"T2 Tracking","s":"Float","t":"T2tracking","d":0.0,"r":[-0.2,1.0]},{"n":"T2margin","l":"T2 Margin","s":"Float","t":"T2margin","d":0.06,"r":[0.0,0.3]},{"n":"T2posx","l":"T2 Position X","s":"Float","t":"T2posx","d":0.0,"r":[-0.5,0.5]},{"n":"T2posy","l":"T2 Position Y","s":"Float","t":"T2posy","d":0.0,"r":[-0.5,0.5]},{"n":"T3font","l":"T3 Font","s":"StrMenu","t":"T3font","sec":1,"d":"Arial"},{"n":"T3typeface","l":"T3 Style","s":"StrMenu","t":"T3typeface","d":"Bold","m":["Regular","Italic","Bold","Bold Italic","Narrow","Black","Narrow Italic","Narrow Bold","Narrow Bold Italic"],"mn":["Regular","Italic","Bold","Bold Italic","Narrow","Black","Narrow Italic","Narrow Bold","Narrow Bold Italic"]},{"n":"T3fontfile","l":"T3 Font File (optional)","s":"File","t":"T3fontfile","d":""},{"n":"T3size","l":"T3 Size (× height)","s":"Float","t":"T3size","d":0.1,"r":[0.01,0.5]},{"n":"T3colorr","l":"T3 Color","s":"RGBA","t":"T3color","d":1.0,"r":[0.0,1.0]},{"n":"T3colorg","l":"T3 Color","s":"RGBA","t":"T3color","d":1.0,"r":[0.0,1.0]},{"n":"T3colorb","l":"T3 Color","s":"RGBA","t":"T3color","d":1.0,"r":[0.0,1.0]},{"n":"T3layout","l":"T3 Layout","s":"Menu","t":"T3layout","d":"corners","m":["Center (stacked)","Flag Left","Flag Right","Corners","Spread (full width)","Top / Bottom","Spread Vertical","Staircase"],"mn":["center","flagleft","flagright","corners","spread","topbottom","spreadv","staircase"]},{"n":"T3align","l":"T3 Align","s":"Menu","t":"T3align","d":"center","m":["Left","Center","Right"],"mn":["left","center","right"]},{"n":"T3linespacing","l":"T3 Line Spacing (× size)","s":"Float","t":"T3linespacing","d":1.2,"r":[0.5,3.0]},{"n":"T3tracking","l":"T3 Tracking","s":"Float","t":"T3tracking","d":0.0,"r":[-0.2,1.0]},{"n":"T3margin","l":"T3 Margin","s":"Float","t":"T3margin","d":0.06,"r":[0.0,0.3]},{"n":"T3posx","l":"T3 Position X","s":"Float","t":"T3posx","d":0.0,"r":[-0.5,0.5]},{"n":"T3posy","l":"T3 Position Y","s":"Float","t":"T3posy","d":0.0,"r":[-0.5,0.5]}]},{"page":"Time","pars":[{"n":"Sync","l":"Tempo Sync","s":"Menu","t":"Sync","d":"timeline","m":["Timeline Tempo","Manual BPM","Free (1 beat = 1 s)"],"mn":["timeline","manual","free"]},{"n":"Bpm","l":"Manual BPM","s":"Float","t":"Bpm","d":120.0,"r":[40.0,200.0]},{"n":"Resync","l":"Resync (Timeline: all modules)","s":"Pulse","t":"Resync"},{"n":"Logounit","l":"Logo Unit","s":"Menu","t":"Logounit","sec":1,"d":"beats","m":["Beats","Seconds"],"mn":["beats","seconds"]},{"n":"Logobeats","l":"Logo Duration (beats)","s":"Menu","t":"Logobeats","d":"4","m":["1/4","1/2","1","2","4","8","16","32"],"mn":["0.25","0.5","1","2","4","8","16","32"]},{"n":"Logosecs","l":"Logo Duration (s)","s":"Float","t":"Logosecs","d":2.0,"r":[0.05,30.0]},{"n":"Textunit","l":"Text Unit","s":"Menu","t":"Textunit","d":"beats","m":["Beats","Seconds"],"mn":["beats","seconds"]},{"n":"Textbeats","l":"Text Duration (beats)","s":"Menu","t":"Textbeats","d":"2","m":["1/4","1/2","1","2","4","8","16","32"],"mn":["0.25","0.5","1","2","4","8","16","32"]},{"n":"Textsecs","l":"Text Duration (s)","s":"Float","t":"Textsecs","d":2.0,"r":[0.05,30.0]},{"n":"Blank","l":"Blank Between Slots","s":"Toggle","t":"Blank","sec":1,"d":true},{"n":"Blankunit","l":"Blank Unit","s":"Menu","t":"Blankunit","d":"beats","m":["Beats","Seconds"],"mn":["beats","seconds"]},{"n":"Blankbeats","l":"Blank Duration (beats)","s":"Menu","t":"Blankbeats","d":"2","m":["1/4","1/2","1","2","4","8","16","32"],"mn":["0.25","0.5","1","2","4","8","16","32"]},{"n":"Blanksecs","l":"Blank Duration (s)","s":"Float","t":"Blanksecs","d":0.5,"r":[0.05,30.0]},{"n":"Order","l":"Order","s":"Menu","t":"Order","sec":1,"d":"random","m":["Sequential","Ping-Pong","Random","Shuffle (no repeat)"],"mn":["sequential","pingpong","random","shuffle"]},{"n":"Quantize","l":"Quantize to Beat","s":"Toggle","t":"Quantize","d":true},{"n":"Snap","l":"Snap to Grid (beats)","s":"Toggle","t":"Snap","d":true},{"n":"Trans","l":"Transition","s":"Menu","t":"Trans","sec":1,"d":"cut","m":["Cut","Fade","Slide","Zoom","Wipe","Dissolve"],"mn":["cut","fade","slide","zoom","wipe","dissolve"]},{"n":"Transdir","l":"Transition Direction","s":"Menu","t":"Transdir","d":"up","m":["Left ←","Right →","Up ↑","Down ↓"],"mn":["left","right","up","down"]},{"n":"Transunit","l":"Transition Unit","s":"Menu","t":"Transunit","d":"beats","m":["Beats","Seconds"],"mn":["beats","seconds"]},{"n":"Transbeats","l":"Transition Duration (beats)","s":"Menu","t":"Transbeats","d":"2","m":["1/8","1/4","1/2","1","2","4"],"mn":["0.125","0.25","0.5","1","2","4"]},{"n":"Transsecs","l":"Transition Duration (s)","s":"Float","t":"Transsecs","d":0.25,"r":[0.05,30.0]},{"n":"Next","l":"Next","s":"Pulse","t":"Next","sec":1},{"n":"Prev","l":"Prev","s":"Pulse","t":"Prev"},{"n":"Hold","l":"Hold","s":"Toggle","t":"Hold","d":false},{"n":"Restart","l":"Restart","s":"Pulse","t":"Restart"}]},{"page":"Animation","pars":[{"n":"Animamount","l":"Intensity (pulses)","s":"Float","t":"Animamount","d":2.0,"r":[0.0,2.0]},{"n":"Logospin","l":"Logo Spin (turns / bar)","s":"Float","t":"Logospin","sec":1,"d":0.0,"r":[-2.0,2.0]},{"n":"Logopulse","l":"Logo Beat Pulse","s":"Float","t":"Logopulse","d":0.0,"r":[0.0,1.0]},{"n":"Logopulseevery","l":"Logo Pulse Every (beats)","s":"Menu","t":"Logopulseevery","d":"1","m":["1/4","1/2","1","2","4","8","16","32"],"mn":["0.25","0.5","1","2","4","8","16","32"]},{"n":"Logopulsedecay","l":"Logo Pulse Decay","s":"Float","t":"Logopulsedecay","d":0.772,"r":[0.05,1.0]},{"n":"Textpulse","l":"Text Pulse","s":"Float","t":"Textpulse","sec":1,"d":0.0,"r":[0.0,1.0]},{"n":"Textpulseevery","l":"Text Pulse Every (beats)","s":"Menu","t":"Textpulseevery","d":"1","m":["1/4","1/2","1","2","4","8","16","32"],"mn":["0.25","0.5","1","2","4","8","16","32"]},{"n":"Textpulsedecay","l":"Text Pulse Decay","s":"Float","t":"Textpulsedecay","d":0.5,"r":[0.05,1.0]},{"n":"Textblink","l":"Text Blink","s":"Toggle","t":"Textblink","sec":1,"d":false},{"n":"Textblinkevery","l":"Text Blink Every (beats)","s":"Menu","t":"Textblinkevery","d":"0.25","m":["1/4","1/2","1","2","4","8","16","32"],"mn":["0.25","0.5","1","2","4","8","16","32"]},{"n":"Textblinkduty","l":"Text Blink On","s":"Float","t":"Textblinkduty","d":0.423,"r":[0.05,0.95]},{"n":"Textreveal","l":"Text Reveal (one segment each)","s":"Toggle","t":"Textreveal","sec":1,"d":false},{"n":"Textrevealevery","l":"Text Reveal Every (beats)","s":"Menu","t":"Textrevealevery","d":"1","m":["1/4","1/2","1","2","4","8","16","32"],"mn":["0.25","0.5","1","2","4","8","16","32"]}]},{"page":"Color","pars":[{"n":"Logotintr","l":"Logo Tint","s":"RGBA","t":"Logotint","d":1.0,"r":[0.0,1.0]},{"n":"Logotintg","l":"Logo Tint","s":"RGBA","t":"Logotint","d":0.0,"r":[0.0,1.0]},{"n":"Logotintb","l":"Logo Tint","s":"RGBA","t":"Logotint","d":0.0,"r":[0.0,1.0]},{"n":"Logotintamt","l":"Logo Tint Amount","s":"Float","t":"Logotintamt","d":0.0,"r":[0.0,1.0]},{"n":"Texttintr","l":"Text Tint","s":"RGBA","t":"Texttint","sec":1,"d":0.006,"r":[0.0,1.0]},{"n":"Texttintg","l":"Text Tint","s":"RGBA","t":"Texttint","sec":1,"d":1.0,"r":[0.0,1.0]},{"n":"Texttintb","l":"Text Tint","s":"RGBA","t":"Texttint","sec":1,"d":1.0,"r":[0.0,1.0]},{"n":"Texttintamt","l":"Text Tint Amount","s":"Float","t":"Texttintamt","d":0.0,"r":[0.0,1.0]}]},{"page":"Input","pars":[{"n":"Inmode","l":"In Mode","s":"Menu","t":"Inmode","d":"off","m":["Off","Every N Slots","In Order (one more item)","Manual (Trigger In only)"],"mn":["off","every","order","manual"]},{"n":"Inevery","l":"Every N Slots","s":"Int","t":"Inevery","d":4,"r":[1.0,32.0]},{"n":"Intrigger","l":"Trigger In (next change)","s":"Pulse","t":"Intrigger"},{"n":"Inunit","l":"In Unit","s":"Menu","t":"Inunit","sec":1,"d":"beats","m":["Beats","Seconds"],"mn":["beats","seconds"]},{"n":"Inbeats","l":"In Duration (beats)","s":"Menu","t":"Inbeats","d":"8","m":["1/4","1/2","1","2","4","8","16","32"],"mn":["0.25","0.5","1","2","4","8","16","32"]},{"n":"Insecs","l":"In Duration (s)","s":"Float","t":"Insecs","d":4.0,"r":[0.05,60.0]},{"n":"Infit","l":"In Fit","s":"Menu","t":"Infit","sec":1,"d":"fill","m":["Fit (whole image)","Fill (crop)","Stretch","Native (pixels)"],"mn":["fit","fill","stretch","native"]},{"n":"Inpreroll","l":"Preroll (beats)","s":"Menu","t":"Inpreroll","d":"1","m":["Off","1/2","1","2","4"],"mn":["0","0.5","1","2","4"]},{"n":"Instatus","l":"In Status","s":"Str","t":"Instatus","ro":1,"d":""}]},{"page":"Output","pars":[{"n":"Outres","l":"Output Resolution","s":"Menu","t":"Outres","d":"project","m":["Project","Custom"],"mn":["project","custom"]},{"n":"Outsize1","l":"Custom Size","s":"Int","t":"Outsize","d":1280,"r":[16.0,1920.0]},{"n":"Outsize2","l":"Custom Size","s":"Int","t":"Outsize","d":720,"r":[16.0,1920.0]},{"n":"Tile","l":"Node Tile","s":"Menu","t":"Tile","sec":1,"d":"monitor","m":["Monitor","Output"],"mn":["monitor","output"]},{"n":"Monitorw","l":"Monitor Width (px)","s":"Int","t":"Monitorw","d":430,"r":[160.0,1280.0]},{"n":"Moncols","l":"Monitor Columns (0 = auto)","s":"Int","t":"Moncols","d":3,"r":[0.0,12.0]}]},{"page":"About","pars":[{"n":"Version","l":"Version","s":"Str","t":"Version","ro":1,"d":"1.0.0"},{"n":"Module","l":"Module","s":"Str","t":"Module","ro":1,"d":"carouselGEN · Módulo 47 · GEN"},{"n":"Docs","l":"Docs","s":"Str","t":"Docs","ro":1,"d":"docs/modulos/carouselGEN_documentacion.md"},{"n":"Author","l":"Author","s":"Str","t":"Author","ro":1,"sec":1,"d":"l1vmet3s.av"},{"n":"License","l":"License","s":"Str","t":"License","ro":1,"d":"CC BY 4.0 · Creative Commons Attribution 4.0 International"},{"n":"Attribution","l":"Attribution","s":"Str","t":"Attribution","ro":1,"d":"carouselGEN 1.0.0 by l1vmet3s.av, CC BY 4.0"},{"n":"Licenseurl","l":"License URL","s":"Str","t":"Licenseurl","ro":1,"d":"https://creativecommons.org/licenses/by/4.0/"}]}],"net":[{"n":"in1","ty":"inTOP","f":"TOP","x":0,"y":-500,"w":130,"h":90},{"n":"out1","ty":"outTOP","f":"TOP","x":875,"y":0,"w":130,"h":90,"i":["null_out"]},{"n":"out2","ty":"outTOP","f":"TOP","x":875,"y":-1500,"w":130,"h":90,"i":["null_monitor"]},{"n":"out3","ty":"outCHOP","f":"CHOP","x":700,"y":-1650,"w":130,"h":90,"i":["null_state"],"e":[["autoexportroot","parent()"]]},{"n":"util","ty":"textDAT","f":"DAT","x":0,"y":500,"w":130,"h":90},{"n":"spec1","ty":"tableDAT","f":"DAT","x":0,"y":-25,"w":130,"h":90},{"n":"spec2","ty":"tableDAT","f":"DAT","x":0,"y":-150,"w":130,"h":90},{"n":"spec3","ty":"tableDAT","f":"DAT","x":0,"y":-275,"w":130,"h":90},{"n":"sw_in","ty":"switchTOP","f":"TOP","x":350,"y":-250,"w":130,"h":90,"i":["in_empty","in1"],"e":[["index","int(op('slot_s')['in_on'].eval())"]]},{"n":"text1","ty":"textTOP","f":"TOP","x":175,"y":-25,"w":130,"h":90,"e":[["resolutionw","op('util').module.canvas(parent())[0]"],["resolutionh","op('util').module.canvas(parent())[1]"]],"rf":["spec1"]},{"n":"text2","ty":"textTOP","f":"TOP","x":175,"y":-150,"w":130,"h":90,"e":[["resolutionw","op('util').module.canvas(parent())[0]"],["resolutionh","op('util').module.canvas(parent())[1]"]],"rf":["spec2"]},{"n":"text3","ty":"textTOP","f":"TOP","x":175,"y":-275,"w":130,"h":90,"e":[["resolutionw","op('util').module.canvas(parent())[0]"],["resolutionh","op('util').module.canvas(parent())[1]"]],"rf":["spec3"]},{"n":"slot_a","ty":"constantCHOP","f":"CHOP","x":1050,"y":-250,"w":130,"h":90,"e":[["rate","me.time.rate"],["autoexportroot","parent()"]]},{"n":"slot_b","ty":"constantCHOP","f":"CHOP","x":1050,"y":-375,"w":130,"h":90,"e":[["rate","me.time.rate"],["autoexportroot","parent()"]]},{"n":"slot_s","ty":"constantCHOP","f":"CHOP","x":1050,"y":-625,"w":130,"h":90,"e":[["rate","me.time.rate"],["autoexportroot","parent()"]]},{"n":"slot_t","ty":"constantCHOP","f":"CHOP","x":1050,"y":-500,"w":130,"h":90,"e":[["rate","me.time.rate"],["autoexportroot","parent()"]]},{"n":"mon_tex","ty":"choptoTOP","f":"TOP","x":350,"y":-1500,"w":130,"h":90,"rf":["mon_chop"]},{"n":"mv_load","ty":"moviefileinTOP","f":"TOP","x":0,"y":250,"w":130,"h":90,"e":[["index","me.time.frame"],["timecodeop","tdu.Timecode()"]]},{"n":"seg_tex","ty":"choptoTOP","f":"TOP","x":350,"y":-625,"w":130,"h":90,"rf":["seg_chop"]},{"n":"sw_load","ty":"switchTOP","f":"TOP","x":175,"y":250,"w":130,"h":90,"i":["in_empty","mv_load"],"e":[["index","1 if op('mv_load').par.file.eval() else 0"]]},{"n":"beat_lib","ty":"constantCHOP","f":"CHOP","x":175,"y":-875,"w":130,"h":90,"e":[["const0value","op('libclock').module.held(parent(), True)"],["rate","me.time.rate"],["autoexportroot","parent()"]]},{"n":"beat_src","ty":"switchCHOP","f":"CHOP","x":350,"y":-750,"w":130,"h":90,"i":["beat_speed","beat_lib"],"e":[["index","1 if parent().par.Sync.eval() == 'timeline' else 0"],["autoexportroot","parent()"]]},{"n":"clock_sw","ty":"switchCHOP","f":"CHOP","x":1050,"y":-750,"w":130,"h":90,"i":["clock_frozen","null_clock"],"e":[["index","1 if op('slot_t')['moving'].eval() >= 0.5 or op('util').module.anim_on(parent(), int(op('slot_b')['type'].eval())) else 0"],["autoexportroot","parent()"]]},{"n":"fit_cell","ty":"fitTOP","f":"TOP","x":525,"y":250,"w":130,"h":90,"i":["crop_trim"],"e":[["resolutionw","int(parent().par.Logores.eval())"],["resolutionh","int(parent().par.Logores.eval())"]]},{"n":"in_empty","ty":"constantTOP","f":"TOP","x":175,"y":-525,"w":130,"h":90},{"n":"libclock","ty":"textDAT","f":"DAT","x":175,"y":500,"w":130,"h":90},{"n":"mon_chop","ty":"dattoCHOP","f":"CHOP","x":175,"y":-1500,"w":130,"h":90,"e":[["rowindexend","me.inputTable.numRows - 1"],["rowexpr","re.match('.*',me.inputCell.val) != None"],["colindexend","me.inputTable.numCols - 1"],["colexpr","re.match('.*',me.inputCell.val) != None"],["autoexportroot","parent()"]],"rf":["mon_items"]},{"n":"null_out","ty":"nullTOP","f":"TOP","x":700,"y":0,"w":130,"h":90,"i":["glsl_carousel"]},{"n":"sec_rate","ty":"constantCHOP","f":"CHOP","x":0,"y":-1000,"w":130,"h":90,"e":[["rate","me.time.rate"],["autoexportroot","parent()"]]},{"n":"seg_chop","ty":"dattoCHOP","f":"CHOP","x":175,"y":-625,"w":130,"h":90,"e":[["rowindexend","me.inputTable.numRows - 1"],["rowexpr","re.match('.*',me.inputCell.val) != None"],["colindexend","me.inputTable.numCols - 1"],["colexpr","re.match('.*',me.inputCell.val) != None"],["autoexportroot","parent()"]],"rf":["seg_rects"]},{"n":"beat_rate","ty":"constantCHOP","f":"CHOP","x":0,"y":-750,"w":130,"h":90,"e":[["const0value","op('util').module.rate(parent())"],["rate","me.time.rate"],["autoexportroot","parent()"]]},{"n":"crop_trim","ty":"cropTOP","f":"TOP","x":350,"y":250,"w":130,"h":90,"i":["sw_load"]},{"n":"mon_items","ty":"tableDAT","f":"DAT","x":0,"y":-1500,"w":130,"h":90},{"n":"null_secs","ty":"nullCHOP","f":"CHOP","x":350,"y":-1000,"w":130,"h":90,"i":["sec_speed"],"e":[["autoexportroot","parent()"]]},{"n":"null_spin","ty":"nullCHOP","f":"CHOP","x":350,"y":-1125,"w":130,"h":90,"i":["spin_speed"],"e":[["autoexportroot","parent()"]]},{"n":"sec_speed","ty":"speedCHOP","f":"CHOP","x":175,"y":-1000,"w":130,"h":90,"i":["sec_rate"],"e":[["autoexportroot","parent()"]]},{"n":"seg_rects","ty":"tableDAT","f":"DAT","x":0,"y":-625,"w":130,"h":90},{"n":"spin_rate","ty":"constantCHOP","f":"CHOP","x":0,"y":-1125,"w":130,"h":90,"e":[["const0value","op('util').module.spin_rate(parent())"],["rate","me.time.rate"],["autoexportroot","parent()"]]},{"n":"state_out","ty":"constantCHOP","f":"CHOP","x":350,"y":-1650,"w":130,"h":90,"e":[["rate","me.time.rate"],["autoexportroot","parent()"],["const2value","op('util').module.progress(parent())"]]},{"n":"tab_logos","ty":"tableDAT","f":"DAT","x":700,"y":500,"w":130,"h":90},{"n":"tex_logos","ty":"texture3dTOP","f":"TOP","x":700,"y":250,"w":130,"h":90,"i":["fit_cell"]},{"n":"beat_speed","ty":"speedCHOP","f":"CHOP","x":175,"y":-750,"w":130,"h":90,"i":["beat_rate"],"e":[["autoexportroot","parent()"]]},{"n":"clock_live","ty":"constantCHOP","f":"CHOP","x":700,"y":-750,"w":130,"h":90,"e":[["const0value","op('null_beats')[0].eval()"],["rate","me.time.rate"],["autoexportroot","parent()"],["const1value","op('null_secs')[0].eval()"],["const2value","op('null_spin')[0].eval()"]]},{"n":"exec_frame","ty":"executeDAT","f":"DAT","x":525,"y":500,"w":130,"h":90,"e":[["fromop","parent()"]]},{"n":"monitor_px","ty":"textDAT","f":"DAT","x":525,"y":-1350,"w":130,"h":90,"dk":"glsl_monitor"},{"n":"null_beats","ty":"nullCHOP","f":"CHOP","x":525,"y":-750,"w":130,"h":90,"i":["beat_src"],"e":[["autoexportroot","parent()"]]},{"n":"null_clock","ty":"nullCHOP","f":"CHOP","x":875,"y":-750,"w":130,"h":90,"i":["clock_live"],"e":[["autoexportroot","parent()"]]},{"n":"null_state","ty":"nullCHOP","f":"CHOP","x":525,"y":-1650,"w":130,"h":90,"i":["state_out"],"e":[["autoexportroot","parent()"]]},{"n":"param_exec","ty":"parameterexecuteDAT","f":"DAT","x":350,"y":500,"w":130,"h":90,"e":[["fromop","parent()"]],"rf":[".."]},{"n":"spin_speed","ty":"speedCHOP","f":"CHOP","x":175,"y":-1125,"w":130,"h":90,"i":["spin_rate"],"e":[["autoexportroot","parent()"]]},{"n":"carousel_px","ty":"textDAT","f":"DAT","x":525,"y":150,"w":130,"h":90,"dk":"glsl_carousel"},{"n":"param_exec3","ty":"parameterexecuteDAT","f":"DAT","x":350,"y":625,"w":130,"h":90,"e":[["fromop","parent()"]],"rf":[".."]},{"n":"clock_frozen","ty":"constantCHOP","f":"CHOP","x":875,"y":-875,"w":130,"h":90,"e":[["rate","me.time.rate"],["autoexportroot","parent()"]]},{"n":"glsl_monitor","ty":"glslmultiTOP","f":"TOP","x":525,"y":-1500,"w":130,"h":90,"i":["tex_logos","text1","text2","text3","sw_in","mon_tex"],"e":[["vec0valuex","op('util').module.canvas(parent())[0]"],["vec0valuey","op('util').module.canvas(parent())[1]"],["vec0valuez","0"],["vec0valuew","0"],["resolutionw","op('util').module.mon_size(parent())[0]"],["resolutionh","op('util').module.mon_size(parent())[1]"],["vec1valuex","parent().par.Logosize"],["vec1valuey","parent().par.Logox"],["vec1valuez","parent().par.Logoy"],["vec1valuew","['fit', 'area', 'ink'].index(parent().par.Normalize.eval())"],["vec2valuex","parent().par.Maxw"],["vec2valuey","parent().par.Maxh"]],"rf":["monitor_px","state_out"]},{"n":"null_monitor","ty":"nullTOP","f":"TOP","x":700,"y":-1500,"w":130,"h":90,"i":["glsl_monitor"]},{"n":"spec_measure","ty":"tableDAT","f":"DAT","x":0,"y":-400,"w":130,"h":90},{"n":"text_measure","ty":"textTOP","f":"TOP","x":175,"y":-400,"w":130,"h":90,"rf":["spec_measure"]},{"n":"glsl_carousel","ty":"glslmultiTOP","f":"TOP","x":525,"y":0,"w":130,"h":90,"i":["tex_logos","text1","text2","text3","sw_in","seg_tex"],"e":[["vec0valuex","op('util').module.canvas(parent())[0]"],["vec0valuey","op('util').module.canvas(parent())[1]"],["resolutionw","op('util').module.canvas(parent())[0]"],["resolutionh","op('util').module.canvas(parent())[1]"],["vec1valuex","parent().par.Logosize"],["vec1valuey","parent().par.Logox"],["vec1valuez","parent().par.Logoy"],["vec1valuew","['fit', 'area', 'ink'].index(parent().par.Normalize.eval())"],["vec2valuex","parent().par.Maxw"],["vec2valuey","parent().par.Maxh"],["vec3valuex","parent().par.Logopulse * parent().par.Animamount"],["vec3valuey","float(parent().par.Logopulseevery.eval())"]],"rf":["carousel_px","null_clock_gl","slot_a","slot_b","slot_t","slot_s"]},{"n":"null_clock_gl","ty":"nullCHOP","f":"CHOP","x":1225,"y":-750,"w":130,"h":90,"i":["clock_sw"],"e":[["autoexportroot","parent()"]]}],"notes":{"Folder":"PNG / JPG / TIF / TGA / BMP / EXR / WEBP, por orden alfabético; al cambiarla, recarga","Reload":"Vuelve a leer la carpeta (tras añadir o renombrar archivos)","Maxlogos":"1–64 (capas del array)","Logores":"256 / 512 / 1024: lado de la celda de cada logo (1024 × 1024 × 4 B = 4 MB por logo)","Status":"<code>Loading 3/12<\/code>, <code>N logos · N texts<\/code>, <code>Folder not found<\/code>…","Text1":"<code>|<\/code> divide en segmentos","Text2":"<code>|<\/code> divide en segmentos","Text3":"<code>|<\/code> divide en segmentos","Mix":"All (logos, luego textos) · Alternate (logo, texto…) · Logos Only · Texts Only","Logosize":"Fit: caja = Size × lienzo. Area / Ink: lado de un cuadrado de la misma superficie × lado corto","Logox":"Desplazamiento × lienzo (Y positivo = arriba)","Logoy":"Desplazamiento × lienzo (Y positivo = arriba)","Trim":"Recorta el margen transparente al cargar (alfa &gt; 2 %)","Normalize":"Fit (box) · Area (misma superficie) · Ink (misma superficie y relleno)","Maxw":"Topes: un logo extremo no se sale","Maxh":"Topes: un logo extremo no se sale","Scaletip":"Recordatorio: escala por logo en el nombre del archivo","T1font":"Lista de fuentes del sistema","T1typeface":"Si el estilo no existe en la fuente, Regular (o el primero)","T1fontfile":"Manda sobre Font","T1size":"Tamaño de la fuente × alto del lienzo","T1align":"Left / Center / Right; solo Spread Vertical y Top / Bottom","T1linespacing":"Distancia entre líneas apiladas","T1margin":"× lado corto del lienzo","T1posx":"Desplazamiento de toda la composición × lienzo","T1posy":"Desplazamiento de toda la composición × lienzo","T2font":"Lista de fuentes del sistema","T2typeface":"Si el estilo no existe en la fuente, Regular (o el primero)","T2fontfile":"Manda sobre Font","T2size":"Tamaño de la fuente × alto del lienzo","T2align":"Left / Center / Right; solo Spread Vertical y Top / Bottom","T2linespacing":"Distancia entre líneas apiladas","T2margin":"× lado corto del lienzo","T2posx":"Desplazamiento de toda la composición × lienzo","T2posy":"Desplazamiento de toda la composición × lienzo","T3font":"Lista de fuentes del sistema","T3typeface":"Si el estilo no existe en la fuente, Regular (o el primero)","T3fontfile":"Manda sobre Font","T3size":"Tamaño de la fuente × alto del lienzo","T3align":"Left / Center / Right; solo Spread Vertical y Top / Bottom","T3linespacing":"Distancia entre líneas apiladas","T3margin":"× lado corto del lienzo","T3posx":"Desplazamiento de toda la composición × lienzo","T3posy":"Desplazamiento de toda la composición × lienzo","Sync":"Timeline (reloj común) · Manual BPM · Free (1 beat = 1 s)","Bpm":"Con Manual","Resync":"Timeline: todos los módulos; si no, el reloj propio","Logobeats":"Beats: 1/4–32; Seconds: 0,05–30 s","Logosecs":"Beats: 1/4–32; Seconds: 0,05–30 s","Blank":"Un rato sin nada entre slots","Order":"Sequential · Ping-Pong · Random (sin repetir el anterior) · Shuffle (vueltas sin repetir)","Quantize":"Los estados en beats empiezan en beat entero; un estado en segundos seguido de uno en beats espera al siguiente beat","Snap":"Los finales en beats caen en múltiplos de su duración","Transdir":"Left / Right / Up / Down (Slide y Wipe: hacia dónde se mueve)","Transunit":"Beats 1/8–4; nunca más larga que el slot","Transbeats":"Beats 1/8–4; nunca más larga que el slot","Transsecs":"Beats 1/8–4; nunca más larga que el slot","Next":"Prev vuelve al anterior y Sequential / Ping-Pong siguen desde ahí","Prev":"Prev vuelve al anterior y Sequential / Ping-Pong siguen desde ahí","Hold":"Se queda en el actual","Restart":"Desde el primero","Animamount":"Multiplica Logo Beat Pulse y Text Pulse","Logospin":"Positivo = horario; cambiar la velocidad no da saltos","Logopulse":"Escala 1 + Pulse × (1 − fase / Decay)²","Logopulseevery":"Escala 1 + Pulse × (1 − fase / Decay)²","Logopulsedecay":"Escala 1 + Pulse × (1 − fase / Decay)²","Textpulse":"Cada segmento escala desde su centro","Textpulseevery":"Cada segmento escala desde su centro","Textpulsedecay":"Cada segmento escala desde su centro","Textblink":"On = parte del intervalo en que se ve","Textblinkevery":"On = parte del intervalo en que se ve","Textblinkduty":"On = parte del intervalo en que se ve","Textreveal":"Un segmento más cada N beats desde que entra el texto","Textrevealevery":"Un segmento más cada N beats desde que entra el texto","Logotintr":"0 = colores originales, 1 = color plano con su alfa","Logotintg":"0 = colores originales, 1 = color plano con su alfa","Logotintb":"0 = colores originales, 1 = color plano con su alfa","Logotintamt":"0 = colores originales, 1 = color plano con su alfa","Texttintr":"Encima del color de cada campo","Texttintg":"Encima del color de cada campo","Texttintb":"Encima del color de cada campo","Texttintamt":"Encima del color de cada campo","Inmode":"Off · Every N Slots · In Order (un item más) · Manual (solo Trigger In)","Inevery":"Logos y textos desde la última In","Intrigger":"Arma la In en cualquier modo salvo Off","Infit":"Fit (imagen entera) · Fill (recorta) · Stretch · Native (píxeles)","Inpreroll":"Off / 1/2 / 1 / 2 / 4: la entrada se procesa N beats antes de verse","Instatus":"No input · Connected · waiting · On air · W x H","Outres":"Project = la de <code>/perform<\/code>","Outsize1":"Project = la de <code>/perform<\/code>","Outsize2":"Project = la de <code>/perform<\/code>","Monitorw":"Alto con la proporción del lienzo","Moncols":"0 = la rejilla con las miniaturas más grandes","Version":"Versión del módulo","Module":"Nombre original del módulo","Docs":"Solo lectura","Author":"Firma","License":"Puedes usarlo, cambiarlo y compartirlo citando a l1vmet3s.av","Attribution":"Texto para citar","Licenseurl":"La licencia entera"},"types":{"choptoTOP":["Converteix canals en una textura perquè un shader els llegeixi.","Convierte canales en una textura para que un shader los lea.","Turns channels into a texture so a shader can read them."],"constantCHOP":["Números fixos o calculats amb una expressió.","Números fijos o calculados con una expresión.","Fixed numbers, or numbers computed by an expression."],"constantTOP":["Un color pla, o una imatge buida d'un píxel que no costa res.","Un color plano, o una imagen vacía que no cuesta nada.","A flat colour, or an empty image that costs nothing."],"cropTOP":["Retalla.","Recorta.","Crops."],"dattoCHOP":["Converteix una taula en canals.","Convierte una tabla en canales.","Turns a table into channels."],"executeDAT":["Executa Python al començament o al final de cada frame, o en carregar.","Ejecuta Python al principio o al final de cada frame, o al cargar.","Runs Python at the start or end of each frame, or on load."],"fitTOP":["Encaixa la imatge en una mida respectant la proporció.","Encaja la imagen en un tamaño respetando la proporción.","Fits the image to a size keeping its aspect."],"glslmultiTOP":["Un shader amb moltes entrades o diverses sortides.","Un shader con muchas entradas o varias salidas.","A shader with many inputs or several outputs."],"inTOP":["Entrada d'imatge del mòdul.","Entrada de imagen del módulo.","The module's image input."],"moviefileinTOP":["Reprodueix un vídeo o obre una imatge.","Reproduce un vídeo o abre una imagen.","Plays a video or opens an image."],"nullCHOP":["No fa res: és el punt net d'on llegeixen els altres.","No hace nada: es el punto limpio de donde leen los demás.","Does nothing: it's the clean point others read from."],"nullTOP":["No fa res: el punt net d'on llegeixen els altres.","No hace nada: el punto limpio de donde leen los demás.","Does nothing: the clean point others read from."],"outCHOP":["Sortida de números del mòdul.","Salida de números del módulo.","The module's number output."],"outTOP":["Sortida d'imatge del mòdul.","Salida de imagen del módulo.","The module's image output."],"parameterexecuteDAT":["Executa Python quan canvia un paràmetre del panell.","Ejecuta Python cuando cambia un parámetro del panel.","Runs Python when a panel parameter changes."],"speedCHOP":["Suma amb el temps: converteix velocitat en posició. Així es compten els beats.","Suma con el tiempo: convierte velocidad en posición. Así se cuentan los beats.","Adds up over time: turns speed into position. That's how beats are counted."],"switchCHOP":["Tria una de les entrades.","Elige una de las entradas.","Picks one of its inputs."],"switchTOP":["Tria una imatge. La que no es tria no es calcula.","Elige una imagen. La que no se elige no se calcula.","Picks an image. The one not picked isn't computed."],"tableDAT":["Una taula de files i columnes.","Una tabla de filas y columnas.","A table of rows and columns."],"textDAT":["Text: codi Python, un shader o una nota.","Texto: código Python, un shader o una nota.","Text: Python code, a shader or a note."],"textTOP":["Dibuixa text com a imatge.","Dibuja texto como imagen.","Draws text as an image."],"texture3dTOP":["Una pila d'imatges: frames passats o un banc de fitxers.","Una pila de imágenes: frames pasados o un banco de archivos.","A stack of images: past frames or a bank of files."]}}</script>
+</main>
+<div class="wrap"><footer><span>l1vmet3s.av · <a href="https://github.com/l1vmet3s/touchdesigner">GitHub</a></span><span class="cc"><b>CC BY 4.0</b> <span data-l="ca" lang="ca"><a href="https://creativecommons.org/licenses/by/4.0/deed.ca">Creative Commons Reconeixement 4.0</a></span><span data-l="es" lang="es"><a href="https://creativecommons.org/licenses/by/4.0/deed.es">Creative Commons Reconocimiento 4.0</a></span><span data-l="en" lang="en"><a href="https://creativecommons.org/licenses/by/4.0/deed.en">Creative Commons Attribution 4.0</a></span></span></footer></div>
+<script src="docs.js"></script>
+</body>
+</html>

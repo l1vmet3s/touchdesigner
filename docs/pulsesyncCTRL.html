@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>pulsesyncCTRL · l1vmet3s.av</title>
+<meta name="description" content="Receives over OSC the BPM detected by the Pulse app and steers the project&#x27;s tempo and phase without jitter.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Redaction+35:ital,wght@0,400;0,700;1,400&family=Datatype:wdth,wght@50..100,100..900&display=swap">
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+<div class="top"><div class="wrap"><a class="brand" href="index.html">l1vmet3s<span>.av</span></a><nav><a href="index.html" aria-current="page"><span data-l="ca" lang="ca">Mòduls</span><span data-l="es" lang="es">Módulos</span><span data-l="en" lang="en">Modules</span></a><a href="news.html"><span data-l="ca" lang="ca">Novetats</span><span data-l="es" lang="es">Novedades</span><span data-l="en" lang="en">News</span></a><a href="start.html"><span data-l="ca" lang="ca">Començar</span><span data-l="es" lang="es">Empezar</span><span data-l="en" lang="en">Start</span></a><a href="concepts.html"><span data-l="ca" lang="ca">Idees</span><span data-l="es" lang="es">Ideas</span><span data-l="en" lang="en">Ideas</span></a><a href="method.html"><span data-l="ca" lang="ca">Taller</span><span data-l="es" lang="es">Taller</span><span data-l="en" lang="en">Workshop</span></a></nav>
+<div class="langs" role="group" aria-label="Idioma"><button data-lang="ca">CA</button><button data-lang="es">ES</button><button data-lang="en">EN</button></div></div></div>
+<main>
+<div class="r-ctrl"><header class="wrap mh"><div class="crumb"><a href="index.html"><span data-l="ca" lang="ca">Mòduls</span><span data-l="es" lang="es">Módulos</span><span data-l="en" lang="en">Modules</span></a><span>/</span><a href="index.html?fam=CTRL#moduls">CTRL</a></div>
+<h1>pulsesync<i>CTRL</i></h1><p class="lead"><span data-l="ca" lang="ca">Rep per OSC el BPM que detecta el programa Pulse i hi ajusta el tempo i la fase del projecte sense tremolors.</span><span data-l="es" lang="es">Recibe por OSC el BPM que detecta el programa Pulse y ajusta el tempo y la fase del proyecto sin temblores.</span><span data-l="en" lang="en">Receives over OSC the BPM detected by the Pulse app and steers the project&#x27;s tempo and phase without jitter.</span></p>
+<div class="facts"><span>v<b>1.0.1</b></span><span><b>27</b> <span data-l="ca" lang="ca">controls</span><span data-l="es" lang="es">controles</span><span data-l="en" lang="en">controls</span></span><span><b>26</b> <span data-l="ca" lang="ca">operadors</span><span data-l="es" lang="es">operadores</span><span data-l="en" lang="en">operators</span></span><span><b>291</b> <span data-l="ca" lang="ca">línies de codi</span><span data-l="es" lang="es">líneas de código</span><span data-l="en" lang="en">lines of code</span></span><span><b>11</b> KB</span></div><div class="getbar"><a class="btn primary" href="../tox/CTRL/pulsesyncCTRL.tox" download><span data-l="ca" lang="ca">Baixa</span><span data-l="es" lang="es">Descargar</span><span data-l="en" lang="en">Download</span> pulsesyncCTRL.tox</a></div></header>
+<div class="wrap mbody"><aside class="rail"><ol><li><a href="#look"><span data-l="ca" lang="ca">Mirar</span><span data-l="es" lang="es">Mirar</span><span data-l="en" lang="en">Look</span></a></li><li><a href="#use"><span data-l="ca" lang="ca">Usar</span><span data-l="es" lang="es">Usar</span><span data-l="en" lang="en">Use</span></a></li><li><a href="#pars"><span data-l="ca" lang="ca">Paràmetres</span><span data-l="es" lang="es">Parámetros</span><span data-l="en" lang="en">Parameters</span></a></li><li><a href="#understand"><span data-l="ca" lang="ca">Entendre</span><span data-l="es" lang="es">Entender</span><span data-l="en" lang="en">Understand</span></a></li><li><a href="#inside"><span data-l="ca" lang="ca">Per dins</span><span data-l="es" lang="es">Por dentro</span><span data-l="en" lang="en">Inside</span></a></li><li><a href="#workshop"><span data-l="ca" lang="ca">Taller</span><span data-l="es" lang="es">Taller</span><span data-l="en" lang="en">Workshop</span></a></li></ol></aside><div>
+<section id="look" aria-label="Look">
+<div class="mimg tile"><img src="img/pulsesyncCTRL.webp" width="320" height="120" alt="pulsesyncCTRL"></div>
+<div class="ports"><ul><li><em><span data-l="ca" lang="ca">sense entrades</span><span data-l="es" lang="es">sin entradas</span><span data-l="en" lang="en">no inputs</span></em></li></ul><div class="bx">pulsesyncCTRL</div><ul class="o"><li><b>out1</b><span class="fm">CHOP</span><em>bpm</em></li><li><b>out2</b><span class="fm">CHOP</span><em>pulse</em></li><li><b>out3</b><span class="fm">CHOP</span><em>confidence</em></li><li><b>out4</b><span class="fm">CHOP</span><em>all</em></li></ul></div></section>
+<section id="use"><div class="sec-head"><h2><span data-l="ca" lang="ca">Usar</span><span data-l="es" lang="es">Usar</span><span data-l="en" lang="en">Use</span></h2></div><div class="stackv">
+<div class="try"><b><span data-l="ca" lang="ca">Prova això</span><span data-l="es" lang="es">Prueba esto</span><span data-l="en" lang="en">Try this</span></b><p><span data-l="ca" lang="ca">Puja <code>Min Confidence</code>: els valors dubtosos deixen de moure el tempo.</span><span data-l="es" lang="es">Sube <code>Min Confidence</code>: los valores dudosos dejan de mover el tempo.</span><span data-l="en" lang="en">Raise <code>Min Confidence</code>: doubtful readings stop moving the tempo.</span></p></div>
+<p class="esn"><span data-l="ca" lang="ca">Aquesta part és en castellà.</span><span data-l="es" lang="es"></span><span data-l="en" lang="en">This part is in Spanish.</span></p>
+<div class="md" lang="es"><ol><li>Abrir Pulse (manda OSC al puerto 3335 de localhost).</li><li>Arrastrar <code>tox/CTRL/pulsesyncCTRL.tox</code> al proyecto (uno solo por proyecto: es quien manda en el tempo). El estado pasa a <b>Receiving</b> y el tempo del proyecto sigue a Pulse.</li><li>Los módulos en Sync = Timeline siguen el tempo; con <b>Phase Lock = Beat</b> entran en fase en unos segundos (<code>· locked</code> en el tile). <b>Bar</b> alinea también el 1 del compás de Pulse.</li><li>Si los golpes se ven un poco tarde, subir <b>Latency Comp</b> (unos 20–80 ms).</li><li>Si Pulse da la mitad o el doble, ajustar <b>Range</b> (con Fold).</li></ol>
+<h3>1.0.1</h3>
+<p>Solo el arreglo de los tiempos de otra sesión (<code>build1.on_msg</code>, <code>signal</code>; <code>build2.lock</code>). La 1.0.0 en <code>tox/Old/pulsesyncCTRL_1.0.0.tox</code>; mismos parámetros.</p></div>
+<h3><span data-l="ca" lang="ca">Va bé amb</span><span data-l="es" lang="es">Va bien con</span><span data-l="en" lang="en">Goes well with</span></h3><div class="mate"><a class="r-ctrl" href="beatsyncCTRL.html">beatsyncCTRL</a><a class="r-src" href="gridGEN.html">gridGEN</a><a class="r-src" href="particleGEN.html">particleGEN</a><a class="r-src" href="plexusGEN.html">plexusGEN</a><a class="r-src" href="faceTrackGEN.html">faceTrackGEN</a><a class="r-fx" href="blobtrackFX.html">blobtrackFX</a></div>
+</div></section>
+<section id="pars"><div class="sec-head"><h2><span data-l="ca" lang="ca">Paràmetres</span><span data-l="es" lang="es">Parámetros</span><span data-l="en" lang="en">Parameters</span></h2></div><p class="hint" style="margin-bottom:16px"><span data-l="ca" lang="ca">El panell real del mòdul amb els seus valors per defecte. Prem una fila per saber què fa; les notes són en castellà.</span><span data-l="es" lang="es">El panel real del módulo con sus valores por defecto. Pulsa una fila para saber qué hace.</span><span data-l="en" lang="en">The module's real panel with its default values. Press a row to see what it does; notes are in Spanish.</span></p><div class="pp" id="panel"></div></section>
+<section id="understand"><div class="sec-head"><h2><span data-l="ca" lang="ca">Entendre</span><span data-l="es" lang="es">Entender</span><span data-l="en" lang="en">Understand</span></h2></div><div class="stackv"><p class="big"><span data-l="ca" lang="ca">Corregeix la fase a poc a poc, accelerant o frenant, però sense anar mai enrere: així cap mòdul no repeteix un cop.</span><span data-l="es" lang="es">Corrige la fase poco a poco, acelerando o frenando, pero sin ir nunca hacia atrás: así ningún módulo repite un golpe.</span><span data-l="en" lang="en">It corrects the phase little by little, speeding up or slowing down but never going backwards: so no module repeats a hit.</span></p>
+<p class="esn"><span data-l="ca" lang="ca">Aquesta part és en castellà.</span><span data-l="es" lang="es"></span><span data-l="en" lang="en">This part is in Spanish.</span></p><div class="cards" lang="es"><div class="card"><h3>Con más detalle</h3><p>Confianza mínima, suavizado, redondeo con histéresis y corrección de mitad / doble. La fase se corrige poco a poco sin ir nunca hacia atrás (ningún módulo repite un golpe).</p></div><div class="card"><h3>La idea</h3><p>Que todos los visuales caigan en el beat real de la música, no solo al mismo BPM.</p></div></div>
+<h3><span data-l="ca" lang="ca">Les idees que hi ha a sota</span><span data-l="es" lang="es">Las ideas que hay debajo</span><span data-l="en" lang="en">The ideas underneath</span></h3><div class="mate"><a href="concepts.html#rellotge"><span data-l="ca" lang="ca">Un sol rellotge</span><span data-l="es" lang="es">Un solo reloj</span><span data-l="en" lang="en">One clock</span></a></div>
+</div></section>
+<section id="inside"><div class="sec-head"><h2><span data-l="ca" lang="ca">Per dins</span><span data-l="es" lang="es">Por dentro</span><span data-l="en" lang="en">Inside</span></h2></div><div class="netbar" id="netbar"></div><div class="inside"><div class="net" id="net"></div><aside class="info" id="netinfo" aria-live="polite"></aside></div>
+<div style="margin-top:24px"><p class="esn"><span data-l="ca" lang="ca">Aquesta part és en castellà.</span><span data-l="es" lang="es"></span><span data-l="en" lang="en">This part is in Spanish.</span></p>
+<details class="fold "><summary>El recorrido de la señal <small>esquema en texto</small></summary><div class="in md"><pre class="code">osc_in (OSC In CHOP, Port) → null_osc (Cook Always) → exec_osc (cambia `measure` = llega un mensaje)
+util.on_msg(): estado → pulso de beat → Min Confidence → Fold → Smooth → Round → /local/time tempo
+               → lock(): error de fase → nudge del reloj común (libclock)
+param_exec: Apply · Active · Port · Panel · Lock · Align
+state (lo que escribe on_msg) + live (signal por expresión) → merge_all → null_all (Cook Always)
+null_all → exec_signal (cambia la señal → refresh del tile)
+null_all → sel_bpm → out1 · sel_pulse → out2 · sel_confidence → out3 · sel_all → out4
+disp (BPM, señal, lock: solo cambia en esos eventos) → panel_bpm + panel_info (Text TOP)
+panel_bg (GLSL) + textos → panel_comp → null_panel  (tile del nodo)
+libclock (reloj común, el mismo texto que en todos los módulos a tempo)</pre>
+<h3>Lo que manda Pulse (medido)</h3>
+<p>~30 mensajes/s con <code>bpm</code>, <code>confidence</code>, <code>beat</code> (0–3, entero) y <code>measure</code> (posición en el compás, 0–4, continua). Puerto 3335 por defecto.</p>
+<h3>Salidas (orden de los conectores)</h3>
+<div class="table-wrap"><table><thead><tr><th>#</th><th>Canal</th><th>Qué es</th></tr></thead><tbody><tr><td>1</td><td><code>bpm</code></td><td>BPM filtrado (el que se aplica al proyecto)</td></tr><tr><td>2</td><td><code>pulse</code></td><td>1 durante un frame en cada beat de Pulse</td></tr><tr><td>3</td><td><code>confidence</code></td><td>Confianza de Pulse</td></tr><tr><td>4</td><td><code>all</code></td><td>Todo: <code>raw</code>, <code>bpm</code>, <code>confidence</code>, <code>beat</code>, <code>measure</code>, <code>pulse</code>, <code>downbeat</code>, <code>phase_err</code>, <code>signal</code></td></tr></tbody></table></div></div></details>
+<details class="fold "><summary>Operador a operador <small>configuración clave</small></summary><div class="in md"><div class="table-wrap"><table><thead><tr><th>Operador</th><th>Configuración clave</th></tr></thead><tbody><tr><td><code>osc_in</code></td><td>OSC In CHOP, <code>port</code> y <code>active</code> por expresión del panel</td></tr><tr><td><code>null_osc</code> → <code>exec_osc</code></td><td>Null <b>Cook Always</b>; CHOP Execute valueChange solo del canal <code>measure</code> (cambia en cada mensaje) → <code>on_msg</code></td></tr><tr><td><code>state</code></td><td>Constant CHOP: <code>t</code>, <code>raw</code>, <code>bpm</code>, <code>confidence</code>, <code>beat</code>, <code>measure</code>, <code>pulse</code>, <code>downbeat</code>, <code>phase_err</code> (los escribe Python)</td></tr><tr><td><code>live</code></td><td>Constant CHOP <code>signal</code> por expresión (<code>absTime.seconds − t &lt; Timeout</code>)</td></tr><tr><td><code>exec_signal</code></td><td>valueChange de <code>signal</code> → <code>refresh</code> (el tile cambia a No signal sin cocinar cada frame)</td></tr><tr><td><code>sel_all</code></td><td><code>* ^t</code> (todo menos el tiempo interno)</td></tr><tr><td><code>disp</code></td><td>Constant CHOP <code>bpm</code>, <code>signal</code>, <code>lock</code>: lo único que leen los Text TOP</td></tr><tr><td><code>panel_bg</code></td><td>GLSL 320 × 120: 4 beats (el 1 en naranja), LED de señal, fase en el compás. Uniform <code>uB</code> (beat, measure, signal, downbeat)</td></tr><tr><td><code>panel_bpm</code> / <code>panel_info</code></td><td>Text TOP (Fit If Too Big); cocinan solo cuando cambia <code>disp</code></td></tr><tr><td><code>libclock</code></td><td>Text DAT (Python), bloque <code>LIBCLOCK</code> de build2</td></tr><tr><td>COMP</td><td><code>opviewer</code> = <code>null_panel</code> (Panel on) o <code>out4</code>; pars de lectura con <code>me.op(...)</code></td></tr></tbody></table></div></div></details>
+</div>
+</section>
+<section id="workshop"><div class="sec-head"><h2><span data-l="ca" lang="ca">Taller</span><span data-l="es" lang="es">Taller</span><span data-l="en" lang="en">Workshop</span></h2></div><div class="stackv">
+<h3><span data-l="ca" lang="ca">El codi</span><span data-l="es" lang="es">El código</span><span data-l="en" lang="en">The code</span></h3><div><details class="fold src" id="src-util"><summary><code>util</code> <small>python · 203 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python"># util: OSC de Pulse → tempo del proyecto. Python solo al llegar un mensaje (~30 por segundo).
+# Estado en comp.storage: ps_t (segundos del último mensaje), ps_smooth (BPM suavizado),
+# ps_beat (beat del mensaje anterior).
+import math
+
+STATE = (&#x27;t&#x27;, &#x27;raw&#x27;, &#x27;bpm&#x27;, &#x27;confidence&#x27;, &#x27;beat&#x27;, &#x27;measure&#x27;, &#x27;pulse&#x27;, &#x27;downbeat&#x27;, &#x27;phase_err&#x27;)
+JUMP = 0.08        # cambio de más del 8 %: se salta al valor nuevo (una rampa pasaría por tempos falsos)
+
+
+def chan(comp, name, default=0.0):
+	o = comp.op(&#x27;null_osc&#x27;)
+	c = o.chan(name) if o is not None else None
+	return float(c.eval()) if c is not None else default
+
+
+def put(comp, **vals):
+	st = comp.op(&#x27;state&#x27;)
+	for k, v in vals.items():
+		setattr(st.par, &#x27;const%dvalue&#x27; % STATE.index(k), v)
+
+
+def get(comp, name):
+	c = comp.op(&#x27;state&#x27;).chan(name)
+	return float(c.eval()) if c is not None else 0.0
+
+
+def fold(comp, bpm):
+	&quot;&quot;&quot;Pulse a veces detecta la mitad o el doble: se lleva al Range doblando o partiendo por 2.
+	Con un rango de menos de una octava no se puede plegar sin oscilar: se deja como llega.&quot;&quot;&quot;
+	p = comp.par
+	lo, hi = sorted((p.Range1.eval(), p.Range2.eval()))
+	if not p.Fold.eval() or bpm &lt;= 0 or hi &lt; lo * 2.0:
+		return bpm
+	while bpm &lt; lo:
+		bpm *= 2.0
+	while bpm &gt; hi:
+		bpm /= 2.0
+	return bpm
+
+
+def rounded(comp, v):
+	&quot;&quot;&quot;Round con histéresis: solo cambia si se aleja 0,75 pasos del valor actual (no alterna
+	entre dos valores cuando el suavizado queda justo en medio).&quot;&quot;&quot;
+	step = float(comp.par.Round.eval())
+	cur = get(comp, &#x27;bpm&#x27;)
+	if step &lt;= 0:
+		return round(v, 3)
+	if cur &gt; 0 and abs(v - cur) &lt; step * 0.75:
+		return cur
+	return round(round(v / step) * step, 3)
+
+
+def on_msg(comp):
+	&quot;&quot;&quot;Desde exec_osc: cambió `measure` → llegó un mensaje de Pulse.&quot;&quot;&quot;
+	p = comp.par
+	if not p.Active.eval():
+		return
+	now = absTime.seconds
+	raw, conf = chan(comp, &#x27;bpm&#x27;), chan(comp, &#x27;confidence&#x27;)
+	beat, meas = int(chan(comp, &#x27;beat&#x27;)), chan(comp, &#x27;measure&#x27;)
+	last = comp.fetch(&#x27;ps_t&#x27;, None, search=False)
+	dt = now - last if last is not None and last &lt;= now else 1.0     # ps_t de otra sesión: como el primero
+	comp.store(&#x27;ps_t&#x27;, now)
+	put(comp, t=now, raw=raw, confidence=conf, beat=beat, measure=meas)
+
+	prev = comp.fetch(&#x27;ps_beat&#x27;, None, search=False)
+	comp.store(&#x27;ps_beat&#x27;, beat)
+	if prev is not None and beat != prev:
+		put(comp, pulse=1.0, downbeat=1.0 if beat == 0 else 0.0)
+		run(&quot;args[0].op(&#x27;util&#x27;).module.put(args[0], pulse=0.0, downbeat=0.0)&quot;, comp, delayFrames=1)
+
+	if raw &lt;= 0 or conf &lt; p.Minconf.eval():
+		return                                    # poca confianza: se mantiene el tempo
+	target = fold(comp, raw)
+	sm = comp.fetch(&#x27;ps_smooth&#x27;, None, search=False)
+	tau = p.Smooth.eval()
+	if sm is None or tau &lt;= 0 or dt &gt; p.Timeout.eval() or abs(target - sm) &gt; sm * JUMP:
+		sm = target                               # primer mensaje, vuelta de la señal o salto (tema nuevo, Fold): sin rampa
+	else:
+		sm += (target - sm) * (1.0 - math.exp(-dt / tau))
+	comp.store(&#x27;ps_smooth&#x27;, sm)
+	bpm = rounded(comp, sm)
+	if bpm != get(comp, &#x27;bpm&#x27;):
+		put(comp, bpm=bpm)
+		refresh(comp)
+	apply(comp)
+	if &#x27;lock&#x27; in globals():                       # Phase Lock (build2)
+		lock(comp, meas, dt)
+
+
+def apply(comp):
+	bpm = get(comp, &#x27;bpm&#x27;)
+	if not comp.par.Apply.eval() or bpm &lt;= 0:
+		return
+	t = op(&#x27;/local/time&#x27;)
+	if t is not None and abs(float(t.par.tempo.eval()) - bpm) &gt; 1e-6:
+		t.par.tempo = bpm
+
+
+def signal(comp):
+	p = comp.par
+	return 1.0 if p.Active.eval() and 0.0 &lt;= absTime.seconds - get(comp, &#x27;t&#x27;) &lt; p.Timeout.eval() else 0.0
+
+
+def status(comp, sig=None):
+	p = comp.par
+	if sig is None:
+		sig = signal(comp)
+	if not p.Active.eval():
+		return &#x27;Off&#x27;
+	if sig &lt; 0.5:
+		return &#x27;No signal (port %d)&#x27; % p.Port.eval()
+	return &#x27;Receiving&#x27; + (&#x27;&#x27; if p.Apply.eval() else &#x27; (Apply off)&#x27;)
+
+
+def refresh(comp):
+	&quot;&quot;&quot;Lo que muestra el texto del tile (disp): solo cambia con el BPM, la señal o el panel.&quot;&quot;&quot;
+	d = comp.op(&#x27;disp&#x27;)
+	if d is None:
+		return
+	d.par.const0value = get(comp, &#x27;bpm&#x27;)
+	d.par.const1value = signal(comp)
+
+
+def label(comp):
+	b = comp.op(&#x27;disp&#x27;)[&#x27;bpm&#x27;].eval()
+	return &#x27;%.1f&#x27; % b if b &gt; 0 else &#x27;---&#x27;
+
+
+def info(comp):
+	&quot;&quot;&quot;Lee la señal de disp, no signal(): absTime en la expresión haría cocinar el Text TOP cada frame.&quot;&quot;&quot;
+	sig = comp.op(&#x27;disp&#x27;)[&#x27;signal&#x27;].eval()
+	extra = lock_text(comp) if &#x27;lock_text&#x27; in globals() else &#x27;&#x27;   # Phase Lock (build2)
+	return &#x27;Pulse  ·  :%d  ·  %s%s&#x27; % (comp.par.Port.eval(), status(comp, sig).split(&#x27; (port&#x27;)[0], extra)
+
+
+# ---- fase 2 ----
+# Phase Lock (build2): lleva la fase del reloj común (libclock) a la de Pulse, poco a poco.
+LOCKED = (0.05, 0.1)   # |error| en beats: entra en fase por debajo de 0,05, sale por encima de 0,1
+BAR_WAIT = 1.0         # s que tiene que durar un desfase de beats enteros (Lock = Bar) antes del salto
+
+
+def lock_len(comp):
+	return {&#x27;beat&#x27;: 1.0, &#x27;bar&#x27;: 4.0}.get(comp.par.Lock.eval(), 0.0)
+
+
+def phase_err(comp, meas, L):
+	&quot;&quot;&quot;Fase de Pulse (+ Latency) − fase del reloj común, en beats, en (−L/2, L/2].
+	Positivo: el reloj común va por detrás de la música.&quot;&quot;&quot;
+	lc = comp.op(&#x27;libclock&#x27;).module
+	target = meas + comp.par.Latency.eval() / 1000.0 * lc.tempo() / 60.0
+	return ((target - lc.beats() + L / 2.0) % L) - L / 2.0
+
+
+def nudge(comp, d):
+	lc = comp.op(&#x27;libclock&#x27;).module
+	lc.beats()                                    # el avance de este frame, antes de corregir
+	root = op(&#x27;/&#x27;)
+	st = root.fetch(&#x27;lib_clock&#x27;, None, search=False)
+	st[&#x27;beats&#x27;] += d
+	root.store(&#x27;lib_clock&#x27;, st)
+
+
+def lock(comp, meas, dt):
+	&quot;&quot;&quot;Desde on_msg (cada mensaje de Pulse con confianza suficiente).&quot;&quot;&quot;
+	L = lock_len(comp)
+	e = phase_err(comp, meas, L or 1.0)           # con Lock off se sigue mostrando el error por beat
+	put(comp, phase_err=round(e, 4))
+	k = round(e) if L &gt; 1.0 else 0                # Bar: beats enteros de desfase
+	if k:
+		t0 = comp.fetch(&#x27;ps_bar_t&#x27;, None, search=False)
+		if t0 is None or t0 &gt; absTime.seconds:       # o de otra sesión (el reloj vuelve a 0 al abrir)
+			comp.store(&#x27;ps_bar_t&#x27;, absTime.seconds)
+		elif absTime.seconds - t0 &gt;= BAR_WAIT:
+			nudge(comp, k % L)                    # salto adelante de beats enteros: nunca hacia atrás
+			comp.unstore(&#x27;ps_bar_t&#x27;)
+	elif &#x27;ps_bar_t&#x27; in comp.storage:
+		comp.unstore(&#x27;ps_bar_t&#x27;)
+	e -= k                                        # lo que queda: dentro del beat
+	d = comp.op(&#x27;disp&#x27;)
+	was = d[&#x27;lock&#x27;].eval()
+	fine = abs(e) &lt; LOCKED[0] or (was &gt; 1.5 and abs(e) &lt; LOCKED[1])
+	now = 0.0 if L &lt;= 0 else (2.0 if fine and not k else 1.0)
+	if now != was:
+		d.par.const2value = now
+	if L &lt;= 0:
+		return
+	lc = comp.op(&#x27;libclock&#x27;).module
+	adv = lc.tempo() / 60.0 / max(project.cookRate, 1.0)        # avance del reloj en un frame
+	gain = 1.0 - math.exp(-dt / max(comp.par.Locktime.eval(), 0.05))
+	nudge(comp, min(max(e * gain, -0.5 * adv), adv))
+
+
+def align(comp):
+	&quot;&quot;&quot;Align Now: a la fase de Pulse de golpe (por compás si Lock = Bar; si no, por beat).&quot;&quot;&quot;
+	L = lock_len(comp) or 1.0
+	nudge(comp, phase_err(comp, get(comp, &#x27;measure&#x27;), L))
+
+
+def lock_text(comp):
+	v = comp.op(&#x27;disp&#x27;)[&#x27;lock&#x27;].eval()
+	return &#x27;&#x27; if v &lt; 0.5 else (&#x27;  ·  locked&#x27; if v &gt; 1.5 else &#x27;  ·  locking&#x27;)
+</pre></details><details class="fold src" id="src-exec_osc"><summary><code>exec_osc</code> <small>python · 16 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python">def onOffToOn(channel, sampleIndex, val, prev):
+	return
+
+def whileOn(channel, sampleIndex, val, prev):
+	return
+
+def onOnToOff(channel, sampleIndex, val, prev):
+	return
+
+def whileOff(channel, sampleIndex, val, prev):
+	return
+
+def onValueChange(channel, sampleIndex, val, prev):
+	op(&#x27;util&#x27;).module.on_msg(parent())
+	return
+</pre></details><details class="fold src" id="src-param_exec"><summary><code>param_exec</code> <small>python · 28 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python">def onValueChange(par, prev):
+	u = op(&#x27;util&#x27;).module
+	if par.name == &#x27;Apply&#x27;:
+		u.apply(parent())
+	u.refresh(parent())
+	return
+
+def onValuesChanged(changes):
+	return
+
+def onPulse(par):
+	u = op(&#x27;util&#x27;).module
+	if par.name == &#x27;Align&#x27; and hasattr(u, &#x27;align&#x27;):   # Phase Lock (build2)
+		u.align(parent())
+	return
+
+def onExpressionChange(par, val, prev):
+	return
+
+def onExportChange(par, val, prev):
+	return
+
+def onEnableChange(par, val, prev):
+	return
+
+def onModeChange(par, val, prev):
+	return
+</pre></details><details class="fold src" id="src-exec_signal"><summary><code>exec_signal</code> <small>python · 16 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python">def onOffToOn(channel, sampleIndex, val, prev):
+	return
+
+def whileOn(channel, sampleIndex, val, prev):
+	return
+
+def onOnToOff(channel, sampleIndex, val, prev):
+	return
+
+def whileOff(channel, sampleIndex, val, prev):
+	return
+
+def onValueChange(channel, sampleIndex, val, prev):
+	op(&#x27;util&#x27;).module.refresh(parent())
+	return
+</pre></details><details class="fold src" id="src-panel_shader"><summary><code>panel_shader</code> <small>glsl · 28 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="glsl">// panel: 4 beats de Pulse (el actual encendido, el 1 en naranja), LED de señal, fase en el compás
+uniform vec4 uB;     // x = beat (0..3), y = measure (0..4), z = señal (0/1), w = pulso de downbeat
+out vec4 fragColor;
+void main() {
+	vec2 uv = vUV.st;
+	vec2 px = uv * uTDOutputInfo.res.zw;
+	vec3 col = vec3(0.06);
+	bool on = uB.z &gt; 0.5;
+	// 4 beats arriba a la derecha
+	for (int k = 0; k &lt; 4; k++) {
+		vec2 c = vec2(uTDOutputInfo.res.z - 110.0 + float(k) * 26.0, uTDOutputInfo.res.w - 22.0);
+		float d = length(px - c);
+		if (d &lt; 9.0) {
+			bool cur = on &amp;&amp; k == int(uB.x + 0.5);
+			vec3 lit = (k == 0) ? vec3(1.0, 0.55, 0.15) : vec3(0.95);
+			col = cur ? lit : vec3(0.2);
+		}
+	}
+	// LED de señal
+	if (length(px - vec2(14.0, uTDOutputInfo.res.w - 22.0)) &lt; 6.0) col = on ? vec3(0.3, 0.9, 0.45) : vec3(0.85, 0.2, 0.2);
+	// fase en el compás, abajo
+	if (uv.y &lt; 0.06) {
+		col = vec3(0.16);
+		if (on &amp;&amp; uv.x &lt; uB.y / 4.0) col = vec3(0.3, 0.8, 0.45);
+	}
+	fragColor = TDOutputSwizzle(vec4(col, 1.0));
+}
+</pre></details></div>
+<div><p class="esn"><span data-l="ca" lang="ca">Aquesta part és en castellà.</span><span data-l="es" lang="es"></span><span data-l="en" lang="en">This part is in Spanish.</span></p>
+<details class="fold "><summary>Decisiones de diseño</summary><div class="in md"><ul><li><b>Python solo por mensaje</b> (~30/s, 0,14 ms): el CHOP Execute mira solo <code>measure</code>, que cambia en cada mensaje; no hay Python por frame.</li><li><b>Tempo filtrado</b>: con libclock el reloj ya no salta al cambiar el tempo, pero un tempo que cambia 30 veces por segundo hace temblar los BPM en todos los tiles y en el reloj. Suavizado + redondeo con histéresis → el tempo cambia unas pocas veces por tema.</li><li><b>Fold</b>: los detectores de BPM confunden mitad y doble. Solo con un rango de una octava o más (si no, oscilaría).</li><li><b>Sin señal se mantiene el último tempo</b> (Pulse cerrado, música parada).</li><li><b>Phase Lock sobre el reloj común</b>, no en cada módulo: un solo punto corrige a todos los módulos en Timeline. La corrección <b>nunca hace retroceder el reloj</b> (como mucho medio frame de avance hacia atrás): los módulos no repiten eventos. Hacia delante, como mucho un frame de más.</li><li><b>Bar</b>: corregir 2 beats acelerando se vería unos segundos a doble velocidad; se salta adelante beats enteros, y solo si el desfase dura más de 1 s (Pulse a veces recoloca su compás).</li><li><b>Latency Comp</b> para el retardo de Pulse (audio → detección → OSC), a ajustar a ojo.</li><li><b>Tile que no cocina de más</b>: los textos leen <code>disp</code>, que solo cambia en los eventos.</li></ul></div></details>
+<details class="fold "><summary>Lo que falló y cómo se arregló</summary><div class="in md"><div class="table-wrap"><table><thead><tr><th>Síntoma</th><th>Causa</th><th>Solución</th></tr></thead><tbody><tr><td>Tempo del proyecto temblando (128,02–128,16)</td><td>Sync_BPM_Pulse escribía el BPM en bruto de cada mensaje</td><td>Smooth + Round con histéresis</td></tr><tr><td>Visuales ~0,75 beats desfasados con el BPM exacto</td><td>Nadie alineaba la fase del reloj con la de Pulse</td><td>Phase Lock (error medido 0,16 beats → ±0,02)</td></tr><tr><td>El texto del tile cocinaba cada frame</td><td><code>status()</code> leía <code>absTime</code> dentro de la función: la expresión pasa a depender del tiempo</td><td>Los textos leen <code>disp</code>, actualizado por eventos (<code>exec_signal</code>)</td></tr><tr><td>Al cambiar el Range el tempo pasaba por valores falsos</td><td>El suavizado hacía una rampa de 274 a 137</td><td>Salto directo si cambia más del 8 %</td></tr><tr><td>Info con el puerto dos veces</td><td><code>status</code> ya llevaba &quot;(port N)&quot;</td><td>Se recorta en el tile</td></tr><tr><td>Dos módulos en el mismo puerto escriben los dos el tempo</td><td>Sync_BPM_Pulse seguía activo en el proyecto</td><td>Usar solo pulsesyncCTRL (el antiguo, a <code>tox/Old</code>)</td></tr><tr><td>1.0.1: tras abrir un proyecto guardado, Signal / Phase Lock se comportaban raro un rato</td><td><code>ps_t</code> y <code>ps_bar_t</code> del storage eran de la sesión anterior: absTime vuelve a 0 al abrir y quedaban &quot;en el futuro&quot;</td><td>Un tiempo guardado mayor que absTime cuenta como ninguno (<code>last &lt;= now</code>, <code>0 &lt;= absTime − t</code>, <code>t0 &gt; absTime</code> → reiniciar)</td></tr></tbody></table></div></div></details>
+<details class="fold "><summary>Cuánto cuesta</summary><div class="in md"><p>RTX 3060 laptop: <code>on_msg</code> 0,14 ms por mensaje (~4 ms/s a 30 mensajes/s, repartidos); OSC In + CHOPs ~0,03 ms por frame. Tile (solo visible): fondo GLSL 0,035 ms por frame; textos 0,04–0,06 ms al cambiar el BPM, la señal o el lock.</p></div></details>
+</div>
+</div></section>
+<div class="pn"><a class="r-ctrl" href="powerCTRL.html">← powerCTRL</a><a class="r-ctrl" href="sceneCTRL.html">sceneCTRL →</a></div></div></div></div>
+<script type="application/json" id="mod-data">{"name":"pulsesyncCTRL","ver":"1.0.1","pages":[{"page":"Pulse","pars":[{"n":"Active","l":"Active","s":"Toggle","t":"Active","d":true},{"n":"Port","l":"OSC Port","s":"Int","t":"Port","d":3335,"r":[1024.0,65535.0]},{"n":"Timeout","l":"Signal Timeout (s)","s":"Float","t":"Timeout","d":2.0,"r":[0.2,10.0]},{"n":"Status","l":"Status","s":"Str","t":"Status","ro":1,"e":1},{"n":"Bpmin","l":"BPM (in)","s":"Float","t":"Bpmin","ro":1,"e":1,"r":[0.0,1.0]},{"n":"Confin","l":"Confidence (in)","s":"Float","t":"Confin","ro":1,"e":1,"r":[0.0,1.0]}]},{"page":"Tempo","pars":[{"n":"Apply","l":"Apply to Project Tempo","s":"Toggle","t":"Apply","d":true},{"n":"Minconf","l":"Min Confidence","s":"Float","t":"Minconf","d":0.0,"r":[0.0,5.0]},{"n":"Smooth","l":"Smooth (s)","s":"Float","t":"Smooth","d":0.5,"r":[0.0,5.0]},{"n":"Round","l":"Round (BPM)","s":"Menu","t":"Round","d":"0.1","m":["Off","0.01","0.1","0.5","1"],"mn":["0","0.01","0.1","0.5","1"]},{"n":"Fold","l":"Fold Half / Double","s":"Toggle","t":"Fold","d":true},{"n":"Range1","l":"Range (BPM)","s":"Float","t":"Range","d":80.0,"r":[40.0,240.0]},{"n":"Range2","l":"Range (BPM)","s":"Float","t":"Range","d":170.0,"r":[40.0,240.0]},{"n":"Tempoout","l":"Project Tempo","s":"Float","t":"Tempoout","ro":1,"e":1,"r":[0.0,1.0]}]},{"page":"Phase","pars":[{"n":"Lock","l":"Phase Lock","s":"Menu","t":"Lock","d":"beat","m":["Off","Beat","Bar (4 beats)"],"mn":["off","beat","bar"]},{"n":"Locktime","l":"Lock Time (s)","s":"Float","t":"Locktime","d":2.0,"r":[0.2,10.0]},{"n":"Latency","l":"Latency Comp (ms)","s":"Float","t":"Latency","d":0.0,"r":[-200.0,200.0]},{"n":"Align","l":"Align Now","s":"Pulse","t":"Align"},{"n":"Phaseerr","l":"Phase Error (beats)","s":"Float","t":"Phaseerr","ro":1,"e":1,"r":[0.0,1.0]}]},{"page":"View","pars":[{"n":"Panel","l":"Panel in Node Tile","s":"Toggle","t":"Panel","d":true}]},{"page":"About","pars":[{"n":"Version","l":"Version","s":"Str","t":"Version","ro":1,"d":"1.0.1"},{"n":"Module","l":"Module","s":"Str","t":"Module","ro":1,"d":"pulsesyncCTRL · Módulo 25 · CTRL"},{"n":"Replaces","l":"Replaces","s":"Str","t":"Replaces","ro":1,"d":"Sync_BPM_Pulse"},{"n":"Docs","l":"Docs","s":"Str","t":"Docs","ro":1,"d":"docs/modulos/pulsesyncCTRL_documentacion.md"},{"n":"Author","l":"Author","s":"Str","t":"Author","ro":1,"sec":1,"d":"l1vmet3s.av"},{"n":"License","l":"License","s":"Str","t":"License","ro":1,"d":"CC BY 4.0 · Creative Commons Attribution 4.0 International"},{"n":"Attribution","l":"Attribution","s":"Str","t":"Attribution","ro":1,"d":"pulsesyncCTRL 1.0.1 by l1vmet3s.av, CC BY 4.0"},{"n":"Licenseurl","l":"License URL","s":"Str","t":"Licenseurl","ro":1,"d":"https://creativecommons.org/licenses/by/4.0/"}]}],"net":[{"n":"disp","ty":"constantCHOP","f":"CHOP","x":1050,"y":-450,"w":130,"h":90,"e":[["rate","me.time.rate"],["autoexportroot","parent()"]]},{"n":"live","ty":"constantCHOP","f":"CHOP","x":0,"y":-150,"w":130,"h":90,"e":[["const0value","op('util').module.signal(parent())"],["rate","me.time.rate"],["autoexportroot","parent()"]]},{"n":"out1","ty":"outCHOP","f":"CHOP","x":875,"y":-200,"w":130,"h":90,"i":["sel_bpm"],"e":[["autoexportroot","parent()"]]},{"n":"out2","ty":"outCHOP","f":"CHOP","x":875,"y":-320,"w":130,"h":90,"i":["sel_pulse"],"e":[["autoexportroot","parent()"]]},{"n":"out3","ty":"outCHOP","f":"CHOP","x":875,"y":-440,"w":130,"h":90,"i":["sel_confidence"],"e":[["autoexportroot","parent()"]]},{"n":"out4","ty":"outCHOP","f":"CHOP","x":875,"y":-560,"w":130,"h":90,"i":["sel_all"],"e":[["autoexportroot","parent()"]]},{"n":"util","ty":"textDAT","f":"DAT","x":0,"y":400,"w":130,"h":90},{"n":"state","ty":"constantCHOP","f":"CHOP","x":0,"y":0,"w":130,"h":90,"e":[["rate","me.time.rate"],["autoexportroot","parent()"]]},{"n":"osc_in","ty":"oscinCHOP","f":"CHOP","x":0,"y":200,"w":130,"h":90,"e":[["active","parent().par.Active"],["port","parent().par.Port"],["autoexportroot","parent()"]]},{"n":"sel_all","ty":"selectCHOP","f":"CHOP","x":700,"y":-560,"w":130,"h":90,"i":["null_all"],"e":[["autoexportroot","parent()"]]},{"n":"sel_bpm","ty":"selectCHOP","f":"CHOP","x":700,"y":-200,"w":130,"h":90,"i":["null_all"],"e":[["autoexportroot","parent()"]]},{"n":"exec_osc","ty":"chopexecuteDAT","f":"DAT","x":350,"y":200,"w":130,"h":90,"e":[["fromop","parent()"]],"rf":["null_osc"]},{"n":"libclock","ty":"textDAT","f":"DAT","x":200,"y":400,"w":130,"h":90},{"n":"null_all","ty":"nullCHOP","f":"CHOP","x":350,"y":-75,"w":130,"h":90,"i":["merge_all"],"e":[["autoexportroot","parent()"]]},{"n":"null_osc","ty":"nullCHOP","f":"CHOP","x":175,"y":200,"w":130,"h":90,"i":["osc_in"],"e":[["autoexportroot","parent()"]]},{"n":"panel_bg","ty":"glslTOP","f":"TOP","x":1050,"y":0,"w":130,"h":90,"e":[["vec0valuex","op('null_all')['beat']"],["vec0valuey","op('null_all')['measure']"],["vec0valuez","op('null_all')['signal']"],["vec0valuew","op('null_all')['downbeat']"]],"rf":["panel_shader"]},{"n":"merge_all","ty":"mergeCHOP","f":"CHOP","x":175,"y":-75,"w":130,"h":90,"i":["state","live"],"e":[["autoexportroot","parent()"]]},{"n":"panel_bpm","ty":"textTOP","f":"TOP","x":1050,"y":-300,"w":130,"h":90,"e":[["text","op('util').module.label(parent())"]]},{"n":"sel_pulse","ty":"selectCHOP","f":"CHOP","x":700,"y":-320,"w":130,"h":90,"i":["null_all"],"e":[["autoexportroot","parent()"]]},{"n":"null_panel","ty":"nullTOP","f":"TOP","x":1400,"y":0,"w":130,"h":90,"i":["panel_comp"]},{"n":"panel_comp","ty":"compositeTOP","f":"TOP","x":1225,"y":0,"w":130,"h":90,"i":["panel_bpm","panel_info","panel_bg"]},{"n":"panel_info","ty":"textTOP","f":"TOP","x":1225,"y":-300,"w":130,"h":90,"e":[["text","op('util').module.info(parent())"]]},{"n":"param_exec","ty":"parameterexecuteDAT","f":"DAT","x":525,"y":200,"w":130,"h":90,"e":[["fromop","parent()"]],"rf":[".."]},{"n":"exec_signal","ty":"chopexecuteDAT","f":"DAT","x":525,"y":-75,"w":130,"h":90,"e":[["fromop","parent()"]],"rf":["null_all"]},{"n":"panel_shader","ty":"textDAT","f":"DAT","x":1050,"y":200,"w":130,"h":90},{"n":"sel_confidence","ty":"selectCHOP","f":"CHOP","x":700,"y":-440,"w":130,"h":90,"i":["null_all"],"e":[["autoexportroot","parent()"]]}],"notes":{"Active":"Off = no recibe (el OSC In se desactiva)","Port":"El de Pulse","Timeout":"Sin mensajes durante este tiempo → No signal (se mantiene el tempo)","Status":"Solo lectura: Receiving / No signal (port N) / Off","Bpmin":"Solo lectura: lo que manda Pulse","Confin":"Solo lectura","Apply":"Off = solo salidas, no toca el tempo","Minconf":"Por debajo se mantiene el tempo","Smooth":"Suavizado exponencial; un cambio de más del 8 % salta directo","Round":"Off / 0.01 / 0.1 / 0.5 / 1, con histéresis de 0,75 pasos","Fold":"Lleva el BPM al Range doblando o partiendo por 2","Range1":"Solo pliega si cubre al menos una octava","Range2":"Solo pliega si cubre al menos una octava","Tempoout":"Solo lectura","Locktime":"Rapidez de la corrección (exponencial)","Latency":"Positivo = adelanta los visuales (compensa el retardo de Pulse)","Align":"A la fase de Pulse de golpe","Phaseerr":"Solo lectura; positivo = el reloj va por detrás de la música","Version":"Versión del módulo","Module":"Nombre original del módulo","Docs":"Solo lectura","Author":"Firma","License":"Puedes usarlo, cambiarlo y compartirlo citando a l1vmet3s.av","Attribution":"Texto para citar","Licenseurl":"La licencia entera"},"types":{"chopexecuteDAT":["Executa Python quan canvia un canal: el cop d'un beat, per exemple.","Ejecuta Python cuando cambia un canal: el golpe de un beat, por ejemplo.","Runs Python when a channel changes: a beat hit, for instance."],"compositeTOP":["Barreja dues imatges amb un mode (Over, Add, Multiply…).","Mezcla dos imágenes con un modo (Over, Add, Multiply…).","Blends two images with a mode (Over, Add, Multiply…)."],"constantCHOP":["Números fixos o calculats amb una expressió.","Números fijos o calculados con una expresión.","Fixed numbers, or numbers computed by an expression."],"glslTOP":["Un shader: un petit programa que s'executa per a cada píxel a la GPU.","Un shader: un pequeño programa que se ejecuta para cada píxel en la GPU.","A shader: a small program run for every pixel on the GPU."],"mergeCHOP":["Ajunta canals de diversos CHOP.","Junta canales de varios CHOP.","Joins channels from several CHOPs."],"nullCHOP":["No fa res: és el punt net d'on llegeixen els altres.","No hace nada: es el punto limpio de donde leen los demás.","Does nothing: it's the clean point others read from."],"nullTOP":["No fa res: el punt net d'on llegeixen els altres.","No hace nada: el punto limpio de donde leen los demás.","Does nothing: the clean point others read from."],"oscinCHOP":["Rep números per la xarxa (OSC).","Recibe números por la red (OSC).","Receives numbers over the network (OSC)."],"outCHOP":["Sortida de números del mòdul.","Salida de números del módulo.","The module's number output."],"parameterexecuteDAT":["Executa Python quan canvia un paràmetre del panell.","Ejecuta Python cuando cambia un parámetro del panel.","Runs Python when a panel parameter changes."],"selectCHOP":["Tria canals d'un altre CHOP.","Elige canales de otro CHOP.","Picks channels from another CHOP."],"textDAT":["Text: codi Python, un shader o una nota.","Texto: código Python, un shader o una nota.","Text: Python code, a shader or a note."],"textTOP":["Dibuixa text com a imatge.","Dibuja texto como imagen.","Draws text as an image."]}}</script>
+</main>
+<div class="wrap"><footer><span>l1vmet3s.av · <a href="https://github.com/l1vmet3s/touchdesigner">GitHub</a></span><span class="cc"><b>CC BY 4.0</b> <span data-l="ca" lang="ca"><a href="https://creativecommons.org/licenses/by/4.0/deed.ca">Creative Commons Reconeixement 4.0</a></span><span data-l="es" lang="es"><a href="https://creativecommons.org/licenses/by/4.0/deed.es">Creative Commons Reconocimiento 4.0</a></span><span data-l="en" lang="en"><a href="https://creativecommons.org/licenses/by/4.0/deed.en">Creative Commons Attribution 4.0</a></span></span></footer></div>
+<script src="docs.js"></script>
+</body>
+</html>

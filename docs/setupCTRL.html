@@ -1,0 +1,440 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>setupCTRL · l1vmet3s.av</title>
+<meta name="description" content="The project&#x27;s starting settings in one node: resolution, FPS and the single audio input, with a meter.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Redaction+35:ital,wght@0,400;0,700;1,400&family=Datatype:wdth,wght@50..100,100..900&display=swap">
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+<div class="top"><div class="wrap"><a class="brand" href="index.html">l1vmet3s<span>.av</span></a><nav><a href="index.html" aria-current="page"><span data-l="ca" lang="ca">Mòduls</span><span data-l="es" lang="es">Módulos</span><span data-l="en" lang="en">Modules</span></a><a href="news.html"><span data-l="ca" lang="ca">Novetats</span><span data-l="es" lang="es">Novedades</span><span data-l="en" lang="en">News</span></a><a href="start.html"><span data-l="ca" lang="ca">Començar</span><span data-l="es" lang="es">Empezar</span><span data-l="en" lang="en">Start</span></a><a href="concepts.html"><span data-l="ca" lang="ca">Idees</span><span data-l="es" lang="es">Ideas</span><span data-l="en" lang="en">Ideas</span></a><a href="method.html"><span data-l="ca" lang="ca">Taller</span><span data-l="es" lang="es">Taller</span><span data-l="en" lang="en">Workshop</span></a></nav>
+<div class="langs" role="group" aria-label="Idioma"><button data-lang="ca">CA</button><button data-lang="es">ES</button><button data-lang="en">EN</button></div></div></div>
+<main>
+<div class="r-ctrl"><header class="wrap mh"><div class="crumb"><a href="index.html"><span data-l="ca" lang="ca">Mòduls</span><span data-l="es" lang="es">Módulos</span><span data-l="en" lang="en">Modules</span></a><span>/</span><a href="index.html?fam=CTRL#moduls">CTRL</a></div>
+<h1>setup<i>CTRL</i></h1><p class="lead"><span data-l="ca" lang="ca">Els ajustos d&#x27;entrada del projecte en un node: resolució, FPS i l&#x27;única entrada d&#x27;àudio, amb medidor.</span><span data-l="es" lang="es">Los ajustes de entrada del proyecto en un nodo: resolución, FPS y la única entrada de audio, con medidor.</span><span data-l="en" lang="en">The project&#x27;s starting settings in one node: resolution, FPS and the single audio input, with a meter.</span></p>
+<div class="facts"><span>v<b>1.0.0</b></span><span><b>20</b> <span data-l="ca" lang="ca">controls</span><span data-l="es" lang="es">controles</span><span data-l="en" lang="en">controls</span></span><span><b>36</b> <span data-l="ca" lang="ca">operadors</span><span data-l="es" lang="es">operadores</span><span data-l="en" lang="en">operators</span></span><span><b>370</b> <span data-l="ca" lang="ca">línies de codi</span><span data-l="es" lang="es">líneas de código</span><span data-l="en" lang="en">lines of code</span></span><span><b>13</b> KB</span></div><div class="getbar"><a class="btn primary" href="../tox/CTRL/setupCTRL.tox" download><span data-l="ca" lang="ca">Baixa</span><span data-l="es" lang="es">Descargar</span><span data-l="en" lang="en">Download</span> setupCTRL.tox</a></div></header>
+<div class="wrap mbody"><aside class="rail"><ol><li><a href="#look"><span data-l="ca" lang="ca">Mirar</span><span data-l="es" lang="es">Mirar</span><span data-l="en" lang="en">Look</span></a></li><li><a href="#use"><span data-l="ca" lang="ca">Usar</span><span data-l="es" lang="es">Usar</span><span data-l="en" lang="en">Use</span></a></li><li><a href="#pars"><span data-l="ca" lang="ca">Paràmetres</span><span data-l="es" lang="es">Parámetros</span><span data-l="en" lang="en">Parameters</span></a></li><li><a href="#understand"><span data-l="ca" lang="ca">Entendre</span><span data-l="es" lang="es">Entender</span><span data-l="en" lang="en">Understand</span></a></li><li><a href="#inside"><span data-l="ca" lang="ca">Per dins</span><span data-l="es" lang="es">Por dentro</span><span data-l="en" lang="en">Inside</span></a></li><li><a href="#workshop"><span data-l="ca" lang="ca">Taller</span><span data-l="es" lang="es">Taller</span><span data-l="en" lang="en">Workshop</span></a></li></ol></aside><div>
+<section id="look" aria-label="Look">
+<div class="mimg tile"><img src="img/setupCTRL.webp" width="400" height="200" alt="setupCTRL"></div>
+<div class="ports"><ul><li><em><span data-l="ca" lang="ca">sense entrades</span><span data-l="es" lang="es">sin entradas</span><span data-l="en" lang="en">no inputs</span></em></li></ul><div class="bx">setupCTRL</div><ul class="o"><li><b>out1</b><span class="fm">CHOP</span><em>audio</em></li><li><b>out2</b><span class="fm">CHOP</span><em>level</em></li><li><b>out3</b><span class="fm">CHOP</span><em>project</em></li></ul></div></section>
+<section id="use"><div class="sec-head"><h2><span data-l="ca" lang="ca">Usar</span><span data-l="es" lang="es">Usar</span><span data-l="en" lang="en">Use</span></h2></div><div class="stackv">
+<div class="try"><b><span data-l="ca" lang="ca">Prova això</span><span data-l="es" lang="es">Prueba esto</span><span data-l="en" lang="en">Try this</span></b><p><span data-l="ca" lang="ca">Canvia <code>Ratio</code> a 9:16 amb diversos generadors al projecte: tots s&#x27;adapten alhora.</span><span data-l="es" lang="es">Cambia <code>Ratio</code> a 9:16 con varios generadores en el proyecto: todos se adaptan a la vez.</span><span data-l="en" lang="en">Change <code>Ratio</code> to 9:16 with several generators in the project: they all adapt at once.</span></p></div>
+<p class="esn"><span data-l="ca" lang="ca">Aquesta part és en castellà.</span><span data-l="es" lang="es"></span><span data-l="en" lang="en">This part is in Spanish.</span></p>
+<div class="md" lang="es"><ol><li>Arrastrar <code>tox/CTRL/setupCTRL.tox</code> al proyecto.</li><li><b>Resolution</b>: elegir Ratio y Size (o Free con Width / Height). Swap W/H para girar. Con licencia no comercial se recorta a 1280 px; Status lo avisa.</li><li><b>Project</b>: FPS.</li><li><b>Audio</b>: Audio On, elegir Device por su nombre, Gain / Mute / Channels. Cablear <code>out1</code> a la <code>in1</code> de <a href="audioCTRL.html"><code>audioCTRL</code></a>, <a href="scopeGEN.html"><code>scopeGEN</code></a>, <a href="mediaGEN.html"><code>mediaGEN</code></a>…; <code>out2</code> (rms, peak, clip) para LEDs o medidores; <code>out3</code> para datos del proyecto.</li><li>Si un dispositivo recién conectado no aparece, abrir el desplegable de Device (TD actualiza su lista por su cuenta); Reopen Device reabre el dispositivo elegido.</li></ol></div>
+<h3><span data-l="ca" lang="ca">Va bé amb</span><span data-l="es" lang="es">Va bien con</span><span data-l="en" lang="en">Goes well with</span></h3><div class="mate"><a class="r-src" href="mediaGEN.html">mediaGEN</a><a class="r-ctrl" href="audioCTRL.html">audioCTRL</a><a class="r-src" href="scopeGEN.html">scopeGEN</a><a class="r-src" href="terrain3D.html">terrain3D</a><a class="r-fx" href="switcherMIX.html">switcherMIX</a><a class="r-ctrl" href="beatsyncCTRL.html">beatsyncCTRL</a></div>
+</div></section>
+<section id="pars"><div class="sec-head"><h2><span data-l="ca" lang="ca">Paràmetres</span><span data-l="es" lang="es">Parámetros</span><span data-l="en" lang="en">Parameters</span></h2></div><p class="hint" style="margin-bottom:16px"><span data-l="ca" lang="ca">El panell real del mòdul amb els seus valors per defecte. Prem una fila per saber què fa; les notes són en castellà.</span><span data-l="es" lang="es">El panel real del módulo con sus valores por defecto. Pulsa una fila para saber qué hace.</span><span data-l="en" lang="en">The module's real panel with its default values. Press a row to see what it does; notes are in Spanish.</span></p><div class="pp" id="panel"></div></section>
+<section id="understand"><div class="sec-head"><h2><span data-l="ca" lang="ca">Entendre</span><span data-l="es" lang="es">Entender</span><span data-l="en" lang="en">Understand</span></h2></div><div class="stackv"><p class="big"><span data-l="ca" lang="ca">Escriu la resolució al lloc d&#x27;on la llegeixen tots els altres mòduls, i només quan toques un paràmetre: carregar-lo no canvia res.</span><span data-l="es" lang="es">Escribe la resolución en el sitio de donde la leen todos los demás módulos, y solo cuando tocas un parámetro: cargarlo no cambia nada.</span><span data-l="en" lang="en">It writes the resolution where every other module reads it, and only when you touch a parameter: loading it changes nothing.</span></p>
+<p class="esn"><span data-l="ca" lang="ca">Aquesta part és en castellà.</span><span data-l="es" lang="es"></span><span data-l="en" lang="en">This part is in Spanish.</span></p><div class="cards" lang="es"><div class="card"><h3>Con más detalle</h3><p>La resolución se escribe donde ya la leen los demás módulos, solo al tocar un parámetro: cargarlo no cambia el proyecto, solo ajusta sus menús a él. Con licencia no comercial recorta a 1280 px sin deformar la imagen. El audio solo abre el dispositivo con Audio On, y la ganancia se interpola muestra a muestra, así que Gain y Mute no hacen clic. Tres salidas: audio, nivel (rms, pico, clip) y datos del proyecto. ~0,3 ms de CPU con el audio encendido.</p></div><div class="card"><h3>La idea</h3><p>Empezar un proyecto en un minuto: elegir formato y dispositivo y cablear el audio a audioCTRL, scopeGEN o mediaGEN. La ventana de salida (pantalla externa, Spout, NDI) será otro módulo.</p></div></div>
+</div></section>
+<section id="inside"><div class="sec-head"><h2><span data-l="ca" lang="ca">Per dins</span><span data-l="es" lang="es">Por dentro</span><span data-l="en" lang="en">Inside</span></h2></div><div class="netbar" id="netbar"></div><div class="inside"><div class="net" id="net"></div><aside class="info" id="netinfo" aria-live="polite"></aside></div>
+<div style="margin-top:24px"><p class="esn"><span data-l="ca" lang="ca">Aquesta part és en castellà.</span><span data-l="es" lang="es"></span><span data-l="en" lang="en">This part is in Spanish.</span></p>
+<details class="fold "><summary>El recorrido de la señal <small>esquema en texto</small></summary><div class="in md"><pre class="code">Resolución y FPS
+  parexec (Parameter Execute: Ratio Size Width Height Swap Fps …) → util.apply / util.swap
+  exec (Execute: onStart / onCreate → util.refresh; onFrameStart → util.watch)
+  util.apply: calcula (ancho, alto) de los pars → recorta al límite de la licencia → escribe w / h en el Container al
+              que apunta /perform (winop) y project.cookRate → sync
+  const_project → null_project → out3 (project: width, height, aspect, fps; valores REALES del proyecto)
+
+Audio
+  devices (Table: nombre interno de TD, etiqueta) ← util.sync_devices (lista de audioIn.device)
+  audioIn (Audio Device In; device = util.dev_name; active = Audio) ─┬→ chsw (Switch: Channels) 0 stereo
+                                                                      ├→ ch_mono (Math avg) ──────────────→ 1 mono
+                                                                      ├→ ch_left (Select chan1) ──────────→ 2 left
+                                                                      └→ ch_right (Select chan2) ─────────→ 3 right
+  chsw → audio_gain (Math, interppars: Gain dB / Mute sin clics) → null_audio → out1 (audio)
+  Nivel (sobre null_audio):
+    lv_rms (Analyze rmspower) → lv_rms_m (avg canales) → lv_rms_lag → lv_rms_n ─────────────┐
+    lv_sq (cuadrado) → lv_max (Analyze max) → lv_peak (max canales, raíz) → lv_peak_lag → lv_peak_n ─┼→ lv_all
+    lv_peak → lv_clip_m (0,99–1 → 0–1) → lv_clip_lim → lv_clip_lag → lv_clip_n ──────────────┘   → null_level → out2
+
+Tile
+  tile_dat (texto) → tile_text (izquierda) → tile_meter (GLSL: barra −60…0 dB, RMS, pico, LED de clip) → null_tile</pre></div></details>
+<details class="fold "><summary>Operador a operador <small>configuración clave</small></summary><div class="in md"><div class="table-wrap"><table><thead><tr><th>Operador</th><th>Configuración clave</th></tr></thead><tbody><tr><td><code>util</code></td><td>Texto Python (build1 + fase 2 de build2): resolución, límite de licencia, detección de menús, audio_line, dispositivos</td></tr><tr><td><code>parexec</code></td><td>Parameter Execute sobre <code>..</code> con <code>Ratio Size Width Height Swap Fps Audio Refresh Gain Mute Channels</code> (valueChange y onPulse); callbacks → <code>util.on_par</code></td></tr><tr><td><code>exec</code></td><td>Execute DAT: onStart / onCreate → <code>util.refresh</code> (lee el proyecto, no lo toca); onFrameStart → <code>util.watch</code> (~17 µs)</td></tr><tr><td><code>const_project</code></td><td>Constant CHOP <code>width</code> <code>height</code> <code>aspect</code> <code>fps</code>; los escribe <code>util.sync</code> solo si cambian</td></tr><tr><td><code>devices</code></td><td>Table DAT (nombre interno de TD, etiqueta); la rellena <code>util.sync_devices</code> cuando cambia la lista de <code>audioIn.par.device</code></td></tr><tr><td><code>audioIn</code></td><td>Audio Device In: <code>device = mod(&#x27;util&#x27;).dev_name(parent(), op(&#x27;devices&#x27;).text)</code>, <code>active = parent().par.Audio.eval()</code>, <code>format = stereo</code>, <code>errormissing = Off</code></td></tr><tr><td><code>ch_mono</code> / <code>ch_left</code> / <code>ch_right</code></td><td>Math <code>chanop = avg</code> · Select <code>chan1</code> · Select <code>chan2</code></td></tr><tr><td><code>chsw</code></td><td>Switch CHOP, <code>index = [&#x27;stereo&#x27;, &#x27;mono&#x27;, &#x27;left&#x27;, &#x27;right&#x27;].index(parent().par.Channels.eval())</code></td></tr><tr><td><code>audio_gain</code></td><td>Math, <b><code>interppars</code> On</b>, <code>gain = 0 si Mute, si no 10 ** (Gain / 20)</code>: el par se interpola por muestra dentro del bloque</td></tr><tr><td><code>lv_rms</code> … <code>lv_rms_n</code></td><td>Analyze <code>rmspower</code> → Math <code>chanop = avg</code> → Lag (0,02 / 0,2 s) → Rename <code>rms</code></td></tr><tr><td><code>lv_sq</code> … <code>lv_peak_n</code></td><td>Math <code>preop = square</code> → Analyze <code>maximum</code> → Math <code>chanop = max</code>, <code>postop = root</code> → Lag (0 / 0,3 s) → Rename <code>peak</code></td></tr><tr><td><code>lv_clip_m</code> … <code>lv_clip_n</code></td><td>Math rango 0,99–1 → 0–1 → Limit clamp 0–1 → Lag (0 / 1 s) → Rename <code>clip</code> (1 = ha llegado a 0 dBFS, decae ~1 s)</td></tr><tr><td><code>out1</code> / <code>out2</code> / <code>out3</code></td><td>Out CHOP con <code>label</code> <code>audio</code> / <code>level</code> / <code>project</code></td></tr><tr><td><code>tile_dat</code></td><td>Text DAT de 4 líneas (resolución, ratio · FPS, estado, audio), reescrito solo si cambia</td></tr><tr><td><code>tile_text</code></td><td>Text TOP 400 × 200, fuente 30 px, alineado a la izquierda, flúor sobre negro, <code>dat = tile_dat</code></td></tr><tr><td><code>tile_meter</code></td><td>GLSL TOP: <code>uLevel</code> = (rms, peak, clip, audio On) por expresión (<code>util.lv</code>, 0 si el CHOP no tiene canales); solo cocina con el tile visible</td></tr><tr><td>COMP</td><td><code>opviewer = ./null_tile</code>, <code>showCustomOnly = True</code></td></tr></tbody></table></div></div></details>
+</div>
+</section>
+<section id="workshop"><div class="sec-head"><h2><span data-l="ca" lang="ca">Taller</span><span data-l="es" lang="es">Taller</span><span data-l="en" lang="en">Workshop</span></h2></div><div class="stackv">
+<h3><span data-l="ca" lang="ca">El codi</span><span data-l="es" lang="es">El código</span><span data-l="en" lang="en">The code</span></h3><div><details class="fold src" id="src-exec"><summary><code>exec</code> <small>python · 18 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python">def onStart():
+	op(&#x27;util&#x27;).module.refresh(parent())
+	return
+
+def onCreate():
+	op(&#x27;util&#x27;).module.refresh(parent())
+	return
+
+def onExit():
+	return
+
+def onFrameStart(frame):
+	op(&#x27;util&#x27;).module.watch(parent())
+	return
+
+def onFrameEnd(frame):
+	return
+</pre></details><details class="fold src" id="src-util"><summary><code>util</code> <small>python · 294 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python"># setupCTRL util — fase 1: resolución + FPS
+from math import gcd
+
+RATIOS = ((&#x27;16_9&#x27;, 16, 9), (&#x27;9_16&#x27;, 9, 16), (&#x27;1_1&#x27;, 1, 1), (&#x27;4_5&#x27;, 4, 5), (&#x27;4_3&#x27;, 4, 3), (&#x27;21_9&#x27;, 21, 9))
+SIZES = (480, 720, 1080, 1440, 2160)
+FPS_MENU = (24, 25, 30, 50, 60)
+LIMIT = {}      # límite de la licencia (px por el lado largo), medido una vez
+STATE = {}      # comp.path -&gt; (resolución, fps) vista por última vez
+TILE_LINES = [] # enganche: funciones f(comp) -&gt; línea de texto extra del tile (las añade la fase 2)
+
+def even(x):
+	return max(2, int(round(x / 2.0)) * 2)
+
+def target_op():
+	win = op(&#x27;/perform&#x27;)
+	c = win.par.winop.eval() if win is not None else None
+	if c is not None and hasattr(c.par, &#x27;w&#x27;) and hasattr(c.par, &#x27;h&#x27;):
+		return c
+	return None
+
+def project_size():
+	c = target_op()
+	if c is None:
+		return 1280, 720
+	return int(c.par.w.eval()), int(c.par.h.eval())
+
+def max_side(comp):
+	if &#x27;v&#x27; not in LIMIT:
+		v = 4096
+		t = None
+		try:
+			t = comp.create(constantTOP, &#x27;_probe&#x27;)
+			t.par.outputresolution = &#x27;custom&#x27;
+			t.par.resolutionw = 4096
+			t.par.resolutionh = 64
+			t.cook(force=True)
+			v = int(t.width)
+		except Exception as e:
+			print(&#x27;setupCTRL: no pude medir el límite de resolución:&#x27;, e)
+		finally:
+			if t is not None:
+				t.destroy()
+		LIMIT[&#x27;v&#x27;] = v
+	return LIMIT[&#x27;v&#x27;]
+
+def size_for(rw, rh, s):
+	if rw &gt;= rh:
+		return even(s * rw / float(rh)), s
+	return s, even(s * rh / float(rw))
+
+def compute(comp):
+	# (ancho, alto, recortado) que corresponden a los pars
+	ratio = comp.par.Ratio.eval()
+	if ratio == &#x27;free&#x27;:
+		w, h = int(comp.par.Width.eval()), int(comp.par.Height.eval())
+	else:
+		rw, rh = [(a, b) for k, a, b in RATIOS if k == ratio][0]
+		w, h = size_for(rw, rh, int(comp.par.Size.eval()))
+	w, h = max(2, w), max(2, h)
+	lim = max_side(comp)
+	m = max(w, h)
+	clamped = m &gt; lim
+	if clamped:
+		k = lim / float(m)
+		w, h = min(even(w * k), lim), min(even(h * k), lim)
+	return w, h, clamped
+
+def ratio_text(w, h):
+	if h &lt;= 0:
+		return &#x27;-&#x27;
+	for key, rw, rh in RATIOS:
+		if abs(w / float(h) - rw / float(rh)) &lt; 0.01:
+			return &#x27;%d:%d&#x27; % (rw, rh)
+	g = gcd(w, h)
+	a, b = w // g, h // g
+	if max(a, b) &lt;= 32:
+		return &#x27;%d:%d&#x27; % (a, b)
+	return &#x27;%.2f:1&#x27; % (w / float(h))
+
+def _set(p, v):
+	if p.eval() != v:
+		p.val = v
+
+def _wh_pars(comp, w, h):
+	# fuera de Free, Width / Height muestran la resolución calculada (para que Free parta de ella)
+	if comp.par.Ratio.eval() != &#x27;free&#x27;:
+		_set(comp.par.Width, w)
+		_set(comp.par.Height, h)
+
+def status_of(comp):
+	w, h = project_size()
+	tw, th, clamped = compute(comp)
+	if (w, h) != (tw, th):
+		return &#x27;outside&#x27;, &#x27;Project is %d x %d (changed outside)&#x27; % (w, h), &#x27;SET OUTSIDE&#x27;
+	if clamped:
+		lim = max_side(comp)
+		return &#x27;limit&#x27;, &#x27;Limited to %d px (license)&#x27; % lim, &#x27;MAX %d PX&#x27; % lim
+	return &#x27;ok&#x27;, &#x27;OK&#x27;, &#x27;OK&#x27;
+
+def sync(comp):
+	# refleja el estado REAL del proyecto: out3, Status y tile (solo escribe lo que cambia)
+	w, h = project_size()
+	fps = float(project.cookRate)
+	cc = comp.op(&#x27;const_project&#x27;)
+	for i, v in enumerate((w, h, w / float(h), fps)):
+		_set(getattr(cc.par, &#x27;const%dvalue&#x27; % i), v)
+	kind, status, short = status_of(comp)
+	st = comp.par.Status
+	if st.eval() != status:
+		st.readOnly = False
+		st.val = status
+		st.readOnly = True
+	txt = &#x27;%d x %d&#x27; % (w, h)
+	txt = txt.replace(&#x27; x &#x27;, &#x27; &#x27; + chr(215) + &#x27; &#x27;)
+	txt += chr(10) + &#x27;%s %s %g FPS&#x27; % (ratio_text(w, h), chr(183), fps) + chr(10) + short
+	for f in TILE_LINES:
+		try:
+			txt += chr(10) + f(comp)
+		except Exception as e:
+			print(&#x27;setupCTRL: línea del tile:&#x27;, e)
+	d = comp.op(&#x27;tile_dat&#x27;)
+	if d.text != txt:
+		d.text = txt
+	STATE[comp.path] = ((w, h), fps)
+
+def apply(comp):
+	c = target_op()
+	if c is None:
+		print(&#x27;setupCTRL: /perform no apunta a un Container con Width / Height&#x27;)
+		return
+	w, h, clamped = compute(comp)
+	if (int(c.par.w.eval()), int(c.par.h.eval())) != (w, h):
+		if c.par.w.mode == ParMode.CONSTANT and c.par.h.mode == ParMode.CONSTANT:
+			c.par.w = w
+			c.par.h = h
+		else:
+			print(&#x27;setupCTRL: Width / Height de %s están en modo expresión: no se escriben&#x27; % c.path)
+	fps = int(comp.par.Fps.eval())
+	if abs(float(project.cookRate) - fps) &gt; 1e-6:
+		project.cookRate = fps
+	_wh_pars(comp, w, h)
+	sync(comp)
+
+def swap(comp):
+	r = comp.par.Ratio.eval()
+	pair = {&#x27;16_9&#x27;: &#x27;9_16&#x27;, &#x27;9_16&#x27;: &#x27;16_9&#x27;}
+	if r in pair:
+		comp.par.Ratio = pair[r]
+	else:
+		w, h, c = compute(comp)
+		comp.par.Width = h
+		comp.par.Height = w
+		comp.par.Ratio = &#x27;free&#x27;
+	apply(comp)
+
+def detect(comp):
+	# ajusta los menús al proyecto real SOLO si los pars no reproducen su resolución
+	w, h = project_size()
+	tw, th, c = compute(comp)
+	if (tw, th) != (w, h):
+		found = None
+		for key, rw, rh in RATIOS:
+			for s in SIZES:
+				if size_for(rw, rh, s) == (w, h):
+					found = (key, s)
+					break
+			if found:
+				break
+		if found:
+			comp.par.Ratio = found[0]
+			comp.par.Size = str(found[1])
+		else:
+			comp.par.Width = w
+			comp.par.Height = h
+			comp.par.Ratio = &#x27;free&#x27;
+	_wh_pars(comp, w, h)
+	fps = int(round(float(project.cookRate)))
+	if fps in FPS_MENU and abs(float(project.cookRate) - fps) &lt; 1e-6 and int(comp.par.Fps.eval()) != fps:
+		comp.par.Fps = str(fps)
+
+def refresh(comp):
+	detect(comp)
+	sync(comp)
+
+def watch(comp):
+	key = (project_size(), float(project.cookRate))
+	if STATE.get(comp.path) != key:
+		sync(comp)
+
+def on_par(comp, par):
+	n = par.name
+	if n == &#x27;Swap&#x27;:
+		swap(comp)
+	elif n in (&#x27;Ratio&#x27;, &#x27;Size&#x27;, &#x27;Width&#x27;, &#x27;Height&#x27;, &#x27;Fps&#x27;):
+		apply(comp)
+
+# ---- fase 2 ----
+
+def audio_line(comp):
+	if not comp.par.Audio.eval():
+		return &#x27;AUDIO OFF&#x27;
+	if comp.par.Mute.eval():
+		return &#x27;AUDIO MUTED&#x27;
+	g = (&#x27;%+.1f&#x27; % comp.par.Gain.eval()).rstrip(&#x27;0&#x27;).rstrip(&#x27;.&#x27;)
+	return &#x27;AUDIO &#x27; + g + &#x27; DB&#x27;
+
+def lv(c, name):
+	# valor de un canal de nivel; 0 si el CHOP no tiene canales (Audio Off)
+	if c.numChans == 0:
+		return 0.0
+	ch = c.chan(name)
+	return float(ch.eval()) if ch is not None else 0.0
+
+DEV_KEY = {}
+
+def dev_name(comp, table_text):
+	# nombre interno de TouchDesigner (con el GUID de Windows) del dispositivo elegido en Device, que guarda su
+	# ETIQUETA; &#x27;default&#x27; si no está en la lista de TD. table_text crea la dependencia con la tabla.
+	val = comp.par.Device.eval()
+	if val == &#x27;default&#x27;:
+		return &#x27;default&#x27;
+	d = comp.op(&#x27;devices&#x27;)
+	for r in range(d.numRows):
+		if d[r, 1].val == val:
+			return d[r, 0].val
+	return &#x27;default&#x27;
+
+def sync_devices(comp):
+	# Device muestra y guarda la etiqueta legible; la tabla devices (nombre interno, etiqueta) sale de la lista de TD,
+	# se vuelve a mirar cada frame (unos µs) y el menú sigue a la lista cuando TD la actualiza.
+	ad = comp.op(&#x27;audioIn&#x27;)
+	d = comp.op(&#x27;devices&#x27;)
+	if ad is None or d is None:
+		return
+	names, labels = list(ad.par.device.menuNames), list(ad.par.device.menuLabels)
+	key = tuple(names)
+	if DEV_KEY.get(comp.path) == key:
+		return
+	DEV_KEY[comp.path] = key
+	d.clear()
+	for n, l in zip(names, labels):
+		d.appendRow([n, l])
+	cur = comp.par.Device
+	if list(cur.menuLabels) != labels:
+		cur.menuNames = list(labels)
+		cur.menuLabels = list(labels)
+	v = cur.eval()
+	if v not in labels and v in names:      # guardado con el nombre interno (versión anterior): pasa a la etiqueta
+		cur.val = labels[names.index(v)]
+
+def refresh_audio(comp):
+	# Reopen Device: vuelve a leer la lista de dispositivos y reabre el Audio Device In (Active Off, y On 3 frames
+	# después). El par active es una expresión: se cambia a constante y se restaura en reopen.
+	ad = comp.op(&#x27;audioIn&#x27;)
+	if ad is None:
+		return
+	DEV_KEY.pop(comp.path, None)
+	sync_devices(comp)
+	if comp.par.Audio.eval():
+		ap = ad.par.active
+		ap.mode = ParMode.CONSTANT
+		ap.val = False
+		run(&quot;op(&#x27;&quot; + comp.path + &quot;&#x27;).op(&#x27;util&#x27;).module.reopen(&#x27;&quot; + comp.path + &quot;&#x27;)&quot;, delayFrames=3)
+
+def reopen(path):
+	comp = op(path)
+	if comp is None or comp.op(&#x27;audioIn&#x27;) is None:
+		return
+	ap = comp.op(&#x27;audioIn&#x27;).par.active
+	ap.expr = &quot;parent().par.Audio.eval()&quot;
+	ap.mode = ParMode.EXPRESSION
+
+TILE_LINES[:] = [audio_line]
+AUDIO_PARS = (&#x27;Audio&#x27;, &#x27;Gain&#x27;, &#x27;Mute&#x27;, &#x27;Channels&#x27;)
+_on_par_b1 = on_par
+_refresh_b1 = refresh
+_watch_b1 = watch
+
+def refresh(comp):
+	sync_devices(comp)
+	_refresh_b1(comp)
+
+def watch(comp):
+	sync_devices(comp)
+	_watch_b1(comp)
+
+def on_par(comp, par):
+	if par.name == &#x27;Refresh&#x27;:
+		refresh_audio(comp)
+	elif par.name in AUDIO_PARS:
+		sync(comp)
+	else:
+		_on_par_b1(comp, par)
+</pre></details><details class="fold src" id="src-parexec"><summary><code>parexec</code> <small>python · 20 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python">def onValueChange(par, prev):
+	op(&#x27;util&#x27;).module.on_par(parent(), par)
+	return
+
+def onPulse(par):
+	op(&#x27;util&#x27;).module.on_par(parent(), par)
+	return
+
+def onExpressionChange(par, val, prev):
+	return
+
+def onExportChange(par, val, prev):
+	return
+
+def onEnableChange(par, val, prev):
+	return
+
+def onModeChange(par, val, prev):
+	return
+</pre></details><details class="fold src" id="src-tile_dat"><summary><code>tile_dat</code> <small>text · 4 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="text">1280 × 720
+16:9 · 60 FPS
+OK
+AUDIO OFF</pre></details><details class="fold src" id="src-tile_meter_shader"><summary><code>tile_meter_shader</code> <small>glsl · 34 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="glsl">// setupCTRL: medidor del tile. Barra de -60 a 0 dB (RMS relleno, pico en línea) y LED de clip, a la derecha del texto.
+uniform vec4 uLevel;    // rms, peak, clip (0..1), audio on (0 / 1)
+out vec4 fragColor;
+
+float db01(float v) {
+	return clamp((20.0 * log(max(v, 1e-5)) / log(10.0) + 60.0) / 60.0, 0.0, 1.0);
+}
+float box(vec2 p, vec2 lo, vec2 hi) {
+	return step(lo.x, p.x) * step(p.x, hi.x) * step(lo.y, p.y) * step(p.y, hi.y);
+}
+void main() {
+	vec4 base = texture(sTD2DInputs[0], vUV.st);
+	vec2 res = uTD2DInfos[0].res.zw;
+	vec2 p = floor(vUV.st * res) + 0.5;
+	vec3 flu = vec3(0.8627, 1.0, 0.1804);
+	float on = uLevel.w;
+	float dim = mix(0.35, 1.0, on);
+	vec2 b0 = vec2(res.x - 64.0, 14.0), b1 = vec2(res.x - 24.0, 164.0);
+	vec2 l0 = vec2(res.x - 64.0, 174.0), l1 = vec2(res.x - 24.0, 190.0);
+	float line = box(p, b0, b1) - box(p, b0 + 1.0, b1 - 1.0);
+	float inner = box(p, b0 + 1.0, b1 - 1.0);
+	float h = b1.y - b0.y - 2.0;
+	float yr = b0.y + 1.0 + h * db01(uLevel.x);
+	float yp = b0.y + 1.0 + h * db01(uLevel.y);
+	float fill = inner * step(p.y, yr) * on;
+	float pk = inner * step(abs(p.y - yp), 1.0) * on;
+	float led = box(p, l0 + 1.0, l1 - 1.0) * step(0.5, uLevel.z) * on;
+	float ledLine = box(p, l0, l1) - box(p, l0 + 1.0, l1 - 1.0);
+	vec3 c = base.rgb;
+	c = mix(c, flu * dim, clamp(line + ledLine, 0.0, 1.0));
+	c = mix(c, flu, max(max(fill, pk), led));
+	fragColor = TDOutputSwizzle(vec4(c, 1.0));
+}
+</pre></details></div>
+<div><p class="esn"><span data-l="ca" lang="ca">Aquesta part és en castellà.</span><span data-l="es" lang="es"></span><span data-l="en" lang="en">This part is in Spanish.</span></p>
+<details class="fold "><summary>Decisiones de diseño</summary><div class="in md"><ul><li><b>Un solo módulo.</b> Resolución, FPS y audio son &quot;las entradas del proyecto&quot;: un nodo y un tile. El audio solo abre el dispositivo con Audio On.</li><li><b>La resolución se escribe donde ya la leen los módulos</b> (<code>/perform</code> → <code>winop</code> → <code>w</code> / <code>h</code>, única ruta absoluta del módulo, deliberada, como el <code>size()</code> de mediaGEN): los módulos en modo Project la siguen al momento.</li><li><b>Solo se escribe al tocar un par.</b> Cargar o crear el módulo <b>no</b> toca el proyecto: lee su resolución y, si los pars no la reproducen, ajusta los menús a ella (primero Ratio / Size exactos, si no, Free). <code>apply</code> es idempotente: compara con lo que ya hay y no escribe si coincide.</li><li><b>Size = lado corto</b> (como 720p / 1080p). Con lado largo, 16:9 a 1080 daba 1080 × 608.</li><li><b>Límite de la licencia medido, no supuesto</b>: <code>app.licenseType</code> no existe; un TOP temporal de 4096 × 64 sale a 1280 × 20, así que el ancho es el límite (en una licencia comercial saldría más). Se recorta <b>conservando el ratio</b> (1920 × 1080 → 1280 × 720; 4:5 a 1080 → 1024 × 1280). Status lo avisa.</li><li><b><code>out3</code> y Status dicen la realidad</b>, no los menús: si alguien cambia el tamaño desde fuera, &quot;changed outside&quot;.</li><li><b>Audio Off por defecto</b>: el export carga sin ocupar ningún dispositivo.</li><li><b>Gain y Mute sin clics con <code>interppars</code></b> del Math CHOP: interpola el par muestra a muestra dentro del bloque (sin Lag ni Script CHOP). Medido: el salto máximo entre muestras es el de la propia señal (0,0313) en Mute, al quitarlo y en saltos de ganancia.</li><li><b>Device guarda la etiqueta legible</b>, no el nombre interno de TD (que lleva el GUID de Windows y un índice). Una tabla <code>devices</code> traduce; los valores guardados con el nombre interno (versión anterior) se pasan a etiqueta; un dispositivo que no está en la lista de TD vuelve a <code>default</code>.</li><li><b>Reopen Device, no &quot;Refresh&quot;</b>: reabre el Audio Device In y relee la lista; no puede forzar a TD a reenumerar los dispositivos de Windows (ver §7).</li><li><b>Sin menú Driver / ASIO</b> (se probó, con Inputs, y el autor lo quitó): con el driver estándar ve la mesa y todo lo que usa.</li><li><b>Channels = Stereo por defecto</b>: pasa la señal tal cual. Right con un dispositivo mono sale vacío.</li><li><b>Ventana de salida, Spout / NDI, tempo manual y color de fondo quedan fuera</b>: la salida irá en un módulo Out; el tempo ya lo escriben <a href="beatsyncCTRL.html"><code>beatsyncCTRL</code></a> y <a href="pulsesyncCTRL.html"><code>pulsesyncCTRL</code></a>.</li></ul></div></details>
+<details class="fold "><summary>Lo que falló y cómo se arregló</summary><div class="in md"><div class="table-wrap"><table><thead><tr><th>Síntoma</th><th>Causa</th><th>Solución</th></tr></thead><tbody><tr><td>Aviso &quot;tile_text no tiene par borderspace&quot;</td><td>En esta build el margen del Text TOP es <code>borderspace1</code> / <code>borderspace2</code> (#108)</td><td>Poner los dos</td></tr><tr><td><code>app.licenseType</code> no existe</td><td>TD no expone la licencia</td><td>Medir el límite con un TOP temporal (destruido después)</td></tr><tr><td>21:9 a 720 recortado daba 1280 × 550</td><td>Al recortar se redondeaba a entero y se subía a par (+1)</td><td><code>even(w · k)</code>: al par más cercano (1280 × 548)</td></tr><tr><td>En la prueba, Mono Mix daba 0,5 y Left salía como <code>chan2</code></td><td>Al sustituir la fuente de prueba, el Switch CHOP perdió su entrada 1 y las demás se desplazaron (#290)</td><td>Desconectar todas las entradas y conectar en orden; comprobar <code>inputs</code></td></tr><tr><td>La mesa (DN32-LIVE) no aparecía en Device</td><td>TD no había releído su lista de dispositivos de entrada tras conectarla; Windows sí la veía (<code>Get-PnpDevice -Class AudioEndpoint</code>)</td><td>Ninguna acción por Python la fuerza (Audio Device Out, recorrer drivers, <code>resetAudioOnDeviceChange</code>); se actualizó sola más tarde y el menú la sigue. Mi conclusión de &quot;reinicia TD / usa ASIO&quot; era errónea</td></tr><tr><td>Device mostraba `{0.0.1.00000000}.{GUID}</td><td></td><td>VoiceMeeter_Output_…</td><td></td><td>3`</td><td>StrMenu con <code>menuSource</code> al par del Audio Device In: el valor es el nombre interno</td><td>Menú de etiquetas + tabla <code>devices</code> + <code>dev_name</code> (con migración del valor viejo)</td></tr><tr><td>Tras <code>loadTox</code> y cambiar pars en la misma llamada, el tile seguía en AUDIO OFF</td><td>El Parameter Execute no avisa de cambios anteriores a su primer cook (#315)</td><td>En la prueba, cargar y cambiar en llamadas distintas; en uso real no ocurre</td></tr><tr><td>Right con un dispositivo mono: <code>out1</code> vacío</td><td><code>ch_right</code> selecciona <code>chan2</code></td><td>Limitación conocida: usar Stereo, Left o Mono Mix</td></tr><tr><td>Dispositivo guardado que ya no existe → suena el <code>default</code> sin aviso</td><td><code>errormissing</code> Off</td><td>Vuelve a <code>default</code> a propósito; un Status de audio queda propuesto</td></tr></tbody></table></div></div></details>
+<details class="fold "><summary>Cuánto cuesta</summary><div class="in md"><p>Medido en TouchDesigner 2025.33230, 60 fps, 90 frames, audio On con el tile visible:</p>
+<div class="table-wrap"><table><thead><tr><th>Pieza</th><th>Coste</th></tr></thead><tbody><tr><td>Audio Off</td><td>nada cocina; <code>watch</code> ~17 µs por frame (lista de dispositivos + resolución + FPS)</td></tr><tr><td><code>audioIn</code></td><td>0,14 ms de CPU</td></tr><tr><td>Cadena de audio y nivel (Switch, Math, Analyze, Lag…)</td><td>~0,05 ms de CPU en total (<code>audio_gain</code> 0,009 ms)</td></tr><tr><td><code>tile_meter</code></td><td>0,09 ms de CPU + 0,04 ms de GPU (solo con el tile visible)</td></tr><tr><td><code>tile_text</code></td><td>un cook (0,12 ms) solo cuando cambia el texto</td></tr><tr><td><b>Total con audio On</b></td><td><b>~0,3 ms de CPU, 0,04 ms de GPU</b></td></tr></tbody></table></div></div></details>
+</div>
+</div></section>
+<div class="pn"><a class="r-ctrl" href="sceneCTRL.html">← sceneCTRL</a><a class="r-ctrl" href="stepseqCTRL.html">stepseqCTRL →</a></div></div></div></div>
+<script type="application/json" id="mod-data">{"name":"setupCTRL","ver":"1.0.0","pages":[{"page":"Resolution","pars":[{"n":"Ratio","l":"Ratio","s":"Menu","t":"Ratio","d":"16_9","m":["16:9","9:16","1:1","4:5","4:3","21:9","Free"],"mn":["16_9","9_16","1_1","4_5","4_3","21_9","free"]},{"n":"Size","l":"Size (short side)","s":"Menu","t":"Size","d":"720","m":["480","720 (HD)","1080 (Full HD)","1440 (QHD)","2160 (4K)"],"mn":["480","720","1080","1440","2160"]},{"n":"Width","l":"Width","s":"Int","t":"Width","d":1280,"r":[2.0,4096.0]},{"n":"Height","l":"Height","s":"Int","t":"Height","d":720,"r":[2.0,4096.0]},{"n":"Swap","l":"Swap W/H","s":"Pulse","t":"Swap"},{"n":"Status","l":"Status","s":"Str","t":"Status","ro":1,"d":"OK"}]},{"page":"Project","pars":[{"n":"Fps","l":"FPS","s":"Menu","t":"Fps","d":"60","m":["24","25","30","50","60"],"mn":["24","25","30","50","60"]}]},{"page":"Audio","pars":[{"n":"Audio","l":"Audio","s":"Toggle","t":"Audio","d":false},{"n":"Device","l":"Device","s":"StrMenu","t":"Device","d":"default","m":["default","IN 1-2 (KLARK TEKNIK DN32-LIVE)","Webcam 4 (NDI Webcam Audio)","VoiceMeeter Output (VB-Audio VoiceMeeter VAIO)","Webcam 1 (NDI Webcam Audio)","Webcam 3 (NDI Webcam Audio)","Microphone Array (Realtek(R) Audio)","Webcam 2 (NDI Webcam Audio)","IN 7-8 (KLARK TEKNIK DN32-LIVE)","IN 5-6 (KLARK TEKNIK DN32-LIVE)","IN 1-8 (KLARK TEKNIK DN32-LIVE)","IN 3-4 (KLARK TEKNIK DN32-LIVE)"],"mn":["default","IN 1-2 (KLARK TEKNIK DN32-LIVE)","Webcam 4 (NDI Webcam Audio)","VoiceMeeter Output (VB-Audio VoiceMeeter VAIO)","Webcam 1 (NDI Webcam Audio)","Webcam 3 (NDI Webcam Audio)","Microphone Array (Realtek(R) Audio)","Webcam 2 (NDI Webcam Audio)","IN 7-8 (KLARK TEKNIK DN32-LIVE)","IN 5-6 (KLARK TEKNIK DN32-LIVE)","IN 1-8 (KLARK TEKNIK DN32-LIVE)","IN 3-4 (KLARK TEKNIK DN32-LIVE)"]},{"n":"Refresh","l":"Reopen Device","s":"Pulse","t":"Refresh"},{"n":"Gain","l":"Gain (dB)","s":"Float","t":"Gain","d":0.0,"r":[-60.0,24.0]},{"n":"Mute","l":"Mute","s":"Toggle","t":"Mute","d":false},{"n":"Channels","l":"Channels","s":"Menu","t":"Channels","d":"stereo","m":["Stereo","Mono Mix","Left","Right"],"mn":["stereo","mono","left","right"]}]},{"page":"About","pars":[{"n":"Version","l":"Version","s":"Str","t":"Version","ro":1,"d":"1.0.0"},{"n":"Module","l":"Module","s":"Str","t":"Module","ro":1,"d":"setupCTRL · Módulo 45 · CTRL"},{"n":"Docs","l":"Docs","s":"Str","t":"Docs","ro":1,"d":"docs/modulos/setupCTRL_documentacion.md"},{"n":"Author","l":"Author","s":"Str","t":"Author","ro":1,"sec":1,"d":"l1vmet3s.av"},{"n":"License","l":"License","s":"Str","t":"License","ro":1,"d":"CC BY 4.0 · Creative Commons Attribution 4.0 International"},{"n":"Attribution","l":"Attribution","s":"Str","t":"Attribution","ro":1,"d":"setupCTRL 1.0.0 by l1vmet3s.av, CC BY 4.0"},{"n":"Licenseurl","l":"License URL","s":"Str","t":"Licenseurl","ro":1,"d":"https://creativecommons.org/licenses/by/4.0/"}]}],"net":[{"n":"chsw","ty":"switchCHOP","f":"CHOP","x":350,"y":-600,"w":130,"h":90,"i":["audioIn","ch_mono","ch_left","ch_right"],"e":[["index","['stereo', 'mono', 'left', 'right'].index(parent().par.Channels.eval())"],["autoexportroot","parent()"]]},{"n":"exec","ty":"executeDAT","f":"DAT","x":350,"y":250,"w":130,"h":90,"e":[["fromop","parent()"]]},{"n":"out1","ty":"outCHOP","f":"CHOP","x":875,"y":-600,"w":130,"h":90,"i":["null_audio"],"e":[["autoexportroot","parent()"]]},{"n":"out2","ty":"outCHOP","f":"CHOP","x":2450,"y":-900,"w":130,"h":90,"i":["null_level"],"e":[["autoexportroot","parent()"]]},{"n":"out3","ty":"outCHOP","f":"CHOP","x":350,"y":0,"w":130,"h":90,"i":["null_project"],"e":[["autoexportroot","parent()"]]},{"n":"util","ty":"textDAT","f":"DAT","x":0,"y":250,"w":130,"h":90},{"n":"lv_sq","ty":"mathCHOP","f":"CHOP","x":875,"y":-900,"w":130,"h":90,"i":["null_audio"],"e":[["autoexportroot","parent()"]]},{"n":"lv_all","ty":"mergeCHOP","f":"CHOP","x":2100,"y":-900,"w":130,"h":90,"i":["lv_rms_n","lv_peak_n","lv_clip_n"],"e":[["autoexportroot","parent()"]]},{"n":"lv_max","ty":"analyzeCHOP","f":"CHOP","x":1050,"y":-900,"w":130,"h":90,"i":["lv_sq"],"e":[["autoexportroot","parent()"]]},{"n":"lv_rms","ty":"analyzeCHOP","f":"CHOP","x":875,"y":-750,"w":130,"h":90,"i":["null_audio"],"e":[["autoexportroot","parent()"]]},{"n":"audioIn","ty":"audiodeviceinCHOP","f":"CHOP","x":0,"y":-600,"w":130,"h":90,"e":[["active","parent().par.Audio.eval()"],["device","mod('util').dev_name(parent(), op('devices').text)"],["autoexportroot","parent()"]]},{"n":"ch_left","ty":"selectCHOP","f":"CHOP","x":175,"y":-600,"w":130,"h":90,"i":["audioIn"],"e":[["autoexportroot","parent()"]]},{"n":"ch_mono","ty":"mathCHOP","f":"CHOP","x":175,"y":-750,"w":130,"h":90,"i":["audioIn"],"e":[["autoexportroot","parent()"]]},{"n":"devices","ty":"tableDAT","f":"DAT","x":0,"y":-450,"w":130,"h":90},{"n":"lv_peak","ty":"mathCHOP","f":"CHOP","x":1225,"y":-900,"w":130,"h":90,"i":["lv_max"],"e":[["autoexportroot","parent()"]]},{"n":"parexec","ty":"parameterexecuteDAT","f":"DAT","x":175,"y":250,"w":130,"h":90,"e":[["fromop","parent()"]],"rf":[".."]},{"n":"ch_right","ty":"selectCHOP","f":"CHOP","x":175,"y":-450,"w":130,"h":90,"i":["audioIn"],"e":[["autoexportroot","parent()"]]},{"n":"lv_rms_m","ty":"mathCHOP","f":"CHOP","x":1050,"y":-750,"w":130,"h":90,"i":["lv_rms"],"e":[["autoexportroot","parent()"]]},{"n":"lv_rms_n","ty":"renameCHOP","f":"CHOP","x":1400,"y":-750,"w":130,"h":90,"i":["lv_rms_lag"],"e":[["autoexportroot","parent()"]]},{"n":"tile_dat","ty":"textDAT","f":"DAT","x":0,"y":-250,"w":130,"h":90},{"n":"lv_clip_m","ty":"mathCHOP","f":"CHOP","x":1400,"y":-1050,"w":130,"h":90,"i":["lv_peak"],"e":[["autoexportroot","parent()"]]},{"n":"lv_clip_n","ty":"renameCHOP","f":"CHOP","x":1925,"y":-1050,"w":130,"h":90,"i":["lv_clip_lag"],"e":[["autoexportroot","parent()"]]},{"n":"lv_peak_n","ty":"renameCHOP","f":"CHOP","x":1575,"y":-900,"w":130,"h":90,"i":["lv_peak_lag"],"e":[["autoexportroot","parent()"]]},{"n":"null_tile","ty":"nullTOP","f":"TOP","x":525,"y":-250,"w":130,"h":90,"i":["tile_meter"]},{"n":"tile_text","ty":"textTOP","f":"TOP","x":175,"y":-250,"w":130,"h":90,"rf":["tile_dat"]},{"n":"audio_gain","ty":"mathCHOP","f":"CHOP","x":525,"y":-600,"w":130,"h":90,"i":["chsw"],"e":[["gain","0.0 if parent().par.Mute.eval() else 10.0 ** (parent().par.Gain.eval() / 20.0)"],["autoexportroot","parent()"]]},{"n":"lv_rms_lag","ty":"lagCHOP","f":"CHOP","x":1225,"y":-750,"w":130,"h":90,"i":["lv_rms_m"],"e":[["autoexportroot","parent()"]]},{"n":"null_audio","ty":"nullCHOP","f":"CHOP","x":700,"y":-600,"w":130,"h":90,"i":["audio_gain"],"e":[["autoexportroot","parent()"]]},{"n":"null_level","ty":"nullCHOP","f":"CHOP","x":2275,"y":-900,"w":130,"h":90,"i":["lv_all"],"e":[["autoexportroot","parent()"]]},{"n":"tile_meter","ty":"glslTOP","f":"TOP","x":350,"y":-250,"w":130,"h":90,"i":["tile_text"],"e":[["vec0valuex","mod('util').lv(op('null_level'), 'rms')"],["vec0valuey","mod('util').lv(op('null_level'), 'peak')"],["vec0valuez","mod('util').lv(op('null_level'), 'clip')"],["vec0valuew","1.0 if parent().par.Audio.eval() else 0.0"]],"rf":["tile_meter_shader"]},{"n":"lv_clip_lag","ty":"lagCHOP","f":"CHOP","x":1750,"y":-1050,"w":130,"h":90,"i":["lv_clip_lim"],"e":[["autoexportroot","parent()"]]},{"n":"lv_clip_lim","ty":"limitCHOP","f":"CHOP","x":1575,"y":-1050,"w":130,"h":90,"i":["lv_clip_m"],"e":[["autoexportroot","parent()"]]},{"n":"lv_peak_lag","ty":"lagCHOP","f":"CHOP","x":1400,"y":-900,"w":130,"h":90,"i":["lv_peak"],"e":[["autoexportroot","parent()"]]},{"n":"null_project","ty":"nullCHOP","f":"CHOP","x":175,"y":0,"w":130,"h":90,"i":["const_project"],"e":[["autoexportroot","parent()"]]},{"n":"const_project","ty":"constantCHOP","f":"CHOP","x":0,"y":0,"w":130,"h":90,"e":[["rate","me.time.rate"],["autoexportroot","parent()"]]},{"n":"tile_meter_shader","ty":"textDAT","f":"DAT","x":350,"y":-400,"w":130,"h":90,"dk":"tile_meter"}],"notes":{"Size":"480 · 720 (HD) · 1080 (Full HD) · 1440 (QHD) · 2160 (4K): el <b>lado corto<\/b> (16:9 a 720 = 1280 × 720; 4:5 a 1080 = 1080 × 1350). Ancho y alto siempre pares","Width":"Editable solo con Ratio Free (<code>enableExpr<\/code>); con otro ratio muestra el valor calculado","Height":"Ídem","Swap":"16:9 ↔ 9:16; con otro ratio pasa a Free con ancho y alto intercambiados","Status":"OK · &quot;Limited to 1280 px (license)&quot; · &quot;Project is W x H (changed outside)&quot;","Fps":"24 · 25 · 30 · 50 · 60 → <code>project.cookRate<\/code> (arrastra el de la línea de tiempo)","Audio":"Off: los slots de audio dejan el par tal cual; los modos de golpe vuelven a beats","Device":"Dispositivos de la máquina <b>por su nombre<\/b> (<code>IN 1-2 (KLARK TEKNIK DN32-LIVE)<\/code>)","Refresh":"Vuelve a leer la lista y reabre el dispositivo (no fuerza a TD a releer la lista de Windows)","Gain":"−60…+24 (slider), sin tope; interpolado por muestra","Channels":"Stereo (todos los canales tal cual) · Mono Mix (media) · Left (<code>chan1<\/code>) · Right (<code>chan2<\/code>)","Version":"Versión del módulo","Module":"Nombre original del módulo","Docs":"Solo lectura","Author":"Firma","License":"Puedes usarlo, cambiarlo y compartirlo citando a l1vmet3s.av","Attribution":"Texto para citar","Licenseurl":"La licencia entera"},"types":{"analyzeCHOP":["Resumeix molts valors en un: mitjana, màxim, potència.","Resume muchos valores en uno: media, máximo, potencia.","Sums up many values into one: average, maximum, power."],"audiodeviceinCHOP":["L'entrada de la targeta de so.","La entrada de la tarjeta de sonido.","The sound card's input."],"constantCHOP":["Números fixos o calculats amb una expressió.","Números fijos o calculados con una expresión.","Fixed numbers, or numbers computed by an expression."],"executeDAT":["Executa Python al començament o al final de cada frame, o en carregar.","Ejecuta Python al principio o al final de cada frame, o al cargar.","Runs Python at the start or end of each frame, or on load."],"glslTOP":["Un shader: un petit programa que s'executa per a cada píxel a la GPU.","Un shader: un pequeño programa que se ejecuta para cada píxel en la GPU.","A shader: a small program run for every pixel on the GPU."],"lagCHOP":["Suavitza un senyal: atac i caiguda.","Suaviza una señal: ataque y caída.","Smooths a signal: attack and release."],"limitCHOP":["Limita o arrodoneix un valor.","Limita o redondea un valor.","Clamps or rounds a value."],"mathCHOP":["Opera amb canals: multiplica, suma, canvia de rang.","Opera con canales: multiplica, suma, cambia de rango.","Operates on channels: multiplies, adds, remaps."],"mergeCHOP":["Ajunta canals de diversos CHOP.","Junta canales de varios CHOP.","Joins channels from several CHOPs."],"nullCHOP":["No fa res: és el punt net d'on llegeixen els altres.","No hace nada: es el punto limpio de donde leen los demás.","Does nothing: it's the clean point others read from."],"nullTOP":["No fa res: el punt net d'on llegeixen els altres.","No hace nada: el punto limpio de donde leen los demás.","Does nothing: the clean point others read from."],"outCHOP":["Sortida de números del mòdul.","Salida de números del módulo.","The module's number output."],"parameterexecuteDAT":["Executa Python quan canvia un paràmetre del panell.","Ejecuta Python cuando cambia un parámetro del panel.","Runs Python when a panel parameter changes."],"renameCHOP":["Canvia el nom dels canals.","Cambia el nombre de los canales.","Renames channels."],"selectCHOP":["Tria canals d'un altre CHOP.","Elige canales de otro CHOP.","Picks channels from another CHOP."],"switchCHOP":["Tria una de les entrades.","Elige una de las entradas.","Picks one of its inputs."],"tableDAT":["Una taula de files i columnes.","Una tabla de filas y columnas.","A table of rows and columns."],"textDAT":["Text: codi Python, un shader o una nota.","Texto: código Python, un shader o una nota.","Text: Python code, a shader or a note."],"textTOP":["Dibuixa text com a imatge.","Dibuja texto como imagen.","Draws text as an image."]}}</script>
+</main>
+<div class="wrap"><footer><span>l1vmet3s.av · <a href="https://github.com/l1vmet3s/touchdesigner">GitHub</a></span><span class="cc"><b>CC BY 4.0</b> <span data-l="ca" lang="ca"><a href="https://creativecommons.org/licenses/by/4.0/deed.ca">Creative Commons Reconeixement 4.0</a></span><span data-l="es" lang="es"><a href="https://creativecommons.org/licenses/by/4.0/deed.es">Creative Commons Reconocimiento 4.0</a></span><span data-l="en" lang="en"><a href="https://creativecommons.org/licenses/by/4.0/deed.en">Creative Commons Attribution 4.0</a></span></span></footer></div>
+<script src="docs.js"></script>
+</body>
+</html>

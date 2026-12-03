@@ -1,0 +1,986 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>gridGEN · l1vmet3s.av</title>
+<meta name="description" content="A liquid grid of up to 256 cells, each with its own fill: solid, lines, barcode, dots or dither, in 2–4 colours.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Redaction+35:ital,wght@0,400;0,700;1,400&family=Datatype:wdth,wght@50..100,100..900&display=swap">
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+<div class="top"><div class="wrap"><a class="brand" href="index.html">l1vmet3s<span>.av</span></a><nav><a href="index.html" aria-current="page"><span data-l="ca" lang="ca">Mòduls</span><span data-l="es" lang="es">Módulos</span><span data-l="en" lang="en">Modules</span></a><a href="news.html"><span data-l="ca" lang="ca">Novetats</span><span data-l="es" lang="es">Novedades</span><span data-l="en" lang="en">News</span></a><a href="start.html"><span data-l="ca" lang="ca">Començar</span><span data-l="es" lang="es">Empezar</span><span data-l="en" lang="en">Start</span></a><a href="concepts.html"><span data-l="ca" lang="ca">Idees</span><span data-l="es" lang="es">Ideas</span><span data-l="en" lang="en">Ideas</span></a><a href="method.html"><span data-l="ca" lang="ca">Taller</span><span data-l="es" lang="es">Taller</span><span data-l="en" lang="en">Workshop</span></a></nav>
+<div class="langs" role="group" aria-label="Idioma"><button data-lang="ca">CA</button><button data-lang="es">ES</button><button data-lang="en">EN</button></div></div></div>
+<main>
+<div class="r-src"><header class="wrap mh"><div class="crumb"><a href="index.html"><span data-l="ca" lang="ca">Mòduls</span><span data-l="es" lang="es">Módulos</span><span data-l="en" lang="en">Modules</span></a><span>/</span><a href="index.html?fam=GEN#moduls">GEN</a></div>
+<h1>grid<i>GEN</i></h1><p class="lead"><span data-l="ca" lang="ca">Una graella líquida de fins a 256 cel·les, cadascuna amb un farciment diferent: llis, ratlles, codi de barres, punts o trama, en 2–4 colors.</span><span data-l="es" lang="es">Una rejilla líquida de hasta 256 celdas, cada una con un relleno distinto: liso, rayas, código de barras, puntos o trama, en 2–4 colores.</span><span data-l="en" lang="en">A liquid grid of up to 256 cells, each with its own fill: solid, lines, barcode, dots or dither, in 2–4 colours.</span></p>
+<div class="facts"><span>v<b>2.1.1</b></span><span><b>125</b> <span data-l="ca" lang="ca">controls</span><span data-l="es" lang="es">controles</span><span data-l="en" lang="en">controls</span></span><span><b>51</b> <span data-l="ca" lang="ca">operadors</span><span data-l="es" lang="es">operadores</span><span data-l="en" lang="en">operators</span></span><span><b>927</b> <span data-l="ca" lang="ca">línies de codi</span><span data-l="es" lang="es">líneas de código</span><span data-l="en" lang="en">lines of code</span></span><span><b>68</b> KB</span></div><div class="getbar"><a class="btn primary" href="../tox/GEN/gridGEN.tox" download><span data-l="ca" lang="ca">Baixa</span><span data-l="es" lang="es">Descargar</span><span data-l="en" lang="en">Download</span> gridGEN.tox</a><a class="btn" href="news.html#city3D-1.1.1"><span data-l="ca" lang="ca">Què hi ha de nou</span><span data-l="es" lang="es">Qué hay de nuevo</span><span data-l="en" lang="en">What's new</span></a></div></header>
+<div class="wrap mbody"><aside class="rail"><ol><li><a href="#look"><span data-l="ca" lang="ca">Mirar</span><span data-l="es" lang="es">Mirar</span><span data-l="en" lang="en">Look</span></a></li><li><a href="#use"><span data-l="ca" lang="ca">Usar</span><span data-l="es" lang="es">Usar</span><span data-l="en" lang="en">Use</span></a></li><li><a href="#pars"><span data-l="ca" lang="ca">Paràmetres</span><span data-l="es" lang="es">Parámetros</span><span data-l="en" lang="en">Parameters</span></a></li><li><a href="#understand"><span data-l="ca" lang="ca">Entendre</span><span data-l="es" lang="es">Entender</span><span data-l="en" lang="en">Understand</span></a></li><li><a href="#inside"><span data-l="ca" lang="ca">Per dins</span><span data-l="es" lang="es">Por dentro</span><span data-l="en" lang="en">Inside</span></a></li><li><a href="#workshop"><span data-l="ca" lang="ca">Taller</span><span data-l="es" lang="es">Taller</span><span data-l="en" lang="en">Workshop</span></a></li></ol></aside><div>
+<section id="look" aria-label="Look">
+<div class="mimg"><img src="img/gridGEN.webp" width="1120" height="630" alt="gridGEN"></div>
+<div class="ports"><ul><li><b>in1</b><span class="fm">CHOP</span><em>audio</em></li></ul><div class="bx">gridGEN</div><ul class="o"><li><b>out1</b><span class="fm">TOP</span><em>grid</em></li></ul></div></section>
+<section id="use"><div class="sec-head"><h2><span data-l="ca" lang="ca">Usar</span><span data-l="es" lang="es">Usar</span><span data-l="en" lang="en">Use</span></h2></div><div class="stackv">
+<div class="try"><b><span data-l="ca" lang="ca">Prova això</span><span data-l="es" lang="es">Prueba esto</span><span data-l="en" lang="en">Try this</span></b><p><span data-l="ca" lang="ca">Baixa <code>Cells</code> a 8 i puja <code>Amount</code>: veuràs l&#x27;arbre de talls i les molles per separat dels farciments.</span><span data-l="es" lang="es">Baja <code>Cells</code> a 8 y sube <code>Amount</code>: verás el árbol de cortes y los muelles separados de los rellenos.</span><span data-l="en" lang="en">Drop <code>Cells</code> to 8 and raise <code>Amount</code>: you&#x27;ll see the tree of cuts and the springs apart from the fills.</span></p></div>
+<p class="esn"><span data-l="ca" lang="ca">Aquesta part és en castellà.</span><span data-l="es" lang="es"></span><span data-l="en" lang="en">This part is in Spanish.</span></p>
+<div class="md" lang="es"><ol><li>Arrastrar <code>tox/GEN/gridGEN.tox</code> al proyecto; <code>out1</code> sale a la resolución del proyecto (o Custom).</li><li>Elegir la mezcla de rellenos con los pesos y la densidad con Density Min / Max. Para el look de subdivisión: Unevenness 0; para Mondrian: Unevenness alto, pocas celdas, Lines y Solid.</li><li>Paleta: 2 colores (fondo + tinta) o 3–4 con Invert Chance; fondo transparente con Background Opacity 0 para componer encima de otra cosa.</li><li>A tempo: Breathe y Restructure (hasta ¼ de beat), Reroll Every, Scroll; con pulsesyncCTRL, en el beat de la música.</li><li>Audio: Audio CHOP (el de audioCTRL o audio en bruto), Enable, Level → Amount / Coverage / Attractor / Density, Reroll on Audio Hit.</li></ol></div>
+<h3><span data-l="ca" lang="ca">Va bé amb</span><span data-l="es" lang="es">Va bien con</span><span data-l="en" lang="en">Goes well with</span></h3><div class="mate"><a class="r-src" href="liquidgridGEN.html">liquidgridGEN</a><a class="r-ctrl" href="audioCTRL.html">audioCTRL</a><a class="r-fx" href="gridmaskFX.html">gridmaskFX</a><a class="r-src" href="liquidtypeGEN.html">liquidtypeGEN</a><a class="r-fx" href="liquidwarpFX.html">liquidwarpFX</a><a class="r-ctrl" href="midiCTRL.html">midiCTRL</a></div>
+</div></section>
+<section id="pars"><div class="sec-head"><h2><span data-l="ca" lang="ca">Paràmetres</span><span data-l="es" lang="es">Parámetros</span><span data-l="en" lang="en">Parameters</span></h2></div><p class="hint" style="margin-bottom:16px"><span data-l="ca" lang="ca">El panell real del mòdul amb els seus valors per defecte. Prem una fila per saber què fa; les notes són en castellà.</span><span data-l="es" lang="es">El panel real del módulo con sus valores por defecto. Pulsa una fila para saber qué hace.</span><span data-l="en" lang="en">The module's real panel with its default values. Press a row to see what it does; notes are in Spanish.</span></p><div class="pp" id="panel"></div></section>
+<section id="understand"><div class="sec-head"><h2><span data-l="ca" lang="ca">Entendre</span><span data-l="es" lang="es">Entender</span><span data-l="en" lang="en">Understand</span></h2></div><div class="stackv"><p class="big"><span data-l="ca" lang="ca">Un arbre de talls divideix el llenç i unes molles mouen les parets. Es dibuixa un mapa que diu a cada píxel en quina cel·la és, i un shader pinta el farciment d&#x27;aquella cel·la.</span><span data-l="es" lang="es">Un árbol de cortes divide el lienzo y unos muelles mueven las paredes. Se dibuja un mapa que le dice a cada píxel en qué celda está, y un shader pinta el relleno de esa celda.</span><span data-l="en" lang="en">A tree of cuts splits the canvas and springs move the walls. A map tells every pixel which cell it belongs to, and a shader paints that cell&#x27;s fill.</span></p>
+<p class="esn"><span data-l="ca" lang="ca">Aquesta part és en castellà.</span><span data-l="es" lang="es"></span><span data-l="en" lang="en">This part is in Spanish.</span></p><div class="cards" lang="es"><div class="card"><h3>Con más detalle</h3><p>Motor líquido + un GLSL de rellenos procedurales (nítidos a cualquier resolución). Un mapa de índices renderizado le dice a cada píxel en qué celda está: 256 celdas en ~0,35 ms. El Attractor expande o compacta las celdas alrededor de un punto.</p></div><div class="card"><h3>La idea</h3><p>Las composiciones de rejilla de las referencias: subdivisiones casi cuadradas, Mondrian, tramados de riso y op-art, vivas y a tempo (Reroll, Scroll, respiración hasta ¼ de beat).</p></div></div>
+<h3><span data-l="ca" lang="ca">Les idees que hi ha a sota</span><span data-l="es" lang="es">Las ideas que hay debajo</span><span data-l="en" lang="en">The ideas underneath</span></h3><div class="mate"><a href="concepts.html#rellotge"><span data-l="ca" lang="ca">Un sol rellotge</span><span data-l="es" lang="es">Un solo reloj</span><span data-l="en" lang="en">One clock</span></a><a href="concepts.html#modular"><span data-l="ca" lang="ca">El so mou un control</span><span data-l="es" lang="es">El sonido mueve un control</span><span data-l="en" lang="en">Sound moves a control</span></a><a href="concepts.html#alfa"><span data-l="ca" lang="ca">Vores netes</span><span data-l="es" lang="es">Bordes limpios</span><span data-l="en" lang="en">Clean edges</span></a><a href="concepts.html#textures"><span data-l="ca" lang="ca">Imatges com a dades</span><span data-l="es" lang="es">Imágenes como datos</span><span data-l="en" lang="en">Images as data</span></a><a href="concepts.html#atzar"><span data-l="ca" lang="ca">Atzar repetible</span><span data-l="es" lang="es">Azar repetible</span><span data-l="en" lang="en">Repeatable randomness</span></a><a href="concepts.html#liquid"><span data-l="ca" lang="ca">El llenç líquid</span><span data-l="es" lang="es">El lienzo líquido</span><span data-l="en" lang="en">The liquid canvas</span></a></div>
+</div></section>
+<section id="inside"><div class="sec-head"><h2><span data-l="ca" lang="ca">Per dins</span><span data-l="es" lang="es">Por dentro</span><span data-l="en" lang="en">Inside</span></h2></div><div class="netbar" id="netbar"></div><div class="inside"><div class="net" id="net"></div><aside class="info" id="netinfo" aria-live="polite"></aside></div>
+<div style="margin-top:24px"><p class="esn"><span data-l="ca" lang="ca">Aquesta part és en castellà.</span><span data-l="es" lang="es"></span><span data-l="en" lang="en">This part is in Spanish.</span></p>
+<details class="fold "><summary>El recorrido de la señal <small>esquema en texto</small></summary><div class="in md"><pre class="code">layout (motor liquid: árbol de cortes → celdas, respiración, estructura, Coverage, audio)
+cellfx (relleno, densidad, tinta, orientación por celda · Reroll · Attractor: mueve las paredes)
+util (posición animada del attractor) · libclock · exec_layout (Frame Start → layout.tick) · param_exec
+table_cells → datto_cells → chopto_cells → null_cells       (textura 32f, 3 filas por celda)
+table_prev  → datto_prev  → chopto_prev  → null_prev        (layout anterior, para el morph)
+ids_geo_cells + ids_mat_cells → ids_cells (Render, mono16float: índice de celda + 1 por píxel)
+ids_geo_prev  + ids_mat_prev  → ids_prev → ids_prev_sw (Switch: solo durante el morph; si no, ids_none 1 px)
+glsl_grid (GLSL Multi: null_cells, null_prev, ids_cells, ids_prev_sw) → null_out → out1
+audio_select → audio_mono → audio_lowpass / audio_band → audio_rms → audio_gain → null_audio</pre>
+<h3>Textura de celdas (una columna por celda)</h3>
+<div class="table-wrap"><table><thead><tr><th>Fila</th><th>R</th><th>G</th><th>B</th><th>A</th></tr></thead><tbody><tr><td>0</td><td>x0</td><td>y0</td><td>x1</td><td>y1 (0..1, origen arriba-izquierda; ya movidos por el Attractor)</td></tr><tr><td>1</td><td>media (−1)</td><td>rot</td><td>invert</td><td>solid</td></tr><tr><td>2</td><td>vis (Coverage)</td><td>relleno</td><td>densidad 0..1</td><td>código: tinta (1–3) + 4·orientación + 8·punto redondo + 16·scroll al revés</td></tr></tbody></table></div></div></details>
+<details class="fold "><summary>Operador a operador <small>configuración clave</small></summary><div class="in md"><div class="table-wrap"><table><thead><tr><th>Operador</th><th>Configuración clave</th></tr></thead><tbody><tr><td><code>layout</code></td><td>Motor compartido (<code>builds/liquidgridGEN/layout_module.py</code>), bloque <code>LAYOUT</code>; tope de celdas = <code>Cells.max</code> (256)</td></tr><tr><td><code>cellfx</code></td><td>Hook de <code>layout.write</code>: escribe c1–c3 e invert y remapea x0 / x1 / y0 / y1 (Attractor)</td></tr><tr><td><code>exec_layout</code></td><td>Execute DAT, Frame Start → <code>layout.tick(parent())</code></td></tr><tr><td><code>table_cells</code> → <code>null_cells</code></td><td>DAT to CHOP (columna = canal) → CHOP to TOP RGBA 32f</td></tr><tr><td><code>ids_mat_*</code> / <code>ids_geo_*</code></td><td>GLSL MAT: <code>TDInstanceID</code> → rect de la celda → <code>gl_Position</code> directo en clip; fragment = índice + 1. Rectangle 1 × 1 instanciado <code>numRows − 1</code></td></tr><tr><td><code>ids_cells</code> / <code>ids_prev</code></td><td>Render TOP mono16float a la resolución de salida (índices exactos hasta 2 048)</td></tr><tr><td><code>ids_prev_sw</code></td><td>Switch: <code>ids_prev</code> solo si <code>morph &lt; 1</code>; si no, Constant de 1 px (ids_prev no cocina)</td></tr><tr><td><code>glsl_grid</code></td><td>GLSL Multi rgba8; uniforms <code>uLine</code>, <code>uMode</code> (morph, Lines on Empty, opacidad del fondo), <code>uC0…uC3</code>, <code>uDens</code> (periodos, fill, audio), <code>uAttr</code> / <code>uAttr2</code> (densidad cerca del punto), <code>uScroll</code></td></tr></tbody></table></div></div></details>
+</div>
+</section>
+<section id="workshop"><div class="sec-head"><h2><span data-l="ca" lang="ca">Taller</span><span data-l="es" lang="es">Taller</span><span data-l="en" lang="en">Workshop</span></h2></div><div class="stackv">
+<h3><span data-l="ca" lang="ca">El codi</span><span data-l="es" lang="es">El código</span><span data-l="en" lang="en">The code</span></h3><div><details class="fold src" id="src-util"><summary><code>util</code> <small>python · 30 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python"># util: posición del attractor (Python en expresiones de uniforms; nada por celda ni por píxel).
+import math
+
+
+def val(comp, name):
+	&quot;&quot;&quot;El par tal cual, o su Modulate (lo resuelve audiomod; install pasa por aquí las lecturas de este util).&quot;&quot;&quot;
+	return comp.op(&#x27;audiomod&#x27;).module.val(comp, name)
+
+
+def beats(comp):
+	return float(comp.op(&#x27;table_state&#x27;)[&#x27;beats&#x27;, 1])     # celda de DAT: la expresión se recalcula
+
+
+def attr_pos(comp, axis):
+	&quot;&quot;&quot;Posición del attractor en −1..1 (0 = centro, Y hacia arriba), animada en ciclos de beats.&quot;&quot;&quot;
+	p = comp.par
+	x, y = val(comp, &#x27;Attrpos1&#x27;), val(comp, &#x27;Attrpos2&#x27;)
+	mode = p.Attranim.eval()
+	if mode != &#x27;off&#x27;:
+		ph = (beats(comp) / float(p.Attrevery.eval())) % 1.0 * 6.28318530718
+		r = val(comp, &#x27;Attrsize&#x27;)
+		if mode == &#x27;circle&#x27;:
+			x, y = x + r * math.cos(ph), y + r * math.sin(ph)
+		elif mode == &#x27;eight&#x27;:
+			x, y = x + r * math.sin(ph), y + r * 0.5 * math.sin(2.0 * ph)
+		else:
+			x += r * 0.5 * (math.sin(ph + 1.3) + 0.6 * math.sin(2.0 * ph + 4.1) + 0.4 * math.sin(3.0 * ph + 0.7))
+			y += r * 0.5 * (0.8 * math.sin(ph + 2.9) + 0.7 * math.sin(2.0 * ph + 0.4) + 0.3 * math.sin(4.0 * ph + 5.2))
+	return x if axis == 0 else y
+</pre></details><details class="fold src" id="src-cellfx"><summary><code>cellfx</code> <small>python · 90 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python"># cellfx: relleno de cada celda (gridGEN) y Attractor. Lo llama layout.write con las filas de la tabla.
+# Columnas que escribe: c1 = relleno (índice en PATTERNS), c2 = densidad 0..1 (entre Density Min y
+# Max), c3 = tinta (1..3) + 4 × orientación (0 vertical, 1 horizontal) + 8 × variante (punto redondo);
+# invert = la celda intercambia fondo y tinta.
+import math
+import random
+
+PATTERNS = [&#x27;empty&#x27;, &#x27;solid&#x27;, &#x27;lines&#x27;, &#x27;barcode&#x27;, &#x27;dots&#x27;, &#x27;dither&#x27;, &#x27;ramp&#x27;]
+WEIGHTS = [(&#x27;Wempty&#x27;, &#x27;empty&#x27;), (&#x27;Wsolid&#x27;, &#x27;solid&#x27;), (&#x27;Wlines&#x27;, &#x27;lines&#x27;), (&#x27;Wbarcode&#x27;, &#x27;barcode&#x27;),
+		   (&#x27;Wdots&#x27;, &#x27;dots&#x27;), (&#x27;Wdither&#x27;, &#x27;dither&#x27;), (&#x27;Wramp&#x27;, &#x27;ramp&#x27;)]
+
+
+def turn(comp):
+	&quot;&quot;&quot;Índice del reparto de rellenos: Reroll Every (beats) y Reroll on Audio Hit (mismo layout).&quot;&quot;&quot;
+	p = comp.par
+	t = 0
+	ev = float(p.Rerollevery.eval())
+	if ev &gt; 0 and p.Animate.eval():
+		t += int(comp.fetch(&#x27;lg_beats&#x27;, 0.0, search=False) // ev)
+	if p.Audio.eval() and p.Rerollonhit.eval():
+		t += comp.fetch(&#x27;lg_hits&#x27;, 0, search=False) * 100003
+	return t
+
+
+def apply(comp, rows, rnd):
+	&quot;&quot;&quot;Sorteos fijos por estructura (y por reparto): cambiar un peso actúa al momento sin mover el
+	layout. Un generador para TODAS las celdas en orden: el relleno de una celda no depende de las demás.&quot;&quot;&quot;
+	p = comp.par
+	struct = comp.fetch(&#x27;lg_struct&#x27;, 0, search=False)
+	seed = int(p.Seed.eval()) * 1009 + struct
+	rng = random.Random(seed * 6151 + turn(comp) * 7919 + 17)
+	ws = [max(op(&#x27;audiomod&#x27;).module.val(comp, par), 0.0) for par, name in WEIGHTS]
+	tot = sum(ws)
+	ncol = int(p.Colors.eval())
+	orient = p.Orientation.eval()
+	dshape = p.Dotshape.eval()
+	pinv = op(&#x27;audiomod&#x27;).module.val(comp, &#x27;Invertprob&#x27;)
+	alt = p.Scrollalt.eval()
+	for row in rows:
+		u, d, ki, o, iv, vr, sc = [rng.random() for _ in range(7)]
+		pat = 0
+		if tot &gt; 0.0:
+			acc = u * tot
+			for k, w in enumerate(ws):
+				if acc &lt; w:
+					pat = k
+					break
+				acc -= w
+			else:
+				pat = len(ws) - 1
+		ink = 1 + int(ki * (ncol - 1)) if ncol &gt; 1 else 1
+		ori = 1 if orient == &#x27;horizontal&#x27; else 0 if orient == &#x27;vertical&#x27; else int(o &lt; 0.5)
+		var = 1 if dshape == &#x27;round&#x27; else 0 if dshape == &#x27;square&#x27; else int(vr &lt; 0.5)
+		row[6] = int(iv &lt; pinv)
+		row[7] = 0
+		row[9] = pat
+		row[10] = d
+		row[11] = ink + 4 * ori + 8 * var + 16 * int(alt and sc &lt; 0.5)     # 16: scroll al revés
+	attract(comp, rows)
+
+
+def remap(u, a, R, k):
+	&quot;&quot;&quot;Remapeo monótono de un eje (0..1): cerca de `a` las celdas se expanden (k &gt; 0) o se compactan
+	(k &lt; 0); los bordes del lienzo no se mueven. h(u) = (u − a)·e^(−((u − a)/R)²).&quot;&quot;&quot;
+	def h(x):
+		t = (x - a) / R
+		return (x - a) * math.exp(-t * t)
+	return u + k * (h(u) - (h(0.0) * (1.0 - u) + h(1.0) * u))
+
+
+def attract(comp, rows):
+	&quot;&quot;&quot;Attractor: mueve las paredes de las celdas (no hace zoom del relleno). X e Y por separado: las
+	líneas siguen rectas y las celdas siguen tocándose.&quot;&quot;&quot;
+	p = comp.par
+	if not p.Attractor.eval():
+		return
+	s = min(max(op(&#x27;audiomod&#x27;).module.val(comp, &#x27;Attrstrength&#x27;), -1.0), 1.0)     # el audio, por Modulate (slot sobre Strength)
+	k = 1.5 * s if s &gt; 0 else 0.85 * s                 # monótona: −1 &lt; k &lt; 2,2
+	if k == 0.0:
+		return
+	W, H = comp.op(&#x27;layout&#x27;).module.size(comp)
+	u = comp.op(&#x27;util&#x27;).module
+	ax = u.attr_pos(comp, 0) * 0.5 + 0.5
+	ay = 0.5 - u.attr_pos(comp, 1) * 0.5               # la tabla va con el origen arriba
+	rh = max(op(&#x27;audiomod&#x27;).module.val(comp, &#x27;Attrradius&#x27;), 0.01)
+	rx = rh * H / float(max(W, 1))                      # el radio se mide en altos del lienzo
+	for row in rows:
+		row[0], row[2] = remap(row[0], ax, rx, k), remap(row[2], ax, rx, k)
+		row[1], row[3] = remap(row[1], ay, rh, k), remap(row[3], ay, rh, k)
+</pre></details><details class="fold src" id="src-layout"><summary><code>layout</code> <small>python · 586 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python"># layout: partición guillotina del lienzo en celdas (árbol de cortes) + animación.
+# Nodo interno: {&#x27;axis&#x27;: 0 vertical (corta en x) | 1 horizontal (corta en y),
+#               &#x27;base&#x27;, &#x27;target&#x27;, &#x27;cur&#x27;, &#x27;vel&#x27;: proporciones 0..1, &#x27;a&#x27;, &#x27;b&#x27;: hijos}.
+# Hoja: {&#x27;leaf&#x27;: i}.
+# Estado en comp.storage: lg_tree, lg_sig, lg_beats, lg_breath, lg_bar, lg_struct,
+#                         lg_media, lg_morph (0..1, 1 = sin morph).
+# Audio: si el COMP tiene audiomod (builds/_shared/audiomod_module.py), el nivel, los golpes y los pars
+# modulados salen de ahí (pv pasa por su val; los Level → X son slots de Modulate); sin audiomod, el
+# audio propio de siempre (par Audio CHOP, Level → Amount / Coverage, Hit Level).
+import math
+import random
+
+N_IN = 6
+MAX_CELLS = 32
+HEADER = [&#x27;x0&#x27;, &#x27;y0&#x27;, &#x27;x1&#x27;, &#x27;y1&#x27;, &#x27;media&#x27;, &#x27;rot&#x27;, &#x27;invert&#x27;, &#x27;solid&#x27;, &#x27;vis&#x27;, &#x27;c1&#x27;, &#x27;c2&#x27;, &#x27;c3&#x27;]
+# fila 2 de la textura: vis = opacidad de la celda (Coverage), c1..c3 libres
+
+
+def am(comp):
+	&quot;&quot;&quot;El módulo audiomod del COMP, o None (versiones con el audio propio).&quot;&quot;&quot;
+	d = comp.op(&#x27;audiomod&#x27;)
+	return d.module if d is not None else None
+
+
+_MODS = {}                                   # pars que lleva algún slot, por COMP y frame
+
+
+def modset(comp, a):
+	&quot;&quot;&quot;Pars con un slot de Modulate activo (leído una vez por frame: val() de cada par costaba ~0,25 ms).&quot;&quot;&quot;
+	f = absTime.frame
+	hit = _MODS.get(comp.path)
+	if hit is not None and hit[0] == f:
+		return hit[1]
+	k2p = a._keys(comp)[1]
+	p = comp.par
+	out = set()
+	for i in range(1, a.SLOTS + 1):
+		if p[&#x27;M%dsrc&#x27; % i].eval() != &#x27;off&#x27;:
+			n = k2p.get(p[&#x27;M%dtarget&#x27; % i].eval())
+			if n:
+				out.add(n)
+	_MODS[comp.path] = (f, out)
+	return out
+
+
+def pv(comp, name, default):
+	&quot;&quot;&quot;Valor de un par que no todos los módulos tienen (liquidwarpFX no tiene Assign, Rotprob…).
+	Con audiomod, por su val si un slot de Modulate lleva el par (el valor modulado).&quot;&quot;&quot;
+	p = getattr(comp.par, name, None)
+	if p is None:
+		return default
+	a = am(comp)
+	if a is None or name not in modset(comp, a):
+		return p.eval()
+	return a.val(comp, name)
+
+
+def connected(comp):
+	out = []
+	for k in range(N_IN):
+		try:
+			if comp.inputConnectors[k].connections:
+				out.append(k)
+		except Exception:
+			pass
+	return out
+
+
+def size(comp):
+	if comp.par.Outres.eval() == &#x27;custom&#x27;:
+		return int(comp.par.Outsize1.eval()), int(comp.par.Outsize2.eval())
+	win = op(&#x27;/perform&#x27;)
+	c = win.par.winop.eval() if win is not None else None
+	if c is not None and hasattr(c.par, &#x27;w&#x27;):
+		return int(c.par.w.eval()), int(c.par.h.eval())
+	return 1280, 720
+
+
+# ---------------------------------------------------------------------------
+# Generación
+# ---------------------------------------------------------------------------
+def generate(n, unevenness, minsize, splitlong, seed, W, H):
+	&quot;&quot;&quot;Árbol con hasta n hojas. minsize = fracción del lado corto del lienzo.&quot;&quot;&quot;
+	rng = random.Random(seed)
+	minpx = minsize * min(W, H)
+	nodes = [{&#x27;leaf&#x27;: 0}]
+	leaves = {0: (0.0, 0.0, 1.0, 1.0)}          # nodo -&gt; rect normalizado
+	nleaf = 1
+	tries = 0
+	while nleaf &lt; n and tries &lt; max(400, n * 12):       # cientos de celdas necesitan más intentos
+		tries += 1
+		ids = list(leaves)
+		areas = [(leaves[i][2] - leaves[i][0]) * W * (leaves[i][3] - leaves[i][1]) * H for i in ids]
+		nid = rng.choices(ids, weights=[a * a for a in areas])[0]   # las grandes, más papeletas
+		x0, y0, x1, y1 = leaves[nid]
+		wpx, hpx = (x1 - x0) * W, (y1 - y0) * H
+		longer = 0 if wpx &gt;= hpx else 1
+		axis = longer if rng.random() &lt; splitlong else 1 - longer
+		span = wpx if axis == 0 else hpx
+		if span &lt; 2 * minpx:
+			axis = 1 - axis
+			span = wpx if axis == 0 else hpx
+			if span &lt; 2 * minpx:
+				continue
+		lo = minpx / span
+		ratio = 0.5 + (rng.random() - 0.5) * unevenness
+		ratio = min(max(ratio, lo), 1.0 - lo)
+		ia, ib = len(nodes), len(nodes) + 1
+		nodes.append({&#x27;leaf&#x27;: 0})
+		nodes.append({&#x27;leaf&#x27;: 0})
+		nodes[nid] = {&#x27;axis&#x27;: axis, &#x27;base&#x27;: ratio, &#x27;target&#x27;: ratio, &#x27;cur&#x27;: ratio, &#x27;vel&#x27;: 0.0,
+					  &#x27;a&#x27;: ia, &#x27;b&#x27;: ib}
+		del leaves[nid]
+		if axis == 0:
+			xm = x0 + (x1 - x0) * ratio
+			leaves[ia], leaves[ib] = (x0, y0, xm, y1), (xm, y0, x1, y1)
+		else:
+			ym = y0 + (y1 - y0) * ratio
+			leaves[ia], leaves[ib] = (x0, y0, x1, ym), (x0, ym, x1, y1)
+		nleaf += 1
+	order = []
+	def walk(i):
+		nd = nodes[i]
+		if &#x27;axis&#x27; in nd:
+			walk(nd[&#x27;a&#x27;])
+			walk(nd[&#x27;b&#x27;])
+		else:
+			nd[&#x27;leaf&#x27;] = len(order)
+			order.append(i)
+	walk(0)
+	return nodes
+
+
+def required(nodes, minpx, i=0, memo=None):
+	&quot;&quot;&quot;Ancho y alto mínimos (px) que necesita la rama i para que TODAS sus hojas midan
+	al menos minpx. Corte vertical: anchos se suman, alto = el mayor; horizontal, al revés.&quot;&quot;&quot;
+	if memo is None:
+		memo = {}
+	nd = nodes[i]
+	if &#x27;axis&#x27; not in nd:
+		memo[i] = (minpx, minpx)
+		return memo
+	required(nodes, minpx, nd[&#x27;a&#x27;], memo)
+	required(nodes, minpx, nd[&#x27;b&#x27;], memo)
+	wa, ha = memo[nd[&#x27;a&#x27;]]
+	wb, hb = memo[nd[&#x27;b&#x27;]]
+	memo[i] = (wa + wb, max(ha, hb)) if nd[&#x27;axis&#x27;] == 0 else (max(wa, wb), ha + hb)
+	return memo
+
+
+def rects(nodes, W, H, minpx, i=0, r=(0.0, 0.0, 1.0, 1.0), out=None, req=None):
+	&quot;&quot;&quot;Rectángulos de las hojas con las proporciones actuales (&#x27;cur&#x27;), en orden de &#x27;leaf&#x27;.
+	Recorta &#x27;cur&#x27; y &#x27;target&#x27; con lo que necesita cada rama (no solo los hijos directos),
+	así ninguna celda baja del tamaño mínimo aunque los cortes se muevan mucho.&quot;&quot;&quot;
+	if out is None:
+		out = {}
+	if req is None:
+		req = required(nodes, minpx)
+	nd = nodes[i]
+	x0, y0, x1, y1 = r
+	if &#x27;axis&#x27; not in nd:
+		out[nd[&#x27;leaf&#x27;]] = r
+		return out
+	k = 0 if nd[&#x27;axis&#x27;] == 0 else 1
+	span = (x1 - x0) * W if k == 0 else (y1 - y0) * H
+	need_a, need_b = req[nd[&#x27;a&#x27;]][k], req[nd[&#x27;b&#x27;]][k]
+	if span &lt;= 0:
+		lo = hi = 0.5
+	elif need_a + need_b &gt;= span:                    # no cabe: reparto proporcional
+		lo = hi = need_a / (need_a + need_b)
+	else:
+		lo, hi = need_a / span, 1.0 - need_b / span
+	nd[&#x27;cur&#x27;] = min(max(nd[&#x27;cur&#x27;], lo), hi)
+	nd[&#x27;target&#x27;] = min(max(nd[&#x27;target&#x27;], lo), hi)
+	t = nd[&#x27;cur&#x27;]
+	if nd[&#x27;axis&#x27;] == 0:
+		xm = x0 + (x1 - x0) * t
+		rects(nodes, W, H, minpx, nd[&#x27;a&#x27;], (x0, y0, xm, y1), out, req)
+		rects(nodes, W, H, minpx, nd[&#x27;b&#x27;], (xm, y0, x1, y1), out, req)
+	else:
+		ym = y0 + (y1 - y0) * t
+		rects(nodes, W, H, minpx, nd[&#x27;a&#x27;], (x0, y0, x1, ym), out, req)
+		rects(nodes, W, H, minpx, nd[&#x27;b&#x27;], (x0, ym, x1, y1), out, req)
+	return out
+
+
+def assign(ncell, conn, mode, seed):
+	&quot;&quot;&quot;Medio por celda (índice de entrada 0..5, -1 = bloque liso si no hay entradas).&quot;&quot;&quot;
+	if not conn:
+		return [-1] * ncell
+	rng = random.Random(seed * 7919 + 13)
+	if mode == &#x27;order&#x27;:
+		return [conn[i % len(conn)] for i in range(ncell)]
+	if mode == &#x27;random&#x27;:
+		return [rng.choice(conn) for _ in range(ncell)]
+	out = []                                   # shuffle: todas las entradas salen antes de repetir
+	while len(out) &lt; ncell:
+		bag = list(conn)
+		rng.shuffle(bag)
+		out += bag
+	return out[:ncell]
+
+
+def struct_seed(comp, struct):
+	return int(comp.par.Seed.eval()) * 1009 + struct
+
+
+def make_structure(comp, struct):
+	p = comp.par
+	W, H = size(comp)
+	seed = struct_seed(comp, struct)
+	# tope = el máximo del par Cells de cada módulo (32 en grid/type, más en liquidwarpFX)
+	cap = int(p.Cells.max) if p.Cells.clampMax else MAX_CELLS
+	nodes = generate(min(int(p.Cells.eval()), cap), p.Balance.eval(), p.Minsize.eval(),
+					 p.Splitlong.eval(), seed, W, H)
+	nleaf = sum(1 for nd in nodes if &#x27;axis&#x27; not in nd)
+	comp.store(&#x27;lg_tree&#x27;, nodes)
+	comp.store(&#x27;lg_media&#x27;, assign(nleaf, connected(comp), pv(comp, &#x27;Assign&#x27;, &#x27;order&#x27;), seed))
+	# sorteos fijos por celda (giro, inversión, bloque liso, 2.º color, texto): se comparan en
+	# cada frame con las probabilidades del panel → cambiar una probabilidad actúa al momento
+	# (el 5.º, para liquidtypeGEN, sale de otra semilla: los 4 primeros no cambian)
+	# (el 5.º, texto, y el 6.º, Coverage, salen de otras semillas: los 4 primeros no cambian)
+	rng = random.Random(seed * 104729 + 7)
+	rng5 = random.Random(seed * 7349 + 3)
+	rng6 = random.Random(seed * 5501 + 11)
+	comp.store(&#x27;lg_rand&#x27;, [(rng.random(), rng.random(), rng.random(), rng.random(), rng5.random(),
+							rng6.random()) for _ in range(nleaf)])
+	comp.store(&#x27;lg_struct&#x27;, struct)
+	comp.unstore(&#x27;lg_vis&#x27;)                       # la estructura nueva nace con su opacidad, sin fundido
+	comp.unstore(&#x27;lg_covk&#x27;)
+
+
+# ---------------------------------------------------------------------------
+# Tablas
+# ---------------------------------------------------------------------------
+def write(comp, table=&#x27;table_cells&#x27;):
+	nodes = comp.fetch(&#x27;lg_tree&#x27;, None, search=False)
+	media = comp.fetch(&#x27;lg_media&#x27;, [], search=False)
+	if nodes is None:
+		return
+	W, H = size(comp)
+	rs = rects(nodes, W, H, comp.par.Minsize.eval() * min(W, H))
+	t = comp.op(table)
+	if t.numRows != len(rs) + 1 or t.numCols != len(HEADER):
+		t.clear()
+		t.appendRow(HEADER)
+		for i in range(len(rs)):
+			t.appendRow([0] * len(HEADER))
+	rnd = comp.fetch(&#x27;lg_rand&#x27;, [], search=False)
+	p = comp.par
+	prot, pinv, psol = pv(comp, &#x27;Rotprob&#x27;, 0.0), pv(comp, &#x27;Invertprob&#x27;, 0.0), pv(comp, &#x27;Solidprob&#x27;, 0.0)
+	psec = pv(comp, &#x27;Secondprob&#x27;, 0.0)
+	rows = []
+	for i in range(len(rs)):
+		x0, y0, x1, y1 = rs[i]
+		m = media[i] if i &lt; len(media) else -1
+		ur, ui, us, ub = (tuple(rnd[i]) + (1.0,))[:4] if i &lt; len(rnd) else (1.0, 1.0, 1.0, 1.0)
+		solid = us &lt; psol
+		# columna invert: imagen invertida (Invert Chance) o, en un bloque, 2.º color (Second Color Chance)
+		inv = ub &lt; psec if (m &lt; 0 or solid) else ui &lt; pinv
+		rows.append([x0, y0, x1, y1, m, int(ur &lt; prot), int(inv), int(solid), 1.0, 0, 0, 0])
+	# enganches opcionales: &#x27;typeset&#x27; (liquidtypeGEN) reparte frases en la columna media
+	# (100 + j); &#x27;cellfx&#x27; (liquidwarpFX) pone el efecto de cada celda en c1..c3
+	for hook in (&#x27;typeset&#x27;, &#x27;cellfx&#x27;):
+		hd = comp.op(hook)
+		if hd is not None:
+			hd.module.apply(comp, rows, rnd)
+	vis = coverage(comp, rows, rnd, W, H)
+	# fila entera de una vez y como texto: con valores que cambian, celda a celda cuesta ~18 ms
+	# con 256 celdas y replaceRow ~1 ms
+	for i, row in enumerate(rows):
+		row[8] = vis[i]
+		t.replaceRow(i + 1, [&#x27;%.6g&#x27; % v for v in row])
+
+
+def base_rects(comp, W, H):
+	&quot;&quot;&quot;Celdas con los cortes en su proporción BASE (sin respiración): para decisiones que no
+	deben saltar mientras las paredes se mueven (orden de Coverage, variante de texto).&quot;&quot;&quot;
+	nodes = comp.fetch(&#x27;lg_tree&#x27;, None, search=False)
+	if nodes is None:
+		return {}
+	copy = [dict(nd) for nd in nodes]
+	for nd in copy:
+		if &#x27;axis&#x27; in nd:
+			nd[&#x27;cur&#x27;] = nd[&#x27;target&#x27;] = nd[&#x27;base&#x27;]
+	return rects(copy, W, H, comp.par.Minsize.eval() * min(W, H))
+
+
+def coverage(comp, rows, rnd, W, H):
+	&quot;&quot;&quot;Opacidad por celda. Coverage (+ Level → Coverage × nivel de audio) = fracción visible; las
+	celdas se ordenan (Random por su sorteo / Small First / Large First, por el área BASE) y las
+	k primeras se ven (k = Coverage × nº redondeado, con histéresis: no parpadea si Coverage
+	oscila en un límite). Nunca queda una celda a medias: cada una va de 1 a 0 (o al revés) a
+	ritmo lineal (Fade s). Protect Text (liquidtypeGEN): las frases son las últimas en irse.
+	Left / Right / Top / Bottom (gridGEN): barrido desde ese lado del lienzo.&quot;&quot;&quot;
+	p = comp.par
+	n = len(rows)
+	if getattr(p, &#x27;Coverage&#x27;, None) is None or n == 0:
+		return [1.0] * n
+	if am(comp) is not None:                     # audio por Modulate (slot sobre Coverage)
+		cov = min(max(pv(comp, &#x27;Coverage&#x27;, 1.0), 0.0), 1.0)
+	else:
+		lvl = comp.fetch(&#x27;lg_level&#x27;, 0.0, search=False) if p.Audio.eval() else 0.0
+		cov = min(max(op(&#x27;audiomod&#x27;).module.val(comp, &#x27;Coverage&#x27;) + pv(comp, &#x27;Levelcoverage&#x27;, 0.0) * lvl, 0.0), 1.0)
+	order = p.Coverageorder.eval()
+	base = base_rects(comp, W, H) if order != &#x27;random&#x27; else {}
+	protect = getattr(p, &#x27;Protecttext&#x27;, None) is not None and p.Protecttext.eval()
+	def key(i):
+		r = rnd[i] if i &lt; len(rnd) else ()
+		u = r[5] if len(r) &gt; 5 else 0.5
+		if order == &#x27;random&#x27;:
+			k = u
+		else:
+			x0, y0, x1, y1 = base.get(i, rows[i][:4])
+			if order in (&#x27;left&#x27;, &#x27;right&#x27;, &#x27;top&#x27;, &#x27;bottom&#x27;):
+				# barrido por el lienzo (gridGEN): visibles primero las de ese lado (centro de la celda)
+				c = (x0 + x1) * 0.5 if order in (&#x27;left&#x27;, &#x27;right&#x27;) else (y0 + y1) * 0.5
+				k = c if order in (&#x27;left&#x27;, &#x27;top&#x27;) else -c
+			else:
+				area = (x1 - x0) * (y1 - y0)
+				k = -area if order == &#x27;small&#x27; else area    # visibles primero: grandes / pequeñas
+		return (0 if (protect and rows[i][4] &gt;= 100) else 1, k)
+	ranked = sorted(range(n), key=key)
+	raw = cov * n
+	k = comp.fetch(&#x27;lg_covk&#x27;, None, search=False)
+	if k is None or k &gt; n or abs(raw - k) &gt; 0.6:     # histéresis de ±0,6 celdas
+		k = int(round(raw))
+		comp.store(&#x27;lg_covk&#x27;, k)
+	target = [0.0] * n
+	for rank, i in enumerate(ranked):
+		target[i] = 1.0 if rank &lt; k else 0.0
+	cur = comp.fetch(&#x27;lg_vis&#x27;, None, search=False)
+	if cur is None or len(cur) != n:
+		cur = list(target)
+	else:
+		step = 1.0 / max(project.cookRate, 1.0) / max(pv(comp, &#x27;Coveragefade&#x27;, 0.3), 1e-3)
+		cur = [c + max(min(tg - c, step), -step) for c, tg in zip(cur, target)]
+	comp.store(&#x27;lg_vis&#x27;, cur)
+	return cur
+
+
+def next_structure(comp, morph=None):
+	&quot;&quot;&quot;Cambio de estructura: layout y reparto de medios nuevos (corte o morph).&quot;&quot;&quot;
+	if morph is None:
+		morph = comp.par.Transition.eval() == &#x27;morph&#x27;
+	if morph:
+		comp.op(&#x27;table_prev&#x27;).copy(comp.op(&#x27;table_cells&#x27;))
+		comp.store(&#x27;lg_morph&#x27;, 0.0)
+	else:
+		comp.store(&#x27;lg_morph&#x27;, 1.0)
+	old = comp.fetch(&#x27;lg_tree&#x27;, None, search=False) or []
+	vels = [abs(nd[&#x27;vel&#x27;]) for nd in old if &#x27;axis&#x27; in nd]
+	momentum = sum(vels) / len(vels) if vels else 0.0
+	make_structure(comp, comp.fetch(&#x27;lg_struct&#x27;, 0, search=False) + 1)
+	# la estructura nueva nace con los cortes en su base: sus objetivos se sortean YA (si
+	# esperara a la siguiente respiración se quedaría quieta un Breathe entero) y hereda el
+	# impulso de la anterior (velocidad media hacia su objetivo): sin él, el muelle arranca
+	# desde cero y se ve un arranque lento tras cada cambio.
+	if comp.par.Animate.eval():
+		nodes = comp.fetch(&#x27;lg_tree&#x27;, None, search=False)
+		# mismo pico de audio que la respiración que acaba de empezar (o lo que va sonando desde ella)
+		new_targets(comp, nodes, comp.fetch(&#x27;lg_breath&#x27;, 0, search=False), consume=False)
+		for nd in nodes:
+			if &#x27;axis&#x27; in nd:
+				nd[&#x27;vel&#x27;] = momentum * (1.0 if nd[&#x27;target&#x27;] &gt;= nd[&#x27;base&#x27;] else -1.0)
+	write(comp)
+
+
+# ---------------------------------------------------------------------------
+# Animación
+# ---------------------------------------------------------------------------
+def signature(comp):
+	p = comp.par
+	return (p.Cells.eval(), round(p.Balance.eval(), 4), round(p.Minsize.eval(), 4),
+			round(p.Splitlong.eval(), 4), p.Seed.eval(), pv(comp, &#x27;Assign&#x27;, &#x27;order&#x27;), size(comp),
+			tuple(connected(comp)))
+
+
+def bpm(comp):
+	p = comp.par
+	mode = p.Sync.eval()
+	if mode == &#x27;manual&#x27;:
+		return max(p.Bpm.eval(), 1.0)
+	if mode == &#x27;free&#x27;:
+		return 60.0                              # 1 &quot;beat&quot; = 1 segundo
+	t = op(&#x27;/local/time&#x27;)
+	try:
+		return float(t.par.tempo.eval()) if t is not None else float(comp.time.tempo)
+	except Exception:
+		return 120.0
+
+
+def audio_level(comp):
+	&quot;&quot;&quot;Nivel 0..1. Level: canal del CHOP tal cual. Raw: null_audio (mono → filtro → RMS → gain).
+	Auto: Raw si el CHOP es de audio (&gt; 1 kHz), Level si no.&quot;&quot;&quot;
+	p = comp.par
+	if not p.Audio.eval():
+		return 0.0
+	c = p.Audiochop.eval()
+	if c is None or not c.numChans:
+		return 0.0
+	mode = p.Audioinput.eval()
+	if mode == &#x27;auto&#x27;:
+		mode = &#x27;raw&#x27; if c.rate &gt; 1000 else &#x27;level&#x27;
+	try:
+		if mode == &#x27;raw&#x27;:
+			n = comp.op(&#x27;null_audio&#x27;)
+			return min(max(float(n[0].eval()), 0.0), 1.0) if n is not None and n.numChans else 0.0
+		name = p.Audiochan.eval().strip()
+		ch = c[name] if name else c[0]
+		return float(ch.eval()) if ch is not None else 0.0
+	except Exception:
+		return 0.0
+
+
+def hit(comp, nodes):
+	&quot;&quot;&quot;Un golpe de audio: lg_hits + 1 (lo leen typeset / cellfx), Push y New Targets on Hit.&quot;&quot;&quot;
+	hits = comp.fetch(&#x27;lg_hits&#x27;, 0, search=False) + 1
+	comp.store(&#x27;lg_hits&#x27;, hits)
+	rng = random.Random(struct_seed(comp, comp.fetch(&#x27;lg_struct&#x27;, 0, search=False)) * 17 + hits)
+	push = pv(comp, &#x27;Push&#x27;, 0.0) * 3.0          # gridmaskFX no tiene Push ni Hit Targets
+	for nd in nodes:
+		if &#x27;axis&#x27; in nd:
+			nd[&#x27;vel&#x27;] += push * (1.0 if rng.random() &lt; 0.5 else -1.0)
+	if pv(comp, &#x27;Hittargets&#x27;, False):
+		new_targets(comp, nodes, 1000000 + hits)
+
+
+def audio_step(comp, nodes, level):
+	&quot;&quot;&quot;Sin audiomod. Golpe = cruce de Hit Level hacia arriba (rearme por debajo del 80 %, mínimo 0,1 s).&quot;&quot;&quot;
+	p = comp.par
+	thr = p.Hitlevel.eval()
+	armed = comp.fetch(&#x27;lg_armed&#x27;, True, search=False)
+	now = absTime.frame / max(project.cookRate, 1.0)
+	last = comp.fetch(&#x27;lg_lasthit&#x27;, -1.0, search=False)
+	if last &gt; now:                                # de otra sesión: el reloj vuelve a 0 al abrir
+		last = -1.0
+	if armed and level &gt;= thr and now - last &gt; 0.1:
+		comp.store(&#x27;lg_lasthit&#x27;, now)
+		comp.store(&#x27;lg_armed&#x27;, False)
+		hit(comp, nodes)
+	elif level &lt; thr * 0.8:
+		comp.store(&#x27;lg_armed&#x27;, True)
+
+
+def hit_poll(comp, nodes, a):
+	&quot;&quot;&quot;Con audiomod: los golpes los detecta audiomod (Hit Band, Hit Level); aquí se aplican los nuevos
+	desde el frame anterior (como mucho 4 de una vez). Un contador que vuelve atrás (recarga) solo se
+	resincroniza.&quot;&quot;&quot;
+	if not a.hits_live(comp):
+		return
+	h = a.hit_count(comp)
+	seen = comp.fetch(&#x27;lg_hitseen&#x27;, None, search=False)
+	comp.store(&#x27;lg_hitseen&#x27;, h)
+	if seen is None or h &lt;= seen:
+		return
+	for _ in range(min(h - seen, 4)):
+		hit(comp, nodes)
+
+
+def breath_amount(comp, consume=True):
+	&quot;&quot;&quot;Amount de una respiración nueva. El audio SUMA movimiento: se usa el PICO desde la respiración
+	anterior (no el valor del instante, que puede caer entre dos bombos) y se reinicia (consume) para el
+	siguiente tramo; lg_lastpeak guarda el último usado: una estructura nueva lo reutiliza (consume=False;
+	si no, su primer beat iría sin audio). Con audiomod: el pico del Amount modulado si lo lleva un slot
+	con una banda de audio (Min = en silencio, Max = a tope); con otra fuente (LFO, Beat…), su valor ahora.
+	Sin audiomod: Amount + Level → Amount × pico de nivel.&quot;&quot;&quot;
+	a = am(comp)
+	if a is not None:
+		v = pv(comp, &#x27;Amount&#x27;, 0.0)
+		if &#x27;Amount&#x27; not in modset(comp, a) or a.mod_src(comp, &#x27;Amount&#x27;) not in a.BANDS:
+			return v
+		pk = max(v, comp.fetch(&#x27;lg_apeak&#x27;, 0.0, search=False))
+		if consume:
+			comp.store(&#x27;lg_apeak&#x27;, 0.0)
+			comp.store(&#x27;lg_lastapeak&#x27;, pk)
+			return pk
+		return max(pk, comp.fetch(&#x27;lg_lastapeak&#x27;, 0.0, search=False))
+	peak = comp.fetch(&#x27;lg_peak&#x27;, 0.0, search=False)
+	if consume:
+		comp.store(&#x27;lg_peak&#x27;, 0.0)
+		comp.store(&#x27;lg_lastpeak&#x27;, peak)
+	else:
+		peak = max(comp.fetch(&#x27;lg_lastpeak&#x27;, 0.0, search=False), peak)
+	return op(&#x27;audiomod&#x27;).module.val(comp, &#x27;Amount&#x27;) + pv(comp, &#x27;Levelamount&#x27;, 0.0) * peak
+
+
+def new_targets(comp, nodes, breath, consume=True):
+	amount = breath_amount(comp, consume)
+	rng = random.Random(struct_seed(comp, comp.fetch(&#x27;lg_struct&#x27;, 0, search=False)) * 31 + breath)
+	for nd in nodes:
+		if &#x27;axis&#x27; in nd:
+			nd[&#x27;target&#x27;] = nd[&#x27;base&#x27;] + (rng.random() - 0.5) * amount
+
+
+def step_springs(comp, nodes, dt):
+	# Muelle: omega fija el tiempo de llegada (Glide); zeta &lt; 1 rebota (Elastic).
+	glide = max(pv(comp, &#x27;Glide&#x27;, 0.25), 0.02)
+	omega = 4.0 / glide
+	zeta = max(1.0 - pv(comp, &#x27;Elastic&#x27;, 0.3), 0.1)
+	sub = max(1, int(math.ceil(dt * omega / 0.5)))   # subpasos: estable con Glide corto
+	h = dt / sub
+	for nd in nodes:
+		if &#x27;axis&#x27; not in nd:
+			continue
+		for _ in range(sub):
+			acc = omega * omega * (nd[&#x27;target&#x27;] - nd[&#x27;cur&#x27;]) - 2.0 * zeta * omega * nd[&#x27;vel&#x27;]
+			nd[&#x27;vel&#x27;] += acc * h
+			nd[&#x27;cur&#x27;] += nd[&#x27;vel&#x27;] * h
+
+
+def tick(comp):
+	&quot;&quot;&quot;Desde exec_layout cada frame.&quot;&quot;&quot;
+	sig = signature(comp)
+	if comp.fetch(&#x27;lg_sig&#x27;, None, search=False) != sig or comp.fetch(&#x27;lg_tree&#x27;, None, search=False) is None:
+		comp.store(&#x27;lg_sig&#x27;, sig)
+		comp.store(&#x27;lg_morph&#x27;, 1.0)
+		make_structure(comp, 0)
+		comp.store(&#x27;lg_breath&#x27;, -1)
+		comp.store(&#x27;lg_bar&#x27;, -1)
+	nodes = comp.fetch(&#x27;lg_tree&#x27;, None, search=False)
+	p = comp.par
+	dt = 1.0 / max(project.cookRate, 1.0)
+
+	if p.Animate.eval():
+		# Sync = Timeline: el reloj común de la librería (libclock), alineado con los demás módulos
+		lc = comp.op(&#x27;libclock&#x27;)
+		if p.Sync.eval() == &#x27;timeline&#x27; and lc is not None:
+			beats = lc.module.beats()
+		else:
+			beats = comp.fetch(&#x27;lg_beats&#x27;, 0.0, search=False) + dt * bpm(comp) / 60.0
+		comp.store(&#x27;lg_beats&#x27;, beats)
+		every = max(float(p.Breathe.eval()), 0.0625)          # beats; admite ¼ y ½ (gridGEN: menú)
+		breath = int(beats // every)
+		if breath != comp.fetch(&#x27;lg_breath&#x27;, -1, search=False):
+			comp.store(&#x27;lg_breath&#x27;, breath)
+			new_targets(comp, nodes, breath)
+		bars = max(float(p.Restructure.eval()), 0.0)          # compases; admite ¼ y ½ (gridGEN: menú)
+		if bars &gt; 0:
+			bar = int(beats // (4 * bars))
+			last = comp.fetch(&#x27;lg_bar&#x27;, -1, search=False)
+			if last &lt; 0:
+				comp.store(&#x27;lg_bar&#x27;, bar)
+			elif bar != last:
+				comp.store(&#x27;lg_bar&#x27;, bar)
+				next_structure(comp)
+				nodes = comp.fetch(&#x27;lg_tree&#x27;, None, search=False)
+		a = am(comp)
+		if a is not None:
+			comp.store(&#x27;lg_level&#x27;, a.level(comp))
+			if &#x27;Amount&#x27; in modset(comp, a) and a.mod_src(comp, &#x27;Amount&#x27;) in a.BANDS:   # pico del Amount modulado hasta la siguiente respiración
+				comp.store(&#x27;lg_apeak&#x27;, max(comp.fetch(&#x27;lg_apeak&#x27;, 0.0, search=False), pv(comp, &#x27;Amount&#x27;, 0.0)))
+			hit_poll(comp, nodes, a)
+		else:
+			level = audio_level(comp)
+			comp.store(&#x27;lg_level&#x27;, level)
+			comp.store(&#x27;lg_peak&#x27;, max(comp.fetch(&#x27;lg_peak&#x27;, 0.0, search=False), level))
+			if p.Audio.eval():
+				audio_step(comp, nodes, level)
+		step_springs(comp, nodes, dt)
+	else:
+		for nd in nodes:
+			if &#x27;axis&#x27; in nd:
+				nd[&#x27;target&#x27;] = nd[&#x27;cur&#x27;] = nd[&#x27;base&#x27;]
+				nd[&#x27;vel&#x27;] = 0.0
+
+	m = comp.fetch(&#x27;lg_morph&#x27;, 1.0, search=False)
+	if m &lt; 1.0:
+		m = min(1.0, m + dt / max(pv(comp, &#x27;Morphtime&#x27;, 0.4), 0.01))
+		comp.store(&#x27;lg_morph&#x27;, m)
+	write(comp)
+	st = comp.op(&#x27;table_state&#x27;)
+	if st is not None:
+		if float(st[&#x27;morph&#x27;, 1]) != m:
+			st[&#x27;morph&#x27;, 1] = m
+		st[&#x27;beats&#x27;, 1] = round(comp.fetch(&#x27;lg_beats&#x27;, 0.0, search=False), 3)
+		st[&#x27;struct&#x27;, 1] = comp.fetch(&#x27;lg_struct&#x27;, 0, search=False)
+		st[&#x27;bpm&#x27;, 1] = round(bpm(comp), 2)
+	if getattr(p, &#x27;Audiolevel&#x27;, None) is not None:
+		lv = round(comp.fetch(&#x27;lg_level&#x27;, 0.0, search=False), 3)
+		if p.Audiolevel.eval() != lv:
+			p.Audiolevel.val = lv
+		h = comp.fetch(&#x27;lg_hits&#x27;, 0, search=False)
+		if p.Hits.eval() != h:
+			p.Hits.val = h
+</pre></details><details class="fold src" id="src-ids_pixel"><summary><code>ids_pixel</code> <small>glsl · 6 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="glsl">flat in int vId;
+out vec4 oFragColor;
+void main() {
+	oFragColor = vec4(float(vId) + 1.0, 0.0, 0.0, 1.0);       // 0 = sin celda
+}
+</pre></details><details class="fold src" id="src-ids_vertex"><summary><code>ids_vertex</code> <small>glsl · 11 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="glsl">// ids: quad de la celda i (TDInstanceID) a partir de la fila 0 de la textura de celdas
+uniform sampler2D sCells;
+flat out int vId;
+void main() {
+	int i = TDInstanceID();
+	vec4 r = texelFetch(sCells, ivec2(i, 0), 0);              // x0 y0 x1 y1, 0..1 arriba-izquierda
+	vec2 q = mix(r.xy, r.zw, TDPos().xy + 0.5);
+	vId = i;
+	gl_Position = vec4(q.x * 2.0 - 1.0, 1.0 - q.y * 2.0, 0.0, 1.0);
+}
+</pre></details><details class="fold src" id="src-param_exec"><summary><code>param_exec</code> <small>python · 27 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python">import random
+
+def onValueChange(par, prev):
+	return
+
+def onValuesChanged(changes):
+	return
+
+def onPulse(par):
+	if par.name == &#x27;Randomize&#x27;:
+		parent().par.Seed = random.randint(0, 9999)   # la firma cambia → exec_layout regenera
+	elif par.name == &#x27;Nextlayout&#x27;:
+		op(&#x27;layout&#x27;).module.next_structure(parent())
+	return
+
+def onExpressionChange(par, val, prev):
+	return
+
+def onExportChange(par, val, prev):
+	return
+
+def onEnableChange(par, val, prev):
+	return
+
+def onModeChange(par, val, prev):
+	return
+</pre></details><details class="fold src" id="src-exec_layout"><summary><code>exec_layout</code> <small>python · 28 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python">def onStart():
+	return
+
+def onCreate():
+	return
+
+def onExit():
+	return
+
+def onFrameStart(frame):
+	op(&#x27;layout&#x27;).module.tick(parent())
+	return
+
+def onFrameEnd(frame):
+	return
+
+def onPlayStateChange(state):
+	return
+
+def onDeviceChange():
+	return
+
+def onProjectPreSave():
+	return
+
+def onProjectPostSave():
+	return
+</pre></details><details class="fold src" id="src-glsl_grid_shader"><summary><code>glsl_grid_shader</code> <small>glsl · 149 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="glsl">// glsl_grid: cada celda con su relleno. Entradas: 0 = null_cells, 1 = null_prev (morph),
+// 2 = ids_cells, 3 = ids_prev (índice de celda + 1 por píxel).
+// Fila 0: x0 y0 x1 y1 · fila 1: media rot invert solid · fila 2: vis, c1 relleno, c2 densidad, c3 tinta/orientación/variante
+uniform vec4 uLine;    // rgb = color de las líneas de rejilla, w = grosor en px
+uniform vec4 uMode;    // y = morph (1 = solo el actual), z = Lines on Empty, w = opacidad del fondo
+uniform vec4 uC0;      // Color 1 (fondo)
+uniform vec4 uC1;
+uniform vec4 uC2;
+uniform vec4 uC3;
+uniform vec4 uDens;    // x = periodo mínimo (px), y = máximo, z = Line / Dot Fill, w = 0 (era Level → Density)
+uniform vec4 uScroll;  // x = desplazamiento de las rayas (px)
+uniform vec4 uAttr;    // xy = attractor en px (origen abajo-izq), w = radio en px (para Density near Point)
+uniform vec4 uAttr2;   // x = Density near Point, y = activo
+out vec4 fragColor;
+const int MAXC = 256;
+
+uint hashu(uint x){
+	x ^= x &gt;&gt; 16; x *= 0x7feb352du;
+	x ^= x &gt;&gt; 15; x *= 0x846ca68bu;
+	x ^= x &gt;&gt; 16; return x;
+}
+float h2(int i, int k){ return float(hashu(uint(i) * 747796405u + uint(k) * 2891336453u + 7u) &amp; 0x00ffffffu) / 16777216.0; }
+
+int NumCells(int which)
+{
+	return min(textureSize(sTD2DInputs[which], 0).x, MAXC);
+}
+
+vec4 Cell(int which, int i, int row)
+{
+	return which == 0 ? texelFetch(sTD2DInputs[0], ivec2(i, row), 0)
+	                  : texelFetch(sTD2DInputs[1], ivec2(i, row), 0);
+}
+
+// rayas periódicas filtradas por caja (antialias exacto): fracción de tinta en el píxel [x − f/2, x + f/2]
+// con periodo P y tinta de ancho w al principio de cada periodo; f = px del layout por px de pantalla
+// (1 sin lente; con la lente cambia y el borde sigue siendo de 1 px de pantalla)
+float F(float x, float P, float w) { float k = floor(x / P); return k * w + min(x - k * P, w); }
+float Stripe(float x, float P, float w, float f) { return clamp((F(x + 0.5 * f, P, w) - F(x - 0.5 * f, P, w)) / f, 0.0, 1.0); }
+
+float Bayer4(vec2 q)
+{
+	ivec2 b = ivec2(mod(q, 4.0));
+	int m[16] = int[16](0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5);
+	return (float(m[b.y * 4 + b.x]) + 0.5) / 16.0;
+}
+
+// relleno: 1 = tinta, 0 = fondo. lp = px dentro de la celda (arriba-izq), cs = tamaño en px
+float Pattern(int pat, vec2 lp, vec2 cs, int i, float dens, int code, float dk, vec2 fw)
+{
+	if (pat == 0) return 0.0;
+	if (pat == 1) return 1.0;
+	bool hor = ((code / 4) % 2) == 1;
+	bool round_ = ((code / 8) % 2) == 1;
+	float sgn = ((code / 16) % 2) == 1 ? -1.0 : 1.0;
+	float a = (hor ? lp.y : lp.x) + sgn * uScroll.x;   // a través de las rayas (+ Scroll)
+	float b = hor ? lp.x : lp.y;               // a lo largo
+	float la = hor ? cs.y : cs.x, lb = hor ? cs.x : cs.y;
+	float P = max(mix(uDens.x, uDens.y, dens) * dk / (1.0 + uDens.w), 1.0);   // dk: Density near Point; w: audio
+	float fill = clamp(uDens.z, 0.02, 0.98);
+	float fa = hor ? fw.y : fw.x;
+	if (pat == 2) return Stripe(a, P, P * fill, fa);                // Lines
+	if (pat == 3)                                                    // Barcode: módulos de ¼ de periodo al azar
+	{
+		float u = max(P * 0.25, 1.0);
+		return h2(i, int(floor(a / u))) &lt; fill ? 1.0 : 0.0;
+	}
+	if (pat == 4)                                                    // Dots
+	{
+		vec2 ls = lp + (hor ? vec2(0.0, 1.0) : vec2(1.0, 0.0)) * sgn * uScroll.x;
+		if (!round_) return Stripe(ls.x, P, P * fill, fw.x) * Stripe(ls.y, P, P * fill, fw.y);
+		vec2 q = (fract(ls / P) - 0.5) * P;
+		return clamp((P * fill * 0.5 - length(q)) / max(0.5 * (fw.x + fw.y), 1e-3) + 0.5, 0.0, 1.0);
+	}
+	if (pat == 5)                                                    // Dither: nivel propio de la celda
+	{
+		float s = max(floor(P / 4.0), 1.0);
+		float level = 0.15 + 0.7 * h2(i, 99);
+		return level &gt; Bayer4(floor(lp / s)) ? 1.0 : 0.0;
+	}
+	// Ramp (op-art): el grosor de las rayas crece a lo largo de la celda
+	float t = clamp(b / max(lb, 1.0), 0.0, 1.0);
+	return Stripe(a, P, P * mix(0.06, 0.94, t), fa);
+}
+
+vec4 Ink(int k)
+{
+	return k == 1 ? uC1 : k == 2 ? uC2 : uC3;
+}
+
+// color premultiplicado del lienzo en p (0..1 arriba-izq) con el layout `which` (0 actual, 1 anterior)
+// fc = posición en el layout en px con origen abajo-izq (ya pasada por la lente del attractor)
+vec4 Shade(int which, vec2 fc, vec2 res, vec2 fw)
+{
+	vec4 col = vec4(0.0);
+	vec2 px = vec2(fc.x, res.y - fc.y);          // arriba-izquierda, como la tabla
+	// celda del píxel: mapa de índices (entradas 2 / 3), 0 = ninguna
+	ivec2 q = ivec2(clamp(fc, vec2(0.0), res - 1.0));
+	int i = int((which == 0 ? texelFetch(sTD2DInputs[2], q, 0).r
+	                        : texelFetch(sTD2DInputs[3], q, 0).r) + 0.5) - 1;
+	if (i &gt;= 0 &amp;&amp; i &lt; NumCells(which))
+	{
+		vec4 r = Cell(which, i, 0);
+		vec4 m1 = Cell(which, i, 1);
+		vec4 fx = Cell(which, i, 2);
+		vec2 c0 = r.xy * res;
+		vec2 cs = (r.zw - r.xy) * res;
+		vec2 lp = px - c0;
+		int code = int(fx.w + 0.5);
+		// Density near Point: un factor por celda (en su centro); por píxel doblaría las rayas
+		float dk = 1.0;
+		if (uAttr2.y &gt; 0.5 &amp;&amp; uAttr2.x != 0.0)
+		{
+			vec2 d = c0 + 0.5 * cs - vec2(uAttr.x, res.y - uAttr.y);
+			float R = max(uAttr.w, 1.0);
+			dk = max(1.0 + uAttr2.x * exp(-dot(d, d) / (R * R)), 0.05);
+		}
+		float m = Pattern(int(fx.y + 0.5), lp, cs, i, fx.z, code, dk, fw);
+		vec4 bg = vec4(uC0.rgb * uMode.w, uMode.w);
+		vec4 ink = vec4(Ink(code % 4).rgb, 1.0);
+		if (m1.z &gt; 0.5) { vec4 t = bg; bg = ink; ink = t; }        // invertida
+		col = mix(bg, ink, m);
+		// Coverage: la celda se funde a TRANSPARENTE según su opacidad
+		float vis = clamp(fx.x, 0.0, 1.0);
+		col *= vis;
+		// línea: cada celda pinta media línea en su borde · Lines on Empty (uMode.z)
+		vec2 c1 = c0 + cs;
+		float d = min(min(px.x - c0.x, c1.x - px.x), min(px.y - c0.y, c1.y - px.y));
+		if (uLine.w &gt; 0.0)
+		{
+			float lw = clamp(uLine.w * 0.5 - d / max(0.5 * (fw.x + fw.y), 1e-3) + 0.5, 0.0, 1.0);   // grosor en px de pantalla
+			col = mix(col, vec4(uLine.rgb, 1.0), lw * (uMode.z &gt; 0.5 ? 1.0 : vis));
+		}
+	}
+	return col;
+}
+
+void main()
+{
+	vec2 res = uTDOutputInfo.res.zw;
+	vec2 fc = gl_FragCoord.xy;              // el Attractor ya movió las paredes en la tabla (cellfx)
+	vec2 fw = max(abs(vec2(dFdx(fc.x), dFdy(fc.y))), vec2(1e-3));   // px del layout por px de pantalla
+	vec4 col = Shade(0, fc, res, fw);
+	float t = clamp(uMode.y, 0.0, 1.0);
+	if (t &lt; 1.0)                                 // morph: el layout anterior se funde fuera
+		col = mix(Shade(1, fc, res, fw), col, smoothstep(0.0, 1.0, t));
+	fragColor = TDOutputSwizzle(col);
+}
+</pre></details></div>
+<div><p class="esn"><span data-l="ca" lang="ca">Aquesta part és en castellà.</span><span data-l="es" lang="es"></span><span data-l="en" lang="en">This part is in Spanish.</span></p>
+<details class="fold "><summary>Decisiones de diseño</summary><div class="in md"><ul><li><b>Motor liquid compartido</b>: la rejilla líquida, la respiración, la estructura, el Coverage y el audio ya existían; gridGEN solo añade el relleno (<code>cellfx</code>) y su shader.</li><li><b>Rellenos procedurales</b>: nítidos a cualquier resolución, con antialias exacto en las rayas.</li><li><b>Mapa de celdas</b>: recorrer 256 celdas por píxel costaba 2,8 ms de GPU a 720p; con el mapa, ~0,35 ms con cualquier nº de celdas.</li><li><b>Attractor en el layout, no en el shader</b> (con el autor): una lente ampliaba el relleno (&quot;zoom&quot;); lo que se buscaba es que las celdas cercanas se expandan o compacten.</li><li><b>Density near Point por celda</b>: por píxel, el periodo cambiaba dentro de la celda y las rayas se curvaban.</li><li><b>Tiempos rápidos</b> (¼, ½ beat) en Breathe y Restructure (a petición del autor): el motor lee esos pares como <code>float</code>.</li><li><b>Coverage por barrido</b> con el layout base, para que el frente no tiemble con la respiración.</li><li>Grain y Margin <b>fuera</b> del módulo (serán un efecto aparte).</li></ul></div></details>
+<details class="fold "><summary>Lo que falló y cómo se arregló</summary><div class="in md"><div class="table-wrap"><table><thead><tr><th>Síntoma</th><th>Causa</th><th>Solución</th></tr></thead><tbody><tr><td>(v1) La idea de rejilla líquida no se resolvía</td><td>Un solo GLSL de densidad / sectores</td><td>Rehecho sobre el motor liquid</td></tr><tr><td>2,8 ms de GPU con 256 celdas</td><td>Búsqueda lineal de la celda en cada píxel</td><td>Mapa de índices por Render instanciado (mono16float)</td></tr><tr><td>&quot;¼ y ½ no van más rápido&quot; (Restructure)</td><td>La respiración (Breathe 1, Amount 1) dominaba; ¼ de compás = 1 beat</td><td>Breathe y Restructure con fracciones de beat; el motor lee <code>float</code></td></tr><tr><td>Rayas borrosas donde la lente ampliaba</td><td>Antialias de 1 px de layout</td><td>Ancho del filtro en px de pantalla (<code>dFdx</code> en <code>main</code>)</td></tr><tr><td>Rayas curvadas con Density near Point</td><td>Factor de densidad por píxel</td><td>Factor por celda (en su centro)</td></tr><tr><td>El Attractor no era lo que el autor quería</td><td>Se propuso como &quot;lente&quot; sin enseñar el efecto</td><td>Mover las paredes de las celdas; comprobarlo con capturas antes de enseñarlo</td></tr><tr><td>Coverage por barrido con el frente irregular en las medidas</td><td>La respiración (Amount 1) aleja las celdas de su base</td><td>El orden usa el layout base: estable; el barrido es exacto en el base</td></tr></tbody></table></div></div></details>
+<details class="fold "><summary>Cuánto cuesta</summary><div class="in md"><p>720p, RTX 3060 laptop:</p>
+<div class="table-wrap"><table><thead><tr><th>Parte</th><th>Coste</th></tr></thead><tbody><tr><td>Motor Python (<code>layout.tick</code>)</td><td>~0,95 ms con 80 celdas; ~2,5 ms con 256</td></tr><tr><td><code>glsl_grid</code> (GPU)</td><td>~0,16 ms</td></tr><tr><td><code>ids_cells</code> (GPU)</td><td>~0,18 ms</td></tr><tr><td><code>ids_prev</code> (GPU)</td><td>~0,45 ms, solo mientras dura un morph</td></tr></tbody></table></div>
+<ul><li>Restructure a ¼ de beat crea una estructura nueva 4 veces por beat; generarla cuesta unos ms en Python.</li></ul></div></details>
+</div>
+</div></section>
+<div class="pn"><a class="r-out" href="stillXPORT.html">← stillXPORT</a><a class="r-src" href="patternGEN.html">patternGEN →</a></div></div></div></div>
+<script type="application/json" id="mod-data">{"name":"gridGEN","ver":"2.1.1","pages":[{"page":"Layout","pars":[{"n":"Cells","l":"Cells","s":"Int","t":"Cells","d":116,"r":[1.0,256.0]},{"n":"Balance","l":"Unevenness","s":"Float","t":"Balance","d":0.289,"r":[0.0,1.0]},{"n":"Minsize","l":"Min Cell Size","s":"Float","t":"Minsize","d":0.025,"r":[0.005,0.5]},{"n":"Splitlong","l":"Split Long Side","s":"Float","t":"Splitlong","d":1.0,"r":[0.0,1.0]},{"n":"Seed","l":"Seed","s":"Int","t":"Seed","d":1,"r":[0.0,9999.0]},{"n":"Randomize","l":"Randomize Layout","s":"Pulse","t":"Randomize"},{"n":"Gap","l":"Grid Lines (px)","s":"Float","t":"Gap","d":1.49,"r":[0.0,20.0]},{"n":"Linecolorr","l":"Grid Line Color","s":"RGBA","t":"Linecolor","d":0.0,"r":[0.0,1.0]},{"n":"Linecolorg","l":"Grid Line Color","s":"RGBA","t":"Linecolor","d":0.0,"r":[0.0,1.0]},{"n":"Linecolorb","l":"Grid Line Color","s":"RGBA","t":"Linecolor","d":0.0,"r":[0.0,1.0]}]},{"page":"Motion","pars":[{"n":"Animate","l":"Animate","s":"Toggle","t":"Animate","d":true},{"n":"Sync","l":"Sync","s":"Menu","t":"Sync","d":"timeline","m":["Timeline Tempo","Manual BPM","Free (seconds)"],"mn":["timeline","manual","free"]},{"n":"Bpm","l":"Manual BPM","s":"Float","t":"Bpm","d":124.0,"r":[40.0,200.0]},{"n":"Breathe","l":"Breathe Every (beats)","s":"Menu","t":"Breathe","d":"16","m":["1/4","1/2","1","2","4","8","16"],"mn":["0.25","0.5","1","2","4","8","16"]},{"n":"Amount","l":"Amount","s":"Float","t":"Amount","d":1.0,"r":[0.0,1.0]},{"n":"Glide","l":"Glide (s)","s":"Float","t":"Glide","d":1.82,"r":[0.02,2.0]},{"n":"Elastic","l":"Elastic","s":"Float","t":"Elastic","d":0.059,"r":[0.0,0.9]},{"n":"Restructure","l":"Restructure Every","s":"Menu","t":"Restructure","d":"32","m":["Off","1/4 beat","1/2 beat","1 beat","2 beats","1 bar","2 bars","4 bars","8 bars","16 bars","32 bars","64 bars"],"mn":["0","0.0625","0.125","0.25","0.5","1","2","4","8","16","32","64"]},{"n":"Transition","l":"Transition","s":"Menu","t":"Transition","d":"cut","m":["Cut","Morph (crossfade)"],"mn":["cut","morph"]},{"n":"Morphtime","l":"Morph Time (s)","s":"Float","t":"Morphtime","d":0.05,"r":[0.05,4.0]},{"n":"Nextlayout","l":"Next Layout","s":"Pulse","t":"Nextlayout"}]},{"page":"Pattern","pars":[{"n":"Wempty","l":"Weight: Empty","s":"Float","t":"Wempty","d":0.5,"r":[0.0,1.0]},{"n":"Wsolid","l":"Weight: Solid","s":"Float","t":"Wsolid","d":0.56,"r":[0.0,1.0]},{"n":"Wlines","l":"Weight: Lines","s":"Float","t":"Wlines","d":1.0,"r":[0.0,1.0]},{"n":"Wbarcode","l":"Weight: Barcode","s":"Float","t":"Wbarcode","d":1.0,"r":[0.0,1.0]},{"n":"Wdots","l":"Weight: Dots","s":"Float","t":"Wdots","d":0.469,"r":[0.0,1.0]},{"n":"Wdither","l":"Weight: Dither","s":"Float","t":"Wdither","d":0.772,"r":[0.0,1.0]},{"n":"Wramp","l":"Weight: Ramp (op-art)","s":"Float","t":"Wramp","d":0.007,"r":[0.0,1.0]},{"n":"Densmin","l":"Density Min (period px)","s":"Float","t":"Densmin","d":25.2,"r":[1.0,64.0]},{"n":"Densmax","l":"Density Max (period px)","s":"Float","t":"Densmax","d":15.5,"r":[1.0,128.0]},{"n":"Linefill","l":"Line / Dot Fill","s":"Float","t":"Linefill","d":0.901,"r":[0.05,0.95]},{"n":"Orientation","l":"Orientation","s":"Menu","t":"Orientation","d":"mixed","m":["Mixed","Vertical","Horizontal"],"mn":["mixed","vertical","horizontal"]},{"n":"Dotshape","l":"Dot Shape","s":"Menu","t":"Dotshape","d":"square","m":["Mixed","Square","Round"],"mn":["mixed","square","round"]},{"n":"Rerollevery","l":"Reroll Every (beats)","s":"Menu","t":"Rerollevery","d":"0","m":["Off (with layout)","1/4","1/2","1","2","4","8","16","32"],"mn":["0","0.25","0.5","1","2","4","8","16","32"]},{"n":"Rerollonhit","l":"Reroll on Audio Hit","s":"Toggle","t":"Rerollonhit","d":false},{"n":"Scroll","l":"Scroll (px per beat)","s":"Float","t":"Scroll","d":0.0,"r":[-64.0,64.0]},{"n":"Scrollalt","l":"Scroll Alternate (per cell)","s":"Toggle","t":"Scrollalt","d":true}]},{"page":"Palette","pars":[{"n":"Colors","l":"Colors","s":"Menu","t":"Colors","d":"4","m":["2","3","4"],"mn":["2","3","4"]},{"n":"Color1r","l":"Color 1 (background)","s":"RGBA","t":"Color1","d":0.0,"r":[0.0,1.0]},{"n":"Color1g","l":"Color 1 (background)","s":"RGBA","t":"Color1","d":0.0,"r":[0.0,1.0]},{"n":"Color1b","l":"Color 1 (background)","s":"RGBA","t":"Color1","d":0.0,"r":[0.0,1.0]},{"n":"Bgalpha","l":"Background Opacity","s":"Float","t":"Bgalpha","d":1.0,"r":[0.0,1.0]},{"n":"Color2r","l":"Color 2","s":"RGBA","t":"Color2","d":1.0,"r":[0.0,1.0]},{"n":"Color2g","l":"Color 2","s":"RGBA","t":"Color2","d":0.0,"r":[0.0,1.0]},{"n":"Color2b","l":"Color 2","s":"RGBA","t":"Color2","d":0.0,"r":[0.0,1.0]},{"n":"Color3r","l":"Color 3","s":"RGBA","t":"Color3","d":0.0,"r":[0.0,1.0]},{"n":"Color3g","l":"Color 3","s":"RGBA","t":"Color3","d":0.7333,"r":[0.0,1.0]},{"n":"Color3b","l":"Color 3","s":"RGBA","t":"Color3","d":1.0,"r":[0.0,1.0]},{"n":"Color4r","l":"Color 4","s":"RGBA","t":"Color4","d":0.9137,"r":[0.0,1.0]},{"n":"Color4g","l":"Color 4","s":"RGBA","t":"Color4","d":1.0,"r":[0.0,1.0]},{"n":"Color4b","l":"Color 4","s":"RGBA","t":"Color4","d":0.0,"r":[0.0,1.0]},{"n":"Invertprob","l":"Invert Chance","s":"Float","t":"Invertprob","d":0.587,"r":[0.0,1.0]}]},{"page":"Attractor","pars":[{"n":"Attractor","l":"Enable","s":"Toggle","t":"Attractor","d":false},{"n":"Attrpos1","l":"Position","s":"Float","t":"Attrpos","d":0.0,"r":[-1.0,1.0]},{"n":"Attrpos2","l":"Position","s":"Float","t":"Attrpos","d":0.0,"r":[-1.0,1.0]},{"n":"Attrstrength","l":"Strength (+ expand / − compact)","s":"Float","t":"Attrstrength","d":1.0,"r":[-1.0,1.0]},{"n":"Attrradius","l":"Radius","s":"Float","t":"Attrradius","d":0.51,"r":[0.02,2.0]},{"n":"Attrdensity","l":"Density near Point (+ coarse / − fine)","s":"Float","t":"Attrdensity","d":1.38,"r":[-0.9,3.0]},{"n":"Attranim","l":"Animate","s":"Menu","t":"Attranim","d":"circle","m":["Off","Circle","Figure 8","Wander"],"mn":["off","circle","eight","wander"]},{"n":"Attrsize","l":"Animate Size","s":"Float","t":"Attrsize","d":0.795,"r":[0.0,1.0]},{"n":"Attrevery","l":"Animate Cycle (beats)","s":"Menu","t":"Attrevery","d":"32","m":["1","2","4","8","16","32"],"mn":["1","2","4","8","16","32"]}]},{"page":"Coverage","pars":[{"n":"Coverage","l":"Coverage","s":"Float","t":"Coverage","d":1.0,"r":[0.0,1.0]},{"n":"Coveragefade","l":"Fade (s)","s":"Float","t":"Coveragefade","d":0.04,"r":[0.0,4.0]},{"n":"Coverageorder","l":"Order","s":"Menu","t":"Coverageorder","d":"random","m":["Random","Small First","Large First","Left → Right","Right → Left","Top → Bottom","Bottom → Top"],"mn":["random","small","large","left","right","top","bottom"]},{"n":"Linesonempty","l":"Lines on Empty","s":"Toggle","t":"Linesonempty","d":false}]},{"page":"Audio","pars":[{"n":"Audio","l":"Enable","s":"Toggle","t":"Audio","d":false},{"n":"Audiosource","l":"Source","s":"Menu","t":"Audiosource","sec":1,"d":"ctrl","m":["Input (in1)","audioCTRL (no cable)"],"mn":["input","ctrl"]},{"n":"Audioctrl","l":"audioCTRL (empty = first found)","s":"StrMenu","t":"Audioctrl","d":"","m":["audioCTRL"],"mn":["audioCTRL"]},{"n":"Audioinput","l":"Input Type","s":"Menu","t":"Audioinput","d":"auto","m":["Auto","Level (0-1)","Raw Audio"],"mn":["auto","level","raw"]},{"n":"Audiochan","l":"Channel (empty = all / level)","s":"Str","t":"Audiochan","d":""},{"n":"Lowsplit","l":"Low / Mid Split (Hz)","s":"Float","t":"Lowsplit","sec":1,"d":200.0,"r":[40.0,1000.0]},{"n":"Highsplit","l":"Mid / High Split (Hz)","s":"Float","t":"Highsplit","d":2500.0,"r":[500.0,12000.0]},{"n":"Audiogain","l":"Gain (raw)","s":"Float","t":"Audiogain","d":11.0,"r":[0.0,20.0]},{"n":"Lowtrim","l":"Low Trim","s":"Float","t":"Lowtrim","sec":1,"d":1.0,"r":[0.0,4.0]},{"n":"Midtrim","l":"Mid Trim","s":"Float","t":"Midtrim","d":1.0,"r":[0.0,4.0]},{"n":"Hightrim","l":"High Trim","s":"Float","t":"Hightrim","d":1.0,"r":[0.0,4.0]},{"n":"Audiogate","l":"Gate","s":"Float","t":"Audiogate","d":0.02,"r":[0.0,0.5]},{"n":"Audiolag","l":"Smooth (s)","s":"Float","t":"Audiolag","d":0.08,"r":[0.0,1.0]},{"n":"Hitband","l":"Hit Band","s":"Menu","t":"Hitband","sec":1,"d":"mid","m":["Low","Mid","High","Full"],"mn":["low","mid","high","full"]},{"n":"Hitlevel","l":"Hit Level","s":"Float","t":"Hitlevel","d":0.817,"r":[0.0,1.0]},{"n":"Push","l":"Push","s":"Float","t":"Push","sec":1,"d":4.0,"r":[0.0,4.0]},{"n":"Hittargets","l":"New Targets on Hit","s":"Toggle","t":"Hittargets","d":true},{"n":"Levellow","l":"Level Low","s":"Float","t":"Levellow","ro":1,"sec":1,"e":1,"r":[0.0,1.0]},{"n":"Levelmid","l":"Level Mid","s":"Float","t":"Levelmid","ro":1,"e":1,"r":[0.0,1.0]},{"n":"Levelhigh","l":"Level High","s":"Float","t":"Levelhigh","ro":1,"e":1,"r":[0.0,1.0]},{"n":"Levelfull","l":"Level Full","s":"Float","t":"Levelfull","ro":1,"e":1,"r":[0.0,1.0]},{"n":"Hits","l":"Hits","s":"Int","t":"Hits","ro":1,"d":0,"r":[0.0,1.0]}]},{"page":"Modulate","pars":[{"n":"M1target","l":"Mod 1 Target","s":"Menu","t":"M1target","d":"densmin","m":["Motion · Amount","Coverage · Coverage","Attractor · Attractor Strength","Attractor · Attractor Radius","Pattern · Density Min","Pattern · Density Max","Layout · Grid Lines (px)","Motion · Glide (s)","Motion · Elastic","Motion · Morph Time (s)","Pattern · Weight: Empty","Pattern · Weight: Solid","Pattern · Weight: Lines","Pattern · Weight: Barcode","Pattern · Weight: Dots","Pattern · Weight: Dither","Pattern · Weight: Ramp (op-art)","Pattern · Line / Dot Fill","Pattern · Scroll (px per beat)","Palette · Background Opacity","Palette · Invert Chance","Attractor · Position X","Attractor · Position Y","Attractor · Density near Point (+ coarse / − fine)","Attractor · Animate Size","Coverage · Fade (s)"],"mn":["amount","coverage","attrstrength","attrradius","densmin","densmax","gap","glide","elastic","morphtime","wempty","wsolid","wlines","wbarcode","wdots","wdither","wramp","linefill","scroll","bgalpha","invertprob","attrpos1","attrpos2","attrdensity","attrsize","coveragefade"]},{"n":"M1src","l":"Mod 1 Source","s":"Menu","t":"M1src","d":"low","m":["Off","Audio Low","Audio Mid","Audio High","Audio Full","Beat Pulse","Beat Random","LFO","Ramp"],"mn":["off","low","mid","high","full","pulse","random","lfo","ramp"]},{"n":"M1min","l":"Mod 1 Min","s":"Float","t":"M1min","d":1.0,"r":[1.0,64.0]},{"n":"M1max","l":"Mod 1 Max","s":"Float","t":"M1max","d":63.5,"r":[1.0,64.0]},{"n":"M1every","l":"Mod 1 Every (beats)","s":"Menu","t":"M1every","d":"1","m":["1/4","1/2","1","2","4","8","16","32"],"mn":["0.25","0.5","1","2","4","8","16","32"]},{"n":"M1steps","l":"Mod 1 Steps (0 = smooth)","s":"Int","t":"M1steps","d":0,"r":[0.0,16.0]},{"n":"M2target","l":"Mod 2 Target","s":"Menu","t":"M2target","sec":1,"d":"densmax","m":["Motion · Amount","Coverage · Coverage","Attractor · Attractor Strength","Attractor · Attractor Radius","Pattern · Density Min","Pattern · Density Max","Layout · Grid Lines (px)","Motion · Glide (s)","Motion · Elastic","Motion · Morph Time (s)","Pattern · Weight: Empty","Pattern · Weight: Solid","Pattern · Weight: Lines","Pattern · Weight: Barcode","Pattern · Weight: Dots","Pattern · Weight: Dither","Pattern · Weight: Ramp (op-art)","Pattern · Line / Dot Fill","Pattern · Scroll (px per beat)","Palette · Background Opacity","Palette · Invert Chance","Attractor · Position X","Attractor · Position Y","Attractor · Density near Point (+ coarse / − fine)","Attractor · Animate Size","Coverage · Fade (s)"],"mn":["amount","coverage","attrstrength","attrradius","densmin","densmax","gap","glide","elastic","morphtime","wempty","wsolid","wlines","wbarcode","wdots","wdither","wramp","linefill","scroll","bgalpha","invertprob","attrpos1","attrpos2","attrdensity","attrsize","coveragefade"]},{"n":"M2src","l":"Mod 2 Source","s":"Menu","t":"M2src","d":"low","m":["Off","Audio Low","Audio Mid","Audio High","Audio Full","Beat Pulse","Beat Random","LFO","Ramp"],"mn":["off","low","mid","high","full","pulse","random","lfo","ramp"]},{"n":"M2min","l":"Mod 2 Min","s":"Float","t":"M2min","d":15.5,"r":[1.0,128.0]},{"n":"M2max","l":"Mod 2 Max","s":"Float","t":"M2max","d":14.7619,"r":[1.0,128.0]},{"n":"M2every","l":"Mod 2 Every (beats)","s":"Menu","t":"M2every","d":"1","m":["1/4","1/2","1","2","4","8","16","32"],"mn":["0.25","0.5","1","2","4","8","16","32"]},{"n":"M2steps","l":"Mod 2 Steps (0 = smooth)","s":"Int","t":"M2steps","d":0,"r":[0.0,16.0]},{"n":"M3target","l":"Mod 3 Target","s":"Menu","t":"M3target","sec":1,"d":"amount","m":["Motion · Amount","Coverage · Coverage","Attractor · Attractor Strength","Attractor · Attractor Radius","Pattern · Density Min","Pattern · Density Max","Layout · Grid Lines (px)","Motion · Glide (s)","Motion · Elastic","Motion · Morph Time (s)","Pattern · Weight: Empty","Pattern · Weight: Solid","Pattern · Weight: Lines","Pattern · Weight: Barcode","Pattern · Weight: Dots","Pattern · Weight: Dither","Pattern · Weight: Ramp (op-art)","Pattern · Line / Dot Fill","Pattern · Scroll (px per beat)","Palette · Background Opacity","Palette · Invert Chance","Attractor · Position X","Attractor · Position Y","Attractor · Density near Point (+ coarse / − fine)","Attractor · Animate Size","Coverage · Fade (s)"],"mn":["amount","coverage","attrstrength","attrradius","densmin","densmax","gap","glide","elastic","morphtime","wempty","wsolid","wlines","wbarcode","wdots","wdither","wramp","linefill","scroll","bgalpha","invertprob","attrpos1","attrpos2","attrdensity","attrsize","coveragefade"]},{"n":"M3src","l":"Mod 3 Source","s":"Menu","t":"M3src","d":"low","m":["Off","Audio Low","Audio Mid","Audio High","Audio Full","Beat Pulse","Beat Random","LFO","Ramp"],"mn":["off","low","mid","high","full","pulse","random","lfo","ramp"]},{"n":"M3min","l":"Mod 3 Min","s":"Float","t":"M3min","d":0.0,"r":[0.0,1.0]},{"n":"M3max","l":"Mod 3 Max","s":"Float","t":"M3max","d":5.0,"r":[0.0,1.0]},{"n":"M3every","l":"Mod 3 Every (beats)","s":"Menu","t":"M3every","d":"1","m":["1/4","1/2","1","2","4","8","16","32"],"mn":["0.25","0.5","1","2","4","8","16","32"]},{"n":"M3steps","l":"Mod 3 Steps (0 = smooth)","s":"Int","t":"M3steps","d":0,"r":[0.0,16.0]},{"n":"M4target","l":"Mod 4 Target","s":"Menu","t":"M4target","sec":1,"d":"coverage","m":["Motion · Amount","Coverage · Coverage","Attractor · Attractor Strength","Attractor · Attractor Radius","Pattern · Density Min","Pattern · Density Max","Layout · Grid Lines (px)","Motion · Glide (s)","Motion · Elastic","Motion · Morph Time (s)","Pattern · Weight: Empty","Pattern · Weight: Solid","Pattern · Weight: Lines","Pattern · Weight: Barcode","Pattern · Weight: Dots","Pattern · Weight: Dither","Pattern · Weight: Ramp (op-art)","Pattern · Line / Dot Fill","Pattern · Scroll (px per beat)","Palette · Background Opacity","Palette · Invert Chance","Attractor · Position X","Attractor · Position Y","Attractor · Density near Point (+ coarse / − fine)","Attractor · Animate Size","Coverage · Fade (s)"],"mn":["amount","coverage","attrstrength","attrradius","densmin","densmax","gap","glide","elastic","morphtime","wempty","wsolid","wlines","wbarcode","wdots","wdither","wramp","linefill","scroll","bgalpha","invertprob","attrpos1","attrpos2","attrdensity","attrsize","coveragefade"]},{"n":"M4src","l":"Mod 4 Source","s":"Menu","t":"M4src","d":"low","m":["Off","Audio Low","Audio Mid","Audio High","Audio Full","Beat Pulse","Beat Random","LFO","Ramp"],"mn":["off","low","mid","high","full","pulse","random","lfo","ramp"]},{"n":"M4min","l":"Mod 4 Min","s":"Float","t":"M4min","d":0.0,"r":[0.0,1.0]},{"n":"M4max","l":"Mod 4 Max","s":"Float","t":"M4max","d":1.0,"r":[0.0,1.0]},{"n":"M4every","l":"Mod 4 Every (beats)","s":"Menu","t":"M4every","d":"1","m":["1/4","1/2","1","2","4","8","16","32"],"mn":["0.25","0.5","1","2","4","8","16","32"]},{"n":"M4steps","l":"Mod 4 Steps (0 = smooth)","s":"Int","t":"M4steps","d":0,"r":[0.0,16.0]},{"n":"M5target","l":"Mod 5 Target","s":"Menu","t":"M5target","sec":1,"d":"densmin","m":["Motion · Amount","Coverage · Coverage","Attractor · Attractor Strength","Attractor · Attractor Radius","Pattern · Density Min","Pattern · Density Max","Layout · Grid Lines (px)","Motion · Glide (s)","Motion · Elastic","Motion · Morph Time (s)","Pattern · Weight: Empty","Pattern · Weight: Solid","Pattern · Weight: Lines","Pattern · Weight: Barcode","Pattern · Weight: Dots","Pattern · Weight: Dither","Pattern · Weight: Ramp (op-art)","Pattern · Line / Dot Fill","Pattern · Scroll (px per beat)","Palette · Background Opacity","Palette · Invert Chance","Attractor · Position X","Attractor · Position Y","Attractor · Density near Point (+ coarse / − fine)","Attractor · Animate Size","Coverage · Fade (s)"],"mn":["amount","coverage","attrstrength","attrradius","densmin","densmax","gap","glide","elastic","morphtime","wempty","wsolid","wlines","wbarcode","wdots","wdither","wramp","linefill","scroll","bgalpha","invertprob","attrpos1","attrpos2","attrdensity","attrsize","coveragefade"]},{"n":"M5src","l":"Mod 5 Source","s":"Menu","t":"M5src","d":"off","m":["Off","Audio Low","Audio Mid","Audio High","Audio Full","Beat Pulse","Beat Random","LFO","Ramp"],"mn":["off","low","mid","high","full","pulse","random","lfo","ramp"]},{"n":"M5min","l":"Mod 5 Min","s":"Float","t":"M5min","d":1.0,"r":[1.0,64.0]},{"n":"M5max","l":"Mod 5 Max","s":"Float","t":"M5max","d":64.0,"r":[1.0,64.0]},{"n":"M5every","l":"Mod 5 Every (beats)","s":"Menu","t":"M5every","d":"1","m":["1/4","1/2","1","2","4","8","16","32"],"mn":["0.25","0.5","1","2","4","8","16","32"]},{"n":"M5steps","l":"Mod 5 Steps (0 = smooth)","s":"Int","t":"M5steps","d":0,"r":[0.0,16.0]},{"n":"M6target","l":"Mod 6 Target","s":"Menu","t":"M6target","sec":1,"d":"densmax","m":["Motion · Amount","Coverage · Coverage","Attractor · Attractor Strength","Attractor · Attractor Radius","Pattern · Density Min","Pattern · Density Max","Layout · Grid Lines (px)","Motion · Glide (s)","Motion · Elastic","Motion · Morph Time (s)","Pattern · Weight: Empty","Pattern · Weight: Solid","Pattern · Weight: Lines","Pattern · Weight: Barcode","Pattern · Weight: Dots","Pattern · Weight: Dither","Pattern · Weight: Ramp (op-art)","Pattern · Line / Dot Fill","Pattern · Scroll (px per beat)","Palette · Background Opacity","Palette · Invert Chance","Attractor · Position X","Attractor · Position Y","Attractor · Density near Point (+ coarse / − fine)","Attractor · Animate Size","Coverage · Fade (s)"],"mn":["amount","coverage","attrstrength","attrradius","densmin","densmax","gap","glide","elastic","morphtime","wempty","wsolid","wlines","wbarcode","wdots","wdither","wramp","linefill","scroll","bgalpha","invertprob","attrpos1","attrpos2","attrdensity","attrsize","coveragefade"]},{"n":"M6src","l":"Mod 6 Source","s":"Menu","t":"M6src","d":"off","m":["Off","Audio Low","Audio Mid","Audio High","Audio Full","Beat Pulse","Beat Random","LFO","Ramp"],"mn":["off","low","mid","high","full","pulse","random","lfo","ramp"]},{"n":"M6min","l":"Mod 6 Min","s":"Float","t":"M6min","d":1.0,"r":[1.0,128.0]},{"n":"M6max","l":"Mod 6 Max","s":"Float","t":"M6max","d":128.0,"r":[1.0,128.0]},{"n":"M6every","l":"Mod 6 Every (beats)","s":"Menu","t":"M6every","d":"1","m":["1/4","1/2","1","2","4","8","16","32"],"mn":["0.25","0.5","1","2","4","8","16","32"]},{"n":"M6steps","l":"Mod 6 Steps (0 = smooth)","s":"Int","t":"M6steps","d":0,"r":[0.0,16.0]},{"n":"Modtrigger","l":"Pulse / Random Trigger","s":"Menu","t":"Modtrigger","sec":1,"d":"beat","m":["Beats","Audio Hit"],"mn":["beat","hit"]},{"n":"Moddecay","l":"Pulse Decay (of interval)","s":"Float","t":"Moddecay","d":1.0,"r":[0.05,1.0]},{"n":"Modglide","l":"Random Glide (of interval)","s":"Float","t":"Modglide","d":0.0,"r":[0.0,1.0]}]},{"page":"Output","pars":[{"n":"Outres","l":"Output Resolution","s":"Menu","t":"Outres","d":"project","m":["Project","Custom"],"mn":["project","custom"]},{"n":"Outsize1","l":"Custom Size","s":"Int","t":"Outsize","d":1920,"r":[16.0,3840.0]},{"n":"Outsize2","l":"Custom Size","s":"Int","t":"Outsize","d":1080,"r":[16.0,3840.0]}]},{"page":"About","pars":[{"n":"Version","l":"Version","s":"Str","t":"Version","ro":1,"d":"2.1.1"},{"n":"Module","l":"Module","s":"Str","t":"Module","ro":1,"d":"gridGEN v2 · Módulo 10 · GEN"},{"n":"Replaces","l":"Replaces","s":"Str","t":"Replaces","ro":1,"d":"gridGEN v1 (densidad / sectores)"},{"n":"Docs","l":"Docs","s":"Str","t":"Docs","ro":1,"d":"docs/modulos/gridGEN_documentacion.md"},{"n":"Author","l":"Author","s":"Str","t":"Author","ro":1,"sec":1,"d":"l1vmet3s.av"},{"n":"License","l":"License","s":"Str","t":"License","ro":1,"d":"CC BY 4.0 · Creative Commons Attribution 4.0 International"},{"n":"Attribution","l":"Attribution","s":"Str","t":"Attribution","ro":1,"d":"gridGEN 2.1.1 by l1vmet3s.av, CC BY 4.0"},{"n":"Licenseurl","l":"License URL","s":"Str","t":"Licenseurl","ro":1,"d":"https://creativecommons.org/licenses/by/4.0/"}]}],"net":[{"n":"hit","ty":"constantCHOP","f":"CHOP","x":1700,"y":830,"w":130,"h":90,"e":[["rate","me.time.rate"],["autoexportroot","parent()"]]},{"n":"in1","ty":"inCHOP","f":"CHOP","x":1000,"y":480,"w":130,"h":90,"e":[["autoexportroot","parent()"]]},{"n":"out1","ty":"outTOP","f":"TOP","x":1200,"y":0,"w":130,"h":90,"i":["null_out"]},{"n":"util","ty":"textDAT","f":"DAT","x":400,"y":640,"w":130,"h":90},{"n":"am_cfg","ty":"tableDAT","f":"DAT","x":1700,"y":680,"w":130,"h":90},{"n":"am_lag","ty":"lagCHOP","f":"CHOP","x":1175,"y":680,"w":130,"h":90,"i":["am_levels"],"e":[["lag1","parent().par.Audiolag"],["lag2","parent().par.Audiolag"],["autoexportroot","parent()"]]},{"n":"am_low","ty":"audiofilterCHOP","f":"CHOP","x":1525,"y":580,"w":130,"h":90,"i":["am_mono"],"e":[["cutofffrequency","parent().par.Lowsplit"],["autoexportroot","parent()"]]},{"n":"am_mid","ty":"audiofilterCHOP","f":"CHOP","x":1700,"y":480,"w":130,"h":90,"i":["am_midhp"],"e":[["cutofffrequency","parent().par.Highsplit"],["autoexportroot","parent()"]]},{"n":"am_rms","ty":"analyzeCHOP","f":"CHOP","x":2050,"y":480,"w":130,"h":90,"i":["am_merge"],"e":[["autoexportroot","parent()"]]},{"n":"cellfx","ty":"textDAT","f":"DAT","x":0,"y":640,"w":130,"h":90},{"n":"layout","ty":"textDAT","f":"DAT","x":0,"y":480,"w":130,"h":90},{"n":"am_high","ty":"audiofilterCHOP","f":"CHOP","x":1525,"y":380,"w":130,"h":90,"i":["am_mono"],"e":[["cutofffrequency","parent().par.Highsplit"],["autoexportroot","parent()"]]},{"n":"am_mono","ty":"mathCHOP","f":"CHOP","x":1350,"y":480,"w":130,"h":90,"i":["am_select"],"e":[["autoexportroot","parent()"]]},{"n":"ids_cam","ty":"cameraCOMP","f":"COMP","x":1400,"y":-350,"w":160,"h":130,"rf":["./out1"],"ch":1},{"n":"am_hitin","ty":"constantCHOP","f":"CHOP","x":1000,"y":830,"w":130,"h":90,"e":[["const0value","op('audiomod').module.hit_in(parent())"],["rate","me.time.rate"],["autoexportroot","parent()"]]},{"n":"am_level","ty":"nullCHOP","f":"CHOP","x":1350,"y":680,"w":130,"h":90,"i":["am_lag"],"e":[["autoexportroot","parent()"]]},{"n":"am_merge","ty":"mergeCHOP","f":"CHOP","x":1875,"y":480,"w":130,"h":90,"i":["am_low","am_mid","am_high","am_mono"],"e":[["autoexportroot","parent()"]]},{"n":"am_midhp","ty":"audiofilterCHOP","f":"CHOP","x":1525,"y":480,"w":130,"h":90,"i":["am_mono"],"e":[["cutofffrequency","parent().par.Lowsplit"],["autoexportroot","parent()"]]},{"n":"audiomod","ty":"textDAT","f":"DAT","x":600,"y":640,"w":130,"h":90},{"n":"ids_none","ty":"constantTOP","f":"TOP","x":1200,"y":-800,"w":130,"h":90},{"n":"ids_prev","ty":"renderTOP","f":"TOP","x":1200,"y":-650,"w":130,"h":90,"e":[["resolutionw","op('layout').module.size(parent())[0]"],["resolutionh","op('layout').module.size(parent())[1]"]],"rf":["ids_cam","ids_geo_prev"]},{"n":"libclock","ty":"textDAT","f":"DAT","x":200,"y":640,"w":130,"h":90},{"n":"null_out","ty":"nullTOP","f":"TOP","x":1000,"y":0,"w":130,"h":90,"i":["glsl_grid"]},{"n":"am_levels","ty":"constantCHOP","f":"CHOP","x":1000,"y":680,"w":130,"h":90,"e":[["const0value","op('audiomod').module.gated(parent(), 0)"],["rate","me.time.rate"],["autoexportroot","parent()"],["const1value","op('audiomod').module.gated(parent(), 1)"],["const2value","op('audiomod').module.gated(parent(), 2)"],["const3value","op('audiomod').module.gated(parent(), 3)"]]},{"n":"am_select","ty":"selectCHOP","f":"CHOP","x":1175,"y":480,"w":130,"h":90,"i":["in1"],"e":[["channames","parent().par.Audiochan.eval().strip() or '*'"],["autoexportroot","parent()"]]},{"n":"glsl_grid","ty":"glslmultiTOP","f":"TOP","x":800,"y":0,"w":130,"h":90,"i":["null_cells","null_prev","ids_cells","ids_prev_sw"],"e":[["vec0valuex","parent().par.Linecolorr"],["vec0valuey","parent().par.Linecolorg"],["vec0valuez","parent().par.Linecolorb"],["vec0valuew","parent().par.Gap"],["resolutionw","op('layout').module.size(parent())[0]"],["resolutionh","op('layout').module.size(parent())[1]"],["vec1valuey","float(op('table_state')['morph', 1])"],["vec1valuez","float(parent().par.Linesonempty)"],["vec1valuew","parent().par.Bgalpha"],["vec2valuex","parent().par.Color1r"],["vec2valuey","parent().par.Color1g"],["vec2valuez","parent().par.Color1b"]],"rf":["glsl_grid_shader"]},{"n":"ids_cells","ty":"renderTOP","f":"TOP","x":1200,"y":-350,"w":130,"h":90,"e":[["resolutionw","op('layout').module.size(parent())[0]"],["resolutionh","op('layout').module.size(parent())[1]"]],"rf":["ids_cam","ids_geo_cells"]},{"n":"ids_pixel","ty":"textDAT","f":"DAT","x":1000,"y":-500,"w":130,"h":90},{"n":"null_prev","ty":"nullTOP","f":"TOP","x":600,"y":160,"w":130,"h":90,"i":["chopto_prev"]},{"n":"am_hitnull","ty":"nullCHOP","f":"CHOP","x":1350,"y":830,"w":130,"h":90,"i":["am_hitlogic"],"e":[["cooktype","'always' if parent().par.Audio else 'selective'"],["autoexportroot","parent()"]]},{"n":"datto_prev","ty":"dattoCHOP","f":"CHOP","x":200,"y":160,"w":130,"h":90,"e":[["rowindexend","me.inputTable.numRows - 1"],["rowexpr","re.match('.*',me.inputCell.val) != None"],["colindexend","me.inputTable.numCols - 1"],["colexpr","re.match('.*',me.inputCell.val) != None"],["autoexportroot","parent()"]],"rf":["table_prev"]},{"n":"ids_vertex","ty":"textDAT","f":"DAT","x":800,"y":-500,"w":130,"h":90},{"n":"null_cells","ty":"nullTOP","f":"TOP","x":600,"y":320,"w":130,"h":90,"i":["chopto_cells"]},{"n":"param_exec","ty":"parameterexecuteDAT","f":"DAT","x":400,"y":480,"w":130,"h":90,"e":[["fromop","parent()"]],"rf":[".."]},{"n":"table_prev","ty":"tableDAT","f":"DAT","x":0,"y":160,"w":130,"h":90},{"n":"am_exec_hit","ty":"chopexecuteDAT","f":"DAT","x":1525,"y":830,"w":130,"h":90,"e":[["fromop","parent()"]],"rf":["am_hitnull"]},{"n":"am_hitlogic","ty":"logicCHOP","f":"CHOP","x":1175,"y":830,"w":130,"h":90,"i":["am_hitin"],"e":[["autoexportroot","parent()"]]},{"n":"chopto_prev","ty":"choptoTOP","f":"TOP","x":400,"y":160,"w":130,"h":90,"rf":["datto_prev"]},{"n":"datto_cells","ty":"dattoCHOP","f":"CHOP","x":200,"y":320,"w":130,"h":90,"e":[["rowindexend","me.inputTable.numRows - 1"],["rowexpr","re.match('.*',me.inputCell.val) != None"],["colindexend","me.inputTable.numCols - 1"],["colexpr","re.match('.*',me.inputCell.val) != None"],["autoexportroot","parent()"]],"rf":["table_cells"]},{"n":"exec_layout","ty":"executeDAT","f":"DAT","x":200,"y":480,"w":130,"h":90,"e":[["fromop","parent()"]]},{"n":"ids_prev_sw","ty":"switchTOP","f":"TOP","x":1400,"y":-650,"w":130,"h":90,"i":["ids_none","ids_prev"],"e":[["index","1 if float(op('table_state')['morph', 1]) < 1 else 0"]]},{"n":"table_cells","ty":"tableDAT","f":"DAT","x":0,"y":320,"w":130,"h":90},{"n":"table_state","ty":"tableDAT","f":"DAT","x":800,"y":320,"w":130,"h":90},{"n":"chopto_cells","ty":"choptoTOP","f":"TOP","x":400,"y":320,"w":130,"h":90,"rf":["datto_cells"]},{"n":"ids_geo_prev","ty":"geometryCOMP","f":"COMP","x":1000,"y":-650,"w":160,"h":130,"e":[["numinstances","max(op('table_prev').numRows - 1, 1)"]],"rf":["ids_mat_prev","./out1"],"ch":1},{"n":"ids_mat_prev","ty":"glslMAT","f":"MAT","x":800,"y":-650,"w":130,"h":90,"e":[["skelrootpath","parent()"]],"rf":["ids_vertex","ids_pixel","null_prev"]},{"n":"am_param_exec","ty":"parameterexecuteDAT","f":"DAT","x":1525,"y":680,"w":130,"h":90,"e":[["fromop","parent()"]],"rf":[".."]},{"n":"ids_geo_cells","ty":"geometryCOMP","f":"COMP","x":1000,"y":-350,"w":160,"h":130,"e":[["numinstances","max(op('table_cells').numRows - 1, 1)"]],"rf":["ids_mat_cells","./out1"],"ch":1},{"n":"ids_mat_cells","ty":"glslMAT","f":"MAT","x":800,"y":-350,"w":130,"h":90,"e":[["skelrootpath","parent()"]],"rf":["ids_vertex","ids_pixel","null_cells"]},{"n":"glsl_grid_info","ty":"infoDAT","f":"DAT","x":950,"y":160,"w":130,"h":90,"rf":["glsl_grid"]},{"n":"glsl_grid_shader","ty":"textDAT","f":"DAT","x":800,"y":160,"w":130,"h":90}],"notes":{"Cells":"1–256","Balance":"0 = cortes por la mitad (look de subdivisión) · 1 = muy desiguales","Minsize":"Fracción del lado corto","Splitlong":"Probabilidad de cortar el lado largo","Seed":"Randomize = semilla nueva","Randomize":"Seed al azar","Gap":"Bordes de celda; 0 = sin líneas","Linecolorr":"Bordes de celda; 0 = sin líneas","Linecolorg":"Bordes de celda; 0 = sin líneas","Linecolorb":"Bordes de celda; 0 = sin líneas","Animate":"Off = layout quieto en su base","Sync":"<code>Timeline<\/code>: el reloj común de la librería · <code>Manual<\/code>: el BPM del módulo · <code>Free<\/code>: sin tempo","Bpm":"Tempo propio, solo con Sync = Manual","Breathe":"¼, ½, 1, 2, 4, 8, 16 beats: cada cuánto se sortean objetivos nuevos","Amount":"Cuánto se alejan los cortes de su base (sin audio)","Glide":"Tiempo de llegada del muelle","Elastic":"0 = suave · alto = rebota","Restructure":"Off, ¼ beat, ½ beat, 1 beat, 2 beats, 1–64 bars (el valor interno va en compases)","Morphtime":"Duración en segundos","Nextlayout":"Cambio de estructura ya","Wempty":"Peso en el sorteo (0 = no sale)","Wsolid":"Peso en el sorteo (0 = no sale)","Wlines":"Peso en el sorteo (0 = no sale)","Wbarcode":"Peso en el sorteo (0 = no sale)","Wdots":"Peso en el sorteo (0 = no sale)","Wdither":"Peso en el sorteo (0 = no sale)","Wramp":"Peso en el sorteo (0 = no sale)","Densmin":"Periodo al azar por celda entre los dos","Densmax":"Periodo al azar por celda entre los dos","Linefill":"Fracción del periodo con tinta","Rerollevery":"Nuevo reparto de rellenos con el mismo layout","Rerollonhit":"Nuevo reparto de rellenos con el mismo layout","Scroll":"Las rayas se desplazan; la mitad al revés","Scrollalt":"Las rayas se desplazan; la mitad al revés","Colors":"Nº de colores de la paleta","Color1r":"Lit: Color 3 = brillo y borde","Color1g":"Lit: Color 3 = brillo y borde","Color1b":"Lit: Color 3 = brillo y borde","Color2r":"Lit: Color 3 = brillo y borde","Color2g":"Lit: Color 3 = brillo y borde","Color2b":"Lit: Color 3 = brillo y borde","Color3r":"Lit: Color 3 = brillo y borde","Color3g":"Lit: Color 3 = brillo y borde","Color3b":"Lit: Color 3 = brillo y borde","Color4r":"Las luces, solo con 4 colores","Color4g":"Las luces, solo con 4 colores","Color4b":"Las luces, solo con 4 colores","Invertprob":"Solo imágenes (los bloques usan Second Color Chance)","Attractor":"Off: la salida no gasta (sale vacía)","Attrpos1":"−1..1, 0 = centro, Y arriba","Attrpos2":"−1..1, 0 = centro, Y arriba","Attrstrength":"Mueve las paredes; el relleno no se amplía","Attrradius":"En altos del lienzo","Attrdensity":"+ más grueso / − más fino en las celdas cercanas","Attrsize":"Off / Circle / Figure 8 / Wander","Attrevery":"Off / Circle / Figure 8 / Wander","Coverage":"Fracción de celdas visibles (nº redondeado, con histéresis); las apagadas quedan <b>transparentes<\/b> (alpha 0) para componer","Coveragefade":"Cada celda va de 100 a 0 % (o al revés) en este tiempo; 0 = corte seco. Nunca queda una a medias","Coverageorder":"Random / Small First (se van las pequeñas) / Large First (se van las grandes); por el área base","Linesonempty":"On: las celdas apagadas conservan sus líneas (esqueleto del grid)","Audio":"Off: los slots de audio dejan el par tal cual; los modos de golpe vuelven a beats","Audiosource":"Input (in N) / audioCTRL (no cable)","Audioctrl":"Menú vivo: hermanos primero, después el resto del proyecto","Audioinput":"Auto (Raw si &gt; 1 kHz) / Level (0-1) / Raw Audio","Audiochan":"Con Level: canal del nivel; <code>band1..3<\/code> se usan si existen","Lowsplit":"Solo Raw","Highsplit":"Solo Raw","Audiogain":"Solo Raw; × compensación interna por banda (1 / 2,5 / 10 / 1)","Lowtrim":"Por banda, también con audioCTRL","Midtrim":"Por banda, también con audioCTRL","Hightrim":"Por banda, también con audioCTRL","Audiogate":"Por debajo, 0; encima se reescala a 0..1","Audiolag":"Lag de subida y bajada","Hitlevel":"Umbral del golpe (mínimo 0,12 s entre golpes)","Push":"Impulso de velocidad por golpe","Levellow":"Lectura","Levelmid":"Lectura","Levelhigh":"Lectura","Levelfull":"Lectura","Hits":"Nº de golpes","M1target":"Destinos del módulo; al cambiar, Min / Max al rango del par","M1src":"Off / Audio Low / Mid / High / Full / Beat Pulse / Beat Random / LFO / Ramp","M1min":"Sin tope (el par sí recorta si su clampMax lo hace)","M1max":"Sin tope (el par sí recorta si su clampMax lo hace)","M1every":"1/4 … 32; solo Pulse / Random / LFO / Ramp","M1steps":"Cuantiza la salida en N pasos","M2target":"Destinos del módulo; al cambiar, Min / Max al rango del par","M2src":"Off / Audio Low / Mid / High / Full / Beat Pulse / Beat Random / LFO / Ramp","M2min":"Sin tope (el par sí recorta si su clampMax lo hace)","M2max":"Sin tope (el par sí recorta si su clampMax lo hace)","M2every":"1/4 … 32; solo Pulse / Random / LFO / Ramp","M2steps":"Cuantiza la salida en N pasos","M3target":"Destinos del módulo; al cambiar, Min / Max al rango del par","M3src":"Off / Audio Low / Mid / High / Full / Beat Pulse / Beat Random / LFO / Ramp","M3min":"Sin tope (el par sí recorta si su clampMax lo hace)","M3max":"Sin tope (el par sí recorta si su clampMax lo hace)","M3every":"1/4 … 32; solo Pulse / Random / LFO / Ramp","M3steps":"Cuantiza la salida en N pasos","M4target":"Destinos del módulo; al cambiar, Min / Max al rango del par","M4src":"Off / Audio Low / Mid / High / Full / Beat Pulse / Beat Random / LFO / Ramp","M4min":"Sin tope (el par sí recorta si su clampMax lo hace)","M4max":"Sin tope (el par sí recorta si su clampMax lo hace)","M4every":"1/4 … 32; solo Pulse / Random / LFO / Ramp","M4steps":"Cuantiza la salida en N pasos","M5target":"Destinos del módulo; al cambiar, Min / Max al rango del par","M5src":"Off / Audio Low / Mid / High / Full / Beat Pulse / Beat Random / LFO / Ramp","M5min":"Sin tope (el par sí recorta si su clampMax lo hace)","M5max":"Sin tope (el par sí recorta si su clampMax lo hace)","M5every":"1/4 … 32; solo Pulse / Random / LFO / Ramp","M5steps":"Cuantiza la salida en N pasos","M6target":"Destinos del módulo; al cambiar, Min / Max al rango del par","M6src":"Off / Audio Low / Mid / High / Full / Beat Pulse / Beat Random / LFO / Ramp","M6min":"Sin tope (el par sí recorta si su clampMax lo hace)","M6max":"Sin tope (el par sí recorta si su clampMax lo hace)","M6every":"1/4 … 32; solo Pulse / Random / LFO / Ramp","M6steps":"Cuantiza la salida en N pasos","Modtrigger":"Beats / Audio Hit (sin golpes posibles, beats)","Moddecay":"Beat Pulse = (1 − fase / Decay)²","Modglide":"Fundido entre el valor anterior y el nuevo","Outres":"<code>Project<\/code>: la resolución del proyecto · <code>Custom<\/code>: la de Output Size","Outsize1":"Con Canvas Custom","Outsize2":"Con Canvas Custom","Version":"Versión del módulo","Module":"Nombre original del módulo","Docs":"Solo lectura","Author":"Firma","License":"Puedes usarlo, cambiarlo y compartirlo citando a l1vmet3s.av","Attribution":"Texto para citar","Licenseurl":"La licencia entera"},"types":{"analyzeCHOP":["Resumeix molts valors en un: mitjana, màxim, potència.","Resume muchos valores en uno: media, máximo, potencia.","Sums up many values into one: average, maximum, power."],"audiofilterCHOP":["Deixa passar una part del so: greus, mitjos o aguts.","Deja pasar una parte del sonido: graves, medios o agudos.","Lets part of the sound through: lows, mids or highs."],"cameraCOMP":["La càmera.","La cámara.","The camera."],"chopexecuteDAT":["Executa Python quan canvia un canal: el cop d'un beat, per exemple.","Ejecuta Python cuando cambia un canal: el golpe de un beat, por ejemplo.","Runs Python when a channel changes: a beat hit, for instance."],"choptoTOP":["Converteix canals en una textura perquè un shader els llegeixi.","Convierte canales en una textura para que un shader los lea.","Turns channels into a texture so a shader can read them."],"constantCHOP":["Números fixos o calculats amb una expressió.","Números fijos o calculados con una expresión.","Fixed numbers, or numbers computed by an expression."],"constantTOP":["Un color pla, o una imatge buida d'un píxel que no costa res.","Un color plano, o una imagen vacía que no cuesta nada.","A flat colour, or an empty image that costs nothing."],"dattoCHOP":["Converteix una taula en canals.","Convierte una tabla en canales.","Turns a table into channels."],"executeDAT":["Executa Python al començament o al final de cada frame, o en carregar.","Ejecuta Python al principio o al final de cada frame, o al cargar.","Runs Python at the start or end of each frame, or on load."],"geometryCOMP":["La geometria que es dibuixa, sovint moltes còpies d'una mateixa peça.","La geometría que se dibuja, a menudo muchas copias de una misma pieza.","The geometry being drawn, often many copies of one piece."],"glslMAT":["Un material amb codi propi: decideix on cau cada vèrtex i de quin color és.","Un material con código propio: decide dónde cae cada vértice y de qué color es.","A material with its own code: decides where each vertex lands and its colour."],"glslmultiTOP":["Un shader amb moltes entrades o diverses sortides.","Un shader con muchas entradas o varias salidas.","A shader with many inputs or several outputs."],"inCHOP":["Entrada de números del mòdul.","Entrada de números del módulo.","The module's number input."],"infoDAT":["Informa d'un altre operador: aquí, els errors de compilació del shader.","Informa de otro operador: aquí, los errores de compilación del shader.","Reports on another operator: here, the shader's compile errors."],"lagCHOP":["Suavitza un senyal: atac i caiguda.","Suaviza una señal: ataque y caída.","Smooths a signal: attack and release."],"logicCHOP":["Converteix un valor en 0 o 1 segons un llindar.","Convierte un valor en 0 o 1 según un umbral.","Turns a value into 0 or 1 by a threshold."],"mathCHOP":["Opera amb canals: multiplica, suma, canvia de rang.","Opera con canales: multiplica, suma, cambia de rango.","Operates on channels: multiplies, adds, remaps."],"mergeCHOP":["Ajunta canals de diversos CHOP.","Junta canales de varios CHOP.","Joins channels from several CHOPs."],"nullCHOP":["No fa res: és el punt net d'on llegeixen els altres.","No hace nada: es el punto limpio de donde leen los demás.","Does nothing: it's the clean point others read from."],"nullTOP":["No fa res: el punt net d'on llegeixen els altres.","No hace nada: el punto limpio de donde leen los demás.","Does nothing: the clean point others read from."],"outTOP":["Sortida d'imatge del mòdul.","Salida de imagen del módulo.","The module's image output."],"parameterexecuteDAT":["Executa Python quan canvia un paràmetre del panell.","Ejecuta Python cuando cambia un parámetro del panel.","Runs Python when a panel parameter changes."],"renderTOP":["Dibuixa la geometria vista per la càmera.","Dibuja la geometría vista por la cámara.","Draws the geometry as seen by the camera."],"selectCHOP":["Tria canals d'un altre CHOP.","Elige canales de otro CHOP.","Picks channels from another CHOP."],"switchTOP":["Tria una imatge. La que no es tria no es calcula.","Elige una imagen. La que no se elige no se calcula.","Picks an image. The one not picked isn't computed."],"tableDAT":["Una taula de files i columnes.","Una tabla de filas y columnas.","A table of rows and columns."],"textDAT":["Text: codi Python, un shader o una nota.","Texto: código Python, un shader o una nota.","Text: Python code, a shader or a note."]}}</script>
+</main>
+<div class="wrap"><footer><span>l1vmet3s.av · <a href="https://github.com/l1vmet3s/touchdesigner">GitHub</a></span><span class="cc"><b>CC BY 4.0</b> <span data-l="ca" lang="ca"><a href="https://creativecommons.org/licenses/by/4.0/deed.ca">Creative Commons Reconeixement 4.0</a></span><span data-l="es" lang="es"><a href="https://creativecommons.org/licenses/by/4.0/deed.es">Creative Commons Reconocimiento 4.0</a></span><span data-l="en" lang="en"><a href="https://creativecommons.org/licenses/by/4.0/deed.en">Creative Commons Attribution 4.0</a></span></span></footer></div>
+<script src="docs.js"></script>
+</body>
+</html>

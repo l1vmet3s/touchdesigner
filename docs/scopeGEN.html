@@ -1,0 +1,1371 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>scopeGEN · l1vmet3s.av</title>
+<meta name="description" content="Sound and tempo drawn like the panels of an audio program: waveform, oscilloscope, spectrum, BPM, needle and bars.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Redaction+35:ital,wght@0,400;0,700;1,400&family=Datatype:wdth,wght@50..100,100..900&display=swap">
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+<div class="top"><div class="wrap"><a class="brand" href="index.html">l1vmet3s<span>.av</span></a><nav><a href="index.html" aria-current="page"><span data-l="ca" lang="ca">Mòduls</span><span data-l="es" lang="es">Módulos</span><span data-l="en" lang="en">Modules</span></a><a href="news.html"><span data-l="ca" lang="ca">Novetats</span><span data-l="es" lang="es">Novedades</span><span data-l="en" lang="en">News</span></a><a href="start.html"><span data-l="ca" lang="ca">Començar</span><span data-l="es" lang="es">Empezar</span><span data-l="en" lang="en">Start</span></a><a href="concepts.html"><span data-l="ca" lang="ca">Idees</span><span data-l="es" lang="es">Ideas</span><span data-l="en" lang="en">Ideas</span></a><a href="method.html"><span data-l="ca" lang="ca">Taller</span><span data-l="es" lang="es">Taller</span><span data-l="en" lang="en">Workshop</span></a></nav>
+<div class="langs" role="group" aria-label="Idioma"><button data-lang="ca">CA</button><button data-lang="es">ES</button><button data-lang="en">EN</button></div></div></div>
+<main>
+<div class="r-src"><header class="wrap mh"><div class="crumb"><a href="index.html"><span data-l="ca" lang="ca">Mòduls</span><span data-l="es" lang="es">Módulos</span><span data-l="en" lang="en">Modules</span></a><span>/</span><a href="index.html?fam=GEN#moduls">GEN</a></div>
+<h1>scope<i>GEN</i></h1><p class="lead"><span data-l="ca" lang="ca">El so i el tempo dibuixats com a panells d&#x27;un programa d&#x27;àudio: forma d&#x27;ona, oscil·loscopi, espectre, BPM, agulla i compassos.</span><span data-l="es" lang="es">El sonido y el tempo dibujados como paneles de un programa de audio: forma de onda, osciloscopio, espectro, BPM, aguja y compases.</span><span data-l="en" lang="en">Sound and tempo drawn like the panels of an audio program: waveform, oscilloscope, spectrum, BPM, needle and bars.</span></p>
+<div class="facts"><span>v<b>1.0.0</b></span><span><b>147</b> <span data-l="ca" lang="ca">controls</span><span data-l="es" lang="es">controles</span><span data-l="en" lang="en">controls</span></span><span><b>78</b> <span data-l="ca" lang="ca">operadors</span><span data-l="es" lang="es">operadores</span><span data-l="en" lang="en">operators</span></span><span><b>1313</b> <span data-l="ca" lang="ca">línies de codi</span><span data-l="es" lang="es">líneas de código</span><span data-l="en" lang="en">lines of code</span></span><span><b>46</b> KB</span></div><div class="getbar"><a class="btn primary" href="../tox/GEN/scopeGEN.tox" download><span data-l="ca" lang="ca">Baixa</span><span data-l="es" lang="es">Descargar</span><span data-l="en" lang="en">Download</span> scopeGEN.tox</a></div></header>
+<div class="wrap mbody"><aside class="rail"><ol><li><a href="#look"><span data-l="ca" lang="ca">Mirar</span><span data-l="es" lang="es">Mirar</span><span data-l="en" lang="en">Look</span></a></li><li><a href="#use"><span data-l="ca" lang="ca">Usar</span><span data-l="es" lang="es">Usar</span><span data-l="en" lang="en">Use</span></a></li><li><a href="#pars"><span data-l="ca" lang="ca">Paràmetres</span><span data-l="es" lang="es">Parámetros</span><span data-l="en" lang="en">Parameters</span></a></li><li><a href="#understand"><span data-l="ca" lang="ca">Entendre</span><span data-l="es" lang="es">Entender</span><span data-l="en" lang="en">Understand</span></a></li><li><a href="#inside"><span data-l="ca" lang="ca">Per dins</span><span data-l="es" lang="es">Por dentro</span><span data-l="en" lang="en">Inside</span></a></li><li><a href="#workshop"><span data-l="ca" lang="ca">Taller</span><span data-l="es" lang="es">Taller</span><span data-l="en" lang="en">Workshop</span></a></li></ol></aside><div>
+<section id="look" aria-label="Look">
+<div class="mimg"><img src="img/scopeGEN.webp" width="1120" height="630" alt="scopeGEN"></div>
+<div class="ports"><ul><li><b>in1</b><span class="fm">CHOP</span><em>audio</em></li></ul><div class="bx">scopeGEN</div><ul class="o"><li><b>out1</b><span class="fm">TOP</span><em>Waveform</em></li><li><b>out2</b><span class="fm">TOP</span><em>Scope</em></li><li><b>out3</b><span class="fm">TOP</span><em>Bands</em></li><li><b>out4</b><span class="fm">TOP</span><em>BPM</em></li><li><b>out5</b><span class="fm">TOP</span><em>Dial</em></li><li><b>out6</b><span class="fm">TOP</span><em>Bars</em></li></ul></div></section>
+<section id="use"><div class="sec-head"><h2><span data-l="ca" lang="ca">Usar</span><span data-l="es" lang="es">Usar</span><span data-l="en" lang="en">Use</span></h2></div><div class="stackv">
+<div class="try"><b><span data-l="ca" lang="ca">Prova això</span><span data-l="es" lang="es">Prueba esto</span><span data-l="en" lang="en">Try this</span></b><p><span data-l="ca" lang="ca">Canvia la mida de la FFT de Bands: més gran distingeix millor els greus però respon més tard.</span><span data-l="es" lang="es">Cambia el tamaño de la FFT de Bands: más grande distingue mejor los graves pero responde más tarde.</span><span data-l="en" lang="en">Change the FFT size in Bands: larger separates the low end better but reacts later.</span></p></div>
+<p class="esn"><span data-l="ca" lang="ca">Aquesta part és en castellà.</span><span data-l="es" lang="es"></span><span data-l="en" lang="en">This part is in Spanish.</span></p>
+<div class="md" lang="es"><ol><li>Arrastrar <code>tox/GEN/scopeGEN.tox</code> y conectar a <code>in1</code> el audio (Audio Device In o Audio File In). Channel vacío = la mezcla de todos los canales.</li><li>Activar los paneles que se usen (Enable en cada página) y conectar <code>out1</code>…<code>out6</code> a donde haga falta.</li><li>Aspecto: Colors (todos iguales o por panel), Style (Panel Size, marco, cabecera, rejilla, líneas, tipografía grande), y en cada panel su título y su Header Right (Auto, texto propio u Off).</li><li>Tempo: Sync = Timeline (reloj común de la librería), Manual BPM o Free; Beats per Bar.</li></ol></div>
+<h3><span data-l="ca" lang="ca">Va bé amb</span><span data-l="es" lang="es">Va bien con</span><span data-l="en" lang="en">Goes well with</span></h3><div class="mate"><a class="r-ctrl" href="setupCTRL.html">setupCTRL</a></div>
+</div></section>
+<section id="pars"><div class="sec-head"><h2><span data-l="ca" lang="ca">Paràmetres</span><span data-l="es" lang="es">Parámetros</span><span data-l="en" lang="en">Parameters</span></h2></div><p class="hint" style="margin-bottom:16px"><span data-l="ca" lang="ca">El panell real del mòdul amb els seus valors per defecte. Prem una fila per saber què fa; les notes són en castellà.</span><span data-l="es" lang="es">El panel real del módulo con sus valores por defecto. Pulsa una fila para saber qué hace.</span><span data-l="en" lang="en">The module's real panel with its default values. Press a row to see what it does; notes are in Spanish.</span></p><div class="pp" id="panel"></div></section>
+<section id="understand"><div class="sec-head"><h2><span data-l="ca" lang="ca">Entendre</span><span data-l="es" lang="es">Entender</span><span data-l="en" lang="en">Understand</span></h2></div><div class="stackv"><p class="big"><span data-l="ca" lang="ca">L&#x27;anàlisi del so es fa un cop per frame en numpy i va directa a una textura; cada panell és un shader que la llegeix i els panells apagats no gasten.</span><span data-l="es" lang="es">El análisis del sonido se hace una vez por frame en numpy y va directo a una textura; cada panel es un shader que la lee y los paneles apagados no gastan.</span><span data-l="en" lang="en">The sound is analysed once per frame in numpy and goes straight into a texture; each panel is a shader reading it, and panels that are off cost nothing.</span></p>
+<p class="esn"><span data-l="ca" lang="ca">Aquesta part és en castellà.</span><span data-l="es" lang="es"></span><span data-l="en" lang="en">This part is in Spanish.</span></p><div class="cards" lang="es"><div class="card"><h3>Con más detalle</h3><p>Los cálculos del audio (la onda por bloques, la FFT, los golpes) se hacen una vez por frame y van directos a la imagen; cada panel se dibuja en un solo shader y los que están apagados no gastan. El tile del nodo enseña todos los paneles activos.</p></div><div class="card"><h3>La idea</h3><p>Elementos gráficos técnicos y limpios del audio que suena, para componerlos con otros módulos.</p></div></div>
+<h3><span data-l="ca" lang="ca">Les idees que hi ha a sota</span><span data-l="es" lang="es">Las ideas que hay debajo</span><span data-l="en" lang="en">The ideas underneath</span></h3><div class="mate"><a href="concepts.html#rellotge"><span data-l="ca" lang="ca">Un sol rellotge</span><span data-l="es" lang="es">Un solo reloj</span><span data-l="en" lang="en">One clock</span></a><a href="concepts.html#cost"><span data-l="ca" lang="ca">El que no es veu no gasta</span><span data-l="es" lang="es">Lo que no se ve no gasta</span><span data-l="en" lang="en">What isn't seen costs nothing</span></a><a href="concepts.html#textures"><span data-l="ca" lang="ca">Imatges com a dades</span><span data-l="es" lang="es">Imágenes como datos</span><span data-l="en" lang="en">Images as data</span></a></div>
+</div></section>
+<section id="inside"><div class="sec-head"><h2><span data-l="ca" lang="ca">Per dins</span><span data-l="es" lang="es">Por dentro</span><span data-l="en" lang="en">Inside</span></h2></div><div class="netbar" id="netbar"></div><div class="inside"><div class="net" id="net"></div><aside class="info" id="netinfo" aria-live="polite"></aside></div>
+<div style="margin-top:24px"><p class="esn"><span data-l="ca" lang="ca">Aquesta part és en castellà.</span><span data-l="es" lang="es"></span><span data-l="en" lang="en">This part is in Spanish.</span></p>
+<details class="fold "><summary>El recorrido de la señal <small>esquema en texto</small></summary><div class="in md"><pre class="code">tempo:  beat_rate → beat_speed ┐
+        beat_lib (libclock) ───┴→ beat_src (Sync) → null_beats          sec_rate → sec_speed → null_sec
+audio:  in1 ┐
+        silence ┴→ aud_src (Switch: silence sin canales) → aud_sel (Channel) → aud_mono → aud_gain → null_aud
+estilo: style_table (fila = panel, 11 grupos rgba) → style_chop → style_tex (6 × 11, 32f)   [style_exec: *]
+        glsl_common (Text DAT: fondo, rejilla, cabecera, marco; lo incluyen todos los paneles)
+
+Waveform: wave_data (Script TOP numpy: anillo de bloques max / min / x² + texel con la vista del frame)
+          → wave_cols (GLSL: min / max / rms por columna, zoom, Scroll / Sweep) → wave_glsl → wave_sw → out1
+Scope:    scope_data (Script TOP numpy: ventana con disparo, Points puntos) → scope_glsl → scope_sw → out2
+Bands:    bands_data (Script TOP numpy: FFT, bandas, dB, subida / caída, picos) → bands_glsl → bands_sw → out3
+BPM:      bpm_num (Text TOP: tempo) + bpm_pos (Text TOP: compás.beat; lo escribe pos_exec al cambiar de beat,
+          beat_count → null_beat_count) → bpm_glsl → bpm_sw → out4
+Dial:     dial_glsl (reloj por uniform array desde null_beats) → dial_sw → out5
+Bars:     bars_data (Script TOP numpy: golpes por paso) → bars_glsl → bars_sw → out6
+Cabeceras: {panel}_title / {panel}_info (Text TOP, blanco sobre transparente) → entradas 2 y 3 de cada GLSL
+Tile:     tile_glsl (los *_sw activos en rejilla) → null_tile = opviewer del COMP
+util (Text DAT) · exec_start (onStart / onCreate → write_style) · build1 … build4</pre>
+<p>Cada <code>{panel}_sw</code> elige <code>blank</code> (16 × 16 transparente) con el panel apagado: su GLSL y sus datos no cocinan.</p></div></details>
+<details class="fold "><summary>Operador a operador <small>configuración clave</small></summary><div class="in md"><div class="table-wrap"><table><thead><tr><th>Operador</th><th>Configuración clave</th></tr></thead><tbody><tr><td><code>aud_src</code> → <code>null_aud</code></td><td>Switch a <code>silence</code> sin canales en <code>in1</code>; Select por Channel (vacío = todos) → Math Avg (mono) → Gain</td></tr><tr><td><code>wave_data</code></td><td>Script TOP rgba32f, (NB + 1) × 1: NB ≤ 4096 bloques de B = muestras de la ventana / NB; último texel = ventana, fase del Sweep, beats, beats/s. Estado en un dict del módulo (no en <code>storage</code>)</td></tr><tr><td><code>wave_cols</code></td><td>GLSL TOP rgba32f, (Resolution + 1) × 1, filtro nearest: min / max / rms por columna (≤ 97 lecturas), copia la vista a su última columna</td></tr><tr><td><code>scope_data</code></td><td>Script TOP: 3 ventanas en anillo; Rising = último cruce por cero ascendente con ventana completa; reducción a Points con <code>reduceat</code></td></tr><tr><td><code>bands_data</code></td><td>Script TOP: FFT Size con Hann, bordes de bandas cacheados, <code>np.maximum.reduceat</code>, dB + Tilt, Rise / Fall exponenciales, pico con Hold y caída lineal</td></tr><tr><td><code>bars_data</code></td><td>Script TOP: pasos = Bars × Beats per Bar × Steps per Beat; borra al pasar el cabezal; golpe = pico del frame ≥ Hit Level viniendo de abajo, ≥ 0,12 s</td></tr><tr><td><code>{panel}_glsl</code></td><td>GLSL Multi rgba8, resolución <code>util.size()</code>; entradas: 0 datos, 1 <code>style_tex</code>, 2 título, 3 info (BPM: 4 = posición); Dial / Bars / BPM con <code>uniform float uClock[1]</code> (página Arrays, CHOP <code>null_beats</code>)</td></tr><tr><td><code>{panel}_title</code> / <code>_info</code></td><td>Text TOP con la fuente / tamaño / negrita / tracking de Header, resolución <code>util.head_res()</code>; info = <code>util.info()</code> (Header Right: Auto / Custom / Off)</td></tr><tr><td><code>bpm_num</code> / <code>bpm_pos</code></td><td>Text TOP con la tipografía grande (Type), resolución <code>util.content_res()</code>; alineación Align</td></tr><tr><td><code>style_table</code></td><td>6 filas (panel) × 44 columnas: 8 colores (bg, motif, accent, dim, headbg, headtext, frame, grid) + marco / cabecera / rejilla / líneas; <code>util.write_style()</code> solo escribe las celdas que cambian</td></tr><tr><td><code>style_exec</code></td><td>Parameter Execute sobre <code>*</code> → <code>write_style</code> (solo cambios de pars)</td></tr><tr><td><code>tile_glsl</code></td><td>800 × 600, entradas = los 6 <code>*_sw</code>; rejilla cols = ⌈√n⌉</td></tr></tbody></table></div></div></details>
+</div>
+</section>
+<section id="workshop"><div class="sec-head"><h2><span data-l="ca" lang="ca">Taller</span><span data-l="es" lang="es">Taller</span><span data-l="en" lang="en">Workshop</span></h2></div><div class="stackv">
+<h3><span data-l="ca" lang="ca">El codi</span><span data-l="es" lang="es">El código</span><span data-l="en" lang="en">The code</span></h3><div><details class="fold src" id="src-util"><summary><code>util</code> <small>python · 178 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python"># util de scopeGEN: tempo, ventana del Waveform, estado de la vista (congelable), estilo → textura.
+# Python solo en expresiones baratas (una vez por frame, cacheadas) y al cambiar un par de aspecto.
+import math
+
+PANELS = [&#x27;wave&#x27;, &#x27;scope&#x27;, &#x27;bands&#x27;, &#x27;bpm&#x27;, &#x27;dial&#x27;, &#x27;bars&#x27;]
+PFX = {&#x27;wave&#x27;: &#x27;Wave&#x27;, &#x27;scope&#x27;: &#x27;Scope&#x27;, &#x27;bands&#x27;: &#x27;Bands&#x27;, &#x27;bpm&#x27;: &#x27;Bpm&#x27;, &#x27;dial&#x27;: &#x27;Dial&#x27;, &#x27;bars&#x27;: &#x27;Bars&#x27;}
+COLORS = [&#x27;bg&#x27;, &#x27;motif&#x27;, &#x27;accent&#x27;, &#x27;dim&#x27;, &#x27;headbg&#x27;, &#x27;headtext&#x27;, &#x27;frame&#x27;, &#x27;grid&#x27;]
+PERPANEL = (&#x27;bg&#x27;, &#x27;motif&#x27;, &#x27;headbg&#x27;)             # con Colors = Per Panel; los de la interfaz, siempre comunes
+
+
+def rate(comp):
+	&quot;&quot;&quot;Beats por segundo; lo integra beat_speed (sin saltos al cambiar el tempo).&quot;&quot;&quot;
+	p = comp.par
+	mode = p.Sync.eval()
+	if mode == &#x27;manual&#x27;:
+		return max(p.Bpm.eval(), 1.0) / 60.0
+	if mode == &#x27;free&#x27;:
+		return 1.0
+	t = op(&#x27;/local/time&#x27;)
+	try:
+		return float(t.par.tempo.eval()) / 60.0 if t is not None else float(comp.time.tempo) / 60.0
+	except Exception:
+		return 2.0
+
+
+def beats(comp):
+	n = comp.op(&#x27;null_beats&#x27;)
+	return float(n[0].eval()) if n is not None and n.numChans else 0.0
+
+
+def seconds(comp):
+	n = comp.op(&#x27;null_sec&#x27;)
+	return float(n[0].eval()) if n is not None and n.numChans else 0.0
+
+
+def wave_span(comp):
+	&quot;&quot;&quot;Beats de la ventana en modo Bars (0 en Seconds).&quot;&quot;&quot;
+	p = comp.par
+	if p.Wavewinunit.eval() != &#x27;bars&#x27;:
+		return 0.0
+	return float(p.Wavebars.eval()) * max(int(p.Beatsperbar.eval()), 1)
+
+
+def wave_window(comp):
+	&quot;&quot;&quot;Segundos de la ventana del Waveform.&quot;&quot;&quot;
+	s = wave_span(comp)
+	if s &gt; 0:
+		return s / max(rate(comp), 1e-3)
+	return max(float(comp.par.Wavewindow.eval()), 0.05)
+
+
+def info(comp, panel):
+	&quot;&quot;&quot;Texto de la derecha de la cabecera: Header Right del panel = Auto (esta info), Custom (su texto) u Off.&quot;&quot;&quot;
+	p = comp.par
+	mode = getattr(p, PFX[panel] + &#x27;infomode&#x27;, None)
+	mode = mode.eval() if mode is not None else &#x27;auto&#x27;
+	if mode == &#x27;off&#x27;:
+		return &#x27;&#x27;
+	if mode == &#x27;custom&#x27;:
+		return getattr(p, PFX[panel] + &#x27;infotext&#x27;).eval()
+	if panel == &#x27;wave&#x27;:
+		s = wave_span(comp)
+		if s &gt; 0:
+			w = &#x27;%s BAR%s&#x27; % (p.Wavebars.eval(), &#x27;&#x27; if p.Wavebars.eval() == &#x27;1&#x27; else &#x27;S&#x27;)
+		else:
+			w = &#x27;%.2g s&#x27; % wave_window(comp)
+		z = p.Wavezoom.eval()
+		ch = p.Audiochan.eval().strip().upper() or &#x27;MIX&#x27;
+		return &#x27;  ·  &#x27;.join(x for x in (ch, w, (&#x27;x%.3g&#x27; % z) if z &gt; 1.001 else &#x27;&#x27;) if x)
+	if panel == &#x27;scope&#x27; and getattr(p, &#x27;Scopewindow&#x27;, None) is not None:
+		ch = p.Audiochan.eval().strip().upper() or &#x27;MIX&#x27;
+		trig = &#x27;TRIG&#x27; if p.Scopetrigger.eval() == &#x27;rising&#x27; else &#x27;FREE&#x27;
+		return &#x27;  ·  &#x27;.join((ch, &#x27;%.3g ms&#x27; % p.Scopewindow.eval(), trig))
+	if panel == &#x27;bands&#x27; and getattr(p, &#x27;Bandscount&#x27;, None) is not None:
+		def hz(f):
+			return (&#x27;%.3g kHz&#x27; % (f / 1000.0)) if f &gt;= 1000 else (&#x27;%d Hz&#x27; % round(f))
+		return &#x27;%d  ·  %s – %s&#x27; % (p.Bandscount.eval(), hz(p.Bandsfmin.eval()), hz(p.Bandsfmax.eval()))
+	sig = &#x27;%d/4&#x27; % int(p.Beatsperbar.eval())
+	sync = {&#x27;timeline&#x27;: &#x27;SYNC&#x27;, &#x27;manual&#x27;: &#x27;MANUAL&#x27;, &#x27;free&#x27;: &#x27;FREE&#x27;}[p.Sync.eval()]
+	if panel == &#x27;bpm&#x27;:
+		return &#x27;  ·  &#x27;.join((sync, sig))
+	if panel == &#x27;dial&#x27; and getattr(p, &#x27;Dialturn&#x27;, None) is not None:
+		return &#x27;  ·  &#x27;.join((&#x27;1 TURN / &#x27; + (&#x27;BEAT&#x27; if p.Dialturn.eval() == &#x27;beat&#x27; else &#x27;BAR&#x27;), sig))
+	if panel == &#x27;bars&#x27; and getattr(p, &#x27;Barscount&#x27;, None) is not None:
+		n = int(p.Barscount.eval())
+		return &#x27;  ·  &#x27;.join((&#x27;%d BAR%s&#x27; % (n, &#x27;&#x27; if n == 1 else &#x27;S&#x27;), sig))
+	return &#x27;&#x27;
+
+
+def content_res(comp, panel):
+	&quot;&quot;&quot;Resolución del contenido de un panel (dentro del marco y del padding, bajo la cabecera).&quot;&quot;&quot;
+	w, h = size(comp, panel)
+	m = frame_w(comp) + float(comp.par.Framepad.eval())
+	return max(int(round(w - 2 * m)), 1), max(int(round(h - 2 * m - head_h(comp))), 1)
+
+
+def bpm_text(comp):
+	d = int(comp.par.Bpmdecimals.eval()) if getattr(comp.par, &#x27;Bpmdecimals&#x27;, None) is not None else 1
+	return &#x27;%.*f&#x27; % (d, rate(comp) * 60.0)
+
+
+def pos_text(comp):
+	&quot;&quot;&quot;Posición compás.beat (desde 1) dentro del ciclo de Bars (el reloj común cuenta desde que se abrió TD:
+	el compás absoluto saldría en miles).&quot;&quot;&quot;
+	b = int(beats(comp))
+	bpb = max(int(comp.par.Beatsperbar.eval()), 1)
+	nb = int(comp.par.Barscount.eval()) if getattr(comp.par, &#x27;Barscount&#x27;, None) is not None else 4
+	return &#x27;%d.%d&#x27; % ((b // bpb) % max(nb, 1) + 1, b % bpb + 1)
+
+
+def size(comp, panel):
+	&quot;&quot;&quot;Tamaño del panel: el suyo o, con Panel Size = Same for All Panels, el común.&quot;&quot;&quot;
+	sm = getattr(comp.par, &#x27;Sizemode&#x27;, None)
+	if sm is not None and sm.eval() == &#x27;all&#x27;:
+		return max(int(comp.par.Allsize1.eval()), 16), max(int(comp.par.Allsize2.eval()), 16)
+	pr = getattr(comp.par, PFX[panel] + &#x27;size1&#x27;, None)
+	if pr is None:
+		return 512, 512
+	return max(int(pr.eval()), 16), max(int(getattr(comp.par, PFX[panel] + &#x27;size2&#x27;).eval()), 16)
+
+
+def frame_w(comp):
+	return float(comp.par.Framewidth.eval()) if comp.par.Frameon.eval() else 0.0
+
+
+def head_h(comp):
+	return float(comp.par.Headerh.eval()) if comp.par.Headeron.eval() else 0.0
+
+
+def head_res(comp, panel):
+	&quot;&quot;&quot;Resolución de los Text TOP de la cabecera: el ancho dentro del marco × el alto de la cabecera.&quot;&quot;&quot;
+	w, h = size(comp, panel)
+	fw = frame_w(comp)
+	return max(int(round(w - 2 * fw)), 1), max(int(round(head_h(comp))), 1)
+
+
+def _col(comp, panel, key):
+	p = comp.par
+	per = key in PERPANEL and p.Colormode.eval() == &#x27;panel&#x27; and getattr(p, PFX[panel] + key + &#x27;r&#x27;, None) is not None
+	base = (PFX[panel] + key) if per else (key[0].upper() + key[1:] + &#x27;color&#x27;)
+	r = getattr(p, base + &#x27;r&#x27;).eval()
+	g = getattr(p, base + &#x27;g&#x27;).eval()
+	b = getattr(p, base + &#x27;b&#x27;).eval()
+	a = getattr(p, base + &#x27;a&#x27;, None)
+	a = a.eval() if a is not None else 1.0
+	if key == &#x27;grid&#x27;:
+		a = p.Gridalpha.eval()
+	return [r, g, b, a]
+
+
+def style_row(comp, panel):
+	&quot;&quot;&quot;11 grupos rgba: 8 colores | marco (ancho, padding, alto cabecera, separador) | rejilla (estilo, x, y,
+	ancho) | líneas (ancho, opacidad del relleno, ·, ·).&quot;&quot;&quot;
+	p = comp.par
+	row = []
+	for k in COLORS:
+		row += _col(comp, panel, k)
+	row += [frame_w(comp), p.Framepad.eval(), head_h(comp), p.Headerline.eval() if p.Headeron.eval() else 0.0]
+	row += [[&#x27;off&#x27;, &#x27;lines&#x27;, &#x27;dots&#x27;].index(p.Gridstyle.eval()), p.Gridx.eval(), p.Gridy.eval(), p.Gridwidth.eval()]
+	row += [p.Linewidth.eval(), p.Fillopacity.eval(), 0.0, 0.0]
+	return [round(float(v), 5) for v in row]
+
+
+def write_style(comp):
+	t = comp.op(&#x27;style_table&#x27;)
+	if t is None:
+		return
+	names = [&#x27;s%d%s&#x27; % (i, c) for i in range(11) for c in &#x27;rgba&#x27;]
+	if t.numRows != len(PANELS) + 1 or t.numCols != len(names):
+		t.clear()
+		t.appendRow(names)
+		for _ in PANELS:
+			t.appendRow([0] * len(names))
+	for i, panel in enumerate(PANELS):
+		for j, v in enumerate(style_row(comp, panel)):
+			if t[i + 1, j].val != str(v):
+				t[i + 1, j] = v
+</pre></details><details class="fold src" id="src-pos_exec"><summary><code>pos_exec</code> <small>python · 16 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python">def onValueChange(channel, sampleIndex, val, prev):
+	op(&#x27;bpm_pos&#x27;).par.text = op(&#x27;util&#x27;).module.pos_text(parent())
+	return
+
+def onOffToOn(channel, sampleIndex, val, prev):
+	return
+
+def whileOn(channel, sampleIndex, val, prev):
+	return
+
+def onOnToOff(channel, sampleIndex, val, prev):
+	return
+
+def whileOff(channel, sampleIndex, val, prev):
+	return
+</pre></details><details class="fold src" id="src-exec_start"><summary><code>exec_start</code> <small>python · 29 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python">def onStart():
+	op(&#x27;util&#x27;).module.write_style(parent())
+	return
+
+def onCreate():
+	op(&#x27;util&#x27;).module.write_style(parent())
+	return
+
+def onExit():
+	return
+
+def onFrameStart(frame):
+	return
+
+def onFrameEnd(frame):
+	return
+
+def onPlayStateChange(state):
+	return
+
+def onDeviceChange():
+	return
+
+def onProjectPreSave():
+	return
+
+def onProjectPostSave():
+	return
+</pre></details><details class="fold src" id="src-style_exec"><summary><code>style_exec</code> <small>python · 22 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python">def onValueChange(par, prev):
+	op(&#x27;util&#x27;).module.write_style(parent())
+	return
+
+def onValuesChanged(changes):
+	return
+
+def onPulse(par):
+	return
+
+def onExpressionChange(par, val, prev):
+	return
+
+def onExportChange(par, val, prev):
+	return
+
+def onEnableChange(par, val, prev):
+	return
+
+def onModeChange(par, val, prev):
+	return
+</pre></details><details class="fold src" id="src-glsl_common"><summary><code>glsl_common</code> <small>glsl · 51 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="glsl">// scopeGEN: común a todos los paneles (fondo, rejilla, cabecera, marco). Alfa premultiplicado.
+// Entradas: 1 = estilo (texelFetch(panel, grupo)), 2 = título, 3 = info de la cabecera.
+#define STYLE 1
+#define TITLE 2
+#define INFO 3
+vec4 S(int g) { return texelFetch(sTD2DInputs[STYLE], ivec2(PANEL, g), 0); }
+void over(inout vec4 c, vec3 rgb, float a) { c = vec4(rgb * a, a) + c * (1.0 - a); }
+float inBox(vec2 p, vec4 r) { vec2 d = min(p - r.xy, r.zw - p); return clamp(min(d.x, d.y) + 0.5, 0.0, 1.0); }
+float lineCov(float dist, float w) { return clamp(w * 0.5 - dist + 0.5, 0.0, 1.0); }
+
+// rectángulo del contenido (dentro del marco, bajo la cabecera, con padding)
+vec4 contentRect(vec2 res)
+{
+	vec4 f = S(8);                                  // marco, padding, alto cabecera, separador
+	return vec4(f.x + f.y, f.x + f.y, res.x - f.x - f.y, res.y - f.x - f.z - f.y);
+}
+
+void drawGrid(inout vec4 c, vec2 p, vec4 r)
+{
+	vec4 g = S(9);                                  // estilo (0 off, 1 lines, 2 dots), x, y, ancho
+	if (g.x &lt; 0.5) return;
+	vec4 gc = S(7);
+	vec2 sz = r.zw - r.xy;
+	vec2 q = (p - r.xy) / sz * g.yz;                // en divisiones
+	vec2 k = floor(q + 0.5);
+	vec2 d = abs(q - k) * sz / g.yz;                // px a la línea más cercana
+	bool ix = k.x &gt; 0.5 &amp;&amp; k.x &lt; g.y - 0.5, iy = k.y &gt; 0.5 &amp;&amp; k.y &lt; g.z - 0.5;
+	float a;
+	if (g.x &lt; 1.5) a = max(ix ? lineCov(d.x, g.w) : 0.0, iy ? lineCov(d.y, g.w) : 0.0);
+	else a = (ix &amp;&amp; iy) ? clamp(g.w + 0.5 - length(d), 0.0, 1.0) : 0.0;
+	over(c, gc.rgb, a * gc.a * inBox(p, r));
+}
+
+void drawChrome(inout vec4 c, vec2 p, vec2 res)
+{
+	vec4 f = S(8);
+	float fw = f.x, hh = f.z, hl = f.w;
+	if (hh &gt; 0.5) {
+		vec4 hr = vec4(fw, res.y - fw - hh, res.x - fw, res.y - fw);
+		float a = inBox(p, hr);
+		if (a &gt; 0.0) {
+			over(c, S(4).rgb, a);
+			vec2 uv = (p - hr.xy) / (hr.zw - hr.xy);
+			float t = max(texture(sTD2DInputs[TITLE], uv).a, texture(sTD2DInputs[INFO], uv).a);
+			over(c, S(5).rgb, t * a);
+		}
+		if (hl &gt; 0.0) over(c, S(6).rgb, lineCov(abs(p.y - (hr.y - hl * 0.5)), hl) * step(fw, p.x) * step(p.x, res.x - fw));
+	}
+	if (fw &gt; 0.0) over(c, S(6).rgb, 1.0 - inBox(p, vec4(fw, fw, res.x - fw, res.y - fw)));
+}
+</pre></details><details class="fold src" id="src-bpm_glsl_shader"><summary><code>bpm_glsl_shader</code> <small>glsl · 83 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="glsl">#define PANEL 3
+// scopeGEN: común a todos los paneles (fondo, rejilla, cabecera, marco). Alfa premultiplicado.
+// Entradas: 1 = estilo (texelFetch(panel, grupo)), 2 = título, 3 = info de la cabecera.
+#define STYLE 1
+#define TITLE 2
+#define INFO 3
+vec4 S(int g) { return texelFetch(sTD2DInputs[STYLE], ivec2(PANEL, g), 0); }
+void over(inout vec4 c, vec3 rgb, float a) { c = vec4(rgb * a, a) + c * (1.0 - a); }
+float inBox(vec2 p, vec4 r) { vec2 d = min(p - r.xy, r.zw - p); return clamp(min(d.x, d.y) + 0.5, 0.0, 1.0); }
+float lineCov(float dist, float w) { return clamp(w * 0.5 - dist + 0.5, 0.0, 1.0); }
+
+// rectángulo del contenido (dentro del marco, bajo la cabecera, con padding)
+vec4 contentRect(vec2 res)
+{
+	vec4 f = S(8);                                  // marco, padding, alto cabecera, separador
+	return vec4(f.x + f.y, f.x + f.y, res.x - f.x - f.y, res.y - f.x - f.z - f.y);
+}
+
+void drawGrid(inout vec4 c, vec2 p, vec4 r)
+{
+	vec4 g = S(9);                                  // estilo (0 off, 1 lines, 2 dots), x, y, ancho
+	if (g.x &lt; 0.5) return;
+	vec4 gc = S(7);
+	vec2 sz = r.zw - r.xy;
+	vec2 q = (p - r.xy) / sz * g.yz;                // en divisiones
+	vec2 k = floor(q + 0.5);
+	vec2 d = abs(q - k) * sz / g.yz;                // px a la línea más cercana
+	bool ix = k.x &gt; 0.5 &amp;&amp; k.x &lt; g.y - 0.5, iy = k.y &gt; 0.5 &amp;&amp; k.y &lt; g.z - 0.5;
+	float a;
+	if (g.x &lt; 1.5) a = max(ix ? lineCov(d.x, g.w) : 0.0, iy ? lineCov(d.y, g.w) : 0.0);
+	else a = (ix &amp;&amp; iy) ? clamp(g.w + 0.5 - length(d), 0.0, 1.0) : 0.0;
+	over(c, gc.rgb, a * gc.a * inBox(p, r));
+}
+
+void drawChrome(inout vec4 c, vec2 p, vec2 res)
+{
+	vec4 f = S(8);
+	float fw = f.x, hh = f.z, hl = f.w;
+	if (hh &gt; 0.5) {
+		vec4 hr = vec4(fw, res.y - fw - hh, res.x - fw, res.y - fw);
+		float a = inBox(p, hr);
+		if (a &gt; 0.0) {
+			over(c, S(4).rgb, a);
+			vec2 uv = (p - hr.xy) / (hr.zw - hr.xy);
+			float t = max(texture(sTD2DInputs[TITLE], uv).a, texture(sTD2DInputs[INFO], uv).a);
+			over(c, S(5).rgb, t * a);
+		}
+		if (hl &gt; 0.0) over(c, S(6).rgb, lineCov(abs(p.y - (hr.y - hl * 0.5)), hl) * step(fw, p.x) * step(p.x, res.x - fw));
+	}
+	if (fw &gt; 0.0) over(c, S(6).rgb, 1.0 - inBox(p, vec4(fw, fw, res.x - fw, res.y - fw)));
+}
+// bpm_glsl: panel BPM. Entradas: 0 = el número (Text TOP del tamaño del contenido), 4 = compás.beat.
+uniform vec4 uT;      // LED, posición on, beats por compás, rejilla
+uniform float uClock[1];
+out vec4 fragColor;
+
+void main()
+{
+	vec2 res = uTDOutputInfo.res.zw;
+	vec2 p = vUV.st * res;
+	vec4 bg = S(0);
+	vec4 c = vec4(bg.rgb * bg.a, bg.a);
+	vec4 r = contentRect(res);
+	if (uT.w &gt; 0.5) drawGrid(c, p, r);
+	vec2 sz = r.zw - r.xy;
+	float inside = inBox(p, r);
+	vec2 uv = (p - r.xy) / sz;
+	over(c, S(1).rgb, texture(sTD2DInputs[0], uv).a * inside);
+	if (uT.y &gt; 0.5) over(c, S(2).rgb, texture(sTD2DInputs[4], uv).a * inside);
+	if (uT.x &gt; 0.5) {                            // LED: arriba a la derecha del contenido
+		float b = uClock[0];
+		float ph = fract(b);
+		bool down = mod(floor(b), max(uT.z, 1.0)) &lt; 0.5;
+		float s = clamp(min(sz.x, sz.y) * 0.09, 6.0, 40.0);
+		vec4 led = vec4(r.z - s, r.w - s, r.z, r.w);
+		vec3 lc = ph &lt; 0.18 ? S(2).rgb : S(3).rgb;
+		over(c, lc, inBox(p, led));
+		if (down &amp;&amp; ph &lt; 0.18) over(c, S(1).rgb, inBox(p, led + vec4(s * 0.3, s * 0.3, -s * 0.3, -s * 0.3)));
+	}
+	drawChrome(c, p, res);
+	fragColor = TDOutputSwizzle(c);
+}
+</pre></details><details class="fold src" id="src-bars_glsl_shader"><summary><code>bars_glsl_shader</code> <small>glsl · 99 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="glsl">#define PANEL 5
+// scopeGEN: común a todos los paneles (fondo, rejilla, cabecera, marco). Alfa premultiplicado.
+// Entradas: 1 = estilo (texelFetch(panel, grupo)), 2 = título, 3 = info de la cabecera.
+#define STYLE 1
+#define TITLE 2
+#define INFO 3
+vec4 S(int g) { return texelFetch(sTD2DInputs[STYLE], ivec2(PANEL, g), 0); }
+void over(inout vec4 c, vec3 rgb, float a) { c = vec4(rgb * a, a) + c * (1.0 - a); }
+float inBox(vec2 p, vec4 r) { vec2 d = min(p - r.xy, r.zw - p); return clamp(min(d.x, d.y) + 0.5, 0.0, 1.0); }
+float lineCov(float dist, float w) { return clamp(w * 0.5 - dist + 0.5, 0.0, 1.0); }
+
+// rectángulo del contenido (dentro del marco, bajo la cabecera, con padding)
+vec4 contentRect(vec2 res)
+{
+	vec4 f = S(8);                                  // marco, padding, alto cabecera, separador
+	return vec4(f.x + f.y, f.x + f.y, res.x - f.x - f.y, res.y - f.x - f.z - f.y);
+}
+
+void drawGrid(inout vec4 c, vec2 p, vec4 r)
+{
+	vec4 g = S(9);                                  // estilo (0 off, 1 lines, 2 dots), x, y, ancho
+	if (g.x &lt; 0.5) return;
+	vec4 gc = S(7);
+	vec2 sz = r.zw - r.xy;
+	vec2 q = (p - r.xy) / sz * g.yz;                // en divisiones
+	vec2 k = floor(q + 0.5);
+	vec2 d = abs(q - k) * sz / g.yz;                // px a la línea más cercana
+	bool ix = k.x &gt; 0.5 &amp;&amp; k.x &lt; g.y - 0.5, iy = k.y &gt; 0.5 &amp;&amp; k.y &lt; g.z - 0.5;
+	float a;
+	if (g.x &lt; 1.5) a = max(ix ? lineCov(d.x, g.w) : 0.0, iy ? lineCov(d.y, g.w) : 0.0);
+	else a = (ix &amp;&amp; iy) ? clamp(g.w + 0.5 - length(d), 0.0, 1.0) : 0.0;
+	over(c, gc.rgb, a * gc.a * inBox(p, r));
+}
+
+void drawChrome(inout vec4 c, vec2 p, vec2 res)
+{
+	vec4 f = S(8);
+	float fw = f.x, hh = f.z, hl = f.w;
+	if (hh &gt; 0.5) {
+		vec4 hr = vec4(fw, res.y - fw - hh, res.x - fw, res.y - fw);
+		float a = inBox(p, hr);
+		if (a &gt; 0.0) {
+			over(c, S(4).rgb, a);
+			vec2 uv = (p - hr.xy) / (hr.zw - hr.xy);
+			float t = max(texture(sTD2DInputs[TITLE], uv).a, texture(sTD2DInputs[INFO], uv).a);
+			over(c, S(5).rgb, t * a);
+		}
+		if (hl &gt; 0.0) over(c, S(6).rgb, lineCov(abs(p.y - (hr.y - hl * 0.5)), hl) * step(fw, p.x) * step(p.x, res.x - fw));
+	}
+	if (fw &gt; 0.0) over(c, S(6).rgb, 1.0 - inBox(p, vec4(fw, fw, res.x - fw, res.y - fw)));
+}
+// bars_glsl: panel Bars. Entrada 0 = bars_data (pasos × 1: golpe). Paso actual en Motif, pasados con la
+// opacidad del relleno, futuros en Dim; primer paso de cada compás con una raya Accent; golpes = cuadrado Accent.
+uniform vec4 uC;      // compases, beats por compás, pasos por beat, disposición (0 fila, 1 rejilla)
+uniform vec4 uG;      // hueco, golpes, rejilla, ·
+uniform float uClock[1];
+out vec4 fragColor;
+
+void main()
+{
+	vec2 res = uTDOutputInfo.res.zw;
+	vec2 p = vUV.st * res;
+	vec4 bg = S(0);
+	vec4 c = vec4(bg.rgb * bg.a, bg.a);
+	vec4 r = contentRect(res);
+	if (uG.z &gt; 0.5) drawGrid(c, p, r);
+	vec2 sz = r.zw - r.xy;
+	float bars = uC.x, perBar = uC.y * uC.z;
+	float steps = bars * perBar;
+	float span = bars * uC.y;
+	float now = floor(fract(uClock[0] / span) * steps);
+	vec2 uv = (p - r.xy) / sz;
+	float cols = uC.w &gt; 0.5 ? perBar : steps;
+	float rows = uC.w &gt; 0.5 ? bars : 1.0;
+	vec2 cell = sz / vec2(cols, rows);
+	float col = floor(uv.x * cols), row = floor(uv.y * rows);
+	float i = (rows - 1.0 - row) * cols + col;    // arriba = el primer compás
+	if (i &gt;= 0.0 &amp;&amp; i &lt; steps &amp;&amp; uv.x &gt;= 0.0 &amp;&amp; uv.y &gt;= 0.0 &amp;&amp; uv.x &lt; 1.0 &amp;&amp; uv.y &lt; 1.0) {
+		float g = uG.x * min(cell.x, cell.y) * 0.5;
+		bool barStart = mod(i, perBar) &lt; 0.5;
+		vec2 c0 = r.xy + vec2(col, row) * cell;
+		float gl = (uC.w &lt; 0.5 &amp;&amp; barStart &amp;&amp; i &gt; 0.5) ? g * 2.0 : g;   // más hueco entre compases (en fila)
+		vec4 box = vec4(c0.x + gl, c0.y + g, c0.x + cell.x - g, c0.y + cell.y - g);
+		float a = inBox(p, box);
+		vec3 cc = i == now ? S(1).rgb : S(3).rgb;
+		float al = i &lt; now ? S(10).y : 1.0;
+		if (i &lt; now) cc = S(1).rgb;
+		over(c, cc, a * al);
+		if (barStart) over(c, S(2).rgb, inBox(p, vec4(box.x, box.w - max(2.0, S(10).x), box.z, box.w)));
+		if (uG.y &gt; 0.5 &amp;&amp; texelFetch(sTD2DInputs[0], ivec2(int(i), 0), 0).r &gt; 0.5) {
+			vec2 m = (box.xy + box.zw) * 0.5;
+			float h = min(box.z - box.x, box.w - box.y) * 0.18;
+			over(c, S(2).rgb, inBox(p, vec4(m - h, m + h)));
+		}
+	}
+	drawChrome(c, p, res);
+	fragColor = TDOutputSwizzle(c);
+}
+</pre></details><details class="fold src" id="src-dial_glsl_shader"><summary><code>dial_glsl_shader</code> <small>glsl · 114 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="glsl">#define PANEL 4
+// scopeGEN: común a todos los paneles (fondo, rejilla, cabecera, marco). Alfa premultiplicado.
+// Entradas: 1 = estilo (texelFetch(panel, grupo)), 2 = título, 3 = info de la cabecera.
+#define STYLE 1
+#define TITLE 2
+#define INFO 3
+vec4 S(int g) { return texelFetch(sTD2DInputs[STYLE], ivec2(PANEL, g), 0); }
+void over(inout vec4 c, vec3 rgb, float a) { c = vec4(rgb * a, a) + c * (1.0 - a); }
+float inBox(vec2 p, vec4 r) { vec2 d = min(p - r.xy, r.zw - p); return clamp(min(d.x, d.y) + 0.5, 0.0, 1.0); }
+float lineCov(float dist, float w) { return clamp(w * 0.5 - dist + 0.5, 0.0, 1.0); }
+
+// rectángulo del contenido (dentro del marco, bajo la cabecera, con padding)
+vec4 contentRect(vec2 res)
+{
+	vec4 f = S(8);                                  // marco, padding, alto cabecera, separador
+	return vec4(f.x + f.y, f.x + f.y, res.x - f.x - f.y, res.y - f.x - f.z - f.y);
+}
+
+void drawGrid(inout vec4 c, vec2 p, vec4 r)
+{
+	vec4 g = S(9);                                  // estilo (0 off, 1 lines, 2 dots), x, y, ancho
+	if (g.x &lt; 0.5) return;
+	vec4 gc = S(7);
+	vec2 sz = r.zw - r.xy;
+	vec2 q = (p - r.xy) / sz * g.yz;                // en divisiones
+	vec2 k = floor(q + 0.5);
+	vec2 d = abs(q - k) * sz / g.yz;                // px a la línea más cercana
+	bool ix = k.x &gt; 0.5 &amp;&amp; k.x &lt; g.y - 0.5, iy = k.y &gt; 0.5 &amp;&amp; k.y &lt; g.z - 0.5;
+	float a;
+	if (g.x &lt; 1.5) a = max(ix ? lineCov(d.x, g.w) : 0.0, iy ? lineCov(d.y, g.w) : 0.0);
+	else a = (ix &amp;&amp; iy) ? clamp(g.w + 0.5 - length(d), 0.0, 1.0) : 0.0;
+	over(c, gc.rgb, a * gc.a * inBox(p, r));
+}
+
+void drawChrome(inout vec4 c, vec2 p, vec2 res)
+{
+	vec4 f = S(8);
+	float fw = f.x, hh = f.z, hl = f.w;
+	if (hh &gt; 0.5) {
+		vec4 hr = vec4(fw, res.y - fw - hh, res.x - fw, res.y - fw);
+		float a = inBox(p, hr);
+		if (a &gt; 0.0) {
+			over(c, S(4).rgb, a);
+			vec2 uv = (p - hr.xy) / (hr.zw - hr.xy);
+			float t = max(texture(sTD2DInputs[TITLE], uv).a, texture(sTD2DInputs[INFO], uv).a);
+			over(c, S(5).rgb, t * a);
+		}
+		if (hl &gt; 0.0) over(c, S(6).rgb, lineCov(abs(p.y - (hr.y - hl * 0.5)), hl) * step(fw, p.x) * step(p.x, res.x - fw));
+	}
+	if (fw &gt; 0.0) over(c, S(6).rgb, 1.0 - inBox(p, vec4(fw, fw, res.x - fw, res.y - fw)));
+}
+// dial_glsl: panel Dial. Aro y marcas en Dim (la del compás en Accent), aguja y estela en Motif, destello
+// en Accent al empezar cada beat.
+uniform vec4 uD;      // beats por vuelta, marcas, estela (fracción de vuelta), destello
+uniform vec4 uE;      // rejilla, beats por compás, ·, ·
+uniform float uClock[1];
+out vec4 fragColor;
+
+float segDist(vec2 p, vec2 a, vec2 b)
+{
+	vec2 ab = b - a;
+	float t = clamp(dot(p - a, ab) / max(dot(ab, ab), 1e-6), 0.0, 1.0);
+	return length(p - (a + ab * t));
+}
+
+void main()
+{
+	vec2 res = uTDOutputInfo.res.zw;
+	vec2 p = vUV.st * res;
+	vec4 bg = S(0);
+	vec4 c = vec4(bg.rgb * bg.a, bg.a);
+	vec4 r = contentRect(res);
+	if (uE.x &gt; 0.5) drawGrid(c, p, r);
+	vec2 sz = r.zw - r.xy;
+	vec4 L = S(10);
+	float lw = L.x;
+	vec2 ctr = (r.xy + r.zw) * 0.5;
+	float R = min(sz.x, sz.y) * 0.5 - lw;
+	vec2 q = p - ctr;
+	float d = length(q);
+	float TAU = 6.2831853;
+	float b = uClock[0];
+	float turn = fract(b / max(uD.x, 1e-3));
+	float th = fract(atan(q.x, q.y) / TAU);       // 0 arriba, sentido horario
+	// destello del beat
+	float fb = fract(b);
+	over(c, S(2).rgb, uD.w * pow(1.0 - fb, 4.0) * 0.6 * clamp(R - d + 0.5, 0.0, 1.0));
+	// estela (radar)
+	if (uD.z &gt; 0.0) {
+		float k = fract(turn - th);
+		float a = (k &lt; uD.z) ? (1.0 - k / uD.z) : 0.0;
+		over(c, S(1).rgb, a * L.y * clamp(R - d + 0.5, 0.0, 1.0));
+	}
+	// aro
+	over(c, S(3).rgb, lineCov(abs(d - R), lw));
+	// marcas
+	if (uD.y &gt; 0.5) {
+		float n = uD.x &lt; 1.5 ? 4.0 : uD.x;        // por beat: cuartos; por compás: los beats
+		float k = floor(th * n + 0.5);
+		float ang = k / n * TAU;
+		vec2 dir = vec2(sin(ang), cos(ang));
+		float t = segDist(q, dir * R * 0.82, dir * R);
+		bool first = mod(k, n) &lt; 0.5;
+		over(c, first ? S(2).rgb : S(3).rgb, lineCov(t, lw));
+	}
+	// aguja
+	float ah = turn * TAU;
+	vec2 hd = vec2(sin(ah), cos(ah));
+	over(c, S(1).rgb, lineCov(segDist(q, vec2(0.0), hd * R * 0.96), lw));
+	over(c, S(1).rgb, clamp(lw * 1.6 + 0.5 - d, 0.0, 1.0));
+	drawChrome(c, p, res);
+	fragColor = TDOutputSwizzle(c);
+}
+</pre></details><details class="fold src" id="src-tile_glsl_shader"><summary><code>tile_glsl_shader</code> <small>glsl · 60 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="glsl">// tile_glsl: los paneles activos en rejilla (cols = ceil(sqrt(n))), cada uno encajado en su celda.
+// Entradas 0..5 = wave_sw … bars_sw (un panel apagado da un negro de 16 × 16 y no cocina).
+uniform vec4 uOn0;    // wave, scope, bands, bpm activos
+uniform vec4 uOn1;    // dial, bars, ·, ·
+out vec4 fragColor;
+
+vec2 InRes(int i)
+{
+	if (i == 0) return uTD2DInfos[0].res.zw;
+	if (i == 1) return uTD2DInfos[1].res.zw;
+	if (i == 2) return uTD2DInfos[2].res.zw;
+	if (i == 3) return uTD2DInfos[3].res.zw;
+	if (i == 4) return uTD2DInfos[4].res.zw;
+	return uTD2DInfos[5].res.zw;
+}
+vec4 InTex(int i, vec2 uv)
+{
+	if (i == 0) return texture(sTD2DInputs[0], uv);
+	if (i == 1) return texture(sTD2DInputs[1], uv);
+	if (i == 2) return texture(sTD2DInputs[2], uv);
+	if (i == 3) return texture(sTD2DInputs[3], uv);
+	if (i == 4) return texture(sTD2DInputs[4], uv);
+	return texture(sTD2DInputs[5], uv);
+}
+float isOn(int i) { return i &lt; 4 ? uOn0[i] : uOn1[i - 4]; }
+
+void main()
+{
+	vec2 res = uTDOutputInfo.res.zw;
+	vec2 p = vUV.st * res;
+	vec4 c = vec4(0.06, 0.06, 0.06, 1.0);
+	int idx[6];
+	int n = 0;
+	for (int i = 0; i &lt; 6; i++)
+		if (isOn(i) &gt; 0.5) { idx[n] = i; n++; }
+	if (n &gt; 0) {
+		int cols = int(ceil(sqrt(float(n))));
+		int rows = (n + cols - 1) / cols;
+		vec2 cell = res / vec2(cols, rows);
+		int cx = int(floor(p.x / cell.x));
+		int cy = int(floor((res.y - p.y) / cell.y));          // arriba primero
+		int k = cy * cols + cx;
+		if (k &lt; n) {
+			int i = idx[k];
+			vec2 o = vec2(float(cx) * cell.x, res.y - float(cy + 1) * cell.y);
+			vec2 inner = cell - 8.0;
+			vec2 I = max(InRes(i), vec2(1.0));
+			float s = min(inner.x / I.x, inner.y / I.y);
+			vec2 sz = I * s;
+			vec2 lo = o + (cell - sz) * 0.5;
+			vec2 uv = (p - lo) / sz;
+			if (all(greaterThanEqual(uv, vec2(0.0))) &amp;&amp; all(lessThanEqual(uv, vec2(1.0)))) {
+				vec4 t = InTex(i, uv);
+				c = vec4(t.rgb + c.rgb * (1.0 - t.a), 1.0);    // premultiplicado sobre el gris
+			}
+		}
+	}
+	fragColor = TDOutputSwizzle(c);
+}
+</pre></details><details class="fold src" id="src-wave_cols_shader"><summary><code>wave_cols_shader</code> <small>glsl · 47 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="glsl">// wave_cols: min / max / rms de cada COLUMNA del Waveform ((Resolution + 1) × 1), con zoom y Scroll / Sweep.
+// Entrada 0 = wave_data: bloques (r max, g min, b media de x²; el más nuevo al final) + un último texel con la
+// vista del frame (ventana s, fase del Sweep, beats, beats/s), que esta pasada copia a su última columna.
+uniform vec4 uW;      // ·, ·, modo (0 scroll, 1 sweep), ·
+uniform vec4 uV;      // columnas, zoom, centro del zoom, ·
+out vec4 fragColor;
+
+vec4 VW;              // la vista del frame
+
+float back(float u)   // segundos hacia atrás de la posición u (0..1 de la ventana)
+{
+	return (uW.z &lt; 0.5 ? (1.0 - u) : fract(VW.y - u)) * VW.x;
+}
+
+void main()
+{
+	int N = textureSize(sTD2DInputs[0], 0).x - 1;
+	VW = texelFetch(sTD2DInputs[0], ivec2(N, 0), 0);
+	if (int(gl_FragCoord.x) &gt;= int(uV.x)) { fragColor = VW; return; }
+	float x0 = floor(gl_FragCoord.x) / uV.x, x1 = (floor(gl_FragCoord.x) + 1.0) / uV.x;
+	float u0 = uV.z + (x0 - 0.5) / uV.y, u1 = uV.z + (x1 - 0.5) / uV.y;
+	float mn = 1e9, mx = -1e9, rms = 0.0;
+	float valid = 0.0;
+	if (u1 &gt; 0.0 &amp;&amp; u0 &lt; 1.0) {
+		u0 = clamp(u0, 0.0, 1.0);
+		u1 = clamp(u1, 0.0, 1.0);
+		float rt = float(N) / VW.x;                    // bloques por segundo (la textura cubre la ventana)
+		float ia = float(N - 1) - back(u0) * rt, ib = float(N - 1) - back(u1) * rt;
+		if (uW.z &gt; 0.5 &amp;&amp; ib &lt; ia) ib = ia;           // la columna cruza el cabezal: solo un lado
+		int a = int(floor(min(ia, ib))), b = int(ceil(max(ia, ib)));
+		int n = max(b - a, 1);
+		int stp = max(n / 96, 1);
+		for (int i = 0; i &lt;= 96; i++) {
+			int k = a + i * stp;
+			if (k &gt; b) break;
+			if (k &lt; 0 || k &gt;= N) continue;
+			vec3 s = texelFetch(sTD2DInputs[0], ivec2(k, 0), 0).rgb;
+			mx = max(mx, s.r);
+			mn = min(mn, s.g);
+			rms = max(rms, sqrt(max(s.b, 0.0)));
+			valid = 1.0;
+		}
+	}
+	if (valid &lt; 0.5) { mn = 0.0; mx = 0.0; }
+	fragColor = vec4(mn, mx, rms, valid);
+}
+</pre></details><details class="fold src" id="src-wave_glsl_shader"><summary><code>wave_glsl_shader</code> <small>glsl · 140 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="glsl">#define PANEL 0
+// scopeGEN: común a todos los paneles (fondo, rejilla, cabecera, marco). Alfa premultiplicado.
+// Entradas: 1 = estilo (texelFetch(panel, grupo)), 2 = título, 3 = info de la cabecera.
+#define STYLE 1
+#define TITLE 2
+#define INFO 3
+vec4 S(int g) { return texelFetch(sTD2DInputs[STYLE], ivec2(PANEL, g), 0); }
+void over(inout vec4 c, vec3 rgb, float a) { c = vec4(rgb * a, a) + c * (1.0 - a); }
+float inBox(vec2 p, vec4 r) { vec2 d = min(p - r.xy, r.zw - p); return clamp(min(d.x, d.y) + 0.5, 0.0, 1.0); }
+float lineCov(float dist, float w) { return clamp(w * 0.5 - dist + 0.5, 0.0, 1.0); }
+
+// rectángulo del contenido (dentro del marco, bajo la cabecera, con padding)
+vec4 contentRect(vec2 res)
+{
+	vec4 f = S(8);                                  // marco, padding, alto cabecera, separador
+	return vec4(f.x + f.y, f.x + f.y, res.x - f.x - f.y, res.y - f.x - f.z - f.y);
+}
+
+void drawGrid(inout vec4 c, vec2 p, vec4 r)
+{
+	vec4 g = S(9);                                  // estilo (0 off, 1 lines, 2 dots), x, y, ancho
+	if (g.x &lt; 0.5) return;
+	vec4 gc = S(7);
+	vec2 sz = r.zw - r.xy;
+	vec2 q = (p - r.xy) / sz * g.yz;                // en divisiones
+	vec2 k = floor(q + 0.5);
+	vec2 d = abs(q - k) * sz / g.yz;                // px a la línea más cercana
+	bool ix = k.x &gt; 0.5 &amp;&amp; k.x &lt; g.y - 0.5, iy = k.y &gt; 0.5 &amp;&amp; k.y &lt; g.z - 0.5;
+	float a;
+	if (g.x &lt; 1.5) a = max(ix ? lineCov(d.x, g.w) : 0.0, iy ? lineCov(d.y, g.w) : 0.0);
+	else a = (ix &amp;&amp; iy) ? clamp(g.w + 0.5 - length(d), 0.0, 1.0) : 0.0;
+	over(c, gc.rgb, a * gc.a * inBox(p, r));
+}
+
+void drawChrome(inout vec4 c, vec2 p, vec2 res)
+{
+	vec4 f = S(8);
+	float fw = f.x, hh = f.z, hl = f.w;
+	if (hh &gt; 0.5) {
+		vec4 hr = vec4(fw, res.y - fw - hh, res.x - fw, res.y - fw);
+		float a = inBox(p, hr);
+		if (a &gt; 0.0) {
+			over(c, S(4).rgb, a);
+			vec2 uv = (p - hr.xy) / (hr.zw - hr.xy);
+			float t = max(texture(sTD2DInputs[TITLE], uv).a, texture(sTD2DInputs[INFO], uv).a);
+			over(c, S(5).rgb, t * a);
+		}
+		if (hl &gt; 0.0) over(c, S(6).rgb, lineCov(abs(p.y - (hr.y - hl * 0.5)), hl) * step(fw, p.x) * step(p.x, res.x - fw));
+	}
+	if (fw &gt; 0.0) over(c, S(6).rgb, 1.0 - inBox(p, vec4(fw, fw, res.x - fw, res.y - fw)));
+}
+// wave_glsl: panel Waveform. Entrada 0 = wave_cols (min, max, rms, válido por columna; la última columna =
+// la vista del frame: ventana s, fase del Sweep, beats, beats/s).
+uniform vec4 uW;      // ·, ·, modo (0 scroll, 1 sweep), beats por compás
+uniform vec4 uV;      // columnas, zoom, centro del zoom, ganancia vertical
+uniform vec4 uS;      // estilo (0 filled, 1 outline, 2 bars), forma (0 min/max, 1 mirror), RMS, clipping
+uniform vec4 uB;      // ·, ·, líneas de beat, cabezal
+out vec4 fragColor;
+
+vec4 colAt(int i) { return texelFetch(sTD2DInputs[0], ivec2(clamp(i, 0, int(uV.x) - 1), 0), 0); }
+vec2 shapeOf(vec4 c) { if (uS.y &gt; 0.5) { float m = max(abs(c.x), abs(c.y)); return vec2(-m, m); } return c.xy; }
+
+void main()
+{
+	vec4 VW = texelFetch(sTD2DInputs[0], ivec2(int(uV.x), 0), 0);
+	vec2 res = uTDOutputInfo.res.zw;
+	vec2 p = vUV.st * res;
+	vec4 bg = S(0);
+	vec4 c = vec4(bg.rgb * bg.a, bg.a);
+	vec4 r = contentRect(res);
+	drawGrid(c, p, r);
+	vec2 sz = r.zw - r.xy;
+	float u = (p.x - r.x) / sz.x;                   // 0..1 en la vista
+	float inside = inBox(p, r);
+	vec4 L = S(10);                                 // ancho de línea, opacidad del relleno
+	float lw = L.x;
+	// líneas de beat / compás (detrás de la onda)
+	if (uB.z &gt; 0.5 &amp;&amp; VW.w &gt; 0.0) {
+		float ud = uV.z + (u - 0.5) / uV.y;
+		float d = (uW.z &lt; 0.5 ? (1.0 - ud) : fract(VW.y - ud)) * VW.x;
+		float t = VW.z - d * VW.w;
+		float k = floor(t + 0.5);
+		float pxb = sz.x * uV.y / max(VW.x * VW.w, 1e-3);
+		float a = lineCov(abs(t - k) * pxb, S(9).w);
+		bool bar = mod(k, max(uW.w, 1.0)) &lt; 0.5;
+		over(c, bar ? S(2).rgb : S(3).rgb, a * inside * (bar ? 0.55 : 0.8) * step(4.0, pxb));
+	}
+	// onda
+	float fi = u * uV.x;
+	int i = int(floor(fi));
+	vec4 cc = colAt(i);
+	vec2 v = shapeOf(cc) * uV.w;
+	float half_ = sz.y * 0.5, yc = r.y + half_;
+	float y0 = yc + clamp(v.x, -1.0, 1.0) * half_, y1 = yc + clamp(v.y, -1.0, 1.0) * half_;
+	bool clipd = uS.w &gt; 0.5 &amp;&amp; max(abs(v.x), abs(v.y)) &gt;= 0.999;
+	vec3 mc = S(1).rgb;
+	if (cc.w &gt; 0.5 &amp;&amp; u &gt;= 0.0 &amp;&amp; u &lt;= 1.0) {
+		if (uS.x &lt; 0.5 || uS.x &gt; 1.5) {             // filled / bars
+			float bw = sz.x / uV.x;
+			float gap = (uS.x &gt; 1.5 &amp;&amp; bw &gt;= 3.0) ? step(fract(fi), 0.72) : 1.0;
+			float lo = min(y0, y1 - 1.0), hi = max(y1, y0 + 1.0);
+			float a = clamp(min(p.y - lo, hi - p.y) + 0.5, 0.0, 1.0) * gap;
+			over(c, mc, a * (uS.z &gt; 0.5 ? L.y : 1.0) * inside);   // sin RMS, la onda va opaca
+			if (uS.z &gt; 0.5) {
+				float rr = cc.z * uV.w * half_;
+				float ar = clamp(min(p.y - (yc - rr), (yc + rr) - p.y) + 0.5, 0.0, 1.0) * gap;
+				over(c, mc, ar * inside);
+			}
+		} else {                                     // outline: contornos superior e inferior
+			vec2 vp = shapeOf(colAt(i - 1)) * uV.w;
+			float a = 0.0;
+			for (int s = 0; s &lt; 2; s++) {
+				float ya = yc + clamp(s == 0 ? v.y : v.x, -1.0, 1.0) * half_;
+				float yb = yc + clamp(s == 0 ? vp.y : vp.x, -1.0, 1.0) * half_;
+				float lo = min(ya, yb), hi = max(ya, yb);
+				float dist = p.y &lt; lo ? lo - p.y : (p.y &gt; hi ? p.y - hi : 0.0);
+				a = max(a, lineCov(dist, lw));
+			}
+			over(c, mc, a * inside);
+			if (uS.z &gt; 0.5) {
+				float rr = cc.z * uV.w * half_;
+				over(c, mc, clamp(min(p.y - (yc - rr), (yc + rr) - p.y) + 0.5, 0.0, 1.0) * L.y * inside);
+			}
+		}
+		// saturación: una franja (Accent) arriba y abajo de las columnas que llegan a ±1
+		if (clipd) {
+			float m = max(2.0, lw * 1.5);
+			over(c, S(2).rgb, (step(r.w - m, p.y) + step(p.y, r.y + m)) * inside);
+		}
+	}
+	// cabezal
+	if (uB.w &gt; 0.5) {
+		float uh = uW.z &lt; 0.5 ? 1.0 : (VW.y - uV.z) * uV.y + 0.5;
+		float xh = r.x + uh * sz.x - (uW.z &lt; 0.5 ? lw * 0.5 : 0.0);
+		if (uh &gt;= 0.0 &amp;&amp; uh &lt;= 1.0) over(c, S(2).rgb, lineCov(abs(p.x - xh), lw) * step(r.y, p.y) * step(p.y, r.w));
+	}
+	drawChrome(c, p, res);
+	fragColor = TDOutputSwizzle(c);
+}
+</pre></details><details class="fold src" id="src-bands_glsl_shader"><summary><code>bands_glsl_shader</code> <small>glsl · 111 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="glsl">#define PANEL 2
+// scopeGEN: común a todos los paneles (fondo, rejilla, cabecera, marco). Alfa premultiplicado.
+// Entradas: 1 = estilo (texelFetch(panel, grupo)), 2 = título, 3 = info de la cabecera.
+#define STYLE 1
+#define TITLE 2
+#define INFO 3
+vec4 S(int g) { return texelFetch(sTD2DInputs[STYLE], ivec2(PANEL, g), 0); }
+void over(inout vec4 c, vec3 rgb, float a) { c = vec4(rgb * a, a) + c * (1.0 - a); }
+float inBox(vec2 p, vec4 r) { vec2 d = min(p - r.xy, r.zw - p); return clamp(min(d.x, d.y) + 0.5, 0.0, 1.0); }
+float lineCov(float dist, float w) { return clamp(w * 0.5 - dist + 0.5, 0.0, 1.0); }
+
+// rectángulo del contenido (dentro del marco, bajo la cabecera, con padding)
+vec4 contentRect(vec2 res)
+{
+	vec4 f = S(8);                                  // marco, padding, alto cabecera, separador
+	return vec4(f.x + f.y, f.x + f.y, res.x - f.x - f.y, res.y - f.x - f.z - f.y);
+}
+
+void drawGrid(inout vec4 c, vec2 p, vec4 r)
+{
+	vec4 g = S(9);                                  // estilo (0 off, 1 lines, 2 dots), x, y, ancho
+	if (g.x &lt; 0.5) return;
+	vec4 gc = S(7);
+	vec2 sz = r.zw - r.xy;
+	vec2 q = (p - r.xy) / sz * g.yz;                // en divisiones
+	vec2 k = floor(q + 0.5);
+	vec2 d = abs(q - k) * sz / g.yz;                // px a la línea más cercana
+	bool ix = k.x &gt; 0.5 &amp;&amp; k.x &lt; g.y - 0.5, iy = k.y &gt; 0.5 &amp;&amp; k.y &lt; g.z - 0.5;
+	float a;
+	if (g.x &lt; 1.5) a = max(ix ? lineCov(d.x, g.w) : 0.0, iy ? lineCov(d.y, g.w) : 0.0);
+	else a = (ix &amp;&amp; iy) ? clamp(g.w + 0.5 - length(d), 0.0, 1.0) : 0.0;
+	over(c, gc.rgb, a * gc.a * inBox(p, r));
+}
+
+void drawChrome(inout vec4 c, vec2 p, vec2 res)
+{
+	vec4 f = S(8);
+	float fw = f.x, hh = f.z, hl = f.w;
+	if (hh &gt; 0.5) {
+		vec4 hr = vec4(fw, res.y - fw - hh, res.x - fw, res.y - fw);
+		float a = inBox(p, hr);
+		if (a &gt; 0.0) {
+			over(c, S(4).rgb, a);
+			vec2 uv = (p - hr.xy) / (hr.zw - hr.xy);
+			float t = max(texture(sTD2DInputs[TITLE], uv).a, texture(sTD2DInputs[INFO], uv).a);
+			over(c, S(5).rgb, t * a);
+		}
+		if (hl &gt; 0.0) over(c, S(6).rgb, lineCov(abs(p.y - (hr.y - hl * 0.5)), hl) * step(fw, p.x) * step(p.x, res.x - fw));
+	}
+	if (fw &gt; 0.0) over(c, S(6).rgb, 1.0 - inBox(p, vec4(fw, fw, res.x - fw, res.y - fw)));
+}
+// bands_glsl: panel Bands. Entrada 0 = bands_data (Bands × 1: nivel, pico).
+uniform vec4 uB;      // bandas, estilo (0 bars, 1 segments, 2 line), segmentos, hueco
+uniform vec4 uQ;      // pico on, ·, ·, ·
+out vec4 fragColor;
+
+vec4 bd(int k) { return texelFetch(sTD2DInputs[0], ivec2(clamp(k, 0, int(uB.x) - 1), 0), 0); }
+
+void main()
+{
+	vec2 res = uTDOutputInfo.res.zw;
+	vec2 p = vUV.st * res;
+	vec4 bg = S(0);
+	vec4 c = vec4(bg.rgb * bg.a, bg.a);
+	vec4 r = contentRect(res);
+	drawGrid(c, p, r);
+	vec2 sz = r.zw - r.xy;
+	float inside = inBox(p, r);
+	vec4 L = S(10);
+	float lw = L.x;
+	float n = uB.x;
+	float cw = sz.x / n;
+	float fk = (p.x - r.x) / cw;
+	int k = int(floor(fk));
+	vec4 b = bd(k);
+	float gap = uB.w * 0.5;
+	float x0 = r.x + (float(k) + gap) * cw, x1 = r.x + (float(k) + 1.0 - gap) * cw;
+	vec3 mc = S(1).rgb;
+	if (uB.y &lt; 0.5) {                            // bars
+		over(c, mc, inBox(p, vec4(x0, r.y, x1, r.y + b.x * sz.y)) * inside);
+	} else if (uB.y &lt; 1.5) {                     // segments (LED): encendidos Motif, apagados Dim
+		float S_ = uB.z;
+		float sh = sz.y / S_;
+		float s = floor((p.y - r.y) / sh);
+		float g = max(1.0, sh * uB.w * 0.5);
+		float a = inBox(p, vec4(x0, r.y + s * sh + g * 0.5, x1, r.y + (s + 1.0) * sh - g * 0.5));
+		bool lit = (s + 0.5) / S_ &lt;= b.x;
+		over(c, lit ? mc : S(3).rgb, a * inside);
+	} else {                                     // line: por los centros de las bandas, con relleno debajo
+		float d = 1e9;
+		float yv = r.y;
+		for (int j = -1; j &lt;= 1; j++) {
+			int q = int(floor(fk - 0.5)) + j;
+			vec2 A = vec2(r.x + (float(q) + 0.5) * cw, r.y + bd(q).x * sz.y);
+			vec2 B = vec2(r.x + (float(q) + 1.5) * cw, r.y + bd(q + 1).x * sz.y);
+			vec2 ab = B - A;
+			float t = clamp(dot(p - A, ab) / max(dot(ab, ab), 1e-6), 0.0, 1.0);
+			d = min(d, length(p - (A + ab * t)));
+			if (p.x &gt;= A.x &amp;&amp; p.x &lt; B.x) yv = mix(A.y, B.y, (p.x - A.x) / max(B.x - A.x, 1e-6));
+		}
+		over(c, mc, clamp(yv - p.y + 0.5, 0.0, 1.0) * step(r.y, p.y) * L.y * inside);
+		over(c, mc, lineCov(d, lw) * inside);
+	}
+	if (uQ.x &gt; 0.5 &amp;&amp; b.y &gt; 0.002) {             // pico: raya Accent
+		float yp = r.y + b.y * sz.y;
+		over(c, S(2).rgb, lineCov(abs(p.y - yp), max(lw, 1.0)) * step(x0, p.x) * step(p.x, x1) * inside);
+	}
+	drawChrome(c, p, res);
+	fragColor = TDOutputSwizzle(c);
+}
+</pre></details><details class="fold src" id="src-scope_glsl_shader"><summary><code>scope_glsl_shader</code> <small>glsl · 114 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="glsl">#define PANEL 1
+// scopeGEN: común a todos los paneles (fondo, rejilla, cabecera, marco). Alfa premultiplicado.
+// Entradas: 1 = estilo (texelFetch(panel, grupo)), 2 = título, 3 = info de la cabecera.
+#define STYLE 1
+#define TITLE 2
+#define INFO 3
+vec4 S(int g) { return texelFetch(sTD2DInputs[STYLE], ivec2(PANEL, g), 0); }
+void over(inout vec4 c, vec3 rgb, float a) { c = vec4(rgb * a, a) + c * (1.0 - a); }
+float inBox(vec2 p, vec4 r) { vec2 d = min(p - r.xy, r.zw - p); return clamp(min(d.x, d.y) + 0.5, 0.0, 1.0); }
+float lineCov(float dist, float w) { return clamp(w * 0.5 - dist + 0.5, 0.0, 1.0); }
+
+// rectángulo del contenido (dentro del marco, bajo la cabecera, con padding)
+vec4 contentRect(vec2 res)
+{
+	vec4 f = S(8);                                  // marco, padding, alto cabecera, separador
+	return vec4(f.x + f.y, f.x + f.y, res.x - f.x - f.y, res.y - f.x - f.z - f.y);
+}
+
+void drawGrid(inout vec4 c, vec2 p, vec4 r)
+{
+	vec4 g = S(9);                                  // estilo (0 off, 1 lines, 2 dots), x, y, ancho
+	if (g.x &lt; 0.5) return;
+	vec4 gc = S(7);
+	vec2 sz = r.zw - r.xy;
+	vec2 q = (p - r.xy) / sz * g.yz;                // en divisiones
+	vec2 k = floor(q + 0.5);
+	vec2 d = abs(q - k) * sz / g.yz;                // px a la línea más cercana
+	bool ix = k.x &gt; 0.5 &amp;&amp; k.x &lt; g.y - 0.5, iy = k.y &gt; 0.5 &amp;&amp; k.y &lt; g.z - 0.5;
+	float a;
+	if (g.x &lt; 1.5) a = max(ix ? lineCov(d.x, g.w) : 0.0, iy ? lineCov(d.y, g.w) : 0.0);
+	else a = (ix &amp;&amp; iy) ? clamp(g.w + 0.5 - length(d), 0.0, 1.0) : 0.0;
+	over(c, gc.rgb, a * gc.a * inBox(p, r));
+}
+
+void drawChrome(inout vec4 c, vec2 p, vec2 res)
+{
+	vec4 f = S(8);
+	float fw = f.x, hh = f.z, hl = f.w;
+	if (hh &gt; 0.5) {
+		vec4 hr = vec4(fw, res.y - fw - hh, res.x - fw, res.y - fw);
+		float a = inBox(p, hr);
+		if (a &gt; 0.0) {
+			over(c, S(4).rgb, a);
+			vec2 uv = (p - hr.xy) / (hr.zw - hr.xy);
+			float t = max(texture(sTD2DInputs[TITLE], uv).a, texture(sTD2DInputs[INFO], uv).a);
+			over(c, S(5).rgb, t * a);
+		}
+		if (hl &gt; 0.0) over(c, S(6).rgb, lineCov(abs(p.y - (hr.y - hl * 0.5)), hl) * step(fw, p.x) * step(p.x, res.x - fw));
+	}
+	if (fw &gt; 0.0) over(c, S(6).rgb, 1.0 - inBox(p, vec4(fw, fw, res.x - fw, res.y - fw)));
+}
+// scope_glsl: panel Scope. Entrada 0 = scope_data (Points × 1: min, max, valor).
+uniform vec4 uP;      // puntos, estilo (0 line, 1 dots, 2 filled), ganancia vertical, ·
+out vec4 fragColor;
+
+vec4 pt(int i) { return texelFetch(sTD2DInputs[0], ivec2(clamp(i, 0, int(uP.x) - 1), 0), 0); }
+
+float segDist(vec2 p, vec2 a, vec2 b)
+{
+	vec2 ab = b - a;
+	float t = clamp(dot(p - a, ab) / max(dot(ab, ab), 1e-6), 0.0, 1.0);
+	return length(p - (a + ab * t));
+}
+
+void main()
+{
+	vec2 res = uTDOutputInfo.res.zw;
+	vec2 p = vUV.st * res;
+	vec4 bg = S(0);
+	vec4 c = vec4(bg.rgb * bg.a, bg.a);
+	vec4 r = contentRect(res);
+	drawGrid(c, p, r);
+	vec2 sz = r.zw - r.xy;
+	float inside = inBox(p, r);
+	vec4 L = S(10);
+	float lw = L.x;
+	float n = uP.x;
+	float dx = sz.x / max(n - 1.0, 1.0);
+	float half_ = sz.y * 0.5, yc = r.y + half_;
+	float fi = (p.x - r.x) / dx;
+	int i = int(floor(fi + 0.5));
+	vec3 mc = S(1).rgb;
+	if (uP.y &lt; 0.5 || uP.y &gt; 1.5) {              // line / filled
+		float d = 1e9;
+		for (int k = -2; k &lt;= 1; k++) {
+			vec4 A = pt(i + k), B = pt(i + k + 1);
+			vec2 a = vec2(r.x + float(i + k) * dx, yc + clamp(A.z * uP.z, -1.0, 1.0) * half_);
+			vec2 b = vec2(r.x + float(i + k + 1) * dx, yc + clamp(B.z * uP.z, -1.0, 1.0) * half_);
+			d = min(d, segDist(p, a, b));
+			// densidad dentro del punto (min..max): una raya vertical fina
+			float y0 = yc + clamp(A.x * uP.z, -1.0, 1.0) * half_, y1 = yc + clamp(A.y * uP.z, -1.0, 1.0) * half_;
+			float dv = max(abs(p.x - a.x), max(y0 - p.y, p.y - y1));
+			d = min(d, max(dv, 0.0) + lw * 0.25);
+		}
+		if (uP.y &gt; 1.5) {
+			vec4 A = pt(int(floor(fi))), B = pt(int(floor(fi)) + 1);
+			float yv = yc + clamp(mix(A.z, B.z, fract(fi)) * uP.z, -1.0, 1.0) * half_;
+			float lo = min(yc, yv), hi = max(yc, yv);
+			over(c, mc, clamp(min(p.y - lo, hi - p.y) + 0.5, 0.0, 1.0) * L.y * inside);
+		}
+		over(c, mc, lineCov(d, lw) * inside);
+	} else {                                     // dots
+		float d = 1e9;
+		for (int k = -1; k &lt;= 1; k++) {
+			vec4 A = pt(i + k);
+			vec2 a = vec2(r.x + float(i + k) * dx, yc + clamp(A.z * uP.z, -1.0, 1.0) * half_);
+			d = min(d, length(p - a));
+		}
+		over(c, mc, clamp(lw * 0.75 + 0.5 - d, 0.0, 1.0) * inside);
+	}
+	drawChrome(c, p, res);
+	fragColor = TDOutputSwizzle(c);
+}
+</pre></details><details class="fold src" id="src-bars_data_callbacks"><summary><code>bars_data_callbacks</code> <small>python · 55 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python"># bars_data (Script TOP): golpes del audio por paso del ciclo de Bars (Bars × Beats per Bar × Steps per Beat).
+# Al pasar el cabezal por un paso se borra lo que tenía (del ciclo anterior); un golpe (el pico del trozo de
+# audio del frame supera Hit Level viniendo de abajo, mínimo 0,12 s entre golpes) marca el paso actual.
+# Textura pasos × 1: r = golpe. Con Freeze no cambia.
+import numpy as np
+
+STATE = {}
+
+
+def onSetupParameters(scriptOp):
+	return
+
+
+def onPulse(par):
+	return
+
+
+def onCook(scriptOp):
+	comp = scriptOp.parent()
+	p = comp.par
+	u = comp.op(&#x27;util&#x27;).module
+	bpb = max(int(p.Beatsperbar.eval()), 1)
+	sub = int(p.Barssub.eval())
+	span = int(p.Barscount.eval()) * bpb
+	steps = span * sub
+	st = STATE.get(scriptOp.path)
+	if st is None or st[&#x27;key&#x27;] != steps:
+		st = {&#x27;key&#x27;: steps, &#x27;img&#x27;: np.zeros((1, steps, 4), dtype=np.float32), &#x27;last&#x27;: -1, &#x27;pk&#x27;: 0.0, &#x27;t&#x27;: -1e9}
+		STATE[scriptOp.path] = st
+	img = st[&#x27;img&#x27;]
+	if not p.Freeze.eval():
+		b = u.beats(comp)
+		s = int(((b % span) / span) * steps) % steps
+		last = st[&#x27;last&#x27;]
+		if s != last:                               # borrar los pasos que acaba de recorrer el cabezal
+			k = (last + 1) % steps if last &gt;= 0 else s
+			for _ in range(steps):
+				img[0, k, 0] = 0.0
+				if k == s:
+					break
+				k = (k + 1) % steps
+			st[&#x27;last&#x27;] = s
+		if p.Barshits.eval():
+			a = comp.op(&#x27;null_aud&#x27;)
+			pk = float(np.abs(a[0].numpyArray()).max()) if a is not None and a.numChans and a.numSamples else 0.0
+			lv = float(p.Barshitlevel.eval())
+			now = absTime.seconds
+			if pk &gt;= lv and st[&#x27;pk&#x27;] &lt; lv and now - st[&#x27;t&#x27;] &gt; 0.12:
+				img[0, s, 0] = 1.0
+				st[&#x27;t&#x27;] = now
+			st[&#x27;pk&#x27;] = pk
+	img[0, :, 3] = 1.0
+	scriptOp.copyNumpyArray(img)
+	return
+</pre></details><details class="fold src" id="src-wave_data_callbacks"><summary><code>wave_data_callbacks</code> <small>python · 55 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python"># wave_data (Script TOP): anillo de bloques del Waveform en numpy, escrito directamente en la textura.
+# Cada cook lee el trozo de audio del frame (null_aud), lo parte en bloques de B muestras (lo que sobra espera
+# al siguiente) y guarda max / min / media de x² de los últimos NB bloques (la ventana; NB ≤ 4096, hasta
+# 1000 bloques/s). Texel NB (el último) = la vista del frame: ventana (s), fase del Sweep, beats, beats/s,
+# para que los shaders no necesiten expresiones Python por frame. Con Freeze no cambia nada.
+import numpy as np
+
+NBMAX = 4096
+STATE = {}                                      # por ruta del Script TOP (no en su storage: escribirlo
+                                                # durante el cook es un bucle de dependencias)
+
+
+def onSetupParameters(scriptOp):
+	return
+
+
+def onPulse(par):
+	return
+
+
+def onCook(scriptOp):
+	comp = scriptOp.parent()
+	u = comp.op(&#x27;util&#x27;).module
+	a = comp.op(&#x27;null_aud&#x27;)
+	sr = float(a.rate) if a is not None and a.numChans else 44100.0
+	w = u.wave_window(comp)
+	nb = int(max(32, min(NBMAX, w * 1000.0)))
+	B = max(1, int(round(sr * w / nb)))
+	key = (sr, B, nb)
+	st = STATE.get(scriptOp.path)
+	if st is None or st[&#x27;key&#x27;] != key:
+		st = {&#x27;key&#x27;: key, &#x27;img&#x27;: np.zeros((1, nb + 1, 4), dtype=np.float32), &#x27;left&#x27;: np.zeros(0, dtype=np.float32)}
+	img = st[&#x27;img&#x27;]
+	if not comp.par.Freeze.eval():
+		if a is not None and a.numChans:
+			buf = np.concatenate((st[&#x27;left&#x27;], a[0].numpyArray()))
+			k = len(buf) // B
+			if k:
+				blk = buf[:k * B].reshape(k, B)
+				new = np.stack((blk.max(axis=1), blk.min(axis=1), (blk * blk).mean(axis=1)), axis=1)
+				ring = img[0, :nb, :3]
+				if k &gt;= nb:
+					ring[:] = new[-nb:]
+				else:
+					ring[:-k] = ring[k:]
+					ring[-k:] = new
+			st[&#x27;left&#x27;] = buf[k * B:]
+		b = u.beats(comp)
+		span = u.wave_span(comp)
+		ph = (b % span) / span if span &gt; 0 else (u.seconds(comp) % w) / w
+		img[0, nb] = (w, ph, b, u.rate(comp))
+	STATE[scriptOp.path] = st
+	scriptOp.copyNumpyArray(img)
+	return
+</pre></details><details class="fold src" id="src-bands_data_callbacks"><summary><code>bands_data_callbacks</code> <small>python · 78 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python"># bands_data (Script TOP): espectro por bandas. FFT (ventana de Hann) de las últimas FFT Size muestras; bandas
+# log (por octavas) o lineales entre Min y Max Frequency (en cada banda, el máximo de sus bins; si es más
+# estrecha que un bin, el bin más cercano); dB + Tilt (dB / octava respecto a 1 kHz) → 0..1 entre Floor y 0 dB;
+# subida / caída exponenciales (Rise / Fall s) y pico con retención (Hold) y caída lineal.
+# Textura Bands × 1: r nivel, g pico. Con Freeze no cambia.
+import numpy as np
+
+STATE = {}
+
+
+def onSetupParameters(scriptOp):
+	return
+
+
+def onPulse(par):
+	return
+
+
+def onCook(scriptOp):
+	comp = scriptOp.parent()
+	p = comp.par
+	a = comp.op(&#x27;null_aud&#x27;)
+	sr = float(a.rate) if a is not None and a.numChans else 44100.0
+	n = int(p.Bandscount.eval())
+	N = int(p.Bandsfft.eval())
+	st = STATE.get(scriptOp.path)
+	if st is None or st[&#x27;key&#x27;] != (sr, N, n):
+		st = {&#x27;key&#x27;: (sr, N, n), &#x27;buf&#x27;: np.zeros(N, dtype=np.float32), &#x27;win&#x27;: np.hanning(N).astype(np.float32),
+			  &#x27;lvl&#x27;: np.zeros(n, dtype=np.float32), &#x27;pk&#x27;: np.zeros(n, dtype=np.float32),
+			  &#x27;pkt&#x27;: np.zeros(n, dtype=np.float32), &#x27;t&#x27;: absTime.seconds, &#x27;img&#x27;: np.zeros((1, n, 4), dtype=np.float32)}
+		STATE[scriptOp.path] = st
+	now = absTime.seconds
+	dt = min(max(now - st[&#x27;t&#x27;], 0.0), 0.25)
+	st[&#x27;t&#x27;] = now
+	if not p.Freeze.eval():
+		if a is not None and a.numChans:
+			x = a[0].numpyArray()
+			b = st[&#x27;buf&#x27;]
+			if len(x) &gt;= N:
+				b[:] = x[-N:]
+			elif len(x):
+				b[:-len(x)] = b[len(x):]
+				b[-len(x):] = x
+		w = st[&#x27;win&#x27;]
+		spec = np.abs(np.fft.rfft(st[&#x27;buf&#x27;] * w)) * (2.0 / w.sum())
+		bk = (float(p.Bandsfmin.eval()), float(p.Bandsfmax.eval()), p.Bandsscale.eval(), float(p.Bandstilt.eval()))
+		if st.get(&#x27;bk&#x27;) != bk:                   # bordes de las bandas e inclinación: solo al cambiar los pars
+			f0 = max(bk[0], 1.0)
+			f1 = max(bk[1], f0 * 1.01)
+			edges = np.geomspace(f0, f1, n + 1) if bk[2] == &#x27;log&#x27; else np.linspace(f0, f1, n + 1)
+			idx = np.minimum(np.searchsorted(np.fft.rfftfreq(N, 1.0 / sr), edges), len(spec) - 1)
+			st[&#x27;idx&#x27;] = idx.astype(np.int64)
+			st[&#x27;tilt&#x27;] = (bk[3] * np.log2(np.sqrt(edges[:-1] * edges[1:]) / 1000.0)).astype(np.float32)
+			st[&#x27;bk&#x27;] = bk
+		# máximo de los bins de cada banda (bordes contiguos); una banda más estrecha que un bin toma su bin
+		v = np.maximum.reduceat(spec, st[&#x27;idx&#x27;])[:n]
+		db = 20.0 * np.log10(v + 1e-9) + st[&#x27;tilt&#x27;]
+		lo = float(p.Bandsdbmin.eval())
+		tgt = np.clip((db - lo) / -lo, 0.0, 1.0).astype(np.float32)
+		lvl = st[&#x27;lvl&#x27;]
+		rise, fall = float(p.Bandsrise.eval()), float(p.Bandsfall.eval())
+		ar = 1.0 if rise &lt;= 1e-4 else 1.0 - np.exp(-dt / rise)
+		af = 1.0 if fall &lt;= 1e-4 else 1.0 - np.exp(-dt / fall)
+		lvl += (tgt - lvl) * np.where(tgt &gt; lvl, ar, af)
+		pk, pkt = st[&#x27;pk&#x27;], st[&#x27;pkt&#x27;]
+		up = lvl &gt;= pk
+		pk[up] = lvl[up]
+		pkt[up] = now
+		old = (~up) &amp; (now - pkt &gt; float(p.Bandspeakhold.eval()))
+		pk[old] -= float(p.Bandspeakfall.eval()) * dt
+		np.maximum(pk, lvl, out=pk)
+		img = st[&#x27;img&#x27;]
+		img[0, :, 0] = lvl
+		img[0, :, 1] = pk
+		img[0, :, 3] = 1.0
+	scriptOp.copyNumpyArray(st[&#x27;img&#x27;])
+	return
+</pre></details><details class="fold src" id="src-scope_data_callbacks"><summary><code>scope_data_callbacks</code> <small>python · 61 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python"># scope_data (Script TOP): los últimos Window ms del audio para el Scope, reducidos a Points puntos.
+# Guarda las últimas 3 ventanas; con Trigger = Rising, la ventana empieza en el último cruce por cero ascendente
+# que deja una ventana completa (la onda se queda quieta); si no hay, la más reciente.
+# Textura Points × 1: r min, g max, b valor del punto. Con Freeze no cambia.
+import numpy as np
+
+STATE = {}
+
+
+def onSetupParameters(scriptOp):
+	return
+
+
+def onPulse(par):
+	return
+
+
+def onCook(scriptOp):
+	comp = scriptOp.parent()
+	p = comp.par
+	a = comp.op(&#x27;null_aud&#x27;)
+	sr = float(a.rate) if a is not None and a.numChans else 44100.0
+	W = max(2, int(sr * p.Scopewindow.eval() / 1000.0))
+	pts = int(p.Scopepoints.eval())
+	R = W * 3
+	st = STATE.get(scriptOp.path)
+	if st is None or st[&#x27;key&#x27;] != (sr, R, pts):
+		st = {&#x27;key&#x27;: (sr, R, pts), &#x27;buf&#x27;: np.zeros(R, dtype=np.float32), &#x27;img&#x27;: np.zeros((1, pts, 4), dtype=np.float32)}
+		STATE[scriptOp.path] = st
+	if not p.Freeze.eval():
+		if a is not None and a.numChans:
+			x = a[0].numpyArray()
+			b = st[&#x27;buf&#x27;]
+			if len(x) &gt;= R:
+				b[:] = x[-R:]
+			elif len(x):
+				b[:-len(x)] = b[len(x):]
+				b[-len(x):] = x
+		b = st[&#x27;buf&#x27;]
+		start = R - W
+		if p.Scopetrigger.eval() == &#x27;rising&#x27;:
+			z = np.nonzero((b[:-1] &lt; 0.0) &amp; (b[1:] &gt;= 0.0))[0] + 1
+			z = z[z &lt;= R - W]
+			if len(z):
+				start = int(z[-1])
+		seg = b[start:start + W]
+		img = st[&#x27;img&#x27;]
+		if W &gt;= pts:
+			e = np.linspace(0, W, pts + 1).astype(np.int64)
+			img[0, :, 0] = np.minimum.reduceat(seg, e[:-1])
+			img[0, :, 1] = np.maximum.reduceat(seg, e[:-1])
+			img[0, :, 2] = seg[np.minimum((e[:-1] + e[1:]) // 2, W - 1)]
+		else:
+			v = np.interp(np.linspace(0.0, W - 1.0, pts), np.arange(W), seg)
+			img[0, :, 0] = v
+			img[0, :, 1] = v
+			img[0, :, 2] = v
+		img[0, :, 3] = 1.0
+	scriptOp.copyNumpyArray(st[&#x27;img&#x27;])
+	return
+</pre></details></div>
+<div><p class="esn"><span data-l="ca" lang="ca">Aquesta part és en castellà.</span><span data-l="es" lang="es"></span><span data-l="en" lang="en">This part is in Spanish.</span></p>
+<details class="fold "><summary>Decisiones de diseño</summary><div class="in md"><ul><li><b>Un módulo, un panel por salida</b> (el autor: &quot;cada visualización en una salida por separado&quot; para componerlas luego): mismo audio, mismo reloj y mismo estilo; cada panel con Enable para no gastar.</li><li><b>Estilo común, colores por panel limitados</b> a Background, Motif y Header Background (el autor: los de la &quot;interfaz&quot; — Accent, Dim, Header Text, Frame, Grid — comunes); tamaño por panel o común.</li><li><b>Datos en texturas, Python solo donde hay cálculo</b>: los Script TOP (numpy) hacen el trabajo por frame (bloques, FFT, golpes) y escriben la textura directamente; lo que cambia cada frame (fase, beats) viaja en la textura o por uniform array desde un CHOP. Los uniforms por expresión solo leen parámetros.</li><li><b>Waveform en dos pasadas</b>: columnas (1 × Resolution) y dibujo; el cálculo de mín. / máx. se hace una vez por columna, no por píxel.</li><li><b>Scope quieto</b> con disparo en el cruce por cero (como un osciloscopio), reducido a puntos con min / max para no perder detalle.</li><li><b>Bands en dB con inclinación</b> (+3 dB / octava por defecto: la música cae hacia los agudos).</li><li><b>BPM, Dial y Bars del reloj común</b> (Sync Timeline / Manual / Free), como el resto de la librería.</li><li><b>Tile = vista previa</b> de los paneles activos: se ve el conjunto sin abrir cada salida.</li><li>Export desde un COMP <b>montado de cero</b> (build1 → 2 → 3) con los valores del autor copiados por nombre: las páginas salen con los parámetros en su orden.</li></ul></div></details>
+<details class="fold "><summary>Lo que falló y cómo se arregló</summary><div class="in md"><div class="table-wrap"><table><thead><tr><th>Síntoma</th><th>Causa</th><th>Solución</th></tr></thead><tbody><tr><td>Envolvente del Waveform con max &lt; min y nº de muestras raro</td><td>El <b>Envelope CHOP</b> con remuestreo no es un min / max por bloques</td><td>Script TOP con numpy (bloques exactos)</td></tr><tr><td>Trail del audio en bruto inviable para 30 s</td><td>30 s × 44,1 kHz = 1,3 M muestras por frame</td><td>Anillo de bloques (≤ 4096)</td></tr><tr><td>La salida del Script CHOP no se actualizaba, sin error</td><td><code>numChans</code> no se puede leer durante su cook (excepción silenciosa)</td><td>Estado propio; luego Script TOP</td></tr><tr><td>&quot;Cook dependency loop&quot; en <code>wave_data</code></td><td><code>store</code> en el <code>storage</code> del propio Script TOP durante su cook</td><td>Dict del módulo de callbacks por ruta</td></tr><tr><td>~1,1 ms de CPU por el Waveform</td><td>Script CHOP + CHOP to TOP + expresiones Python por frame en los uniforms</td><td>Script TOP directo a textura + la vista en un texel: 0,33 ms</td></tr><tr><td>Bands 0,49 ms</td><td>Bucle Python por banda</td><td><code>np.maximum.reduceat</code> sobre bordes contiguos y cacheados: 0,27 ms</td></tr><tr><td>Run Script de build1 avisaba de una excepción tras &quot;hecho&quot;</td><td>Destruir y recrear páginas rompía un instante las expresiones de los otros paneles</td><td>Crear o actualizar parámetros, sin destruir páginas</td></tr><tr><td>build1 en un COMP vacío: RecursionError</td><td>Una sustitución automática cambió <code>comp.appendCustomPage</code> por <code>page</code> dentro de <code>page()</code></td><td>Corregido; probar los builds también en un COMP vacío</td></tr><tr><td>&quot;Show Grid&quot; de BPM / Dial / Bars no aparecía</td><td><code>Bpmgrid</code> chocaba con la tupla de color <code>Bpmgrid</code> (r, g, b) y TD lo descartaba (#295)</td><td><code>…showgrid</code></td></tr><tr><td>&quot;Invalid Par object&quot; al quitar colores por panel</td><td>Destruir el primer par de una tupla se lleva la tupla entera</td><td>Destruirla una sola vez</td></tr><tr><td>Steps per Beat = 2 se comportaba como 1</td><td>En una expresión numérica, un <b>menú devuelve su índice</b></td><td><code>float(par.eval())</code></td></tr><tr><td><code>bpm_pos</code> cocinaba cada frame (0,29 ms)</td><td>Su texto por expresión dependía del reloj</td><td>Lo escribe un CHOP Execute al cambiar el beat</td></tr><tr><td>Posición 9888.3</td><td>El reloj común cuenta desde que se abrió TD</td><td>compás.beat dentro del ciclo de Bars</td></tr><tr><td>Waveform: columnas saturadas tapaban la onda</td><td>Toda la columna en Accent</td><td>Franja Accent arriba y abajo</td></tr></tbody></table></div></div></details>
+<details class="fold "><summary>Cuánto cuesta</summary><div class="in md"><p>Máquina del autor, música de los Samples de TD (44,1 kHz), mediana de 240 frames con el cook forzado:</p>
+<div class="table-wrap"><table><thead><tr><th>Panel</th><th>CPU</th><th>GPU</th></tr></thead><tbody><tr><td>Waveform 1280 × 320 (<code>wave_data</code> + <code>wave_cols</code> + <code>wave_glsl</code>)</td><td>0,33 + 0,08 + 0,07 ms</td><td>0,07 + 0,17 ms</td></tr><tr><td>Scope 1280 × 320</td><td>0,21 + 0,06 ms</td><td>0,16 ms</td></tr><tr><td>Bands 1280 × 320, FFT 4096</td><td>0,27 + 0,06 ms</td><td>0,10 ms</td></tr><tr><td>BPM 640 × 240</td><td>0,06 ms (+ los Text TOP solo al cambiar)</td><td>0,02 ms</td></tr><tr><td>Dial 480 × 480</td><td>0,05 ms</td><td>0,03 ms</td></tr><tr><td>Bars 1280 × 200</td><td>0,12 + 0,07 ms</td><td>0,02 ms</td></tr></tbody></table></div>
+<p>Un panel apagado: 0. El tile solo cocina si se ve el nodo.</p></div></details>
+</div>
+</div></section>
+<div class="pn"><a class="r-src" href="clipjumpGEN.html">← clipjumpGEN</a><a class="r-src" href="faceTrackGEN.html">faceTrackGEN →</a></div></div></div></div>
+<script type="application/json" id="mod-data">{"name":"scopeGEN","ver":"1.0.0","pages":[{"page":"Audio","pars":[{"n":"Audiochan","l":"Channel (empty = mix of all)","s":"Str","t":"Audiochan","d":""},{"n":"Audiogain","l":"Gain","s":"Float","t":"Audiogain","d":1.0,"r":[0.0,8.0]},{"n":"Freeze","l":"Freeze","s":"Toggle","t":"Freeze","d":false}]},{"page":"Waveform","pars":[{"n":"Waveon","l":"Enable (out1)","s":"Toggle","t":"Waveon","d":true},{"n":"Wavesize1","l":"Size","s":"Int","t":"Wavesize","d":500,"r":[16.0,3840.0]},{"n":"Wavesize2","l":"Size","s":"Int","t":"Wavesize","d":500,"r":[16.0,3840.0]},{"n":"Wavetitle","l":"Title","s":"Str","t":"Wavetitle","d":"WAVEFORM"},{"n":"Waveinfomode","l":"Header Right","s":"Menu","t":"Waveinfomode","d":"auto","m":["Auto (panel info)","Custom Text","Off"],"mn":["auto","custom","off"]},{"n":"Waveinfotext","l":"Header Right Text","s":"Str","t":"Waveinfotext","d":""},{"n":"Wavewinunit","l":"Window Unit","s":"Menu","t":"Wavewinunit","sec":1,"d":"seconds","m":["Seconds","Bars (tempo)"],"mn":["seconds","bars"]},{"n":"Wavewindow","l":"Window (s)","s":"Float","t":"Wavewindow","d":2.0,"r":[0.25,30.0]},{"n":"Wavebars","l":"Window (bars)","s":"Menu","t":"Wavebars","d":"4","m":["1","2","4","8","16"],"mn":["1","2","4","8","16"]},{"n":"Wavemode","l":"Mode","s":"Menu","t":"Wavemode","d":"scroll","m":["Scroll (newest at right)","Sweep (write head)"],"mn":["scroll","sweep"]},{"n":"Waveres","l":"Resolution (columns)","s":"Int","t":"Waveres","d":221,"r":[16.0,2048.0]},{"n":"Wavezoom","l":"Zoom","s":"Float","t":"Wavezoom","d":1.0,"r":[1.0,16.0]},{"n":"Wavecenter","l":"Zoom Center","s":"Float","t":"Wavecenter","d":0.501,"r":[0.0,1.0]},{"n":"Wavestyle","l":"Style","s":"Menu","t":"Wavestyle","sec":1,"d":"filled","m":["Filled","Outline","Bars"],"mn":["filled","outline","bars"]},{"n":"Waveshape","l":"Shape","s":"Menu","t":"Waveshape","d":"minmax","m":["Min / Max","Mirrored"],"mn":["minmax","mirror"]},{"n":"Waverms","l":"RMS Inside","s":"Toggle","t":"Waverms","d":false},{"n":"Wavegain","l":"Vertical Gain","s":"Float","t":"Wavegain","d":0.92,"r":[0.1,8.0]},{"n":"Wavebeats","l":"Beat Lines","s":"Toggle","t":"Wavebeats","d":true},{"n":"Wavehead","l":"Playhead","s":"Toggle","t":"Wavehead","d":true},{"n":"Waveclip","l":"Show Clipping (accent)","s":"Toggle","t":"Waveclip","d":true},{"n":"Wavebgr","l":"Background","s":"RGBA","t":"Wavebg","sec":1,"d":1.0,"r":[0.0,1.0]},{"n":"Wavebgg","l":"Background","s":"RGBA","t":"Wavebg","sec":1,"d":0.043,"r":[0.0,1.0]},{"n":"Wavebgb","l":"Background","s":"RGBA","t":"Wavebg","sec":1,"d":0.043,"r":[0.0,1.0]},{"n":"Wavebga","l":"Background","s":"RGBA","t":"Wavebg","sec":1,"d":1.0,"r":[0.0,1.0]},{"n":"Wavemotifr","l":"Motif","s":"RGBA","t":"Wavemotif","d":0.0,"r":[0.0,1.0]},{"n":"Wavemotifg","l":"Motif","s":"RGBA","t":"Wavemotif","d":0.7333,"r":[0.0,1.0]},{"n":"Wavemotifb","l":"Motif","s":"RGBA","t":"Wavemotif","d":1.0,"r":[0.0,1.0]},{"n":"Waveheadbgr","l":"Header Background","s":"RGBA","t":"Waveheadbg","d":0.0,"r":[0.0,1.0]},{"n":"Waveheadbgg","l":"Header Background","s":"RGBA","t":"Waveheadbg","d":0.7333,"r":[0.0,1.0]},{"n":"Waveheadbgb","l":"Header Background","s":"RGBA","t":"Waveheadbg","d":1.0,"r":[0.0,1.0]}]},{"page":"Scope","pars":[{"n":"Scopeon","l":"Enable (out2)","s":"Toggle","t":"Scopeon","d":true},{"n":"Scopesize1","l":"Size","s":"Int","t":"Scopesize","d":500,"r":[16.0,3840.0]},{"n":"Scopesize2","l":"Size","s":"Int","t":"Scopesize","d":500,"r":[16.0,3840.0]},{"n":"Scopetitle","l":"Title","s":"Str","t":"Scopetitle","d":"SCOPE"},{"n":"Scopeinfomode","l":"Header Right","s":"Menu","t":"Scopeinfomode","d":"auto","m":["Auto (panel info)","Custom Text","Off"],"mn":["auto","custom","off"]},{"n":"Scopeinfotext","l":"Header Right Text","s":"Str","t":"Scopeinfotext","d":""},{"n":"Scopewindow","l":"Window (ms)","s":"Float","t":"Scopewindow","sec":1,"d":20.0,"r":[2.0,200.0]},{"n":"Scopepoints","l":"Points (resolution)","s":"Int","t":"Scopepoints","d":473,"r":[16.0,2048.0]},{"n":"Scopetrigger","l":"Trigger","s":"Menu","t":"Scopetrigger","d":"free","m":["Free Running","Rising Zero Crossing (still wave)"],"mn":["free","rising"]},{"n":"Scopestyle","l":"Style","s":"Menu","t":"Scopestyle","d":"line","m":["Line","Dots","Filled (from center)"],"mn":["line","dots","filled"]},{"n":"Scopegain","l":"Vertical Gain","s":"Float","t":"Scopegain","d":2.57,"r":[0.1,16.0]},{"n":"Scopebgr","l":"Background","s":"RGBA","t":"Scopebg","sec":1,"d":0.9137,"r":[0.0,1.0]},{"n":"Scopebgg","l":"Background","s":"RGBA","t":"Scopebg","sec":1,"d":1.0,"r":[0.0,1.0]},{"n":"Scopebgb","l":"Background","s":"RGBA","t":"Scopebg","sec":1,"d":0.0,"r":[0.0,1.0]},{"n":"Scopebga","l":"Background","s":"RGBA","t":"Scopebg","sec":1,"d":1.0,"r":[0.0,1.0]},{"n":"Scopemotifr","l":"Motif","s":"RGBA","t":"Scopemotif","d":0.0,"r":[0.0,1.0]},{"n":"Scopemotifg","l":"Motif","s":"RGBA","t":"Scopemotif","d":0.1843,"r":[0.0,1.0]},{"n":"Scopemotifb","l":"Motif","s":"RGBA","t":"Scopemotif","d":1.0,"r":[0.0,1.0]},{"n":"Scopeheadbgr","l":"Header Background","s":"RGBA","t":"Scopeheadbg","d":0.0,"r":[0.0,1.0]},{"n":"Scopeheadbgg","l":"Header Background","s":"RGBA","t":"Scopeheadbg","d":0.1843,"r":[0.0,1.0]},{"n":"Scopeheadbgb","l":"Header Background","s":"RGBA","t":"Scopeheadbg","d":1.0,"r":[0.0,1.0]}]},{"page":"Bands","pars":[{"n":"Bandson","l":"Enable (out3)","s":"Toggle","t":"Bandson","d":true},{"n":"Bandssize1","l":"Size","s":"Int","t":"Bandssize","d":500,"r":[16.0,3840.0]},{"n":"Bandssize2","l":"Size","s":"Int","t":"Bandssize","d":500,"r":[16.0,3840.0]},{"n":"Bandstitle","l":"Title","s":"Str","t":"Bandstitle","d":"BANDS"},{"n":"Bandsinfomode","l":"Header Right","s":"Menu","t":"Bandsinfomode","d":"auto","m":["Auto (panel info)","Custom Text","Off"],"mn":["auto","custom","off"]},{"n":"Bandsinfotext","l":"Header Right Text","s":"Str","t":"Bandsinfotext","d":""},{"n":"Bandscount","l":"Bands","s":"Int","t":"Bandscount","sec":1,"d":23,"r":[4.0,128.0]},{"n":"Bandsscale","l":"Frequency Scale","s":"Menu","t":"Bandsscale","d":"log","m":["Log (octaves)","Linear"],"mn":["log","linear"]},{"n":"Bandsfmin","l":"Min Frequency (Hz)","s":"Float","t":"Bandsfmin","d":102.0,"r":[10.0,2000.0]},{"n":"Bandsfmax","l":"Max Frequency (Hz)","s":"Float","t":"Bandsfmax","d":16000.0,"r":[500.0,22000.0]},{"n":"Bandsdbmin","l":"Floor (dB)","s":"Float","t":"Bandsdbmin","d":-68.7,"r":[-120.0,-12.0]},{"n":"Bandstilt","l":"Tilt (dB / octave)","s":"Float","t":"Bandstilt","d":3.0,"r":[-6.0,9.0]},{"n":"Bandsfft","l":"FFT Size","s":"Menu","t":"Bandsfft","d":"1024","m":["1024","2048","4096","8192"],"mn":["1024","2048","4096","8192"]},{"n":"Bandsrise","l":"Rise (s)","s":"Float","t":"Bandsrise","sec":1,"d":0.01,"r":[0.0,1.0]},{"n":"Bandsfall","l":"Fall (s)","s":"Float","t":"Bandsfall","d":0.05,"r":[0.0,3.0]},{"n":"Bandspeak","l":"Peak Hold","s":"Toggle","t":"Bandspeak","d":false},{"n":"Bandspeakhold","l":"Peak Hold Time (s)","s":"Float","t":"Bandspeakhold","d":0.6,"r":[0.0,5.0]},{"n":"Bandspeakfall","l":"Peak Fall (full scale / s)","s":"Float","t":"Bandspeakfall","d":0.8,"r":[0.05,10.0]},{"n":"Bandsstyle","l":"Style","s":"Menu","t":"Bandsstyle","sec":1,"d":"bars","m":["Bars","Segments (LED)","Line"],"mn":["bars","segments","line"]},{"n":"Bandssegs","l":"Segments","s":"Int","t":"Bandssegs","d":16,"r":[2.0,64.0]},{"n":"Bandsgap","l":"Gap","s":"Float","t":"Bandsgap","d":0.413,"r":[0.0,0.9]},{"n":"Bandsbgr","l":"Background","s":"RGBA","t":"Bandsbg","sec":1,"d":0.0,"r":[0.0,1.0]},{"n":"Bandsbgg","l":"Background","s":"RGBA","t":"Bandsbg","sec":1,"d":0.1843,"r":[0.0,1.0]},{"n":"Bandsbgb","l":"Background","s":"RGBA","t":"Bandsbg","sec":1,"d":1.0,"r":[0.0,1.0]},{"n":"Bandsbga","l":"Background","s":"RGBA","t":"Bandsbg","sec":1,"d":1.0,"r":[0.0,1.0]},{"n":"Bandsmotifr","l":"Motif","s":"RGBA","t":"Bandsmotif","d":0.9529,"r":[0.0,1.0]},{"n":"Bandsmotifg","l":"Motif","s":"RGBA","t":"Bandsmotif","d":0.498,"r":[0.0,1.0]},{"n":"Bandsmotifb","l":"Motif","s":"RGBA","t":"Bandsmotif","d":1.0,"r":[0.0,1.0]},{"n":"Bandsheadbgr","l":"Header Background","s":"RGBA","t":"Bandsheadbg","d":0.9529,"r":[0.0,1.0]},{"n":"Bandsheadbgg","l":"Header Background","s":"RGBA","t":"Bandsheadbg","d":0.498,"r":[0.0,1.0]},{"n":"Bandsheadbgb","l":"Header Background","s":"RGBA","t":"Bandsheadbg","d":1.0,"r":[0.0,1.0]}]},{"page":"BPM","pars":[{"n":"Bpmon","l":"Enable (out4)","s":"Toggle","t":"Bpmon","d":true},{"n":"Bpmsize1","l":"Size","s":"Int","t":"Bpmsize","d":500,"r":[16.0,3840.0]},{"n":"Bpmsize2","l":"Size","s":"Int","t":"Bpmsize","d":500,"r":[16.0,3840.0]},{"n":"Bpmtitle","l":"Title","s":"Str","t":"Bpmtitle","d":"TEMPO"},{"n":"Bpminfomode","l":"Header Right","s":"Menu","t":"Bpminfomode","d":"auto","m":["Auto (panel info)","Custom Text","Off"],"mn":["auto","custom","off"]},{"n":"Bpminfotext","l":"Header Right Text","s":"Str","t":"Bpminfotext","d":""},{"n":"Bpmshowgrid","l":"Show Grid","s":"Toggle","t":"Bpmshowgrid","d":false},{"n":"Bpmdecimals","l":"Decimals","s":"Int","t":"Bpmdecimals","sec":1,"d":0,"r":[0.0,2.0]},{"n":"Bpmfontsize","l":"Number Size (px)","s":"Float","t":"Bpmfontsize","d":238.0,"r":[8.0,600.0]},{"n":"Bpmalign","l":"Align","s":"Menu","t":"Bpmalign","d":"center","m":["Left","Center","Right"],"mn":["left","center","right"]},{"n":"Bpmposon","l":"Position (bar.beat)","s":"Toggle","t":"Bpmposon","d":true},{"n":"Bpmpossize","l":"Position Size (px)","s":"Float","t":"Bpmpossize","d":29.0,"r":[6.0,200.0]},{"n":"Bpmled","l":"Beat LED","s":"Toggle","t":"Bpmled","d":true},{"n":"Bpmbgr","l":"Background","s":"RGBA","t":"Bpmbg","sec":1,"d":1.0,"r":[0.0,1.0]},{"n":"Bpmbgg","l":"Background","s":"RGBA","t":"Bpmbg","sec":1,"d":0.5451,"r":[0.0,1.0]},{"n":"Bpmbgb","l":"Background","s":"RGBA","t":"Bpmbg","sec":1,"d":0.0,"r":[0.0,1.0]},{"n":"Bpmbga","l":"Background","s":"RGBA","t":"Bpmbg","sec":1,"d":1.0,"r":[0.0,1.0]},{"n":"Bpmmotifr","l":"Motif","s":"RGBA","t":"Bpmmotif","d":0.1784,"r":[0.0,1.0]},{"n":"Bpmmotifg","l":"Motif","s":"RGBA","t":"Bpmmotif","d":0.0,"r":[0.0,1.0]},{"n":"Bpmmotifb","l":"Motif","s":"RGBA","t":"Bpmmotif","d":0.5,"r":[0.0,1.0]},{"n":"Bpmheadbgr","l":"Header Background","s":"RGBA","t":"Bpmheadbg","d":0.3569,"r":[0.0,1.0]},{"n":"Bpmheadbgg","l":"Header Background","s":"RGBA","t":"Bpmheadbg","d":0.0,"r":[0.0,1.0]},{"n":"Bpmheadbgb","l":"Header Background","s":"RGBA","t":"Bpmheadbg","d":1.0,"r":[0.0,1.0]}]},{"page":"Dial","pars":[{"n":"Dialon","l":"Enable (out5)","s":"Toggle","t":"Dialon","d":true},{"n":"Dialsize1","l":"Size","s":"Int","t":"Dialsize","d":500,"r":[16.0,3840.0]},{"n":"Dialsize2","l":"Size","s":"Int","t":"Dialsize","d":500,"r":[16.0,3840.0]},{"n":"Dialtitle","l":"Title","s":"Str","t":"Dialtitle","d":"BEAT"},{"n":"Dialinfomode","l":"Header Right","s":"Menu","t":"Dialinfomode","d":"auto","m":["Auto (panel info)","Custom Text","Off"],"mn":["auto","custom","off"]},{"n":"Dialinfotext","l":"Header Right Text","s":"Str","t":"Dialinfotext","d":""},{"n":"Dialshowgrid","l":"Show Grid","s":"Toggle","t":"Dialshowgrid","d":false},{"n":"Dialturn","l":"One Turn per","s":"Menu","t":"Dialturn","sec":1,"d":"beat","m":["Beat","Bar"],"mn":["beat","bar"]},{"n":"Dialticks","l":"Ticks","s":"Toggle","t":"Dialticks","d":true},{"n":"Dialtrail","l":"Trail (fraction of a turn)","s":"Float","t":"Dialtrail","d":1.0,"r":[0.0,1.0]},{"n":"Dialflash","l":"Beat Flash","s":"Float","t":"Dialflash","d":0.702,"r":[0.0,1.0]},{"n":"Dialbgr","l":"Background","s":"RGBA","t":"Dialbg","sec":1,"d":0.6824,"r":[0.0,1.0]},{"n":"Dialbgg","l":"Background","s":"RGBA","t":"Dialbg","sec":1,"d":1.0,"r":[0.0,1.0]},{"n":"Dialbgb","l":"Background","s":"RGBA","t":"Dialbg","sec":1,"d":0.498,"r":[0.0,1.0]},{"n":"Dialbga","l":"Background","s":"RGBA","t":"Dialbg","sec":1,"d":1.0,"r":[0.0,1.0]},{"n":"Dialmotifr","l":"Motif","s":"RGBA","t":"Dialmotif","d":0.3569,"r":[0.0,1.0]},{"n":"Dialmotifg","l":"Motif","s":"RGBA","t":"Dialmotif","d":0.0,"r":[0.0,1.0]},{"n":"Dialmotifb","l":"Motif","s":"RGBA","t":"Dialmotif","d":1.0,"r":[0.0,1.0]},{"n":"Dialheadbgr","l":"Header Background","s":"RGBA","t":"Dialheadbg","d":0.3569,"r":[0.0,1.0]},{"n":"Dialheadbgg","l":"Header Background","s":"RGBA","t":"Dialheadbg","d":0.0,"r":[0.0,1.0]},{"n":"Dialheadbgb","l":"Header Background","s":"RGBA","t":"Dialheadbg","d":1.0,"r":[0.0,1.0]}]},{"page":"Bars","pars":[{"n":"Barson","l":"Enable (out6)","s":"Toggle","t":"Barson","d":true},{"n":"Barssize1","l":"Size","s":"Int","t":"Barssize","d":500,"r":[16.0,3840.0]},{"n":"Barssize2","l":"Size","s":"Int","t":"Barssize","d":500,"r":[16.0,3840.0]},{"n":"Barstitle","l":"Title","s":"Str","t":"Barstitle","d":"BARS"},{"n":"Barsinfomode","l":"Header Right","s":"Menu","t":"Barsinfomode","d":"auto","m":["Auto (panel info)","Custom Text","Off"],"mn":["auto","custom","off"]},{"n":"Barsinfotext","l":"Header Right Text","s":"Str","t":"Barsinfotext","d":""},{"n":"Barsshowgrid","l":"Show Grid","s":"Toggle","t":"Barsshowgrid","d":false},{"n":"Barscount","l":"Bars","s":"Int","t":"Barscount","sec":1,"d":1,"r":[1.0,16.0]},{"n":"Barssub","l":"Steps per Beat","s":"Menu","t":"Barssub","d":"2","m":["1 (beats)","2 (8ths)","4 (16ths)"],"mn":["1","2","4"]},{"n":"Barslayout","l":"Layout","s":"Menu","t":"Barslayout","d":"row","m":["Row","Grid (one row per bar)"],"mn":["row","grid"]},{"n":"Barsgap","l":"Gap","s":"Float","t":"Barsgap","d":0.281,"r":[0.0,0.8]},{"n":"Barshits","l":"Mark Audio Hits","s":"Toggle","t":"Barshits","d":false},{"n":"Barshitlevel","l":"Hit Level (peak)","s":"Float","t":"Barshitlevel","d":0.5,"r":[0.01,1.0]},{"n":"Barsbgr","l":"Background","s":"RGBA","t":"Barsbg","sec":1,"d":1.0,"r":[0.0,1.0]},{"n":"Barsbgg","l":"Background","s":"RGBA","t":"Barsbg","sec":1,"d":0.0,"r":[0.0,1.0]},{"n":"Barsbgb","l":"Background","s":"RGBA","t":"Barsbg","sec":1,"d":0.0,"r":[0.0,1.0]},{"n":"Barsbga","l":"Background","s":"RGBA","t":"Barsbg","sec":1,"d":1.0,"r":[0.0,1.0]},{"n":"Barsmotifr","l":"Motif","s":"RGBA","t":"Barsmotif","d":1.0,"r":[0.0,1.0]},{"n":"Barsmotifg","l":"Motif","s":"RGBA","t":"Barsmotif","d":0.5451,"r":[0.0,1.0]},{"n":"Barsmotifb","l":"Motif","s":"RGBA","t":"Barsmotif","d":0.0,"r":[0.0,1.0]},{"n":"Barsheadbgr","l":"Header Background","s":"RGBA","t":"Barsheadbg","d":1.0,"r":[0.0,1.0]},{"n":"Barsheadbgg","l":"Header Background","s":"RGBA","t":"Barsheadbg","d":0.5451,"r":[0.0,1.0]},{"n":"Barsheadbgb","l":"Header Background","s":"RGBA","t":"Barsheadbg","d":0.0,"r":[0.0,1.0]}]},{"page":"Colors","pars":[{"n":"Colormode","l":"Colors","s":"Menu","t":"Colormode","d":"panel","m":["All Panels the Same","Per Panel (Background, Motif, Header Bg)"],"mn":["all","panel"]},{"n":"Bgcolorr","l":"Background","s":"RGBA","t":"Bgcolor","sec":1,"d":1.0,"r":[0.0,1.0]},{"n":"Bgcolorg","l":"Background","s":"RGBA","t":"Bgcolor","sec":1,"d":0.0,"r":[0.0,1.0]},{"n":"Bgcolorb","l":"Background","s":"RGBA","t":"Bgcolor","sec":1,"d":0.0,"r":[0.0,1.0]},{"n":"Bgcolora","l":"Background","s":"RGBA","t":"Bgcolor","sec":1,"d":1.0,"r":[0.0,1.0]},{"n":"Motifcolorr","l":"Motif","s":"RGBA","t":"Motifcolor","d":1.0,"r":[0.0,1.0]},{"n":"Motifcolorg","l":"Motif","s":"RGBA","t":"Motifcolor","d":1.0,"r":[0.0,1.0]},{"n":"Motifcolorb","l":"Motif","s":"RGBA","t":"Motifcolor","d":1.0,"r":[0.0,1.0]},{"n":"Accentcolorr","l":"Accent","s":"RGBA","t":"Accentcolor","d":1.0,"r":[0.0,1.0]},{"n":"Accentcolorg","l":"Accent","s":"RGBA","t":"Accentcolor","d":1.0,"r":[0.0,1.0]},{"n":"Accentcolorb","l":"Accent","s":"RGBA","t":"Accentcolor","d":1.0,"r":[0.0,1.0]},{"n":"Dimcolorr","l":"Dim","s":"RGBA","t":"Dimcolor","d":1.0,"r":[0.0,1.0]},{"n":"Dimcolorg","l":"Dim","s":"RGBA","t":"Dimcolor","d":1.0,"r":[0.0,1.0]},{"n":"Dimcolorb","l":"Dim","s":"RGBA","t":"Dimcolor","d":1.0,"r":[0.0,1.0]},{"n":"Headbgcolorr","l":"Header Background","s":"RGBA","t":"Headbgcolor","d":1.0,"r":[0.0,1.0]},{"n":"Headbgcolorg","l":"Header Background","s":"RGBA","t":"Headbgcolor","d":1.0,"r":[0.0,1.0]},{"n":"Headbgcolorb","l":"Header Background","s":"RGBA","t":"Headbgcolor","d":1.0,"r":[0.0,1.0]},{"n":"Headtextcolorr","l":"Header Text","s":"RGBA","t":"Headtextcolor","d":1.0,"r":[0.0,1.0]},{"n":"Headtextcolorg","l":"Header Text","s":"RGBA","t":"Headtextcolor","d":1.0,"r":[0.0,1.0]},{"n":"Headtextcolorb","l":"Header Text","s":"RGBA","t":"Headtextcolor","d":1.0,"r":[0.0,1.0]},{"n":"Framecolorr","l":"Frame","s":"RGBA","t":"Framecolor","d":1.0,"r":[0.0,1.0]},{"n":"Framecolorg","l":"Frame","s":"RGBA","t":"Framecolor","d":1.0,"r":[0.0,1.0]},{"n":"Framecolorb","l":"Frame","s":"RGBA","t":"Framecolor","d":1.0,"r":[0.0,1.0]},{"n":"Gridcolorr","l":"Grid","s":"RGBA","t":"Gridcolor","d":1.0,"r":[0.0,1.0]},{"n":"Gridcolorg","l":"Grid","s":"RGBA","t":"Gridcolor","d":1.0,"r":[0.0,1.0]},{"n":"Gridcolorb","l":"Grid","s":"RGBA","t":"Gridcolor","d":1.0,"r":[0.0,1.0]}]},{"page":"Style","pars":[{"n":"Sizemode","l":"Panel Size","s":"Menu","t":"Sizemode","d":"all","m":["Per Panel (on each panel page)","Same for All Panels"],"mn":["panel","all"]},{"n":"Allsize1","l":"Size (All Panels)","s":"Int","t":"Allsize","d":800,"r":[16.0,3840.0]},{"n":"Allsize2","l":"Size (All Panels)","s":"Int","t":"Allsize","d":320,"r":[16.0,3840.0]},{"n":"Frameon","l":"Frame","s":"Toggle","t":"Frameon","sec":1,"d":true},{"n":"Framewidth","l":"Frame Width (px)","s":"Float","t":"Framewidth","d":3.79,"r":[0.0,16.0]},{"n":"Framepad","l":"Inner Padding (px)","s":"Float","t":"Framepad","d":10.8,"r":[0.0,64.0]},{"n":"Headeron","l":"Header","s":"Toggle","t":"Headeron","sec":1,"d":true},{"n":"Headerh","l":"Header Height (px)","s":"Float","t":"Headerh","d":38.0,"r":[8.0,120.0]},{"n":"Headerfont","l":"Header Font","s":"StrMenu","t":"Headerfont","d":"OT Bulb Monoline 700"},{"n":"Headerfontfile","l":"Header Font File (overrides)","s":"File","t":"Headerfontfile","d":""},{"n":"Headersize","l":"Header Font Size (px)","s":"Float","t":"Headersize","d":25.4,"r":[6.0,96.0]},{"n":"Headerbold","l":"Header Bold","s":"Toggle","t":"Headerbold","d":false},{"n":"Headertracking","l":"Header Tracking","s":"Float","t":"Headertracking","d":1.9,"r":[-5.0,20.0]},{"n":"Headerpad","l":"Header Text Padding (px)","s":"Float","t":"Headerpad","d":7.7,"r":[0.0,64.0]},{"n":"Headerline","l":"Header Separator (px)","s":"Float","t":"Headerline","d":0.0,"r":[0.0,8.0]},{"n":"Gridstyle","l":"Grid","s":"Menu","t":"Gridstyle","sec":1,"d":"dots","m":["Off","Lines","Dots"],"mn":["off","lines","dots"]},{"n":"Gridx","l":"Grid Divisions X","s":"Int","t":"Gridx","d":16,"r":[1.0,64.0]},{"n":"Gridy","l":"Grid Divisions Y","s":"Int","t":"Gridy","d":4,"r":[1.0,32.0]},{"n":"Gridwidth","l":"Grid Line Width (px)","s":"Float","t":"Gridwidth","d":1.66,"r":[0.5,8.0]},{"n":"Gridalpha","l":"Grid Opacity","s":"Float","t":"Gridalpha","d":1.0,"r":[0.0,1.0]},{"n":"Linewidth","l":"Line Width (px)","s":"Float","t":"Linewidth","sec":1,"d":7.1,"r":[0.5,16.0]},{"n":"Fillopacity","l":"Fill Opacity","s":"Float","t":"Fillopacity","d":0.0,"r":[0.0,1.0]},{"n":"Typefont","l":"Big Type Font","s":"StrMenu","t":"Typefont","sec":1,"d":"OT Bulb Monoline 700"},{"n":"Typefontfile","l":"Big Type Font File (overrides)","s":"File","t":"Typefontfile","d":""},{"n":"Typebold","l":"Big Type Bold","s":"Toggle","t":"Typebold","d":false}]},{"page":"Tempo","pars":[{"n":"Sync","l":"Tempo Sync","s":"Menu","t":"Sync","d":"timeline","m":["Timeline Tempo","Manual BPM","Free (1 beat = 1 s)"],"mn":["timeline","manual","free"]},{"n":"Bpm","l":"Manual BPM","s":"Float","t":"Bpm","d":120.0,"r":[40.0,200.0]},{"n":"Beatsperbar","l":"Beats per Bar","s":"Int","t":"Beatsperbar","d":4,"r":[1.0,16.0]}]},{"page":"About","pars":[{"n":"Version","l":"Version","s":"Str","t":"Version","ro":1,"d":"1.0.0"},{"n":"Module","l":"Module","s":"Str","t":"Module","ro":1,"d":"scopeGEN · Módulo 38 · GEN"},{"n":"Docs","l":"Docs","s":"Str","t":"Docs","ro":1,"d":"docs/modulos/scopeGEN_documentacion.md"},{"n":"Author","l":"Author","s":"Str","t":"Author","ro":1,"sec":1,"d":"l1vmet3s.av"},{"n":"License","l":"License","s":"Str","t":"License","ro":1,"d":"CC BY 4.0 · Creative Commons Attribution 4.0 International"},{"n":"Attribution","l":"Attribution","s":"Str","t":"Attribution","ro":1,"d":"scopeGEN 1.0.0 by l1vmet3s.av, CC BY 4.0"},{"n":"Licenseurl","l":"License URL","s":"Str","t":"Licenseurl","ro":1,"d":"https://creativecommons.org/licenses/by/4.0/"}]}],"net":[{"n":"in1","ty":"inCHOP","f":"CHOP","x":0,"y":0,"w":130,"h":90,"e":[["autoexportroot","parent()"]]},{"n":"out1","ty":"outTOP","f":"TOP","x":2275,"y":0,"w":130,"h":90,"i":["wave_sw"]},{"n":"out2","ty":"outTOP","f":"TOP","x":2100,"y":-700,"w":130,"h":90,"i":["scope_sw"]},{"n":"out3","ty":"outTOP","f":"TOP","x":2100,"y":-1200,"w":130,"h":90,"i":["bands_sw"]},{"n":"out4","ty":"outTOP","f":"TOP","x":2100,"y":-1700,"w":130,"h":90,"i":["bpm_sw"]},{"n":"out5","ty":"outTOP","f":"TOP","x":2100,"y":-2200,"w":130,"h":90,"i":["dial_sw"]},{"n":"out6","ty":"outTOP","f":"TOP","x":2100,"y":-2700,"w":130,"h":90,"i":["bars_sw"]},{"n":"util","ty":"textDAT","f":"DAT","x":0,"y":600,"w":130,"h":90},{"n":"blank","ty":"constantTOP","f":"TOP","x":1925,"y":-300,"w":130,"h":90},{"n":"bpm_sw","ty":"switchTOP","f":"TOP","x":1925,"y":-1700,"w":130,"h":90,"i":["blank","bpm_glsl"],"e":[["index","1 if parent().par.Bpmon else 0"]]},{"n":"aud_sel","ty":"selectCHOP","f":"CHOP","x":350,"y":0,"w":130,"h":90,"i":["aud_src"],"e":[["channames","parent().par.Audiochan.eval().strip() or '*'"],["autoexportroot","parent()"]]},{"n":"aud_src","ty":"switchCHOP","f":"CHOP","x":175,"y":0,"w":130,"h":90,"i":["silence","in1"],"e":[["index","1 if op('in1').numChans else 0"],["autoexportroot","parent()"]]},{"n":"bars_sw","ty":"switchTOP","f":"TOP","x":1925,"y":-2700,"w":130,"h":90,"i":["blank","bars_glsl"],"e":[["index","1 if parent().par.Barson else 0"]]},{"n":"bpm_num","ty":"textTOP","f":"TOP","x":1400,"y":-1700,"w":130,"h":90,"e":[["text","op('util').module.bpm_text(parent())"],["font","parent().par.Typefont"],["fontfile","parent().par.Typefontfile"],["bold","parent().par.Typebold"],["fontsizex","parent().par.Bpmfontsize"],["positiony","parent().par.Bpmpossize * 0.6 if parent().par.Bpmposon else 0"],["alignx","parent().par.Bpmalign.eval()"],["resolutionw","op('util').module.content_res(parent(), 'bpm')[0]"],["resolutionh","op('util').module.content_res(parent(), 'bpm')[1]"]]},{"n":"bpm_pos","ty":"textTOP","f":"TOP","x":1400,"y":-1850,"w":130,"h":90,"e":[["font","parent().par.Typefont"],["fontfile","parent().par.Typefontfile"],["bold","parent().par.Typebold"],["fontsizex","parent().par.Bpmpossize"],["alignx","parent().par.Bpmalign.eval()"],["resolutionw","op('util').module.content_res(parent(), 'bpm')[0]"],["resolutionh","op('util').module.content_res(parent(), 'bpm')[1]"]]},{"n":"dial_sw","ty":"switchTOP","f":"TOP","x":1925,"y":-2200,"w":130,"h":90,"i":["blank","dial_glsl"],"e":[["index","1 if parent().par.Dialon else 0"]]},{"n":"silence","ty":"constantCHOP","f":"CHOP","x":0,"y":-120,"w":130,"h":90,"e":[["rate","me.time.rate"],["autoexportroot","parent()"]]},{"n":"wave_sw","ty":"switchTOP","f":"TOP","x":2100,"y":0,"w":130,"h":90,"i":["blank","wave_glsl"],"e":[["index","1 if parent().par.Waveon else 0"]]},{"n":"aud_gain","ty":"mathCHOP","f":"CHOP","x":700,"y":0,"w":130,"h":90,"i":["aud_mono"],"e":[["gain","parent().par.Audiogain"],["autoexportroot","parent()"]]},{"n":"aud_mono","ty":"mathCHOP","f":"CHOP","x":525,"y":0,"w":130,"h":90,"i":["aud_sel"],"e":[["autoexportroot","parent()"]]},{"n":"bands_sw","ty":"switchTOP","f":"TOP","x":1925,"y":-1200,"w":130,"h":90,"i":["blank","bands_glsl"],"e":[["index","1 if parent().par.Bandson else 0"]]},{"n":"beat_lib","ty":"constantCHOP","f":"CHOP","x":175,"y":520,"w":130,"h":90,"e":[["const0value","op('libclock').module.held(parent(), op('beat_rate')[0].eval() > 0)"],["rate","me.time.rate"],["autoexportroot","parent()"]]},{"n":"beat_src","ty":"switchCHOP","f":"CHOP","x":350,"y":400,"w":130,"h":90,"i":["beat_speed","beat_lib"],"e":[["index","1 if parent().par.Sync.eval() == 'timeline' else 0"],["autoexportroot","parent()"]]},{"n":"bpm_glsl","ty":"glslmultiTOP","f":"TOP","x":1750,"y":-1700,"w":130,"h":90,"i":["bpm_num","style_tex","bpm_title","bpm_info","bpm_pos"],"e":[["vec0valuex","float(parent().par.Bpmled)"],["vec0valuey","float(parent().par.Bpmposon)"],["vec0valuez","parent().par.Beatsperbar"],["vec0valuew","float(parent().par.Bpmshowgrid)"],["resolutionw","op('util').module.size(parent(), 'bpm')[0]"],["resolutionh","op('util').module.size(parent(), 'bpm')[1]"]],"rf":["bpm_glsl_shader","null_beats"]},{"n":"bpm_info","ty":"textTOP","f":"TOP","x":1575,"y":-2000,"w":130,"h":90,"e":[["text","op('util').module.info(parent(), 'bpm')"],["font","parent().par.Headerfont"],["fontfile","parent().par.Headerfontfile"],["bold","parent().par.Headerbold"],["fontsizex","parent().par.Headersize"],["trackingx","parent().par.Headertracking"],["positionx","-parent().par.Headerpad"],["resolutionw","op('util').module.head_res(parent(), 'bpm')[0]"],["resolutionh","op('util').module.head_res(parent(), 'bpm')[1]"]]},{"n":"libclock","ty":"textDAT","f":"DAT","x":700,"y":520,"w":130,"h":90},{"n":"null_aud","ty":"nullCHOP","f":"CHOP","x":875,"y":0,"w":130,"h":90,"i":["aud_gain"],"e":[["autoexportroot","parent()"]]},{"n":"null_sec","ty":"nullCHOP","f":"CHOP","x":350,"y":250,"w":130,"h":90,"i":["sec_speed"],"e":[["autoexportroot","parent()"]]},{"n":"pos_exec","ty":"chopexecuteDAT","f":"DAT","x":1225,"y":-2000,"w":130,"h":90,"e":[["fromop","parent()"]],"rf":["null_beat_count"]},{"n":"scope_sw","ty":"switchTOP","f":"TOP","x":1925,"y":-700,"w":130,"h":90,"i":["blank","scope_glsl"],"e":[["index","1 if parent().par.Scopeon else 0"]]},{"n":"sec_rate","ty":"constantCHOP","f":"CHOP","x":0,"y":250,"w":130,"h":90,"e":[["rate","me.time.rate"],["autoexportroot","parent()"]]},{"n":"bars_data","ty":"scriptTOP","f":"TOP","x":1400,"y":-2700,"w":130,"h":90,"rf":["bars_data_callbacks"]},{"n":"bars_glsl","ty":"glslmultiTOP","f":"TOP","x":1750,"y":-2700,"w":130,"h":90,"i":["bars_data","style_tex","bars_title","bars_info"],"e":[["vec0valuex","parent().par.Barscount"],["vec0valuey","parent().par.Beatsperbar"],["vec0valuez","float(parent().par.Barssub.eval())"],["vec0valuew","float(parent().par.Barslayout.eval() == 'grid')"],["resolutionw","op('util').module.size(parent(), 'bars')[0]"],["resolutionh","op('util').module.size(parent(), 'bars')[1]"],["vec1valuex","parent().par.Barsgap"],["vec1valuey","float(parent().par.Barshits)"],["vec1valuez","float(parent().par.Barsshowgrid)"],["vec1valuew","0"]],"rf":["bars_glsl_shader","null_beats"]},{"n":"bars_info","ty":"textTOP","f":"TOP","x":1575,"y":-3000,"w":130,"h":90,"e":[["text","op('util').module.info(parent(), 'bars')"],["font","parent().par.Headerfont"],["fontfile","parent().par.Headerfontfile"],["bold","parent().par.Headerbold"],["fontsizex","parent().par.Headersize"],["trackingx","parent().par.Headertracking"],["positionx","-parent().par.Headerpad"],["resolutionw","op('util').module.head_res(parent(), 'bars')[0]"],["resolutionh","op('util').module.head_res(parent(), 'bars')[1]"]]},{"n":"beat_rate","ty":"constantCHOP","f":"CHOP","x":0,"y":400,"w":130,"h":90,"e":[["const0value","op('util').module.rate(parent())"],["rate","me.time.rate"],["autoexportroot","parent()"]]},{"n":"bpm_title","ty":"textTOP","f":"TOP","x":1575,"y":-1850,"w":130,"h":90,"e":[["text","parent().par.Bpmtitle"],["font","parent().par.Headerfont"],["fontfile","parent().par.Headerfontfile"],["bold","parent().par.Headerbold"],["fontsizex","parent().par.Headersize"],["trackingx","parent().par.Headertracking"],["positionx","parent().par.Headerpad"],["resolutionw","op('util').module.head_res(parent(), 'bpm')[0]"],["resolutionh","op('util').module.head_res(parent(), 'bpm')[1]"]]},{"n":"dial_glsl","ty":"glslmultiTOP","f":"TOP","x":1750,"y":-2200,"w":130,"h":90,"i":["blank","style_tex","dial_title","dial_info"],"e":[["vec0valuex","1 if parent().par.Dialturn.eval() == 'beat' else parent().par.Beatsperbar"],["vec0valuey","float(parent().par.Dialticks)"],["vec0valuez","parent().par.Dialtrail"],["vec0valuew","parent().par.Dialflash"],["resolutionw","op('util').module.size(parent(), 'dial')[0]"],["resolutionh","op('util').module.size(parent(), 'dial')[1]"],["vec1valuex","float(parent().par.Dialshowgrid)"],["vec1valuey","parent().par.Beatsperbar"],["vec1valuez","0"],["vec1valuew","0"]],"rf":["dial_glsl_shader","null_beats"]},{"n":"dial_info","ty":"textTOP","f":"TOP","x":1575,"y":-2500,"w":130,"h":90,"e":[["text","op('util').module.info(parent(), 'dial')"],["font","parent().par.Headerfont"],["fontfile","parent().par.Headerfontfile"],["bold","parent().par.Headerbold"],["fontsizex","parent().par.Headersize"],["trackingx","parent().par.Headertracking"],["positionx","-parent().par.Headerpad"],["resolutionw","op('util').module.head_res(parent(), 'dial')[0]"],["resolutionh","op('util').module.head_res(parent(), 'dial')[1]"]]},{"n":"null_tile","ty":"nullTOP","f":"TOP","x":2975,"y":-1200,"w":130,"h":90,"i":["tile_glsl"]},{"n":"sec_speed","ty":"speedCHOP","f":"CHOP","x":175,"y":250,"w":130,"h":90,"i":["sec_rate"],"e":[["autoexportroot","parent()"]]},{"n":"style_tex","ty":"choptoTOP","f":"TOP","x":350,"y":-350,"w":130,"h":90,"rf":["style_chop"]},{"n":"tile_glsl","ty":"glslmultiTOP","f":"TOP","x":2800,"y":-1200,"w":130,"h":90,"i":["wave_sw","scope_sw","bands_sw","bpm_sw","dial_sw","bars_sw"],"e":[["vec0valuex","float(parent().par.Waveon)"],["vec0valuey","float(parent().par.Scopeon)"],["vec0valuez","float(parent().par.Bandson)"],["vec0valuew","float(parent().par.Bpmon)"],["vec1valuex","float(parent().par.Dialon)"],["vec1valuey","float(parent().par.Barson)"]],"rf":["tile_glsl_shader"]},{"n":"wave_cols","ty":"glslTOP","f":"TOP","x":1750,"y":0,"w":130,"h":90,"i":["wave_data"],"e":[["vec0valuex","0"],["vec0valuey","0"],["vec0valuez","['scroll', 'sweep'].index(parent().par.Wavemode.eval())"],["vec0valuew","0"],["resolutionw","parent().par.Waveres + 1"],["vec1valuex","parent().par.Waveres"],["vec1valuey","parent().par.Wavezoom"],["vec1valuez","parent().par.Wavecenter"],["vec1valuew","0"]],"rf":["wave_cols_shader"]},{"n":"wave_data","ty":"scriptTOP","f":"TOP","x":1400,"y":0,"w":130,"h":90,"rf":["wave_data_callbacks"]},{"n":"wave_glsl","ty":"glslmultiTOP","f":"TOP","x":1925,"y":0,"w":130,"h":90,"i":["wave_cols","style_tex","wave_title","wave_info"],"e":[["vec0valuex","0"],["vec0valuey","0"],["vec0valuez","['scroll', 'sweep'].index(parent().par.Wavemode.eval())"],["vec0valuew","parent().par.Beatsperbar"],["resolutionw","op('util').module.size(parent(), 'wave')[0]"],["resolutionh","op('util').module.size(parent(), 'wave')[1]"],["vec1valuex","parent().par.Waveres"],["vec1valuey","parent().par.Wavezoom"],["vec1valuez","parent().par.Wavecenter"],["vec1valuew","parent().par.Wavegain"],["vec2valuex","['filled', 'outline', 'bars'].index(parent().par.Wavestyle.eval())"],["vec2valuey","float(parent().par.Waveshape.eval() == 'mirror')"]],"rf":["wave_glsl_shader"]},{"n":"wave_info","ty":"textTOP","f":"TOP","x":1750,"y":-300,"w":130,"h":90,"e":[["text","op('util').module.info(parent(), 'wave')"],["font","parent().par.Headerfont"],["fontfile","parent().par.Headerfontfile"],["bold","parent().par.Headerbold"],["fontsizex","parent().par.Headersize"],["trackingx","parent().par.Headertracking"],["positionx","-parent().par.Headerpad"],["resolutionw","op('util').module.head_res(parent(), 'wave')[0]"],["resolutionh","op('util').module.head_res(parent(), 'wave')[1]"]]},{"n":"bands_data","ty":"scriptTOP","f":"TOP","x":1400,"y":-1200,"w":130,"h":90,"rf":["bands_data_callbacks"]},{"n":"bands_glsl","ty":"glslmultiTOP","f":"TOP","x":1750,"y":-1200,"w":130,"h":90,"i":["bands_data","style_tex","bands_title","bands_info"],"e":[["vec0valuex","parent().par.Bandscount"],["vec0valuey","['bars', 'segments', 'line'].index(parent().par.Bandsstyle.eval())"],["vec0valuez","parent().par.Bandssegs"],["vec0valuew","parent().par.Bandsgap"],["resolutionw","op('util').module.size(parent(), 'bands')[0]"],["resolutionh","op('util').module.size(parent(), 'bands')[1]"],["vec1valuex","float(parent().par.Bandspeak)"],["vec1valuey","0"],["vec1valuez","0"],["vec1valuew","0"]],"rf":["bands_glsl_shader"]},{"n":"bands_info","ty":"textTOP","f":"TOP","x":1575,"y":-1500,"w":130,"h":90,"e":[["text","op('util').module.info(parent(), 'bands')"],["font","parent().par.Headerfont"],["fontfile","parent().par.Headerfontfile"],["bold","parent().par.Headerbold"],["fontsizex","parent().par.Headersize"],["trackingx","parent().par.Headertracking"],["positionx","-parent().par.Headerpad"],["resolutionw","op('util').module.head_res(parent(), 'bands')[0]"],["resolutionh","op('util').module.head_res(parent(), 'bands')[1]"]]},{"n":"bars_title","ty":"textTOP","f":"TOP","x":1575,"y":-2850,"w":130,"h":90,"e":[["text","parent().par.Barstitle"],["font","parent().par.Headerfont"],["fontfile","parent().par.Headerfontfile"],["bold","parent().par.Headerbold"],["fontsizex","parent().par.Headersize"],["trackingx","parent().par.Headertracking"],["positionx","parent().par.Headerpad"],["resolutionw","op('util').module.head_res(parent(), 'bars')[0]"],["resolutionh","op('util').module.head_res(parent(), 'bars')[1]"]]},{"n":"beat_count","ty":"constantCHOP","f":"CHOP","x":1050,"y":-1850,"w":130,"h":90,"e":[["const0value","int(op('null_beats')[0]) if parent().par.Bpmon and parent().par.Bpmposon else 0"],["rate","me.time.rate"],["autoexportroot","parent()"]]},{"n":"beat_speed","ty":"speedCHOP","f":"CHOP","x":175,"y":400,"w":130,"h":90,"i":["beat_rate"],"e":[["autoexportroot","parent()"]]},{"n":"dial_title","ty":"textTOP","f":"TOP","x":1575,"y":-2350,"w":130,"h":90,"e":[["text","parent().par.Dialtitle"],["font","parent().par.Headerfont"],["fontfile","parent().par.Headerfontfile"],["bold","parent().par.Headerbold"],["fontsizex","parent().par.Headersize"],["trackingx","parent().par.Headertracking"],["positionx","parent().par.Headerpad"],["resolutionw","op('util').module.head_res(parent(), 'dial')[0]"],["resolutionh","op('util').module.head_res(parent(), 'dial')[1]"]]},{"n":"exec_start","ty":"executeDAT","f":"DAT","x":350,"y":600,"w":130,"h":90,"e":[["fromop","parent()"]]},{"n":"null_beats","ty":"nullCHOP","f":"CHOP","x":525,"y":400,"w":130,"h":90,"i":["beat_src"],"e":[["autoexportroot","parent()"]]},{"n":"scope_data","ty":"scriptTOP","f":"TOP","x":1400,"y":-700,"w":130,"h":90,"rf":["scope_data_callbacks"]},{"n":"scope_glsl","ty":"glslmultiTOP","f":"TOP","x":1750,"y":-700,"w":130,"h":90,"i":["scope_data","style_tex","scope_title","scope_info"],"e":[["vec0valuex","parent().par.Scopepoints"],["vec0valuey","['line', 'dots', 'filled'].index(parent().par.Scopestyle.eval())"],["vec0valuez","parent().par.Scopegain"],["vec0valuew","0"],["resolutionw","op('util').module.size(parent(), 'scope')[0]"],["resolutionh","op('util').module.size(parent(), 'scope')[1]"]],"rf":["scope_glsl_shader"]},{"n":"scope_info","ty":"textTOP","f":"TOP","x":1575,"y":-1000,"w":130,"h":90,"e":[["text","op('util').module.info(parent(), 'scope')"],["font","parent().par.Headerfont"],["fontfile","parent().par.Headerfontfile"],["bold","parent().par.Headerbold"],["fontsizex","parent().par.Headersize"],["trackingx","parent().par.Headertracking"],["positionx","-parent().par.Headerpad"],["resolutionw","op('util').module.head_res(parent(), 'scope')[0]"],["resolutionh","op('util').module.head_res(parent(), 'scope')[1]"]]},{"n":"style_chop","ty":"dattoCHOP","f":"CHOP","x":175,"y":-350,"w":130,"h":90,"e":[["rowindexend","me.inputTable.numRows - 1"],["rowexpr","re.match('.*',me.inputCell.val) != None"],["colindexend","me.inputTable.numCols - 1"],["colexpr","re.match('.*',me.inputCell.val) != None"],["autoexportroot","parent()"]],"rf":["style_table"]},{"n":"style_exec","ty":"parameterexecuteDAT","f":"DAT","x":175,"y":750,"w":130,"h":90,"e":[["fromop","parent()"]],"rf":[".."]},{"n":"wave_title","ty":"textTOP","f":"TOP","x":1750,"y":-150,"w":130,"h":90,"e":[["text","parent().par.Wavetitle"],["font","parent().par.Headerfont"],["fontfile","parent().par.Headerfontfile"],["bold","parent().par.Headerbold"],["fontsizex","parent().par.Headersize"],["trackingx","parent().par.Headertracking"],["positionx","parent().par.Headerpad"],["resolutionw","op('util').module.head_res(parent(), 'wave')[0]"],["resolutionh","op('util').module.head_res(parent(), 'wave')[1]"]]},{"n":"bands_title","ty":"textTOP","f":"TOP","x":1575,"y":-1350,"w":130,"h":90,"e":[["text","parent().par.Bandstitle"],["font","parent().par.Headerfont"],["fontfile","parent().par.Headerfontfile"],["bold","parent().par.Headerbold"],["fontsizex","parent().par.Headersize"],["trackingx","parent().par.Headertracking"],["positionx","parent().par.Headerpad"],["resolutionw","op('util').module.head_res(parent(), 'bands')[0]"],["resolutionh","op('util').module.head_res(parent(), 'bands')[1]"]]},{"n":"glsl_common","ty":"textDAT","f":"DAT","x":525,"y":-350,"w":130,"h":90},{"n":"scope_title","ty":"textTOP","f":"TOP","x":1575,"y":-850,"w":130,"h":90,"e":[["text","parent().par.Scopetitle"],["font","parent().par.Headerfont"],["fontfile","parent().par.Headerfontfile"],["bold","parent().par.Headerbold"],["fontsizex","parent().par.Headersize"],["trackingx","parent().par.Headertracking"],["positionx","parent().par.Headerpad"],["resolutionw","op('util').module.head_res(parent(), 'scope')[0]"],["resolutionh","op('util').module.head_res(parent(), 'scope')[1]"]]},{"n":"style_table","ty":"tableDAT","f":"DAT","x":0,"y":-350,"w":130,"h":90},{"n":"bpm_glsl_shader","ty":"textDAT","f":"DAT","x":1750,"y":-1600,"w":130,"h":90,"dk":"bpm_glsl"},{"n":"null_beat_count","ty":"nullCHOP","f":"CHOP","x":1225,"y":-1850,"w":130,"h":90,"i":["beat_count"],"e":[["autoexportroot","parent()"]]},{"n":"bars_glsl_shader","ty":"textDAT","f":"DAT","x":1750,"y":-2600,"w":130,"h":90,"dk":"bars_glsl"},{"n":"dial_glsl_shader","ty":"textDAT","f":"DAT","x":1750,"y":-2100,"w":130,"h":90,"dk":"dial_glsl"},{"n":"tile_glsl_shader","ty":"textDAT","f":"DAT","x":2800,"y":-1100,"w":130,"h":90,"dk":"tile_glsl"},{"n":"wave_cols_shader","ty":"textDAT","f":"DAT","x":1750,"y":100,"w":130,"h":90,"dk":"wave_cols"},{"n":"wave_glsl_shader","ty":"textDAT","f":"DAT","x":1925,"y":100,"w":130,"h":90,"dk":"wave_glsl"},{"n":"bands_glsl_shader","ty":"textDAT","f":"DAT","x":1750,"y":-1100,"w":130,"h":90,"dk":"bands_glsl"},{"n":"scope_glsl_shader","ty":"textDAT","f":"DAT","x":1750,"y":-600,"w":130,"h":90,"dk":"scope_glsl"},{"n":"bars_data_callbacks","ty":"textDAT","f":"DAT","x":1400,"y":-2550,"w":130,"h":90},{"n":"wave_data_callbacks","ty":"textDAT","f":"DAT","x":1400,"y":150,"w":130,"h":90},{"n":"bands_data_callbacks","ty":"textDAT","f":"DAT","x":1400,"y":-1050,"w":130,"h":90},{"n":"scope_data_callbacks","ty":"textDAT","f":"DAT","x":1400,"y":-550,"w":130,"h":90}],"notes":{"Audiochan":"Con Level: canal del nivel; <code>band1..3<\/code> se usan si existen","Audiogain":"Solo Raw; × compensación interna por banda (1 / 2,5 / 10 / 1)","Freeze":"Congela todos los paneles","Wavesize1":"0–1 de la celda","Wavesize2":"0–1 de la celda","Wavetitle":"Título arriba de la consola y de la ventana; vacío = sin título","Waveinfomode":"Lado derecho de la cabecera: Auto (info del panel) / Custom Text / Off","Wavewinunit":"Seconds o Bars (la ventana sigue el tempo)","Wavewindow":"0,25–30","Wavemode":"Scroll: lo nuevo a la derecha; Sweep: cabezal que escribe","Waveres":"Columnas de la onda","Wavezoom":"Amplía una región de la ventana","Wavecenter":"Centro de la región ampliada","Waveshape":"Min/Max real o simétrica","Waverms":"Zona RMS opaca dentro del pico","Wavegain":"0,1–8","Wavebeats":"Beats en Dim, compases en Accent","Waveclip":"Franja Accent arriba y abajo de lo que llega a ±1","Wavebgr":"Visible en las bandas de Fit","Wavebgg":"Visible en las bandas de Fit","Wavebgb":"Visible en las bandas de Fit","Wavebga":"Visible en las bandas de Fit","Scopesize1":"0–1 de la celda","Scopesize2":"0–1 de la celda","Scopetitle":"Título arriba de la consola y de la ventana; vacío = sin título","Scopewindow":"2–200","Scopepoints":"Cada punto lleva min / max / valor","Scopetrigger":"Rising: la onda empieza en un cruce por cero ascendente (quieta)","Scopegain":"0,1–16","Scopebgr":"Visible en las bandas de Fit","Scopebgg":"Visible en las bandas de Fit","Scopebgb":"Visible en las bandas de Fit","Scopebga":"Visible en las bandas de Fit","Bandssize1":"0–1 de la celda","Bandssize2":"0–1 de la celda","Bandstitle":"Título arriba de la consola y de la ventana; vacío = sin título","Bandscount":"4–128","Bandsfmin":"10–2000","Bandsfmax":"500–22000","Bandsdbmin":"Nivel que queda abajo del todo","Bandstilt":"Compensa la caída de los agudos (dB por octava respecto a 1 kHz)","Bandsfft":"Más grande = más detalle en graves, más lento","Bandsrise":"0–1","Bandsfall":"0–3","Bandspeakhold":"0–5","Bandspeakfall":"0,05–10","Bandsstyle":"Segments: LEDs, apagados en Dim","Bandssegs":"2–64","Bandsgap":"0–0,9","Bandsbgr":"Visible en las bandas de Fit","Bandsbgg":"Visible en las bandas de Fit","Bandsbgb":"Visible en las bandas de Fit","Bandsbga":"Visible en las bandas de Fit","Bpmsize1":"0–1 de la celda","Bpmsize2":"0–1 de la celda","Bpmtitle":"Título arriba de la consola y de la ventana; vacío = sin título","Bpmdecimals":"0–2","Bpmfontsize":"8–600","Bpmposon":"compás.beat dentro del ciclo de Bars","Bpmpossize":"6–200","Bpmled":"Accent en el golpe; el primero del compás con Motif dentro","Bpmbgr":"Visible en las bandas de Fit","Bpmbgg":"Visible en las bandas de Fit","Bpmbgb":"Visible en las bandas de Fit","Bpmbga":"Visible en las bandas de Fit","Dialsize1":"0–1 de la celda","Dialsize2":"0–1 de la celda","Dialtitle":"Título arriba de la consola y de la ventana; vacío = sin título","Dialtrail":"Estela tipo radar detrás de la aguja","Dialflash":"Destello Accent al empezar cada beat","Dialbgr":"Visible en las bandas de Fit","Dialbgg":"Visible en las bandas de Fit","Dialbgb":"Visible en las bandas de Fit","Dialbga":"Visible en las bandas de Fit","Barssize1":"0–1 de la celda","Barssize2":"0–1 de la celda","Barstitle":"Título arriba de la consola y de la ventana; vacío = sin título","Barscount":"1–16","Barssub":"Subdivisiones por beat","Barsgap":"0–0,8","Barshits":"Cuadrado Accent en el paso donde hubo golpe (se borra al pasar el cabezal)","Barshitlevel":"0,01–1","Barsbgr":"Visible en las bandas de Fit","Barsbgg":"Visible en las bandas de Fit","Barsbgb":"Visible en las bandas de Fit","Barsbga":"Visible en las bandas de Fit","Colormode":"Per Panel: Background, Motif y Header Background de cada página de panel","Bgcolorr":"Lo que queda fuera de la imagen; alfa 0 = transparente","Bgcolorg":"Lo que queda fuera de la imagen; alfa 0 = transparente","Bgcolorb":"Lo que queda fuera de la imagen; alfa 0 = transparente","Bgcolora":"Lo que queda fuera de la imagen; alfa 0 = transparente","Accentcolorr":"Los que no caen en el beat (o compás) × (1 − Accent); en Free, cada 4 (16) destellos","Accentcolorg":"Los que no caen en el beat (o compás) × (1 − Accent); en Free, cada 4 (16) destellos","Accentcolorb":"Los que no caen en el beat (o compás) × (1 − Accent); en Free, cada 4 (16) destellos","Dimcolorr":"Solo Original (dim)","Dimcolorg":"Solo Original (dim)","Dimcolorb":"Solo Original (dim)","Framecolorr":"Marco por celda (entradas visibles, copias incluidas); aparece con Layout","Framecolorg":"Marco por celda (entradas visibles, copias incluidas); aparece con Layout","Framecolorb":"Marco por celda (entradas visibles, copias incluidas); aparece con Layout","Gridcolorr":"Off / Lines / Dots","Gridcolorg":"Off / Lines / Dots","Gridcolorb":"Off / Lines / Dots","Sizemode":"Same for All Panels: Size (All Panels) para las seis salidas","Frameon":"Marco por celda (entradas visibles, copias incluidas); aparece con Layout","Framewidth":"0–16","Framepad":"0–64","Headerh":"8–120","Headerfont":"Fuente del sistema","Headersize":"6–96","Headertracking":"-5–20","Headerpad":"0–64","Headerline":"0–8","Gridx":"1–64","Gridy":"1–32","Gridwidth":"0,5–8","Gridalpha":"Opacidad del color Grid","Linewidth":"Onda, scope, aguja, picos","Fillopacity":"Relleno del pico (Waveform), Filled del Scope, pasado de Bars","Typefont":"Fuente del número de BPM y la posición","Sync":"Timeline = reloj común de la librería (libclock)","Bpm":"40–200","Beatsperbar":"1–16","Version":"Versión del módulo","Module":"Nombre original del módulo","Docs":"Solo lectura","Author":"Firma","License":"Puedes usarlo, cambiarlo y compartirlo citando a l1vmet3s.av","Attribution":"Texto para citar","Licenseurl":"La licencia entera"},"types":{"chopexecuteDAT":["Executa Python quan canvia un canal: el cop d'un beat, per exemple.","Ejecuta Python cuando cambia un canal: el golpe de un beat, por ejemplo.","Runs Python when a channel changes: a beat hit, for instance."],"choptoTOP":["Converteix canals en una textura perquè un shader els llegeixi.","Convierte canales en una textura para que un shader los lea.","Turns channels into a texture so a shader can read them."],"constantCHOP":["Números fixos o calculats amb una expressió.","Números fijos o calculados con una expresión.","Fixed numbers, or numbers computed by an expression."],"constantTOP":["Un color pla, o una imatge buida d'un píxel que no costa res.","Un color plano, o una imagen vacía que no cuesta nada.","A flat colour, or an empty image that costs nothing."],"dattoCHOP":["Converteix una taula en canals.","Convierte una tabla en canales.","Turns a table into channels."],"executeDAT":["Executa Python al començament o al final de cada frame, o en carregar.","Ejecuta Python al principio o al final de cada frame, o al cargar.","Runs Python at the start or end of each frame, or on load."],"glslTOP":["Un shader: un petit programa que s'executa per a cada píxel a la GPU.","Un shader: un pequeño programa que se ejecuta para cada píxel en la GPU.","A shader: a small program run for every pixel on the GPU."],"glslmultiTOP":["Un shader amb moltes entrades o diverses sortides.","Un shader con muchas entradas o varias salidas.","A shader with many inputs or several outputs."],"inCHOP":["Entrada de números del mòdul.","Entrada de números del módulo.","The module's number input."],"mathCHOP":["Opera amb canals: multiplica, suma, canvia de rang.","Opera con canales: multiplica, suma, cambia de rango.","Operates on channels: multiplies, adds, remaps."],"nullCHOP":["No fa res: és el punt net d'on llegeixen els altres.","No hace nada: es el punto limpio de donde leen los demás.","Does nothing: it's the clean point others read from."],"nullTOP":["No fa res: el punt net d'on llegeixen els altres.","No hace nada: el punto limpio de donde leen los demás.","Does nothing: the clean point others read from."],"outTOP":["Sortida d'imatge del mòdul.","Salida de imagen del módulo.","The module's image output."],"parameterexecuteDAT":["Executa Python quan canvia un paràmetre del panell.","Ejecuta Python cuando cambia un parámetro del panel.","Runs Python when a panel parameter changes."],"scriptTOP":["Una imatge calculada amb numpy: gairebé sempre dades.","Una imagen calculada con numpy: casi siempre datos.","An image computed with numpy: nearly always data."],"selectCHOP":["Tria canals d'un altre CHOP.","Elige canales de otro CHOP.","Picks channels from another CHOP."],"speedCHOP":["Suma amb el temps: converteix velocitat en posició. Així es compten els beats.","Suma con el tiempo: convierte velocidad en posición. Así se cuentan los beats.","Adds up over time: turns speed into position. That's how beats are counted."],"switchCHOP":["Tria una de les entrades.","Elige una de las entradas.","Picks one of its inputs."],"switchTOP":["Tria una imatge. La que no es tria no es calcula.","Elige una imagen. La que no se elige no se calcula.","Picks an image. The one not picked isn't computed."],"tableDAT":["Una taula de files i columnes.","Una tabla de filas y columnas.","A table of rows and columns."],"textDAT":["Text: codi Python, un shader o una nota.","Texto: código Python, un shader o una nota.","Text: Python code, a shader or a note."],"textTOP":["Dibuixa text com a imatge.","Dibuja texto como imagen.","Draws text as an image."]}}</script>
+</main>
+<div class="wrap"><footer><span>l1vmet3s.av · <a href="https://github.com/l1vmet3s/touchdesigner">GitHub</a></span><span class="cc"><b>CC BY 4.0</b> <span data-l="ca" lang="ca"><a href="https://creativecommons.org/licenses/by/4.0/deed.ca">Creative Commons Reconeixement 4.0</a></span><span data-l="es" lang="es"><a href="https://creativecommons.org/licenses/by/4.0/deed.es">Creative Commons Reconocimiento 4.0</a></span><span data-l="en" lang="en"><a href="https://creativecommons.org/licenses/by/4.0/deed.en">Creative Commons Attribution 4.0</a></span></span></footer></div>
+<script src="docs.js"></script>
+</body>
+</html>

@@ -1,0 +1,1830 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>shape3D · l1vmet3s.av</title>
+<meta name="description" content="A basic 3D figure drawn as flat graphics: fill, lines, contour lines and points that combine and spin in tempo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Redaction+35:ital,wght@0,400;0,700;1,400&family=Datatype:wdth,wght@50..100,100..900&display=swap">
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+<div class="top"><div class="wrap"><a class="brand" href="index.html">l1vmet3s<span>.av</span></a><nav><a href="index.html" aria-current="page"><span data-l="ca" lang="ca">Mòduls</span><span data-l="es" lang="es">Módulos</span><span data-l="en" lang="en">Modules</span></a><a href="news.html"><span data-l="ca" lang="ca">Novetats</span><span data-l="es" lang="es">Novedades</span><span data-l="en" lang="en">News</span></a><a href="start.html"><span data-l="ca" lang="ca">Començar</span><span data-l="es" lang="es">Empezar</span><span data-l="en" lang="en">Start</span></a><a href="concepts.html"><span data-l="ca" lang="ca">Idees</span><span data-l="es" lang="es">Ideas</span><span data-l="en" lang="en">Ideas</span></a><a href="method.html"><span data-l="ca" lang="ca">Taller</span><span data-l="es" lang="es">Taller</span><span data-l="en" lang="en">Workshop</span></a></nav>
+<div class="langs" role="group" aria-label="Idioma"><button data-lang="ca">CA</button><button data-lang="es">ES</button><button data-lang="en">EN</button></div></div></div>
+<main>
+<div class="r-src"><header class="wrap mh"><div class="crumb"><a href="index.html"><span data-l="ca" lang="ca">Mòduls</span><span data-l="es" lang="es">Módulos</span><span data-l="en" lang="en">Modules</span></a><span>/</span><a href="index.html?fam=3D#moduls">3D</a></div>
+<h1>shape<i>3D</i></h1><p class="lead"><span data-l="ca" lang="ca">Una figura 3D bàsica dibuixada com a gràfica plana: farciment, línies, corbes de nivell i punts que es combinen i giren a tempo.</span><span data-l="es" lang="es">Una figura 3D básica dibujada como gráfica plana: relleno, líneas, curvas de nivel y puntos que se combinan y giran a tempo.</span><span data-l="en" lang="en">A basic 3D figure drawn as flat graphics: fill, lines, contour lines and points that combine and spin in tempo.</span></p>
+<div class="facts"><span>v<b>1.2.1</b></span><span><b>202</b> <span data-l="ca" lang="ca">controls</span><span data-l="es" lang="es">controles</span><span data-l="en" lang="en">controls</span></span><span><b>69</b> <span data-l="ca" lang="ca">operadors</span><span data-l="es" lang="es">operadores</span><span data-l="en" lang="en">operators</span></span><span><b>1770</b> <span data-l="ca" lang="ca">línies de codi</span><span data-l="es" lang="es">líneas de código</span><span data-l="en" lang="en">lines of code</span></span><span><b>104</b> KB</span></div><div class="getbar"><a class="btn primary" href="../tox/3D/shape3D.tox" download><span data-l="ca" lang="ca">Baixa</span><span data-l="es" lang="es">Descargar</span><span data-l="en" lang="en">Download</span> shape3D.tox</a><a class="btn" href="news.html#city3D-1.1.1"><span data-l="ca" lang="ca">Què hi ha de nou</span><span data-l="es" lang="es">Qué hay de nuevo</span><span data-l="en" lang="en">What's new</span></a></div></header>
+<div class="wrap mbody"><aside class="rail"><ol><li><a href="#look"><span data-l="ca" lang="ca">Mirar</span><span data-l="es" lang="es">Mirar</span><span data-l="en" lang="en">Look</span></a></li><li><a href="#use"><span data-l="ca" lang="ca">Usar</span><span data-l="es" lang="es">Usar</span><span data-l="en" lang="en">Use</span></a></li><li><a href="#pars"><span data-l="ca" lang="ca">Paràmetres</span><span data-l="es" lang="es">Parámetros</span><span data-l="en" lang="en">Parameters</span></a></li><li><a href="#understand"><span data-l="ca" lang="ca">Entendre</span><span data-l="es" lang="es">Entender</span><span data-l="en" lang="en">Understand</span></a></li><li><a href="#inside"><span data-l="ca" lang="ca">Per dins</span><span data-l="es" lang="es">Por dentro</span><span data-l="en" lang="en">Inside</span></a></li><li><a href="#workshop"><span data-l="ca" lang="ca">Taller</span><span data-l="es" lang="es">Taller</span><span data-l="en" lang="en">Workshop</span></a></li></ol></aside><div>
+<section id="look" aria-label="Look">
+<div class="mimg"><img src="img/shape3D.webp" width="1120" height="630" alt="shape3D"></div>
+<div class="ports"><ul><li><b>in2</b><span class="fm">CHOP</span><em>audio</em></li></ul><div class="bx">shape3D</div><ul class="o"><li><b>out1</b><span class="fm">TOP</span><em>shape</em></li></ul></div></section>
+<section id="use"><div class="sec-head"><h2><span data-l="ca" lang="ca">Usar</span><span data-l="es" lang="es">Usar</span><span data-l="en" lang="en">Use</span></h2></div><div class="stackv">
+<div class="try"><b><span data-l="ca" lang="ca">Prova això</span><span data-l="es" lang="es">Prueba esto</span><span data-l="en" lang="en">Try this</span></b><p><span data-l="ca" lang="ca">Puja <code>Twist</code> i <code>Noise Displace</code> amb Surface Lines activades: les línies segueixen la deformació perquè viuen a la superfície.</span><span data-l="es" lang="es">Sube <code>Twist</code> y <code>Noise Displace</code> con Surface Lines activadas: las líneas siguen la deformación porque viven en la superficie.</span><span data-l="en" lang="en">Raise <code>Twist</code> and <code>Noise Displace</code> with Surface Lines on: the lines follow the deformation because they live on the surface.</span></p></div>
+<p class="esn"><span data-l="ca" lang="ca">Aquesta part és en castellà.</span><span data-l="es" lang="es"></span><span data-l="en" lang="en">This part is in Spanish.</span></p>
+<div class="md" lang="es"><ol><li>Arrastrar <code>tox/3D/shape3D.tox</code>; <code>out1</code> sale con fondo transparente (premultiplicado), listo para componer sobre otra capa.</li><li>Shape, Detail y medidas. Fill + Lines + Points para el look:<ul><li>Toon + Visible Edges: dibujo plano;</li><li>Fill None + Visible Edges + Points: alambre técnico;</li><li>Outline: silueta.</li></ul></li><li>Motion:<ul><li>Rotate Target Object (la luz recorre la figura) o Camera (órbita, luz pegada a la figura);</li><li>Speed por eje en grados por beat;</li><li>Spin Step cada N beats o con el golpe.</li></ul></li><li>Deform: Noise Displace (Scale, Speed por beat) y Twist.</li><li>Tempo:<ul><li>Pulse (golpe) y Swing (seno) a Size, Zoom, Displace, Twist, Height, toro, Point Size y Point Coverage;</li><li>con Sync = Timeline, todos los módulos al mismo beat.</li></ul></li><li>Audio: un CHOP de nivel (audioCTRL) o audio en bruto en <code>in2</code>, Enable y los Level → X.</li><li>Coverage de puntos: bajar Coverage y elegir el modo (Random, eje, Radial; Invert para empezar por el otro lado). Para que el audio &quot;meta&quot; puntos: Coverage 0 y Level → Point Coverage positivo; para quitarlos a tempo: Coverage 1 y Pulse → Point Coverage negativo.</li><li>Output: Project (sigue al proyecto) o Custom con Custom Size.</li><li><b>(1.1) Geometría</b>: Sphere Polygons para el tipo de cara; Segments / Side Divisions / Rows / Cap Rings / Cap Grid para subdividir (también las tapas: las líneas y los puntos las siguen); Circle y Line son figuras planas que giran en 3D.</li><li><b>(1.1) Líneas</b>: Edge Set Dual para el dibujo de las caras del dual; Surface Lines Contours con Warp ~0,35 para el look topográfico; Fill None + All + Dotted + Noise Displace para el de rayos X; Hatch con Shade → Width para un rayado de grabado (+ con tinta oscura sobre claro, − con líneas claras sobre negro).</li><li><b>(1.1) Move</b>: Random Jump con Every o Jump on Audio Hit, Area y Jump Axes; Jump Rotate para girar en cada salto.</li><li><b>(1.1) Relleno</b>: Gradient con Custom Axis / Screen, Start / End, Repeat + Mirror, Bands y Gradient Flow; Lit con la luz alta (con luz de lado y desde abajo casi todo queda en sombra).</li><li><b>(1.1) Modulate</b>: Size Mod = Audio Level con Min 0 para que en silencio no haya figura.</li></ol></div>
+<h3><span data-l="ca" lang="ca">Va bé amb</span><span data-l="es" lang="es">Va bien con</span><span data-l="en" lang="en">Goes well with</span></h3><div class="mate"><a class="r-src" href="terrain3D.html">terrain3D</a><a class="r-src" href="particleGEN.html">particleGEN</a><a class="r-ctrl" href="audioCTRL.html">audioCTRL</a><a class="r-src" href="plexusGEN.html">plexusGEN</a><a class="r-src" href="mediaGEN.html">mediaGEN</a><a class="r-ctrl" href="midiCTRL.html">midiCTRL</a></div>
+</div></section>
+<section id="pars"><div class="sec-head"><h2><span data-l="ca" lang="ca">Paràmetres</span><span data-l="es" lang="es">Parámetros</span><span data-l="en" lang="en">Parameters</span></h2></div><p class="hint" style="margin-bottom:16px"><span data-l="ca" lang="ca">El panell real del mòdul amb els seus valors per defecte. Prem una fila per saber què fa; les notes són en castellà.</span><span data-l="es" lang="es">El panel real del módulo con sus valores por defecto. Pulsa una fila para saber qué hace.</span><span data-l="en" lang="en">The module's real panel with its default values. Press a row to see what it does; notes are in Spanish.</span></p><div class="pp" id="panel"></div></section>
+<section id="understand"><div class="sec-head"><h2><span data-l="ca" lang="ca">Entendre</span><span data-l="es" lang="es">Entender</span><span data-l="en" lang="en">Understand</span></h2></div><div class="stackv"><p class="big"><span data-l="ca" lang="ca">Totes les capes passen per la mateixa funció que gira, torça i deforma. Per això el farciment, les arestes i els punts coincideixen sempre i animar no recalcula la geometria.</span><span data-l="es" lang="es">Todas las capas pasan por la misma función que gira, retuerce y deforma. Por eso el relleno, las aristas y los puntos coinciden siempre y animar no recalcula la geometría.</span><span data-l="en" lang="en">Every layer goes through the same function that rotates, twists and deforms. That&#x27;s why fill, edges and points always line up and animating never rebuilds the geometry.</span></p>
+<p class="esn"><span data-l="ca" lang="ca">Aquesta part és en castellà.</span><span data-l="es" lang="es"></span><span data-l="en" lang="en">This part is in Spanish.</span></p><div class="cards" lang="es"><div class="card"><h3>Con más detalle</h3><p>La geometría se genera en numpy (cualquier forma de cara, sin SOPs: cambiarla tarda 0,5–36 ms en vez de hasta 186) y todo pasa por la misma función de vértice, así que gira, se deforma, se mueve y cambia de alto o grosor sin recalcular nada. Las líneas de superficie se dibujan en el shader con su ancho exacto en píxeles y siguen a la deformación. ~0,5 ms de GPU con un toro de 16 000 triángulos (algo menos que la 1.0).</p></div><div class="card"><h3>La idea</h3><p>Entrar en el 3D con algo sencillo y muy gráfico, ahora con más maneras de dibujar la figura que sus polígonos: formas que giran, respiran, saltan y golpean a tempo, con un acabado flat que encaja con el resto de la librería.</p></div></div>
+<h3><span data-l="ca" lang="ca">Les idees que hi ha a sota</span><span data-l="es" lang="es">Las ideas que hay debajo</span><span data-l="en" lang="en">The ideas underneath</span></h3><div class="mate"><a href="concepts.html#rellotge"><span data-l="ca" lang="ca">Un sol rellotge</span><span data-l="es" lang="es">Un solo reloj</span><span data-l="en" lang="en">One clock</span></a><a href="concepts.html#modular"><span data-l="ca" lang="ca">El so mou un control</span><span data-l="es" lang="es">El sonido mueve un control</span><span data-l="en" lang="en">Sound moves a control</span></a><a href="concepts.html#alfa"><span data-l="ca" lang="ca">Vores netes</span><span data-l="es" lang="es">Bordes limpios</span><span data-l="en" lang="en">Clean edges</span></a><a href="concepts.html#textures"><span data-l="ca" lang="ca">Imatges com a dades</span><span data-l="es" lang="es">Imágenes como datos</span><span data-l="en" lang="en">Images as data</span></a><a href="concepts.html#distancia"><span data-l="ca" lang="ca">Dibuixar amb distàncies</span><span data-l="es" lang="es">Dibujar con distancias</span><span data-l="en" lang="en">Drawing with distances</span></a><a href="concepts.html#atzar"><span data-l="ca" lang="ca">Atzar repetible</span><span data-l="es" lang="es">Azar repetible</span><span data-l="en" lang="en">Repeatable randomness</span></a></div>
+</div></section>
+<section id="inside"><div class="sec-head"><h2><span data-l="ca" lang="ca">Per dins</span><span data-l="es" lang="es">Por dentro</span><span data-l="en" lang="en">Inside</span></h2></div><div class="netbar" id="netbar"></div><div class="inside"><div class="net" id="net"></div><aside class="info" id="netinfo" aria-live="polite"></aside></div>
+<div style="margin-top:24px"><p class="esn"><span data-l="ca" lang="ca">Aquesta part és en castellà.</span><span data-l="es" lang="es"></span><span data-l="en" lang="en">This part is in Spanish.</span></p>
+<details class="fold "><summary>El recorrido de la señal <small>esquema en texto</small></summary><div class="in md"><pre class="code">geo_script (numpy) → geo_data (Script TOP): puntos, normales, segmentos de las aristas (polígonos o dual) y
+                     triángulos del relleno → textura 1024 × N + geo_info (solo cocina con Shape / divisiones)
+fill_geo: tris (Script SOP, 256 triángulos sueltos) instanciado ⌈tris / 256⌉ → fill_mat (Flat / Toon /
+          Gradient / Lit + Surface Lines Visible)
+pattern_geo: el mismo molde → pattern_mat (Surface Lines All, sin profundidad)
+edges_geo (strip instanciado) → edges_mat · points_geo (quad instanciado) → points_mat
+cam_orbit (Null que gira) → cam1 (a Distance en Z)
+render1 (Project / Custom; 2 buffers solo con Outline, 16 bits, antialias) ─┬──────────────────────────────┐
+render_data (buffer 1) → ol_edge → ol_h → ol_v ──→ ol_over ┴→ ol_sw (Outline sí / no) → null_out → out1
+depth_render (relleno, ½ res, 16 bits; solo con Points + Hide Back) → depth_data → points_mat
+beat_rate → beat_speed ┐ beat_lib (libclock) ┴→ beat_src → null_beats
+in2 → audio_* → null_audio · audio_level → audio_lag → null_level · hit_* → exec_hit → hit
+util (geos, cámara, luz, ejes, tempo, Pulse, Swing, audio, Modulate, Move, animación) · libclock · param_exec</pre>
+<h3>Textura <code>geo_data</code> (1024 texels por fila, rgba32float)</h3>
+<div class="table-wrap"><table><thead><tr><th>Filas</th><th>Contenido</th></tr></thead><tbody><tr><td><code>[0, R)</code> / <code>[R, 2R)</code></td><td>extremo a / b de cada segmento de arista (xyz)</td></tr><tr><td><code>[2R, 2R + Rp)</code> / <code>[2R + Rp, 2R + 2Rp)</code></td><td>posición / normal suave de cada punto</td></tr><tr><td><code>[2R + 2Rp, …)</code></td><td>índices de punto (i0, i1, i2) de cada triángulo del relleno</td></tr></tbody></table></div></div></details>
+<details class="fold "><summary>Operador a operador <small>configuración clave</small></summary><div class="in md"><div class="table-wrap"><table><thead><tr><th>Operador</th><th>Configuración clave</th></tr></thead><tbody><tr><td><code>geo_script</code> → <code>geo_data</code></td><td>Script TOP rgba32float: geometría en numpy (ver §5) según Shape y divisiones; lee los pars con <code>.eval()</code> en el cook (solo recocina al cambiarlos); <code>geo_info</code> (edges, points, tris, erows, prows, trows) solo si cambia</td></tr><tr><td><code>fill_geo</code> / <code>fill_mat</code></td><td>Script SOP <code>tris</code> (256 triángulos sueltos: punto = esquina, nº en el lote) instanciado ⌈tris / 256⌉; GLSL MAT, blending one / omsa, sin cull, sampler <code>sGeo</code>; 2 salidas (color y profundidad lineal + máscara); <code>drawpriority</code> 3</td></tr><tr><td><code>pattern_geo</code> / <code>pattern_mat</code></td><td>El mismo molde; vertex = el del relleno; sin prueba ni escritura de profundidad; <code>drawpriority</code> 2; solo en la lista de <code>render1</code> con Surface Lines All</td></tr><tr><td><code>edges_mat</code> / <code>edges_geo</code></td><td>Rectangle 1 × 1 instanciado (una instancia por segmento); profundidad solo con Visible Edges; sesgo hacia la cámara 1,2 % del tamaño; ancho × clamp(Size / 0,05)</td></tr><tr><td><code>points_mat</code> / <code>points_geo</code></td><td>Quad instanciado; visibilidad por punto con <code>depth_data</code>; Coverage en el vertex; escala × clamp(Size / 0,05)</td></tr><tr><td><code>cam_orbit</code> / <code>cam1</code></td><td>Null que gira (<code>outputCOMPConnectors</code> → cámara); cámara a <code>cam_dist</code> en Z; near / far = distancia ∓ 6 × tamaño</td></tr><tr><td><code>render1</code></td><td>resolución <code>util.out_size</code>, <code>geometry</code> por expresión (<code>util.geos</code>: relleno solo si hay triángulos), fondo alpha 0, rgba16float, <code>numcolorbufs</code> 2 solo con Outline</td></tr><tr><td><code>ol_edge</code> / <code>ol_h</code> / <code>ol_v</code></td><td>GLSL TOP: borde, distancia en h, distancia euclídea + línea</td></tr><tr><td><code>depth_render</code> / <code>depth_data</code></td><td>Render del relleno a ½ de <code>out_size</code>, 16 bits, 2 buffers; solo con Points + Hide Back y triángulos</td></tr><tr><td>Todos los MATs</td><td>Uniforms comunes <code>uXf</code> (giro, <code>util.size</code>), <code>uShape</code> (forma, alto, toro), <code>uDeform</code>, <b><code>uMove</code></b> (<code>util.move_world</code>: desplazamiento en el plano de la cámara)</td></tr><tr><td><code>util</code></td><td><code>project_size</code> / <code>out_size</code>, <code>info</code> / <code>has_fill</code>, <code>geos</code>, <code>light</code>, <code>tilt_turn</code> / <code>pat_axis</code> / <code>grad_axis</code>, <code>pat_mode</code>, tempo, <code>pulse</code> / <code>boost</code>, <code>swing</code> / <code>dim</code>, <code>modval</code> / <code>mod</code>, <code>obj_rot</code> (+ <code>jump_rot</code>) / <code>cam_rot</code> / <code>rot_anim</code>, <code>move_xy</code> / <code>move_world</code>, <code>size</code>, <code>zoom</code>, <code>cam_dist</code>, <code>displace</code>, <code>noise_time</code>, <code>twist</code>, <code>height_scale</code>, <code>torus_radius</code>, <code>torus_thick</code>, <code>point_size</code>, <code>coverage</code>, <code>pat_warp</code> / <code>pat_time</code> / <code>pat_flow</code> / <code>pat_width</code>, <code>grad_flow</code></td></tr></tbody></table></div></div></details>
+</div>
+</section>
+<section id="workshop"><div class="sec-head"><h2><span data-l="ca" lang="ca">Taller</span><span data-l="es" lang="es">Taller</span><span data-l="en" lang="en">Workshop</span></h2></div><div class="stackv">
+<h3><span data-l="ca" lang="ca">El codi</span><span data-l="es" lang="es">El código</span><span data-l="en" lang="en">The code</span></h3><div><details class="fold src" id="src-util"><summary><code>util</code> <small>python · 429 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python"># util: valores para uniforms y listas del render (Python solo en expresiones baratas).
+import math
+
+
+def project_size():
+	win = op(&#x27;/perform&#x27;)
+	c = win.par.winop.eval() if win is not None else None
+	if c is not None and hasattr(c.par, &#x27;w&#x27;):
+		return int(c.par.w.eval()), int(c.par.h.eval())
+	return 1280, 720
+
+
+def out_size(comp):
+	&quot;&quot;&quot;Resolución de salida: la del proyecto (ventana de Perform) o Custom Size.&quot;&quot;&quot;
+	if comp.par.Outres.eval() == &#x27;custom&#x27;:
+		return int(comp.par.Outsize1.eval()), int(comp.par.Outsize2.eval())
+	return project_size()
+
+
+def info(comp, key):
+	t = comp.op(&#x27;geo_info&#x27;)
+	try:
+		return int(t[key, 1].val)
+	except Exception:
+		return 0
+
+
+def has_fill(comp):
+	return info(comp, &#x27;tris&#x27;) &gt; 0
+
+
+def geos(comp):
+	p = comp.par
+	g = []
+	lines = p.Lines.eval()
+	# el relleno se dibuja también con Fill None si hace falta tapar (Visible Edges, Outline, Hide Back Points);
+	# Line no tiene caras (0 triángulos)
+	pat = p.Pattern.eval()
+	pvis = pat != &#x27;off&#x27; and p.Patternvis.eval() == &#x27;visible&#x27;
+	if (p.Fill.eval() != &#x27;none&#x27; or lines in (&#x27;visible&#x27;, &#x27;outline&#x27;) or pvis) and has_fill(comp):
+		g.append(&#x27;fill_geo&#x27;)
+	if pat != &#x27;off&#x27; and not pvis and has_fill(comp):
+		g.append(&#x27;pattern_geo&#x27;)                            # Surface Lines All: todas las caras, sin profundidad
+	if lines in (&#x27;all&#x27;, &#x27;visible&#x27;):
+		g.append(&#x27;edges_geo&#x27;)
+	if p.Points.eval():
+		g.append(&#x27;points_geo&#x27;)
+	return &#x27; &#x27;.join(g)
+
+
+def tilt_turn(tilt, turn, i):
+	&quot;&quot;&quot;Y girado Tilt sobre X y después Turn sobre Y (grados), componente i.&quot;&quot;&quot;
+	t = math.radians(tilt)
+	r = math.radians(turn)
+	x, y, z = 0.0, math.cos(t), math.sin(t)
+	return (x * math.cos(r) + z * math.sin(r), y, -x * math.sin(r) + z * math.cos(r))[i]
+
+
+def pat_axis(comp, i):
+	&quot;&quot;&quot;Eje de Contours / Meridians (en el objeto).&quot;&quot;&quot;
+	return tilt_turn(val(comp, &#x27;Patterntilt&#x27;), val(comp, &#x27;Patternturn&#x27;), i)
+
+
+def grad_axis(comp, i):
+	&quot;&quot;&quot;Eje del Gradient con Custom Axis (en el objeto).&quot;&quot;&quot;
+	return tilt_turn(val(comp, &#x27;Gradtilt&#x27;), val(comp, &#x27;Gradturn&#x27;), i)
+
+
+def pat_mode(comp, pass_all):
+	&quot;&quot;&quot;Tipo de Surface Lines para una pasada (0 = no dibuja): el relleno lo dibuja con Visible, pattern_geo con All.&quot;&quot;&quot;
+	p = comp.par
+	pat = p.Pattern.eval()
+	if pat == &#x27;off&#x27; or (p.Patternvis.eval() == &#x27;all&#x27;) != pass_all:
+		return 0
+	return [&#x27;off&#x27;, &#x27;contours&#x27;, &#x27;meridians&#x27;, &#x27;grid&#x27;, &#x27;hatch&#x27;, &#x27;crosshatch&#x27;].index(pat)
+
+
+def light(comp, i):
+	az = math.radians(val(comp, &#x27;Lightaz&#x27;))
+	el = math.radians(val(comp, &#x27;Lightel&#x27;))
+	return (math.cos(el) * math.sin(az), math.sin(el), math.cos(el) * math.cos(az))[i]
+
+
+def cam(comp, i):
+	&quot;&quot;&quot;Posición de la cámara en la órbita (mira al origen).&quot;&quot;&quot;
+	p = comp.par
+	az = math.radians(val(comp, &#x27;Camazim&#x27;))
+	el = math.radians(val(comp, &#x27;Camelev&#x27;))
+	d = val(comp, &#x27;Camdist&#x27;)
+	return (d * math.cos(el) * math.sin(az), d * math.sin(el), d * math.cos(el) * math.cos(az))[i]
+
+
+# ---- build2: tempo, audio y animación ----
+import math
+
+
+def tempo(comp):
+	p = comp.par
+	mode = p.Sync.eval()
+	if mode == &#x27;manual&#x27;:
+		return max(p.Bpm.eval(), 1.0)
+	if mode == &#x27;free&#x27;:
+		return 60.0
+	t = op(&#x27;/local/time&#x27;)
+	try:
+		return float(t.par.tempo.eval())
+	except Exception:
+		return 120.0
+
+
+def rate(comp):
+	return tempo(comp) / 60.0
+
+
+def beats(comp):
+	n = comp.op(&#x27;null_beats&#x27;)
+	return float(n[0].eval()) if n is not None and n.numChans else 0.0
+
+
+def resync(comp):
+	lc = comp.op(&#x27;libclock&#x27;)
+	if comp.par.Sync.eval() == &#x27;timeline&#x27; and lc is not None:
+		lc.module.resync()
+	else:
+		comp.op(&#x27;beat_speed&#x27;).par.resetpulse.pulse()
+
+
+def env(ph, decay):
+	# golpe: 1 en el beat y baja a 0 en `decay` (fracción del intervalo), cuadrático
+	if ph &lt; 0.0:
+		return 0.0
+	d = max(0.0, 1.0 - ph / max(decay, 1e-3))
+	return d * d
+
+
+def am(comp):
+	return comp.op(&#x27;audiomod&#x27;).module
+
+
+def val(comp, name):
+	&quot;&quot;&quot;El par tal cual, o su Modulate (lo resuelve audiomod).&quot;&quot;&quot;
+	return am(comp).val(comp, name)
+
+
+def hits(comp):
+	return am(comp).hit_count(comp) if comp.par.Audio.eval() else 0
+
+
+def since_hit(comp):
+	# beats (al tempo actual) desde el último golpe de audio
+	return am(comp).hit_age(comp) * rate(comp)
+
+
+def pulse(comp):
+	p = comp.par
+	e = 0.0
+	ev = p.Pulseevery.eval()
+	if ev != &#x27;off&#x27;:
+		e = env((beats(comp) / float(ev)) % 1.0, p.Pulsedecay.eval())
+	if p.Pulseonhit.eval() and p.Audio.eval() and hits(comp) &gt; 0:
+		iv = float(ev) if ev != &#x27;off&#x27; else 1.0
+		e = max(e, env(since_hit(comp) / iv, p.Pulsedecay.eval()))
+	return e
+
+
+def boost(comp, pulse_par, level_par):
+	&quot;&quot;&quot;Pulse → X × golpe (0 sin pulso). level_par: ya no se usa (Level → X pasó a Modulate en la 1.2).&quot;&quot;&quot;
+	b = 0.0
+	k = val(comp, pulse_par)
+	if k and (comp.par.Pulseevery.eval() != &#x27;off&#x27; or comp.par.Pulseonhit.eval()):
+		b += k * pulse(comp)
+	return b
+
+
+# ---- animación ----
+def smooth(x):
+	x = min(max(x, 0.0), 1.0)
+	return x * x * (3.0 - 2.0 * x)
+
+
+def rot_anim(comp, i):
+	&quot;&quot;&quot;Grados que añade la animación en el eje i: velocidad × beats + Spin Step (con easing).&quot;&quot;&quot;
+	p = comp.par
+	a = 0.0
+	sp = (p.Rotspeedx, p.Rotspeedy, p.Rotspeedz)[i].eval()
+	if sp:
+		a += beats(comp) * sp
+	if [&#x27;x&#x27;, &#x27;y&#x27;, &#x27;z&#x27;].index(p.Spinaxis.eval()) == i:
+		ang = val(comp, &#x27;Spinangle&#x27;)
+		ease = val(comp, &#x27;Spinease&#x27;)
+		ev = p.Spinevery.eval()
+		if ev != &#x27;off&#x27;:
+			x = beats(comp) / float(ev)
+			k = math.floor(x)
+			a += (k + smooth((x - k) / ease)) * ang
+		if p.Spinonhit.eval() and p.Audio.eval():
+			n = hits(comp)
+			if n &gt; 0:
+				a += (n - 1 + smooth(since_hit(comp) / ease)) * ang
+	return a % 360.0
+
+
+def obj_rot(comp, i):
+	p = comp.par
+	base = (p.Rotx, p.Roty, p.Rotz)[i].eval()
+	if p.Rottarget.eval() == &#x27;object&#x27;:
+		base += rot_anim(comp, i)
+	return math.radians(base + jump_rot(comp, i))
+
+
+# ---- Move (v1.1): la figura por la pantalla; sin estado (el salto k sale de un hash de k, eje y Seed) ----
+def _rnd(k, salt, seed):
+	x = (int(k) * 2654435761 + salt * 2246822519 + int(seed) * 3266489917 + 374761393) &amp; 0xffffffff
+	x ^= x &gt;&gt; 16
+	x = (x * 0x7feb352d) &amp; 0xffffffff
+	x ^= x &gt;&gt; 15
+	x = (x * 0x846ca68b) &amp; 0xffffffff
+	x ^= x &gt;&gt; 16
+	return x / 4294967296.0
+
+
+def _move_clock(comp, cyclic):
+	&quot;&quot;&quot;(nº de salto, fase 0..1): cada Move Every beats, o en cada golpe con Jump on Audio Hit (fase en
+	Every beats al tempo actual). Los ciclos (Circle…) sin Every, uno cada 8 beats.&quot;&quot;&quot;
+	p = comp.par
+	ev = p.Moveevery.eval()
+	if not cyclic and p.Moveonhit.eval() and p.Audio.eval() and hits(comp) &gt; 0:
+		iv = float(ev) if ev != &#x27;off&#x27; else 1.0
+		return hits(comp), min(since_hit(comp) / iv, 1.0)
+	if ev == &#x27;off&#x27;:
+		if not cyclic:
+			return 0, 1.0
+		ev = &#x27;8&#x27;
+	b = beats(comp) / float(ev)
+	k = math.floor(b)
+	return k, b - k
+
+
+def _glide(comp, ph):
+	g = val(comp, &#x27;Moveglide&#x27;)
+	return 1.0 if g &lt;= 0.0 else smooth(ph / g)
+
+
+def move_xy(comp):
+	&quot;&quot;&quot;Centro de la figura en el cuadro (−1..1 por eje). Off = Position; Circle / 8 / Wander alrededor de
+	Position; Random Jump: un punto al azar del Area en cada salto (en los ejes de Jump Axes) con Glide.&quot;&quot;&quot;
+	p = comp.par
+	x, y = val(comp, &#x27;Moveposx&#x27;), val(comp, &#x27;Moveposy&#x27;)
+	mode = p.Movemode.eval()
+	if mode == &#x27;off&#x27;:
+		return x, y
+	if mode == &#x27;jump&#x27;:
+		k, ph = _move_clock(comp, False)
+		t = _glide(comp, ph)
+		ax = p.Moveaxes.eval()
+		seed = p.Moveseed.eval()
+		out = [x, y]
+		for a, c in enumerate(&#x27;xy&#x27;):
+			if ax != &#x27;xy&#x27; and ax != c:
+				continue
+			lo, hi = val(comp, &#x27;Move%smin&#x27; % c), val(comp, &#x27;Move%smax&#x27; % c)
+			v1 = lo + (hi - lo) * _rnd(k, 31 + a, seed)
+			v0 = lo + (hi - lo) * _rnd(k - 1, 31 + a, seed)
+			out[a] = v0 + (v1 - v0) * t
+		return out[0], out[1]
+	k, ph = _move_clock(comp, True)
+	ph *= 2.0 * math.pi
+	r = val(comp, &#x27;Movesize&#x27;)
+	if mode == &#x27;circle&#x27;:
+		return x + r * math.cos(ph), y + r * math.sin(ph)
+	if mode == &#x27;eight&#x27;:
+		return x + r * math.sin(ph), y + r * 0.5 * math.sin(2.0 * ph)
+	return (x + r * 0.5 * (math.sin(ph + 1.3) + math.sin(ph * 2.0 + 4.1) * 0.6 + math.sin(ph * 3.0 + 0.7) * 0.4),
+			y + r * 0.5 * (math.sin(ph + 2.9) * 0.8 + math.sin(ph * 2.0 + 0.4) * 0.7 + math.sin(ph * 4.0 + 5.2) * 0.3))
+
+
+def jump_rot(comp, i):
+	&quot;&quot;&quot;Giro al azar (± Jump Rotate) en cada salto, con el mismo Glide.&quot;&quot;&quot;
+	p = comp.par
+	amt = val(comp, &#x27;Moverot&#x27;)
+	if not amt or p.Movemode.eval() != &#x27;jump&#x27;:
+		return 0.0
+	k, ph = _move_clock(comp, False)
+	seed = p.Moveseed.eval()
+	v1 = (_rnd(k, 41 + i, seed) * 2.0 - 1.0) * amt
+	v0 = (_rnd(k - 1, 41 + i, seed) * 2.0 - 1.0) * amt
+	return v0 + (v1 - v0) * _glide(comp, ph)
+
+
+def move_world(comp, i):
+	&quot;&quot;&quot;Desplazamiento en el mundo para que el centro de la figura caiga en move_xy del cuadro: en el plano de la
+	cámara (sigue a la órbita), a la distancia de la figura (perspectiva: semiancho = d · tan(FOV / 2), FOV
+	horizontal; orto: Ortho Size / 2).&quot;&quot;&quot;
+	x, y = move_xy(comp)
+	if x == 0.0 and y == 0.0:
+		return 0.0
+	p = comp.par
+	w, h = out_size(comp)
+	if p.Projection.eval() == &#x27;ortho&#x27;:
+		hw = val(comp, &#x27;Orthosize&#x27;) * zoom(comp) * 0.5
+	else:
+		hw = cam_dist(comp) * math.tan(math.radians(val(comp, &#x27;Fov&#x27;)) * 0.5)
+	hh = hw * h / max(w, 1)
+	# ejes de la cámara: Null de la órbita girado X → Y → Z (rord xyz) con cam_rot en grados
+	ax, ay, az = (math.radians(cam_rot(comp, j)) for j in range(3))
+	def rot(v):
+		vx, vy, vz = v
+		vy, vz = vy * math.cos(ax) - vz * math.sin(ax), vy * math.sin(ax) + vz * math.cos(ax)
+		vx, vz = vx * math.cos(ay) + vz * math.sin(ay), -vx * math.sin(ay) + vz * math.cos(ay)
+		vx, vy = vx * math.cos(az) - vy * math.sin(az), vx * math.sin(az) + vy * math.cos(az)
+		return vx, vy, vz
+	r, u = rot((1.0, 0.0, 0.0)), rot((0.0, 1.0, 0.0))
+	return r[i] * x * hw + u[i] * y * hh
+
+
+def cam_rot(comp, i):
+	&quot;&quot;&quot;Giro del Null de la órbita: X = −elevación, Y = azimut, Z = 0, + animación con Rotate Target = Camera.&quot;&quot;&quot;
+	p = comp.par
+	base = (-val(comp, &#x27;Camelev&#x27;), val(comp, &#x27;Camazim&#x27;), 0.0)[i]
+	if p.Rottarget.eval() == &#x27;camera&#x27;:
+		base += rot_anim(comp, i)
+	return base
+
+
+def size(comp):
+	return max(0.0, val(comp, &#x27;Size&#x27;)) * (1.0 + boost(comp, &#x27;Pulsesize&#x27;, &#x27;Tosize&#x27;))
+
+
+def zoom(comp):
+	&quot;&quot;&quot;Multiplicador de la distancia (u ortho) de la cámara: &lt; 1 acerca.&quot;&quot;&quot;
+	return max(0.1, 1.0 - boost(comp, &#x27;Pulsezoom&#x27;, &#x27;Tozoom&#x27;))
+
+
+def cam_dist(comp):
+	return val(comp, &#x27;Camdist&#x27;) * zoom(comp)
+
+
+def displace(comp):
+	return val(comp, &#x27;Noiseamount&#x27;) + boost(comp, &#x27;Pulsedisplace&#x27;, &#x27;Todisplace&#x27;)
+
+
+def noise_time(comp):
+	p = comp.par
+	if not val(comp, &#x27;Noisespeed&#x27;) or displace(comp) &lt;= 0.0:
+		return 0.0
+	return (beats(comp) * val(comp, &#x27;Noisespeed&#x27;)) % 1000.0
+
+
+def twist(comp):
+	return math.radians(val(comp, &#x27;Twist&#x27;) + boost(comp, &#x27;Pulsetwist&#x27;, &#x27;Totwist&#x27;))
+
+
+# ---- dimensiones animadas: Pulse / Level (+) y Swing (seno a tempo, ±) ----
+def swing(comp, amount_par):
+	&quot;&quot;&quot;Swing → X × sin(2π · beats / Every); 0 (sin leer los beats) si está apagado o la cantidad es 0.&quot;&quot;&quot;
+	p = comp.par
+	k = val(comp, amount_par)
+	ev = p.Swingevery.eval()
+	if not k or ev == &#x27;off&#x27;:
+		return 0.0
+	return k * math.sin(2.0 * math.pi * beats(comp) / float(ev))
+
+
+def dim(comp, base_par, pulse_par, level_par, swing_par, mod_key=None):
+	base = val(comp, base_par)                  # el par o su Modulate (mod_key: de la 1.1, ya no se usa)
+	return base + boost(comp, pulse_par, level_par) + swing(comp, swing_par)
+
+
+def height_scale(comp):
+	&quot;&quot;&quot;Escala Y de la geometría en reposo (alto ±1). v1.1: puede llegar casi a 0 (Modulate).&quot;&quot;&quot;
+	return max(0.001, dim(comp, &#x27;Height&#x27;, &#x27;Pulseheight&#x27;, &#x27;Toheight&#x27;, &#x27;Swingheight&#x27;, &#x27;Mht&#x27;)) / 2.0
+
+
+def torus_radius(comp):
+	return max(0.001, dim(comp, &#x27;Torusradius&#x27;, &#x27;Pulseradius&#x27;, &#x27;Toradius&#x27;, &#x27;Swingradius&#x27;, &#x27;Mtr&#x27;))
+
+
+def torus_thick(comp):
+	&quot;&quot;&quot;Grosor del tubo relativo al de reposo (0,35).&quot;&quot;&quot;
+	return max(0.001, dim(comp, &#x27;Torusthick&#x27;, &#x27;Pulsethick&#x27;, &#x27;Tothick&#x27;, &#x27;Swingthick&#x27;, &#x27;Mtt&#x27;)) / 0.35
+
+
+def point_size(comp):
+	return max(0.5, dim(comp, &#x27;Pointsize&#x27;, &#x27;Pulsepoint&#x27;, &#x27;Topoint&#x27;, &#x27;Swingpoint&#x27;))
+
+
+def coverage(comp):
+	return min(1.0, max(0.0, dim(comp, &#x27;Pointcover&#x27;, &#x27;Pulsecover&#x27;, &#x27;Tocover&#x27;, &#x27;Swingcover&#x27;)))
+
+
+# ---- Surface Lines (v1.1): solo leen beats / audio si la opción está activa ----
+def pat_on(comp):
+	return comp.par.Pattern.eval() != &#x27;off&#x27;
+
+
+def pat_warp(comp):
+	if not pat_on(comp):
+		return 0.0
+	return max(0.0, val(comp, &#x27;Patternwarp&#x27;) + boost(comp, &#x27;Pulsewarp&#x27;, &#x27;Towarp&#x27;))
+
+
+def pat_time(comp):
+	sp = val(comp, &#x27;Patternwarpspeed&#x27;)
+	if not sp or pat_warp(comp) &lt;= 0.0:
+		return 0.0
+	return (beats(comp) * sp) % 1000.0
+
+
+def pat_flow(comp):
+	&quot;&quot;&quot;Desplazamiento de las líneas (en líneas): envuelto a 1, una línea entera más es la misma imagen.&quot;&quot;&quot;
+	sp = val(comp, &#x27;Patternflow&#x27;)
+	if not sp or not pat_on(comp):
+		return 0.0
+	return (beats(comp) * sp) % 1.0
+
+
+def grad_flow(comp):
+	&quot;&quot;&quot;Desplazamiento del Gradient (en repeticiones): envuelto a 2 (con Mirror, una ida y vuelta).&quot;&quot;&quot;
+	sp = val(comp, &#x27;Gradflow&#x27;)
+	if not sp or comp.par.Fill.eval() != &#x27;gradient&#x27;:
+		return 0.0
+	return (beats(comp) * sp) % 2.0
+
+
+def pat_width(comp):
+	if not pat_on(comp):
+		return val(comp, &#x27;Patternwidth&#x27;)
+	return max(0.1, val(comp, &#x27;Patternwidth&#x27;) + boost(comp, &#x27;Pulsepatwidth&#x27;, &#x27;Topatwidth&#x27;))
+</pre></details><details class="fold src" id="src-geo_script"><summary><code>geo_script</code> <small>python · 415 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python"># geo_data: geometría de la figura generada en numpy (v1.1: sin SOPs). Una textura de 1024 texels por fila:
+#   [0, R) extremo a de las aristas · [R, 2R) extremo b · [2R, 2R + Rp) puntos · [2R + Rp, 2R + 2Rp) normales
+#   · [2R + 2Rp, 2R + 2Rp + Rt) triángulos del relleno (índices de punto i0, i1, i2)
+# Las aristas son las de los polígonos (quads, hexágonos, tapas con anillos), no las de los triángulos.
+# geo_info (edges, points, tris, erows, prows, trows) solo se reescribe si cambia.
+# Lee los pars del COMP con .eval() durante el cook: solo recocina al cambiar Shape o las divisiones.
+import math
+import numpy as np
+
+W = 1024
+SHAPES = [&#x27;sphere&#x27;, &#x27;cube&#x27;, &#x27;prism&#x27;, &#x27;cylinder&#x27;, &#x27;torus&#x27;, &#x27;pyramid&#x27;, &#x27;prism4&#x27;, &#x27;circle&#x27;, &#x27;line&#x27;]
+
+
+def onSetupParameters(scriptOp):
+	return
+
+
+def onPulse(par):
+	return
+
+
+def rows(n):
+	return max(1, -(-n // W))
+
+
+# ---- piezas ----
+def _quads(idx, wrap_u=False, wrap_v=False):
+	&quot;&quot;&quot;Quads de una rejilla de índices (filas v, columnas u).&quot;&quot;&quot;
+	a = idx
+	if wrap_u:
+		a = np.concatenate([a, a[:, :1]], 1)
+	if wrap_v:
+		a = np.concatenate([a, a[:1]], 0)
+	return np.stack([a[:-1, :-1], a[:-1, 1:], a[1:, 1:], a[1:, :-1]], -1).reshape(-1, 4)
+
+
+def _ring(k, m, rot):
+	&quot;&quot;&quot;Contorno de un polígono regular de k lados de radio 1 con m divisiones por lado: (k·m, 2).&quot;&quot;&quot;
+	ang = rot + 2.0 * math.pi * np.arange(k) / k
+	cor = np.stack([np.cos(ang), np.sin(ang)], 1)
+	t = (np.arange(m) / m)[None, :, None]
+	pts = cor[:, None, :] * (1.0 - t) + np.roll(cor, -1, 0)[:, None, :] * t
+	return pts.reshape(-1, 2)
+
+
+def _disc(ring2, C):
+	&quot;&quot;&quot;Tapa: C = 0 un solo polígono (el contorno); C ≥ 1 centro + C anillos (triángulos al centro, quads entre anillos).&quot;&quot;&quot;
+	K = len(ring2)
+	if C &lt;= 0:
+		return ring2.copy(), [np.arange(K)[None, :]]
+	P = np.concatenate([np.zeros((1, 2))] + [ring2 * (j / C) for j in range(1, C + 1)])
+	i = np.arange(K)
+	i1 = (i + 1) % K
+	faces = [np.stack([np.zeros(K, dtype=np.int64), 1 + i, 1 + i1], 1)]
+	for j in range(1, C):
+		a = 1 + (j - 1) * K
+		b = a + K
+		faces.append(np.stack([a + i, b + i, b + i1, a + i1], 1))
+	return P, faces
+
+
+class Build:
+	def __init__(self):
+		self.P = []
+		self.F = []
+		self.n = 0
+
+	def add(self, P, faces):
+		for f in faces:
+			self.F.append(np.asarray(f, dtype=np.int64) + self.n)
+		self.P.append(np.asarray(P, dtype=np.float64))
+		self.n += len(P)
+
+
+def _icosa():
+	t = (1.0 + 5.0 ** 0.5) / 2.0
+	V = np.array([[-1, t, 0], [1, t, 0], [-1, -t, 0], [1, -t, 0], [0, -1, t], [0, 1, t], [0, -1, -t], [0, 1, -t],
+				  [t, 0, -1], [t, 0, 1], [-t, 0, -1], [-t, 0, 1]], dtype=np.float64)
+	F = np.array([[0, 11, 5], [0, 5, 1], [0, 1, 7], [0, 7, 10], [0, 10, 11], [1, 5, 9], [5, 11, 4], [11, 10, 2],
+				  [10, 7, 6], [7, 1, 8], [3, 9, 4], [3, 4, 2], [3, 2, 6], [3, 6, 8], [3, 8, 9], [4, 9, 5], [2, 4, 11],
+				  [6, 2, 10], [8, 6, 7], [9, 8, 1]])
+	V /= np.linalg.norm(V, axis=1, keepdims=True)
+	# girado como el Sphere SOP geodésico de la 1.0 (un vértice en +Z): la esfera no cambia al pasar a 1.1
+	R = np.array([[-0.5, -0.309017, 0.809017], [0.688191, 0.425326, 0.587785], [-0.525731, 0.850651, 0.0]])
+	u, _, vt = np.linalg.svd(R)
+	return V @ (u @ vt).T, F
+
+
+def _geodesic(f):
+	&quot;&quot;&quot;Icosaedro subdividido (frecuencia f) proyectado a la esfera: 10 f² + 2 puntos, 20 f² triángulos.&quot;&quot;&quot;
+	V, F = _icosa()
+	I, J, loc = [], [], {}
+	for j in range(f + 1):
+		for i in range(f + 1 - j):
+			loc[(i, j)] = len(I)
+			I.append(i)
+			J.append(j)
+	I = np.array(I, dtype=np.float64)[:, None] / f
+	J = np.array(J, dtype=np.float64)[:, None] / f
+	tl = []
+	for j in range(f):
+		for i in range(f - j):
+			tl.append((loc[(i, j)], loc[(i + 1, j)], loc[(i, j + 1)]))
+			if i + j &lt; f - 1:
+				tl.append((loc[(i + 1, j)], loc[(i + 1, j + 1)], loc[(i, j + 1)]))
+	tl = np.array(tl, dtype=np.int64)
+	b = Build()
+	for a_, b_, c_ in F:
+		A, B, C = V[a_], V[b_], V[c_]
+		p = A + (B - A) * I + (C - A) * J
+		b.add(p / np.linalg.norm(p, axis=1, keepdims=True), [tl])
+	return b
+
+
+def _merge(b, line_edges=None):
+	&quot;&quot;&quot;Une los puntos repetidos (1e-5), reindexa y quita vértices repetidos seguidos de cada cara.&quot;&quot;&quot;
+	P = np.concatenate(b.P) if b.P else np.zeros((0, 3))
+	key = np.round(P * 1e5).astype(np.int64)
+	_, first, inv = np.unique(key, axis=0, return_index=True, return_inverse=True)
+	inv = inv.reshape(-1)
+	order = np.argsort(first)                       # conserva el orden de creación de los puntos
+	remap = np.empty_like(order)
+	remap[order] = np.arange(len(order))
+	inv = remap[inv]
+	P = P[first[order]]
+	faces = []
+	for F in b.F:
+		F = inv[F]
+		L = F.shape[1]
+		bad = np.zeros(len(F), dtype=bool)
+		for k in range(L):
+			bad |= F[:, k] == F[:, (k + 1) % L]
+		if bad.any():
+			for row in F[bad]:                          # caras con vértices repetidos (vértice de la pirámide)
+				r = [v for k, v in enumerate(row) if v != row[(k + 1) % L]]
+				if len(r) &gt;= 3:
+					faces.append(np.array([r], dtype=np.int64))
+			F = F[~bad]
+		if len(F):
+			faces.append(F)
+	E = inv[line_edges] if line_edges is not None else None
+	return P, faces, E
+
+
+def _dual(P, T):
+	&quot;&quot;&quot;Poliedro dual de una geodésica: un polígono por punto (12 pentágonos, el resto hexágonos) con los centros
+	de sus triángulos, ordenados alrededor del punto.&quot;&quot;&quot;
+	C = P[T].mean(1)
+	C /= np.linalg.norm(C, axis=1, keepdims=True)
+	v = T.reshape(-1)
+	f = np.repeat(np.arange(len(T)), 3)
+	n = P[v]
+	ref = np.where(np.abs(n[:, 1:2]) &lt; 0.9, np.array([[0.0, 1.0, 0.0]]), np.array([[1.0, 0.0, 0.0]]))
+	t1 = np.cross(n, ref)
+	t1 /= np.linalg.norm(t1, axis=1, keepdims=True)
+	t2 = np.cross(n, t1)
+	d = C[f] - n
+	ang = np.arctan2((d * t2).sum(1), (d * t1).sum(1))
+	o = np.lexsort((ang, v))
+	v, f = v[o], f[o]
+	cnt = np.bincount(v, minlength=len(P))
+	start = np.concatenate([[0], np.cumsum(cnt)[:-1]])
+	faces = []
+	for L in (5, 6):
+		s = start[cnt == L]
+		if len(s):
+			faces.append(f[s[:, None] + np.arange(L)[None, :]])
+	b = Build()
+	b.add(C, faces)
+	return b
+
+
+def _cubeish(n, sphere):
+	&quot;&quot;&quot;6 caras de n × n quads. sphere: cubo inflado (deformación tangente para celdas parecidas).&quot;&quot;&quot;
+	u = np.linspace(-1.0, 1.0, n + 1)
+	A, B = np.meshgrid(u, u)
+	idx = np.arange((n + 1) ** 2).reshape(n + 1, n + 1)
+	q = _quads(idx)
+	if sphere:
+		A, B = np.tan(A * math.pi / 4.0), np.tan(B * math.pi / 4.0)
+	b = Build()
+	for ax in range(3):
+		o = [k for k in range(3) if k != ax]
+		for s in (-1.0, 1.0):
+			p = np.zeros(((n + 1) ** 2, 3))
+			p[:, o[0]] = A.reshape(-1)
+			p[:, o[1]] = B.reshape(-1)
+			p[:, ax] = s
+			if sphere:
+				p /= np.linalg.norm(p, axis=1, keepdims=True)
+			else:
+				p *= 0.75                                  # lado 1,5 (como la 1.0)
+			b.add(p, [q])
+	return b
+
+
+def _uvsphere(c, r):
+	&quot;&quot;&quot;Meridianos y paralelos: c columnas, r filas; quads salvo los triángulos de los polos.&quot;&quot;&quot;
+	b = Build()
+	th = math.pi * np.arange(1, r) / r
+	ph = 2.0 * math.pi * np.arange(c) / c
+	T, PH = np.meshgrid(th, ph, indexing=&#x27;ij&#x27;)
+	p = np.stack([np.sin(T) * np.cos(PH), np.cos(T), np.sin(T) * np.sin(PH)], -1).reshape(-1, 3)
+	P = np.concatenate([[[0.0, 1.0, 0.0]], p, [[0.0, -1.0, 0.0]]])
+	idx = 1 + np.arange((r - 1) * c).reshape(r - 1, c)
+	faces = [_quads(idx, wrap_u=True)] if r &gt; 2 else []
+	i = np.arange(c)
+	i1 = (i + 1) % c
+	faces.append(np.stack([np.zeros(c, dtype=np.int64), idx[0, i1], idx[0, i]], 1))
+	last = len(P) - 1
+	faces.append(np.stack([np.full(c, last), idx[-1, i], idx[-1, i1]], 1))
+	b.add(P, faces)
+	return b
+
+
+def _lattice(m):
+	&quot;&quot;&quot;Rejilla triangular de un triángulo con m divisiones por lado: (I, J) en fracciones y sus triángulos.&quot;&quot;&quot;
+	I, J, loc = [], [], {}
+	for j in range(m + 1):
+		for i in range(m + 1 - j):
+			loc[(i, j)] = len(I)
+			I.append(i)
+			J.append(j)
+	tl = []
+	for j in range(m):
+		for i in range(m - j):
+			tl.append((loc[(i, j)], loc[(i + 1, j)], loc[(i, j + 1)]))
+			if i + j &lt; m - 1:
+				tl.append((loc[(i + 1, j)], loc[(i + 1, j + 1)], loc[(i, j + 1)]))
+	return np.array(I, dtype=np.float64)[:, None] / m, np.array(J, dtype=np.float64)[:, None] / m, np.array(tl, dtype=np.int64)
+
+
+def _polycap(k, m, rot, r):
+	&quot;&quot;&quot;Tapa de un prisma que sigue la rejilla de los lados (Cap Grid): cuadrado → m × m cuadrados;
+	triángulo → líneas paralelas a sus 3 lados (m divisiones). El borde coincide con el de los lados.&quot;&quot;&quot;
+	ang = rot + 2.0 * math.pi * np.arange(k) / k
+	c = np.stack([np.cos(ang), np.sin(ang)], 1) * r
+	if k == 4:
+		t = np.linspace(0.0, 1.0, m + 1)
+		a = c[0][None, :] + (c[1] - c[0])[None, :] * t[:, None]     # lado 0 → 1
+		d = c[3][None, :] + (c[2] - c[3])[None, :] * t[:, None]     # lado 3 → 2
+		P = a[None, :, :] + (d - a)[None, :, :] * t[:, None, None]   # [j][i]
+		return P.reshape(-1, 2), [_quads(np.arange((m + 1) ** 2).reshape(m + 1, m + 1))]
+	I, J, tl = _lattice(m)
+	P = c[0][None, :] + (c[1] - c[0])[None, :] * I + (c[2] - c[0])[None, :] * J
+	return P, [tl]
+
+
+def _tube(k, m, R, C, r1, r2, rot, grid=False):
+	&quot;&quot;&quot;Prisma / cilindro / pirámide: k lados con m divisiones, R filas a lo alto (y de −1 a 1). Tapas: con grid
+	(prismas, pirámide) la rejilla de los lados; si no, C anillos con radios (cilindro; 0 = una sola cara).&quot;&quot;&quot;
+	ring = _ring(k, m, rot)
+	K = len(ring)
+	b = Build()
+	y = np.linspace(-1.0, 1.0, R + 1)
+	rad = r1 + (r2 - r1) * (y + 1.0) / 2.0
+	p = np.zeros((R + 1, K, 3))
+	p[..., 0] = ring[None, :, 0] * rad[:, None]
+	p[..., 2] = ring[None, :, 1] * rad[:, None]
+	p[..., 1] = y[:, None]
+	b.add(p.reshape(-1, 3), [_quads(np.arange((R + 1) * K).reshape(R + 1, K), wrap_u=True)])
+	for yy, r in ((-1.0, r1), (1.0, r2)):
+		if r &lt;= 1e-9:
+			continue
+		d2, faces = _polycap(k, m, rot, r) if grid and k in (3, 4) else _disc(ring * r, 0 if grid else C)
+		b.add(np.stack([d2[:, 0], np.full(len(d2), yy), d2[:, 1]], 1), faces)
+	return b
+
+
+def _torus(rows_, cols_, R=1.0, r=0.35):
+	u = 2.0 * math.pi * np.arange(cols_) / cols_                 # alrededor del anillo
+	v = 2.0 * math.pi * np.arange(rows_) / rows_                 # alrededor del tubo
+	V, U = np.meshgrid(v, u, indexing=&#x27;ij&#x27;)
+	p = np.stack([(R + r * np.cos(V)) * np.cos(U), r * np.sin(V), (R + r * np.cos(V)) * np.sin(U)], -1).reshape(-1, 3)
+	b = Build()
+	b.add(p, [_quads(np.arange(rows_ * cols_).reshape(rows_, cols_), wrap_u=True, wrap_v=True)])
+	return b
+
+
+def build(p):
+	&quot;&quot;&quot;p: dict con shape, detail, spherepolys, segments, sidediv, cubediv, rows, caprings.
+	Devuelve P (n, 3), N (n, 3), T (t, 3) triángulos, A, B (e, 3) extremos de los segmentos de las aristas (polígonos o dual).&quot;&quot;&quot;
+	s = p[&#x27;shape&#x27;]
+	D = max(3, int(p[&#x27;detail&#x27;]))
+	ref = None                                     # orientación de las caras: hacia fuera desde el centro
+	line_edges = None
+	if s == &#x27;sphere&#x27;:
+		f = max(1, D // 3)
+		sp = p[&#x27;spherepolys&#x27;]
+		if sp == &#x27;quads&#x27;:
+			b = _uvsphere(max(3, D), max(2, D // 2))
+		elif sp == &#x27;cubesphere&#x27;:
+			b = _cubeish(max(1, D // 3), True)
+		else:
+			b = _geodesic(f)
+			if sp == &#x27;hexpent&#x27;:
+				P0, F0, _ = _merge(b)
+				b = _dual(P0, np.concatenate(F0))
+	elif s == &#x27;cube&#x27;:
+		b = _cubeish(max(1, int(p[&#x27;cubediv&#x27;])), False)
+	elif s == &#x27;torus&#x27;:
+		b = _torus(max(3, D), max(3, 2 * D))
+		ref = lambda c: np.stack([c[:, 0], np.zeros(len(c)), c[:, 2]], 1) / np.maximum(np.linalg.norm(c[:, [0, 2]], axis=1, keepdims=True), 1e-9)
+	elif s == &#x27;circle&#x27;:
+		d2, faces = _disc(_ring(max(3, int(p[&#x27;segments&#x27;])), 1, math.pi / 2.0), int(p[&#x27;caprings&#x27;]))
+		b = Build()
+		b.add(np.stack([d2[:, 0], d2[:, 1], np.zeros(len(d2))], 1), faces)
+		ref = lambda c: c - np.array([[0.0, 0.0, 1.0]])
+	elif s == &#x27;line&#x27;:
+		S = max(1, int(p[&#x27;segments&#x27;]))
+		b = Build()
+		b.add(np.stack([np.linspace(-1.0, 1.0, S + 1), np.zeros(S + 1), np.zeros(S + 1)], 1), [])
+		line_edges = np.stack([np.arange(S), np.arange(1, S + 1)], 1)
+	else:
+		R, C, m = max(1, int(p[&#x27;rows&#x27;])), max(0, int(p[&#x27;caprings&#x27;])), max(1, int(p[&#x27;sidediv&#x27;]))
+		G = bool(p[&#x27;capgrid&#x27;])
+		if s == &#x27;cylinder&#x27;:
+			b = _tube(max(3, int(p[&#x27;segments&#x27;])), 1, R, C, 1.0, 1.0, 0.0)
+		elif s == &#x27;prism&#x27;:                            # Cap Grid off: tapa plana (Cap Rings es solo del cilindro)
+			b = _tube(3, m, R, 0, 1.0, 1.0, 0.0, G)
+		elif s == &#x27;prism4&#x27;:
+			b = _tube(4, m, R, 0, 1.0, 1.0, math.pi / 4.0, G)
+		else:                                         # pyramid: vértice en y = −1, como en la 1.0
+			b = _tube(4, m, R, 0, 0.0, 1.2, math.pi / 4.0, G)
+	P, faces, E = _merge(b, line_edges)
+	# aristas de los polígonos
+	if E is None:
+		es = [np.stack([F[:, k], F[:, (k + 1) % F.shape[1]]], 1) for F in faces for k in range(F.shape[1])]
+		E = np.concatenate(es) if es else np.zeros((0, 2), dtype=np.int64)
+	E = np.sort(E, 1)
+	E = E[E[:, 0] != E[:, 1]]
+	E = np.unique(E, axis=0) if len(E) else E
+	# triángulos del relleno (abanico por polígono) orientados hacia fuera, y normales suaves por punto
+	faces_t = [F[:, [1, 2, 3, 0]] if F.shape[1] == 4 else F for F in faces]   # quads por la diagonal 1-3, como TD (cubo idéntico a la 1.0)
+	ts = [np.stack([F[:, 0], F[:, k], F[:, k + 1]], 1) for F in faces_t for k in range(1, F.shape[1] - 1)]
+	T = np.concatenate(ts) if ts else np.zeros((0, 3), dtype=np.int64)
+	N = np.zeros_like(P)
+	if len(T):
+		a, bb, c = P[T[:, 0]], P[T[:, 1]], P[T[:, 2]]
+		n = np.cross(bb - a, c - a)
+		cen = (a + bb + c) / 3.0
+		out = cen - ref(cen) if ref is not None else cen
+		flip = (n * out).sum(1) &lt; 0.0
+		T[flip] = T[flip][:, [0, 2, 1]]
+		n[flip] *= -1.0
+		for k in range(3):
+			np.add.at(N, T[:, k], n)
+	l = np.linalg.norm(N, axis=1, keepdims=True)
+	N = np.where(l &gt; 1e-12, N / np.maximum(l, 1e-12), np.array([[0.0, 0.0, 1.0]]))
+	# extremos de los segmentos que dibujan las aristas: los de los polígonos o, con Edge Set = Dual, del centro
+	# de cada cara a la mitad de cada una de sus aristas (las dos caras de una arista se unen por su mitad)
+	if p.get(&#x27;edgeset&#x27;) == &#x27;dual&#x27; and faces:
+		cen, ea, eb, fid = [], [], [], []
+		off = 0
+		for F in faces:
+			L = F.shape[1]
+			cen.append(P[F].mean(1))
+			for k in range(L):
+				ea.append(F[:, k])
+				eb.append(F[:, (k + 1) % L])
+				fid.append(off + np.arange(len(F)))
+			off += len(F)
+		C = np.concatenate(cen)
+		ea, eb, fid = np.concatenate(ea), np.concatenate(eb), np.concatenate(fid)
+		A, B = C[fid], (P[ea] + P[eb]) * 0.5
+		if s == &#x27;sphere&#x27;:                              # sobre la superficie (en caras curvas el centro queda dentro)
+			A /= np.linalg.norm(A, axis=1, keepdims=True)
+			B /= np.linalg.norm(B, axis=1, keepdims=True)
+		elif s == &#x27;torus&#x27;:
+			def onto(X):
+				ring = X * np.array([[1.0, 0.0, 1.0]])
+				ring /= np.maximum(np.linalg.norm(ring, axis=1, keepdims=True), 1e-9)
+				d = X - ring
+				return ring + 0.35 * d / np.maximum(np.linalg.norm(d, axis=1, keepdims=True), 1e-9)
+			A, B = onto(A), onto(B)
+	else:
+		A, B = P[E[:, 0]], P[E[:, 1]]
+	return P.astype(np.float32), N.astype(np.float32), T, A.astype(np.float32), B.astype(np.float32)
+
+
+def params(comp):
+	c = comp.par
+	return {&#x27;shape&#x27;: c.Shape.eval(), &#x27;detail&#x27;: c.Detail.eval(), &#x27;spherepolys&#x27;: c.Spherepolys.eval(),
+			&#x27;segments&#x27;: c.Segments.eval(), &#x27;sidediv&#x27;: c.Sidediv.eval(), &#x27;cubediv&#x27;: c.Cubediv.eval(),
+			&#x27;rows&#x27;: c.Rows.eval(), &#x27;caprings&#x27;: c.Caprings.eval(), &#x27;capgrid&#x27;: c.Capgrid.eval(), &#x27;edgeset&#x27;: c.Edgeset.eval()}
+
+
+def onCook(scriptOp):
+	comp = scriptOp.parent()
+	P, N, T, A, B = build(params(comp))
+	ne, npt, nt = len(A), len(P), len(T)
+	re, rp, rt = rows(ne), rows(npt), rows(nt)
+	img = np.zeros((2 * re + 2 * rp + rt, W, 4), dtype=np.float32)
+
+	def put(row0, arr, nrows, w=1.0):
+		flat = np.zeros((nrows * W, 4), dtype=np.float32)
+		flat[:len(arr), :3] = arr
+		flat[:len(arr), 3] = w
+		img[row0:row0 + nrows] = flat.reshape(nrows, W, 4)
+	if ne:
+		put(0, A, re)
+		put(re, B, re)
+	if npt:
+		put(2 * re, P, rp)
+		put(2 * re + rp, N, rp)
+	if nt:
+		put(2 * re + 2 * rp, T.astype(np.float32), rt)        # índices exactos en float32 hasta 16 M
+	scriptOp.copyNumpyArray(img)
+	t = comp.op(&#x27;geo_info&#x27;)
+	new = [[&#x27;edges&#x27;, str(ne)], [&#x27;points&#x27;, str(npt)], [&#x27;tris&#x27;, str(nt)], [&#x27;erows&#x27;, str(re)], [&#x27;prows&#x27;, str(rp)], [&#x27;trows&#x27;, str(rt)]]
+	if [[c.val for c in r] for r in t.rows()] != new:
+		t.clear()
+		t.appendRows(new)
+	return
+</pre></details><details class="fold src" id="src-param_exec"><summary><code>param_exec</code> <small>python · 23 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python">def onValueChange(par, prev):
+	return
+
+def onValuesChanged(changes):
+	return
+
+def onPulse(par):
+	if par.name == &#x27;Resync&#x27;:
+		op(&#x27;util&#x27;).module.resync(parent())
+	return
+
+def onExpressionChange(par, val, prev):
+	return
+
+def onExportChange(par, val, prev):
+	return
+
+def onEnableChange(par, val, prev):
+	return
+
+def onModeChange(par, val, prev):
+	return
+</pre></details><details class="fold src" id="src-ol_h_shader"><summary><code>ol_h_shader</code> <small>glsl · 20 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="glsl">// ol_h: distancia horizontal (px) al píxel de borde más cercano, hasta R
+uniform vec4 uOl;       // y = R (px)
+out vec4 fragColor;
+void main()
+{
+	ivec2 p = ivec2(gl_FragCoord.xy);
+	int w = textureSize(sTD2DInputs[0], 0).x;
+	int R = int(uOl.y + 0.5);
+	float m = 1e4;
+	for (int dx = -16; dx &lt;= 16; dx++)
+	{
+		if (abs(dx) &gt; R) continue;
+		int x = p.x + dx;
+		if (x &lt; 0 || x &gt;= w) continue;
+		if (texelFetch(sTD2DInputs[0], ivec2(x, p.y), 0).r &gt; 0.5)
+			m = min(m, abs(float(dx)));
+	}
+	fragColor = vec4(m, 0.0, 0.0, 1.0);
+}
+</pre></details><details class="fold src" id="src-ol_v_shader"><summary><code>ol_v_shader</code> <small>glsl · 22 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="glsl">// ol_v: distancia euclídea = min(h(y + dy)² + dy²); línea de ancho W centrada en el borde, premultiplicada
+uniform vec4 uOl;       // y = R (px), z = ancho W (px)
+uniform vec4 uLineCol;
+out vec4 fragColor;
+void main()
+{
+	ivec2 p = ivec2(gl_FragCoord.xy);
+	int h = textureSize(sTD2DInputs[0], 0).y;
+	int R = int(uOl.y + 0.5);
+	float m2 = 1e8;
+	for (int dy = -16; dy &lt;= 16; dy++)
+	{
+		if (abs(dy) &gt; R) continue;
+		int y = p.y + dy;
+		if (y &lt; 0 || y &gt;= h) continue;
+		float hx = texelFetch(sTD2DInputs[0], ivec2(p.x, y), 0).r;
+		m2 = min(m2, hx * hx + float(dy * dy));
+	}
+	float a = clamp(uOl.z * 0.5 - sqrt(m2) + 0.5, 0.0, 1.0) * uLineCol.a;
+	fragColor = TDOutputSwizzle(vec4(uLineCol.rgb * a, a));
+}
+</pre></details><details class="fold src" id="src-fill_mat_pixel"><summary><code>fill_mat_pixel</code> <small>glsl · 177 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="glsl">// fill_mat (pixel): solo profundidad / Flat / Toon / Gradient + Surface Lines (Visible); premultiplicado
+uniform vec4 uFillM;    // x = modo (0 solo profundidad, 1 flat, 2 toon, 3 gradient), y = pasos toon, z = facetado, w = eje (0 altura, 1 profundidad, 2 borde)
+uniform vec4 uColA;
+uniform vec4 uColB;
+uniform vec4 uColC;
+uniform vec4 uLight;    // xyz = luz (mundo), w = colores del gradiente
+uniform vec4 uDepth;    // x = distancia de la cámara, y = radio aprox.
+uniform vec4 uGrad;     // x = Start, y = End, z = Mid (color 2), w = Bands (0 = suave)
+uniform vec4 uGrad2;    // x = Repeat, y = Mirror, z = Flow (desplazamiento), w = ángulo en pantalla (rad)
+uniform vec4 uGradAx;   // xyz = eje propio (objeto)
+uniform vec4 uScr;      // xy = resolución de salida
+uniform vec4 uLit;      // x = Ambient, y = Fill Light, z = Specular, w = Gloss
+uniform vec4 uLit2;     // x = Rim, y = Rim Power, z = Bands (0 = suave)
+in vec3 vView;
+in vec3 vNrm;
+in vec3 vRest;
+in vec3 vLightV;
+layout(location = 0) out vec4 oFragColor;
+layout(location = 1) out vec4 oData;            // profundidad lineal y máscara, para el contorno (Outline)
+
+// ---- Surface Lines (v1.1): líneas sobre la superficie con ancho exacto en px (fwidth), en el relleno o en pattern_mat ----
+uniform vec4 uPat;      // x = tipo (0 off, 1 contours, 2 meridians, 3 contours + meridians, 4 hatch, 5 cross hatch), y = nº de contornos, z = meridianos, w = ancho (px)
+uniform vec4 uPat2;     // x = Warp, y = escala del Warp, z = tiempo del Warp, w = Flow (desplazamiento, en líneas)
+uniform vec4 uPat3;     // x = estilo (0 solid, 1 dashed, 2 dotted), y = guiones, z = largo del guion, w = Shade → Width
+uniform vec4 uPat4;     // xyz = eje (objeto), w = separación del rayado (px)
+uniform vec4 uPat5;     // x = ángulo del rayado (rad), y = facetado
+uniform vec4 uPatCol;
+const float PTAU = 6.28318530718;
+uint PHash(uvec3 q)
+{
+	uint h = q.x * 73856093u ^ q.y * 19349663u ^ q.z * 83492791u;
+	h ^= h &gt;&gt; 16; h *= 0x7feb352du;
+	h ^= h &gt;&gt; 15; h *= 0x846ca68bu;
+	h ^= h &gt;&gt; 16; return h;
+}
+float PCorner(ivec3 i) { return float(PHash(uvec3(i + 4096)) &amp; 0xFFFFu) / 32767.5 - 1.0; }
+float PNoise(vec3 p)                            // ruido de valor 3D suave en [−1, 1]
+{
+	ivec3 i = ivec3(floor(p));
+	vec3 f = fract(p);
+	f = f * f * (3.0 - 2.0 * f);
+	float x00 = mix(PCorner(i), PCorner(i + ivec3(1, 0, 0)), f.x);
+	float x10 = mix(PCorner(i + ivec3(0, 1, 0)), PCorner(i + ivec3(1, 1, 0)), f.x);
+	float x01 = mix(PCorner(i + ivec3(0, 0, 1)), PCorner(i + ivec3(1, 0, 1)), f.x);
+	float x11 = mix(PCorner(i + ivec3(0, 1, 1)), PCorner(i + ivec3(1, 1, 1)), f.x);
+	return mix(mix(x00, x10, f.y), mix(x01, x11, f.y), f.z);
+}
+// derivada de una coordenada cíclica (ángulo × nº entero): sin el salto de la costura
+float PCyclicFw(float g) { return min(fwidth(g), fwidth(fract(g + 0.5))); }
+// cobertura de una familia de líneas: f = coordenada (una línea por entero), fw = su derivada, g / fwg = coordenada a lo largo
+float PLayer(float f, float fw, float g, float fwg, float hw)
+{
+	if (hw &lt;= 0.0 || fw &lt; 1e-5) return 0.0;                         // cara perpendicular al eje (tapa): sin líneas
+	float dA = abs(fract(f + 0.5) - 0.5) / fw;                      // px a la línea más cercana
+	int st = int(uPat3.x + 0.5);
+	if (st == 2)                                                    // Dotted: puntos redondos a lo largo
+	{
+		float dB = abs(fract(g) - 0.5) / max(fwg, 1e-6);
+		return clamp(hw - length(vec2(dA, dB)) + 0.5, 0.0, 1.0);
+	}
+	float c = clamp(hw - dA + 0.5, 0.0, 1.0);
+	if (st == 1)                                                    // Dashed: guiones de largo Dash Length
+	{
+		float half_ = uPat3.z * 0.5;
+		c *= clamp((half_ - abs(fract(g) - half_)) / max(fwg, 1e-6) + 0.5, 0.0, 1.0);
+	}
+	return c;
+}
+float Pattern(vec3 rest, vec3 N, vec3 L)
+{
+	int ty = int(uPat.x + 0.5);
+	vec3 a = normalize(uPat4.xyz);
+	vec3 t1 = normalize(cross(a, abs(a.x) &lt; 0.9 ? vec3(1.0, 0.0, 0.0) : vec3(0.0, 1.0, 0.0)));
+	vec3 t2 = cross(a, t1);
+	float h = dot(rest, a);                                         // altura a lo largo del eje
+	float ang = atan(dot(rest, t2), dot(rest, t1)) / PTAU;          // vuelta alrededor del eje (−0,5..0,5)
+	float wn = uPat2.x != 0.0 ? PNoise(rest * uPat2.y + vec3(0.0, uPat2.z, uPat2.z * 0.7)) * uPat2.x : 0.0;
+	float sh = dot(N, L) * 0.5 + 0.5;                               // 0 en la sombra, 1 en la luz
+	float k = uPat3.w;                                              // Shade → Width: &gt; 0 más gruesas en la sombra, &lt; 0 en la luz
+	float tt = k &gt;= 0.0 ? 1.0 - sh : sh;
+	float hw = uPat.w * 0.5 * mix(1.0, 2.0 * tt, abs(k));
+	float hw2 = uPat.w * 0.5 * mix(1.0, 2.0 * max(0.0, 2.0 * tt - 1.0), abs(k));   // 2.ª trama: solo la mitad más marcada
+	// todas las derivadas aquí, fuera de ramas que dependan del píxel
+	float fc = (h + wn) * uPat.y * 0.5 + uPat2.w;                   // Contours
+	float fwc = fwidth(fc);
+	float fm = (ang + wn * 0.25) * floor(uPat.z + 0.5);             // Meridians (nº entero: cierran la vuelta)
+	float fwm = PCyclicFw(fm);
+	float gc = ang * uPat3.y;                                       // a lo largo de un contorno (vuelta)
+	float fwgc = PCyclicFw(gc);
+	float gm = h * uPat3.y * 0.5;                                   // a lo largo de un meridiano (altura)
+	float fwgm = fwidth(gm);
+	vec2 sp = gl_FragCoord.xy / max(uPat4.w, 1.0);                  // rayado en pantalla
+	vec2 hd = vec2(cos(uPat5.x), sin(uPat5.x));
+	float s1 = dot(sp, hd), s2 = dot(sp, vec2(-hd.y, hd.x));
+	float fws1 = fwidth(s1), fws2 = fwidth(s2);
+	float cov = 0.0;
+	if (ty == 1 || ty == 3) cov = max(cov, PLayer(fc, fwc, gc, fwgc, hw));
+	if (ty == 2 || ty == 3) cov = max(cov, PLayer(fm, fwm, gm, fwgm, hw));
+	if (ty == 4 || ty == 5) cov = max(cov, PLayer(s1, fws1, s2 * 0.5, fws2 * 0.5, hw));
+	if (ty == 5)                                                    // 2.ª trama: con Shade → Width, solo en la mitad marcada
+		cov = max(cov, PLayer(s2, fws2, s1 * 0.5, fws1 * 0.5, hw2));
+	return cov;
+}
+// ---- fin Surface Lines ----
+
+void main()
+{
+	TDCheckDiscard();
+	oData = vec4(-vView.z, 1.0, 0.0, 1.0);
+	int mode = int(uFillM.x + 0.5);
+	vec3 V = normalize(-vView);
+	vec3 N = uFillM.z &gt; 0.5 ? normalize(cross(dFdx(vView), dFdy(vView))) : normalize(vNrm);
+	if (dot(N, V) &lt; 0.0) N = -N;
+	float pc = uPat.x &gt; 0.5 ? Pattern(vRest, N, normalize(vLightV)) : 0.0;
+	vec4 lc = vec4(uPatCol.rgb * uPatCol.a, uPatCol.a) * pc;            // Surface Lines encima del relleno
+	if (mode == 0)
+	{
+		oFragColor = TDOutputSwizzle(lc);         // sin relleno: solo tapa (profundidad) y las Surface Lines
+		return;
+	}
+	vec4 c;
+	if (mode == 1)
+		c = uColA;
+	else if (mode == 2)
+	{
+		float d = dot(N, normalize(vLightV)) * 0.5 + 0.5;   // luz fija en el mundo
+		float n = max(uFillM.y, 2.0);
+		float s = min(floor(d * n), n - 1.0) / (n - 1.0);
+		c = mix(uColB, uColA, s);
+	}
+	else if (mode == 3)
+	{
+		// Gradient (v1.1): coordenada por eje → Start / End → Repeat + Flow (Mirror = ida y vuelta) → Bands → colores
+		int ax = int(uFillM.w + 0.5);
+		vec2 sc = (gl_FragCoord.xy - uScr.xy * 0.5) / max(uScr.y, 1.0);   // pantalla, alto = 1
+		float t = ax == 0 ? vRest.y * 0.5 + 0.5
+				: ax == 1 ? (-vView.z - (uDepth.x - uDepth.y)) / (2.0 * uDepth.y)
+				: ax == 2 ? 1.0 - abs(dot(N, V))
+				: ax == 3 ? dot(vRest, normalize(uGradAx.xyz)) * 0.5 + 0.5
+				: dot(sc, vec2(cos(uGrad2.w), sin(uGrad2.w))) + 0.5;
+		float e = uGrad.y - uGrad.x;
+		t = (t - uGrad.x) / (abs(e) &lt; 1e-4 ? 1e-4 : e);
+		if (uGrad2.x != 1.0 || uGrad2.y &gt; 0.5 || uGrad2.z != 0.0)
+		{
+			t = t * uGrad2.x + uGrad2.z;
+			t = uGrad2.y &gt; 0.5 ? 1.0 - abs(fract(t * 0.5) * 2.0 - 1.0) : fract(t);
+		}
+		t = clamp(t, 0.0, 1.0);
+		float nb = floor(uGrad.w + 0.5);
+		if (nb &gt;= 2.0)
+			t = min(floor(t * nb), nb - 1.0) / (nb - 1.0);                // Bands: tramos planos
+		float mid = clamp(uGrad.z, 0.001, 0.999);
+		c = uLight.w &gt; 2.5 ? (t &lt; mid ? mix(uColA, uColB, t / mid) : mix(uColB, uColC, (t - mid) / (1.0 - mid))) : mix(uColA, uColB, t);
+	}
+	else
+	{
+		// Lit (v1.1): luz principal (Color 2 → Color 1) + ambiente + relleno desde la cámara + brillo especular y
+		// borde en Color 3; Bands lo pasa a tramos (look toon con brillo)
+		vec3 L = normalize(vLightV);
+		float d = max(dot(N, L), 0.0);
+		float nb = floor(uLit2.z + 0.5);
+		if (nb &gt;= 2.0)
+			d = min(floor(d * nb), nb - 1.0) / (nb - 1.0);
+		float lit = clamp(uLit.x + (1.0 - uLit.x) * d + uLit.y * max(dot(N, V), 0.0) * 0.5, 0.0, 1.0);
+		c = mix(uColB, uColA, lit);
+		float sp = pow(max(dot(N, normalize(L + V)), 0.0), max(uLit.w, 1.0)) * uLit.z;
+		float rim = pow(1.0 - max(dot(N, V), 0.0), max(uLit2.y, 0.1)) * uLit2.x;
+		if (nb &gt;= 2.0)
+		{
+			sp = step(0.5, sp) * uLit.z;
+			rim = step(0.5, rim) * uLit2.x;
+		}
+		c.rgb += uColC.rgb * uColC.a * (sp + rim);
+	}
+	oFragColor = TDOutputSwizzle(lc + vec4(c.rgb * c.a, c.a) * (1.0 - lc.a));
+}
+</pre></details><details class="fold src" id="src-ol_edge_shader"><summary><code>ol_edge_shader</code> <small>glsl · 23 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="glsl">// ol_edge: píxeles de la figura junto al fondo o en el lado cercano de un salto de profundidad
+uniform vec4 uOl;       // x = salto mínimo (unidades del mundo)
+out vec4 fragColor;
+void main()
+{
+	ivec2 p = ivec2(gl_FragCoord.xy);
+	ivec2 sz = textureSize(sTD2DInputs[0], 0);
+	vec4 c = texelFetch(sTD2DInputs[0], p, 0);
+	float e = 0.0;
+	if (c.y &gt;= 0.5)                                              // con antialias 4× la máscara va en pasos de 0,25: el 0,5 cuenta como dentro
+	{
+		float z = c.x / c.y;                                     // con antialias, la profundidad viene ponderada
+		ivec2 nb[4] = ivec2[](ivec2(1, 0), ivec2(-1, 0), ivec2(0, 1), ivec2(0, -1));
+		for (int k = 0; k &lt; 4; k++)
+		{
+			vec4 n = texelFetch(sTD2DInputs[0], clamp(p + nb[k], ivec2(0), sz - 1), 0);
+			if (n.y &lt; 0.5 || n.x / max(n.y, 1e-4) - z &gt; uOl.x)
+				e = 1.0;
+		}
+	}
+	fragColor = vec4(e, 0.0, 0.0, 1.0);
+}
+</pre></details><details class="fold src" id="src-edges_mat_pixel"><summary><code>edges_mat_pixel</code> <small>glsl · 14 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="glsl">// edges_mat (pixel): borde suave de 1 px; premultiplicado
+uniform vec4 uLineCol;
+in vec2 vData;
+layout(location = 0) out vec4 oFragColor;
+layout(location = 1) out vec4 oData;
+void main()
+{
+	TDCheckDiscard();
+	oData = vec4(0.0);
+	float a = clamp(vData.y - abs(vData.x), 0.0, 1.0) * uLineCol.a;
+	if (a &lt; 0.002) discard;
+	oFragColor = TDOutputSwizzle(vec4(uLineCol.rgb * a, a));
+}
+</pre></details><details class="fold src" id="src-fill_mat_vertex"><summary><code>fill_mat_vertex</code> <small>glsl · 115 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="glsl">// fill_mat (vertex): una instancia = un triángulo de geo_data (v1.1); la esquina sale del triángulo molde.
+// Posición y normal en el espacio de la cámara; posición en reposo para el gradiente
+uniform sampler2D sGeo;
+uniform vec4 uGeo;      // x = filas de aristas (R), y = filas de puntos (Rp), z = nº de triángulos, w = triángulos por lote
+out vec3 vView;
+out vec3 vNrm;
+out vec3 vRest;
+out vec3 vLightV;       // luz (fija en el mundo) en el espacio de la cámara
+uniform vec4 uLight;
+
+uniform vec4 uXf;       // x, y, z = giro del objeto (rad), w = tamaño
+uniform vec4 uShape;    // x = forma, y = escala de alto, z = radio del toro, w = grosor del toro (× reposo 0,35)
+mat3 RotXYZ(vec3 a)
+{
+	float cx = cos(a.x), sx = sin(a.x), cy = cos(a.y), sy = sin(a.y), cz = cos(a.z), sz = sin(a.z);
+	mat3 rx = mat3(1.0, 0.0, 0.0,  0.0, cx, sx,  0.0, -sx, cx);
+	mat3 ry = mat3(cy, 0.0, -sy,  0.0, 1.0, 0.0,  sy, 0.0, cy);
+	mat3 rz = mat3(cz, sz, 0.0,  -sz, cz, 0.0,  0.0, 0.0, 1.0);
+	return rz * ry * rx;
+}
+// dimensiones de la forma (sobre la geometría en reposo: alto ±1, toro de radio 1 y grosor 0,35)
+bool HasHeight() { int k = int(uShape.x + 0.5); return k == 2 || k == 3 || k == 5 || k == 6; }
+vec3 ShapeXform(vec3 p)
+{
+	if (int(uShape.x + 0.5) == 4)
+	{
+		float l = length(p.xz);
+		vec3 dir = l &gt; 1e-6 ? vec3(p.x / l, 0.0, p.z / l) : vec3(1.0, 0.0, 0.0);
+		return dir * uShape.z + (p - dir) * uShape.w;          // centro del tubo + desplazamiento escalado
+	}
+	if (HasHeight())
+		p.y *= uShape.y;
+	return p;
+}
+vec3 ShapeNrm(vec3 n)
+{
+	return HasHeight() ? normalize(vec3(n.x, n.y / max(uShape.y, 1e-3), n.z)) : n;
+}
+// ---- deformación (fase 2) ----
+uniform vec4 uDeform;   // x = Noise Displace (+ Pulse / Level), y = escala del ruido, z = tiempo, w = Twist (rad por unidad de alto)
+uint DHash(uvec3 q)
+{
+	uint h = q.x * 73856093u ^ q.y * 19349663u ^ q.z * 83492791u;
+	h ^= h &gt;&gt; 16; h *= 0x7feb352du;
+	h ^= h &gt;&gt; 15; h *= 0x846ca68bu;
+	h ^= h &gt;&gt; 16; return h;
+}
+float DCorner(ivec3 i) { return float(DHash(uvec3(i + 4096)) &amp; 0xFFFFu) / 32767.5 - 1.0; }
+// ruido de valor 3D suave en [−1, 1]
+float VNoise(vec3 p)
+{
+	ivec3 i = ivec3(floor(p));
+	vec3 f = fract(p);
+	f = f * f * (3.0 - 2.0 * f);
+	float x00 = mix(DCorner(i), DCorner(i + ivec3(1, 0, 0)), f.x);
+	float x10 = mix(DCorner(i + ivec3(0, 1, 0)), DCorner(i + ivec3(1, 1, 0)), f.x);
+	float x01 = mix(DCorner(i + ivec3(0, 0, 1)), DCorner(i + ivec3(1, 0, 1)), f.x);
+	float x11 = mix(DCorner(i + ivec3(0, 1, 1)), DCorner(i + ivec3(1, 1, 1)), f.x);
+	return mix(mix(x00, x10, f.y), mix(x01, x11, f.y), f.z);
+}
+// hacia fuera: desde el centro (o desde el centro del tubo en el toro)
+vec3 DeformDir(vec3 p)
+{
+	if (int(uShape.x + 0.5) == 4)
+	{
+		float l = length(p.xz);
+		vec3 d = l &gt; 1e-6 ? vec3(p.x / l, 0.0, p.z / l) : vec3(1.0, 0.0, 0.0);
+		p -= d * uShape.z;
+	}
+	float l = length(p);
+	return l &gt; 1e-6 ? p / l : vec3(0.0, 1.0, 0.0);
+}
+vec3 Deform(vec3 p)
+{
+	if (uDeform.w != 0.0)
+	{
+		float a = uDeform.w * p.y;                               // Twist: giro sobre Y según la altura
+		float c = cos(a), s = sin(a);
+		p.xz = mat2(c, s, -s, c) * p.xz;
+	}
+	if (uDeform.x != 0.0)
+		p += DeformDir(p) * VNoise(p * uDeform.y + vec3(0.0, uDeform.z, uDeform.z * 0.7)) * uDeform.x;
+	return p;
+}
+// ---- fin deformación ----
+uniform vec4 uMove;     // xyz = desplazamiento en el mundo (Move de build2: la figura por la pantalla)
+vec3 ObjToWorld(vec3 p) { return RotXYZ(uXf.xyz) * (Deform(ShapeXform(p)) * uXf.w) + uMove.xyz; }
+vec3 NrmToWorld(vec3 n) { return RotXYZ(uXf.xyz) * ShapeNrm(n); }
+
+void main()
+{
+	int R = int(uGeo.x + 0.5), Rp = int(uGeo.y + 0.5);
+	vec3 t = TDPos();                                          // molde: (esquina, nº en el lote, 0)
+	int k = int(t.x + 0.5);
+	int i = TDInstanceID() * int(uGeo.w + 0.5) + int(t.y + 0.5);
+	if (i &gt;= int(uGeo.z + 0.5))
+	{
+		gl_Position = vec4(2.0, 2.0, 2.0, 1.0);                // lote incompleto: triángulo a un punto, fuera
+		vView = vNrm = vRest = vLightV = vec3(0.0);
+		return;
+	}
+	vec4 tri = texelFetch(sGeo, ivec2(i % 1024, 2 * R + 2 * Rp + i / 1024), 0);
+	int pi = int((k == 0 ? tri.x : k == 1 ? tri.y : tri.z) + 0.5);
+	ivec2 pc = ivec2(pi % 1024, 2 * R + pi / 1024);
+	vec3 p = texelFetch(sGeo, pc, 0).xyz;
+	vec3 n = texelFetch(sGeo, pc + ivec2(0, Rp), 0).xyz;
+	vRest = p;
+	mat4 C = uTDMats[TDCameraIndex()].cam;
+	vec4 view = C * vec4(ObjToWorld(p), 1.0);
+	vView = view.xyz;
+	vNrm = mat3(C) * NrmToWorld(n);
+	vLightV = mat3(C) * uLight.xyz;
+	gl_Position = uTDMats[TDCameraIndex()].proj * view;
+}
+</pre></details><details class="fold src" id="src-edges_mat_vertex"><summary><code>edges_mat_vertex</code> <small>glsl · 114 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="glsl">// edges_mat (vertex): una instancia = una arista; la tira se ensancha en px de pantalla
+uniform sampler2D sGeo;
+uniform vec4 uEdge;     // x = filas de aristas, y = ancho (px), z = sesgo hacia la cámara (unidades del mundo)
+uniform vec4 uRes;
+out vec2 vData;         // x = px de través (con signo), y = medio ancho
+
+uniform vec4 uXf;       // x, y, z = giro del objeto (rad), w = tamaño
+uniform vec4 uShape;    // x = forma, y = escala de alto, z = radio del toro, w = grosor del toro (× reposo 0,35)
+mat3 RotXYZ(vec3 a)
+{
+	float cx = cos(a.x), sx = sin(a.x), cy = cos(a.y), sy = sin(a.y), cz = cos(a.z), sz = sin(a.z);
+	mat3 rx = mat3(1.0, 0.0, 0.0,  0.0, cx, sx,  0.0, -sx, cx);
+	mat3 ry = mat3(cy, 0.0, -sy,  0.0, 1.0, 0.0,  sy, 0.0, cy);
+	mat3 rz = mat3(cz, sz, 0.0,  -sz, cz, 0.0,  0.0, 0.0, 1.0);
+	return rz * ry * rx;
+}
+// dimensiones de la forma (sobre la geometría en reposo: alto ±1, toro de radio 1 y grosor 0,35)
+bool HasHeight() { int k = int(uShape.x + 0.5); return k == 2 || k == 3 || k == 5 || k == 6; }
+vec3 ShapeXform(vec3 p)
+{
+	if (int(uShape.x + 0.5) == 4)
+	{
+		float l = length(p.xz);
+		vec3 dir = l &gt; 1e-6 ? vec3(p.x / l, 0.0, p.z / l) : vec3(1.0, 0.0, 0.0);
+		return dir * uShape.z + (p - dir) * uShape.w;          // centro del tubo + desplazamiento escalado
+	}
+	if (HasHeight())
+		p.y *= uShape.y;
+	return p;
+}
+vec3 ShapeNrm(vec3 n)
+{
+	return HasHeight() ? normalize(vec3(n.x, n.y / max(uShape.y, 1e-3), n.z)) : n;
+}
+// ---- deformación (fase 2) ----
+uniform vec4 uDeform;   // x = Noise Displace (+ Pulse / Level), y = escala del ruido, z = tiempo, w = Twist (rad por unidad de alto)
+uint DHash(uvec3 q)
+{
+	uint h = q.x * 73856093u ^ q.y * 19349663u ^ q.z * 83492791u;
+	h ^= h &gt;&gt; 16; h *= 0x7feb352du;
+	h ^= h &gt;&gt; 15; h *= 0x846ca68bu;
+	h ^= h &gt;&gt; 16; return h;
+}
+float DCorner(ivec3 i) { return float(DHash(uvec3(i + 4096)) &amp; 0xFFFFu) / 32767.5 - 1.0; }
+// ruido de valor 3D suave en [−1, 1]
+float VNoise(vec3 p)
+{
+	ivec3 i = ivec3(floor(p));
+	vec3 f = fract(p);
+	f = f * f * (3.0 - 2.0 * f);
+	float x00 = mix(DCorner(i), DCorner(i + ivec3(1, 0, 0)), f.x);
+	float x10 = mix(DCorner(i + ivec3(0, 1, 0)), DCorner(i + ivec3(1, 1, 0)), f.x);
+	float x01 = mix(DCorner(i + ivec3(0, 0, 1)), DCorner(i + ivec3(1, 0, 1)), f.x);
+	float x11 = mix(DCorner(i + ivec3(0, 1, 1)), DCorner(i + ivec3(1, 1, 1)), f.x);
+	return mix(mix(x00, x10, f.y), mix(x01, x11, f.y), f.z);
+}
+// hacia fuera: desde el centro (o desde el centro del tubo en el toro)
+vec3 DeformDir(vec3 p)
+{
+	if (int(uShape.x + 0.5) == 4)
+	{
+		float l = length(p.xz);
+		vec3 d = l &gt; 1e-6 ? vec3(p.x / l, 0.0, p.z / l) : vec3(1.0, 0.0, 0.0);
+		p -= d * uShape.z;
+	}
+	float l = length(p);
+	return l &gt; 1e-6 ? p / l : vec3(0.0, 1.0, 0.0);
+}
+vec3 Deform(vec3 p)
+{
+	if (uDeform.w != 0.0)
+	{
+		float a = uDeform.w * p.y;                               // Twist: giro sobre Y según la altura
+		float c = cos(a), s = sin(a);
+		p.xz = mat2(c, s, -s, c) * p.xz;
+	}
+	if (uDeform.x != 0.0)
+		p += DeformDir(p) * VNoise(p * uDeform.y + vec3(0.0, uDeform.z, uDeform.z * 0.7)) * uDeform.x;
+	return p;
+}
+// ---- fin deformación ----
+uniform vec4 uMove;     // xyz = desplazamiento en el mundo (Move de build2: la figura por la pantalla)
+vec3 ObjToWorld(vec3 p) { return RotXYZ(uXf.xyz) * (Deform(ShapeXform(p)) * uXf.w) + uMove.xyz; }
+vec3 NrmToWorld(vec3 n) { return RotXYZ(uXf.xyz) * ShapeNrm(n); }
+
+vec2 toPx(vec4 c) { return c.xy / c.w * uRes.xy * 0.5; }
+void main()
+{
+	int i = TDInstanceID();
+	int R = int(uEdge.x + 0.5);
+	ivec2 ci = ivec2(i % 1024, i / 1024);
+	vec3 a = texelFetch(sGeo, ci, 0).xyz;
+	vec3 b = texelFetch(sGeo, ci + ivec2(0, R), 0).xyz;
+	mat4 C = uTDMats[TDCameraIndex()].cam, Pm = uTDMats[TDCameraIndex()].proj;
+	// sesgo en el espacio de la cámara (en NDC, con perspectiva, valía ~0,3 unidades a 9 de distancia)
+	vec4 va = C * vec4(ObjToWorld(a), 1.0);
+	vec4 vb = C * vec4(ObjToWorld(b), 1.0);
+	va.xyz += normalize(-va.xyz) * uEdge.z;
+	vb.xyz += normalize(-vb.xyz) * uEdge.z;
+	vec4 ca = Pm * va;
+	vec4 cb = Pm * vb;
+	vec3 P0 = TDPos();
+	float u = clamp(P0.x + 0.5, 0.0, 1.0);
+	float side = P0.y &gt; 0.0 ? 1.0 : -1.0;
+	vec2 dir = toPx(cb) - toPx(ca);
+	dir = dot(dir, dir) &gt; 1e-8 ? normalize(dir) : vec2(1.0, 0.0);
+	float hw = (uEdge.y * 0.5 + 1.0) * clamp(uXf.w / 0.05, 0.0, 1.0);   // +1 px de borde suave; con la figura a ~0 (Modulate), nada
+	vec4 c0 = mix(ca, cb, u);
+	vec2 off = vec2(-dir.y, dir.x) * side * hw + dir * (u * 2.0 - 1.0) * hw * 0.5;   // ancho + media tapa en los extremos
+	c0.xy += off / (uRes.xy * 0.5) * c0.w;
+	gl_Position = c0;
+	vData = vec2(side * hw, hw);
+}
+</pre></details><details class="fold src" id="src-points_mat_pixel"><summary><code>points_mat_pixel</code> <small>glsl · 53 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="glsl">// points_mat (pixel): Circle / Square / Diamond / Triangle / Cross por SDF (radio 1), borde suave; premultiplicado
+uniform vec4 uPt;       // y = tamaño (px), w = forma
+uniform vec4 uPt2;      // x = grosor del trazo (px)
+uniform vec4 uPtCol;    // relleno
+uniform vec4 uStroke;   // trazo
+in vec2 vLocal;
+in float vVis;
+layout(location = 0) out vec4 oFragColor;
+layout(location = 1) out vec4 oData;
+float sdTri(vec2 p)
+{
+	const float k = 1.7320508;
+	float r = 0.87;
+	p.y += 0.25;
+	p.x = abs(p.x) - r;
+	p.y = p.y + r / k;
+	if (p.x + k * p.y &gt; 0.0) p = vec2(p.x - k * p.y, -k * p.x - p.y) / 2.0;
+	p.x -= clamp(p.x, -2.0 * r, 0.0);
+	return -length(p) * sign(p.y);
+}
+float sdCross(vec2 p)
+{
+	p = abs(p);
+	p = p.y &gt; p.x ? p.yx : p;
+	vec2 q = p - vec2(1.0, 0.3);
+	float k = max(q.y, q.x);
+	vec2 w = k &gt; 0.0 ? q : vec2(0.3 - p.x, -k);
+	return sign(k) * length(max(w, 0.0));
+}
+float Sdf(vec2 p, int k)
+{
+	if (k == 0) return length(p) - 1.0;
+	if (k == 1) { vec2 d = abs(p) - vec2(0.85); return length(max(d, 0.0)) + min(max(d.x, d.y), 0.0); }
+	if (k == 2) return (abs(p.x) + abs(p.y) - 1.0) * 0.7071068;
+	if (k == 3) return sdTri(p);
+	return sdCross(p);
+}
+void main()
+{
+	TDCheckDiscard();
+	oData = vec4(0.0);
+	float r = max(uPt.y * 0.5 * vVis, 0.5);
+	float sw = uPt2.x * vVis;
+	float d = Sdf(vLocal / r, int(uPt.w + 0.5)) * r;          // distancia en px
+	float fa = clamp(0.5 - d, 0.0, 1.0);
+	float sa = sw &gt; 0.0 ? clamp(0.5 - (abs(d) - sw * 0.5), 0.0, 1.0) : 0.0;   // trazo centrado en el borde
+	vec4 st = vec4(uStroke.rgb, 1.0) * uStroke.a * sa;
+	vec4 fi = vec4(uPtCol.rgb, 1.0) * uPtCol.a * fa;
+	vec4 col = st + fi * (1.0 - st.a);
+	if (col.a &lt; 0.002) discard;
+	oFragColor = TDOutputSwizzle(col);
+}
+</pre></details><details class="fold src" id="src-pattern_mat_pixel"><summary><code>pattern_mat_pixel</code> <small>glsl · 105 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="glsl">// pattern_mat (pixel): Surface Lines con visibilidad All (todas las caras, sin profundidad); premultiplicado
+in vec3 vView;
+in vec3 vNrm;
+in vec3 vRest;
+in vec3 vLightV;
+layout(location = 0) out vec4 oFragColor;
+layout(location = 1) out vec4 oData;
+
+// ---- Surface Lines (v1.1): líneas sobre la superficie con ancho exacto en px (fwidth), en el relleno o en pattern_mat ----
+uniform vec4 uPat;      // x = tipo (0 off, 1 contours, 2 meridians, 3 contours + meridians, 4 hatch, 5 cross hatch), y = nº de contornos, z = meridianos, w = ancho (px)
+uniform vec4 uPat2;     // x = Warp, y = escala del Warp, z = tiempo del Warp, w = Flow (desplazamiento, en líneas)
+uniform vec4 uPat3;     // x = estilo (0 solid, 1 dashed, 2 dotted), y = guiones, z = largo del guion, w = Shade → Width
+uniform vec4 uPat4;     // xyz = eje (objeto), w = separación del rayado (px)
+uniform vec4 uPat5;     // x = ángulo del rayado (rad), y = facetado
+uniform vec4 uPatCol;
+const float PTAU = 6.28318530718;
+uint PHash(uvec3 q)
+{
+	uint h = q.x * 73856093u ^ q.y * 19349663u ^ q.z * 83492791u;
+	h ^= h &gt;&gt; 16; h *= 0x7feb352du;
+	h ^= h &gt;&gt; 15; h *= 0x846ca68bu;
+	h ^= h &gt;&gt; 16; return h;
+}
+float PCorner(ivec3 i) { return float(PHash(uvec3(i + 4096)) &amp; 0xFFFFu) / 32767.5 - 1.0; }
+float PNoise(vec3 p)                            // ruido de valor 3D suave en [−1, 1]
+{
+	ivec3 i = ivec3(floor(p));
+	vec3 f = fract(p);
+	f = f * f * (3.0 - 2.0 * f);
+	float x00 = mix(PCorner(i), PCorner(i + ivec3(1, 0, 0)), f.x);
+	float x10 = mix(PCorner(i + ivec3(0, 1, 0)), PCorner(i + ivec3(1, 1, 0)), f.x);
+	float x01 = mix(PCorner(i + ivec3(0, 0, 1)), PCorner(i + ivec3(1, 0, 1)), f.x);
+	float x11 = mix(PCorner(i + ivec3(0, 1, 1)), PCorner(i + ivec3(1, 1, 1)), f.x);
+	return mix(mix(x00, x10, f.y), mix(x01, x11, f.y), f.z);
+}
+// derivada de una coordenada cíclica (ángulo × nº entero): sin el salto de la costura
+float PCyclicFw(float g) { return min(fwidth(g), fwidth(fract(g + 0.5))); }
+// cobertura de una familia de líneas: f = coordenada (una línea por entero), fw = su derivada, g / fwg = coordenada a lo largo
+float PLayer(float f, float fw, float g, float fwg, float hw)
+{
+	if (hw &lt;= 0.0 || fw &lt; 1e-5) return 0.0;                         // cara perpendicular al eje (tapa): sin líneas
+	float dA = abs(fract(f + 0.5) - 0.5) / fw;                      // px a la línea más cercana
+	int st = int(uPat3.x + 0.5);
+	if (st == 2)                                                    // Dotted: puntos redondos a lo largo
+	{
+		float dB = abs(fract(g) - 0.5) / max(fwg, 1e-6);
+		return clamp(hw - length(vec2(dA, dB)) + 0.5, 0.0, 1.0);
+	}
+	float c = clamp(hw - dA + 0.5, 0.0, 1.0);
+	if (st == 1)                                                    // Dashed: guiones de largo Dash Length
+	{
+		float half_ = uPat3.z * 0.5;
+		c *= clamp((half_ - abs(fract(g) - half_)) / max(fwg, 1e-6) + 0.5, 0.0, 1.0);
+	}
+	return c;
+}
+float Pattern(vec3 rest, vec3 N, vec3 L)
+{
+	int ty = int(uPat.x + 0.5);
+	vec3 a = normalize(uPat4.xyz);
+	vec3 t1 = normalize(cross(a, abs(a.x) &lt; 0.9 ? vec3(1.0, 0.0, 0.0) : vec3(0.0, 1.0, 0.0)));
+	vec3 t2 = cross(a, t1);
+	float h = dot(rest, a);                                         // altura a lo largo del eje
+	float ang = atan(dot(rest, t2), dot(rest, t1)) / PTAU;          // vuelta alrededor del eje (−0,5..0,5)
+	float wn = uPat2.x != 0.0 ? PNoise(rest * uPat2.y + vec3(0.0, uPat2.z, uPat2.z * 0.7)) * uPat2.x : 0.0;
+	float sh = dot(N, L) * 0.5 + 0.5;                               // 0 en la sombra, 1 en la luz
+	float k = uPat3.w;                                              // Shade → Width: &gt; 0 más gruesas en la sombra, &lt; 0 en la luz
+	float tt = k &gt;= 0.0 ? 1.0 - sh : sh;
+	float hw = uPat.w * 0.5 * mix(1.0, 2.0 * tt, abs(k));
+	float hw2 = uPat.w * 0.5 * mix(1.0, 2.0 * max(0.0, 2.0 * tt - 1.0), abs(k));   // 2.ª trama: solo la mitad más marcada
+	// todas las derivadas aquí, fuera de ramas que dependan del píxel
+	float fc = (h + wn) * uPat.y * 0.5 + uPat2.w;                   // Contours
+	float fwc = fwidth(fc);
+	float fm = (ang + wn * 0.25) * floor(uPat.z + 0.5);             // Meridians (nº entero: cierran la vuelta)
+	float fwm = PCyclicFw(fm);
+	float gc = ang * uPat3.y;                                       // a lo largo de un contorno (vuelta)
+	float fwgc = PCyclicFw(gc);
+	float gm = h * uPat3.y * 0.5;                                   // a lo largo de un meridiano (altura)
+	float fwgm = fwidth(gm);
+	vec2 sp = gl_FragCoord.xy / max(uPat4.w, 1.0);                  // rayado en pantalla
+	vec2 hd = vec2(cos(uPat5.x), sin(uPat5.x));
+	float s1 = dot(sp, hd), s2 = dot(sp, vec2(-hd.y, hd.x));
+	float fws1 = fwidth(s1), fws2 = fwidth(s2);
+	float cov = 0.0;
+	if (ty == 1 || ty == 3) cov = max(cov, PLayer(fc, fwc, gc, fwgc, hw));
+	if (ty == 2 || ty == 3) cov = max(cov, PLayer(fm, fwm, gm, fwgm, hw));
+	if (ty == 4 || ty == 5) cov = max(cov, PLayer(s1, fws1, s2 * 0.5, fws2 * 0.5, hw));
+	if (ty == 5)                                                    // 2.ª trama: con Shade → Width, solo en la mitad marcada
+		cov = max(cov, PLayer(s2, fws2, s1 * 0.5, fws1 * 0.5, hw2));
+	return cov;
+}
+// ---- fin Surface Lines ----
+
+void main()
+{
+	TDCheckDiscard();
+	oData = vec4(0.0);
+	vec3 V = normalize(-vView);
+	vec3 N = uPat5.y &gt; 0.5 ? normalize(cross(dFdx(vView), dFdy(vView))) : normalize(vNrm);
+	if (dot(N, V) &lt; 0.0) N = -N;
+	float pc = Pattern(vRest, N, normalize(vLightV));
+	if (pc &lt; 0.002) discard;
+	oFragColor = TDOutputSwizzle(vec4(uPatCol.rgb * uPatCol.a, uPatCol.a) * pc);
+}
+</pre></details><details class="fold src" id="src-points_mat_vertex"><summary><code>points_mat_vertex</code> <small>glsl · 145 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="glsl">// points_mat (vertex): un quad en px por punto
+uniform sampler2D sGeo;
+uniform sampler2D sDepth;  // profundidad lineal del relleno (x) y máscara (y), de depth_render
+uniform vec4 uPt;       // x = fila del primer punto, y = tamaño (px), z = sesgo mínimo hacia la cámara (mundo), w = forma
+uniform vec4 uPt2;      // x = grosor del trazo (px), y = filas de puntos, z = ocultar los de detrás, w = margen (mundo)
+uniform vec4 uRes;
+uniform vec4 uCover;    // x = Coverage, y = modo (0 random, 1 x, 2 y, 3 z, 4 radial), z = Fade, w = Invert
+uniform vec4 uCover2;   // x = semilla
+out vec2 vLocal;        // px desde el centro
+out float vVis;         // escala del punto (Coverage con Fade)
+
+uniform vec4 uXf;       // x, y, z = giro del objeto (rad), w = tamaño
+uniform vec4 uShape;    // x = forma, y = escala de alto, z = radio del toro, w = grosor del toro (× reposo 0,35)
+mat3 RotXYZ(vec3 a)
+{
+	float cx = cos(a.x), sx = sin(a.x), cy = cos(a.y), sy = sin(a.y), cz = cos(a.z), sz = sin(a.z);
+	mat3 rx = mat3(1.0, 0.0, 0.0,  0.0, cx, sx,  0.0, -sx, cx);
+	mat3 ry = mat3(cy, 0.0, -sy,  0.0, 1.0, 0.0,  sy, 0.0, cy);
+	mat3 rz = mat3(cz, sz, 0.0,  -sz, cz, 0.0,  0.0, 0.0, 1.0);
+	return rz * ry * rx;
+}
+// dimensiones de la forma (sobre la geometría en reposo: alto ±1, toro de radio 1 y grosor 0,35)
+bool HasHeight() { int k = int(uShape.x + 0.5); return k == 2 || k == 3 || k == 5 || k == 6; }
+vec3 ShapeXform(vec3 p)
+{
+	if (int(uShape.x + 0.5) == 4)
+	{
+		float l = length(p.xz);
+		vec3 dir = l &gt; 1e-6 ? vec3(p.x / l, 0.0, p.z / l) : vec3(1.0, 0.0, 0.0);
+		return dir * uShape.z + (p - dir) * uShape.w;          // centro del tubo + desplazamiento escalado
+	}
+	if (HasHeight())
+		p.y *= uShape.y;
+	return p;
+}
+vec3 ShapeNrm(vec3 n)
+{
+	return HasHeight() ? normalize(vec3(n.x, n.y / max(uShape.y, 1e-3), n.z)) : n;
+}
+// ---- deformación (fase 2) ----
+uniform vec4 uDeform;   // x = Noise Displace (+ Pulse / Level), y = escala del ruido, z = tiempo, w = Twist (rad por unidad de alto)
+uint DHash(uvec3 q)
+{
+	uint h = q.x * 73856093u ^ q.y * 19349663u ^ q.z * 83492791u;
+	h ^= h &gt;&gt; 16; h *= 0x7feb352du;
+	h ^= h &gt;&gt; 15; h *= 0x846ca68bu;
+	h ^= h &gt;&gt; 16; return h;
+}
+float DCorner(ivec3 i) { return float(DHash(uvec3(i + 4096)) &amp; 0xFFFFu) / 32767.5 - 1.0; }
+// ruido de valor 3D suave en [−1, 1]
+float VNoise(vec3 p)
+{
+	ivec3 i = ivec3(floor(p));
+	vec3 f = fract(p);
+	f = f * f * (3.0 - 2.0 * f);
+	float x00 = mix(DCorner(i), DCorner(i + ivec3(1, 0, 0)), f.x);
+	float x10 = mix(DCorner(i + ivec3(0, 1, 0)), DCorner(i + ivec3(1, 1, 0)), f.x);
+	float x01 = mix(DCorner(i + ivec3(0, 0, 1)), DCorner(i + ivec3(1, 0, 1)), f.x);
+	float x11 = mix(DCorner(i + ivec3(0, 1, 1)), DCorner(i + ivec3(1, 1, 1)), f.x);
+	return mix(mix(x00, x10, f.y), mix(x01, x11, f.y), f.z);
+}
+// hacia fuera: desde el centro (o desde el centro del tubo en el toro)
+vec3 DeformDir(vec3 p)
+{
+	if (int(uShape.x + 0.5) == 4)
+	{
+		float l = length(p.xz);
+		vec3 d = l &gt; 1e-6 ? vec3(p.x / l, 0.0, p.z / l) : vec3(1.0, 0.0, 0.0);
+		p -= d * uShape.z;
+	}
+	float l = length(p);
+	return l &gt; 1e-6 ? p / l : vec3(0.0, 1.0, 0.0);
+}
+vec3 Deform(vec3 p)
+{
+	if (uDeform.w != 0.0)
+	{
+		float a = uDeform.w * p.y;                               // Twist: giro sobre Y según la altura
+		float c = cos(a), s = sin(a);
+		p.xz = mat2(c, s, -s, c) * p.xz;
+	}
+	if (uDeform.x != 0.0)
+		p += DeformDir(p) * VNoise(p * uDeform.y + vec3(0.0, uDeform.z, uDeform.z * 0.7)) * uDeform.x;
+	return p;
+}
+// ---- fin deformación ----
+uniform vec4 uMove;     // xyz = desplazamiento en el mundo (Move de build2: la figura por la pantalla)
+vec3 ObjToWorld(vec3 p) { return RotXYZ(uXf.xyz) * (Deform(ShapeXform(p)) * uXf.w) + uMove.xyz; }
+vec3 NrmToWorld(vec3 n) { return RotXYZ(uXf.xyz) * ShapeNrm(n); }
+
+uint CoverHash(uint x)
+{
+	x ^= x &gt;&gt; 16; x *= 0x7feb352du;
+	x ^= x &gt;&gt; 15; x *= 0x846ca68bu;
+	x ^= x &gt;&gt; 16; return x;
+}
+void main()
+{
+	int i = TDInstanceID();
+	int R0 = int(uPt.x + 0.5);
+	vec3 p = texelFetch(sGeo, ivec2(i % 1024, R0 + i / 1024), 0).xyz;
+	// Coverage: rango del punto (al azar, a lo largo de un eje o desde el centro, en reposo) frente a la
+	// cobertura; con Fade los que entran / salen crecen / encogen. Cobertura 1 = todos enteros, 0 = ninguno
+	int cm = int(uCover.y + 0.5);
+	float rk = cm == 0 ? float(CoverHash(uint(i) * 2654435761u + uint(uCover2.x) * 40503u + 17u) &amp; 0xFFFFFFu) / 16777216.0
+			 : cm &lt;= 3 ? clamp(p[cm - 1] / 1.5 * 0.5 + 0.5, 0.0, 1.0)
+			 : clamp(length(p) / 1.5, 0.0, 1.0);
+	if (uCover.w &gt; 0.5) rk = 1.0 - rk;
+	float cf = max(uCover.z, 1e-3);
+	vVis = clamp((uCover.x * (1.0 + cf) - rk) / cf, 0.0, 1.0) * clamp(uXf.w / 0.05, 0.0, 1.0);   // figura a ~0: sin puntos
+	if (vVis &lt;= 0.0)
+	{
+		gl_Position = vec4(2.0, 2.0, 2.0, 1.0);
+		vLocal = vec2(0.0);
+		return;
+	}
+	mat4 Pm = uTDMats[TDCameraIndex()].proj;
+	mat4 C = uTDMats[TDCameraIndex()].cam;
+	vec4 v = C * vec4(ObjToWorld(p), 1.0);
+	if (uPt2.z &gt; 0.5)
+	{
+		// el punto entero o nada: se mira la profundidad del relleno en el píxel de su centro. Delante (o en el
+		// borde, o sin figura detrás) se dibuja entero y sin prueba de profundidad; detrás, fuera entero.
+		// Vale para convexas, el toro, el facetado y cualquier deformación
+		vec4 cc = Pm * v;
+		vec4 sd = texture(sDepth, cc.xy / cc.w * 0.5 + 0.5);
+		if (sd.y &gt; 0.5 &amp;&amp; -v.z &gt; sd.x / sd.y + uPt2.w)
+		{
+			gl_Position = vec4(2.0, 2.0, 2.0, 1.0);
+			vLocal = vec2(0.0);
+			vVis = 0.0;
+			return;
+		}
+	}
+	float r = (uPt.y * 0.5 + uPt2.x * 0.5) * vVis + 1.0;       // radio del quad en px: forma + medio trazo (× Coverage) + borde
+	// el punto entero delante de lo que le rodea: se acerca a la cámara su propio radio (px → mundo a su
+	// profundidad). Si no, las caras junto al vértice lo cortaban; ahora o se ve entero o lo tapa algo de verdad
+	float wpp = 2.0 * (Pm * v).w / (Pm[1][1] * uRes.y);           // unidades del mundo por px (perspectiva y orto)
+	v.xyz += normalize(-v.xyz) * max(uPt.z, r * wpp * 1.2);
+	vec4 c = Pm * v;
+	vLocal = TDPos().xy * 2.0 * r;
+	c.xy += vLocal / (uRes.xy * 0.5) * c.w;
+	gl_Position = c;
+}
+</pre></details><details class="fold src" id="src-pattern_mat_vertex"><summary><code>pattern_mat_vertex</code> <small>glsl · 115 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="glsl">// fill_mat (vertex): una instancia = un triángulo de geo_data (v1.1); la esquina sale del triángulo molde.
+// Posición y normal en el espacio de la cámara; posición en reposo para el gradiente
+uniform sampler2D sGeo;
+uniform vec4 uGeo;      // x = filas de aristas (R), y = filas de puntos (Rp), z = nº de triángulos, w = triángulos por lote
+out vec3 vView;
+out vec3 vNrm;
+out vec3 vRest;
+out vec3 vLightV;       // luz (fija en el mundo) en el espacio de la cámara
+uniform vec4 uLight;
+
+uniform vec4 uXf;       // x, y, z = giro del objeto (rad), w = tamaño
+uniform vec4 uShape;    // x = forma, y = escala de alto, z = radio del toro, w = grosor del toro (× reposo 0,35)
+mat3 RotXYZ(vec3 a)
+{
+	float cx = cos(a.x), sx = sin(a.x), cy = cos(a.y), sy = sin(a.y), cz = cos(a.z), sz = sin(a.z);
+	mat3 rx = mat3(1.0, 0.0, 0.0,  0.0, cx, sx,  0.0, -sx, cx);
+	mat3 ry = mat3(cy, 0.0, -sy,  0.0, 1.0, 0.0,  sy, 0.0, cy);
+	mat3 rz = mat3(cz, sz, 0.0,  -sz, cz, 0.0,  0.0, 0.0, 1.0);
+	return rz * ry * rx;
+}
+// dimensiones de la forma (sobre la geometría en reposo: alto ±1, toro de radio 1 y grosor 0,35)
+bool HasHeight() { int k = int(uShape.x + 0.5); return k == 2 || k == 3 || k == 5 || k == 6; }
+vec3 ShapeXform(vec3 p)
+{
+	if (int(uShape.x + 0.5) == 4)
+	{
+		float l = length(p.xz);
+		vec3 dir = l &gt; 1e-6 ? vec3(p.x / l, 0.0, p.z / l) : vec3(1.0, 0.0, 0.0);
+		return dir * uShape.z + (p - dir) * uShape.w;          // centro del tubo + desplazamiento escalado
+	}
+	if (HasHeight())
+		p.y *= uShape.y;
+	return p;
+}
+vec3 ShapeNrm(vec3 n)
+{
+	return HasHeight() ? normalize(vec3(n.x, n.y / max(uShape.y, 1e-3), n.z)) : n;
+}
+// ---- deformación (fase 2) ----
+uniform vec4 uDeform;   // x = Noise Displace (+ Pulse / Level), y = escala del ruido, z = tiempo, w = Twist (rad por unidad de alto)
+uint DHash(uvec3 q)
+{
+	uint h = q.x * 73856093u ^ q.y * 19349663u ^ q.z * 83492791u;
+	h ^= h &gt;&gt; 16; h *= 0x7feb352du;
+	h ^= h &gt;&gt; 15; h *= 0x846ca68bu;
+	h ^= h &gt;&gt; 16; return h;
+}
+float DCorner(ivec3 i) { return float(DHash(uvec3(i + 4096)) &amp; 0xFFFFu) / 32767.5 - 1.0; }
+// ruido de valor 3D suave en [−1, 1]
+float VNoise(vec3 p)
+{
+	ivec3 i = ivec3(floor(p));
+	vec3 f = fract(p);
+	f = f * f * (3.0 - 2.0 * f);
+	float x00 = mix(DCorner(i), DCorner(i + ivec3(1, 0, 0)), f.x);
+	float x10 = mix(DCorner(i + ivec3(0, 1, 0)), DCorner(i + ivec3(1, 1, 0)), f.x);
+	float x01 = mix(DCorner(i + ivec3(0, 0, 1)), DCorner(i + ivec3(1, 0, 1)), f.x);
+	float x11 = mix(DCorner(i + ivec3(0, 1, 1)), DCorner(i + ivec3(1, 1, 1)), f.x);
+	return mix(mix(x00, x10, f.y), mix(x01, x11, f.y), f.z);
+}
+// hacia fuera: desde el centro (o desde el centro del tubo en el toro)
+vec3 DeformDir(vec3 p)
+{
+	if (int(uShape.x + 0.5) == 4)
+	{
+		float l = length(p.xz);
+		vec3 d = l &gt; 1e-6 ? vec3(p.x / l, 0.0, p.z / l) : vec3(1.0, 0.0, 0.0);
+		p -= d * uShape.z;
+	}
+	float l = length(p);
+	return l &gt; 1e-6 ? p / l : vec3(0.0, 1.0, 0.0);
+}
+vec3 Deform(vec3 p)
+{
+	if (uDeform.w != 0.0)
+	{
+		float a = uDeform.w * p.y;                               // Twist: giro sobre Y según la altura
+		float c = cos(a), s = sin(a);
+		p.xz = mat2(c, s, -s, c) * p.xz;
+	}
+	if (uDeform.x != 0.0)
+		p += DeformDir(p) * VNoise(p * uDeform.y + vec3(0.0, uDeform.z, uDeform.z * 0.7)) * uDeform.x;
+	return p;
+}
+// ---- fin deformación ----
+uniform vec4 uMove;     // xyz = desplazamiento en el mundo (Move de build2: la figura por la pantalla)
+vec3 ObjToWorld(vec3 p) { return RotXYZ(uXf.xyz) * (Deform(ShapeXform(p)) * uXf.w) + uMove.xyz; }
+vec3 NrmToWorld(vec3 n) { return RotXYZ(uXf.xyz) * ShapeNrm(n); }
+
+void main()
+{
+	int R = int(uGeo.x + 0.5), Rp = int(uGeo.y + 0.5);
+	vec3 t = TDPos();                                          // molde: (esquina, nº en el lote, 0)
+	int k = int(t.x + 0.5);
+	int i = TDInstanceID() * int(uGeo.w + 0.5) + int(t.y + 0.5);
+	if (i &gt;= int(uGeo.z + 0.5))
+	{
+		gl_Position = vec4(2.0, 2.0, 2.0, 1.0);                // lote incompleto: triángulo a un punto, fuera
+		vView = vNrm = vRest = vLightV = vec3(0.0);
+		return;
+	}
+	vec4 tri = texelFetch(sGeo, ivec2(i % 1024, 2 * R + 2 * Rp + i / 1024), 0);
+	int pi = int((k == 0 ? tri.x : k == 1 ? tri.y : tri.z) + 0.5);
+	ivec2 pc = ivec2(pi % 1024, 2 * R + pi / 1024);
+	vec3 p = texelFetch(sGeo, pc, 0).xyz;
+	vec3 n = texelFetch(sGeo, pc + ivec2(0, Rp), 0).xyz;
+	vRest = p;
+	mat4 C = uTDMats[TDCameraIndex()].cam;
+	vec4 view = C * vec4(ObjToWorld(p), 1.0);
+	vView = view.xyz;
+	vNrm = mat3(C) * NrmToWorld(n);
+	vLightV = mat3(C) * uLight.xyz;
+	gl_Position = uTDMats[TDCameraIndex()].proj * view;
+}
+</pre></details></div>
+<div><p class="esn"><span data-l="ca" lang="ca">Aquesta part és en castellà.</span><span data-l="es" lang="es"></span><span data-l="en" lang="en">This part is in Spanish.</span></p>
+<details class="fold "><summary>Decisiones de diseño</summary><div class="in md"><ul><li><b>Capas combinables</b> (Fill + Lines + Points) en vez de una lista de materiales cerrada: líneas sobre Flat / Toon, solo líneas sobre transparente, etc.</li><li><b>Una sola función de vértice</b> en todos los materiales: ShapeXform (Height, toro) → Deform (Twist, Noise) → tamaño → giro. Relleno, aristas, puntos y la pasada de profundidad coinciden siempre.<ul><li>Dimensiones y deformación son uniforms: animarlas no recuece la geometría.</li><li>La geometría (SOPs y <code>geo_data</code>) solo cocina al cambiar Shape o Detail.</li></ul></li><li><b>Aristas y puntos instanciados en px</b> desde una textura con sus posiciones. Son las aristas de los polígonos reales (un cubo dibuja quads). El wireframe nativo del GLSL MAT dibujaba líneas huecas.</li><li><b>Visibilidad</b>:<ul><li>las aristas, con profundidad y un sesgo en el espacio de la cámara;</li><li>el contorno, en imagen (salto de profundidad y borde de la máscara → distancia euclídea → ancho exacto, curvas cerradas);</li><li>los puntos, enteros o nada según la profundidad del relleno en su centro.</li></ul></li><li><b>Luz fija en el mundo</b>: con Rotate Target = Object la luz recorre la figura; con Camera la iluminación queda pegada a la figura (con la luz en la cámara las dos opciones se veían igual).</li><li><b>Animación a tempo sin Python por píxel</b>: unas funciones de <code>util</code> por frame en expresiones de uniforms, que solo leen beats / audio si la opción está activa.<ul><li><b>Pulse</b> (golpe) y <b>Swing</b> (seno): el golpe para Size, Zoom y puntos; el seno para que alto y toro respiren.</li></ul></li><li><b>Salida premultiplicada</b>: blending one / omsa en todos los MATs y fondo alpha 0.</li><li><b>Output Project / Custom</b> como plexusGEN / particleGEN / mediaGEN: Project lee la resolución de la ventana de Perform (<code>winop</code> → <code>w</code> / <code>h</code>).</li><li><b>Coverage de puntos en el vertex</b>: cada punto tiene un rango 0–1 y una escala <code>clamp((Coverage × (1 + Fade) − rango) / Fade)</code>.<ul><li>El rango sale de un hash del índice y la semilla (Random), de la coordenada del eje o de la distancia al centro (Radial), sobre ±1,5.</li><li>Se mide en la posición en reposo: con Noise o Twist el barrido no tiembla.</li><li>Con escala 0 el quad sale de pantalla; entre 0 y 1 encogen forma y trazo, así entran y salen sin parpadeo.</li><li>El <code>(1 + Fade)</code> hace que Coverage 1 deje todos enteros y 0 ninguno, sea cual sea el Fade.</li></ul></li><li><b>(1.1) Geometría en numpy, no en POP ni en SOPs.</b> Medido: generar con POP es casi gratis (Sphere POP geodésico f21 0,06 ms; Torus 64 × 128 0,01 ms de CPU), pero desde Python no se lee la topología de un POP (solo atributos P, N, Tex) y las aristas de los polígonos salen de ahí. La 1.0 tardaba hasta 186 ms en reconstruir (toro 64: SOPs 134 + Script TOP 52). Con numpy: 0,5–36 ms y cualquier topología (tapas, dual, cubo inflado, Circle, Line).</li><li><b>(1.1) Relleno instanciado en lotes</b>: un Script SOP de 256 triángulos sueltos y el vertex lee los suyos de la textura. Con un triángulo por instancia, el toro 64 costaba 1,78 ms de GPU frente a 1,09 de la 1.0; con lotes, 0,57 (1.0: 0,76 en la misma medida).</li><li><b>(1.1) La misma geometría que la 1.0 al migrar</b>: Segments / Rows / Cube salen de Detail la primera vez, el icosaedro con el giro del Sphere SOP, la pirámide con el vértice en y = −1 y los quads partidos por la diagonal 1-3. Prismas, cilindro, pirámide y cubo idénticos píxel a píxel; la esfera geodésica, ≤ 3 % del radio (TD reparte la subdivisión de otra forma).</li><li><b>(1.1) Tapas</b>: Cap Rings (anillos + radios) solo en cilindro y círculo; en los prismas los radios a cada división del lado se leían como diagonales → Cap Grid sigue la rejilla de los lados.</li><li><b>(1.1) Surface Lines en el shader</b>, no geometría: ancho exacto en px con <code>fwidth</code>, siguen a la deformación y al giro sin recalcular nada; Visible en el propio relleno (sin problemas de profundidad), All en una pasada aparte sin profundidad. Shade → Width de −1 a 1 porque con tinta blanca sobre negro el sentido &quot;más tinta en la sombra&quot; se lee al revés.</li><li><b>(1.1) Move en el plano de la cámara</b>: Position en fracción del cuadro, también con perspectiva y con la cámara en órbita; sin estado (hash por salto, Glide entre k − 1 y k), como particleGEN 2.1.</li><li><b>(1.1) Lit sin sombras proyectadas</b> (el autor de acuerdo): ambiente + difusa + relleno desde la cámara + Blinn + borde, con Bands para el aire toon.</li><li><b>(1.1) Modulate sustituye al valor base</b> (Min → Max) y deja que Pulse / Swing / Level sumen encima: así Size puede partir de 0 con el audio. Con la figura a ~0, aristas y puntos (que van en px) se apagan.</li></ul></div></details>
+<details class="fold "><summary>Lo que falló y cómo se arregló</summary><div class="in md"><div class="table-wrap"><table><thead><tr><th>Síntoma</th><th>Causa</th><th>Solución</th></tr></thead><tbody><tr><td>Esfera con 42 puntos fuera cual fuera el Detail</td><td>Sphere <code>poly</code> es geodésica: ignora rows / cols, usa <code>freq</code></td><td><code>freq = Detail / 3</code> (el look low-poly que se buscaba)</td></tr><tr><td>Switch SOP sin cambiar de forma</td><td>El par es <code>input</code>, no <code>index</code></td><td><code>input</code></td></tr><tr><td>Cubo sin relleno y con una retícula por dentro</td><td>Box con divisiones = retícula 3D (puntos interiores)</td><td>Grid n × n en las 6 caras + Merge (el Divide brick cortaba irregular)</td></tr><tr><td>Trozos de aristas traseras visibles</td><td>Sesgo de profundidad en NDC: con perspectiva, 0,0008 ≈ 0,3 unidades a 9 de distancia</td><td>Sesgo en el espacio de la cámara (1,2 % del tamaño) y near / far ajustados</td></tr><tr><td>Esfera enorme</td><td>FOV horizontal en TD</td><td>Distancia por defecto 9</td></tr><tr><td>Outline (casco) acababa en punta en el agujero del toro</td><td>La silueta se mete detrás de la propia figura</td><td>Contorno en imagen desde la profundidad</td></tr><tr><td>Contorno entrecortado</td><td>Antialias 4×: máscara en pasos de 0,25 y píxeles a 0,5 justo</td><td><code>&gt;= 0.5</code> dentro</td></tr><tr><td>Puntos cortados por el relleno</td><td>Prueba de profundidad por píxel; las caras junto al vértice tapaban el quad</td><td>Visibilidad por punto con una pasada de profundidad; la prueba por normal fallaba en esquinas y en el toro</td></tr><tr><td><code>TDCameraIndex</code> en el shader de píxel</td><td>No existe ahí</td><td>Luz a cámara en el vertex (<code>vLightV</code>)</td></tr><tr><td>Cámara sin parentesco</td><td>Los COMPs 3D se emparentan por <code>outputCOMPConnectors</code></td><td><code>orb.outputCOMPConnectors[0].connect(cam)</code></td></tr><tr><td>Aviso en <code>render_data</code> sin Outline</td><td>Pedía el buffer 1 de un render con uno solo</td><td><code>bufferindex</code> por expresión</td></tr><tr><td><code>depth_render</code> 0,68 ms</td><td>32 bits y resolución completa</td><td>½ resolución y 16 bits: 0,095 ms</td></tr><tr><td>&quot;&#x27;float&#x27; object is not subscriptable&quot; en los MATs y <code>depth_render</code> (1.0.1)</td><td>build2 define <code>size()</code> (tamaño de la figura) en <code>util</code> y pisaba al <code>size()</code> de la resolución de build1</td><td>Renombrado a <code>out_size()</code></td></tr><tr><td>(1.1) Relleno sin triángulos: Add SOP sin puntos y &quot;Invalid face specification&quot;</td><td>La secuencia de puntos del Add SOP no crea nada sin <code>addpts</code></td><td>El molde pasó a un Script SOP (lotes de 256)</td></tr><tr><td>(1.1) build2 no ponía la luz en el espacio de la cámara en el relleno nuevo</td><td>Su parche buscaba <code>TDNormal()</code> en el vertex</td><td><code>vLightV</code> va ya en el vertex de build1 (el parche se salta)</td></tr><tr><td>(1.1) Pirámide y esfera distintas de la 1.0</td><td>El Tube SOP de la 1.0 tenía el vértice en y = −1; el icosaedro del Sphere SOP, otro giro</td><td>Mismo vértice abajo y el giro del Sphere SOP (error 1e-6 en los 12 vértices)</td></tr><tr><td>(1.1) Tapa del cilindro llena de líneas con muaré (Contours)</td><td>Una cara perpendicular al eje cae entera en una curva de nivel</td><td>Sin líneas donde la coordenada no cambia (fwidth &lt; 1e-5)</td></tr><tr><td>(1.1) Línea gruesa en la costura de los meridianos</td><td>El ángulo salta de +½ a −½ vuelta y <code>fwidth</code> se dispara</td><td><code>min(fwidth(g), fwidth(fract(g + 0.5)))</code></td></tr><tr><td>(1.1) Con Size 0 quedaba un borrón en el centro</td><td>Aristas y puntos tienen ancho en px</td><td>Ancho y escala × clamp(Size / 0,05)</td></tr><tr><td>(1.1) Una prueba &quot;rompía&quot; el cilindro (sin contornos)</td><td>Mía: la captura anterior dejó el color de las Surface Lines en negro</td><td>Restaurar todos los pars entre capturas (#251)</td></tr></tbody></table></div></div></details>
+<details class="fold "><summary>Cuánto cuesta</summary><div class="in md"><p>1280 × 720, antialias 4×, GPU:</p>
+<div class="table-wrap"><table><thead><tr><th>Caso</th><th>GPU</th></tr></thead><tbody><tr><td>Esfera Detail 12, Toon + Visible Edges</td><td><code>render1</code> 0,35 ms</td></tr><tr><td>Toro Detail 64 (16 384 aristas, 8 192 puntos), Toon + Visible Edges + Points</td><td>1,13 ms</td></tr><tr><td>Toro Detail 24 animado (rotación, ruido, Twist, Pulse), Toon + Visible Edges + Points</td><td><code>render1</code> 0,29 ms + <code>depth_render</code> 0,095 ms</td></tr><tr><td>Outline, ancho 6 px</td><td>+ ~0,56 ms (<code>ol_edge</code> 0,06, <code>ol_h</code> 0,18, <code>ol_v</code> 0,22, <code>ol_over</code> 0,10)</td></tr></tbody></table></div>
+<p><code>geo_data</code> solo al cambiar Shape / Detail: 2 ms (esfera 12), 51 ms (toro 64). Es un tirón al editar, no en directo.</p>
+<p>1.1 (1280 × 720, AA 4×, GPU, medianas):</p>
+<div class="table-wrap"><table><thead><tr><th>Caso</th><th>GPU</th></tr></thead><tbody><tr><td>Toro Detail 64, Toon + Visible Edges + Points (1.0 / 1.1 en la misma medida)</td><td>0,76 / 0,57 ms</td></tr><tr><td>Esfera Detail 48 + Visible Edges, sin Surface Lines / Contours Visible / Cross Hatch</td><td>0,54 / 0,55 / 0,53 ms</td></tr><tr><td>Ídem con Contours + Meridians Dotted <b>All</b> (todas las caras sin profundidad)</td><td>1,44 ms</td></tr></tbody></table></div>
+<p>Reconstruir la geometría (<code>geo_data</code>): 0,5–36 ms (toro 64 33, esfera 64 hex 36, cilindro 128 × 32 con 16 anillos 31); la 1.0, hasta 186 ms. CPU de las expresiones de Move / Modulate: unos µs.</p></div></details>
+</div>
+</div></section>
+<div class="pn"><a class="r-src" href="videoinGEN.html">← videoinGEN</a><a class="r-src" href="terrain3D.html">terrain3D →</a></div></div></div></div>
+<script type="application/json" id="mod-data">{"name":"shape3D","ver":"1.2.1","pages":[{"page":"Shape","pars":[{"n":"Shape","l":"Shape","s":"Menu","t":"Shape","d":"prism4","m":["Sphere","Cube","Prism (triangle)","Cylinder","Torus","Pyramid","Prism (square)","Circle (flat)","Line"],"mn":["sphere","cube","prism","cylinder","torus","pyramid","prism4","circle","line"]},{"n":"Spherepolys","l":"Sphere Polygons","s":"Menu","t":"Spherepolys","d":"cubesphere","m":["Triangles (geodesic)","Quads (meridians / parallels)","Hexagons + Pentagons","Cube Sphere (quads)"],"mn":["triangles","quads","hexpent","cubesphere"]},{"n":"Detail","l":"Detail (sphere, torus)","s":"Int","t":"Detail","d":38,"r":[3.0,64.0]},{"n":"Segments","l":"Segments (cylinder, circle, line)","s":"Int","t":"Segments","d":34,"r":[1.0,128.0]},{"n":"Sidediv","l":"Side Divisions (prisms, pyramid)","s":"Int","t":"Sidediv","d":5,"r":[1.0,16.0]},{"n":"Cubediv","l":"Divisions (cube)","s":"Int","t":"Cubediv","d":5,"r":[1.0,32.0]},{"n":"Rows","l":"Rows (height)","s":"Int","t":"Rows","d":17,"r":[1.0,64.0]},{"n":"Caprings","l":"Cap Rings (0 = flat)","s":"Int","t":"Caprings","d":5,"r":[0.0,32.0]},{"n":"Capgrid","l":"Cap Grid (follows Side Divisions)","s":"Toggle","t":"Capgrid","d":true},{"n":"Size","l":"Size","s":"Float","t":"Size","d":0.53,"r":[0.0,3.0]},{"n":"Height","l":"Height (prisms, cylinder, pyramid)","s":"Float","t":"Height","d":1.36,"r":[0.1,6.0]},{"n":"Torusradius","l":"Torus Radius","s":"Float","t":"Torusradius","d":0.248,"r":[0.2,2.0]},{"n":"Torusthick","l":"Torus Thickness","s":"Float","t":"Torusthick","d":0.02,"r":[0.02,1.0]},{"n":"Rotx","l":"Rotate X (deg)","s":"Float","t":"Rotx","d":0.0,"r":[-180.0,180.0]},{"n":"Roty","l":"Rotate Y (deg)","s":"Float","t":"Roty","d":27.0,"r":[-180.0,180.0]},{"n":"Rotz","l":"Rotate Z (deg)","s":"Float","t":"Rotz","d":0.0,"r":[-180.0,180.0]}]},{"page":"Fill","pars":[{"n":"Fill","l":"Fill","s":"Menu","t":"Fill","d":"flat","m":["None (transparent)","Flat","Toon","Gradient","Lit (shaded)"],"mn":["none","flat","toon","gradient","lit"]},{"n":"Faceted","l":"Faceted","s":"Toggle","t":"Faceted","d":false},{"n":"Color1r","l":"Color 1 (lit / start)","s":"RGBA","t":"Color1","d":0.0,"r":[0.0,1.0]},{"n":"Color1g","l":"Color 1 (lit / start)","s":"RGBA","t":"Color1","d":0.0,"r":[0.0,1.0]},{"n":"Color1b","l":"Color 1 (lit / start)","s":"RGBA","t":"Color1","d":0.0,"r":[0.0,1.0]},{"n":"Color1a","l":"Color 1 (lit / start)","s":"RGBA","t":"Color1","d":1.0,"r":[0.0,1.0]},{"n":"Color2r","l":"Color 2 (shadow / mid)","s":"RGBA","t":"Color2","d":0.3626,"r":[0.0,1.0]},{"n":"Color2g","l":"Color 2 (shadow / mid)","s":"RGBA","t":"Color2","d":0.8864,"r":[0.0,1.0]},{"n":"Color2b","l":"Color 2 (shadow / mid)","s":"RGBA","t":"Color2","d":0.967,"r":[0.0,1.0]},{"n":"Color2a","l":"Color 2 (shadow / mid)","s":"RGBA","t":"Color2","d":1.0,"r":[0.0,1.0]},{"n":"Color3r","l":"Color 3 (gradient end / highlight)","s":"RGBA","t":"Color3","d":0.8833,"r":[0.0,1.0]},{"n":"Color3g","l":"Color 3 (gradient end / highlight)","s":"RGBA","t":"Color3","d":0.3,"r":[0.0,1.0]},{"n":"Color3b","l":"Color 3 (gradient end / highlight)","s":"RGBA","t":"Color3","d":1.0,"r":[0.0,1.0]},{"n":"Color3a","l":"Color 3 (gradient end / highlight)","s":"RGBA","t":"Color3","d":1.0,"r":[0.0,1.0]},{"n":"Toonsteps","l":"Toon Steps","s":"Menu","t":"Toonsteps","d":"2","m":["2","3"],"mn":["2","3"]},{"n":"Gradaxis","l":"Gradient Axis","s":"Menu","t":"Gradaxis","d":"height","m":["Height","Depth","Rim (center → edge)","Custom Axis (object)","Screen (angle)"],"mn":["height","depth","rim","axis","screen"]},{"n":"Gradcount","l":"Gradient Colors","s":"Menu","t":"Gradcount","d":"3","m":["2","3"],"mn":["2","3"]},{"n":"Gradtilt","l":"Gradient Axis Tilt (deg)","s":"Float","t":"Gradtilt","d":0.0,"r":[-180.0,180.0]},{"n":"Gradturn","l":"Gradient Axis Turn (deg)","s":"Float","t":"Gradturn","d":0.0,"r":[-180.0,180.0]},{"n":"Gradangle","l":"Gradient Screen Angle (deg)","s":"Float","t":"Gradangle","d":90.0,"r":[-180.0,180.0]},{"n":"Gradstart","l":"Gradient Start","s":"Float","t":"Gradstart","d":0.12,"r":[-1.0,2.0]},{"n":"Gradend","l":"Gradient End","s":"Float","t":"Gradend","d":0.52,"r":[-1.0,2.0]},{"n":"Gradmid","l":"Gradient Mid (color 2)","s":"Float","t":"Gradmid","d":0.074,"r":[0.0,1.0]},{"n":"Gradrepeat","l":"Gradient Repeat","s":"Float","t":"Gradrepeat","d":0.1,"r":[0.1,10.0]},{"n":"Gradmirror","l":"Gradient Mirror","s":"Toggle","t":"Gradmirror","d":false},{"n":"Gradbands","l":"Gradient Bands (0 = smooth)","s":"Int","t":"Gradbands","d":0,"r":[0.0,16.0]},{"n":"Litambient","l":"Lit Ambient","s":"Float","t":"Litambient","d":0.16,"r":[0.0,1.0]},{"n":"Litfill","l":"Lit Fill Light","s":"Float","t":"Litfill","d":0.255,"r":[0.0,1.0]},{"n":"Litspec","l":"Lit Specular","s":"Float","t":"Litspec","d":1.86,"r":[0.0,2.0]},{"n":"Litgloss","l":"Lit Gloss","s":"Float","t":"Litgloss","d":70.0,"r":[1.0,256.0]},{"n":"Litrim","l":"Lit Rim","s":"Float","t":"Litrim","d":0.3,"r":[0.0,2.0]},{"n":"Litrimpow","l":"Lit Rim Power","s":"Float","t":"Litrimpow","d":0.5,"r":[0.5,8.0]},{"n":"Litbands","l":"Lit Bands (0 = smooth)","s":"Int","t":"Litbands","d":0,"r":[0.0,8.0]},{"n":"Lightaz","l":"Light Azimuth (deg)","s":"Float","t":"Lightaz","d":-54.0,"r":[-180.0,180.0]},{"n":"Lightel","l":"Light Elevation (deg)","s":"Float","t":"Lightel","d":26.8,"r":[-90.0,90.0]}]},{"page":"Lines","pars":[{"n":"Lines","l":"Lines","s":"Menu","t":"Lines","d":"outline","m":["Off","All Edges","Visible Edges","Outline"],"mn":["off","all","visible","outline"]},{"n":"Edgeset","l":"Edge Set","s":"Menu","t":"Edgeset","d":"polygons","m":["Polygons","Dual (face centers)"],"mn":["polygons","dual"]},{"n":"Linewidth","l":"Width (px)","s":"Float","t":"Linewidth","d":2.78,"r":[0.5,12.0]},{"n":"Linecolorr","l":"Color","s":"RGBA","t":"Linecolor","d":1.0,"r":[0.0,1.0]},{"n":"Linecolorg","l":"Color","s":"RGBA","t":"Linecolor","d":1.0,"r":[0.0,1.0]},{"n":"Linecolorb","l":"Color","s":"RGBA","t":"Linecolor","d":1.0,"r":[0.0,1.0]},{"n":"Linecolora","l":"Color","s":"RGBA","t":"Linecolor","d":1.0,"r":[0.0,1.0]},{"n":"Pattern","l":"Surface Lines","s":"Menu","t":"Pattern","d":"contours","m":["Off","Contours","Meridians","Contours + Meridians","Hatch (screen)","Cross Hatch (screen)"],"mn":["off","contours","meridians","grid","hatch","crosshatch"]},{"n":"Patternvis","l":"Surface Lines Visibility","s":"Menu","t":"Patternvis","d":"visible","m":["Visible (front)","All (x-ray)"],"mn":["visible","all"]},{"n":"Patterncount","l":"Contours (count)","s":"Float","t":"Patterncount","d":10.0,"r":[1.0,120.0]},{"n":"Patternmer","l":"Meridians (count)","s":"Int","t":"Patternmer","d":42,"r":[2.0,128.0]},{"n":"Patterntilt","l":"Axis Tilt (deg)","s":"Float","t":"Patterntilt","d":33.0,"r":[-180.0,180.0]},{"n":"Patternturn","l":"Axis Turn (deg)","s":"Float","t":"Patternturn","d":0.0,"r":[-180.0,180.0]},{"n":"Patternwarp","l":"Warp","s":"Float","t":"Patternwarp","d":0.165,"r":[0.0,1.0]},{"n":"Patternwarpscale","l":"Warp Scale","s":"Float","t":"Patternwarpscale","d":0.1,"r":[0.1,8.0]},{"n":"Hatchspacing","l":"Hatch Spacing (px)","s":"Float","t":"Hatchspacing","d":9.9,"r":[2.0,40.0]},{"n":"Hatchangle","l":"Hatch Angle (deg)","s":"Float","t":"Hatchangle","d":-57.0,"r":[-180.0,180.0]},{"n":"Patternstyle","l":"Style","s":"Menu","t":"Patternstyle","d":"solid","m":["Solid","Dashed","Dotted"],"mn":["solid","dashed","dotted"]},{"n":"Patterndash","l":"Dashes (count)","s":"Float","t":"Patterndash","d":29.0,"r":[2.0,200.0]},{"n":"Patternduty","l":"Dash Length","s":"Float","t":"Patternduty","d":0.601,"r":[0.05,0.95]},{"n":"Patternshade","l":"Shade → Width (+ shadow / − light)","s":"Float","t":"Patternshade","d":0.21,"r":[-1.0,1.0]},{"n":"Patternwidth","l":"Surface Width (px)","s":"Float","t":"Patternwidth","d":3.84,"r":[0.3,8.0]},{"n":"Patterncolorr","l":"Surface Color","s":"RGBA","t":"Patterncolor","d":1.0,"r":[0.0,1.0]},{"n":"Patterncolorg","l":"Surface Color","s":"RGBA","t":"Patterncolor","d":1.0,"r":[0.0,1.0]},{"n":"Patterncolorb","l":"Surface Color","s":"RGBA","t":"Patterncolor","d":1.0,"r":[0.0,1.0]},{"n":"Patterncolora","l":"Surface Color","s":"RGBA","t":"Patterncolor","d":1.0,"r":[0.0,1.0]}]},{"page":"Points","pars":[{"n":"Points","l":"Points (vertices)","s":"Toggle","t":"Points","d":false},{"n":"Pointshape","l":"Shape","s":"Menu","t":"Pointshape","d":"circle","m":["Circle","Square","Diamond","Triangle","Cross"],"mn":["circle","square","diamond","triangle","cross"]},{"n":"Pointsize","l":"Size (px)","s":"Float","t":"Pointsize","d":2.2,"r":[1.0,30.0]},{"n":"Pointcolorr","l":"Fill Color","s":"RGBA","t":"Pointcolor","d":1.0,"r":[0.0,1.0]},{"n":"Pointcolorg","l":"Fill Color","s":"RGBA","t":"Pointcolor","d":1.0,"r":[0.0,1.0]},{"n":"Pointcolorb","l":"Fill Color","s":"RGBA","t":"Pointcolor","d":1.0,"r":[0.0,1.0]},{"n":"Pointcolora","l":"Fill Color","s":"RGBA","t":"Pointcolor","d":1.0,"r":[0.0,1.0]},{"n":"Pointstrokew","l":"Stroke Width (px)","s":"Float","t":"Pointstrokew","d":0.0,"r":[0.0,8.0]},{"n":"Pointstroker","l":"Stroke Color","s":"RGBA","t":"Pointstroke","d":0.989,"r":[0.0,1.0]},{"n":"Pointstrokeg","l":"Stroke Color","s":"RGBA","t":"Pointstroke","d":0.989,"r":[0.0,1.0]},{"n":"Pointstrokeb","l":"Stroke Color","s":"RGBA","t":"Pointstroke","d":1.0,"r":[0.0,1.0]},{"n":"Pointstrokea","l":"Stroke Color","s":"RGBA","t":"Pointstroke","d":1.0,"r":[0.0,1.0]},{"n":"Pointshidden","l":"Hide Back Points","s":"Toggle","t":"Pointshidden","d":true},{"n":"Pointcover","l":"Coverage","s":"Float","t":"Pointcover","d":1.0,"r":[0.0,1.0]},{"n":"Covermode","l":"Coverage Mode","s":"Menu","t":"Covermode","d":"random","m":["Random","Axis X","Axis Y","Axis Z","Radial (center out)"],"mn":["random","x","y","z","radial"]},{"n":"Coverinvert","l":"Invert","s":"Toggle","t":"Coverinvert","d":false},{"n":"Coverfade","l":"Fade","s":"Float","t":"Coverfade","d":0.1,"r":[0.0,0.5]},{"n":"Coverseed","l":"Seed","s":"Int","t":"Coverseed","d":1,"r":[0.0,9999.0]}]},{"page":"Camera","pars":[{"n":"Projection","l":"Projection","s":"Menu","t":"Projection","d":"perspective","m":["Perspective","Orthographic"],"mn":["perspective","ortho"]},{"n":"Fov","l":"FOV (deg)","s":"Float","t":"Fov","d":33.1,"r":[5.0,120.0]},{"n":"Orthosize","l":"Ortho Size","s":"Float","t":"Orthosize","d":4.0,"r":[0.5,20.0]},{"n":"Camdist","l":"Distance","s":"Float","t":"Camdist","d":9.5,"r":[1.5,30.0]},{"n":"Camazim","l":"Orbit Azimuth (deg)","s":"Float","t":"Camazim","d":-4.0,"r":[-180.0,180.0]},{"n":"Camelev","l":"Orbit Elevation (deg)","s":"Float","t":"Camelev","d":0.0,"r":[-89.0,89.0]}]},{"page":"Motion","pars":[{"n":"Rottarget","l":"Rotate Target","s":"Menu","t":"Rottarget","d":"object","m":["Object","Camera (orbit)"],"mn":["object","camera"]},{"n":"Rotspeedx","l":"Speed X (deg/beat)","s":"Float","t":"Rotspeedx","d":0.0,"r":[-90.0,90.0]},{"n":"Rotspeedy","l":"Speed Y (deg/beat)","s":"Float","t":"Rotspeedy","d":0.0,"r":[-90.0,90.0]},{"n":"Rotspeedz","l":"Speed Z (deg/beat)","s":"Float","t":"Rotspeedz","d":0.0,"r":[-90.0,90.0]},{"n":"Spinevery","l":"Spin Step Every (beats)","s":"Menu","t":"Spinevery","d":"off","m":["Off","1/4","1/2","1","2","4","8","16","32"],"mn":["off","0.25","0.5","1","2","4","8","16","32"]},{"n":"Spinonhit","l":"Spin Step on Audio Hit","s":"Toggle","t":"Spinonhit","d":true},{"n":"Spinaxis","l":"Spin Axis","s":"Menu","t":"Spinaxis","d":"x","m":["X","Y","Z"],"mn":["x","y","z"]},{"n":"Spinangle","l":"Spin Angle (deg)","s":"Float","t":"Spinangle","d":40.0,"r":[-360.0,360.0]},{"n":"Spinease","l":"Spin Ease (of interval)","s":"Float","t":"Spinease","d":0.01,"r":[0.01,1.0]},{"n":"Movemode","l":"Move","s":"Menu","t":"Movemode","d":"jump","m":["Off","Circle","Figure 8","Wander","Random Jump"],"mn":["off","circle","eight","wander","jump"]},{"n":"Moveposx","l":"Position X","s":"Float","t":"Moveposx","d":0.0,"r":[-1.0,1.0]},{"n":"Moveposy","l":"Position Y","s":"Float","t":"Moveposy","d":0.0,"r":[-1.0,1.0]},{"n":"Moveevery","l":"Move Every (beats)","s":"Menu","t":"Moveevery","d":"off","m":["Off","1/4","1/2","1","2","4","8","16","32"],"mn":["off","0.25","0.5","1","2","4","8","16","32"]},{"n":"Moveonhit","l":"Jump on Audio Hit","s":"Toggle","t":"Moveonhit","d":true},{"n":"Movesize","l":"Move Size","s":"Float","t":"Movesize","d":0.5,"r":[0.0,1.0]},{"n":"Moveaxes","l":"Jump Axes","s":"Menu","t":"Moveaxes","d":"x","m":["X + Y","X only (Y = Position)","Y only (X = Position)"],"mn":["xy","x","y"]},{"n":"Movexmin","l":"Area X Min","s":"Float","t":"Movexmin","d":-0.6,"r":[-1.0,1.0]},{"n":"Movexmax","l":"Area X Max","s":"Float","t":"Movexmax","d":0.6,"r":[-1.0,1.0]},{"n":"Moveymin","l":"Area Y Min","s":"Float","t":"Moveymin","d":-0.6,"r":[-1.0,1.0]},{"n":"Moveymax","l":"Area Y Max","s":"Float","t":"Moveymax","d":0.6,"r":[-1.0,1.0]},{"n":"Moveglide","l":"Jump Glide (of interval)","s":"Float","t":"Moveglide","d":0.0,"r":[0.0,1.0]},{"n":"Moverot","l":"Jump Rotate (± deg)","s":"Float","t":"Moverot","d":0.0,"r":[0.0,180.0]},{"n":"Moveseed","l":"Jump Seed","s":"Int","t":"Moveseed","d":1,"r":[0.0,1.0]},{"n":"Patternflow","l":"Surface Lines Flow (lines/beat)","s":"Float","t":"Patternflow","d":0.64,"r":[-4.0,4.0]},{"n":"Patternwarpspeed","l":"Surface Lines Warp Speed (per beat)","s":"Float","t":"Patternwarpspeed","d":0.57,"r":[0.0,2.0]},{"n":"Gradflow","l":"Gradient Flow (per beat)","s":"Float","t":"Gradflow","d":0.0,"r":[-2.0,2.0]}]},{"page":"Deform","pars":[{"n":"Noiseamount","l":"Noise Displace","s":"Float","t":"Noiseamount","d":0.0,"r":[0.0,1.0]},{"n":"Noisescale","l":"Noise Scale","s":"Float","t":"Noisescale","d":8.0,"r":[0.1,8.0]},{"n":"Noisespeed","l":"Noise Speed (per beat)","s":"Float","t":"Noisespeed","d":0.0,"r":[0.0,2.0]},{"n":"Twist","l":"Twist (deg)","s":"Float","t":"Twist","d":0.0,"r":[-360.0,360.0]}]},{"page":"Tempo","pars":[{"n":"Sync","l":"Tempo Sync","s":"Menu","t":"Sync","d":"timeline","m":["Timeline Tempo","Manual BPM","Free (1 beat = 1 s)"],"mn":["timeline","manual","free"]},{"n":"Bpm","l":"Manual BPM","s":"Float","t":"Bpm","d":124.0,"r":[40.0,200.0]},{"n":"Resync","l":"Resync (beat = now)","s":"Pulse","t":"Resync"},{"n":"Pulseevery","l":"Pulse Every (beats)","s":"Menu","t":"Pulseevery","d":"1","m":["Off","1/4","1/2","1","2","4","8","16","32"],"mn":["off","0.25","0.5","1","2","4","8","16","32"]},{"n":"Pulseonhit","l":"Pulse on Audio Hit","s":"Toggle","t":"Pulseonhit","d":true},{"n":"Pulsedecay","l":"Pulse Decay (of interval)","s":"Float","t":"Pulsedecay","d":0.752,"r":[0.05,1.0]},{"n":"Pulsesize","l":"Pulse → Size (+)","s":"Float","t":"Pulsesize","d":0.0,"r":[0.0,2.0]},{"n":"Pulsezoom","l":"Pulse → Zoom (+)","s":"Float","t":"Pulsezoom","d":0.0,"r":[0.0,0.8]},{"n":"Pulsedisplace","l":"Pulse → Displace (+)","s":"Float","t":"Pulsedisplace","d":0.0,"r":[0.0,1.0]},{"n":"Pulsetwist","l":"Pulse → Twist (+ deg)","s":"Float","t":"Pulsetwist","d":4.0,"r":[-360.0,360.0]},{"n":"Pulseheight","l":"Pulse → Height (+)","s":"Float","t":"Pulseheight","d":0.0,"r":[-4.0,4.0]},{"n":"Pulseradius","l":"Pulse → Torus Radius (+)","s":"Float","t":"Pulseradius","d":0.0,"r":[-1.0,1.0]},{"n":"Pulsethick","l":"Pulse → Torus Thickness (+)","s":"Float","t":"Pulsethick","d":0.0,"r":[-0.5,0.5]},{"n":"Pulsepoint","l":"Pulse → Point Size (+ px)","s":"Float","t":"Pulsepoint","d":0.0,"r":[-20.0,20.0]},{"n":"Pulsecover","l":"Pulse → Point Coverage (+)","s":"Float","t":"Pulsecover","d":0.0,"r":[-1.0,1.0]},{"n":"Pulsewarp","l":"Pulse → Surface Warp (+)","s":"Float","t":"Pulsewarp","d":0.0,"r":[0.0,1.0]},{"n":"Pulsepatwidth","l":"Pulse → Surface Width (+ px)","s":"Float","t":"Pulsepatwidth","d":0.0,"r":[-4.0,8.0]},{"n":"Swingevery","l":"Swing Every (beats)","s":"Menu","t":"Swingevery","d":"off","m":["Off","1/4","1/2","1","2","4","8","16","32"],"mn":["off","0.25","0.5","1","2","4","8","16","32"]},{"n":"Swingheight","l":"Swing → Height (±)","s":"Float","t":"Swingheight","d":0.0,"r":[0.0,4.0]},{"n":"Swingradius","l":"Swing → Torus Radius (±)","s":"Float","t":"Swingradius","d":0.0,"r":[0.0,1.0]},{"n":"Swingthick","l":"Swing → Torus Thickness (±)","s":"Float","t":"Swingthick","d":0.0,"r":[0.0,0.5]},{"n":"Swingpoint","l":"Swing → Point Size (± px)","s":"Float","t":"Swingpoint","d":0.2,"r":[0.0,20.0]},{"n":"Swingcover","l":"Swing → Point Coverage (±)","s":"Float","t":"Swingcover","d":0.0,"r":[0.0,1.0]}]},{"page":"Audio","pars":[{"n":"Audio","l":"Enable","s":"Toggle","t":"Audio","d":false},{"n":"Audiosource","l":"Source","s":"Menu","t":"Audiosource","sec":1,"d":"ctrl","m":["Input (in2)","audioCTRL (no cable)"],"mn":["input","ctrl"]},{"n":"Audioctrl","l":"audioCTRL (empty = first found)","s":"StrMenu","t":"Audioctrl","d":"","m":["audioCTRL"],"mn":["audioCTRL"]},{"n":"Audioinput","l":"Input Type","s":"Menu","t":"Audioinput","d":"auto","m":["Auto","Level (0-1)","Raw Audio"],"mn":["auto","level","raw"]},{"n":"Audiochan","l":"Channel (empty = all / level)","s":"Str","t":"Audiochan","d":""},{"n":"Lowsplit","l":"Low / Mid Split (Hz)","s":"Float","t":"Lowsplit","sec":1,"d":200.0,"r":[40.0,1000.0]},{"n":"Highsplit","l":"Mid / High Split (Hz)","s":"Float","t":"Highsplit","d":2500.0,"r":[500.0,12000.0]},{"n":"Audiogain","l":"Gain (raw)","s":"Float","t":"Audiogain","d":3.9,"r":[0.0,20.0]},{"n":"Lowtrim","l":"Low Trim","s":"Float","t":"Lowtrim","sec":1,"d":1.0,"r":[0.0,4.0]},{"n":"Midtrim","l":"Mid Trim","s":"Float","t":"Midtrim","d":1.0,"r":[0.0,4.0]},{"n":"Hightrim","l":"High Trim","s":"Float","t":"Hightrim","d":1.0,"r":[0.0,4.0]},{"n":"Audiogate","l":"Gate","s":"Float","t":"Audiogate","d":0.416,"r":[0.0,0.5]},{"n":"Audiolag","l":"Smooth (s)","s":"Float","t":"Audiolag","d":0.121,"r":[0.0,1.0]},{"n":"Hitband","l":"Hit Band","s":"Menu","t":"Hitband","sec":1,"d":"low","m":["Low","Mid","High","Full"],"mn":["low","mid","high","full"]},{"n":"Hitlevel","l":"Hit Level","s":"Float","t":"Hitlevel","d":0.648,"r":[0.0,1.0]},{"n":"Levellow","l":"Level Low","s":"Float","t":"Levellow","ro":1,"sec":1,"e":1,"r":[0.0,1.0]},{"n":"Levelmid","l":"Level Mid","s":"Float","t":"Levelmid","ro":1,"e":1,"r":[0.0,1.0]},{"n":"Levelhigh","l":"Level High","s":"Float","t":"Levelhigh","ro":1,"e":1,"r":[0.0,1.0]},{"n":"Levelfull","l":"Level Full","s":"Float","t":"Levelfull","ro":1,"e":1,"r":[0.0,1.0]},{"n":"Hits","l":"Hits","s":"Int","t":"Hits","ro":1,"d":0,"r":[0.0,1.0]}]},{"page":"Modulate","pars":[{"n":"M1target","l":"Mod 1 Target","s":"Menu","t":"M1target","d":"size"},{"n":"M1src","l":"Mod 1 Source","s":"Menu","t":"M1src","d":"low","m":["Off","Audio Low","Audio Mid","Audio High","Audio Full","Beat Pulse","Beat Random","LFO","Ramp"],"mn":["off","low","mid","high","full","pulse","random","lfo","ramp"]},{"n":"M1min","l":"Mod 1 Min","s":"Float","t":"M1min","d":0.0,"r":[0.0,3.0]},{"n":"M1max","l":"Mod 1 Max","s":"Float","t":"M1max","d":1.48,"r":[0.0,3.0]},{"n":"M1every","l":"Mod 1 Every (beats)","s":"Menu","t":"M1every","d":"1","m":["1/4","1/2","1","2","4","8","16","32"],"mn":["0.25","0.5","1","2","4","8","16","32"]},{"n":"M1steps","l":"Mod 1 Steps (0 = smooth)","s":"Int","t":"M1steps","d":0,"r":[0.0,16.0]},{"n":"M2target","l":"Mod 2 Target","s":"Menu","t":"M2target","sec":1,"d":"height"},{"n":"M2src","l":"Mod 2 Source","s":"Menu","t":"M2src","d":"low","m":["Off","Audio Low","Audio Mid","Audio High","Audio Full","Beat Pulse","Beat Random","LFO","Ramp"],"mn":["off","low","mid","high","full","pulse","random","lfo","ramp"]},{"n":"M2min","l":"Mod 2 Min","s":"Float","t":"M2min","d":0.0,"r":[0.1,6.0]},{"n":"M2max","l":"Mod 2 Max","s":"Float","t":"M2max","d":4.05,"r":[0.1,6.0]},{"n":"M2every","l":"Mod 2 Every (beats)","s":"Menu","t":"M2every","d":"1","m":["1/4","1/2","1","2","4","8","16","32"],"mn":["0.25","0.5","1","2","4","8","16","32"]},{"n":"M2steps","l":"Mod 2 Steps (0 = smooth)","s":"Int","t":"M2steps","d":0,"r":[0.0,16.0]},{"n":"M3target","l":"Mod 3 Target","s":"Menu","t":"M3target","sec":1,"d":"patternwarp"},{"n":"M3src","l":"Mod 3 Source","s":"Menu","t":"M3src","d":"low","m":["Off","Audio Low","Audio Mid","Audio High","Audio Full","Beat Pulse","Beat Random","LFO","Ramp"],"mn":["off","low","mid","high","full","pulse","random","lfo","ramp"]},{"n":"M3min","l":"Mod 3 Min","s":"Float","t":"M3min","d":0.0,"r":[0.0,1.0]},{"n":"M3max","l":"Mod 3 Max","s":"Float","t":"M3max","d":1.0,"r":[0.0,1.0]},{"n":"M3every","l":"Mod 3 Every (beats)","s":"Menu","t":"M3every","d":"1","m":["1/4","1/2","1","2","4","8","16","32"],"mn":["0.25","0.5","1","2","4","8","16","32"]},{"n":"M3steps","l":"Mod 3 Steps (0 = smooth)","s":"Int","t":"M3steps","d":0,"r":[0.0,16.0]},{"n":"M4target","l":"Mod 4 Target","s":"Menu","t":"M4target","sec":1,"d":"torusthick"},{"n":"M4src","l":"Mod 4 Source","s":"Menu","t":"M4src","d":"low","m":["Off","Audio Low","Audio Mid","Audio High","Audio Full","Beat Pulse","Beat Random","LFO","Ramp"],"mn":["off","low","mid","high","full","pulse","random","lfo","ramp"]},{"n":"M4min","l":"Mod 4 Min","s":"Float","t":"M4min","d":0.02,"r":[0.02,1.0]},{"n":"M4max","l":"Mod 4 Max","s":"Float","t":"M4max","d":0.201,"r":[0.02,1.0]},{"n":"M4every","l":"Mod 4 Every (beats)","s":"Menu","t":"M4every","d":"1","m":["1/4","1/2","1","2","4","8","16","32"],"mn":["0.25","0.5","1","2","4","8","16","32"]},{"n":"M4steps","l":"Mod 4 Steps (0 = smooth)","s":"Int","t":"M4steps","d":0,"r":[0.0,16.0]},{"n":"M5target","l":"Mod 5 Target","s":"Menu","t":"M5target","sec":1,"d":"pointsize"},{"n":"M5src","l":"Mod 5 Source","s":"Menu","t":"M5src","d":"low","m":["Off","Audio Low","Audio Mid","Audio High","Audio Full","Beat Pulse","Beat Random","LFO","Ramp"],"mn":["off","low","mid","high","full","pulse","random","lfo","ramp"]},{"n":"M5min","l":"Mod 5 Min","s":"Float","t":"M5min","d":2.2,"r":[1.0,30.0]},{"n":"M5max","l":"Mod 5 Max","s":"Float","t":"M5max","d":22.2,"r":[1.0,30.0]},{"n":"M5every","l":"Mod 5 Every (beats)","s":"Menu","t":"M5every","d":"1","m":["1/4","1/2","1","2","4","8","16","32"],"mn":["0.25","0.5","1","2","4","8","16","32"]},{"n":"M5steps","l":"Mod 5 Steps (0 = smooth)","s":"Int","t":"M5steps","d":0,"r":[0.0,16.0]},{"n":"M6target","l":"Mod 6 Target","s":"Menu","t":"M6target","sec":1,"d":"pointcover"},{"n":"M6src","l":"Mod 6 Source","s":"Menu","t":"M6src","d":"off","m":["Off","Audio Low","Audio Mid","Audio High","Audio Full","Beat Pulse","Beat Random","LFO","Ramp"],"mn":["off","low","mid","high","full","pulse","random","lfo","ramp"]},{"n":"M6min","l":"Mod 6 Min","s":"Float","t":"M6min","d":0.0,"r":[0.0,1.0]},{"n":"M6max","l":"Mod 6 Max","s":"Float","t":"M6max","d":1.0,"r":[0.0,1.0]},{"n":"M6every","l":"Mod 6 Every (beats)","s":"Menu","t":"M6every","d":"1","m":["1/4","1/2","1","2","4","8","16","32"],"mn":["0.25","0.5","1","2","4","8","16","32"]},{"n":"M6steps","l":"Mod 6 Steps (0 = smooth)","s":"Int","t":"M6steps","d":0,"r":[0.0,16.0]},{"n":"Modtrigger","l":"Pulse / Random Trigger","s":"Menu","t":"Modtrigger","sec":1,"d":"hit","m":["Beats","Audio Hit"],"mn":["beat","hit"]},{"n":"Moddecay","l":"Pulse Decay (of interval)","s":"Float","t":"Moddecay","d":0.752,"r":[0.05,1.0]},{"n":"Modglide","l":"Random Glide (of interval)","s":"Float","t":"Modglide","d":0.0,"r":[0.0,1.0]}]},{"page":"Output","pars":[{"n":"Outres","l":"Output Resolution","s":"Menu","t":"Outres","d":"project","m":["Project","Custom"],"mn":["project","custom"]},{"n":"Outsize1","l":"Custom Size","s":"Int","t":"Outsize","d":1920,"r":[16.0,3840.0]},{"n":"Outsize2","l":"Custom Size","s":"Int","t":"Outsize","d":1080,"r":[16.0,3840.0]},{"n":"Antialias","l":"Antialias","s":"Menu","t":"Antialias","d":"aa4","m":["Off","2×","4×","8×"],"mn":["aa1","aa2","aa4","aa8"]}]},{"page":"About","pars":[{"n":"Version","l":"Version","s":"Str","t":"Version","ro":1,"d":"1.2.1"},{"n":"Module","l":"Module","s":"Str","t":"Module","ro":1,"d":"shape3D · Módulo 31 · 3D"},{"n":"Docs","l":"Docs","s":"Str","t":"Docs","ro":1,"d":"docs/modulos/shape3D_documentacion.md"},{"n":"Author","l":"Author","s":"Str","t":"Author","ro":1,"sec":1,"d":"l1vmet3s.av"},{"n":"License","l":"License","s":"Str","t":"License","ro":1,"d":"CC BY 4.0 · Creative Commons Attribution 4.0 International"},{"n":"Attribution","l":"Attribution","s":"Str","t":"Attribution","ro":1,"d":"shape3D 1.2.1 by l1vmet3s.av, CC BY 4.0"},{"n":"Licenseurl","l":"License URL","s":"Str","t":"Licenseurl","ro":1,"d":"https://creativecommons.org/licenses/by/4.0/"}]}],"net":[{"n":"hit","ty":"constantCHOP","f":"CHOP","x":-75,"y":2050,"w":130,"h":90,"e":[["rate","me.time.rate"],["autoexportroot","parent()"]]},{"n":"in2","ty":"inCHOP","f":"CHOP","x":-775,"y":1700,"w":130,"h":90,"e":[["autoexportroot","parent()"]]},{"n":"cam1","ty":"cameraCOMP","f":"COMP","x":800,"y":0,"w":160,"h":130,"e":[["tz","op('util').module.cam_dist(parent())"],["projection","parent().par.Projection"],["orthowidth","parent().par.Orthosize.eval() * op('util').module.zoom(parent())"],["fov","parent().par.Fov"],["near","max(0.05, op('util').module.cam_dist(parent()) - 6 * op('util').module.size(parent()))"],["far","op('util').module.cam_dist(parent()) + 6 * op('util').module.size(parent())"]],"rf":["./out1"],"ch":1},{"n":"ol_h","ty":"glslTOP","f":"TOP","x":1325,"y":-200,"w":130,"h":90,"i":["ol_edge"],"e":[["vec0valuex","0.1 * parent().op('audiomod').module.val(parent(), 'Size')"],["vec0valuey","min(16, int(parent().par.Linewidth.eval() * 0.5) + 2)"],["vec0valuez","parent().par.Linewidth"]],"rf":["ol_h_shader"]},{"n":"ol_v","ty":"glslTOP","f":"TOP","x":1500,"y":-200,"w":130,"h":90,"i":["ol_h"],"e":[["vec0valuex","0.1 * parent().op('audiomod').module.val(parent(), 'Size')"],["vec0valuey","min(16, int(parent().par.Linewidth.eval() * 0.5) + 2)"],["vec0valuez","parent().par.Linewidth"],["vec1valuex","parent().par.Linecolorr"],["vec1valuey","parent().par.Linecolorg"],["vec1valuez","parent().par.Linecolorb"],["vec1valuew","parent().par.Linecolora"]],"rf":["ol_v_shader"]},{"n":"out1","ty":"outTOP","f":"TOP","x":2200,"y":0,"w":130,"h":90,"i":["null_out"]},{"n":"util","ty":"textDAT","f":"DAT","x":-775,"y":600,"w":130,"h":90},{"n":"ol_sw","ty":"switchTOP","f":"TOP","x":1850,"y":0,"w":130,"h":90,"i":["render1","ol_over"],"e":[["index","1 if parent().par.Lines.eval() == 'outline' else 0"]]},{"n":"am_cfg","ty":"tableDAT","f":"DAT","x":-75,"y":1900,"w":130,"h":90},{"n":"am_lag","ty":"lagCHOP","f":"CHOP","x":-600,"y":1900,"w":130,"h":90,"i":["am_levels"],"e":[["lag1","parent().par.Audiolag"],["lag2","parent().par.Audiolag"],["autoexportroot","parent()"]]},{"n":"am_low","ty":"audiofilterCHOP","f":"CHOP","x":-250,"y":1800,"w":130,"h":90,"i":["am_mono"],"e":[["cutofffrequency","parent().par.Lowsplit"],["autoexportroot","parent()"]]},{"n":"am_mid","ty":"audiofilterCHOP","f":"CHOP","x":-75,"y":1700,"w":130,"h":90,"i":["am_midhp"],"e":[["cutofffrequency","parent().par.Highsplit"],["autoexportroot","parent()"]]},{"n":"am_rms","ty":"analyzeCHOP","f":"CHOP","x":275,"y":1700,"w":130,"h":90,"i":["am_merge"],"e":[["autoexportroot","parent()"]]},{"n":"am_high","ty":"audiofilterCHOP","f":"CHOP","x":-250,"y":1600,"w":130,"h":90,"i":["am_mono"],"e":[["cutofffrequency","parent().par.Highsplit"],["autoexportroot","parent()"]]},{"n":"am_mono","ty":"mathCHOP","f":"CHOP","x":-425,"y":1700,"w":130,"h":90,"i":["am_select"],"e":[["autoexportroot","parent()"]]},{"n":"ol_edge","ty":"glslTOP","f":"TOP","x":1150,"y":-200,"w":130,"h":90,"i":["render_data"],"e":[["vec0valuex","0.1 * parent().op('audiomod').module.val(parent(), 'Size')"],["vec0valuey","min(16, int(parent().par.Linewidth.eval() * 0.5) + 2)"],["vec0valuez","parent().par.Linewidth"]],"rf":["ol_edge_shader"]},{"n":"ol_over","ty":"overTOP","f":"TOP","x":1675,"y":-100,"w":130,"h":90,"i":["ol_v","render1"]},{"n":"render1","ty":"renderTOP","f":"TOP","x":975,"y":0,"w":130,"h":90,"e":[["geometry","op('util').module.geos(parent())"],["antialias","parent().par.Antialias"],["numcolorbufs","2 if parent().par.Lines.eval() == 'outline' else 1"],["resolutionw","op('util').module.out_size(parent())[0]"],["resolutionh","op('util').module.out_size(parent())[1]"]],"rf":["cam1"]},{"n":"am_hitin","ty":"constantCHOP","f":"CHOP","x":-775,"y":2050,"w":130,"h":90,"e":[["const0value","op('audiomod').module.hit_in(parent())"],["rate","me.time.rate"],["autoexportroot","parent()"]]},{"n":"am_level","ty":"nullCHOP","f":"CHOP","x":-425,"y":1900,"w":130,"h":90,"i":["am_lag"],"e":[["autoexportroot","parent()"]]},{"n":"am_merge","ty":"mergeCHOP","f":"CHOP","x":100,"y":1700,"w":130,"h":90,"i":["am_low","am_mid","am_high","am_mono"],"e":[["autoexportroot","parent()"]]},{"n":"am_midhp","ty":"audiofilterCHOP","f":"CHOP","x":-250,"y":1700,"w":130,"h":90,"i":["am_mono"],"e":[["cutofffrequency","parent().par.Lowsplit"],["autoexportroot","parent()"]]},{"n":"audiomod","ty":"textDAT","f":"DAT","x":-775,"y":2200,"w":130,"h":90},{"n":"beat_lib","ty":"constantCHOP","f":"CHOP","x":-775,"y":1560,"w":130,"h":90,"e":[["const0value","op('libclock').module.held(parent(), True)"],["rate","me.time.rate"],["autoexportroot","parent()"]]},{"n":"beat_src","ty":"switchCHOP","f":"CHOP","x":-425,"y":1460,"w":130,"h":90,"i":["beat_speed","beat_lib"],"e":[["index","1 if parent().par.Sync.eval() == 'timeline' else 0"],["autoexportroot","parent()"]]},{"n":"fill_geo","ty":"geometryCOMP","f":"COMP","x":-425,"y":0,"w":160,"h":130,"e":[["numinstances","max(1, -(-op('util').module.info(parent(), \"tris\") // 256))"]],"rf":["fill_mat","./out1"],"ch":2},{"n":"fill_mat","ty":"glslMAT","f":"MAT","x":-425,"y":600,"w":130,"h":90,"e":[["vec0valuex","max(1, op('util').module.info(parent(), \"erows\"))"],["vec0valuey","max(1, op('util').module.info(parent(), \"prows\"))"],["vec0valuez","op('util').module.info(parent(), \"tris\")"],["vec0valuew","256"],["skelrootpath","parent()"],["vec1valuex","op('util').module.obj_rot(parent(), 0)"],["vec1valuey","op('util').module.obj_rot(parent(), 1)"],["vec1valuez","op('util').module.obj_rot(parent(), 2)"],["vec1valuew","op('util').module.size(parent())"],["vec2valuex","['sphere', 'cube', 'prism', 'cylinder', 'torus', 'pyramid', 'prism4', 'circle', 'line'].index(parent().par.Shape.eval())"],["vec2valuey","op('util').module.height_scale(parent())"],["vec2valuez","op('util').module.torus_radius(parent())"]],"rf":["fill_mat_vertex","fill_mat_pixel","geo_data"]},{"n":"geo_data","ty":"scriptTOP","f":"TOP","x":-425,"y":300,"w":130,"h":90,"rf":["geo_script"]},{"n":"geo_info","ty":"tableDAT","f":"DAT","x":-600,"y":300,"w":130,"h":90},{"n":"libclock","ty":"textDAT","f":"DAT","x":-600,"y":1150,"w":130,"h":90},{"n":"null_out","ty":"nullTOP","f":"TOP","x":2025,"y":0,"w":130,"h":90,"i":["ol_sw"]},{"n":"am_levels","ty":"constantCHOP","f":"CHOP","x":-775,"y":1900,"w":130,"h":90,"e":[["const0value","op('audiomod').module.gated(parent(), 0)"],["rate","me.time.rate"],["autoexportroot","parent()"],["const1value","op('audiomod').module.gated(parent(), 1)"],["const2value","op('audiomod').module.gated(parent(), 2)"],["const3value","op('audiomod').module.gated(parent(), 3)"]]},{"n":"am_select","ty":"selectCHOP","f":"CHOP","x":-600,"y":1700,"w":130,"h":90,"i":["in2"],"e":[["channames","parent().par.Audiochan.eval().strip() or '*'"],["autoexportroot","parent()"]]},{"n":"beat_rate","ty":"constantCHOP","f":"CHOP","x":-775,"y":1460,"w":130,"h":90,"e":[["const0value","op('util').module.rate(parent())"],["rate","me.time.rate"],["autoexportroot","parent()"]]},{"n":"cam_orbit","ty":"nullCOMP","f":"COMP","x":625,"y":150,"w":160,"h":130,"e":[["rx","op('util').module.cam_rot(parent(), 0)"],["ry","op('util').module.cam_rot(parent(), 1)"],["rz","op('util').module.cam_rot(parent(), 2)"]],"rf":["./out1"],"ch":1},{"n":"edges_geo","ty":"geometryCOMP","f":"COMP","x":275,"y":0,"w":160,"h":130,"e":[["numinstances","max(1, op('util').module.info(parent(), \"edges\"))"]],"rf":["edges_mat","./out1"],"ch":1},{"n":"edges_mat","ty":"glslMAT","f":"MAT","x":275,"y":600,"w":130,"h":90,"e":[["vec0valuex","op('util').module.obj_rot(parent(), 0)"],["vec0valuey","op('util').module.obj_rot(parent(), 1)"],["vec0valuez","op('util').module.obj_rot(parent(), 2)"],["vec0valuew","op('util').module.size(parent())"],["skelrootpath","parent()"],["depthtest","parent().par.Lines.eval() == 'visible'"],["vec1valuex","['sphere', 'cube', 'prism', 'cylinder', 'torus', 'pyramid', 'prism4', 'circle', 'line'].index(parent().par.Shape.eval())"],["vec1valuey","op('util').module.height_scale(parent())"],["vec1valuez","op('util').module.torus_radius(parent())"],["vec1valuew","op('util').module.torus_thick(parent())"],["vec2valuex","max(1, op('util').module.info(parent(), \"erows\"))"],["vec2valuey","parent().par.Linewidth"]],"rf":["edges_mat_vertex","edges_mat_pixel","geo_data"]},{"n":"ol_h_info","ty":"infoDAT","f":"DAT","x":1325,"y":-500,"w":130,"h":90,"rf":["ol_h"]},{"n":"ol_v_info","ty":"infoDAT","f":"DAT","x":1500,"y":-500,"w":130,"h":90,"rf":["ol_v"]},{"n":"am_hitnull","ty":"nullCHOP","f":"CHOP","x":-425,"y":2050,"w":130,"h":90,"i":["am_hitlogic"],"e":[["cooktype","'always' if parent().par.Audio else 'selective'"],["autoexportroot","parent()"]]},{"n":"beat_speed","ty":"speedCHOP","f":"CHOP","x":-600,"y":1460,"w":130,"h":90,"i":["beat_rate"],"e":[["autoexportroot","parent()"]]},{"n":"depth_data","ty":"renderselectTOP","f":"TOP","x":1150,"y":200,"w":130,"h":90,"rf":["depth_render"]},{"n":"geo_script","ty":"textDAT","f":"DAT","x":-775,"y":300,"w":130,"h":90},{"n":"null_beats","ty":"nullCHOP","f":"CHOP","x":-250,"y":1460,"w":130,"h":90,"i":["beat_src"],"e":[["autoexportroot","parent()"]]},{"n":"param_exec","ty":"parameterexecuteDAT","f":"DAT","x":-425,"y":1150,"w":130,"h":90,"e":[["fromop","parent()"]],"rf":[".."]},{"n":"points_geo","ty":"geometryCOMP","f":"COMP","x":625,"y":0,"w":160,"h":130,"e":[["numinstances","max(1, op('util').module.info(parent(), \"points\"))"]],"rf":["points_mat","./out1"],"ch":1},{"n":"points_mat","ty":"glslMAT","f":"MAT","x":625,"y":600,"w":130,"h":90,"e":[["vec0valuex","op('util').module.obj_rot(parent(), 0)"],["vec0valuey","op('util').module.obj_rot(parent(), 1)"],["vec0valuez","op('util').module.obj_rot(parent(), 2)"],["vec0valuew","op('util').module.size(parent())"],["skelrootpath","parent()"],["vec1valuex","['sphere', 'cube', 'prism', 'cylinder', 'torus', 'pyramid', 'prism4', 'circle', 'line'].index(parent().par.Shape.eval())"],["vec1valuey","op('util').module.height_scale(parent())"],["vec1valuez","op('util').module.torus_radius(parent())"],["vec1valuew","op('util').module.torus_thick(parent())"],["vec2valuex","2 * max(1, op('util').module.info(parent(), \"erows\"))"],["vec2valuey","op('util').module.point_size(parent())"],["vec2valuez","0.012 * op('util').module.size(parent())"]],"rf":["points_mat_vertex","points_mat_pixel","geo_data","depth_data"]},{"n":"am_exec_hit","ty":"chopexecuteDAT","f":"DAT","x":-250,"y":2050,"w":130,"h":90,"e":[["fromop","parent()"]],"rf":["am_hitnull"]},{"n":"am_hitlogic","ty":"logicCHOP","f":"CHOP","x":-600,"y":2050,"w":130,"h":90,"i":["am_hitin"],"e":[["autoexportroot","parent()"]]},{"n":"ol_h_shader","ty":"textDAT","f":"DAT","x":1325,"y":-350,"w":130,"h":90},{"n":"ol_v_shader","ty":"textDAT","f":"DAT","x":1500,"y":-350,"w":130,"h":90},{"n":"pattern_geo","ty":"geometryCOMP","f":"COMP","x":-75,"y":0,"w":160,"h":130,"e":[["numinstances","max(1, -(-op('util').module.info(parent(), \"tris\") // 256))"]],"rf":["pattern_mat","./out1"],"ch":2},{"n":"pattern_mat","ty":"glslMAT","f":"MAT","x":-75,"y":600,"w":130,"h":90,"e":[["vec0valuex","max(1, op('util').module.info(parent(), \"erows\"))"],["vec0valuey","max(1, op('util').module.info(parent(), \"prows\"))"],["vec0valuez","op('util').module.info(parent(), \"tris\")"],["vec0valuew","256"],["skelrootpath","parent()"],["vec1valuex","op('util').module.obj_rot(parent(), 0)"],["vec1valuey","op('util').module.obj_rot(parent(), 1)"],["vec1valuez","op('util').module.obj_rot(parent(), 2)"],["vec1valuew","op('util').module.size(parent())"],["vec2valuex","['sphere', 'cube', 'prism', 'cylinder', 'torus', 'pyramid', 'prism4', 'circle', 'line'].index(parent().par.Shape.eval())"],["vec2valuey","op('util').module.height_scale(parent())"],["vec2valuez","op('util').module.torus_radius(parent())"]],"rf":["pattern_mat_vertex","pattern_mat_pixel","geo_data"]},{"n":"render_data","ty":"renderselectTOP","f":"TOP","x":975,"y":-200,"w":130,"h":90,"e":[["bufferindex","1 if parent().par.Lines.eval() == 'outline' else 0"]],"rf":["render1"]},{"n":"depth_render","ty":"renderTOP","f":"TOP","x":975,"y":200,"w":130,"h":90,"e":[["geometry","'fill_geo' if parent().par.Points.eval() and parent().par.Pointshidden.eval() and op('util').module.has_fill(parent()) else ''"],["resolutionw","max(1, op('util').module.out_size(parent())[0] // 2)"],["resolutionh","max(1, op('util').module.out_size(parent())[1] // 2)"]],"rf":["cam1"]},{"n":"ol_edge_info","ty":"infoDAT","f":"DAT","x":1150,"y":-500,"w":130,"h":90,"rf":["ol_edge"]},{"n":"am_param_exec","ty":"parameterexecuteDAT","f":"DAT","x":-250,"y":1900,"w":130,"h":90,"e":[["fromop","parent()"]],"rf":[".."]},{"n":"fill_mat_info","ty":"infoDAT","f":"DAT","x":-425,"y":900,"w":130,"h":90,"rf":["fill_mat"]},{"n":"edges_mat_info","ty":"infoDAT","f":"DAT","x":275,"y":900,"w":130,"h":90,"rf":["edges_mat"]},{"n":"fill_mat_pixel","ty":"textDAT","f":"DAT","x":-250,"y":750,"w":130,"h":90},{"n":"ol_edge_shader","ty":"textDAT","f":"DAT","x":1150,"y":-350,"w":130,"h":90},{"n":"edges_mat_pixel","ty":"textDAT","f":"DAT","x":450,"y":750,"w":130,"h":90},{"n":"fill_mat_vertex","ty":"textDAT","f":"DAT","x":-425,"y":750,"w":130,"h":90},{"n":"points_mat_info","ty":"infoDAT","f":"DAT","x":625,"y":900,"w":130,"h":90,"rf":["points_mat"]},{"n":"edges_mat_vertex","ty":"textDAT","f":"DAT","x":275,"y":750,"w":130,"h":90},{"n":"points_mat_pixel","ty":"textDAT","f":"DAT","x":800,"y":750,"w":130,"h":90},{"n":"pattern_mat_pixel","ty":"textDAT","f":"DAT","x":100,"y":750,"w":130,"h":90},{"n":"points_mat_vertex","ty":"textDAT","f":"DAT","x":625,"y":750,"w":130,"h":90},{"n":"pattern_mat_vertex","ty":"textDAT","f":"DAT","x":-75,"y":750,"w":130,"h":90}],"notes":{"Shape":"<code>sphere<\/code> / <code>cube<\/code> / <code>prism<\/code> (triangle) / <code>cylinder<\/code> / <code>torus<\/code> / <code>pyramid<\/code> / <code>prism4<\/code> (square) / <code>circle<\/code> (disco en XY) / <code>line<\/code> (segmento en X; sin relleno)","Spherepolys":"<code>triangles<\/code> (geodésica, frecuencia Detail / 3) / <code>quads<\/code> (Detail meridianos × Detail / 2 paralelos) / <code>hexpent<\/code> (dual de la geodésica: 12 pentágonos y hexágonos) / <code>cubesphere<\/code> (cubo inflado, Detail / 3 por cara)","Detail":"3–64. Toro: Detail × 2 Detail","Segments":"Lados del cilindro / círculo; divisiones de la línea","Sidediv":"Columnas por lado","Cubediv":"Por arista de cada cara","Rows":"Filas a lo alto (prismas, cilindro, pirámide)","Caprings":"Cilindro y círculo: anillos + radios","Capgrid":"Prismas y pirámide: la tapa sigue la rejilla de los lados (cuadrados; triángulo → líneas paralelas a sus lados). Off = plana","Size":"Atenuado si lo lleva Modulate","Height":"Atenuado si lo lleva Modulate","Rotx":"Giro base del objeto","Roty":"Giro base del objeto","Rotz":"Giro base del objeto","Fill":"<code>none<\/code> / <code>flat<\/code> / <code>toon<\/code> / <code>gradient<\/code> / <code>lit<\/code>","Faceted":"Normal por cara (derivadas) en Toon, Gradient y Lit","Color1r":"Lit: Color 3 = brillo y borde","Color1g":"Lit: Color 3 = brillo y borde","Color1b":"Lit: Color 3 = brillo y borde","Color1a":"Lit: Color 3 = brillo y borde","Color2r":"Lit: Color 3 = brillo y borde","Color2g":"Lit: Color 3 = brillo y borde","Color2b":"Lit: Color 3 = brillo y borde","Color2a":"Lit: Color 3 = brillo y borde","Color3r":"Lit: Color 3 = brillo y borde","Color3g":"Lit: Color 3 = brillo y borde","Color3b":"Lit: Color 3 = brillo y borde","Color3a":"Lit: Color 3 = brillo y borde","Toonsteps":"2 / 3 bandas","Gradaxis":"<code>height<\/code> / <code>depth<\/code> / <code>rim<\/code> / <code>axis<\/code> (Custom Axis en el objeto) / <code>screen<\/code> (ángulo en pantalla)","Gradtilt":"Custom Axis: Y girado Tilt sobre X y Turn sobre Y","Gradturn":"Custom Axis: Y girado Tilt sobre X y Turn sobre Y","Gradangle":"Screen","Gradstart":"La coordenada se reescala de Start a End","Gradend":"La coordenada se reescala de Start a End","Gradmid":"Con 3 colores (antes fijo en 0,5)","Gradrepeat":"Repetir; Mirror = ida y vuelta","Gradmirror":"Repetir; Mirror = ida y vuelta","Gradbands":"N tramos planos","Litambient":"Fill = relleno desde la cámara","Litfill":"Fill = relleno desde la cámara","Litspec":"Blinn","Litgloss":"Blinn","Litbands":"Tramos; brillo y borde duros","Lightaz":"Luz fija en el mundo (Toon, Lit, Shade → Width)","Lightel":"Luz fija en el mundo (Toon, Lit, Shade → Width)","Lines":"<code>off<\/code> / <code>all<\/code> (rayos X) / <code>visible<\/code> / <code>outline<\/code> (contorno en imagen)","Edgeset":"<code>polygons<\/code> / <code>dual<\/code> (centro de cada cara → mitad de cada arista)","Linewidth":"Ancho en píxeles de pantalla","Linecolorr":"Bordes de celda; 0 = sin líneas","Linecolorg":"Bordes de celda; 0 = sin líneas","Linecolorb":"Bordes de celda; 0 = sin líneas","Linecolora":"Bordes de celda; 0 = sin líneas","Pattern":"<code>off<\/code> / <code>contours<\/code> / <code>meridians<\/code> / <code>grid<\/code> (Contours + Meridians) / <code>hatch<\/code> / <code>crosshatch<\/code> (en pantalla)","Patternvis":"<code>visible<\/code> (delante; en el relleno) / <code>all<\/code> (todas las caras, sin profundidad)","Patterncount":"Contornos en 2 unidades de alto; meridianos por vuelta","Patternmer":"Contornos en 2 unidades de alto; meridianos por vuelta","Patterntilt":"Eje de Contours / Meridians en el objeto","Patternturn":"Eje de Contours / Meridians en el objeto","Patternwarp":"Ruido 3D en la posición en reposo","Patternwarpscale":"Ruido 3D en la posición en reposo","Hatchspacing":"Paso del rayado (px)","Patterndash":"A lo largo de cada línea","Patternduty":"A lo largo de cada línea","Patternshade":"−1..1: + engorda en la sombra, − en la luz","Pointsize":"Radio en unidades del mundo (perspectiva)","Pointcolorr":"Alpha 0 = solo trazo","Pointcolorg":"Alpha 0 = solo trazo","Pointcolorb":"Alpha 0 = solo trazo","Pointcolora":"Alpha 0 = solo trazo","Pointstroker":"Trazo centrado en el borde; 0 = sin trazo","Pointstrokeg":"Trazo centrado en el borde; 0 = sin trazo","Pointstrokeb":"Trazo centrado en el borde; 0 = sin trazo","Pointstrokea":"Trazo centrado en el borde; 0 = sin trazo","Pointshidden":"Visibilidad por punto (entero o nada)","Pointcover":"0–1","Covermode":"<code>random<\/code> / <code>x<\/code> / <code>y<\/code> / <code>z<\/code> / <code>radial<\/code>","Coverinvert":"<code>random<\/code> / <code>x<\/code> / <code>y<\/code> / <code>z<\/code> / <code>radial<\/code>","Coverfade":"<code>random<\/code> / <code>x<\/code> / <code>y<\/code> / <code>z<\/code> / <code>radial<\/code>","Coverseed":"<code>random<\/code> / <code>x<\/code> / <code>y<\/code> / <code>z<\/code> / <code>radial<\/code>","Projection":"<code>perspective<\/code> / <code>ortho<\/code>","Fov":"FOV horizontal (TD)","Orthosize":"FOV horizontal (TD)","Rottarget":"<code>object<\/code> / <code>camera<\/code>","Movemode":"<code>off<\/code> / <code>circle<\/code> / <code>eight<\/code> / <code>wander<\/code> / <code>jump<\/code> (Random Jump)","Moveposx":"Fracción del cuadro (±1 = el centro en el borde); también con Off","Moveposy":"Fracción del cuadro (±1 = el centro en el borde); también con Off","Moveevery":"Ciclos sin Every: 8 beats","Moveonhit":"Ciclos sin Every: 8 beats","Movesize":"Circle / 8 / Wander","Moveaxes":"<code>xy<\/code> / <code>x<\/code> / <code>y<\/code> (el otro eje = Position)","Movexmin":"Zona del salto","Movexmax":"Zona del salto","Moveymin":"Zona del salto","Moveymax":"Zona del salto","Moveglide":"Se desliza desde el punto anterior","Moverot":"Giro al azar en cada salto (con el Glide)","Gradflow":"En repeticiones","Noisescale":"Solo Noise","Sync":"<code>Timeline<\/code>: el reloj común de la librería · <code>Manual<\/code>: el BPM del módulo · <code>Free<\/code>: sin tempo","Bpm":"Tempo propio, solo con Sync = Manual","Resync":"Vuelve a poner el contador en fase: el siguiente golpe cae donde lo pulses","Pulseevery":"Golpe con caída","Pulseonhit":"Golpe con caída","Pulsedecay":"Duración del golpe","Pulsesize":"Tamaño y opacidad que laten con el disparo","Pulsezoom":"Zoom acerca la cámara (Distance × (1 − k))","Pulseheight":"Zoom acerca la cámara (Distance × (1 − k))","Swingevery":"Periodo del vaivén. 1 / 2 / 4 / 8 / 16 / 32","Audio":"Off: los slots de audio dejan el par tal cual; los modos de golpe vuelven a beats","Audiosource":"Input (in N) / audioCTRL (no cable)","Audioctrl":"Menú vivo: hermanos primero, después el resto del proyecto","Audioinput":"Auto (Raw si &gt; 1 kHz) / Level (0-1) / Raw Audio","Audiochan":"Con Level: canal del nivel; <code>band1..3<\/code> se usan si existen","Lowsplit":"Solo Raw","Highsplit":"Solo Raw","Audiogain":"Solo Raw; × compensación interna por banda (1 / 2,5 / 10 / 1)","Lowtrim":"Por banda, también con audioCTRL","Midtrim":"Por banda, también con audioCTRL","Hightrim":"Por banda, también con audioCTRL","Audiogate":"Por debajo, 0; encima se reescala a 0..1","Audiolag":"Lag de subida y bajada","Hitlevel":"Umbral del golpe (mínimo 0,12 s entre golpes)","Levellow":"Lectura","Levelmid":"Lectura","Levelhigh":"Lectura","Levelfull":"Lectura","Hits":"Nº de golpes","M1target":"Destinos del módulo; al cambiar, Min / Max al rango del par","M1src":"Off / Audio Low / Mid / High / Full / Beat Pulse / Beat Random / LFO / Ramp","M1min":"Sin tope (el par sí recorta si su clampMax lo hace)","M1max":"Sin tope (el par sí recorta si su clampMax lo hace)","M1every":"1/4 … 32; solo Pulse / Random / LFO / Ramp","M1steps":"Cuantiza la salida en N pasos","M2target":"Destinos del módulo; al cambiar, Min / Max al rango del par","M2src":"Off / Audio Low / Mid / High / Full / Beat Pulse / Beat Random / LFO / Ramp","M2min":"Sin tope (el par sí recorta si su clampMax lo hace)","M2max":"Sin tope (el par sí recorta si su clampMax lo hace)","M2every":"1/4 … 32; solo Pulse / Random / LFO / Ramp","M2steps":"Cuantiza la salida en N pasos","M3target":"Destinos del módulo; al cambiar, Min / Max al rango del par","M3src":"Off / Audio Low / Mid / High / Full / Beat Pulse / Beat Random / LFO / Ramp","M3min":"Sin tope (el par sí recorta si su clampMax lo hace)","M3max":"Sin tope (el par sí recorta si su clampMax lo hace)","M3every":"1/4 … 32; solo Pulse / Random / LFO / Ramp","M3steps":"Cuantiza la salida en N pasos","M4target":"Destinos del módulo; al cambiar, Min / Max al rango del par","M4src":"Off / Audio Low / Mid / High / Full / Beat Pulse / Beat Random / LFO / Ramp","M4min":"Sin tope (el par sí recorta si su clampMax lo hace)","M4max":"Sin tope (el par sí recorta si su clampMax lo hace)","M4every":"1/4 … 32; solo Pulse / Random / LFO / Ramp","M4steps":"Cuantiza la salida en N pasos","M5target":"Destinos del módulo; al cambiar, Min / Max al rango del par","M5src":"Off / Audio Low / Mid / High / Full / Beat Pulse / Beat Random / LFO / Ramp","M5min":"Sin tope (el par sí recorta si su clampMax lo hace)","M5max":"Sin tope (el par sí recorta si su clampMax lo hace)","M5every":"1/4 … 32; solo Pulse / Random / LFO / Ramp","M5steps":"Cuantiza la salida en N pasos","M6target":"Destinos del módulo; al cambiar, Min / Max al rango del par","M6src":"Off / Audio Low / Mid / High / Full / Beat Pulse / Beat Random / LFO / Ramp","M6min":"Sin tope (el par sí recorta si su clampMax lo hace)","M6max":"Sin tope (el par sí recorta si su clampMax lo hace)","M6every":"1/4 … 32; solo Pulse / Random / LFO / Ramp","M6steps":"Cuantiza la salida en N pasos","Modtrigger":"Beats / Audio Hit (sin golpes posibles, beats)","Moddecay":"Beat Pulse = (1 − fase / Decay)²","Modglide":"Fundido entre el valor anterior y el nuevo","Outsize1":"Con Canvas Custom","Outsize2":"Con Canvas Custom","Antialias":"<code>aa1<\/code> / <code>aa2<\/code> / <code>aa4<\/code> / <code>aa8<\/code>","Version":"Versión del módulo","Module":"Nombre original del módulo","Docs":"Solo lectura","Author":"Firma","License":"Puedes usarlo, cambiarlo y compartirlo citando a l1vmet3s.av","Attribution":"Texto para citar","Licenseurl":"La licencia entera"},"types":{"analyzeCHOP":["Resumeix molts valors en un: mitjana, màxim, potència.","Resume muchos valores en uno: media, máximo, potencia.","Sums up many values into one: average, maximum, power."],"audiofilterCHOP":["Deixa passar una part del so: greus, mitjos o aguts.","Deja pasar una parte del sonido: graves, medios o agudos.","Lets part of the sound through: lows, mids or highs."],"cameraCOMP":["La càmera.","La cámara.","The camera."],"chopexecuteDAT":["Executa Python quan canvia un canal: el cop d'un beat, per exemple.","Ejecuta Python cuando cambia un canal: el golpe de un beat, por ejemplo.","Runs Python when a channel changes: a beat hit, for instance."],"constantCHOP":["Números fixos o calculats amb una expressió.","Números fijos o calculados con una expresión.","Fixed numbers, or numbers computed by an expression."],"geometryCOMP":["La geometria que es dibuixa, sovint moltes còpies d'una mateixa peça.","La geometría que se dibuja, a menudo muchas copias de una misma pieza.","The geometry being drawn, often many copies of one piece."],"glslMAT":["Un material amb codi propi: decideix on cau cada vèrtex i de quin color és.","Un material con código propio: decide dónde cae cada vértice y de qué color es.","A material with its own code: decides where each vertex lands and its colour."],"glslTOP":["Un shader: un petit programa que s'executa per a cada píxel a la GPU.","Un shader: un pequeño programa que se ejecuta para cada píxel en la GPU.","A shader: a small program run for every pixel on the GPU."],"inCHOP":["Entrada de números del mòdul.","Entrada de números del módulo.","The module's number input."],"infoDAT":["Informa d'un altre operador: aquí, els errors de compilació del shader.","Informa de otro operador: aquí, los errores de compilación del shader.","Reports on another operator: here, the shader's compile errors."],"lagCHOP":["Suavitza un senyal: atac i caiguda.","Suaviza una señal: ataque y caída.","Smooths a signal: attack and release."],"logicCHOP":["Converteix un valor en 0 o 1 segons un llindar.","Convierte un valor en 0 o 1 según un umbral.","Turns a value into 0 or 1 by a threshold."],"mathCHOP":["Opera amb canals: multiplica, suma, canvia de rang.","Opera con canales: multiplica, suma, cambia de rango.","Operates on channels: multiplies, adds, remaps."],"mergeCHOP":["Ajunta canals de diversos CHOP.","Junta canales de varios CHOP.","Joins channels from several CHOPs."],"nullCHOP":["No fa res: és el punt net d'on llegeixen els altres.","No hace nada: es el punto limpio de donde leen los demás.","Does nothing: it's the clean point others read from."],"nullCOMP":["Un punt a l'espai; fa girar la càmera al voltant del centre.","Un punto en el espacio; hace girar la cámara alrededor del centro.","A point in space; it swings the camera around the centre."],"nullTOP":["No fa res: el punt net d'on llegeixen els altres.","No hace nada: el punto limpio de donde leen los demás.","Does nothing: the clean point others read from."],"outTOP":["Sortida d'imatge del mòdul.","Salida de imagen del módulo.","The module's image output."],"overTOP":["Posa una imatge damunt d'una altra.","Pone una imagen encima de otra.","Places one image over another."],"parameterexecuteDAT":["Executa Python quan canvia un paràmetre del panell.","Ejecuta Python cuando cambia un parámetro del panel.","Runs Python when a panel parameter changes."],"renderTOP":["Dibuixa la geometria vista per la càmera.","Dibuja la geometría vista por la cámara.","Draws the geometry as seen by the camera."],"renderselectTOP":["Agafa una altra de les imatges que va deixar un render o un shader.","Coge otra de las imágenes que dejó un render o un shader.","Takes another of the images left by a render or shader."],"scriptTOP":["Una imatge calculada amb numpy: gairebé sempre dades.","Una imagen calculada con numpy: casi siempre datos.","An image computed with numpy: nearly always data."],"selectCHOP":["Tria canals d'un altre CHOP.","Elige canales de otro CHOP.","Picks channels from another CHOP."],"speedCHOP":["Suma amb el temps: converteix velocitat en posició. Així es compten els beats.","Suma con el tiempo: convierte velocidad en posición. Así se cuentan los beats.","Adds up over time: turns speed into position. That's how beats are counted."],"switchCHOP":["Tria una de les entrades.","Elige una de las entradas.","Picks one of its inputs."],"switchTOP":["Tria una imatge. La que no es tria no es calcula.","Elige una imagen. La que no se elige no se calcula.","Picks an image. The one not picked isn't computed."],"tableDAT":["Una taula de files i columnes.","Una tabla de filas y columnas.","A table of rows and columns."],"textDAT":["Text: codi Python, un shader o una nota.","Texto: código Python, un shader o una nota.","Text: Python code, a shader or a note."]}}</script>
+</main>
+<div class="wrap"><footer><span>l1vmet3s.av · <a href="https://github.com/l1vmet3s/touchdesigner">GitHub</a></span><span class="cc"><b>CC BY 4.0</b> <span data-l="ca" lang="ca"><a href="https://creativecommons.org/licenses/by/4.0/deed.ca">Creative Commons Reconeixement 4.0</a></span><span data-l="es" lang="es"><a href="https://creativecommons.org/licenses/by/4.0/deed.es">Creative Commons Reconocimiento 4.0</a></span><span data-l="en" lang="en"><a href="https://creativecommons.org/licenses/by/4.0/deed.en">Creative Commons Attribution 4.0</a></span></span></footer></div>
+<script src="docs.js"></script>
+</body>
+</html>

@@ -1,0 +1,636 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>particleGEN · l1vmet3s.av</title>
+<meta name="description" content="Up to 262,000 2D particles on the GPU with forces, an attractor, trails and bursts born on the beat.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Redaction+35:ital,wght@0,400;0,700;1,400&family=Datatype:wdth,wght@50..100,100..900&display=swap">
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+<div class="top"><div class="wrap"><a class="brand" href="index.html">l1vmet3s<span>.av</span></a><nav><a href="index.html" aria-current="page"><span data-l="ca" lang="ca">Mòduls</span><span data-l="es" lang="es">Módulos</span><span data-l="en" lang="en">Modules</span></a><a href="news.html"><span data-l="ca" lang="ca">Novetats</span><span data-l="es" lang="es">Novedades</span><span data-l="en" lang="en">News</span></a><a href="start.html"><span data-l="ca" lang="ca">Començar</span><span data-l="es" lang="es">Empezar</span><span data-l="en" lang="en">Start</span></a><a href="concepts.html"><span data-l="ca" lang="ca">Idees</span><span data-l="es" lang="es">Ideas</span><span data-l="en" lang="en">Ideas</span></a><a href="method.html"><span data-l="ca" lang="ca">Taller</span><span data-l="es" lang="es">Taller</span><span data-l="en" lang="en">Workshop</span></a></nav>
+<div class="langs" role="group" aria-label="Idioma"><button data-lang="ca">CA</button><button data-lang="es">ES</button><button data-lang="en">EN</button></div></div></div>
+<main>
+<div class="r-src"><header class="wrap mh"><div class="crumb"><a href="index.html"><span data-l="ca" lang="ca">Mòduls</span><span data-l="es" lang="es">Módulos</span><span data-l="en" lang="en">Modules</span></a><span>/</span><a href="index.html?fam=GEN#moduls">GEN</a></div>
+<h1>particle<i>GEN</i></h1><p class="lead"><span data-l="ca" lang="ca">Fins a 262 000 partícules 2D a la GPU amb forces, atractor, esteles i tandes que neixen en el beat.</span><span data-l="es" lang="es">Hasta 262 000 partículas 2D en la GPU con fuerzas, atractor, estelas y tandas que nacen en el beat.</span><span data-l="en" lang="en">Up to 262,000 2D particles on the GPU with forces, an attractor, trails and bursts born on the beat.</span></p>
+<div class="facts"><span>v<b>2.2.1</b></span><span><b>159</b> <span data-l="ca" lang="ca">controls</span><span data-l="es" lang="es">controles</span><span data-l="en" lang="en">controls</span></span><span><b>61</b> <span data-l="ca" lang="ca">operadors</span><span data-l="es" lang="es">operadores</span><span data-l="en" lang="en">operators</span></span><span><b>572</b> <span data-l="ca" lang="ca">línies de codi</span><span data-l="es" lang="es">líneas de código</span><span data-l="en" lang="en">lines of code</span></span><span><b>86</b> KB</span></div><div class="getbar"><a class="btn primary" href="../tox/GEN/particleGEN.tox" download><span data-l="ca" lang="ca">Baixa</span><span data-l="es" lang="es">Descargar</span><span data-l="en" lang="en">Download</span> particleGEN.tox</a><a class="btn" href="news.html#city3D-1.1.1"><span data-l="ca" lang="ca">Què hi ha de nou</span><span data-l="es" lang="es">Qué hay de nuevo</span><span data-l="en" lang="en">What's new</span></a></div></header>
+<div class="wrap mbody"><aside class="rail"><ol><li><a href="#look"><span data-l="ca" lang="ca">Mirar</span><span data-l="es" lang="es">Mirar</span><span data-l="en" lang="en">Look</span></a></li><li><a href="#use"><span data-l="ca" lang="ca">Usar</span><span data-l="es" lang="es">Usar</span><span data-l="en" lang="en">Use</span></a></li><li><a href="#pars"><span data-l="ca" lang="ca">Paràmetres</span><span data-l="es" lang="es">Parámetros</span><span data-l="en" lang="en">Parameters</span></a></li><li><a href="#understand"><span data-l="ca" lang="ca">Entendre</span><span data-l="es" lang="es">Entender</span><span data-l="en" lang="en">Understand</span></a></li><li><a href="#inside"><span data-l="ca" lang="ca">Per dins</span><span data-l="es" lang="es">Por dentro</span><span data-l="en" lang="en">Inside</span></a></li><li><a href="#workshop"><span data-l="ca" lang="ca">Taller</span><span data-l="es" lang="es">Taller</span><span data-l="en" lang="en">Workshop</span></a></li></ol></aside><div>
+<section id="look" aria-label="Look">
+<div class="mimg"><img src="img/particleGEN.webp" width="1120" height="630" alt="particleGEN"></div>
+<div class="ports"><ul><li><b>in1</b><span class="fm">TOP</span><em>sprite</em></li><li><b>in2</b><span class="fm">CHOP</span><em>audio</em></li></ul><div class="bx">particleGEN</div><ul class="o"><li><b>out1</b><span class="fm">TOP</span><em>particles</em></li></ul></div></section>
+<section id="use"><div class="sec-head"><h2><span data-l="ca" lang="ca">Usar</span><span data-l="es" lang="es">Usar</span><span data-l="en" lang="en">Use</span></h2></div><div class="stackv">
+<div class="try"><b><span data-l="ca" lang="ca">Prova això</span><span data-l="es" lang="es">Prueba esto</span><span data-l="en" lang="en">Try this</span></b><p><span data-l="ca" lang="ca">Posa <code>Motion Speed</code> a 0: les partícules es queden quietes però continuen envellint. El moviment i la vida són dos rellotges diferents.</span><span data-l="es" lang="es">Pon <code>Motion Speed</code> a 0: las partículas se quedan quietas pero siguen envejeciendo. El movimiento y la vida son dos relojes distintos.</span><span data-l="en" lang="en">Set <code>Motion Speed</code> to 0: particles stand still but keep ageing. Movement and life run on two different clocks.</span></p></div>
+<p class="esn"><span data-l="ca" lang="ca">Aquesta part és en castellà.</span><span data-l="es" lang="es"></span><span data-l="en" lang="en">This part is in Spanish.</span></p>
+<div class="md" lang="es"><ol><li>Arrastrar <code>tox/GEN/particleGEN.tox</code> al proyecto; la salida <code>out1</code> es transparente (premultiplicada).</li><li><b>Con audio</b>: cablear a <code>in2</code> el <code>level</code> o <code>kick</code> de audioCTRL (Input Level) o audio en bruto (Raw), activar Audio y en Modulate poner Amount Mod = Audio Level (Min 0, Max 1): en silencio no hay partículas. Motion Speed Mod = Audio Level (Min 0): sin sonido se quedan quietas.</li><li><b>A tempo</b>: Emission = Beat Burst con Every, Kick on Beat, Pulse Size / Opacity; con pulsesyncCTRL en Phase Lock, los golpes caen en el beat de la música.</li><li><b>Recetas 2.1</b>: Birth → Move = Random Jump (Every = Trigger) con Beat Burst: cada tanda sale de otro sitio; Jump Axes = Y only con Position X −0,9: nacen en el borde izquierdo a alturas al azar; Direction Mod = Ramp 0 → 360: espiral; Wind Mod = Beat Random con Random Glide 0,5: ráfagas; Attr Strength Mod = Beat Pulse: el attractor tira en cada golpe; Attractor → Random Jump con Glide 1: un remolino que cambia de sitio.</li><li>Sprite propio: Sprite = Input y un TOP en <code>in1</code>.</li><li>Muchas partículas: tamaños pequeños; partículas grandes: pocas (el coste es el relleno).</li><li>Con Audio Off, Audio Level se comporta como Off; con Tempo → Trigger = Audio Hit y Audio Off no llegan golpes (Burst, Kick, Pulse, Beat Pulse / Random y Move Every = Trigger no disparan).</li></ol></div>
+<h3><span data-l="ca" lang="ca">Va bé amb</span><span data-l="es" lang="es">Va bien con</span><span data-l="en" lang="en">Goes well with</span></h3><div class="mate"><a class="r-ctrl" href="audioCTRL.html">audioCTRL</a><a class="r-src" href="shape3D.html">shape3D</a><a class="r-src" href="mediaGEN.html">mediaGEN</a><a class="r-ctrl" href="midiCTRL.html">midiCTRL</a><a class="r-ctrl" href="pulsesyncCTRL.html">pulsesyncCTRL</a><a class="r-src" href="plexusGEN.html">plexusGEN</a></div>
+</div></section>
+<section id="pars"><div class="sec-head"><h2><span data-l="ca" lang="ca">Paràmetres</span><span data-l="es" lang="es">Parámetros</span><span data-l="en" lang="en">Parameters</span></h2></div><p class="hint" style="margin-bottom:16px"><span data-l="ca" lang="ca">El panell real del mòdul amb els seus valors per defecte. Prem una fila per saber què fa; les notes són en castellà.</span><span data-l="es" lang="es">El panel real del módulo con sus valores por defecto. Pulsa una fila para saber qué hace.</span><span data-l="en" lang="en">The module's real panel with its default values. Press a row to see what it does; notes are in Spanish.</span></p><div class="pp" id="panel"></div></section>
+<section id="understand"><div class="sec-head"><h2><span data-l="ca" lang="ca">Entendre</span><span data-l="es" lang="es">Entender</span><span data-l="en" lang="en">Understand</span></h2></div><div class="stackv"><p class="big"><span data-l="ca" lang="ca">La posició i la velocitat de cada partícula es guarden com a colors d&#x27;una textura. A cada frame un shader llegeix la textura anterior, aplica les forces i escriu la nova.</span><span data-l="es" lang="es">La posición y la velocidad de cada partícula se guardan como colores de una textura. En cada frame un shader lee la textura anterior, aplica las fuerzas y escribe la nueva.</span><span data-l="en" lang="en">Each particle&#x27;s position and speed are stored as colours in a texture. Every frame a shader reads the previous texture, applies the forces and writes the next one.</span></p>
+<p class="esn"><span data-l="ca" lang="ca">Aquesta part és en castellà.</span><span data-l="es" lang="es"></span><span data-l="en" lang="en">This part is in Spanish.</span></p><div class="cards" lang="es"><div class="card"><h3>Con más detalle</h3><p>Simulación en una textura con feedback; render de sprites instanciados sin profundidad. Amount con Attack / Release cambia la cantidad sin cortes. Los moduladores y los saltos no guardan estado: salen del reloj común o del número de golpe, así cada tanda del beat nace ya en el sitio nuevo. Todo junto suma ~0,1 ms de CPU.</p></div><div class="card"><h3>La idea</h3><p>Polvo, chispas, enjambres y explosiones a tempo, con un rendimiento predecible, que respiran con la música en vez de quedarse en un punto fijo.</p></div></div>
+<h3><span data-l="ca" lang="ca">Les idees que hi ha a sota</span><span data-l="es" lang="es">Las ideas que hay debajo</span><span data-l="en" lang="en">The ideas underneath</span></h3><div class="mate"><a href="concepts.html#rellotge"><span data-l="ca" lang="ca">Un sol rellotge</span><span data-l="es" lang="es">Un solo reloj</span><span data-l="en" lang="en">One clock</span></a><a href="concepts.html#modular"><span data-l="ca" lang="ca">El so mou un control</span><span data-l="es" lang="es">El sonido mueve un control</span><span data-l="en" lang="en">Sound moves a control</span></a><a href="concepts.html#alfa"><span data-l="ca" lang="ca">Vores netes</span><span data-l="es" lang="es">Bordes limpios</span><span data-l="en" lang="en">Clean edges</span></a><a href="concepts.html#atzar"><span data-l="ca" lang="ca">Atzar repetible</span><span data-l="es" lang="es">Azar repetible</span><span data-l="en" lang="en">Repeatable randomness</span></a><a href="concepts.html#memoria"><span data-l="ca" lang="ca">Recordar o no</span><span data-l="es" lang="es">Recordar o no</span><span data-l="en" lang="en">To remember or not</span></a></div>
+</div></section>
+<section id="inside"><div class="sec-head"><h2><span data-l="ca" lang="ca">Per dins</span><span data-l="es" lang="es">Por dentro</span><span data-l="en" lang="en">Inside</span></h2></div><div class="netbar" id="netbar"></div><div class="inside"><div class="net" id="net"></div><aside class="info" id="netinfo" aria-live="polite"></aside></div>
+<div style="margin-top:24px"><p class="esn"><span data-l="ca" lang="ca">Aquesta part és en castellà.</span><span data-l="es" lang="es"></span><span data-l="en" lang="en">This part is in Spanish.</span></p>
+<details class="fold "><summary>El recorrido de la señal <small>esquema en texto</small></summary><div class="in md"><pre class="code">simseed → fbsim (Feedback) → sim (GLSL 2W × W: estado | aux) ─┬→ instpos (GLSL, 2 buffers) ─→ instscale (Render Select 1)
+                                                               └→ instcol (GLSL, color premultiplicado)
+sprite_gen (GLSL: Soft / Hard / Ring / Square / Spark) | in1 → sprite_src → sprite_pm (premultiplica) → mat1
+geo1 (rectángulo instanciado: pos+giro instpos, escala instscale, color instcol) + cam1 (orto) → render1
+render1 ─┬────────────────────────────────────────────┐
+         └→ trail (GLSL 2 buffers) ← fb_trail ← trail_state (Render Select 1)  → out_sw → null_out → out1
+turb_rate → turb_speed (Speed CHOP) → null_turb                    tiempo de la turbulencia
+beat_rate → beat_speed | beat_lib (libclock) → beat_src → null_beats → limit_every → slope_every → beat_fx
+in2 → audio_select → audio_mono → audio_lowpass / audio_band → audio_rms → audio_gain → null_audio
+audio_level (Gate) → audio_lag → null_level
+audio_level → hit_sub → hit_logic → null_hit (Cook Always) → exec_hit → hit (pulso de un frame)
+util · libclock · param_exec (Reset · Capacity · Resync · Trails)
+util.mod / util.move_pos (2.1) → uniforms uSys.y (Amount), uMod (Motion), uAttr (pos, Strength, Swirl),
+                               uLife.z (Wind), uDirSpeed.x (Direction), uBirth.xy (punto de nacimiento)</pre>
+<h3>Estado por partícula (textura <code>sim</code>, 32 bits)</h3>
+<div class="table-wrap"><table><thead><tr><th>Mitad</th><th>R</th><th>G</th><th>B</th><th>A</th></tr></thead><tbody><tr><td>Izquierda</td><td>pos.x</td><td>pos.y</td><td>vel.x</td><td>vel.y</td></tr><tr><td>Derecha (aux)</td><td>age</td><td>rebirth (contador de nacimientos)</td><td>life</td><td>parked (muerta esperando)</td></tr></tbody></table></div>
+<p>El espacio es el del cuadro: Y de −1 a 1 y X de −aspecto a aspecto. La cámara es ortográfica con Ortho Width = 2 · aspecto.</p></div></details>
+<details class="fold "><summary>Operador a operador <small>configuración clave</small></summary><div class="in md"><div class="table-wrap"><table><thead><tr><th>Operador</th><th>Configuración clave</th></tr></thead><tbody><tr><td><code>simseed</code> → <code>fbsim</code> → <code>sim</code></td><td>Constant negro 2W × W rgba32float; Feedback <code>top = sim</code>; GLSL con uniforms <code>uTime</code> (dt, tiempo de turbulencia, frame, escala), <code>uSys</code> (Count, Amount, Attack, Release), <code>uMisc</code>, <code>uBirth</code> (xy = <code>util.birth_pos</code>), <code>uDirSpeed</code> (x = <code>util.direction</code>), <code>uLife</code> (z = <code>util.wind</code>), <code>uTurb</code>, <code>uBeat</code> (disparo, índice, Emission, Burst Amount), <code>uKick</code>, <code>uAttr</code> (<code>util.attr_pos</code>, <code>strength</code>, <code>swirl</code>), <code>uAttr2</code>, <code>uMod</code> (x = <code>util.motion</code>)</td></tr><tr><td><code>instpos</code></td><td>GLSL W × W, <b>2 color buffers</b>: 0 = (x, y, giro, 0), 1 = (escala X, escala Y). Uniforms <code>uSize</code>, <code>uRot</code>, <code>uMode</code>, <code>uPulse</code></td></tr><tr><td><code>instscale</code></td><td>Render Select <code>bufferindex = 1</code> de instpos</td></tr><tr><td><code>instcol</code></td><td>GLSL W × W: color <b>premultiplicado</b> con fades, gradiente y Pulse Opacity</td></tr><tr><td><code>sprite_gen</code> → <code>sprite_src</code> → <code>sprite_pm</code></td><td>256² rgba16float; Switch con <code>in1</code>; premultiplica</td></tr><tr><td><code>mat1</code></td><td>Constant MAT, Color Map = <code>sprite_pm</code>, blending por Blend Mode (one/omsa, one/one, omdcol/one), <b>depth test y depth writing Off</b>, <b>alpha test &gt; 0,004</b></td></tr><tr><td><code>geo1</code></td><td>Instancing: <code>instanceop = instpos</code> (tx ty), <code>instancerop = instpos</code> (rz), <code>instancesop = instscale</code> (sx sy), <code>instancecolorop = instcol</code> (multiply, <code>instancecolorpremult</code> Off); <code>numinstances = util.count()</code></td></tr><tr><td><code>render1</code></td><td>Ortho, sin luces, <code>bgcolora = 0</code>, resolución Project / Custom, antialias del panel</td></tr><tr><td><code>trail</code> / <code>fb_trail</code> / <code>trail_state</code></td><td>GLSL rgba16float 2 buffers: 0 = actual + estela × Trail Opacity, 1 = estela pura (vuelve por el feedback)</td></tr><tr><td><code>out_sw</code></td><td>Switch render / trail por Trails (sin Trails la cadena no cocina)</td></tr><tr><td><code>limit_every</code> → <code>slope_every</code> → <code>beat_fx</code></td><td>floor a múltiplos de Every; Slope ≠ 0 solo el frame del beat; <code>beat_fx</code> = flag, idx, env (lo que leen los shaders)</td></tr><tr><td><code>null_hit</code> → <code>exec_hit</code></td><td>Cook Always; offToOn → <code>util.on_hit</code></td></tr></tbody></table></div></div></details>
+</div>
+</section>
+<section id="workshop"><div class="sec-head"><h2><span data-l="ca" lang="ca">Taller</span><span data-l="es" lang="es">Taller</span><span data-l="en" lang="en">Workshop</span></h2></div><div class="stackv">
+<h3><span data-l="ca" lang="ca">El codi</span><span data-l="es" lang="es">El código</span><span data-l="en" lang="en">The code</span></h3><div><details class="fold src" id="src-util"><summary><code>util</code> <small>python · 267 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python"># util: resolución, capacidad, reset, tempo, audio (audiomod), attractor. Python en expresiones de uniforms
+# (unas pocas funciones por frame) y en los golpes de audio; nada por partícula.
+import math
+
+
+def project_size():
+	win = op(&#x27;/perform&#x27;)
+	c = win.par.winop.eval() if win is not None else None
+	if c is not None and hasattr(c.par, &#x27;w&#x27;):
+		return int(c.par.w.eval()), int(c.par.h.eval())
+	return 1280, 720
+
+
+def size(comp):
+	if comp.par.Outres.eval() == &#x27;custom&#x27;:
+		return int(comp.par.Outsize1.eval()), int(comp.par.Outsize2.eval())
+	return project_size()
+
+
+def aspect(comp):
+	w, h = size(comp)
+	return w / float(max(h, 1))
+
+
+def cap(comp):
+	&quot;&quot;&quot;Lado de la textura de estado: W × W partículas como máximo.&quot;&quot;&quot;
+	return int(comp.par.Capacity.eval())
+
+
+def count(comp):
+	w = cap(comp)
+	return max(0, min(int(comp.par.Count.eval()), w * w))
+
+
+def reset(comp):
+	&quot;&quot;&quot;Siembra el feedback a negro: el shader reinicia todas las partículas (rebirth = 0).&quot;&quot;&quot;
+	for n in (&#x27;fbsim&#x27;, &#x27;fb_trail&#x27;):
+		fb = comp.op(n)
+		if fb is not None:
+			fb.par.resetpulse.pulse(1, frames=2)
+
+
+def tempo(comp):
+	p = comp.par
+	mode = p.Sync.eval()
+	if mode == &#x27;manual&#x27;:
+		return max(p.Bpm.eval(), 1.0)
+	if mode == &#x27;free&#x27;:
+		return 60.0
+	t = op(&#x27;/local/time&#x27;)
+	try:
+		return float(t.par.tempo.eval())
+	except Exception:
+		return 120.0
+
+
+def rate(comp):
+	&quot;&quot;&quot;Beats por segundo del contador propio (Manual / Free); en Timeline manda libclock.&quot;&quot;&quot;
+	return tempo(comp) / 60.0
+
+
+def timescale(comp):
+	&quot;&quot;&quot;Speed Mult × (tempo / 120 con Speed follows Tempo): escala todo el tiempo de la simulación
+	(movimiento y edad). Motion Speed (Modulate) escala solo el movimiento.&quot;&quot;&quot;
+	p = comp.par
+	k = tempo(comp) / 120.0 if p.Temposcale.eval() else 1.0
+	return val(comp, &#x27;Speedmult&#x27;) * k
+
+
+# ---- audio y Modulate: audiomod (builds/_shared/audiomod_module.py) ----
+def am(comp):
+	return comp.op(&#x27;audiomod&#x27;).module
+
+
+def val(comp, name):
+	&quot;&quot;&quot;El par tal cual, o su Modulate (lo resuelve audiomod).&quot;&quot;&quot;
+	return am(comp).val(comp, name)
+
+
+def amount(comp):
+	&quot;&quot;&quot;Fracción viva: Amount (o su Modulate).&quot;&quot;&quot;
+	return min(max(val(comp, &#x27;Amount&#x27;), 0.0), 1.0)
+
+
+def turb(comp):
+	return val(comp, &#x27;Turbulence&#x27;)
+
+
+def sizek(comp):
+	return val(comp, &#x27;Sizescale&#x27;)
+
+
+# ---- movimiento del punto de nacimiento y del attractor (v2.1) ----
+# pars: Position, Move / Animate, tamaño, Every, ejes del salto, prefijo de la zona, Glide, sal del sorteo
+MOVE = {&#x27;Birth&#x27;: (&#x27;Birthpos&#x27;, &#x27;Birthanim&#x27;, &#x27;Birthanimsize&#x27;, &#x27;Birthevery&#x27;, &#x27;Birthaxes&#x27;, &#x27;Birth&#x27;, &#x27;Birthglide&#x27;, 101),
+		&#x27;Attr&#x27;: (&#x27;Attrpos&#x27;, &#x27;Attranim&#x27;, &#x27;Attrsize&#x27;, &#x27;Attrevery&#x27;, &#x27;Attraxes&#x27;, &#x27;Attr&#x27;, &#x27;Attrglide&#x27;, 107)}
+
+
+def last_hit_t(comp, key):
+	&quot;&quot;&quot;Hora del último golpe. absTime vuelve a 0 al abrir el proyecto y el storage viaja en el .toe:
+	un golpe &quot;en el futuro&quot; es de otra sesión y cuenta como ninguno (si no, se descartaban todos).&quot;&quot;&quot;
+	t = comp.fetch(key, -1e9, search=False)
+	return t if t &lt;= absTime.seconds else -1e9
+
+
+def _move_clock(comp, ev_name, cyclic):
+	&quot;&quot;&quot;(nº de intervalo, fase 0..1). Every en beats, o Trigger: el disparo de la página Tempo (beat cada
+	su Every, o golpe de audio), así un Beat Burst nace ya en el sitio nuevo. Los ciclos (Circle…) con
+	Trigger usan el Every de Tempo en beats.&quot;&quot;&quot;
+	p = comp.par
+	ev = val(comp, ev_name)
+	if ev == &#x27;trigger&#x27;:
+		if not cyclic:
+			if p.Trigger.eval() == &#x27;hit&#x27;:
+				dt = am(comp).hit_age(comp)
+				return int(comp.op(&#x27;pg_hit&#x27;)[&#x27;idx&#x27;].eval()), min(dt / max(every(comp) * 60.0 / tempo(comp), 1e-3), 1.0)
+			return int(round(comp.op(&#x27;limit_every&#x27;)[0].eval() / every(comp))), phase(comp)
+		ev = every(comp)
+	b = comp.op(&#x27;null_beats&#x27;)[0].eval() / max(float(ev), 1e-3)
+	k = math.floor(b)
+	return k, b - k
+
+
+def move_pos(comp, key, axis):
+	&quot;&quot;&quot;Posición (−1..1 en cada eje; el shader escala X por el aspecto). Off = Position. Circle /
+	Figure 8 / Wander alrededor de Position. Random Jump: un punto al azar de la zona en cada
+	intervalo, solo en los ejes de Jump Axes (el otro, Position); Glide = se desliza desde el anterior.&quot;&quot;&quot;
+	pos, anim, size, ev, axes, area, glide, salt = MOVE[key]
+	p = comp.par
+	x, y = val(comp, pos + &#x27;1&#x27;), val(comp, pos + &#x27;2&#x27;)
+	mode = val(comp, anim)
+	if mode == &#x27;off&#x27;:
+		return x if axis == 0 else y
+	if mode == &#x27;jump&#x27;:
+		ax = val(comp, axes)
+		if ax != &#x27;xy&#x27; and ax != &#x27;xy&#x27;[axis]:
+			return x if axis == 0 else y
+		c = &#x27;xy&#x27;[axis]
+		lo, hi = val(comp, area + c + &#x27;min&#x27;), val(comp, area + c + &#x27;max&#x27;)
+		k, ph = _move_clock(comp, ev, False)
+		seed, s = p.Seed.eval(), salt + axis
+		v1 = lo + (hi - lo) * _rnd(k, s, seed)
+		g = val(comp, glide)
+		if g &lt;= 0.0:
+			return v1
+		v0 = lo + (hi - lo) * _rnd(k - 1, s, seed)
+		t = min(ph / g, 1.0)
+		return v0 + (v1 - v0) * t * t * (3.0 - 2.0 * t)
+	k, ph = _move_clock(comp, ev, True)
+	ph *= TAU
+	r = val(comp, size)
+	if mode == &#x27;circle&#x27;:
+		x, y = x + r * math.cos(ph), y + r * math.sin(ph)
+	elif mode == &#x27;eight&#x27;:
+		x, y = x + r * math.sin(ph), y + r * 0.5 * math.sin(2.0 * ph)
+	else:                                             # wander: suma de senos sin relación entera
+		x += r * 0.5 * (math.sin(ph + 1.3) + math.sin(ph * 2.0 + 4.1) * 0.6 + math.sin(ph * 3.0 + 0.7) * 0.4)
+		y += r * 0.5 * (math.sin(ph + 2.9) * 0.8 + math.sin(ph * 2.0 + 0.4) * 0.7 + math.sin(ph * 4.0 + 5.2) * 0.3)
+	return x if axis == 0 else y
+
+
+def birth_pos(comp, axis):
+	return move_pos(comp, &#x27;Birth&#x27;, axis)
+
+
+def attr_pos(comp, axis):
+	return move_pos(comp, &#x27;Attr&#x27;, axis)
+
+
+def strength(comp):
+	&quot;&quot;&quot;Strength del attractor (0 con Enable off), con su modulador.&quot;&quot;&quot;
+	p = comp.par
+	return val(comp, &#x27;Attrstrength&#x27;) if p.Attractor.eval() else 0.0
+
+
+def swirl(comp):
+	p = comp.par
+	return val(comp, &#x27;Attrswirl&#x27;) if p.Attractor.eval() else 0.0
+
+
+# ---- moduladores (página Modulate) ----
+TAU = 6.28318530718
+SALT = {&#x27;Amt&#x27;: 11, &#x27;Mot&#x27;: 23, &#x27;Str&#x27;: 37, &#x27;Swl&#x27;: 41, &#x27;Wnd&#x27;: 53, &#x27;Dir&#x27;: 67}   # un sorteo distinto por destino
+
+
+def _rnd(k, salt, seed):
+	&quot;&quot;&quot;0..1 por (disparo, destino, Seed): hash entero, el mismo valor cada vez que se pide.&quot;&quot;&quot;
+	x = (int(k) * 2654435761 + salt * 2246822519 + int(seed) * 3266489917 + 374761393) &amp; 0xffffffff
+	x ^= x &gt;&gt; 16
+	x = (x * 0x7feb352d) &amp; 0xffffffff
+	x ^= x &gt;&gt; 15
+	x = (x * 0x846ca68b) &amp; 0xffffffff
+	x ^= x &gt;&gt; 16
+	return x / 4294967296.0
+
+
+def motion(comp):
+	&quot;&quot;&quot;Escala del movimiento (no de la edad): 0 = quietas en su sitio mientras envejecen.&quot;&quot;&quot;
+	return max(val(comp, &#x27;Motion&#x27;), 0.0)
+
+
+def wind(comp):
+	return val(comp, &#x27;Wind&#x27;)
+
+
+def direction(comp):
+	return val(comp, &#x27;Direction&#x27;)
+
+
+def trail_keep(comp):
+	&quot;&quot;&quot;Lo que queda del frame anterior: e^(−dt / Trail Length), igual a cualquier fps.&quot;&quot;&quot;
+	return math.exp(-absTime.stepSeconds / max(val(comp, &#x27;Traillength&#x27;), 0.01))
+
+
+def on_hit_extra(comp):
+	&quot;&quot;&quot;audiomod.on_hit lo llama en cada golpe: pulso de un frame + índice para Burst / Kick / Pulse (Trigger = Audio Hit).&quot;&quot;&quot;
+	h = comp.op(&#x27;pg_hit&#x27;)
+	h.par.const0value = 1.0
+	h.par.const1value = am(comp).hit_count(comp) % 4096
+	run(&quot;args[0].op(&#x27;pg_hit&#x27;).par.const0value = 0.0&quot;, comp, delayFrames=1)
+
+
+# ---- disparo (Burst / Kick / Pulse): beat o golpe de audio ----
+def flag(comp):
+	if comp.par.Trigger.eval() == &#x27;hit&#x27;:
+		return comp.op(&#x27;pg_hit&#x27;)[&#x27;hit&#x27;].eval()
+	return 1.0 if abs(comp.op(&#x27;slope_every&#x27;)[0].eval()) &gt; 1e-6 else 0.0
+
+
+def index(comp):
+	if comp.par.Trigger.eval() == &#x27;hit&#x27;:
+		return comp.op(&#x27;pg_hit&#x27;)[&#x27;idx&#x27;].eval()
+	return (comp.op(&#x27;limit_every&#x27;)[0].eval() / every(comp)) % 4096
+
+
+def every(comp):
+	return float(comp.par.Every.eval())
+
+
+def phase(comp):
+	&quot;&quot;&quot;0 → 1 dentro de cada intervalo de Every (beats del reloj − el último múltiplo).&quot;&quot;&quot;
+	b = comp.op(&#x27;null_beats&#x27;)[0].eval()
+	q = comp.op(&#x27;limit_every&#x27;)[0].eval()
+	return min(max((b - q) / every(comp), 0.0), 1.0)
+
+
+def env(comp):
+	&quot;&quot;&quot;Golpe 1 → 0 tras cada disparo, en Pulse Decay × intervalo de Every, curva cuadrática.
+	Con Trigger = Audio Hit, desde el último golpe (el intervalo en segundos al tempo actual).&quot;&quot;&quot;
+	if comp.par.Trigger.eval() == &#x27;hit&#x27;:
+		dt = am(comp).hit_age(comp)
+		ph = dt / max(every(comp) * 60.0 / tempo(comp), 1e-3)
+	else:
+		ph = phase(comp)
+	d = max(comp.par.Pulsedecay.eval(), 0.01)
+	x = max(0.0, 1.0 - ph / d)
+	return x * x
+
+
+def resync(comp):
+	&quot;&quot;&quot;Timeline: Resync global del reloj común (todos los módulos). Manual / Free: el contador propio.&quot;&quot;&quot;
+	lc = comp.op(&#x27;libclock&#x27;)
+	if comp.par.Sync.eval() == &#x27;timeline&#x27; and lc is not None:
+		lc.module.resync()
+	else:
+		comp.op(&#x27;beat_speed&#x27;).par.resetpulse.pulse()
+</pre></details><details class="fold src" id="src-param_exec"><summary><code>param_exec</code> <small>python · 29 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python">def onValueChange(par, prev):
+	if par.name == &#x27;Capacity&#x27;:                    # la textura de estado cambia de tamaño: se reinicia
+		run(&quot;args[0].op(&#x27;util&#x27;).module.reset(args[0])&quot;, parent(), delayFrames=1)
+	elif par.name == &#x27;Trails&#x27; and par.eval():      # la estela parada guardaba el último frame
+		op(&#x27;fb_trail&#x27;).par.resetpulse.pulse(1, frames=2)
+	return
+
+def onValuesChanged(changes):
+	return
+
+def onPulse(par):
+	if par.name == &#x27;Reset&#x27;:
+		op(&#x27;util&#x27;).module.reset(parent())
+	elif par.name == &#x27;Resync&#x27;:
+		op(&#x27;util&#x27;).module.resync(parent())
+	return
+
+def onExpressionChange(par, val, prev):
+	return
+
+def onExportChange(par, val, prev):
+	return
+
+def onEnableChange(par, val, prev):
+	return
+
+def onModeChange(par, val, prev):
+	return
+</pre></details><details class="fold src" id="src-sim_shader"><summary><code>sim_shader</code> <small>glsl · 155 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="glsl">// sim: una partícula por celda. Izquierda (pos.xy, vel.xy), derecha (age, rebirth, life, parked).
+out vec4 fragColor;
+uniform vec4 uTime;        // x = dt (s × Speed Mult), y = tiempo de la turbulencia, z = frame, w = Speed Mult
+uniform vec4 uSys;         // x = Count, y = Amount, z = Attack (s), w = Release (s)
+uniform vec4 uMisc;        // x = Seed, y = Emit, z = Shape, w = aspecto
+uniform vec4 uBirth;       // xy = Position, zw = Size
+uniform vec4 uDirSpeed;    // x = Direction, y = Spread, z = Speed Min, w = Speed Max
+uniform vec4 uLife;        // xy = Life Min / Max, zw = fuerza constante (Wind, Gravity)
+uniform vec4 uTurb;        // x = Turbulence, y = Turb Scale, z = Drag, w = Bounds
+uniform vec4 uBeat;        // x = 1 el frame del beat (Every), y = índice del beat, z = Emission (1 = Beat Burst), w = Burst Amount
+uniform vec4 uKick;        // x = Kick on Beat, y = dirección (0 out, 1 along, 2 random)
+uniform vec4 uAttr;        // xy = posición del attractor (−1..1), z = Strength, w = Swirl (ya × enable / audio)
+uniform vec4 uAttr2;       // x = Radius
+uniform vec4 uMod;         // x = Motion Speed (escala el movimiento; la edad avanza igual)
+const float TAU = 6.28318530718;
+uint hashu(uint x){
+	x ^= x &gt;&gt; 16; x *= 0x7feb352du;
+	x ^= x &gt;&gt; 15; x *= 0x846ca68bu;
+	x ^= x &gt;&gt; 16; return x;
+}
+float rndu(uint s){ return float(hashu(s) &amp; 0x00ffffffu) / 16777216.0; }
+float rk(uint base, uint k){ return rndu(base + k * 0x9e3779b9u); }
+uint pbase(int id, float rebirth, float seed){
+	return hashu(uint(id) * 747796405u + uint(rebirth) * 2891336453u + uint(seed) * 1013904223u);
+}
+
+float hash21(vec2 p){
+	p = fract(p * vec2(123.34, 456.21));
+	p += dot(p, p + 45.32);
+	return fract(p.x * p.y);
+}
+vec2 grad(vec2 ip){ float a = hash21(ip) * TAU; return vec2(cos(a), sin(a)); }
+float gnoise(vec2 p){
+	vec2 ip = floor(p), fp = fract(p);
+	vec2 u = fp * fp * (3.0 - 2.0 * fp);
+	float a = dot(grad(ip), fp);
+	float b = dot(grad(ip + vec2(1, 0)), fp - vec2(1, 0));
+	float c = dot(grad(ip + vec2(0, 1)), fp - vec2(0, 1));
+	float d = dot(grad(ip + vec2(1, 1)), fp - vec2(1, 1));
+	return mix(mix(a, b, u.x), mix(c, d, u.x), u.y);
+}
+vec2 curl(vec2 pos, float t){
+	// curl del ruido: perpendicular al gradiente → remolinos sin fuentes ni sumideros
+	vec2 q = pos * uTurb.y + vec2(0.0, t) + vec2(uMisc.x * 13.13, uMisc.x * 7.77);
+	float e = 0.06;
+	float n1 = gnoise(q + vec2(e, 0.0)), n2 = gnoise(q - vec2(e, 0.0));
+	float n3 = gnoise(q + vec2(0.0, e)), n4 = gnoise(q - vec2(0.0, e));
+	return vec2(n3 - n4, -(n1 - n2)) / (2.0 * e);
+}
+
+void main() {
+	int W = int(uTD2DInfos[0].res.z) / 2;
+	ivec2 px = ivec2(gl_FragCoord.xy);
+	bool isAux = px.x &gt;= W;
+	ivec2 cell = ivec2(isAux ? px.x - W : px.x, px.y);
+	int id = cell.y * W + cell.x;
+	vec4 st = texelFetch(sTD2DInputs[0], cell, 0);
+	vec4 aux = texelFetch(sTD2DInputs[0], ivec2(cell.x + W, cell.y), 0);
+	vec2 pos = st.xy, vel = st.zw;
+	float age = aux.x, rebirth = aux.y, life = aux.z, parked = aux.w;
+	float dt = max(uTime.x, 0.0);
+	float dtr = uTime.w &gt; 1e-4 ? dt / uTime.w : 0.0;   // segundos reales: Attack / Release no dependen de Speed Mult
+	vec2 lim = vec2(uMisc.w, 1.0);
+
+	// ¿le toca existir? (dentro de Count y de Amount: rango fijo al azar por partícula)
+	float rank = rndu(hashu(uint(id) * 2654435761u + uint(uMisc.x) * 40503u + 17u));
+	bool allowed = float(id) &lt; uSys.x &amp;&amp; rank &lt; uSys.y;
+	bool canBirth = allowed &amp;&amp; uMisc.y &gt; 0.5;
+	bool burst = uBeat.z &gt; 0.5, beat = uBeat.x &gt; 0.5;
+
+	bool born = false, first = rebirth &lt; 0.5;
+	if (first) {
+		rebirth = 1.0;
+		if (canBirth &amp;&amp; !burst) born = true;
+		else { life = 1.0; age = 1.0; parked = 1.0; }
+	} else if (age &gt;= life) {
+		// ya estaba muerta al empezar el frame: aparcada (Amount / Emit / Burst) o recién eliminada (Kill)
+		if (canBirth) {
+			if (burst) {
+				// Beat Burst: solo nacen en el beat, Burst Amount de las que esperan (sorteo nuevo cada beat)
+				if (beat &amp;&amp; rndu(hashu(uint(id) * 7919u + uint(uBeat.y) * 104729u + 3u)) &lt; uBeat.w) born = true;
+			} else if (parked &lt; 0.5) born = true;
+			else {
+				// vuelve a entrar: nacimientos repartidos en Attack
+				float p = uSys.z &lt;= 0.0 ? 1.0 : 1.0 - exp(-dtr / uSys.z);
+				if (rndu(hashu(uint(id) * 9781u + uint(uTime.z) * 6271u)) &lt; p) born = true;
+			}
+		}
+	} else {
+		age += dt;
+		if (!allowed)                                  // sobra: termina su vida en Release
+			age += uSys.w &lt;= 0.0 ? life : dtr * life / uSys.w;
+		if (age &gt;= life) {
+			if (canBirth &amp;&amp; !burst) born = true;
+			else { age = life; parked = 1.0; }
+		}
+	}
+
+	if (born) {
+		rebirth += 1.0;
+		parked = 0.0;
+		uint base = pbase(id, rebirth, uMisc.x);
+		float r0 = rk(base, 0u), r1 = rk(base, 1u), r2 = rk(base, 2u);
+		float r3 = rk(base, 3u), r4 = rk(base, 4u), r5 = rk(base, 5u);
+		life = max(mix(uLife.x, uLife.y, r4), 0.05);
+		age = first ? r5 * life : 0.0;              // primer frame: edades escalonadas
+		vec2 p = uBirth.xy * lim;
+		int shape = int(uMisc.z + 0.5);
+		if (shape == 1) p += (vec2(r0, r1) - 0.5) * uBirth.zw;
+		else if (shape == 2) { float a = r0 * TAU; p += vec2(cos(a), sin(a)) * uBirth.zw * 0.5 * sqrt(r1); }
+		else if (shape == 3) { float a = r0 * TAU; p += vec2(cos(a), sin(a)) * uBirth.zw * 0.5 * mix(0.8, 1.0, r1); }
+		pos = p;
+		float ang = radians(uDirSpeed.x + (r2 - 0.5) * uDirSpeed.y);
+		vel = vec2(cos(ang), sin(ang)) * mix(uDirSpeed.z, uDirSpeed.w, r3);
+	} else if (age &lt; life) {
+		float mv = max(uMod.x, 0.0);
+		float dtm = dt * mv;                          // Motion Speed: a 0, quietas (la edad ya avanzó arriba)
+		if (beat &amp;&amp; uKick.x != 0.0) {
+			// Kick on Beat: impulso en el beat
+			int m = int(uKick.y + 0.5);
+			vec2 d = m == 0 ? pos - uBirth.xy * lim : m == 1 ? vel
+				   : vec2(cos(rndu(hashu(uint(id) * 31u + uint(uBeat.y) * 977u)) * TAU),
+						  sin(rndu(hashu(uint(id) * 31u + uint(uBeat.y) * 977u)) * TAU));
+			float l = length(d);
+			if (l &gt; 1e-5) vel += d / l * uKick.x * min(mv, 1.0);   // quietas: el Kick no se acumula
+		}
+		vec2 acc = uLife.zw;
+		if (uTurb.x &gt; 0.0) acc += curl(pos, uTime.y) * uTurb.x;
+		if (uAttr.z != 0.0 || uAttr.w != 0.0) {
+			// Attractor / Vortex: hacia el punto (Strength) y alrededor (Swirl), con caída 1 / (1 + (r / Radius)²)
+			vec2 d = uAttr.xy * lim - pos;
+			float r = length(d) + 1e-4;
+			vec2 n = d / r;
+			float f = 1.0 / (1.0 + (r * r) / max(uAttr2.x * uAttr2.x, 1e-4));
+			acc += (n * uAttr.z + vec2(n.y, -n.x) * uAttr.w) * f;   // Swirl &gt; 0: antihorario
+		}
+		vel += acc * dtm;
+		vel *= exp(-uTurb.z * 6.0 * dtm);
+		pos += vel * dtm;
+		int b = int(uTurb.w + 0.5);
+		if (b == 1) {
+			if (abs(pos.x) &gt; lim.x || abs(pos.y) &gt; lim.y) { age = life; parked = 0.0; }   // renace el frame siguiente
+		} else if (b == 2) {
+			if (pos.x &gt; lim.x) pos.x -= 2.0 * lim.x;
+			if (pos.x &lt; -lim.x) pos.x += 2.0 * lim.x;
+			if (pos.y &gt; lim.y) pos.y -= 2.0 * lim.y;
+			if (pos.y &lt; -lim.y) pos.y += 2.0 * lim.y;
+		} else if (b == 3) {
+			if (abs(pos.x) &gt; lim.x) { pos.x = sign(pos.x) * lim.x; vel.x = -vel.x * 0.8; }
+			if (abs(pos.y) &gt; lim.y) { pos.y = sign(pos.y) * lim.y; vel.y = -vel.y * 0.8; }
+		}
+	}
+	fragColor = isAux ? vec4(age, rebirth, life, parked) : vec4(pos, vel);
+}
+</pre></details><details class="fold src" id="src-trail_shader"><summary><code>trail_shader</code> <small>glsl · 11 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="glsl">out vec4 fragColor;
+layout(location = 1) out vec4 fragState;
+uniform vec4 uTrail;       // x = lo que queda del frame anterior, y = Trail Opacity
+void main() {
+	vec4 cur = texture(sTD2DInputs[0], vUV.st);
+	vec4 prev = texture(sTD2DInputs[1], vUV.st);
+	vec4 tail = prev * uTrail.x * (1.0 - cur.a);
+	fragColor = TDOutputSwizzle(cur + tail * uTrail.y);
+	fragState = cur + tail;
+}
+</pre></details><details class="fold src" id="src-sprite_shader"><summary><code>sprite_shader</code> <small>glsl · 17 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="glsl">// sprite_gen: sprites internos en blanco con alpha (se premultiplican después)
+out vec4 fragColor;
+uniform vec4 uSprite;      // x = 0 soft, 1 hard, 2 ring, 3 square, 4 spark
+void main() {
+	vec2 p = vUV.st * 2.0 - 1.0;
+	float r = length(p);
+	float aa = 2.0 / uTDOutputInfo.res.z;
+	int k = int(uSprite.x + 0.5);
+	float a;
+	if (k == 0) a = exp(-r * r * 4.0) * (1.0 - smoothstep(0.85, 1.0, r));
+	else if (k == 1) a = 1.0 - smoothstep(1.0 - aa, 1.0, r);
+	else if (k == 2) a = smoothstep(0.62 - aa, 0.62, r) * (1.0 - smoothstep(1.0 - aa, 1.0, r));
+	else if (k == 3) a = 1.0 - smoothstep(1.0 - aa, 1.0, max(abs(p.x), abs(p.y)));
+	else a = exp(-(p.x * p.x * 1.5 + p.y * p.y * 30.0)) * (1.0 - smoothstep(0.85, 1.0, r));
+	fragColor = TDOutputSwizzle(vec4(1.0, 1.0, 1.0, a));
+}
+</pre></details><details class="fold src" id="src-instcol_shader"><summary><code>instcol_shader</code> <small>glsl · 47 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="glsl">// instcol: color de la instancia, premultiplicado (rgb × a, a)
+out vec4 fragColor;
+uniform vec4 uTint;        // rgb = Color, w = Tint Amount
+uniform vec4 uFade;        // x = Fade In, y = Fade Out, z = Opacity, w = Color Mode (0 tint, 1 gradient)
+uniform vec4 uGrad;        // x = fuente (0 age, 1 speed, 2 random), y = Speed Ref, z = Mid, w = Seed
+uniform vec4 uG1;
+uniform vec4 uG2;
+uniform vec4 uG3;
+uniform vec4 uPulse;       // x = golpe del beat (1 → 0), y = Pulse Opacity
+uint hashu(uint x){
+	x ^= x &gt;&gt; 16; x *= 0x7feb352du;
+	x ^= x &gt;&gt; 15; x *= 0x846ca68bu;
+	x ^= x &gt;&gt; 16; return x;
+}
+float rndu(uint s){ return float(hashu(s) &amp; 0x00ffffffu) / 16777216.0; }
+float rk(uint base, uint k){ return rndu(base + k * 0x9e3779b9u); }
+uint pbase(int id, float rebirth, float seed){
+	return hashu(uint(id) * 747796405u + uint(rebirth) * 2891336453u + uint(seed) * 1013904223u);
+}
+
+vec3 ramp3(float g){
+	g = clamp(g, 0.0, 1.0);
+	float mid = clamp(uGrad.z, 0.001, 0.999);
+	return g &lt; mid ? mix(uG1.rgb, uG2.rgb, g / mid) : mix(uG2.rgb, uG3.rgb, (g - mid) / (1.0 - mid));
+}
+void main() {
+	int W = int(uTD2DInfos[0].res.z) / 2;
+	ivec2 cell = ivec2(gl_FragCoord.xy);
+	int id = cell.y * W + cell.x;
+	vec4 st = texelFetch(sTD2DInputs[0], cell, 0);
+	vec4 aux = texelFetch(sTD2DInputs[0], ivec2(cell.x + W, cell.y), 0);
+	float life = max(aux.z, 1e-4);
+	bool alive = aux.y &gt; 0.5 &amp;&amp; aux.x &lt; life;
+	float t = clamp(aux.x / life, 0.0, 1.0);
+	float a = smoothstep(0.0, max(uFade.x, 1e-4), t) * (1.0 - smoothstep(1.0 - max(uFade.y, 1e-4), 1.0, t));
+	vec3 col;
+	if (uFade.w &lt; 0.5) col = mix(vec3(1.0), uTint.rgb, uTint.w);
+	else {
+		int src = int(uGrad.x + 0.5);
+		float g = src == 1 ? length(st.zw) / max(uGrad.y, 1e-3)
+				: src == 2 ? rk(pbase(id, aux.y, uGrad.w), 20u) : t;
+		col = ramp3(g);
+	}
+	a = alive ? a * uFade.z * mix(1.0, uPulse.x, uPulse.y) : 0.0;   // Pulse Opacity: en el beat a tope, después baja
+	fragColor = vec4(col * a, a);
+}
+</pre></details><details class="fold src" id="src-instpos_shader"><summary><code>instpos_shader</code> <small>glsl · 40 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="glsl">// instpos: buffer 0 = (x, y, giro en grados, 0); buffer 1 = (escala X, escala Y, 0, 0)
+layout(location = 0) out vec4 fragPos;
+layout(location = 1) out vec4 fragScale;
+uniform vec4 uSize;        // x = Size Min, y = Size Max, z = Grow, w = Stretch
+uniform vec4 uRot;         // x = Rotation Min, y = Max, z = Spin Min, w = Spin Max
+uniform vec4 uMode;        // x = Seed, y = Align
+uniform vec4 uPulse;       // x = golpe del beat (1 → 0), y = Pulse Size, z = Level → Size (factor)
+uint hashu(uint x){
+	x ^= x &gt;&gt; 16; x *= 0x7feb352du;
+	x ^= x &gt;&gt; 15; x *= 0x846ca68bu;
+	x ^= x &gt;&gt; 16; return x;
+}
+float rndu(uint s){ return float(hashu(s) &amp; 0x00ffffffu) / 16777216.0; }
+float rk(uint base, uint k){ return rndu(base + k * 0x9e3779b9u); }
+uint pbase(int id, float rebirth, float seed){
+	return hashu(uint(id) * 747796405u + uint(rebirth) * 2891336453u + uint(seed) * 1013904223u);
+}
+
+void main() {
+	int W = int(uTD2DInfos[0].res.z) / 2;
+	ivec2 cell = ivec2(gl_FragCoord.xy);
+	int id = cell.y * W + cell.x;
+	vec4 st = texelFetch(sTD2DInputs[0], cell, 0);
+	vec4 aux = texelFetch(sTD2DInputs[0], ivec2(cell.x + W, cell.y), 0);
+	float age = aux.x, life = max(aux.z, 1e-4);
+	bool alive = aux.y &gt; 0.5 &amp;&amp; age &lt; life;
+	float t = clamp(age / life, 0.0, 1.0);
+	uint base = pbase(id, aux.y, uMode.x);
+	float size = mix(uSize.x, uSize.y, rk(base, 10u)) * mix(1.0, uSize.z, t) * (1.0 + uPulse.y * uPulse.x) * uPulse.z;
+	float rot0 = mix(uRot.x, uRot.y, rk(base, 11u));
+	float rot = rot0 + mix(uRot.z, uRot.w, rk(base, 12u)) * age;
+	float spd = length(st.zw);
+	if ((uMode.y &gt; 0.5 || uSize.w &gt; 0.0) &amp;&amp; spd &gt; 1e-5)
+		rot = degrees(atan(st.w, st.z)) + (uSize.w &gt; 0.0 ? 0.0 : rot0);
+	float sx = size * (1.0 + uSize.w * spd);
+	if (!alive) { size = 0.0; sx = 0.0; }
+	fragPos = vec4(st.xy, rot, 0.0);
+	fragScale = vec4(sx, size, 0.0, 0.0);
+}
+</pre></details><details class="fold src" id="src-premult_shader"><summary><code>premult_shader</code> <small>glsl · 6 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="glsl">out vec4 fragColor;
+void main() {
+	vec4 c = texture(sTD2DInputs[0], vUV.st);
+	fragColor = TDOutputSwizzle(vec4(c.rgb * c.a, c.a));
+}
+</pre></details></div>
+<div><p class="esn"><span data-l="ca" lang="ca">Aquesta part és en castellà.</span><span data-l="es" lang="es"></span><span data-l="en" lang="en">This part is in Spanish.</span></p>
+<details class="fold "><summary>Decisiones de diseño</summary><div class="in md"><ul><li><b>Rehecho con builds</b>: la v1 solo existía dentro del .tox (build1…6, diags e Info DATs sueltos).</li><li><b>Render 2D sin profundidad</b>: con todo en z = 0 y la prueba de profundidad activa, la v1 solo dibujaba la primera partícula de cada solape (cortes, mezcla rota). El coste real es el del relleno de sprites; el alpha test descarta los texels transparentes.</li><li><b>Amount en vez de recortar Count</b>: rango fijo por partícula + Attack / Release; al bajar, las que sobran terminan su vida en vez de desaparecer; al subir, nacen repartidas.</li><li><b>Todo en GPU</b>: Python solo en algunas expresiones de uniforms y en los golpes; nada por partícula.</li><li><b>Disparos del beat por CHOPs</b> (Limit + Slope), como mediaGEN: el shader recibe una bandera en el frame exacto. Trigger elige beat o golpe de audio para Burst, Kick y Pulse.</li><li><b>Audio por cable</b> (<code>in2</code>), con el mismo Auto / Level / Raw de los liquid*, para usar el dispositivo único de audioCTRL o audio en bruto.</li><li><b>Escala (X/Y) por separado</b> para Stretch: los atributos de instancia por OP (<code>instancesop</code>) y un segundo color buffer evitan otra pasada.</li><li><b>Trails con estado puro</b>: si volviera la salida por el feedback, Trail Opacity se acumularía.</li><li><b>Defaults fijos</b> (Audio Off, Capacity 128) para que en frío se vea y no gaste de más.</li><li><b>(2.1) Un modulador común</b> (fuente + Min / Max + Every) para seis destinos en vez de un &quot;Level → X&quot; por destino: el audio y el tempo se configuran igual en todos, con rango (silencio = Min) en vez de multiplicadores. Los Level → Amount / Speed / Attractor se quitan (el autor: &quot;con estos nuevos valores, los anteriores no suman mucho&quot;) y build1 los convierte. Level → Size / Turbulence siguen.</li><li><b>(2.1) Motion Speed escala el movimiento, no el tiempo</b>: así en silencio las partículas se quedan quietas y se apagan (el autor prefirió esto a congelar la imagen). El Kick se escala con min(Motion, 1) para que los impulsos no se acumulen en partículas quietas.</li><li><b>(2.1) Moduladores y saltos sin estado</b>: valores en función del reloj (beats / Every) o del índice del disparo; el sorteo es un hash entero (disparo, destino o eje, Seed) y el Glide mezcla el valor del disparo anterior con el actual. Todo en expresiones de uniforms; solo leen el reloj con su opción activa.</li><li><b>(2.1) Move Every = Trigger por defecto</b> en Birth: el salto usa el mismo índice (<code>limit_every</code> o golpe) que la bandera del Burst, así cada tanda nace ya en el sitio nuevo.</li><li><b>(2.1) Zona del salto en cuatro sliders</b> (Area X / Y Min / Max) en vez de Float ×2 (sin slider, #11 / #320). Un eje fijo = Jump Axes, no Min = Max, para que Position siga mandando en ese eje.</li></ul></div></details>
+<details class="fold "><summary>Lo que falló y cómo se arregló</summary><div class="in md"><div class="table-wrap"><table><thead><tr><th>Síntoma</th><th>Causa</th><th>Solución</th></tr></thead><tbody><tr><td>(v1) Cortes entre partículas, la mezcla no actuaba en los solapes</td><td>Depth test activo con todas las partículas en z = 0</td><td>Depth test y writing Off</td></tr><tr><td>v2 más cara que la v1 con partículas grandes</td><td>La v1 se ahorraba el relleno por el error anterior</td><td>Es el coste real; alpha test (−15 %); recomendar tamaños pequeños con muchas partículas</td></tr><tr><td>Fondo del render opaco</td><td>El par es <code>bgcolora</code>, no <code>bgalpha</code></td><td><code>bgcolora = 0</code></td></tr><tr><td>Attack / Release dependían de Speed Mult</td><td>Se usaba el dt de la simulación</td><td>dt real = dt / escala de tiempo</td></tr><tr><td>Swirl girando en sentido horario con valores positivos</td><td>Perpendicular (−n.y, n.x) con n hacia el centro</td><td>(n.y, −n.x): positivo = antihorario</td></tr><tr><td>Beat Burst sin nacimientos en una prueba</td><td>La copia no se veía y solo cocinaba cada 6 frames: se saltaba el frame del beat</td><td>En pruebas, cocinar cada frame</td></tr><tr><td>En frío, 0 partículas</td><td>Valores en uso con Audio On y Level → Amount 1, sin nada en in2</td><td>Default fijo Audio Off</td></tr><tr><td>Capacity 512 con 16k partículas</td><td>El valor en uso se copiaba al default</td><td>Default fijo Capacity 128</td></tr><tr><td>Medidas de GPU dispares; pruebas con <code>run(delayFrames)</code> paradas</td><td>TD a ~5 fps con la ventana en segundo plano; timeline en pausa (<code>absTime.step</code> = 0)</td><td>Cifras orientativas; comprobar <code>op(&#x27;/local/time&#x27;).play</code> antes de probar por frames</td></tr><tr><td>(2.1) El export habría cargado con 0 partículas y quietas</td><td>Amount y Motion con Audio Level y Min 0, y Audio Off fijo: nivel 0 → Min</td><td>Audio Level con Audio Off = el parámetro normal (como Level → Amount en la 2.0)</td></tr><tr><td>(2.1) Re-ejecutar build1 borraba el <code>build2</code> del COMP</td><td>La limpieza de la v1 borraba por nombre (<code>build2</code> también era un build de la v1)</td><td>Limpiar los builds de la v1 solo si el COMP no tiene Capacity</td></tr><tr><td>(2.1) Animate Cycle con &#x27;trigger&#x27; rompería <code>float()</code></td><td>Menú ampliado con un valor no numérico</td><td><code>_move_clock</code>: Trigger = disparo de Tempo (saltos) o el Every de Tempo (ciclos)</td></tr></tbody></table></div></div></details>
+<details class="fold "><summary>Cuánto cuesta</summary><div class="in md"><p>RTX 3060 laptop (cifras orientativas, medidas forzando el cook):</p>
+<ul><li><b>Simulación + instancias:</b> ~0,15 ms a 128²; sube con la capacidad, porque se procesan todas las celdas.</li><li><b>Render, partículas grandes</b> (tamaño hasta 0,313): ~1,4 ms con 5 528; ~5–6 ms con 16 384 (relleno).</li><li><b>Render, 65 536 pequeñas</b> (0,004–0,012): ~0,55 ms.</li><li><b>Antialias 4×:</b> +~0,7 ms. El alpha test ahorra ~15 %.</li><li><b>Trails:</b> una pasada de 16 bits a la resolución de salida; con Trails Off, no cocina.</li><li><b>(2.1) Moduladores:</b> CPU del cook de <code>sim</code> 0,24 → 0,33 ms con los 6 activos (expresiones de uniforms); los dos puntos en Random Jump, +0,05 ms. En Off no leen el reloj. Sin coste de GPU.</li></ul></div></details>
+</div>
+</div></section>
+<div class="pn"><a class="r-src" href="liquidtypeGEN.html">← liquidtypeGEN</a><a class="r-src" href="plexusGEN.html">plexusGEN →</a></div></div></div></div>
+<script type="application/json" id="mod-data">{"name":"particleGEN","ver":"2.2.1","pages":[{"page":"System","pars":[{"n":"Capacity","l":"Capacity","s":"Menu","t":"Capacity","d":"128","m":["16k (128²)","65k (256²)","262k (512²)"],"mn":["128","256","512"]},{"n":"Count","l":"Count","s":"Int","t":"Count","d":16384,"r":[0.0,16384.0]},{"n":"Amount","l":"Amount","s":"Float","t":"Amount","d":1.0,"r":[0.0,1.0]},{"n":"Attack","l":"Attack (s)","s":"Float","t":"Attack","d":0.52,"r":[0.0,4.0]},{"n":"Release","l":"Release (s)","s":"Float","t":"Release","d":4.0,"r":[0.0,4.0]},{"n":"Emit","l":"Emit","s":"Toggle","t":"Emit","d":true},{"n":"Speedmult","l":"Speed Mult","s":"Float","t":"Speedmult","d":0.69,"r":[0.0,4.0]},{"n":"Motion","l":"Motion Speed (0 = still, keep aging)","s":"Float","t":"Motion","d":1.0,"r":[0.0,4.0]},{"n":"Seed","l":"Seed","s":"Int","t":"Seed","d":886,"r":[0.0,1000.0]},{"n":"Reset","l":"Reset","s":"Pulse","t":"Reset"}]},{"page":"Birth","pars":[{"n":"Shape","l":"Shape","s":"Menu","t":"Shape","d":"point","m":["Point","Rect","Disc","Ring"],"mn":["point","rect","disc","ring"]},{"n":"Birthpos1","l":"Position","s":"Float","t":"Birthpos","d":0.0,"r":[-1.0,1.0]},{"n":"Birthpos2","l":"Position","s":"Float","t":"Birthpos","d":0.0,"r":[-1.0,1.0]},{"n":"Birthsize1","l":"Size","s":"Float","t":"Birthsize","d":0.5,"r":[0.0,2.0]},{"n":"Birthsize2","l":"Size","s":"Float","t":"Birthsize","d":0.5,"r":[0.0,2.0]},{"n":"Direction","l":"Direction","s":"Float","t":"Direction","d":-43.0,"r":[-360.0,360.0]},{"n":"Spread","l":"Spread","s":"Float","t":"Spread","d":0.0,"r":[0.0,360.0]},{"n":"Speedmin","l":"Speed Min","s":"Float","t":"Speedmin","d":0.17,"r":[0.0,2.0]},{"n":"Speedmax","l":"Speed Max","s":"Float","t":"Speedmax","d":1.332,"r":[0.0,2.0]},{"n":"Lifemin","l":"Life Min","s":"Float","t":"Lifemin","d":10.0,"r":[0.05,10.0]},{"n":"Lifemax","l":"Life Max","s":"Float","t":"Lifemax","d":20.0,"r":[0.05,20.0]},{"n":"Birthanim","l":"Move","s":"Menu","t":"Birthanim","d":"jump","m":["Off","Circle","Figure 8","Wander","Random Jump"],"mn":["off","circle","eight","wander","jump"]},{"n":"Birthanimsize","l":"Move Size","s":"Float","t":"Birthanimsize","d":0.5,"r":[0.0,1.0]},{"n":"Birthevery","l":"Move Every (beats)","s":"Menu","t":"Birthevery","d":"1","m":["Trigger (Tempo)","1/4","1/2","1","2","4","8","16","32"],"mn":["trigger","0.25","0.5","1","2","4","8","16","32"]},{"n":"Birthaxes","l":"Jump Axes","s":"Menu","t":"Birthaxes","d":"xy","m":["X + Y","X only (Y = Position)","Y only (X = Position)"],"mn":["xy","x","y"]},{"n":"Birthxmin","l":"Area X Min","s":"Float","t":"Birthxmin","d":-1.0,"r":[-1.0,1.0]},{"n":"Birthxmax","l":"Area X Max","s":"Float","t":"Birthxmax","d":1.0,"r":[-1.0,1.0]},{"n":"Birthymin","l":"Area Y Min","s":"Float","t":"Birthymin","d":-1.0,"r":[-1.0,1.0]},{"n":"Birthymax","l":"Area Y Max","s":"Float","t":"Birthymax","d":1.0,"r":[-1.0,1.0]},{"n":"Birthglide","l":"Jump Glide (of interval)","s":"Float","t":"Birthglide","d":0.0,"r":[0.0,1.0]}]},{"page":"Forces","pars":[{"n":"Drag","l":"Drag","s":"Float","t":"Drag","d":0.21,"r":[0.0,2.0]},{"n":"Turbulence","l":"Turbulence","s":"Float","t":"Turbulence","d":0.19,"r":[0.0,4.0]},{"n":"Turbscale","l":"Turb Scale","s":"Float","t":"Turbscale","d":2.27,"r":[0.01,4.0]},{"n":"Turbspeed","l":"Turb Speed","s":"Float","t":"Turbspeed","d":0.3,"r":[0.0,2.0]},{"n":"Bounds","l":"Bounds","s":"Menu","t":"Bounds","d":"wrap","m":["None","Kill","Wrap","Bounce"],"mn":["none","kill","wrap","bounce"]},{"n":"Gravity","l":"Gravity (Y)","s":"Float","t":"Gravity","d":0.0,"r":[-2.0,2.0]},{"n":"Wind","l":"Wind (X)","s":"Float","t":"Wind","d":0.0,"r":[-2.0,2.0]}]},{"page":"Look","pars":[{"n":"Sprite","l":"Sprite","s":"Menu","t":"Sprite","d":"soft","m":["Soft Circle","Hard Circle","Ring","Square","Spark","Input (in1)"],"mn":["soft","hard","ring","square","spark","input"]},{"n":"Sizemin","l":"Size Min","s":"Float","t":"Sizemin","d":0.0,"r":[0.0,0.2]},{"n":"Sizemax","l":"Size Max","s":"Float","t":"Sizemax","d":0.0501,"r":[0.0,0.2]},{"n":"Sizescale","l":"Size Scale (×)","s":"Float","t":"Sizescale","d":1.0,"r":[0.0,4.0]},{"n":"Grow","l":"Grow (size at death)","s":"Float","t":"Grow","d":0.0,"r":[0.0,4.0]},{"n":"Stretch","l":"Stretch (by speed)","s":"Float","t":"Stretch","d":2.7,"r":[0.0,10.0]},{"n":"Rotmin","l":"Rotation Min","s":"Float","t":"Rotmin","d":-360.0,"r":[-360.0,360.0]},{"n":"Rotmax","l":"Rotation Max","s":"Float","t":"Rotmax","d":291.0,"r":[-360.0,360.0]},{"n":"Spinmin","l":"Spin Min","s":"Float","t":"Spinmin","d":-360.0,"r":[-360.0,360.0]},{"n":"Spinmax","l":"Spin Max","s":"Float","t":"Spinmax","d":360.0,"r":[-360.0,360.0]},{"n":"Align","l":"Align to Velocity","s":"Toggle","t":"Align","d":true},{"n":"Colormode","l":"Color Mode","s":"Menu","t":"Colormode","d":"gradient","m":["Tint","Gradient"],"mn":["tint","gradient"]},{"n":"Partcolorr","l":"Color","s":"RGBA","t":"Partcolor","d":0.0,"r":[0.0,1.0]},{"n":"Partcolorg","l":"Color","s":"RGBA","t":"Partcolor","d":0.172,"r":[0.0,1.0]},{"n":"Partcolorb","l":"Color","s":"RGBA","t":"Partcolor","d":1.0,"r":[0.0,1.0]},{"n":"Tintamount","l":"Tint Amount","s":"Float","t":"Tintamount","d":1.0,"r":[0.0,1.0]},{"n":"Gradsource","l":"Gradient Source","s":"Menu","t":"Gradsource","d":"age","m":["Age","Speed","Random"],"mn":["age","speed","random"]},{"n":"Gradspeedref","l":"Gradient Speed Ref","s":"Float","t":"Gradspeedref","d":0.65,"r":[0.01,4.0]},{"n":"Gradcol1r","l":"Gradient Color 1","s":"RGBA","t":"Gradcol1","d":1.0,"r":[0.0,1.0]},{"n":"Gradcol1g","l":"Gradient Color 1","s":"RGBA","t":"Gradcol1","d":0.274,"r":[0.0,1.0]},{"n":"Gradcol1b","l":"Gradient Color 1","s":"RGBA","t":"Gradcol1","d":0.8064,"r":[0.0,1.0]},{"n":"Gradcol2r","l":"Gradient Color 2","s":"RGBA","t":"Gradcol2","d":1.0,"r":[0.0,1.0]},{"n":"Gradcol2g","l":"Gradient Color 2","s":"RGBA","t":"Gradcol2","d":0.0,"r":[0.0,1.0]},{"n":"Gradcol2b","l":"Gradient Color 2","s":"RGBA","t":"Gradcol2","d":0.183,"r":[0.0,1.0]},{"n":"Gradcol3r","l":"Gradient Color 3","s":"RGBA","t":"Gradcol3","d":1.0,"r":[0.0,1.0]},{"n":"Gradcol3g","l":"Gradient Color 3","s":"RGBA","t":"Gradcol3","d":0.983,"r":[0.0,1.0]},{"n":"Gradcol3b","l":"Gradient Color 3","s":"RGBA","t":"Gradcol3","d":0.42,"r":[0.0,1.0]},{"n":"Gradpos2","l":"Gradient Mid Pos","s":"Float","t":"Gradpos2","d":0.211,"r":[0.0,1.0]},{"n":"Opacity","l":"Opacity","s":"Float","t":"Opacity","d":1.0,"r":[0.0,1.0]},{"n":"Fadein","l":"Fade In","s":"Float","t":"Fadein","d":0.184,"r":[0.0,1.0]},{"n":"Fadeout","l":"Fade Out","s":"Float","t":"Fadeout","d":1.0,"r":[0.0,1.0]},{"n":"Blendmode","l":"Blend Mode","s":"Menu","t":"Blendmode","d":"normal","m":["Normal","Additive","Screen"],"mn":["normal","additive","screen"]}]},{"page":"Tempo","pars":[{"n":"Sync","l":"Tempo Sync","s":"Menu","t":"Sync","d":"timeline","m":["Timeline Tempo","Manual BPM","Free (1 beat = 1 s)"],"mn":["timeline","manual","free"]},{"n":"Bpm","l":"Manual BPM","s":"Float","t":"Bpm","d":124.0,"r":[40.0,200.0]},{"n":"Resync","l":"Resync (beat = now)","s":"Pulse","t":"Resync"},{"n":"Trigger","l":"Trigger (Burst / Kick / Pulse)","s":"Menu","t":"Trigger","d":"beat","m":["Beat","Audio Hit"],"mn":["beat","hit"]},{"n":"Every","l":"Every (beats)","s":"Menu","t":"Every","d":"1","m":["1/4","1/2","1","2","4","8","16"],"mn":["0.25","0.5","1","2","4","8","16"]},{"n":"Emission","l":"Emission","s":"Menu","t":"Emission","d":"continuous","m":["Continuous","Beat Burst"],"mn":["continuous","burst"]},{"n":"Burstamount","l":"Burst Amount","s":"Float","t":"Burstamount","d":0.0,"r":[0.0,1.0]},{"n":"Kick","l":"Kick on Beat","s":"Float","t":"Kick","d":0.0,"r":[0.0,2.0]},{"n":"Kickdir","l":"Kick Direction","s":"Menu","t":"Kickdir","d":"out","m":["Out (from Position)","Along Velocity","Random"],"mn":["out","along","random"]},{"n":"Pulsesize","l":"Pulse Size","s":"Float","t":"Pulsesize","d":0.0,"r":[0.0,2.0]},{"n":"Pulseopacity","l":"Pulse Opacity","s":"Float","t":"Pulseopacity","d":0.0,"r":[0.0,1.0]},{"n":"Pulsedecay","l":"Pulse Decay (of interval)","s":"Float","t":"Pulsedecay","d":1.0,"r":[0.05,1.0]},{"n":"Temposcale","l":"Speed follows Tempo (120 = 1×)","s":"Toggle","t":"Temposcale","d":true}]},{"page":"Audio","pars":[{"n":"Audio","l":"Enable","s":"Toggle","t":"Audio","d":false},{"n":"Audiosource","l":"Source","s":"Menu","t":"Audiosource","sec":1,"d":"ctrl","m":["Input (in2)","audioCTRL (no cable)"],"mn":["input","ctrl"]},{"n":"Audioctrl","l":"audioCTRL (empty = first found)","s":"StrMenu","t":"Audioctrl","d":"","m":["audioCTRL"],"mn":["audioCTRL"]},{"n":"Audioinput","l":"Input Type","s":"Menu","t":"Audioinput","d":"raw","m":["Auto","Level (0-1)","Raw Audio"],"mn":["auto","level","raw"]},{"n":"Audiochan","l":"Channel (empty = all / level)","s":"Str","t":"Audiochan","d":""},{"n":"Lowsplit","l":"Low / Mid Split (Hz)","s":"Float","t":"Lowsplit","sec":1,"d":200.0,"r":[40.0,1000.0]},{"n":"Highsplit","l":"Mid / High Split (Hz)","s":"Float","t":"Highsplit","d":2500.0,"r":[500.0,12000.0]},{"n":"Audiogain","l":"Gain (raw)","s":"Float","t":"Audiogain","d":9.5,"r":[0.0,20.0]},{"n":"Lowtrim","l":"Low Trim","s":"Float","t":"Lowtrim","sec":1,"d":1.0,"r":[0.0,4.0]},{"n":"Midtrim","l":"Mid Trim","s":"Float","t":"Midtrim","d":1.0,"r":[0.0,4.0]},{"n":"Hightrim","l":"High Trim","s":"Float","t":"Hightrim","d":1.0,"r":[0.0,4.0]},{"n":"Audiogate","l":"Gate","s":"Float","t":"Audiogate","d":0.232,"r":[0.0,0.5]},{"n":"Audiolag","l":"Smooth (s)","s":"Float","t":"Audiolag","d":0.157,"r":[0.0,1.0]},{"n":"Hitband","l":"Hit Band","s":"Menu","t":"Hitband","sec":1,"d":"low","m":["Low","Mid","High","Full"],"mn":["low","mid","high","full"]},{"n":"Hitlevel","l":"Hit Level","s":"Float","t":"Hitlevel","d":0.63,"r":[0.0,1.0]},{"n":"Levellow","l":"Level Low","s":"Float","t":"Levellow","ro":1,"sec":1,"e":1,"r":[0.0,1.0]},{"n":"Levelmid","l":"Level Mid","s":"Float","t":"Levelmid","ro":1,"e":1,"r":[0.0,1.0]},{"n":"Levelhigh","l":"Level High","s":"Float","t":"Levelhigh","ro":1,"e":1,"r":[0.0,1.0]},{"n":"Levelfull","l":"Level Full","s":"Float","t":"Levelfull","ro":1,"e":1,"r":[0.0,1.0]},{"n":"Hits","l":"Hits","s":"Int","t":"Hits","ro":1,"d":0,"r":[0.0,1.0]}]},{"page":"Modulate","pars":[{"n":"M1target","l":"Mod 1 Target","s":"Menu","t":"M1target","d":"amount","m":["System · Amount","System · Motion Speed","Attractor · Attr Strength","Attractor · Attr Swirl","Forces · Wind","Birth · Direction","Look · Size Scale","Forces · Turbulence","Birth · Spread","Birth · Speed Min","Birth · Speed Max","System · Speed Mult","Forces · Gravity","Forces · Drag","Look · Stretch","Look · Opacity","Attractor · Attr Radius","Tempo · Burst Amount","System · Attack (s)","System · Release (s)","Birth · Position X","Birth · Position Y","Birth · Size X","Birth · Size Y","Birth · Life Min","Birth · Life Max","Birth · Move Size","Birth · Area X Min","Birth · Area X Max","Birth · Area Y Min","Birth · Area Y Max","Birth · Jump Glide (of interval)","Forces · Turb Scale","Forces · Turb Speed","Look · Size Min","Look · Size Max","Look · Grow (size at death)","Look · Rotation Min","Look · Rotation Max","Look · Spin Min","Look · Spin Max","Look · Tint Amount","Look · Gradient Speed Ref","Look · Gradient Mid Pos","Look · Fade In","Look · Fade Out","Attractor · Position X","Attractor · Position Y","Attractor · Animate Size","Attractor · Area X Min","Attractor · Area X Max","Attractor · Area Y Min","Attractor · Area Y Max","Attractor · Jump Glide (of interval)","Trails · Trail Length (s)","Trails · Trail Opacity"],"mn":["amount","motion","attrstrength","attrswirl","wind","direction","sizescale","turbulence","spread","speedmin","speedmax","speedmult","gravity","drag","stretch","opacity","attrradius","burstamount","attack","release","birthpos1","birthpos2","birthsize1","birthsize2","lifemin","lifemax","birthanimsize","birthxmin","birthxmax","birthymin","birthymax","birthglide","turbscale","turbspeed","sizemin","sizemax","grow","rotmin","rotmax","spinmin","spinmax","tintamount","gradspeedref","gradpos2","fadein","fadeout","attrpos1","attrpos2","attrsize","attrxmin","attrxmax","attrymin","attrymax","attrglide","traillength","trailfade"]},{"n":"M1src","l":"Mod 1 Source","s":"Menu","t":"M1src","d":"mid","m":["Off","Audio Low","Audio Mid","Audio High","Audio Full","Beat Pulse","Beat Random","LFO","Ramp"],"mn":["off","low","mid","high","full","pulse","random","lfo","ramp"]},{"n":"M1min","l":"Mod 1 Min","s":"Float","t":"M1min","d":0.0,"r":[0.0,1.0]},{"n":"M1max","l":"Mod 1 Max","s":"Float","t":"M1max","d":1.0,"r":[0.0,1.0]},{"n":"M1every","l":"Mod 1 Every (beats)","s":"Menu","t":"M1every","d":"1","m":["1/4","1/2","1","2","4","8","16","32"],"mn":["0.25","0.5","1","2","4","8","16","32"]},{"n":"M1steps","l":"Mod 1 Steps (0 = smooth)","s":"Int","t":"M1steps","d":0,"r":[0.0,16.0]},{"n":"M2target","l":"Mod 2 Target","s":"Menu","t":"M2target","sec":1,"d":"motion","m":["System · Amount","System · Motion Speed","Attractor · Attr Strength","Attractor · Attr Swirl","Forces · Wind","Birth · Direction","Look · Size Scale","Forces · Turbulence","Birth · Spread","Birth · Speed Min","Birth · Speed Max","System · Speed Mult","Forces · Gravity","Forces · Drag","Look · Stretch","Look · Opacity","Attractor · Attr Radius","Tempo · Burst Amount","System · Attack (s)","System · Release (s)","Birth · Position X","Birth · Position Y","Birth · Size X","Birth · Size Y","Birth · Life Min","Birth · Life Max","Birth · Move Size","Birth · Area X Min","Birth · Area X Max","Birth · Area Y Min","Birth · Area Y Max","Birth · Jump Glide (of interval)","Forces · Turb Scale","Forces · Turb Speed","Look · Size Min","Look · Size Max","Look · Grow (size at death)","Look · Rotation Min","Look · Rotation Max","Look · Spin Min","Look · Spin Max","Look · Tint Amount","Look · Gradient Speed Ref","Look · Gradient Mid Pos","Look · Fade In","Look · Fade Out","Attractor · Position X","Attractor · Position Y","Attractor · Animate Size","Attractor · Area X Min","Attractor · Area X Max","Attractor · Area Y Min","Attractor · Area Y Max","Attractor · Jump Glide (of interval)","Trails · Trail Length (s)","Trails · Trail Opacity"],"mn":["amount","motion","attrstrength","attrswirl","wind","direction","sizescale","turbulence","spread","speedmin","speedmax","speedmult","gravity","drag","stretch","opacity","attrradius","burstamount","attack","release","birthpos1","birthpos2","birthsize1","birthsize2","lifemin","lifemax","birthanimsize","birthxmin","birthxmax","birthymin","birthymax","birthglide","turbscale","turbspeed","sizemin","sizemax","grow","rotmin","rotmax","spinmin","spinmax","tintamount","gradspeedref","gradpos2","fadein","fadeout","attrpos1","attrpos2","attrsize","attrxmin","attrxmax","attrymin","attrymax","attrglide","traillength","trailfade"]},{"n":"M2src","l":"Mod 2 Source","s":"Menu","t":"M2src","d":"low","m":["Off","Audio Low","Audio Mid","Audio High","Audio Full","Beat Pulse","Beat Random","LFO","Ramp"],"mn":["off","low","mid","high","full","pulse","random","lfo","ramp"]},{"n":"M2min","l":"Mod 2 Min","s":"Float","t":"M2min","d":0.0,"r":[0.0,4.0]},{"n":"M2max","l":"Mod 2 Max","s":"Float","t":"M2max","d":4.0,"r":[0.0,4.0]},{"n":"M2every","l":"Mod 2 Every (beats)","s":"Menu","t":"M2every","d":"1","m":["1/4","1/2","1","2","4","8","16","32"],"mn":["0.25","0.5","1","2","4","8","16","32"]},{"n":"M2steps","l":"Mod 2 Steps (0 = smooth)","s":"Int","t":"M2steps","d":0,"r":[0.0,16.0]},{"n":"M3target","l":"Mod 3 Target","s":"Menu","t":"M3target","sec":1,"d":"attrstrength","m":["System · Amount","System · Motion Speed","Attractor · Attr Strength","Attractor · Attr Swirl","Forces · Wind","Birth · Direction","Look · Size Scale","Forces · Turbulence","Birth · Spread","Birth · Speed Min","Birth · Speed Max","System · Speed Mult","Forces · Gravity","Forces · Drag","Look · Stretch","Look · Opacity","Attractor · Attr Radius","Tempo · Burst Amount","System · Attack (s)","System · Release (s)","Birth · Position X","Birth · Position Y","Birth · Size X","Birth · Size Y","Birth · Life Min","Birth · Life Max","Birth · Move Size","Birth · Area X Min","Birth · Area X Max","Birth · Area Y Min","Birth · Area Y Max","Birth · Jump Glide (of interval)","Forces · Turb Scale","Forces · Turb Speed","Look · Size Min","Look · Size Max","Look · Grow (size at death)","Look · Rotation Min","Look · Rotation Max","Look · Spin Min","Look · Spin Max","Look · Tint Amount","Look · Gradient Speed Ref","Look · Gradient Mid Pos","Look · Fade In","Look · Fade Out","Attractor · Position X","Attractor · Position Y","Attractor · Animate Size","Attractor · Area X Min","Attractor · Area X Max","Attractor · Area Y Min","Attractor · Area Y Max","Attractor · Jump Glide (of interval)","Trails · Trail Length (s)","Trails · Trail Opacity"],"mn":["amount","motion","attrstrength","attrswirl","wind","direction","sizescale","turbulence","spread","speedmin","speedmax","speedmult","gravity","drag","stretch","opacity","attrradius","burstamount","attack","release","birthpos1","birthpos2","birthsize1","birthsize2","lifemin","lifemax","birthanimsize","birthxmin","birthxmax","birthymin","birthymax","birthglide","turbscale","turbspeed","sizemin","sizemax","grow","rotmin","rotmax","spinmin","spinmax","tintamount","gradspeedref","gradpos2","fadein","fadeout","attrpos1","attrpos2","attrsize","attrxmin","attrxmax","attrymin","attrymax","attrglide","traillength","trailfade"]},{"n":"M3src","l":"Mod 3 Source","s":"Menu","t":"M3src","d":"low","m":["Off","Audio Low","Audio Mid","Audio High","Audio Full","Beat Pulse","Beat Random","LFO","Ramp"],"mn":["off","low","mid","high","full","pulse","random","lfo","ramp"]},{"n":"M3min","l":"Mod 3 Min","s":"Float","t":"M3min","d":-4.0,"r":[-4.0,4.0]},{"n":"M3max","l":"Mod 3 Max","s":"Float","t":"M3max","d":4.0,"r":[-4.0,4.0]},{"n":"M3every","l":"Mod 3 Every (beats)","s":"Menu","t":"M3every","d":"1","m":["1/4","1/2","1","2","4","8","16","32"],"mn":["0.25","0.5","1","2","4","8","16","32"]},{"n":"M3steps","l":"Mod 3 Steps (0 = smooth)","s":"Int","t":"M3steps","d":0,"r":[0.0,16.0]},{"n":"M4target","l":"Mod 4 Target","s":"Menu","t":"M4target","sec":1,"d":"attrswirl","m":["System · Amount","System · Motion Speed","Attractor · Attr Strength","Attractor · Attr Swirl","Forces · Wind","Birth · Direction","Look · Size Scale","Forces · Turbulence","Birth · Spread","Birth · Speed Min","Birth · Speed Max","System · Speed Mult","Forces · Gravity","Forces · Drag","Look · Stretch","Look · Opacity","Attractor · Attr Radius","Tempo · Burst Amount","System · Attack (s)","System · Release (s)","Birth · Position X","Birth · Position Y","Birth · Size X","Birth · Size Y","Birth · Life Min","Birth · Life Max","Birth · Move Size","Birth · Area X Min","Birth · Area X Max","Birth · Area Y Min","Birth · Area Y Max","Birth · Jump Glide (of interval)","Forces · Turb Scale","Forces · Turb Speed","Look · Size Min","Look · Size Max","Look · Grow (size at death)","Look · Rotation Min","Look · Rotation Max","Look · Spin Min","Look · Spin Max","Look · Tint Amount","Look · Gradient Speed Ref","Look · Gradient Mid Pos","Look · Fade In","Look · Fade Out","Attractor · Position X","Attractor · Position Y","Attractor · Animate Size","Attractor · Area X Min","Attractor · Area X Max","Attractor · Area Y Min","Attractor · Area Y Max","Attractor · Jump Glide (of interval)","Trails · Trail Length (s)","Trails · Trail Opacity"],"mn":["amount","motion","attrstrength","attrswirl","wind","direction","sizescale","turbulence","spread","speedmin","speedmax","speedmult","gravity","drag","stretch","opacity","attrradius","burstamount","attack","release","birthpos1","birthpos2","birthsize1","birthsize2","lifemin","lifemax","birthanimsize","birthxmin","birthxmax","birthymin","birthymax","birthglide","turbscale","turbspeed","sizemin","sizemax","grow","rotmin","rotmax","spinmin","spinmax","tintamount","gradspeedref","gradpos2","fadein","fadeout","attrpos1","attrpos2","attrsize","attrxmin","attrxmax","attrymin","attrymax","attrglide","traillength","trailfade"]},{"n":"M4src","l":"Mod 4 Source","s":"Menu","t":"M4src","d":"low","m":["Off","Audio Low","Audio Mid","Audio High","Audio Full","Beat Pulse","Beat Random","LFO","Ramp"],"mn":["off","low","mid","high","full","pulse","random","lfo","ramp"]},{"n":"M4min","l":"Mod 4 Min","s":"Float","t":"M4min","d":-0.9,"r":[-4.0,4.0]},{"n":"M4max","l":"Mod 4 Max","s":"Float","t":"M4max","d":1.66,"r":[-4.0,4.0]},{"n":"M4every","l":"Mod 4 Every (beats)","s":"Menu","t":"M4every","d":"1","m":["1/4","1/2","1","2","4","8","16","32"],"mn":["0.25","0.5","1","2","4","8","16","32"]},{"n":"M4steps","l":"Mod 4 Steps (0 = smooth)","s":"Int","t":"M4steps","d":0,"r":[0.0,16.0]},{"n":"M5target","l":"Mod 5 Target","s":"Menu","t":"M5target","sec":1,"d":"drag","m":["System · Amount","System · Motion Speed","Attractor · Attr Strength","Attractor · Attr Swirl","Forces · Wind","Birth · Direction","Look · Size Scale","Forces · Turbulence","Birth · Spread","Birth · Speed Min","Birth · Speed Max","System · Speed Mult","Forces · Gravity","Forces · Drag","Look · Stretch","Look · Opacity","Attractor · Attr Radius","Tempo · Burst Amount","System · Attack (s)","System · Release (s)","Birth · Position X","Birth · Position Y","Birth · Size X","Birth · Size Y","Birth · Life Min","Birth · Life Max","Birth · Move Size","Birth · Area X Min","Birth · Area X Max","Birth · Area Y Min","Birth · Area Y Max","Birth · Jump Glide (of interval)","Forces · Turb Scale","Forces · Turb Speed","Look · Size Min","Look · Size Max","Look · Grow (size at death)","Look · Rotation Min","Look · Rotation Max","Look · Spin Min","Look · Spin Max","Look · Tint Amount","Look · Gradient Speed Ref","Look · Gradient Mid Pos","Look · Fade In","Look · Fade Out","Attractor · Position X","Attractor · Position Y","Attractor · Animate Size","Attractor · Area X Min","Attractor · Area X Max","Attractor · Area Y Min","Attractor · Area Y Max","Attractor · Jump Glide (of interval)","Trails · Trail Length (s)","Trails · Trail Opacity"],"mn":["amount","motion","attrstrength","attrswirl","wind","direction","sizescale","turbulence","spread","speedmin","speedmax","speedmult","gravity","drag","stretch","opacity","attrradius","burstamount","attack","release","birthpos1","birthpos2","birthsize1","birthsize2","lifemin","lifemax","birthanimsize","birthxmin","birthxmax","birthymin","birthymax","birthglide","turbscale","turbspeed","sizemin","sizemax","grow","rotmin","rotmax","spinmin","spinmax","tintamount","gradspeedref","gradpos2","fadein","fadeout","attrpos1","attrpos2","attrsize","attrxmin","attrxmax","attrymin","attrymax","attrglide","traillength","trailfade"]},{"n":"M5src","l":"Mod 5 Source","s":"Menu","t":"M5src","d":"low","m":["Off","Audio Low","Audio Mid","Audio High","Audio Full","Beat Pulse","Beat Random","LFO","Ramp"],"mn":["off","low","mid","high","full","pulse","random","lfo","ramp"]},{"n":"M5min","l":"Mod 5 Min","s":"Float","t":"M5min","d":0.0,"r":[0.0,2.0]},{"n":"M5max","l":"Mod 5 Max","s":"Float","t":"M5max","d":2.0,"r":[0.0,2.0]},{"n":"M5every","l":"Mod 5 Every (beats)","s":"Menu","t":"M5every","d":"4","m":["1/4","1/2","1","2","4","8","16","32"],"mn":["0.25","0.5","1","2","4","8","16","32"]},{"n":"M5steps","l":"Mod 5 Steps (0 = smooth)","s":"Int","t":"M5steps","d":0,"r":[0.0,16.0]},{"n":"M6target","l":"Mod 6 Target","s":"Menu","t":"M6target","sec":1,"d":"drag","m":["System · Amount","System · Motion Speed","Attractor · Attr Strength","Attractor · Attr Swirl","Forces · Wind","Birth · Direction","Look · Size Scale","Forces · Turbulence","Birth · Spread","Birth · Speed Min","Birth · Speed Max","System · Speed Mult","Forces · Gravity","Forces · Drag","Look · Stretch","Look · Opacity","Attractor · Attr Radius","Tempo · Burst Amount","System · Attack (s)","System · Release (s)","Birth · Position X","Birth · Position Y","Birth · Size X","Birth · Size Y","Birth · Life Min","Birth · Life Max","Birth · Move Size","Birth · Area X Min","Birth · Area X Max","Birth · Area Y Min","Birth · Area Y Max","Birth · Jump Glide (of interval)","Forces · Turb Scale","Forces · Turb Speed","Look · Size Min","Look · Size Max","Look · Grow (size at death)","Look · Rotation Min","Look · Rotation Max","Look · Spin Min","Look · Spin Max","Look · Tint Amount","Look · Gradient Speed Ref","Look · Gradient Mid Pos","Look · Fade In","Look · Fade Out","Attractor · Position X","Attractor · Position Y","Attractor · Animate Size","Attractor · Area X Min","Attractor · Area X Max","Attractor · Area Y Min","Attractor · Area Y Max","Attractor · Jump Glide (of interval)","Trails · Trail Length (s)","Trails · Trail Opacity"],"mn":["amount","motion","attrstrength","attrswirl","wind","direction","sizescale","turbulence","spread","speedmin","speedmax","speedmult","gravity","drag","stretch","opacity","attrradius","burstamount","attack","release","birthpos1","birthpos2","birthsize1","birthsize2","lifemin","lifemax","birthanimsize","birthxmin","birthxmax","birthymin","birthymax","birthglide","turbscale","turbspeed","sizemin","sizemax","grow","rotmin","rotmax","spinmin","spinmax","tintamount","gradspeedref","gradpos2","fadein","fadeout","attrpos1","attrpos2","attrsize","attrxmin","attrxmax","attrymin","attrymax","attrglide","traillength","trailfade"]},{"n":"M6src","l":"Mod 6 Source","s":"Menu","t":"M6src","d":"low","m":["Off","Audio Low","Audio Mid","Audio High","Audio Full","Beat Pulse","Beat Random","LFO","Ramp"],"mn":["off","low","mid","high","full","pulse","random","lfo","ramp"]},{"n":"M6min","l":"Mod 6 Min","s":"Float","t":"M6min","d":0.0,"r":[0.0,2.0]},{"n":"M6max","l":"Mod 6 Max","s":"Float","t":"M6max","d":2.0,"r":[0.0,2.0]},{"n":"M6every","l":"Mod 6 Every (beats)","s":"Menu","t":"M6every","d":"1","m":["1/4","1/2","1","2","4","8","16","32"],"mn":["0.25","0.5","1","2","4","8","16","32"]},{"n":"M6steps","l":"Mod 6 Steps (0 = smooth)","s":"Int","t":"M6steps","d":0,"r":[0.0,16.0]},{"n":"Modtrigger","l":"Pulse / Random Trigger","s":"Menu","t":"Modtrigger","sec":1,"d":"beat","m":["Beats","Audio Hit"],"mn":["beat","hit"]},{"n":"Moddecay","l":"Pulse Decay (of interval)","s":"Float","t":"Moddecay","d":1.0,"r":[0.05,1.0]},{"n":"Modglide","l":"Random Glide (of interval)","s":"Float","t":"Modglide","d":0.0,"r":[0.0,1.0]}]},{"page":"Attractor","pars":[{"n":"Attractor","l":"Enable","s":"Toggle","t":"Attractor","d":true},{"n":"Attrpos1","l":"Position","s":"Float","t":"Attrpos","d":0.0,"r":[-1.0,1.0]},{"n":"Attrpos2","l":"Position","s":"Float","t":"Attrpos","d":0.0,"r":[-1.0,1.0]},{"n":"Attrstrength","l":"Strength (− = repel)","s":"Float","t":"Attrstrength","d":0.35,"r":[-4.0,4.0]},{"n":"Attrswirl","l":"Swirl (vortex)","s":"Float","t":"Attrswirl","d":0.0,"r":[-4.0,4.0]},{"n":"Attrradius","l":"Radius","s":"Float","t":"Attrradius","d":1.63,"r":[0.01,2.0]},{"n":"Attranim","l":"Animate","s":"Menu","t":"Attranim","d":"jump","m":["Off","Circle","Figure 8","Wander","Random Jump"],"mn":["off","circle","eight","wander","jump"]},{"n":"Attrsize","l":"Animate Size","s":"Float","t":"Attrsize","d":0.402,"r":[0.0,1.0]},{"n":"Attrevery","l":"Animate Every (beats)","s":"Menu","t":"Attrevery","d":"1","m":["Trigger (Tempo)","1/4","1/2","1","2","4","8","16","32"],"mn":["trigger","0.25","0.5","1","2","4","8","16","32"]},{"n":"Attraxes","l":"Jump Axes","s":"Menu","t":"Attraxes","d":"xy","m":["X + Y","X only (Y = Position)","Y only (X = Position)"],"mn":["xy","x","y"]},{"n":"Attrxmin","l":"Area X Min","s":"Float","t":"Attrxmin","d":-0.56,"r":[-1.0,1.0]},{"n":"Attrxmax","l":"Area X Max","s":"Float","t":"Attrxmax","d":0.44,"r":[-1.0,1.0]},{"n":"Attrymin","l":"Area Y Min","s":"Float","t":"Attrymin","d":-0.56,"r":[-1.0,1.0]},{"n":"Attrymax","l":"Area Y Max","s":"Float","t":"Attrymax","d":0.38,"r":[-1.0,1.0]},{"n":"Attrglide","l":"Jump Glide (of interval)","s":"Float","t":"Attrglide","d":0.0,"r":[0.0,1.0]}]},{"page":"Trails","pars":[{"n":"Trails","l":"Enable","s":"Toggle","t":"Trails","d":true},{"n":"Traillength","l":"Trail Length (s)","s":"Float","t":"Traillength","d":0.11,"r":[0.02,4.0]},{"n":"Trailfade","l":"Trail Opacity","s":"Float","t":"Trailfade","d":0.964,"r":[0.0,1.0]}]},{"page":"Output","pars":[{"n":"Outres","l":"Output Resolution","s":"Menu","t":"Outres","d":"project","m":["Project","Custom"],"mn":["project","custom"]},{"n":"Outsize1","l":"Custom Size","s":"Int","t":"Outsize","d":1920,"r":[1.0,3840.0]},{"n":"Outsize2","l":"Custom Size","s":"Int","t":"Outsize","d":1080,"r":[1.0,3840.0]},{"n":"Antialias","l":"Antialias","s":"Menu","t":"Antialias","d":"aa1","m":["Off","2x","4x","8x"],"mn":["aa1","aa2","aa4","aa8"]}]},{"page":"About","pars":[{"n":"Version","l":"Version","s":"Str","t":"Version","ro":1,"d":"2.2.1"},{"n":"Module","l":"Module","s":"Str","t":"Module","ro":1,"d":"particleGEN v2 · Módulo 12 · GEN"},{"n":"Replaces","l":"Replaces","s":"Str","t":"Replaces","ro":1,"d":"particleGEN v1"},{"n":"Docs","l":"Docs","s":"Str","t":"Docs","ro":1,"d":"docs/modulos/particleGEN_documentacion.md"},{"n":"Author","l":"Author","s":"Str","t":"Author","ro":1,"sec":1,"d":"l1vmet3s.av"},{"n":"License","l":"License","s":"Str","t":"License","ro":1,"d":"CC BY 4.0 · Creative Commons Attribution 4.0 International"},{"n":"Attribution","l":"Attribution","s":"Str","t":"Attribution","ro":1,"d":"particleGEN 2.2.1 by l1vmet3s.av, CC BY 4.0"},{"n":"Licenseurl","l":"License URL","s":"Str","t":"Licenseurl","ro":1,"d":"https://creativecommons.org/licenses/by/4.0/"}]}],"net":[{"n":"hit","ty":"constantCHOP","f":"CHOP","x":800,"y":-1050,"w":130,"h":90,"e":[["rate","me.time.rate"],["autoexportroot","parent()"]]},{"n":"in1","ty":"inTOP","f":"TOP","x":-600,"y":-700,"w":130,"h":90},{"n":"in2","ty":"inCHOP","f":"CHOP","x":100,"y":-700,"w":130,"h":90,"e":[["autoexportroot","parent()"]]},{"n":"sim","ty":"glslTOP","f":"TOP","x":-250,"y":0,"w":130,"h":90,"i":["fbsim"],"e":[["vec0valuex","absTime.stepSeconds * op('util').module.timescale(parent())"],["vec0valuey","op('null_turb')['t']"],["vec0valuez","absTime.frame"],["vec0valuew","op('util').module.timescale(parent())"],["resolutionw","2 * op('util').module.cap(parent())"],["resolutionh","op('util').module.cap(parent())"],["vec1valuex","op('util').module.count(parent())"],["vec1valuey","op('util').module.amount(parent())"],["vec1valuez","parent().par.Attack"],["vec1valuew","parent().par.Release"],["vec2valuex","parent().par.Seed"],["vec2valuey","parent().par.Emit"]],"rf":["sim_shader"]},{"n":"cam1","ty":"cameraCOMP","f":"COMP","x":275,"y":175,"w":160,"h":130,"e":[["orthowidth","2.0 * op('util').module.aspect(parent())"]],"rf":["./out1"],"ch":1},{"n":"geo1","ty":"geometryCOMP","f":"COMP","x":275,"y":0,"w":160,"h":130,"e":[["numinstances","op('util').module.count(parent())"]],"rf":["instpos","instscale","instcol","mat1","./out1"],"ch":1},{"n":"mat1","ty":"constantMAT","f":"MAT","x":275,"y":-175,"w":130,"h":90,"e":[["skelrootpath","parent()"],["srcblend","{'normal': 'one', 'additive': 'one', 'screen': 'omdcol'}[parent().par.Blendmode.eval()]"],["destblend","{'normal': 'omsa', 'additive': 'one', 'screen': 'one'}[parent().par.Blendmode.eval()]"]],"rf":["sprite_pm"]},{"n":"out1","ty":"outTOP","f":"TOP","x":1150,"y":0,"w":130,"h":90,"i":["null_out"]},{"n":"util","ty":"textDAT","f":"DAT","x":-600,"y":600,"w":130,"h":90},{"n":"fbsim","ty":"feedbackTOP","f":"TOP","x":-425,"y":0,"w":130,"h":90,"i":["simseed"],"rf":["sim"]},{"n":"trail","ty":"glslTOP","f":"TOP","x":625,"y":175,"w":130,"h":90,"i":["render1","fb_trail"],"e":[["vec0valuex","op('util').module.trail_keep(parent())"],["vec0valuey","parent().par.Trailfade"]],"rf":["trail_shader"]},{"n":"am_cfg","ty":"tableDAT","f":"DAT","x":800,"y":-1200,"w":130,"h":90},{"n":"am_lag","ty":"lagCHOP","f":"CHOP","x":275,"y":-1200,"w":130,"h":90,"i":["am_levels"],"e":[["lag1","parent().par.Audiolag"],["lag2","parent().par.Audiolag"],["autoexportroot","parent()"]]},{"n":"am_low","ty":"audiofilterCHOP","f":"CHOP","x":625,"y":-1300,"w":130,"h":90,"i":["am_mono"],"e":[["cutofffrequency","parent().par.Lowsplit"],["autoexportroot","parent()"]]},{"n":"am_mid","ty":"audiofilterCHOP","f":"CHOP","x":800,"y":-1400,"w":130,"h":90,"i":["am_midhp"],"e":[["cutofffrequency","parent().par.Highsplit"],["autoexportroot","parent()"]]},{"n":"am_rms","ty":"analyzeCHOP","f":"CHOP","x":1150,"y":-1400,"w":130,"h":90,"i":["am_merge"],"e":[["autoexportroot","parent()"]]},{"n":"out_sw","ty":"switchTOP","f":"TOP","x":800,"y":0,"w":130,"h":90,"i":["render1","trail"],"e":[["index","1 if parent().par.Trails.eval() else 0"]]},{"n":"pg_hit","ty":"constantCHOP","f":"CHOP","x":975,"y":-975,"w":130,"h":90,"e":[["rate","me.time.rate"],["autoexportroot","parent()"]]},{"n":"am_high","ty":"audiofilterCHOP","f":"CHOP","x":625,"y":-1500,"w":130,"h":90,"i":["am_mono"],"e":[["cutofffrequency","parent().par.Highsplit"],["autoexportroot","parent()"]]},{"n":"am_mono","ty":"mathCHOP","f":"CHOP","x":450,"y":-1400,"w":130,"h":90,"i":["am_select"],"e":[["autoexportroot","parent()"]]},{"n":"beat_fx","ty":"constantCHOP","f":"CHOP","x":1150,"y":-400,"w":130,"h":90,"e":[["const0value","op('util').module.flag(parent())"],["rate","me.time.rate"],["autoexportroot","parent()"],["const1value","op('util').module.index(parent())"],["const2value","op('util').module.env(parent())"]]},{"n":"instcol","ty":"glslTOP","f":"TOP","x":100,"y":0,"w":130,"h":90,"i":["sim"],"e":[["vec0valuex","parent().par.Partcolorr"],["vec0valuey","parent().par.Partcolorg"],["vec0valuez","parent().par.Partcolorb"],["vec0valuew","parent().par.Tintamount"],["resolutionw","op('util').module.cap(parent())"],["resolutionh","op('util').module.cap(parent())"],["vec1valuex","parent().par.Fadein"],["vec1valuey","parent().par.Fadeout"],["vec1valuez","parent().par.Opacity"],["vec1valuew","['tint', 'gradient'].index(parent().par.Colormode.eval())"],["vec2valuex","['age', 'speed', 'random'].index(parent().par.Gradsource.eval())"],["vec2valuey","parent().par.Gradspeedref"]],"rf":["instcol_shader"]},{"n":"instpos","ty":"glslTOP","f":"TOP","x":-75,"y":0,"w":130,"h":90,"i":["sim"],"e":[["vec0valuex","parent().par.Sizemin"],["vec0valuey","parent().par.Sizemax"],["vec0valuez","parent().par.Grow"],["vec0valuew","parent().par.Stretch"],["resolutionw","op('util').module.cap(parent())"],["resolutionh","op('util').module.cap(parent())"],["vec1valuex","parent().par.Rotmin"],["vec1valuey","parent().par.Rotmax"],["vec1valuez","parent().par.Spinmin"],["vec1valuew","parent().par.Spinmax"],["vec2valuex","parent().par.Seed"],["vec2valuey","parent().par.Align"]],"rf":["instpos_shader"]},{"n":"render1","ty":"renderTOP","f":"TOP","x":450,"y":0,"w":130,"h":90,"e":[["antialias","parent().par.Antialias"],["resolutionw","op('util').module.size(parent())[0]"],["resolutionh","op('util').module.size(parent())[1]"]],"rf":["cam1","geo1"]},{"n":"simseed","ty":"constantTOP","f":"TOP","x":-600,"y":0,"w":130,"h":90,"e":[["resolutionw","2 * op('util').module.cap(parent())"],["resolutionh","op('util').module.cap(parent())"]]},{"n":"am_hitin","ty":"constantCHOP","f":"CHOP","x":100,"y":-1050,"w":130,"h":90,"e":[["const0value","op('audiomod').module.hit_in(parent())"],["rate","me.time.rate"],["autoexportroot","parent()"]]},{"n":"am_level","ty":"nullCHOP","f":"CHOP","x":450,"y":-1200,"w":130,"h":90,"i":["am_lag"],"e":[["autoexportroot","parent()"]]},{"n":"am_merge","ty":"mergeCHOP","f":"CHOP","x":975,"y":-1400,"w":130,"h":90,"i":["am_low","am_mid","am_high","am_mono"],"e":[["autoexportroot","parent()"]]},{"n":"am_midhp","ty":"audiofilterCHOP","f":"CHOP","x":625,"y":-1400,"w":130,"h":90,"i":["am_mono"],"e":[["cutofffrequency","parent().par.Lowsplit"],["autoexportroot","parent()"]]},{"n":"audiomod","ty":"textDAT","f":"DAT","x":1150,"y":-1150,"w":130,"h":90},{"n":"beat_lib","ty":"constantCHOP","f":"CHOP","x":275,"y":-525,"w":130,"h":90,"e":[["const0value","op('libclock').module.held(parent(), True)"],["rate","me.time.rate"],["autoexportroot","parent()"]]},{"n":"beat_src","ty":"switchCHOP","f":"CHOP","x":450,"y":-400,"w":130,"h":90,"i":["beat_speed","beat_lib"],"e":[["index","1 if parent().par.Sync.eval() == 'timeline' else 0"],["autoexportroot","parent()"]]},{"n":"fb_trail","ty":"feedbackTOP","f":"TOP","x":450,"y":175,"w":130,"h":90,"i":["render1"],"rf":["trail_state"]},{"n":"libclock","ty":"textDAT","f":"DAT","x":-200,"y":600,"w":130,"h":90},{"n":"null_out","ty":"nullTOP","f":"TOP","x":975,"y":0,"w":130,"h":90,"i":["out_sw"]},{"n":"am_levels","ty":"constantCHOP","f":"CHOP","x":100,"y":-1200,"w":130,"h":90,"e":[["const0value","op('audiomod').module.gated(parent(), 0)"],["rate","me.time.rate"],["autoexportroot","parent()"],["const1value","op('audiomod').module.gated(parent(), 1)"],["const2value","op('audiomod').module.gated(parent(), 2)"],["const3value","op('audiomod').module.gated(parent(), 3)"]]},{"n":"am_select","ty":"selectCHOP","f":"CHOP","x":275,"y":-1400,"w":130,"h":90,"i":["in2"],"e":[["channames","parent().par.Audiochan.eval().strip() or '*'"],["autoexportroot","parent()"]]},{"n":"beat_rate","ty":"constantCHOP","f":"CHOP","x":100,"y":-400,"w":130,"h":90,"e":[["const0value","op('util').module.rate(parent())"],["rate","me.time.rate"],["autoexportroot","parent()"]]},{"n":"instscale","ty":"renderselectTOP","f":"TOP","x":-75,"y":-150,"w":130,"h":90,"rf":["instpos"]},{"n":"null_turb","ty":"nullCHOP","f":"CHOP","x":-250,"y":-250,"w":130,"h":90,"i":["turb_speed"],"e":[["autoexportroot","parent()"]]},{"n":"sprite_pm","ty":"glslTOP","f":"TOP","x":-250,"y":-500,"w":130,"h":90,"i":["sprite_src"],"rf":["premult_shader"]},{"n":"turb_rate","ty":"constantCHOP","f":"CHOP","x":-600,"y":-250,"w":130,"h":90,"e":[["const0value","parent().par.Turbspeed.eval() * op('util').module.timescale(parent())"],["rate","me.time.rate"],["autoexportroot","parent()"]]},{"n":"am_hitnull","ty":"nullCHOP","f":"CHOP","x":450,"y":-1050,"w":130,"h":90,"i":["am_hitlogic"],"e":[["cooktype","'always' if parent().par.Audio else 'selective'"],["autoexportroot","parent()"]]},{"n":"beat_speed","ty":"speedCHOP","f":"CHOP","x":275,"y":-400,"w":130,"h":90,"i":["beat_rate"],"e":[["autoexportroot","parent()"]]},{"n":"null_beats","ty":"nullCHOP","f":"CHOP","x":625,"y":-400,"w":130,"h":90,"i":["beat_src"],"e":[["autoexportroot","parent()"]]},{"n":"param_exec","ty":"parameterexecuteDAT","f":"DAT","x":-400,"y":600,"w":130,"h":90,"e":[["fromop","parent()"]],"rf":[".."]},{"n":"sim_shader","ty":"textDAT","f":"DAT","x":-250,"y":175,"w":130,"h":90},{"n":"sprite_gen","ty":"glslTOP","f":"TOP","x":-600,"y":-425,"w":130,"h":90,"e":[["vec0valuex","['soft', 'hard', 'ring', 'square', 'spark', 'input'].index(parent().par.Sprite.eval())"],["resolutionw","256"],["resolutionh","256"]],"rf":["sprite_shader"]},{"n":"sprite_src","ty":"switchTOP","f":"TOP","x":-425,"y":-500,"w":130,"h":90,"i":["sprite_gen","in1"],"e":[["index","1 if parent().par.Sprite.eval() == 'input' else 0"]]},{"n":"turb_speed","ty":"speedCHOP","f":"CHOP","x":-425,"y":-250,"w":130,"h":90,"i":["turb_rate"],"e":[["autoexportroot","parent()"]]},{"n":"am_exec_hit","ty":"chopexecuteDAT","f":"DAT","x":625,"y":-1050,"w":130,"h":90,"e":[["fromop","parent()"]],"rf":["am_hitnull"]},{"n":"am_hitlogic","ty":"logicCHOP","f":"CHOP","x":275,"y":-1050,"w":130,"h":90,"i":["am_hitin"],"e":[["autoexportroot","parent()"]]},{"n":"limit_every","ty":"limitCHOP","f":"CHOP","x":800,"y":-400,"w":130,"h":90,"i":["null_beats"],"e":[["vstep","op('util').module.every(parent())"],["autoexportroot","parent()"]]},{"n":"slope_every","ty":"slopeCHOP","f":"CHOP","x":975,"y":-400,"w":130,"h":90,"i":["limit_every"],"e":[["autoexportroot","parent()"]]},{"n":"trail_state","ty":"renderselectTOP","f":"TOP","x":800,"y":175,"w":130,"h":90,"rf":["trail"]},{"n":"trail_shader","ty":"textDAT","f":"DAT","x":625,"y":325,"w":130,"h":90},{"n":"am_param_exec","ty":"parameterexecuteDAT","f":"DAT","x":625,"y":-1200,"w":130,"h":90,"e":[["fromop","parent()"]],"rf":[".."]},{"n":"sprite_shader","ty":"textDAT","f":"DAT","x":-600,"y":-575,"w":130,"h":90},{"n":"instcol_shader","ty":"textDAT","f":"DAT","x":100,"y":175,"w":130,"h":90},{"n":"instpos_shader","ty":"textDAT","f":"DAT","x":-75,"y":175,"w":130,"h":90},{"n":"premult_shader","ty":"textDAT","f":"DAT","x":-250,"y":-650,"w":130,"h":90}],"notes":{"Capacity":"16k (128²) / 65k (256²) / 262k (512²). <b>Default fijo<\/b>: la simulación procesa todas las celdas","Count":"Máximo en uso (limitado a la capacidad)","Amount":"Fracción viva (0–1), sin cortes. Atenuado si lo lleva Modulate","Attack":"Al subir, las que entran nacen repartidas en Attack; al bajar, las que sobran terminan su vida en Release (segundos reales)","Release":"Al subir, las que entran nacen repartidas en Attack; al bajar, las que sobran terminan su vida en Release (segundos reales)","Emit":"Off = no nacen nuevas","Speedmult":"Escala de tiempo de toda la simulación","Seed":"Randomize = semilla nueva","Reset":"Reinicia partículas y estela","Shape":"Rectangle · Rounded · Circle · Triangle · Diamond · Cross · X","Birthsize1":"0–1 de la celda","Birthsize2":"0–1 de la celda","Direction":"Down / Up / Left / Right (como la 1.0) / Angle / Radial (Out) / Radial (In) / Circular (CCW) / Circular (CW)","Spread":"Deriva a través (fracción de la deriva); 0 = en su fila, ⅓ del coste","Birthanim":"Off / Circle / Figure 8 / Wander (alrededor de Position) / <b>Random Jump<\/b>","Birthanimsize":"Radio de Circle / Figure 8 / Wander","Birthevery":"<b>Trigger (Tempo)<\/b> = el disparo de la página Tempo (beat cada su Every o golpe de audio) / 1/4 … 32. Circle… con Trigger: un ciclo cada Every de Tempo","Birthaxes":"X + Y / X only / Y only: el eje que no salta se queda en Position","Birthxmin":"Zona del salto (−1..1 = toda la pantalla; X se escala por el aspecto)","Birthxmax":"Zona del salto (−1..1 = toda la pantalla; X se escala por el aspecto)","Birthymin":"Zona del salto (−1..1 = toda la pantalla; X se escala por el aspecto)","Birthymax":"Zona del salto (−1..1 = toda la pantalla; X se escala por el aspecto)","Birthglide":"0 = salto seco; &gt; 0 = se desliza desde el punto anterior en esa fracción del intervalo","Sizemin":"En unidades del cuadro (alto = 2)","Sizemax":"En unidades del cuadro (alto = 2)","Grow":"Multiplicador del tamaño al final de la vida","Stretch":"Estira a lo largo de la velocidad (escala X = tamaño × (1 + Stretch × vel))","Rotmin":"Giro inicial, giro por segundo y orientar a la velocidad","Rotmax":"Giro inicial, giro por segundo y orientar a la velocidad","Spinmin":"Giro inicial, giro por segundo y orientar a la velocidad","Spinmax":"Giro inicial, giro por segundo y orientar a la velocidad","Align":"Giro inicial, giro por segundo y orientar a la velocidad","Colormode":"Tint (Color, Tint Amount) / Gradient (3 colores, Mid Pos; fuente Age / Speed / Random)","Partcolorr":"RGBA recto; la salida es premultiplicada","Partcolorg":"RGBA recto; la salida es premultiplicada","Partcolorb":"RGBA recto; la salida es premultiplicada","Tintamount":"0–1","Opacity":"Fades como fracción de la vida","Fadein":"Fades como fracción de la vida","Fadeout":"Fades como fracción de la vida","Sync":"Timeline (reloj común) / Manual BPM / Free","Bpm":"Tempo propio, solo con Sync = Manual","Resync":"En Timeline, global (realinea todos los módulos)","Emission":"Continuous / Beat Burst (solo nacen en el disparo)","Burstamount":"Fracción de las que esperan que nace en cada disparo","Kick":"Impulso de velocidad en el disparo","Kickdir":"Out (desde Position) / Along Velocity / Random","Pulsesize":"Tamaño y opacidad que laten con el disparo","Pulseopacity":"Tamaño y opacidad que laten con el disparo","Pulsedecay":"Duración del golpe","Temposcale":"Escala todo el tiempo con el tempo","Audio":"Off: los slots de audio dejan el par tal cual; los modos de golpe vuelven a beats","Audiosource":"Input (in N) / audioCTRL (no cable)","Audioctrl":"Menú vivo: hermanos primero, después el resto del proyecto","Audioinput":"Auto (Raw si &gt; 1 kHz) / Level (0-1) / Raw Audio","Audiochan":"Con Level: canal del nivel; <code>band1..3<\/code> se usan si existen","Lowsplit":"Solo Raw","Highsplit":"Solo Raw","Audiogain":"Solo Raw; × compensación interna por banda (1 / 2,5 / 10 / 1)","Lowtrim":"Por banda, también con audioCTRL","Midtrim":"Por banda, también con audioCTRL","Hightrim":"Por banda, también con audioCTRL","Audiogate":"Por debajo, 0; encima se reescala a 0..1","Audiolag":"Lag de subida y bajada","Hitlevel":"Umbral del golpe (mínimo 0,12 s entre golpes)","Levellow":"Lectura","Levelmid":"Lectura","Levelhigh":"Lectura","Levelfull":"Lectura","Hits":"Nº de golpes","M1target":"Destinos del módulo; al cambiar, Min / Max al rango del par","M1src":"Off / Audio Low / Mid / High / Full / Beat Pulse / Beat Random / LFO / Ramp","M1min":"Sin tope (el par sí recorta si su clampMax lo hace)","M1max":"Sin tope (el par sí recorta si su clampMax lo hace)","M1steps":"Cuantiza la salida en N pasos","M2target":"Destinos del módulo; al cambiar, Min / Max al rango del par","M2src":"Off / Audio Low / Mid / High / Full / Beat Pulse / Beat Random / LFO / Ramp","M2min":"Sin tope (el par sí recorta si su clampMax lo hace)","M2max":"Sin tope (el par sí recorta si su clampMax lo hace)","M2steps":"Cuantiza la salida en N pasos","M3target":"Destinos del módulo; al cambiar, Min / Max al rango del par","M3src":"Off / Audio Low / Mid / High / Full / Beat Pulse / Beat Random / LFO / Ramp","M3min":"Sin tope (el par sí recorta si su clampMax lo hace)","M3max":"Sin tope (el par sí recorta si su clampMax lo hace)","M3steps":"Cuantiza la salida en N pasos","M4target":"Destinos del módulo; al cambiar, Min / Max al rango del par","M4src":"Off / Audio Low / Mid / High / Full / Beat Pulse / Beat Random / LFO / Ramp","M4min":"Sin tope (el par sí recorta si su clampMax lo hace)","M4max":"Sin tope (el par sí recorta si su clampMax lo hace)","M4steps":"Cuantiza la salida en N pasos","M5target":"Destinos del módulo; al cambiar, Min / Max al rango del par","M5src":"Off / Audio Low / Mid / High / Full / Beat Pulse / Beat Random / LFO / Ramp","M5min":"Sin tope (el par sí recorta si su clampMax lo hace)","M5max":"Sin tope (el par sí recorta si su clampMax lo hace)","M5steps":"Cuantiza la salida en N pasos","M6target":"Destinos del módulo; al cambiar, Min / Max al rango del par","M6src":"Off / Audio Low / Mid / High / Full / Beat Pulse / Beat Random / LFO / Ramp","M6min":"Sin tope (el par sí recorta si su clampMax lo hace)","M6max":"Sin tope (el par sí recorta si su clampMax lo hace)","M6steps":"Cuantiza la salida en N pasos","Modtrigger":"Beats / Audio Hit (sin golpes posibles, beats)","Moddecay":"Duración del golpe","Modglide":"Fundido entre el valor anterior y el nuevo","Attractor":"<b>Default fijo<\/b>: en frío se ve sin audio","Attrpos1":"−1..1, 0 = centro, Y arriba","Attrstrength":"Mueve las paredes; el relleno no se amplía","Attrradius":"En altos del lienzo","Attrsize":"Off / Circle / Figure 8 / Wander","Attrevery":"Off / Circle / Figure 8 / Wander","Attraxes":"X + Y / X only / Y only: el eje que no salta se queda en Position","Attrglide":"0 = salto seco; &gt; 0 = se desliza desde el punto anterior en esa fracción del intervalo","Trails":"<b>Default fijo<\/b>: en frío se ve sin audio","Trailfade":"Opacidad = Fade ^ edad","Outres":"<code>Project<\/code>: la resolución del proyecto · <code>Custom<\/code>: la de Output Size","Outsize1":"Con Canvas Custom","Outsize2":"Con Canvas Custom","Antialias":"<code>aa1<\/code> / <code>aa2<\/code> / <code>aa4<\/code> / <code>aa8<\/code>","Version":"Versión del módulo","Module":"Nombre original del módulo","Docs":"Solo lectura","Author":"Firma","License":"Puedes usarlo, cambiarlo y compartirlo citando a l1vmet3s.av","Attribution":"Texto para citar","Licenseurl":"La licencia entera"},"types":{"analyzeCHOP":["Resumeix molts valors en un: mitjana, màxim, potència.","Resume muchos valores en uno: media, máximo, potencia.","Sums up many values into one: average, maximum, power."],"audiofilterCHOP":["Deixa passar una part del so: greus, mitjos o aguts.","Deja pasar una parte del sonido: graves, medios o agudos.","Lets part of the sound through: lows, mids or highs."],"cameraCOMP":["La càmera.","La cámara.","The camera."],"chopexecuteDAT":["Executa Python quan canvia un canal: el cop d'un beat, per exemple.","Ejecuta Python cuando cambia un canal: el golpe de un beat, por ejemplo.","Runs Python when a channel changes: a beat hit, for instance."],"constantCHOP":["Números fixos o calculats amb una expressió.","Números fijos o calculados con una expresión.","Fixed numbers, or numbers computed by an expression."],"constantMAT":["Un material de color pla.","Un material de color plano.","A flat-colour material."],"constantTOP":["Un color pla, o una imatge buida d'un píxel que no costa res.","Un color plano, o una imagen vacía que no cuesta nada.","A flat colour, or an empty image that costs nothing."],"feedbackTOP":["La imatge del frame anterior: la memòria de l'efecte.","La imagen del frame anterior: la memoria del efecto.","The previous frame's image: the effect's memory."],"geometryCOMP":["La geometria que es dibuixa, sovint moltes còpies d'una mateixa peça.","La geometría que se dibuja, a menudo muchas copias de una misma pieza.","The geometry being drawn, often many copies of one piece."],"glslTOP":["Un shader: un petit programa que s'executa per a cada píxel a la GPU.","Un shader: un pequeño programa que se ejecuta para cada píxel en la GPU.","A shader: a small program run for every pixel on the GPU."],"inCHOP":["Entrada de números del mòdul.","Entrada de números del módulo.","The module's number input."],"inTOP":["Entrada d'imatge del mòdul.","Entrada de imagen del módulo.","The module's image input."],"lagCHOP":["Suavitza un senyal: atac i caiguda.","Suaviza una señal: ataque y caída.","Smooths a signal: attack and release."],"limitCHOP":["Limita o arrodoneix un valor.","Limita o redondea un valor.","Clamps or rounds a value."],"logicCHOP":["Converteix un valor en 0 o 1 segons un llindar.","Convierte un valor en 0 o 1 según un umbral.","Turns a value into 0 or 1 by a threshold."],"mathCHOP":["Opera amb canals: multiplica, suma, canvia de rang.","Opera con canales: multiplica, suma, cambia de rango.","Operates on channels: multiplies, adds, remaps."],"mergeCHOP":["Ajunta canals de diversos CHOP.","Junta canales de varios CHOP.","Joins channels from several CHOPs."],"nullCHOP":["No fa res: és el punt net d'on llegeixen els altres.","No hace nada: es el punto limpio de donde leen los demás.","Does nothing: it's the clean point others read from."],"nullTOP":["No fa res: el punt net d'on llegeixen els altres.","No hace nada: el punto limpio de donde leen los demás.","Does nothing: the clean point others read from."],"outTOP":["Sortida d'imatge del mòdul.","Salida de imagen del módulo.","The module's image output."],"parameterexecuteDAT":["Executa Python quan canvia un paràmetre del panell.","Ejecuta Python cuando cambia un parámetro del panel.","Runs Python when a panel parameter changes."],"renderTOP":["Dibuixa la geometria vista per la càmera.","Dibuja la geometría vista por la cámara.","Draws the geometry as seen by the camera."],"renderselectTOP":["Agafa una altra de les imatges que va deixar un render o un shader.","Coge otra de las imágenes que dejó un render o un shader.","Takes another of the images left by a render or shader."],"selectCHOP":["Tria canals d'un altre CHOP.","Elige canales de otro CHOP.","Picks channels from another CHOP."],"slopeCHOP":["Mesura quant canvia un valor d'un frame al següent.","Mide cuánto cambia un valor de un frame al siguiente.","Measures how much a value changes between frames."],"speedCHOP":["Suma amb el temps: converteix velocitat en posició. Així es compten els beats.","Suma con el tiempo: convierte velocidad en posición. Así se cuentan los beats.","Adds up over time: turns speed into position. That's how beats are counted."],"switchCHOP":["Tria una de les entrades.","Elige una de las entradas.","Picks one of its inputs."],"switchTOP":["Tria una imatge. La que no es tria no es calcula.","Elige una imagen. La que no se elige no se calcula.","Picks an image. The one not picked isn't computed."],"tableDAT":["Una taula de files i columnes.","Una tabla de filas y columnas.","A table of rows and columns."],"textDAT":["Text: codi Python, un shader o una nota.","Texto: código Python, un shader o una nota.","Text: Python code, a shader or a note."]}}</script>
+</main>
+<div class="wrap"><footer><span>l1vmet3s.av · <a href="https://github.com/l1vmet3s/touchdesigner">GitHub</a></span><span class="cc"><b>CC BY 4.0</b> <span data-l="ca" lang="ca"><a href="https://creativecommons.org/licenses/by/4.0/deed.ca">Creative Commons Reconeixement 4.0</a></span><span data-l="es" lang="es"><a href="https://creativecommons.org/licenses/by/4.0/deed.es">Creative Commons Reconocimiento 4.0</a></span><span data-l="en" lang="en"><a href="https://creativecommons.org/licenses/by/4.0/deed.en">Creative Commons Attribution 4.0</a></span></span></footer></div>
+<script src="docs.js"></script>
+</body>
+</html>

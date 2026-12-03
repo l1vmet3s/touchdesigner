@@ -1,0 +1,495 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>switcherMIX · l1vmet3s.av</title>
+<meta name="description" content="Six scenes and only one at the output: by hand, with pads, in tempo, with the kick, by cut or by fade.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Redaction+35:ital,wght@0,400;0,700;1,400&family=Datatype:wdth,wght@50..100,100..900&display=swap">
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+<div class="top"><div class="wrap"><a class="brand" href="index.html">l1vmet3s<span>.av</span></a><nav><a href="index.html" aria-current="page"><span data-l="ca" lang="ca">Mòduls</span><span data-l="es" lang="es">Módulos</span><span data-l="en" lang="en">Modules</span></a><a href="news.html"><span data-l="ca" lang="ca">Novetats</span><span data-l="es" lang="es">Novedades</span><span data-l="en" lang="en">News</span></a><a href="start.html"><span data-l="ca" lang="ca">Començar</span><span data-l="es" lang="es">Empezar</span><span data-l="en" lang="en">Start</span></a><a href="concepts.html"><span data-l="ca" lang="ca">Idees</span><span data-l="es" lang="es">Ideas</span><span data-l="en" lang="en">Ideas</span></a><a href="method.html"><span data-l="ca" lang="ca">Taller</span><span data-l="es" lang="es">Taller</span><span data-l="en" lang="en">Workshop</span></a></nav>
+<div class="langs" role="group" aria-label="Idioma"><button data-lang="ca">CA</button><button data-lang="es">ES</button><button data-lang="en">EN</button></div></div></div>
+<main>
+<div class="r-fx"><header class="wrap mh"><div class="crumb"><a href="index.html"><span data-l="ca" lang="ca">Mòduls</span><span data-l="es" lang="es">Módulos</span><span data-l="en" lang="en">Modules</span></a><span>/</span><a href="index.html?fam=MIX#moduls">MIX</a></div>
+<h1>switcher<i>MIX</i></h1><p class="lead"><span data-l="ca" lang="ca">Sis escenes i una sola a la sortida: a mà, amb pads, a tempo, amb el bombo, per tall o per fos.</span><span data-l="es" lang="es">Seis escenas y una sola a la salida: a mano, con pads, a tempo, con el bombo, por corte o por fundido.</span><span data-l="en" lang="en">Six scenes and only one at the output: by hand, with pads, in tempo, with the kick, by cut or by fade.</span></p>
+<div class="facts"><span>v<b>1.2.1</b></span><span><b>62</b> <span data-l="ca" lang="ca">controls</span><span data-l="es" lang="es">controles</span><span data-l="en" lang="en">controls</span></span><span><b>68</b> <span data-l="ca" lang="ca">operadors</span><span data-l="es" lang="es">operadores</span><span data-l="en" lang="en">operators</span></span><span><b>431</b> <span data-l="ca" lang="ca">línies de codi</span><span data-l="es" lang="es">líneas de código</span><span data-l="en" lang="en">lines of code</span></span><span><b>43</b> KB</span></div><div class="getbar"><a class="btn primary" href="../tox/MIX/switcherMIX.tox" download><span data-l="ca" lang="ca">Baixa</span><span data-l="es" lang="es">Descargar</span><span data-l="en" lang="en">Download</span> switcherMIX.tox</a><a class="btn" href="news.html#city3D-1.1.1"><span data-l="ca" lang="ca">Què hi ha de nou</span><span data-l="es" lang="es">Qué hay de nuevo</span><span data-l="en" lang="en">What's new</span></a></div></header>
+<div class="wrap mbody"><aside class="rail"><ol><li><a href="#look"><span data-l="ca" lang="ca">Mirar</span><span data-l="es" lang="es">Mirar</span><span data-l="en" lang="en">Look</span></a></li><li><a href="#use"><span data-l="ca" lang="ca">Usar</span><span data-l="es" lang="es">Usar</span><span data-l="en" lang="en">Use</span></a></li><li><a href="#pars"><span data-l="ca" lang="ca">Paràmetres</span><span data-l="es" lang="es">Parámetros</span><span data-l="en" lang="en">Parameters</span></a></li><li><a href="#understand"><span data-l="ca" lang="ca">Entendre</span><span data-l="es" lang="es">Entender</span><span data-l="en" lang="en">Understand</span></a></li><li><a href="#inside"><span data-l="ca" lang="ca">Per dins</span><span data-l="es" lang="es">Por dentro</span><span data-l="en" lang="en">Inside</span></a></li><li><a href="#workshop"><span data-l="ca" lang="ca">Taller</span><span data-l="es" lang="es">Taller</span><span data-l="en" lang="en">Workshop</span></a></li></ol></aside><div>
+<section id="look" aria-label="Look">
+<div class="mimg tile"><img src="img/switcherMIX.webp" width="640" height="360" alt="switcherMIX"></div>
+<div class="ports"><ul><li><b>in1</b><span class="fm">TOP</span><em>scene 1</em></li><li><b>in2</b><span class="fm">TOP</span><em>scene 2</em></li><li><b>in3</b><span class="fm">TOP</span><em>scene 3</em></li><li><b>in4</b><span class="fm">TOP</span><em>scene 4</em></li><li><b>in5</b><span class="fm">TOP</span><em>scene 5</em></li><li><b>in6</b><span class="fm">TOP</span><em>scene 6</em></li><li><b>in7</b><span class="fm">CHOP</span><em>trigger</em></li><li><b>in8</b><span class="fm">CHOP</span><em>audio</em></li></ul><div class="bx">switcherMIX</div><ul class="o"><li><b>out1</b><span class="fm">TOP</span><em>image</em></li><li><b>out2</b><span class="fm">CHOP</span><em>scene</em></li></ul></div></section>
+<section id="use"><div class="sec-head"><h2><span data-l="ca" lang="ca">Usar</span><span data-l="es" lang="es">Usar</span><span data-l="en" lang="en">Use</span></h2></div><div class="stackv">
+<div class="try"><b><span data-l="ca" lang="ca">Prova això</span><span data-l="es" lang="es">Prueba esto</span><span data-l="en" lang="en">Try this</span></b><p><span data-l="ca" lang="ca">Canvia d&#x27;escena amb <code>Transition</code> en Fade i obre el monitor de rendiment: la segona escena només costa mentre dura.</span><span data-l="es" lang="es">Cambia de escena con <code>Transition</code> en Fade y abre el monitor de rendimiento: la segunda escena solo cuesta mientras dura.</span><span data-l="en" lang="en">Change scenes with <code>Transition</code> on Fade and open the performance monitor: the second scene only costs while it lasts.</span></p></div>
+<p class="esn"><span data-l="ca" lang="ca">Aquesta part és en castellà.</span><span data-l="es" lang="es"></span><span data-l="en" lang="en">This part is in Spanish.</span></p>
+<div class="md" lang="es"><ol><li>Arrastrar <code>tox/MIX/switcherMIX.tox</code>. Cablear las escenas (otros módulos o cadenas) a las entradas 1–6 y <code>out1</code> a la salida final.</li><li>MIDI:<ul><li>Next / Prev / Random o Scene 1 … 6 a pads;</li><li>Scene a un fader o encoder.</li></ul></li><li>A beat: Auto Switch Every + Chance; Order Sequential / Ping-Pong / Random. Con pulsesyncCTRL o beatsyncCTRL, al beat de la música.</li><li><b>Con el golpe del audio</b> (1.1):<ul><li>el <code>out1</code> de <b>setupCTRL</b> (audio en bruto) o un nivel de <b>audioCTRL</b> a <code>in8</code>;</li><li>Audio → Enable; subir o bajar <b>Hit Level</b> hasta que <b>Hits</b> cuente los bombos;</li><li>Tempo → Auto Switch Every distinto de Off, <b>Auto Switch On</b> = Audio Hit (o Beat + Audio Hit) y <b>Every N Hits</b>;</li><li><b>Pause in Breaks</b> para que deje de cambiar a beat cuando no hay bombo (Break After), y Fire on Return para cambiar con el primer golpe de vuelta.</li></ul></li><li>Fade: Transition = Fade, Fade Time en beats o segundos.</li><li>Trigger: un CHOP en <code>in7</code> (beatCTRL <code>pulse</code>, un canal MIDI…), Enable y Action.</li><li><code>out2</code> (<code>scene</code>, <code>change</code>, <code>hit</code>) para que otros módulos reaccionen al cambio de escena o al golpe.</li><li><b>Migrar de 1.0 a 1.1</b>: sustituir el <code>.tox</code>. Mismos nombres de parámetro; Auto Switch On = Beat hace lo mismo que la 1.0. Cambian los defaults (la 1.1 sale con Auto Off y Chance 1) y aparece <code>in8</code>; los mapeos de midiCTRL siguen valiendo. En una instancia 1.0: poner los build1 / build2 / build4 nuevos y ejecutarlos en ese orden (conserva los valores).</li></ol></div>
+<h3><span data-l="ca" lang="ca">Va bé amb</span><span data-l="es" lang="es">Va bien con</span><span data-l="en" lang="en">Goes well with</span></h3><div class="mate"><a class="r-ctrl" href="audioCTRL.html">audioCTRL</a><a class="r-ctrl" href="midiCTRL.html">midiCTRL</a><a class="r-src" href="mediaGEN.html">mediaGEN</a><a class="r-src" href="clipjumpGEN.html">clipjumpGEN</a><a class="r-ctrl" href="beatCTRL.html">beatCTRL</a><a class="r-ctrl" href="setupCTRL.html">setupCTRL</a></div>
+</div></section>
+<section id="pars"><div class="sec-head"><h2><span data-l="ca" lang="ca">Paràmetres</span><span data-l="es" lang="es">Parámetros</span><span data-l="en" lang="en">Parameters</span></h2></div><p class="hint" style="margin-bottom:16px"><span data-l="ca" lang="ca">El panell real del mòdul amb els seus valors per defecte. Prem una fila per saber què fa; les notes són en castellà.</span><span data-l="es" lang="es">El panel real del módulo con sus valores por defecto. Pulsa una fila para saber qué hace.</span><span data-l="en" lang="en">The module's real panel with its default values. Press a row to see what it does; notes are in Spanish.</span></p><div class="pp" id="panel"></div></section>
+<section id="understand"><div class="sec-head"><h2><span data-l="ca" lang="ca">Entendre</span><span data-l="es" lang="es">Entender</span><span data-l="en" lang="en">Understand</span></h2></div><div class="stackv"><p class="big"><span data-l="ca" lang="ca">Només es calcula l&#x27;escena que es veu. Durant un fos, i només durant el fos, també es calcula la que marxa.</span><span data-l="es" lang="es">Solo se calcula la escena que se ve. Durante un fundido, y solo durante el fundido, también se calcula la que se va.</span><span data-l="en" lang="en">Only the visible scene is computed. During a fade, and only then, the outgoing one is computed too.</span></p>
+<p class="esn"><span data-l="ca" lang="ca">Aquesta part és en castellà.</span><span data-l="es" lang="es"></span><span data-l="en" lang="en">This part is in Spanish.</span></p><div class="cards" lang="es"><div class="card"><h3>Con más detalle</h3><p>Solo cocina la escena que se ve (un Switch directo; el fundido tira de la anterior solo mientras dura). Python solo en cada cambio y en cada golpe; el fundido y el paso del beat van por CHOPs, con el reloj común. El audio entra por su propia entrada y, si falta, los cambios por golpe vuelven a ir a beat: nunca se queda parado. Con el audio apagado, la parte nueva gasta unos 0,04 ms.</p></div><div class="card"><h3>La idea</h3><p>La última etapa antes de la salida: tener varios looks preparados y saltar entre ellos al ritmo o al bombo, a mano o desde el controlador.</p></div></div>
+<h3><span data-l="ca" lang="ca">Les idees que hi ha a sota</span><span data-l="es" lang="es">Las ideas que hay debajo</span><span data-l="en" lang="en">The ideas underneath</span></h3><div class="mate"><a href="concepts.html#rellotge"><span data-l="ca" lang="ca">Un sol rellotge</span><span data-l="es" lang="es">Un solo reloj</span><span data-l="en" lang="en">One clock</span></a><a href="concepts.html#modular"><span data-l="ca" lang="ca">El so mou un control</span><span data-l="es" lang="es">El sonido mueve un control</span><span data-l="en" lang="en">Sound moves a control</span></a><a href="concepts.html#cost"><span data-l="ca" lang="ca">El que no es veu no gasta</span><span data-l="es" lang="es">Lo que no se ve no gasta</span><span data-l="en" lang="en">What isn't seen costs nothing</span></a></div>
+</div></section>
+<section id="inside"><div class="sec-head"><h2><span data-l="ca" lang="ca">Per dins</span><span data-l="es" lang="es">Por dentro</span><span data-l="en" lang="en">Inside</span></h2></div><div class="netbar" id="netbar"></div><div class="inside"><div class="net" id="net"></div><aside class="info" id="netinfo" aria-live="polite"></aside></div>
+<div style="margin-top:24px"><p class="esn"><span data-l="ca" lang="ca">Aquesta part és en castellà.</span><span data-l="es" lang="es"></span><span data-l="en" lang="en">This part is in Spanish.</span></p>
+<details class="fold "><summary>El recorrido de la señal <small>esquema en texto</small></summary><div class="in md"><pre class="code">in1…in6 → sw_b (escena actual) ─────────────────────────┐
+        → sw_a (escena anterior) → cross (fade A → B) ──┴→ sw_out → fit_out → null_out → out1
+null_out → fit_tile ─┐
+hud_text → hud ──────┴→ over_tile → tile_out (opviewer)
+state (scene, prev, change, hit) → state_sel → null_state → out2
+fade_rate → fade_speed (clamp 0..1) → null_fade
+beat_rate → beat_speed ┐
+beat_lib (libclock) ───┴→ beat_src → null_beats → auto_step → null_step (Cook Always) → exec_beat → util.on_beat
+in7 → trig_select → trig_max → trig_sub → trig_logic → null_trig (Cook Always) → exec_trig
+in8 → audio_select → audio_mono → audio_lowpass / audio_band → audio_rms → audio_gain → null_audio   (1.1)
+  audio_level (util.gated) → audio_lag → null_level → Level (in)
+  audio_level → hit_sub (− Hit Level) → hit_logic → null_hit (Cook Always) → exec_hit → util.on_hit
+beat_tick (int de beats, solo con Pause in Breaks) → null_tick (Cook Always) → exec_tick → util.show_break
+util · libclock · param_exec (pulsos, Scene) · hud_exec (cualquier par) · hud_frame (cables, cada 30 frames)</pre></div></details>
+<details class="fold "><summary>Operador a operador <small>configuración clave</small></summary><div class="in md"><div class="table-wrap"><table><thead><tr><th>Operador</th><th>Configuración clave</th></tr></thead><tbody><tr><td><code>sw_b</code> / <code>sw_a</code></td><td>Switch TOP de las 6 entradas; index = <code>state.scene − 1</code> / <code>state.prev − 1</code>. Saca la resolución de la entrada elegida</td></tr><tr><td><code>cross</code></td><td>Cross TOP A → B, <code>cross = null_fade</code>, <code>size = input2</code> (la que entra), <code>prefit = fitbest</code></td></tr><tr><td><code>sw_out</code></td><td>0 = <code>sw_b</code> directo; 1 = <code>cross</code> solo con Fade y <code>null_fade &lt; 1</code> (la expresión no lee el fade en Cut). La anterior solo cocina durante el fade</td></tr><tr><td><code>fit_out</code></td><td>Fit TOP: <code>useinput</code> (Scene) o Custom W × H, fitbest</td></tr><tr><td><code>state</code></td><td>Constant CHOP: <code>scene</code>, <code>prev</code>, <code>change</code> (pulso de un frame, <code>util.go</code>) y <code>hit</code> (pulso de un frame por golpe, <code>util.on_hit</code>; 1.1). <code>state_sel</code> deja <code>scene change hit</code> para <code>out2</code></td></tr><tr><td><code>fade_rate</code> / <code>fade_speed</code></td><td>Rate = 1 / tiempo (o tempo / 60 / beats); Speed CHOP <code>limittype = clamp</code> 0..1, <code>resetpulse</code> en cada cambio, <code>resetonstart</code> Off</td></tr><tr><td><code>auto_step</code> / <code>null_step</code> / <code>exec_beat</code></td><td><code>floor(beats / Every)</code> (0 con Off: no lee los beats) → Null Cook Always → CHOP Execute onValueChange → <code>util.on_beat</code> (si va por beats y no hay break, cambia con Chance)</td></tr><tr><td><code>trig_*</code> / <code>exec_trig</code></td><td>Select (canal o todos) → Math max → − Threshold → Logic pos → Null Cook Always → offToOn → <code>util.on_trigger</code></td></tr><tr><td><code>in8</code> … <code>null_audio</code></td><td>1.1: bloque de audio común (como mediaGEN / clipjumpGEN): Select (canal o todos) → Math avg → Audio Filter lowpass 120 Hz / Switch Kick-Full → Analyze RMS → Math × Gain</td></tr><tr><td><code>audio_level</code> → <code>audio_lag</code> → <code>null_level</code></td><td>Nivel tras Gate (<code>util.gated</code>, 0 con Audio apagado: no lee <code>in8</code>) y suavizado para la lectura Level (in)</td></tr><tr><td><code>hit_sub</code> / <code>hit_logic</code> / <code>null_hit</code> / <code>exec_hit</code></td><td>Nivel − Hit Level → Logic pos → Null Cook Always (#167) → offToOn → <code>util.on_hit</code></td></tr><tr><td><code>beat_tick</code> / <code>null_tick</code> / <code>exec_tick</code></td><td><code>int(beats)</code> solo con Pause in Breaks y Audio (si no, 0: no dispara) → Null Cook Always → valueChange → <code>util.show_break</code></td></tr><tr><td><code>param_exec</code></td><td>Next / Prev / Random / Resync / Go1–6 (pulsos) y Scene (onValueChange: ignora si ya es la actual)</td></tr><tr><td><code>hud_text</code> → <code>hud</code></td><td>Text TOP desde el DAT (<code>text = &#x27;&#x27;</code>), Consolas 22 px, 640 × 120, fondo negro alpha 0,7. Caben ~38 caracteres por línea (16 px)</td></tr><tr><td><code>fit_tile</code> / <code>over_tile</code> / <code>tile_out</code></td><td>640 × 360 fitbest + banda abajo (<code>prefit nativeres</code>, <code>justifyv bottom</code>); <code>opviewer = ./tile_out</code></td></tr><tr><td><code>hud_exec</code> / <code>hud_frame</code></td><td>Parameter Execute de todos los custom pars (salvo Audiolevel y Current, lecturas por expresión) / Execute Frame Start cada 30 frames → <code>util.refresh_hud</code></td></tr></tbody></table></div></div></details>
+</div>
+</section>
+<section id="workshop"><div class="sec-head"><h2><span data-l="ca" lang="ca">Taller</span><span data-l="es" lang="es">Taller</span><span data-l="en" lang="en">Workshop</span></h2></div><div class="stackv">
+<h3><span data-l="ca" lang="ca">El codi</span><span data-l="es" lang="es">El código</span><span data-l="en" lang="en">The code</span></h3><div><details class="fold src" id="src-util"><summary><code>util</code> <small>python · 290 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python"># util: escenas. Python solo en eventos (pulsos, Scene, paso del beat, flanco del trigger).
+import random
+
+
+def tempo(comp):
+	p = comp.par
+	mode = p.Sync.eval()
+	if mode == &#x27;manual&#x27;:
+		return max(p.Bpm.eval(), 1.0)
+	if mode == &#x27;free&#x27;:
+		return 60.0
+	t = op(&#x27;/local/time&#x27;)
+	try:
+		return float(t.par.tempo.eval())
+	except Exception:
+		return 120.0
+
+
+def rate(comp):
+	return tempo(comp) / 60.0
+
+
+def resync(comp):
+	lc = comp.op(&#x27;libclock&#x27;)
+	if comp.par.Sync.eval() == &#x27;timeline&#x27; and lc is not None:
+		lc.module.resync()
+	else:
+		comp.op(&#x27;beat_speed&#x27;).par.resetpulse.pulse()
+
+
+def current(comp):
+	return int(comp.op(&#x27;state&#x27;).par.const0value.eval())
+
+
+def available(comp):
+	&quot;&quot;&quot;Escenas (1..6) en la rotación: las primeras Scenes Used, sin las vacías con Skip Empty.&quot;&quot;&quot;
+	n = int(comp.par.Scenesused.eval())
+	out = []
+	for k in range(1, n + 1):
+		if comp.par.Skipempty.eval() and not comp.inputConnectors[k - 1].connections:
+			continue
+		out.append(k)
+	return out
+
+
+def go(comp, target):
+	&quot;&quot;&quot;Cambia a la escena target (1..6); con Fade, la anterior se funde.&quot;&quot;&quot;
+	target = max(1, min(6, int(target)))
+	cur = current(comp)
+	if target == cur:
+		return
+	st = comp.op(&#x27;state&#x27;).par
+	st.const1value = cur                          # anterior (lado A del fade)
+	st.const0value = target
+	st.const2value = 1                            # pulso de cambio (un frame)
+	run(&quot;op(args[0]).par.const2value = 0&quot;, st.owner.path, delayFrames=1)
+	comp.op(&#x27;fade_speed&#x27;).par.resetpulse.pulse()
+	if &#x27;refresh_hud&#x27; in globals():
+		refresh_hud(comp)
+	if comp.par.Scene.eval() != target:
+		comp.par.Scene = target                   # param_exec lo ignora: ya es la actual
+	try:
+		comp.par.Current.val = target
+	except Exception:
+		pass
+
+
+def step(comp, action):
+	&quot;&quot;&quot;next / prev / random según Order (random siempre al azar, sin repetir la actual).&quot;&quot;&quot;
+	av = available(comp)
+	if not av:
+		return
+	cur = current(comp)
+	order = comp.par.Order.eval()
+	if action == &#x27;random&#x27; or order == &#x27;random&#x27;:
+		cand = [k for k in av if k != cur] or av
+		go(comp, random.choice(cand))
+		return
+	if cur not in av:
+		go(comp, av[0])
+		return
+	i = av.index(cur)
+	d = -1 if action == &#x27;prev&#x27; else 1
+	if order == &#x27;pingpong&#x27; and len(av) &gt; 1:
+		dirn = comp.fetch(&#x27;sw_dir&#x27;, 1, search=False) * d
+		j = i + dirn
+		if j &lt; 0 or j &gt;= len(av):
+			dirn = -dirn
+			j = i + dirn
+		comp.store(&#x27;sw_dir&#x27;, dirn * d)
+		go(comp, av[j])
+		return
+	go(comp, av[(i + d) % len(av)])
+
+
+def go_scene(comp, k):
+	&quot;&quot;&quot;Botones Scene 1…6: directo a esa escena (con Skip Empty, nada si no tiene cable).&quot;&quot;&quot;
+	if comp.par.Skipempty.eval() and not comp.inputConnectors[k - 1].connections:
+		return
+	go(comp, k)
+
+
+def on_beat(comp):
+	&quot;&quot;&quot;Desde exec_beat: un paso de Auto Switch.&quot;&quot;&quot;
+	if comp.par.Autoevery.eval() == &#x27;off&#x27;:
+		return
+	if random.random() &lt; comp.par.Chance.eval():
+		step(comp, &#x27;next&#x27;)
+
+
+def on_trigger(comp):
+	if comp.par.Trigger.eval():
+		step(comp, comp.par.Triggeraction.eval())
+
+
+def fade_rate(comp):
+	&quot;&quot;&quot;Lo que avanza el fade por segundo (0..1).&quot;&quot;&quot;
+	t = max(comp.par.Fadetime.eval(), 0.01)
+	if comp.par.Fadeunit.eval() == &#x27;beats&#x27;:
+		return rate(comp) / t
+	return 1.0 / t
+
+
+def auto_step(comp):
+	&quot;&quot;&quot;Paso de Auto Switch (cambia una vez cada Every beats); 0 apagado (no lee los beats).&quot;&quot;&quot;
+	ev = comp.par.Autoevery.eval()
+	if ev == &#x27;off&#x27;:
+		return 0
+	n = comp.op(&#x27;null_beats&#x27;)
+	b = float(n[0].eval()) if n is not None and n.numChans else 0.0
+	return int(b // float(ev))
+
+
+# ---- build2: tile ----
+def source_name(comp, k):
+	c = comp.inputConnectors[k - 1].connections
+	return c[0].owner.name if c else &#x27;&#x27;
+
+
+def hud_text(comp):
+	p = comp.par
+	cur = current(comp)
+	name = source_name(comp, cur) or &#x27;(empty)&#x27;
+	used = int(p.Scenesused.eval())
+	cells = []
+	for k in range(1, 7):
+		if k == cur:
+			cells.append(&#x27;[%d]&#x27; % k)
+		elif k &gt; used:
+			cells.append(&#x27; - &#x27;)
+		elif not comp.inputConnectors[k - 1].connections:
+			cells.append(&#x27; · &#x27;)
+		else:
+			cells.append(&#x27; %d &#x27; % k)
+	ev = p.Autoevery.eval()
+	if ev == &#x27;off&#x27;:
+		mode = &#x27;MANUAL&#x27;
+	else:
+		lab = p.Autoevery.menuLabels[p.Autoevery.menuIndex]
+		beat = &#x27;AUTO &#x27; + lab + (&#x27; beat&#x27; if ev in (&#x27;0.25&#x27;, &#x27;0.5&#x27;, &#x27;1&#x27;) else &#x27; beats&#x27;)
+		src = p.Autosource.eval() if hasattr(p, &#x27;Autosource&#x27;) else &#x27;beat&#x27;
+		audio = audio_on(comp) if &#x27;audio_on&#x27; in globals() else False
+		hit = &#x27;HIT /%d&#x27; % int(p.Hitevery.eval()) if hasattr(p, &#x27;Hitevery&#x27;) else &#x27;HIT&#x27;
+		if src == &#x27;hit&#x27; and audio:
+			mode = hit
+		elif src == &#x27;beathit&#x27; and audio:
+			mode = &#x27;AUTO &#x27; + lab + &#x27; + &#x27; + hit
+		elif src != &#x27;beat&#x27;:
+			mode = beat + &#x27; (no audio)&#x27;               # sin audio, los golpes van por beats
+		else:
+			mode = beat
+		ch = p.Chance.eval()
+		if ch &lt; 1.0:
+			mode += &#x27; %d%%&#x27; % round(ch * 100)
+	if getattr(p, &#x27;Inbreak&#x27;, None) is not None and p.Inbreak.eval():
+		name += &#x27;  BREAK&#x27;                             # en la línea 1: la 3 ya va justa (~38 caracteres)
+	parts = [mode, p.Order.menuLabels[p.Order.menuIndex].split(&#x27; (&#x27;)[0]]
+	if p.Transition.eval() == &#x27;fade&#x27;:
+		parts.append(&#x27;Fade %.2g%s&#x27; % (p.Fadetime.eval(), &#x27;b&#x27; if p.Fadeunit.eval() == &#x27;beats&#x27; else &#x27;s&#x27;))
+	else:
+		parts.append(&#x27;Cut&#x27;)
+	if p.Trigger.eval():
+		parts.append(&#x27;TRIG &#x27; + p.Triggeraction.eval())
+	return &#x27;&gt; %d  %s\n%s\n%s&#x27; % (cur, name, &#x27; &#x27;.join(cells), &#x27; · &#x27;.join(parts))
+
+
+def refresh_hud(comp):
+	d = comp.op(&#x27;hud_text&#x27;)
+	if d is None:
+		return
+	t = hud_text(comp)
+	if d.text != t:
+		d.text = t
+
+
+# ---- build4: audio ----
+def am(comp):
+	d = comp.op(&#x27;audiomod&#x27;)
+	return d.module if d is not None else None
+
+
+def audio_on(comp):
+	&quot;&quot;&quot;Audio on y algo que leer (in8 o el audioCTRL): si no, los modos de golpe van por beats (#331).&quot;&quot;&quot;
+	a = am(comp)
+	if a is not None:
+		return a.hits_live(comp)
+	p = getattr(comp.par, &#x27;Audio&#x27;, None)
+	return bool(p.eval()) if p is not None else False
+
+
+def pv(comp, name, default):
+	p = getattr(comp.par, name, None)
+	return p.eval() if p is not None else default
+
+
+def trigger_on(comp, source):
+	&quot;&quot;&quot;¿Cambia Auto Switch con `source` (&#x27;beat&#x27; / &#x27;hit&#x27;)? Sin audio, Audio Hit va por beats (nunca parado).&quot;&quot;&quot;
+	if comp.par.Autoevery.eval() == &#x27;off&#x27;:
+		return False
+	s = comp.par.Autosource.eval()
+	a = audio_on(comp)
+	if source == &#x27;beat&#x27;:
+		return s in (&#x27;beat&#x27;, &#x27;beathit&#x27;) or (s == &#x27;hit&#x27; and not a)
+	if source == &#x27;hit&#x27;:
+		return a and s in (&#x27;hit&#x27;, &#x27;beathit&#x27;)
+	return False
+
+
+def since_hit(comp):
+	&quot;&quot;&quot;Segundos desde el último golpe. absTime vuelve a 0 al abrir el proyecto y el storage viaja en el .toe:
+	un golpe &quot;en el futuro&quot; es de otra sesión y cuenta como ninguno (si no, todos los golpes se descartaban).&quot;&quot;&quot;
+	d = absTime.seconds - comp.fetch(&#x27;sw_hit_t&#x27;, -1e9, search=False)
+	return d if d &gt;= 0 else 1e9
+
+
+def in_break(comp):
+	&quot;&quot;&quot;Pause in Breaks: audio, la opción encendida y Break After segundos sin golpes (o ninguno aún).&quot;&quot;&quot;
+	if not audio_on(comp) or not pv(comp, &#x27;Breakpause&#x27;, False):
+		return False
+	return since_hit(comp) &gt; pv(comp, &#x27;Breaktime&#x27;, 2.0)
+
+
+def show_break(comp, b=None):
+	p = getattr(comp.par, &#x27;Inbreak&#x27;, None)
+	if p is not None:
+		b = in_break(comp) if b is None else b
+		if bool(p.eval()) != b:
+			p.val = b
+
+
+def on_beat(comp):
+	&quot;&quot;&quot;Desde exec_beat (cada Every): un paso de Auto Switch con Chance, salvo en un break o si va por golpes.&quot;&quot;&quot;
+	if not trigger_on(comp, &#x27;beat&#x27;):
+		return
+	b = in_break(comp)
+	show_break(comp, b)
+	if b:
+		return
+	if random.random() &lt; comp.par.Chance.eval():
+		step(comp, &#x27;next&#x27;)
+
+
+def on_hit_extra(comp):
+	&quot;&quot;&quot;Desde audiomod.on_hit (que cuenta el golpe: CHOP hit, par Hits). Pulso `hit` en out2; tras un break con
+	Fire on Return, cambio ya; con Audio Hit, un paso (con Chance) cada Every N Hits.&quot;&quot;&quot;
+	if not audio_on(comp):
+		return
+	if since_hit(comp) &lt; 0.12:
+		return
+	was_break = in_break(comp)
+	comp.store(&#x27;sw_hit_t&#x27;, absTime.seconds)
+	st = comp.op(&#x27;state&#x27;).par
+	st.const3value = 1                            # pulso de golpe (un frame)
+	run(&quot;op(args[0]).par.const3value = 0&quot;, st.owner.path, delayFrames=1)
+	if was_break:
+		show_break(comp, False)
+		if pv(comp, &#x27;Breakdrop&#x27;, True) and comp.par.Autoevery.eval() != &#x27;off&#x27;:
+			comp.store(&#x27;sw_hitc&#x27;, 0)
+			step(comp, &#x27;next&#x27;)                    # la vuelta del break: sin Chance
+			return
+	if not trigger_on(comp, &#x27;hit&#x27;):
+		return
+	c = comp.fetch(&#x27;sw_hitc&#x27;, 0, search=False) + 1
+	if c &gt;= max(int(comp.par.Hitevery.eval()), 1):
+		comp.store(&#x27;sw_hitc&#x27;, 0)
+		if random.random() &lt; comp.par.Chance.eval():
+			step(comp, &#x27;next&#x27;)
+	else:
+		comp.store(&#x27;sw_hitc&#x27;, c)
+</pre></details><details class="fold src" id="src-hud_exec"><summary><code>hud_exec</code> <small>python · 24 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python">def onValueChange(par, prev):
+	if par.name in (&#x27;Audiolevel&#x27;, &#x27;Current&#x27;, &#x27;Levellow&#x27;, &#x27;Levelmid&#x27;, &#x27;Levelhigh&#x27;, &#x27;Levelfull&#x27;, &#x27;Hits&#x27;):  # lecturas
+		return
+	op(&#x27;util&#x27;).module.refresh_hud(parent())
+	return
+
+def onValuesChanged(changes):
+	return
+
+def onPulse(par):
+	return
+
+def onExpressionChange(par, val, prev):
+	return
+
+def onExportChange(par, val, prev):
+	return
+
+def onEnableChange(par, val, prev):
+	return
+
+def onModeChange(par, val, prev):
+	return
+</pre></details><details class="fold src" id="src-hud_text"><summary><code>hud_text</code> <small>text · 3 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="text">&gt; 1  (empty)
+[1]  ·   ·   ·   ·   · 
+AUTO 32 beats (no audio) · Random · Cut</pre></details><details class="fold src" id="src-exec_beat"><summary><code>exec_beat</code> <small>python · 16 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python">def onOffToOn(channel, sampleIndex, val, prev):
+	return
+
+def whileOn(channel, sampleIndex, val, prev):
+	return
+
+def onOnToOff(channel, sampleIndex, val, prev):
+	return
+
+def whileOff(channel, sampleIndex, val, prev):
+	return
+
+def onValueChange(channel, sampleIndex, val, prev):
+	op(&#x27;util&#x27;).module.on_beat(parent())
+	return
+</pre></details><details class="fold src" id="src-exec_tick"><summary><code>exec_tick</code> <small>python · 16 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python">def onValueChange(channel, sampleIndex, val, prev):
+	op(&#x27;util&#x27;).module.show_break(parent())
+	return
+
+def onOffToOn(channel, sampleIndex, val, prev):
+	return
+
+def whileOn(channel, sampleIndex, val, prev):
+	return
+
+def onOnToOff(channel, sampleIndex, val, prev):
+	return
+
+def whileOff(channel, sampleIndex, val, prev):
+	return
+</pre></details><details class="fold src" id="src-exec_trig"><summary><code>exec_trig</code> <small>python · 16 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python">def onOffToOn(channel, sampleIndex, val, prev):
+	op(&#x27;util&#x27;).module.on_trigger(parent())
+	return
+
+def whileOn(channel, sampleIndex, val, prev):
+	return
+
+def onOnToOff(channel, sampleIndex, val, prev):
+	return
+
+def whileOff(channel, sampleIndex, val, prev):
+	return
+
+def onValueChange(channel, sampleIndex, val, prev):
+	return
+</pre></details><details class="fold src" id="src-hud_frame"><summary><code>hud_frame</code> <small>python · 30 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python"># los cables no avisan a ninguna expresión: cada 30 frames, comparar y reescribir si cambió
+def onStart():
+	return
+
+def onCreate():
+	return
+
+def onExit():
+	return
+
+def onFrameStart(frame):
+	if frame % 30 == 0:
+		op(&#x27;util&#x27;).module.refresh_hud(parent())
+	return
+
+def onFrameEnd(frame):
+	return
+
+def onPlayStateChange(state):
+	return
+
+def onDeviceChange():
+	return
+
+def onProjectPreSave():
+	return
+
+def onProjectPostSave():
+	return
+</pre></details><details class="fold src" id="src-param_exec"><summary><code>param_exec</code> <small>python · 36 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python">def onValueChange(par, prev):
+	if par.name == &#x27;Scene&#x27;:
+		m = op(&#x27;util&#x27;).module
+		if int(par.eval()) != m.current(parent()):
+			m.go(parent(), int(par.eval()))
+	return
+
+def onValuesChanged(changes):
+	return
+
+def onPulse(par):
+	m = op(&#x27;util&#x27;).module
+	if par.name == &#x27;Next&#x27;:
+		m.step(parent(), &#x27;next&#x27;)
+	elif par.name == &#x27;Prev&#x27;:
+		m.step(parent(), &#x27;prev&#x27;)
+	elif par.name == &#x27;Random&#x27;:
+		m.step(parent(), &#x27;random&#x27;)
+	elif par.name == &#x27;Resync&#x27;:
+		m.resync(parent())
+	elif par.name.startswith(&#x27;Go&#x27;):
+		m.go_scene(parent(), int(par.name[2:]))
+	return
+
+def onExpressionChange(par, val, prev):
+	return
+
+def onExportChange(par, val, prev):
+	return
+
+def onEnableChange(par, val, prev):
+	return
+
+def onModeChange(par, val, prev):
+	return
+</pre></details></div>
+<div><p class="esn"><span data-l="ca" lang="ca">Aquesta part és en castellà.</span><span data-l="es" lang="es"></span><span data-l="en" lang="en">This part is in Spanish.</span></p>
+<details class="fold "><summary>Decisiones de diseño</summary><div class="in md"><ul><li><b>Categoría MIX</b>: varias señales → una salida, sin Dry/Wet ni Bypass. mixer6MIX (antes mixer6FX) pertenece aquí.</li><li><b>Solo cocina la escena activa.</b> <code>sw_out</code> lee <code>sw_b</code> directo y solo pasa por el Cross (que tira de la anterior) mientras dura un fade. Medido: <code>sw_a</code> cocinó 0 veces en 30 frames sin fade.</li><li><b>Python solo en eventos</b> (pulsos, Scene, paso del beat, flanco del trigger, golpe, cambio de texto). Lo continuo va por CHOPs: el fade con un Speed CHOP lineal y el paso de Auto en un Constant con un CHOP Execute en el cambio.</li><li><b>Scene ↔ estado.</b> <code>go</code> escribe Scene y el Parameter Execute lo ignora si ya es la actual. Los botones Go1–6 existen porque un pad MIDI (0 / 1) no puede elegir un valor del slider.</li><li><b>Random sin repetir la actual.</b> Ping-Pong guarda la dirección en el storage.</li><li><b>Resolución por escena por defecto</b> (el Switch TOP saca la de la entrada elegida); Custom con un Fit final. En el fade, la de la escena que entra.</li><li><b>Tile con el indicador solo cuando cambia algo.</b><ul><li>El Text TOP lee un DAT que solo se reescribe si el texto cambia.</li><li>Los cables no avisan a ninguna expresión, así que se comprueban cada 30 frames (unos µs).</li><li>Para el nombre de la fuente, <code>inputConnectors[k].connections[0].owner</code> (el COMP conectado): <code>parent().inputs</code> solo devuelve los <code>out1</code>.</li></ul></li><li><b>Audio Hit (1.1)</b>:<ul><li><b>Una entrada propia para el audio (<code>in8</code>)</b> en vez de darle dos papeles a <code>in7</code>: un beatCTRL en <code>in7</code> y el audio en <code>in8</code> conviven, y lo que ya estaba cableado no cambia de comportamiento.</li><li><b>Auto Switch Every = Off sigue siendo manual del todo</b>; Auto Switch On elige Beat / Audio Hit / los dos, y Every (beats) es también el ritmo al que vuelve sin audio.</li><li><b>Nunca parado</b> (#331): con Audio Off <b>o sin nada en <code>in8</code></b> (<code>numChans = 0</code>), Audio Hit va por beats y el tile lo dice (<code>(no audio)</code>).</li><li>Chance y Order valen igual para los golpes; <b>Fire on Return</b> cambia sin Chance (es la vuelta del drop).</li><li>El bloque de audio, Pause in Breaks y Fire on Return son los de mediaGEN 1.2 (#334), con la lectura de break una vez por beat.</li><li><b>BREAK en la línea 1 del tile</b>: medido, caben ~38 caracteres por línea y la del modo ya va justa.</li><li><b>Fases que se re-ejecutan en cualquier orden</b>: build2 y build4 añaden al <code>util</code> y cada uno corta solo su sección (desde su marca hasta la siguiente <code># ---- </code>); antes, build2 cortaba hasta el final y se llevaba lo de build4.</li><li>Las opciones de Auto Switch On y Every N Hits viven en build1 (#336): al reconstruir build1 no vuelven a Beat.</li></ul></li></ul></div></details>
+<details class="fold "><summary>Lo que falló y cómo se arregló</summary><div class="in md"><div class="table-wrap"><table><thead><tr><th>Síntoma</th><th>Causa</th><th>Solución</th></tr></thead><tbody><tr><td>El tile mostraba &quot;derivative&gt; 2 smearFX&quot;</td><td>El Text TOP con <code>dat</code> antepone su par <code>text</code> (por defecto <code>derivative</code>)</td><td><code>text = &#x27;&#x27;</code></td></tr><tr><td>Las tres líneas no cabían en la banda</td><td>Fuente 24 px + interlineado en 104 px</td><td>22 px, interlineado 0, banda de 120 px</td></tr><tr><td>No se podía mapear un pad MIDI a una escena</td><td>El slider Scene recorre 1–6; un pad manda 0 / 1</td><td>Botones Scene 1 … 6 (pulsos Go1–Go6)</td></tr><tr><td>El primer export salió con Sync Manual a 120 BPM</td><td>Las pruebas de Auto cambiaron Sync y BPM en la instancia del autor y no se restauraron</td><td>Devueltos a Timeline / 124 y reexportado. Lección: en pruebas sobre la instancia del autor, guardar y restaurar <b>todos</b> los pars que se tocan, o probar en una copia</td></tr><tr><td>Los colores de la prueba de los botones no cuadraban</td><td>El autor había cableado módulos reales en vez de los colores de prueba</td><td>Comprobar el estado (<code>null_state</code>), no el color</td></tr><tr><td>1.1: con BREAK delante, la línea del modo se cortaba por la derecha</td><td>En 640 px a 22 px de Consolas caben ~38 caracteres (16 px por carácter, medido con numpy)</td><td>BREAK en la línea 1, junto al nombre de la escena</td></tr><tr><td>1.1: al re-ejecutar build2 se perdían las funciones de audio</td><td>build2 cortaba el <code>util</code> desde su marca hasta el final, y build4 añade detrás</td><td>Cada build corta solo hasta la marca siguiente (visto al diseñar; comprobado re-ejecutando build2 tras build4)</td></tr><tr><td>1.1: al empezar, una búsqueda de &quot;switcher&quot; en <code>/project1</code> no devolvió nada, y al crear la versión de validación sí estaba la 1.0 del autor</td><td>Sin confirmar (la búsqueda con <code>findChildren</code>, o el autor la puso después)</td><td>El <code>assert op(&#x27;/project1/&lt;nombre&gt;&#x27;) is None</code> justo antes de crear la paró; comprobar siempre el nombre exacto con <code>op()</code> en la misma llamada que crea (#201)</td></tr><tr><td>1.1: tras la validación, la 1.0 del autor ya no estaba en <code>/project1</code></td><td>La lista de deshacer mostraba sus conexiones a la 1.1 y un &quot;Delete Node&quot; entre dos llamadas del MCP: lo hizo el autor</td><td>Nada que arreglar; avisarle de dónde está la 1.0 (<code>tox/Old</code>) por si no fue a propósito</td></tr></tbody></table></div></div></details>
+<details class="fold "><summary>Cuánto cuesta</summary><div class="in md"><ul><li>Imagen: un Switch TOP (copia de la entrada activa) + Fit en <code>useinput</code>; en un fade, el Cross de las dos.</li><li><code>sw_a</code>: 0 cooks en 30 frames sin fade.</li><li><code>hud</code>: 0 cooks en 60 frames sin cambios.</li><li>Python: solo en eventos, más un <code>refresh_hud</code> cada 30 frames (compara un texto).</li><li>1.1, rama de audio con Audio Off: cocinan cada frame <code>audio_lag</code>, <code>null_level</code>, <code>hit_logic</code>, <code>null_hit</code> y <code>null_tick</code> (≈ 0,04 ms de CPU en total); <code>audio_level</code> y la cadena Raw no cocinan (la expresión no lee <code>in8</code> con Audio Off). Con audio, Python solo en cada golpe.</li></ul>
+<p>Verificación 1.0:</p>
+<ul><li>Next ×4 con 3 entradas (salta las vacías), Prev, Random ×4 (nunca repite), Scene directo, Ping-Pong 2 → 3 → 2 → 1.</li><li>Auto a 120 BPM: un cambio exactamente en cada beat.</li><li>Fade 0,5 s lineal (azul → rojo).</li><li>Trigger por LFO cuadrado: un cambio por flanco.</li><li>Botones Go con Skip Empty.</li><li>Tile: actualización por escena, modo y cable.</li></ul>
+<p>Verificación 1.1 (120 BPM, golpes de un LFO cuadrado a 2 Hz en <code>in8</code>, registro por frame):</p>
+<ul><li>Audio Hit, Every 2 Hits: golpes cada 0,5 s y un cambio cada 1,0 s (2 → 3 → 1 → 2); el beat (también cada 0,5 s) no cambia nada.</li><li>Audio Off: vuelve a cambiar en cada beat; tile <code>AUTO 1 beat (no audio)</code>. Sin cable en <code>in8</code>, igual.</li><li>Beat + Audio Hit (Every 2 beats, 3 golpes): cambios en cada 2 beats (0,72 / 1,72 / 2,72 / 3,72 s) y en cada 3.er golpe (1,25 / 2,75 / 4,25 s).</li><li>Pause in Breaks (Break After 1 s): último golpe 1,22 s, cambios a beat hasta 2,18 s, In Break a 2,68 s sin cambios; el primer golpe de vuelta (4,72 s) cambia al momento y sigue a beat.</li><li>Raw: tono de 60 Hz a 44,1 kHz (Auto → Raw) dos veces → 2 golpes y 2 cambios, en el frame del tono.</li><li><code>.tox</code> en frío: valores = defaults, sin rutas absolutas, storage vacío, sin errores ni avisos; con 3 colores y golpes, 10 golpes en 4,6 s y la salida con el color de la escena.</li></ul></div></details>
+</div>
+</div></section>
+<div class="pn"><a class="r-fx" href="mixer6MIX.html">← mixer6MIX</a><a class="r-ctrl" href="audioCTRL.html">audioCTRL →</a></div></div></div></div>
+<script type="application/json" id="mod-data">{"name":"switcherMIX","ver":"1.2.1","pages":[{"page":"Scenes","pars":[{"n":"Scene","l":"Scene","s":"Int","t":"Scene","d":1,"r":[1.0,6.0]},{"n":"Next","l":"Next","s":"Pulse","t":"Next"},{"n":"Prev","l":"Prev","s":"Pulse","t":"Prev"},{"n":"Random","l":"Random","s":"Pulse","t":"Random"},{"n":"Go1","l":"Scene 1","s":"Pulse","t":"Go1"},{"n":"Go2","l":"Scene 2","s":"Pulse","t":"Go2"},{"n":"Go3","l":"Scene 3","s":"Pulse","t":"Go3"},{"n":"Go4","l":"Scene 4","s":"Pulse","t":"Go4"},{"n":"Go5","l":"Scene 5","s":"Pulse","t":"Go5"},{"n":"Go6","l":"Scene 6","s":"Pulse","t":"Go6"},{"n":"Scenesused","l":"Scenes Used","s":"Int","t":"Scenesused","d":6,"r":[2.0,6.0]},{"n":"Skipempty","l":"Skip Empty Inputs","s":"Toggle","t":"Skipempty","d":true},{"n":"Order","l":"Order (Next / Auto)","s":"Menu","t":"Order","d":"random","m":["Sequential","Ping-Pong","Random (no repeat)"],"mn":["sequential","pingpong","random"]}]},{"page":"Transition","pars":[{"n":"Transition","l":"Transition","s":"Menu","t":"Transition","d":"cut","m":["Cut","Fade"],"mn":["cut","fade"]},{"n":"Fadetime","l":"Fade Time","s":"Float","t":"Fadetime","d":2.32,"r":[0.01,4.0]},{"n":"Fadeunit","l":"Fade Unit","s":"Menu","t":"Fadeunit","d":"seconds","m":["Beats","Seconds"],"mn":["beats","seconds"]}]},{"page":"Tempo","pars":[{"n":"Sync","l":"Tempo Sync","s":"Menu","t":"Sync","d":"timeline","m":["Timeline Tempo","Manual BPM","Free (1 beat = 1 s)"],"mn":["timeline","manual","free"]},{"n":"Bpm","l":"Manual BPM","s":"Float","t":"Bpm","d":124.0,"r":[40.0,200.0]},{"n":"Resync","l":"Resync (beat = now)","s":"Pulse","t":"Resync"},{"n":"Autoevery","l":"Auto Switch Every (beats)","s":"Menu","t":"Autoevery","d":"32","m":["Off","1/4","1/2","1","2","4","8","16","32"],"mn":["off","0.25","0.5","1","2","4","8","16","32"]},{"n":"Chance","l":"Chance","s":"Float","t":"Chance","d":1.0,"r":[0.0,1.0]},{"n":"Autosource","l":"Auto Switch On","s":"Menu","t":"Autosource","d":"hit","m":["Beat","Audio Hit (in8)","Beat + Audio Hit"],"mn":["beat","hit","beathit"]},{"n":"Hitevery","l":"Every N Hits","s":"Int","t":"Hitevery","d":1,"r":[1.0,32.0]}]},{"page":"Trigger","pars":[{"n":"Trigger","l":"Enable (in7)","s":"Toggle","t":"Trigger","d":false},{"n":"Triggerchan","l":"Channel (empty = first)","s":"Str","t":"Triggerchan","d":""},{"n":"Triggerlevel","l":"Threshold","s":"Float","t":"Triggerlevel","d":0.5,"r":[0.0,1.0]},{"n":"Triggeraction","l":"Action","s":"Menu","t":"Triggeraction","d":"next","m":["Next","Prev","Random"],"mn":["next","prev","random"]}]},{"page":"Audio","pars":[{"n":"Audio","l":"Enable","s":"Toggle","t":"Audio","d":false},{"n":"Audiosource","l":"Source","s":"Menu","t":"Audiosource","sec":1,"d":"ctrl","m":["Input (in8)","audioCTRL (no cable)"],"mn":["input","ctrl"]},{"n":"Audioctrl","l":"audioCTRL (empty = first found)","s":"StrMenu","t":"Audioctrl","d":"","m":["audioCTRL"],"mn":["audioCTRL"]},{"n":"Audioinput","l":"Input Type","s":"Menu","t":"Audioinput","d":"auto","m":["Auto","Level (0-1)","Raw Audio"],"mn":["auto","level","raw"]},{"n":"Audiochan","l":"Channel (empty = all / level)","s":"Str","t":"Audiochan","d":""},{"n":"Lowsplit","l":"Low / Mid Split (Hz)","s":"Float","t":"Lowsplit","sec":1,"d":200.0,"r":[40.0,1000.0]},{"n":"Highsplit","l":"Mid / High Split (Hz)","s":"Float","t":"Highsplit","d":2500.0,"r":[500.0,12000.0]},{"n":"Audiogain","l":"Gain (raw)","s":"Float","t":"Audiogain","d":4.0,"r":[0.0,20.0]},{"n":"Lowtrim","l":"Low Trim","s":"Float","t":"Lowtrim","sec":1,"d":1.0,"r":[0.0,4.0]},{"n":"Midtrim","l":"Mid Trim","s":"Float","t":"Midtrim","d":1.0,"r":[0.0,4.0]},{"n":"Hightrim","l":"High Trim","s":"Float","t":"Hightrim","d":1.0,"r":[0.0,4.0]},{"n":"Audiogate","l":"Gate","s":"Float","t":"Audiogate","d":0.02,"r":[0.0,0.5]},{"n":"Audiolag","l":"Smooth (s)","s":"Float","t":"Audiolag","d":0.08,"r":[0.0,1.0]},{"n":"Hitband","l":"Hit Band","s":"Menu","t":"Hitband","sec":1,"d":"low","m":["Low","Mid","High","Full"],"mn":["low","mid","high","full"]},{"n":"Hitlevel","l":"Hit Level","s":"Float","t":"Hitlevel","d":0.793,"r":[0.0,1.0]},{"n":"Breakpause","l":"Pause in Breaks","s":"Toggle","t":"Breakpause","sec":1,"d":true},{"n":"Breaktime","l":"Break After (s without hits)","s":"Float","t":"Breaktime","d":2.0,"r":[0.25,16.0]},{"n":"Breakdrop","l":"Fire on Return","s":"Toggle","t":"Breakdrop","d":true},{"n":"Inbreak","l":"In Break","s":"Toggle","t":"Inbreak","ro":1,"d":false},{"n":"Levellow","l":"Level Low","s":"Float","t":"Levellow","ro":1,"sec":1,"e":1,"r":[0.0,1.0]},{"n":"Levelmid","l":"Level Mid","s":"Float","t":"Levelmid","ro":1,"e":1,"r":[0.0,1.0]},{"n":"Levelhigh","l":"Level High","s":"Float","t":"Levelhigh","ro":1,"e":1,"r":[0.0,1.0]},{"n":"Levelfull","l":"Level Full","s":"Float","t":"Levelfull","ro":1,"e":1,"r":[0.0,1.0]},{"n":"Hits","l":"Hits","s":"Int","t":"Hits","ro":1,"d":0,"r":[0.0,1.0]}]},{"page":"Output","pars":[{"n":"Outres","l":"Resolution","s":"Menu","t":"Outres","d":"scene","m":["Scene (each its own)","Custom"],"mn":["scene","custom"]},{"n":"Outw","l":"Width","s":"Int","t":"Outw","d":1920,"r":[16.0,4096.0]},{"n":"Outh","l":"Height","s":"Int","t":"Outh","d":1080,"r":[16.0,4096.0]},{"n":"Current","l":"Current Scene","s":"Int","t":"Current","ro":1,"d":1,"r":[0.0,1.0]}]},{"page":"About","pars":[{"n":"Version","l":"Version","s":"Str","t":"Version","ro":1,"d":"1.2.1"},{"n":"Module","l":"Module","s":"Str","t":"Module","ro":1,"d":"switcherMIX · Módulo 30 · MIX"},{"n":"Docs","l":"Docs","s":"Str","t":"Docs","ro":1,"d":"docs/modulos/switcherMIX_documentacion.md"},{"n":"Author","l":"Author","s":"Str","t":"Author","ro":1,"sec":1,"d":"l1vmet3s.av"},{"n":"License","l":"License","s":"Str","t":"License","ro":1,"d":"CC BY 4.0 · Creative Commons Attribution 4.0 International"},{"n":"Attribution","l":"Attribution","s":"Str","t":"Attribution","ro":1,"d":"switcherMIX 1.2.1 by l1vmet3s.av, CC BY 4.0"},{"n":"Licenseurl","l":"License URL","s":"Str","t":"Licenseurl","ro":1,"d":"https://creativecommons.org/licenses/by/4.0/"}]}],"net":[{"n":"hit","ty":"constantCHOP","f":"CHOP","x":-75,"y":-1450,"w":130,"h":90,"e":[["rate","me.time.rate"],["autoexportroot","parent()"]]},{"n":"hud","ty":"textTOP","f":"TOP","x":450,"y":-400,"w":130,"h":90,"rf":["hud_text"]},{"n":"in1","ty":"inTOP","f":"TOP","x":-775,"y":25,"w":130,"h":90},{"n":"in2","ty":"inTOP","f":"TOP","x":-775,"y":-100,"w":130,"h":90},{"n":"in3","ty":"inTOP","f":"TOP","x":-775,"y":-225,"w":130,"h":90},{"n":"in4","ty":"inTOP","f":"TOP","x":-775,"y":-350,"w":130,"h":90},{"n":"in5","ty":"inTOP","f":"TOP","x":-775,"y":-475,"w":130,"h":90},{"n":"in6","ty":"inTOP","f":"TOP","x":-775,"y":-600,"w":130,"h":90},{"n":"in7","ty":"inCHOP","f":"CHOP","x":-775,"y":1000,"w":130,"h":90,"e":[["autoexportroot","parent()"]]},{"n":"in8","ty":"inCHOP","f":"CHOP","x":-775,"y":-1800,"w":130,"h":90,"e":[["autoexportroot","parent()"]]},{"n":"out1","ty":"outTOP","f":"TOP","x":450,"y":0,"w":130,"h":90,"i":["null_out"]},{"n":"out2","ty":"outCHOP","f":"CHOP","x":100,"y":300,"w":130,"h":90,"i":["null_state"],"e":[["autoexportroot","parent()"]]},{"n":"sw_a","ty":"switchTOP","f":"TOP","x":-425,"y":-250,"w":130,"h":90,"i":["in1","in2","in3","in4","in5","in6"],"e":[["index","op('state')['prev'] - 1"]]},{"n":"sw_b","ty":"switchTOP","f":"TOP","x":-425,"y":0,"w":130,"h":90,"i":["in1","in2","in3","in4","in5","in6"],"e":[["index","op('state')['scene'] - 1"]]},{"n":"util","ty":"textDAT","f":"DAT","x":-775,"y":600,"w":130,"h":90},{"n":"cross","ty":"crossTOP","f":"TOP","x":-250,"y":-250,"w":130,"h":90,"i":["sw_a","sw_b"],"e":[["cross","op('null_fade')['fade']"]]},{"n":"state","ty":"constantCHOP","f":"CHOP","x":-425,"y":300,"w":130,"h":90,"e":[["rate","me.time.rate"],["autoexportroot","parent()"]]},{"n":"am_cfg","ty":"tableDAT","f":"DAT","x":-75,"y":-1600,"w":130,"h":90},{"n":"am_lag","ty":"lagCHOP","f":"CHOP","x":-600,"y":-1600,"w":130,"h":90,"i":["am_levels"],"e":[["lag1","parent().par.Audiolag"],["lag2","parent().par.Audiolag"],["autoexportroot","parent()"]]},{"n":"am_low","ty":"audiofilterCHOP","f":"CHOP","x":-250,"y":-1700,"w":130,"h":90,"i":["am_mono"],"e":[["cutofffrequency","parent().par.Lowsplit"],["autoexportroot","parent()"]]},{"n":"am_mid","ty":"audiofilterCHOP","f":"CHOP","x":-75,"y":-1800,"w":130,"h":90,"i":["am_midhp"],"e":[["cutofffrequency","parent().par.Highsplit"],["autoexportroot","parent()"]]},{"n":"am_rms","ty":"analyzeCHOP","f":"CHOP","x":275,"y":-1800,"w":130,"h":90,"i":["am_merge"],"e":[["autoexportroot","parent()"]]},{"n":"sw_out","ty":"switchTOP","f":"TOP","x":-75,"y":0,"w":130,"h":90,"i":["sw_b","cross"],"e":[["index","1 if parent().par.Transition.eval() == 'fade' and op('null_fade')['fade'] < 1 else 0"]]},{"n":"am_high","ty":"audiofilterCHOP","f":"CHOP","x":-250,"y":-1900,"w":130,"h":90,"i":["am_mono"],"e":[["cutofffrequency","parent().par.Highsplit"],["autoexportroot","parent()"]]},{"n":"am_mono","ty":"mathCHOP","f":"CHOP","x":-425,"y":-1800,"w":130,"h":90,"i":["am_select"],"e":[["autoexportroot","parent()"]]},{"n":"fit_out","ty":"fitTOP","f":"TOP","x":100,"y":0,"w":130,"h":90,"i":["sw_out"],"e":[["outputresolution","'custom' if parent().par.Outres.eval() == 'custom' else 'useinput'"],["resolutionw","parent().par.Outw"],["resolutionh","parent().par.Outh"]]},{"n":"am_hitin","ty":"constantCHOP","f":"CHOP","x":-775,"y":-1450,"w":130,"h":90,"e":[["const0value","op('audiomod').module.hit_in(parent())"],["rate","me.time.rate"],["autoexportroot","parent()"]]},{"n":"am_level","ty":"nullCHOP","f":"CHOP","x":-425,"y":-1600,"w":130,"h":90,"i":["am_lag"],"e":[["autoexportroot","parent()"]]},{"n":"am_merge","ty":"mergeCHOP","f":"CHOP","x":100,"y":-1800,"w":130,"h":90,"i":["am_low","am_mid","am_high","am_mono"],"e":[["autoexportroot","parent()"]]},{"n":"am_midhp","ty":"audiofilterCHOP","f":"CHOP","x":-250,"y":-1800,"w":130,"h":90,"i":["am_mono"],"e":[["cutofffrequency","parent().par.Lowsplit"],["autoexportroot","parent()"]]},{"n":"audiomod","ty":"textDAT","f":"DAT","x":-950,"y":-1800,"w":130,"h":90},{"n":"beat_lib","ty":"constantCHOP","f":"CHOP","x":-775,"y":860,"w":130,"h":90,"e":[["const0value","op('libclock').module.held(parent(), True)"],["rate","me.time.rate"],["autoexportroot","parent()"]]},{"n":"beat_src","ty":"switchCHOP","f":"CHOP","x":-425,"y":760,"w":130,"h":90,"i":["beat_speed","beat_lib"],"e":[["index","1 if parent().par.Sync.eval() == 'timeline' else 0"],["autoexportroot","parent()"]]},{"n":"fit_tile","ty":"fitTOP","f":"TOP","x":275,"y":-250,"w":130,"h":90,"i":["null_out"]},{"n":"hud_exec","ty":"parameterexecuteDAT","f":"DAT","x":100,"y":-400,"w":130,"h":90,"e":[["fromop","parent()"]],"rf":[".."]},{"n":"hud_text","ty":"textDAT","f":"DAT","x":275,"y":-400,"w":130,"h":90},{"n":"libclock","ty":"textDAT","f":"DAT","x":-600,"y":450,"w":130,"h":90},{"n":"null_out","ty":"nullTOP","f":"TOP","x":275,"y":0,"w":130,"h":90,"i":["fit_out"]},{"n":"tile_out","ty":"nullTOP","f":"TOP","x":625,"y":-250,"w":130,"h":90,"i":["over_tile"]},{"n":"trig_max","ty":"mathCHOP","f":"CHOP","x":-425,"y":1000,"w":130,"h":90,"i":["trig_select"],"e":[["autoexportroot","parent()"]]},{"n":"trig_sub","ty":"mathCHOP","f":"CHOP","x":-250,"y":1000,"w":130,"h":90,"i":["trig_max"],"e":[["postoff","-parent().par.Triggerlevel"],["autoexportroot","parent()"]]},{"n":"am_levels","ty":"constantCHOP","f":"CHOP","x":-775,"y":-1600,"w":130,"h":90,"e":[["const0value","op('audiomod').module.gated(parent(), 0)"],["rate","me.time.rate"],["autoexportroot","parent()"],["const1value","op('audiomod').module.gated(parent(), 1)"],["const2value","op('audiomod').module.gated(parent(), 2)"],["const3value","op('audiomod').module.gated(parent(), 3)"]]},{"n":"am_select","ty":"selectCHOP","f":"CHOP","x":-600,"y":-1800,"w":130,"h":90,"i":["in8"],"e":[["channames","parent().par.Audiochan.eval().strip() or '*'"],["autoexportroot","parent()"]]},{"n":"auto_step","ty":"constantCHOP","f":"CHOP","x":-75,"y":760,"w":130,"h":90,"e":[["const0value","op('util').module.auto_step(parent())"],["rate","me.time.rate"],["autoexportroot","parent()"]]},{"n":"beat_rate","ty":"constantCHOP","f":"CHOP","x":-775,"y":760,"w":130,"h":90,"e":[["const0value","op('util').module.rate(parent())"],["rate","me.time.rate"],["autoexportroot","parent()"]]},{"n":"beat_tick","ty":"constantCHOP","f":"CHOP","x":-775,"y":-1250,"w":130,"h":90,"e":[["const0value","int(op('null_beats')[0]) if parent().par.Breakpause and parent().par.Audio else 0"],["rate","me.time.rate"],["autoexportroot","parent()"]]},{"n":"exec_beat","ty":"chopexecuteDAT","f":"DAT","x":275,"y":760,"w":130,"h":90,"e":[["fromop","parent()"]],"rf":["null_step"]},{"n":"exec_tick","ty":"chopexecuteDAT","f":"DAT","x":-425,"y":-1250,"w":130,"h":90,"e":[["fromop","parent()"]],"rf":["null_tick"]},{"n":"exec_trig","ty":"chopexecuteDAT","f":"DAT","x":275,"y":1000,"w":130,"h":90,"e":[["fromop","parent()"]],"rf":["null_trig"]},{"n":"fade_rate","ty":"constantCHOP","f":"CHOP","x":-425,"y":450,"w":130,"h":90,"e":[["const0value","op('util').module.fade_rate(parent())"],["rate","me.time.rate"],["autoexportroot","parent()"]]},{"n":"hud_frame","ty":"executeDAT","f":"DAT","x":100,"y":-550,"w":130,"h":90,"e":[["fromop","parent()"]]},{"n":"null_fade","ty":"nullCHOP","f":"CHOP","x":-75,"y":450,"w":130,"h":90,"i":["fade_speed"],"e":[["autoexportroot","parent()"]]},{"n":"null_step","ty":"nullCHOP","f":"CHOP","x":100,"y":760,"w":130,"h":90,"i":["auto_step"],"e":[["autoexportroot","parent()"]]},{"n":"null_tick","ty":"nullCHOP","f":"CHOP","x":-600,"y":-1250,"w":130,"h":90,"i":["beat_tick"],"e":[["autoexportroot","parent()"]]},{"n":"null_trig","ty":"nullCHOP","f":"CHOP","x":100,"y":1000,"w":130,"h":90,"i":["trig_logic"],"e":[["autoexportroot","parent()"]]},{"n":"over_tile","ty":"overTOP","f":"TOP","x":450,"y":-250,"w":130,"h":90,"i":["hud","fit_tile"]},{"n":"state_sel","ty":"selectCHOP","f":"CHOP","x":-250,"y":300,"w":130,"h":90,"i":["state"],"e":[["autoexportroot","parent()"]]},{"n":"am_hitnull","ty":"nullCHOP","f":"CHOP","x":-425,"y":-1450,"w":130,"h":90,"i":["am_hitlogic"],"e":[["cooktype","'always' if parent().par.Audio else 'selective'"],["autoexportroot","parent()"]]},{"n":"beat_speed","ty":"speedCHOP","f":"CHOP","x":-600,"y":760,"w":130,"h":90,"i":["beat_rate"],"e":[["autoexportroot","parent()"]]},{"n":"fade_speed","ty":"speedCHOP","f":"CHOP","x":-250,"y":450,"w":130,"h":90,"i":["fade_rate"],"e":[["autoexportroot","parent()"]]},{"n":"null_beats","ty":"nullCHOP","f":"CHOP","x":-250,"y":760,"w":130,"h":90,"i":["beat_src"],"e":[["autoexportroot","parent()"]]},{"n":"null_state","ty":"nullCHOP","f":"CHOP","x":-75,"y":300,"w":130,"h":90,"i":["state_sel"],"e":[["autoexportroot","parent()"]]},{"n":"param_exec","ty":"parameterexecuteDAT","f":"DAT","x":-600,"y":600,"w":130,"h":90,"e":[["fromop","parent()"]],"rf":[".."]},{"n":"trig_logic","ty":"logicCHOP","f":"CHOP","x":-75,"y":1000,"w":130,"h":90,"i":["trig_sub"],"e":[["autoexportroot","parent()"]]},{"n":"am_exec_hit","ty":"chopexecuteDAT","f":"DAT","x":-250,"y":-1450,"w":130,"h":90,"e":[["fromop","parent()"]],"rf":["am_hitnull"]},{"n":"am_hitlogic","ty":"logicCHOP","f":"CHOP","x":-600,"y":-1450,"w":130,"h":90,"i":["am_hitin"],"e":[["autoexportroot","parent()"]]},{"n":"trig_select","ty":"selectCHOP","f":"CHOP","x":-600,"y":1000,"w":130,"h":90,"i":["in7"],"e":[["channames","parent().par.Triggerchan.eval().strip() or '*'"],["autoexportroot","parent()"]]},{"n":"am_param_exec","ty":"parameterexecuteDAT","f":"DAT","x":-250,"y":-1600,"w":130,"h":90,"e":[["fromop","parent()"]],"rf":[".."]}],"notes":{"Scene":"1–6. Para un fader / encoder","Next":"Para pads MIDI","Prev":"Para pads MIDI","Random":"Para pads MIDI","Go1":"Directo a esa escena; con Skip Empty, nada si no tiene cable","Go2":"Directo a esa escena; con Skip Empty, nada si no tiene cable","Go3":"Directo a esa escena; con Skip Empty, nada si no tiene cable","Go4":"Directo a esa escena; con Skip Empty, nada si no tiene cable","Go5":"Directo a esa escena; con Skip Empty, nada si no tiene cable","Go6":"Directo a esa escena; con Skip Empty, nada si no tiene cable","Scenesused":"2–6, cuántas entradas en la rotación","Skipempty":"Salta las entradas sin cable","Order":"<code>sequential<\/code> / <code>pingpong<\/code> / <code>random<\/code> (sin repetir la actual). También para los golpes","Fadeunit":"<code>beats<\/code> (al tempo) / <code>seconds<\/code>","Sync":"Reloj común / Manual / Free","Bpm":"Tempo propio, solo con Sync = Manual","Resync":"Vuelve a poner el contador en fase: el siguiente golpe cae donde lo pulses","Autoevery":"Off, ¼ … 32. <b>Off = manual del todo<\/b> (ni beats ni golpes). Con Audio Hit sin audio, el ritmo al que vuelve","Chance":"Probabilidad de cambiar en cada paso (beat o cada N golpes)","Autosource":"1.1. <code>beat<\/code> / <code>hit<\/code> (Audio Hit, in8) / <code>beathit<\/code> (Beat + Audio Hit). Sin audio, los de golpe van por beats","Hitevery":"1.1. 1–32: un paso cada N golpes","Trigger":"Beat / Audio Hit","Triggerchan":"Vacío = el máximo de todos los canales","Triggerlevel":"−0,5..0,5. Desplaza el umbral del patrón (más / menos tinta clara)","Audio":"Off: los slots de audio dejan el par tal cual; los modos de golpe vuelven a beats","Audiosource":"Input (in N) / audioCTRL (no cable)","Audioctrl":"Menú vivo: hermanos primero, después el resto del proyecto","Audioinput":"Auto (Raw si &gt; 1 kHz) / Level (0-1) / Raw Audio","Audiochan":"Con Level: canal del nivel; <code>band1..3<\/code> se usan si existen","Lowsplit":"Solo Raw","Highsplit":"Solo Raw","Audiogain":"Solo Raw; × compensación interna por banda (1 / 2,5 / 10 / 1)","Lowtrim":"Por banda, también con audioCTRL","Midtrim":"Por banda, también con audioCTRL","Hightrim":"Por banda, también con audioCTRL","Audiogate":"Por debajo, 0; encima se reescala a 0..1","Audiolag":"Lag de subida y bajada","Hitlevel":"Umbral del golpe (mínimo 0,12 s entre golpes)","Breakpause":"Sin golpes durante Break After s, el cambio por beats se para","Breaktime":"0,25–16","Breakdrop":"El primer golpe tras el break cambia al momento (sin Chance)","Inbreak":"Se actualiza una vez por beat","Levellow":"Lectura","Levelmid":"Lectura","Levelhigh":"Lectura","Levelfull":"Lectura","Hits":"Nº de golpes","Outres":"<code>scene<\/code> (cada una con la suya) / <code>custom<\/code>","Outw":"Custom","Outh":"Custom","Current":"Solo lectura","Version":"Versión del módulo","Module":"Nombre original del módulo","Docs":"Solo lectura","Author":"Firma","License":"Puedes usarlo, cambiarlo y compartirlo citando a l1vmet3s.av","Attribution":"Texto para citar","Licenseurl":"La licencia entera"},"types":{"analyzeCHOP":["Resumeix molts valors en un: mitjana, màxim, potència.","Resume muchos valores en uno: media, máximo, potencia.","Sums up many values into one: average, maximum, power."],"audiofilterCHOP":["Deixa passar una part del so: greus, mitjos o aguts.","Deja pasar una parte del sonido: graves, medios o agudos.","Lets part of the sound through: lows, mids or highs."],"chopexecuteDAT":["Executa Python quan canvia un canal: el cop d'un beat, per exemple.","Ejecuta Python cuando cambia un canal: el golpe de un beat, por ejemplo.","Runs Python when a channel changes: a beat hit, for instance."],"constantCHOP":["Números fixos o calculats amb una expressió.","Números fijos o calculados con una expresión.","Fixed numbers, or numbers computed by an expression."],"crossTOP":["Fos entre dues imatges: el Dry/Wet.","Fundido entre dos imágenes: el Dry/Wet.","Crossfades two images: the Dry/Wet."],"executeDAT":["Executa Python al començament o al final de cada frame, o en carregar.","Ejecuta Python al principio o al final de cada frame, o al cargar.","Runs Python at the start or end of each frame, or on load."],"fitTOP":["Encaixa la imatge en una mida respectant la proporció.","Encaja la imagen en un tamaño respetando la proporción.","Fits the image to a size keeping its aspect."],"inCHOP":["Entrada de números del mòdul.","Entrada de números del módulo.","The module's number input."],"inTOP":["Entrada d'imatge del mòdul.","Entrada de imagen del módulo.","The module's image input."],"lagCHOP":["Suavitza un senyal: atac i caiguda.","Suaviza una señal: ataque y caída.","Smooths a signal: attack and release."],"logicCHOP":["Converteix un valor en 0 o 1 segons un llindar.","Convierte un valor en 0 o 1 según un umbral.","Turns a value into 0 or 1 by a threshold."],"mathCHOP":["Opera amb canals: multiplica, suma, canvia de rang.","Opera con canales: multiplica, suma, cambia de rango.","Operates on channels: multiplies, adds, remaps."],"mergeCHOP":["Ajunta canals de diversos CHOP.","Junta canales de varios CHOP.","Joins channels from several CHOPs."],"nullCHOP":["No fa res: és el punt net d'on llegeixen els altres.","No hace nada: es el punto limpio de donde leen los demás.","Does nothing: it's the clean point others read from."],"nullTOP":["No fa res: el punt net d'on llegeixen els altres.","No hace nada: el punto limpio de donde leen los demás.","Does nothing: the clean point others read from."],"outCHOP":["Sortida de números del mòdul.","Salida de números del módulo.","The module's number output."],"outTOP":["Sortida d'imatge del mòdul.","Salida de imagen del módulo.","The module's image output."],"overTOP":["Posa una imatge damunt d'una altra.","Pone una imagen encima de otra.","Places one image over another."],"parameterexecuteDAT":["Executa Python quan canvia un paràmetre del panell.","Ejecuta Python cuando cambia un parámetro del panel.","Runs Python when a panel parameter changes."],"selectCHOP":["Tria canals d'un altre CHOP.","Elige canales de otro CHOP.","Picks channels from another CHOP."],"speedCHOP":["Suma amb el temps: converteix velocitat en posició. Així es compten els beats.","Suma con el tiempo: convierte velocidad en posición. Así se cuentan los beats.","Adds up over time: turns speed into position. That's how beats are counted."],"switchCHOP":["Tria una de les entrades.","Elige una de las entradas.","Picks one of its inputs."],"switchTOP":["Tria una imatge. La que no es tria no es calcula.","Elige una imagen. La que no se elige no se calcula.","Picks an image. The one not picked isn't computed."],"tableDAT":["Una taula de files i columnes.","Una tabla de filas y columnas.","A table of rows and columns."],"textDAT":["Text: codi Python, un shader o una nota.","Texto: código Python, un shader o una nota.","Text: Python code, a shader or a note."],"textTOP":["Dibuixa text com a imatge.","Dibuja texto como imagen.","Draws text as an image."]}}</script>
+</main>
+<div class="wrap"><footer><span>l1vmet3s.av · <a href="https://github.com/l1vmet3s/touchdesigner">GitHub</a></span><span class="cc"><b>CC BY 4.0</b> <span data-l="ca" lang="ca"><a href="https://creativecommons.org/licenses/by/4.0/deed.ca">Creative Commons Reconeixement 4.0</a></span><span data-l="es" lang="es"><a href="https://creativecommons.org/licenses/by/4.0/deed.es">Creative Commons Reconocimiento 4.0</a></span><span data-l="en" lang="en"><a href="https://creativecommons.org/licenses/by/4.0/deed.en">Creative Commons Attribution 4.0</a></span></span></footer></div>
+<script src="docs.js"></script>
+</body>
+</html>

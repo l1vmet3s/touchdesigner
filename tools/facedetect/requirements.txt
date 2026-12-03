@@ -1,0 +1,9 @@
+# Detector externo de faceTrackGEN (Python 3.12, Windows).
+# torch/torchvision con CUDA se instalan ANTES y aparte:
+#   pip install torch torchvision --index-url https://download.pytorch.org/whl/cu128
+ultralytics
+lap
+python-osc
+opencv-python
+cyndilib
+SpoutGL

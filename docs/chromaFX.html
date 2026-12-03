@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>chromaFX · l1vmet3s.av</title>
+<meta name="description" content="Chromatic aberration: splits red and blue from a centre or along a direction.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Redaction+35:ital,wght@0,400;0,700;1,400&family=Datatype:wdth,wght@50..100,100..900&display=swap">
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+<div class="top"><div class="wrap"><a class="brand" href="index.html">l1vmet3s<span>.av</span></a><nav><a href="index.html" aria-current="page"><span data-l="ca" lang="ca">Mòduls</span><span data-l="es" lang="es">Módulos</span><span data-l="en" lang="en">Modules</span></a><a href="news.html"><span data-l="ca" lang="ca">Novetats</span><span data-l="es" lang="es">Novedades</span><span data-l="en" lang="en">News</span></a><a href="start.html"><span data-l="ca" lang="ca">Començar</span><span data-l="es" lang="es">Empezar</span><span data-l="en" lang="en">Start</span></a><a href="concepts.html"><span data-l="ca" lang="ca">Idees</span><span data-l="es" lang="es">Ideas</span><span data-l="en" lang="en">Ideas</span></a><a href="method.html"><span data-l="ca" lang="ca">Taller</span><span data-l="es" lang="es">Taller</span><span data-l="en" lang="en">Workshop</span></a></nav>
+<div class="langs" role="group" aria-label="Idioma"><button data-lang="ca">CA</button><button data-lang="es">ES</button><button data-lang="en">EN</button></div></div></div>
+<main>
+<div class="r-fx"><header class="wrap mh"><div class="crumb"><a href="index.html"><span data-l="ca" lang="ca">Mòduls</span><span data-l="es" lang="es">Módulos</span><span data-l="en" lang="en">Modules</span></a><span>/</span><a href="index.html?fam=FX#moduls">FX</a></div>
+<h1>chroma<i>FX</i></h1><p class="lead"><span data-l="ca" lang="ca">Aberració cromàtica: separa el vermell i el blau des d&#x27;un centre o en una direcció.</span><span data-l="es" lang="es">Aberración cromática: separa el rojo y el azul desde un centro o en una dirección.</span><span data-l="en" lang="en">Chromatic aberration: splits red and blue from a centre or along a direction.</span></p>
+<div class="facts"><span>v<b>1.0.0</b></span><span><b>14</b> <span data-l="ca" lang="ca">controls</span><span data-l="es" lang="es">controles</span><span data-l="en" lang="en">controls</span></span><span><b>8</b> <span data-l="ca" lang="ca">operadors</span><span data-l="es" lang="es">operadores</span><span data-l="en" lang="en">operators</span></span><span><b>33</b> <span data-l="ca" lang="ca">línies de codi</span><span data-l="es" lang="es">líneas de código</span><span data-l="en" lang="en">lines of code</span></span><span><b>2</b> KB</span></div><div class="getbar"><a class="btn primary" href="../tox/FX/chromaFX.tox" download><span data-l="ca" lang="ca">Baixa</span><span data-l="es" lang="es">Descargar</span><span data-l="en" lang="en">Download</span> chromaFX.tox</a></div></header>
+<div class="wrap mbody"><aside class="rail"><ol><li><a href="#look"><span data-l="ca" lang="ca">Mirar</span><span data-l="es" lang="es">Mirar</span><span data-l="en" lang="en">Look</span></a></li><li><a href="#use"><span data-l="ca" lang="ca">Usar</span><span data-l="es" lang="es">Usar</span><span data-l="en" lang="en">Use</span></a></li><li><a href="#pars"><span data-l="ca" lang="ca">Paràmetres</span><span data-l="es" lang="es">Parámetros</span><span data-l="en" lang="en">Parameters</span></a></li><li><a href="#understand"><span data-l="ca" lang="ca">Entendre</span><span data-l="es" lang="es">Entender</span><span data-l="en" lang="en">Understand</span></a></li><li><a href="#inside"><span data-l="ca" lang="ca">Per dins</span><span data-l="es" lang="es">Por dentro</span><span data-l="en" lang="en">Inside</span></a></li><li><a href="#workshop"><span data-l="ca" lang="ca">Taller</span><span data-l="es" lang="es">Taller</span><span data-l="en" lang="en">Workshop</span></a></li></ol></aside><div>
+<section id="look" aria-label="Look">
+<div class="mimg"><img src="img/chromaFX.webp" width="1120" height="630" alt="chromaFX"></div>
+<div class="ports"><ul><li><b>in1</b><span class="fm">TOP</span></li></ul><div class="bx">chromaFX</div><ul class="o"><li><b>out1</b><span class="fm">TOP</span></li></ul></div></section>
+<section id="use"><div class="sec-head"><h2><span data-l="ca" lang="ca">Usar</span><span data-l="es" lang="es">Usar</span><span data-l="en" lang="en">Use</span></h2></div><div class="stackv">
+<div class="try"><b><span data-l="ca" lang="ca">Prova això</span><span data-l="es" lang="es">Prueba esto</span><span data-l="en" lang="en">Try this</span></b><p><span data-l="ca" lang="ca">Puja <code>Amount</code> i mou <code>Falloff</code>: decideix si el centre queda net o també es trenca.</span><span data-l="es" lang="es">Sube <code>Amount</code> y mueve <code>Falloff</code>: decide si el centro queda limpio o también se rompe.</span><span data-l="en" lang="en">Raise <code>Amount</code> and move <code>Falloff</code>: it decides whether the centre stays clean or breaks too.</span></p></div>
+<p class="esn"><span data-l="ca" lang="ca">Aquesta part és en castellà.</span><span data-l="es" lang="es"></span><span data-l="en" lang="en">This part is in Spanish.</span></p>
+<div class="md" lang="es"><ol><li>Conecta la imagen a <code>in1</code>.</li><li>Golpe de bombo: mueve Amount con un canal de <a href="audioCTRL.html"><code>audioCTRL</code></a>.</li><li>Directional con Angle 0 y Amount bajo da el aspecto de vídeo mal sincronizado.</li><li><a href="analogFX.html"><code>analogFX</code></a> lleva una separación de canales más completa (Red y Blue por separado).</li></ol></div>
+<h3><span data-l="ca" lang="ca">Va bé amb</span><span data-l="es" lang="es">Va bien con</span><span data-l="en" lang="en">Goes well with</span></h3><div class="mate"><a class="r-fx" href="analogFX.html">analogFX</a><a class="r-ctrl" href="audioCTRL.html">audioCTRL</a></div>
+</div></section>
+<section id="pars"><div class="sec-head"><h2><span data-l="ca" lang="ca">Paràmetres</span><span data-l="es" lang="es">Parámetros</span><span data-l="en" lang="en">Parameters</span></h2></div><p class="hint" style="margin-bottom:16px"><span data-l="ca" lang="ca">El panell real del mòdul amb els seus valors per defecte. Prem una fila per saber què fa; les notes són en castellà.</span><span data-l="es" lang="es">El panel real del módulo con sus valores por defecto. Pulsa una fila para saber qué hace.</span><span data-l="en" lang="en">The module's real panel with its default values. Press a row to see what it does; notes are in Spanish.</span></p><div class="pp" id="panel"></div></section>
+<section id="understand"><div class="sec-head"><h2><span data-l="ca" lang="ca">Entendre</span><span data-l="es" lang="es">Entender</span><span data-l="en" lang="en">Understand</span></h2></div><div class="stackv"><p class="big"><span data-l="ca" lang="ca">Llegeix la imatge tres vegades, cada canal d&#x27;un punt una mica diferent. La distància creix cap a les vores, com en una lent barata.</span><span data-l="es" lang="es">Lee la imagen tres veces, cada canal de un punto un poco distinto. La distancia crece hacia los bordes, como en una lente barata.</span><span data-l="en" lang="en">Reads the image three times, each channel from a slightly different point. The distance grows towards the edges, like a cheap lens.</span></p>
+</div></section>
+<section id="inside"><div class="sec-head"><h2><span data-l="ca" lang="ca">Per dins</span><span data-l="es" lang="es">Por dentro</span><span data-l="en" lang="en">Inside</span></h2></div><div class="netbar" id="netbar"></div><div class="inside"><div class="net" id="net"></div><aside class="info" id="netinfo" aria-live="polite"></aside></div>
+<div style="margin-top:24px"><p class="esn"><span data-l="ca" lang="ca">Aquesta part és en castellà.</span><span data-l="es" lang="es"></span><span data-l="en" lang="en">This part is in Spanish.</span></p>
+<details class="fold "><summary>El recorrido de la señal <small>esquema en texto</small></summary><div class="in md"><pre class="code">in1 ──┬── glsl1 (glsl1_pixel) ── cross1 ── switch1 ── out1
+      ├──────────────────────────┘ (0 = original)  │
+      └────────────────────────────────────────────┘ (Bypass)</pre></div></details>
+<details class="fold "><summary>Operador a operador <small>configuración clave</small></summary><div class="in md"><ul><li><b>glsl1</b>: lee la imagen tres veces. El rojo, un poco más allá; el verde, en su sitio; el azul, la misma distancia en sentido contrario.</li><li>En Radial el desplazamiento es la dirección desde el centro × <code>distancia^(Falloff − 1)</code>.</li><li><b>cross1</b>: <code>cross = parent().par.Drywet</code> (0 = original, 1 = efecto).</li><li><b>switch1</b>: <code>index = parent().par.Bypass</code> (0 = <code>cross1</code>, 1 = <code>in1</code>). Con Bypass On nadie pide el shader y no se procesa.</li></ul></div></details>
+</div>
+</section>
+<section id="workshop"><div class="sec-head"><h2><span data-l="ca" lang="ca">Taller</span><span data-l="es" lang="es">Taller</span><span data-l="en" lang="en">Workshop</span></h2></div><div class="stackv">
+<h3><span data-l="ca" lang="ca">El codi</span><span data-l="es" lang="es">El código</span><span data-l="en" lang="en">The code</span></h3><div><details class="fold src" id="src-glsl1_pixel"><summary><code>glsl1_pixel</code> <small>glsl · 33 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="glsl">out vec4 fragColor;
+
+uniform float uAmount;    // 0..1 fuerza normalizada
+uniform int   uMode;      // 0 = radial, 1 = directional
+uniform vec2  uCenter;    // centro del efecto radial (0..1)
+uniform float uAngle;     // grados, modo directional
+uniform float uFalloff;   // curva radial (&gt;=1)
+
+void main() {
+    vec2 uv = vUV.st;
+    float amt = uAmount * 0.1;   // escala real del desplazamiento en UV
+
+    vec2 offset;
+    if (uMode == 0) {
+        // Radial: el desfase crece desde el centro hacia los bordes
+        vec2 dir = uv - uCenter;
+        float dist = length(dir);
+        offset = dir * amt;
+        offset *= pow(dist + 1e-4, uFalloff - 1.0);
+    } else {
+        // Directional: desplazamiento uniforme en un ángulo fijo
+        float ang = radians(uAngle);
+        offset = vec2(cos(ang), sin(ang)) * amt;
+    }
+
+    // Muestrear cada canal con su propio desfase (R hacia un lado, B al opuesto)
+    float r     = texture(sTD2DInputs[0], uv + offset).r;
+    float g     = texture(sTD2DInputs[0], uv).g;
+    float b     = texture(sTD2DInputs[0], uv - offset).b;
+    float alpha = texture(sTD2DInputs[0], uv).a;
+
+    fragColor = TDOutputSwizzle(vec4(r, g, b, alpha));
+}</pre></details></div>
+<div><p class="esn"><span data-l="ca" lang="ca">Aquesta part és en castellà.</span><span data-l="es" lang="es"></span><span data-l="en" lang="en">This part is in Spanish.</span></p>
+<details class="fold "><summary>Decisiones de diseño</summary><div class="in md"><ul><li>El verde no se mueve: es el canal que más pesa en el brillo y la imagen sigue pareciendo nítida.</li><li>El alpha se lee sin desplazar: los bordes transparentes no cambian.</li></ul></div></details>
+<details class="fold "><summary>Lo que falló y cómo se arregló</summary><div class="in md"><div class="table-wrap"><table><thead><tr><th>Síntoma</th><th>Causa</th><th>Solución</th></tr></thead><tbody><tr><td><code>pow(0, 0)</code> en el píxel del centro</td><td>La distancia es 0 y el exponente también puede serlo</td><td><code>pow(dist + 1e-4, …)</code></td></tr><tr><td>El efecto no se ve con Falloff alto</td><td>La distancia es menor que 1 casi en toda la imagen y la potencia la reduce</td><td>Subir Amount o bajar Falloff</td></tr></tbody></table></div></div></details>
+<details class="fold "><summary>Cuánto cuesta</summary><div class="in md"><p>Un solo shader de una pasada con tres lecturas de la imagen por píxel. No hay nada que se recalcule si la imagen y los controles no cambian. Sin medida de tiempo propia.</p></div></details>
+</div>
+</div></section>
+<div class="pn"><a class="r-fx" href="gradmapFX.html">← gradmapFX</a><a class="r-fx" href="sliceRadialFX.html">sliceRadialFX →</a></div></div></div></div>
+<script type="application/json" id="mod-data">{"name":"chromaFX","ver":"1.0.0","pages":[{"page":"Chroma","pars":[{"n":"Amount","l":"Amount","s":"Float","t":"Amount","d":0.993,"r":[0.0,1.0]},{"n":"Mode","l":"Mode","s":"Menu","t":"Mode","d":"radial","m":["Radial","Directional"],"mn":["radial","directional"]},{"n":"Centerx","l":"Center X","s":"Float","t":"Centerx","d":0.5,"r":[0.0,1.0]},{"n":"Centery","l":"Center Y","s":"Float","t":"Centery","d":0.5,"r":[0.0,1.0]},{"n":"Angle","l":"Angle","s":"Float","t":"Angle","d":0.0,"r":[0.0,360.0]},{"n":"Falloff","l":"Falloff","s":"Float","t":"Falloff","d":3.75,"r":[1.0,4.0]},{"n":"Drywet","l":"Dry/Wet","s":"Float","t":"Drywet","d":1.0,"r":[0.0,1.0]},{"n":"Bypass","l":"Bypass","s":"Toggle","t":"Bypass","d":false}]},{"page":"About","pars":[{"n":"Version","l":"Version","s":"Str","t":"Version","ro":1,"d":"1.0.0"},{"n":"Module","l":"Module","s":"Str","t":"Module","ro":1,"d":"chromaFX · Módulo 6 · FX"},{"n":"Author","l":"Author","s":"Str","t":"Author","ro":1,"sec":1,"d":"l1vmet3s.av"},{"n":"License","l":"License","s":"Str","t":"License","ro":1,"d":"CC BY 4.0 · Creative Commons Attribution 4.0 International"},{"n":"Attribution","l":"Attribution","s":"Str","t":"Attribution","ro":1,"d":"chromaFX 1.0.0 by l1vmet3s.av, CC BY 4.0"},{"n":"Licenseurl","l":"License URL","s":"Str","t":"Licenseurl","ro":1,"d":"https://creativecommons.org/licenses/by/4.0/"}]}],"net":[{"n":"in1","ty":"inTOP","f":"TOP","x":-625,"y":100,"w":130,"h":90},{"n":"out1","ty":"outTOP","f":"TOP","x":300,"y":0,"w":130,"h":90,"i":["switch1"]},{"n":"glsl1","ty":"glslTOP","f":"TOP","x":-400,"y":0,"w":130,"h":90,"i":["in1"],"e":[["vec0valuex","parent().par.Amount"],["vec1valuex","parent().par.Mode.menuIndex"],["vec2valuex","parent().par.Centerx"],["vec2valuey","parent().par.Centery"],["vec3valuex","parent().par.Angle"],["vec4valuex","parent().par.Falloff"]],"rf":["glsl1_pixel","glsl1_compute"]},{"n":"cross1","ty":"crossTOP","f":"TOP","x":-100,"y":125,"w":130,"h":90,"i":["in1","glsl1"],"e":[["cross","parent().par.Drywet"]]},{"n":"switch1","ty":"switchTOP","f":"TOP","x":100,"y":0,"w":130,"h":90,"i":["cross1","in1"],"e":[["index","parent().par.Bypass"]]},{"n":"glsl1_info","ty":"infoDAT","f":"DAT","x":-240,"y":-120,"w":130,"h":90,"dk":"glsl1","rf":["glsl1"]},{"n":"glsl1_pixel","ty":"textDAT","f":"DAT","x":-400,"y":-120,"w":130,"h":90,"dk":"glsl1"},{"n":"glsl1_compute","ty":"textDAT","f":"DAT","x":-80,"y":-120,"w":130,"h":90,"dk":"glsl1"}],"notes":{"Amount":"Cuánto se separan. 1 = un 10 % del ancho","Mode":"Radial: desde un centro, crece hacia los bordes · Directional: igual en toda la imagen","Centerx":"Centro del modo Radial, en horizontal","Centery":"Centro del modo Radial, en vertical","Angle":"Dirección del modo Directional, en grados","Falloff":"Curva del modo Radial: 1 = crece en línea recta; más alto = centro limpio y bordes rotos","Drywet":"Mezcla entre la imagen original (0) y el efecto (1)","Bypass":"Deja pasar la entrada tal cual: el shader no se procesa","Version":"Versión del módulo","Module":"Nombre original del módulo","Author":"Firma","License":"Puedes usarlo, cambiarlo y compartirlo citando a l1vmet3s.av","Attribution":"Texto para citar","Licenseurl":"La licencia entera"},"types":{"crossTOP":["Fos entre dues imatges: el Dry/Wet.","Fundido entre dos imágenes: el Dry/Wet.","Crossfades two images: the Dry/Wet."],"glslTOP":["Un shader: un petit programa que s'executa per a cada píxel a la GPU.","Un shader: un pequeño programa que se ejecuta para cada píxel en la GPU.","A shader: a small program run for every pixel on the GPU."],"inTOP":["Entrada d'imatge del mòdul.","Entrada de imagen del módulo.","The module's image input."],"infoDAT":["Informa d'un altre operador: aquí, els errors de compilació del shader.","Informa de otro operador: aquí, los errores de compilación del shader.","Reports on another operator: here, the shader's compile errors."],"outTOP":["Sortida d'imatge del mòdul.","Salida de imagen del módulo.","The module's image output."],"switchTOP":["Tria una imatge. La que no es tria no es calcula.","Elige una imagen. La que no se elige no se calcula.","Picks an image. The one not picked isn't computed."],"textDAT":["Text: codi Python, un shader o una nota.","Texto: código Python, un shader o una nota.","Text: Python code, a shader or a note."]}}</script>
+</main>
+<div class="wrap"><footer><span>l1vmet3s.av · <a href="https://github.com/l1vmet3s/touchdesigner">GitHub</a></span><span class="cc"><b>CC BY 4.0</b> <span data-l="ca" lang="ca"><a href="https://creativecommons.org/licenses/by/4.0/deed.ca">Creative Commons Reconeixement 4.0</a></span><span data-l="es" lang="es"><a href="https://creativecommons.org/licenses/by/4.0/deed.es">Creative Commons Reconocimiento 4.0</a></span><span data-l="en" lang="en"><a href="https://creativecommons.org/licenses/by/4.0/deed.en">Creative Commons Attribution 4.0</a></span></span></footer></div>
+<script src="docs.js"></script>
+</body>
+</html>

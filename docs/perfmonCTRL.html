@@ -1,0 +1,627 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>perfmonCTRL · l1vmet3s.av</title>
+<meta name="description" content="The computer&#x27;s performance on the node itself: FPS, CPU, RAM and GPU with value, bar and graph.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Redaction+35:ital,wght@0,400;0,700;1,400&family=Datatype:wdth,wght@50..100,100..900&display=swap">
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+<div class="top"><div class="wrap"><a class="brand" href="index.html">l1vmet3s<span>.av</span></a><nav><a href="index.html" aria-current="page"><span data-l="ca" lang="ca">Mòduls</span><span data-l="es" lang="es">Módulos</span><span data-l="en" lang="en">Modules</span></a><a href="news.html"><span data-l="ca" lang="ca">Novetats</span><span data-l="es" lang="es">Novedades</span><span data-l="en" lang="en">News</span></a><a href="start.html"><span data-l="ca" lang="ca">Començar</span><span data-l="es" lang="es">Empezar</span><span data-l="en" lang="en">Start</span></a><a href="concepts.html"><span data-l="ca" lang="ca">Idees</span><span data-l="es" lang="es">Ideas</span><span data-l="en" lang="en">Ideas</span></a><a href="method.html"><span data-l="ca" lang="ca">Taller</span><span data-l="es" lang="es">Taller</span><span data-l="en" lang="en">Workshop</span></a></nav>
+<div class="langs" role="group" aria-label="Idioma"><button data-lang="ca">CA</button><button data-lang="es">ES</button><button data-lang="en">EN</button></div></div></div>
+<main>
+<div class="r-ctrl"><header class="wrap mh"><div class="crumb"><a href="index.html"><span data-l="ca" lang="ca">Mòduls</span><span data-l="es" lang="es">Módulos</span><span data-l="en" lang="en">Modules</span></a><span>/</span><a href="index.html?fam=CTRL#moduls">CTRL</a></div>
+<h1>perfmon<i>CTRL</i></h1><p class="lead"><span data-l="ca" lang="ca">El rendiment de l&#x27;ordinador al mateix node: FPS, CPU, RAM i GPU amb valor, barra i gràfica.</span><span data-l="es" lang="es">El rendimiento del ordenador en el propio nodo: FPS, CPU, RAM y GPU con valor, barra y gráfica.</span><span data-l="en" lang="en">The computer&#x27;s performance on the node itself: FPS, CPU, RAM and GPU with value, bar and graph.</span></p>
+<div class="facts"><span>v<b>1.0.0</b></span><span><b>28</b> <span data-l="ca" lang="ca">controls</span><span data-l="es" lang="es">controles</span><span data-l="en" lang="en">controls</span></span><span><b>19</b> <span data-l="ca" lang="ca">operadors</span><span data-l="es" lang="es">operadores</span><span data-l="en" lang="en">operators</span></span><span><b>569</b> <span data-l="ca" lang="ca">línies de codi</span><span data-l="es" lang="es">líneas de código</span><span data-l="en" lang="en">lines of code</span></span><span><b>14</b> KB</span></div><div class="getbar"><a class="btn primary" href="../tox/CTRL/perfmonCTRL.tox" download><span data-l="ca" lang="ca">Baixa</span><span data-l="es" lang="es">Descargar</span><span data-l="en" lang="en">Download</span> perfmonCTRL.tox</a></div></header>
+<div class="wrap mbody"><aside class="rail"><ol><li><a href="#look"><span data-l="ca" lang="ca">Mirar</span><span data-l="es" lang="es">Mirar</span><span data-l="en" lang="en">Look</span></a></li><li><a href="#use"><span data-l="ca" lang="ca">Usar</span><span data-l="es" lang="es">Usar</span><span data-l="en" lang="en">Use</span></a></li><li><a href="#pars"><span data-l="ca" lang="ca">Paràmetres</span><span data-l="es" lang="es">Parámetros</span><span data-l="en" lang="en">Parameters</span></a></li><li><a href="#understand"><span data-l="ca" lang="ca">Entendre</span><span data-l="es" lang="es">Entender</span><span data-l="en" lang="en">Understand</span></a></li><li><a href="#inside"><span data-l="ca" lang="ca">Per dins</span><span data-l="es" lang="es">Por dentro</span><span data-l="en" lang="en">Inside</span></a></li><li><a href="#workshop"><span data-l="ca" lang="ca">Taller</span><span data-l="es" lang="es">Taller</span><span data-l="en" lang="en">Workshop</span></a></li></ol></aside><div>
+<section id="look" aria-label="Look">
+<div class="mimg tile"><img src="img/perfmonCTRL.webp" width="640" height="384" alt="perfmonCTRL"></div>
+<div class="ports"><ul><li><em><span data-l="ca" lang="ca">sense entrades</span><span data-l="es" lang="es">sin entradas</span><span data-l="en" lang="en">no inputs</span></em></li></ul><div class="bx">perfmonCTRL</div><ul class="o"><li><b>out1</b><span class="fm">CHOP</span><em>performance</em></li></ul></div></section>
+<section id="use"><div class="sec-head"><h2><span data-l="ca" lang="ca">Usar</span><span data-l="es" lang="es">Usar</span><span data-l="en" lang="en">Use</span></h2></div><div class="stackv">
+<div class="try"><b><span data-l="ca" lang="ca">Prova això</span><span data-l="es" lang="es">Prueba esto</span><span data-l="en" lang="en">Try this</span></b><p><span data-l="ca" lang="ca">Carrega un mòdul pesant i mira la gràfica: cada mostra guarda el seu color, així l&#x27;estrebada queda marcada.</span><span data-l="es" lang="es">Carga un módulo pesado y mira la gráfica: cada muestra guarda su color, así el tirón queda marcado.</span><span data-l="en" lang="en">Load a heavy module and watch the graph: each sample keeps its colour, so the stutter stays marked.</span></p></div>
+<p class="esn"><span data-l="ca" lang="ca">Aquesta part és en castellà.</span><span data-l="es" lang="es"></span><span data-l="en" lang="en">This part is in Spanish.</span></p>
+<div class="md" lang="es"><ol><li>Arrastrar <code>tox/CTRL/perfmonCTRL.tox</code>. Al cargar rellena Info y empieza a medir; el tile del nodo es el display.</li><li><b>Update Rate</b>: 1 Hz (defecto) basta para vigilar; 4 Hz da una gráfica más fina. <b>Smooth</b> 0 para ver cada muestra tal cual.</li><li><b>Show</b>: quitar las filas que no interesen (el tile se encoge y <code>level</code> solo cuenta las visibles).</li><li><b>Alerts</b>: ajustar los umbrales; FPS en % de los fps del proyecto.</li><li>Leer de lejos: verde bien, ámbar aviso, rojo alerta; la gráfica guarda los tramos malos de los últimos History s. En CPU, fijarse en <code>TD x / presupuesto ms</code>: si se acerca al presupuesto, TouchDesigner va al límite aunque el sistema marque poco.</li><li><code>out1</code> para un LED o lógica: <code>level</code> (0 / 1 / 2) o cualquier métrica (−1 = no disponible).</li><li>Reset Dropped / Peaks pone a cero los frames perdidos (y vuelve a buscar la GPU NVIDIA).</li></ol></div>
+</div></section>
+<section id="pars"><div class="sec-head"><h2><span data-l="ca" lang="ca">Paràmetres</span><span data-l="es" lang="es">Parámetros</span><span data-l="en" lang="en">Parameters</span></h2></div><p class="hint" style="margin-bottom:16px"><span data-l="ca" lang="ca">El panell real del mòdul amb els seus valors per defecte. Prem una fila per saber què fa; les notes són en castellà.</span><span data-l="es" lang="es">El panel real del módulo con sus valores por defecto. Pulsa una fila para saber qué hace.</span><span data-l="en" lang="en">The module's real panel with its default values. Press a row to see what it does; notes are in Spanish.</span></p><div class="pp" id="panel"></div></section>
+<section id="understand"><div class="sec-head"><h2><span data-l="ca" lang="ca">Entendre</span><span data-l="es" lang="es">Entender</span><span data-l="en" lang="en">Understand</span></h2></div><div class="stackv"><p class="big"><span data-l="ca" lang="ca">Pregunta directament a Windows i al driver de la targeta gràfica, i compta els frames que han passat de debò en lloc de fiar-se del que hauria de passar.</span><span data-l="es" lang="es">Pregunta directamente a Windows y al driver de la tarjeta gráfica, y cuenta los frames que han pasado de verdad en lugar de fiarse de lo que debería pasar.</span><span data-l="en" lang="en">It asks Windows and the graphics driver directly, and counts the frames that really happened instead of trusting what should happen.</span></p>
+<p class="esn"><span data-l="ca" lang="ca">Aquesta part és en castellà.</span><span data-l="es" lang="es"></span><span data-l="en" lang="en">This part is in Spanish.</span></p><div class="cards" lang="es"><div class="card"><h3>Con más detalle</h3><p>Lee Windows y el driver de NVIDIA directamente, sin instalar nada, y mide los FPS contando frames de verdad. Toma de 1 a 10 muestras por segundo y el display solo se redibuja con cada muestra, así que no cambia lo que mide (unos 9 µs por frame). Cada punto de la gráfica guarda su color: un tirón de hace 20 segundos sigue marcado en rojo. El uso de GPU solo en tarjetas NVIDIA; en otras sale &quot;—&quot; y el resto funciona.</p></div><div class="card"><h3>La idea</h3><p>Saber de un vistazo, en directo, si el ordenador va sobrado o al límite y por qué, y avisar o bajar calidad con la salida level.</p></div></div>
+<h3><span data-l="ca" lang="ca">Les idees que hi ha a sota</span><span data-l="es" lang="es">Las ideas que hay debajo</span><span data-l="en" lang="en">The ideas underneath</span></h3><div class="mate"><a href="concepts.html#textures"><span data-l="ca" lang="ca">Imatges com a dades</span><span data-l="es" lang="es">Imágenes como datos</span><span data-l="en" lang="en">Images as data</span></a></div>
+</div></section>
+<section id="inside"><div class="sec-head"><h2><span data-l="ca" lang="ca">Per dins</span><span data-l="es" lang="es">Por dentro</span><span data-l="en" lang="en">Inside</span></h2></div><div class="netbar" id="netbar"></div><div class="inside"><div class="net" id="net"></div><aside class="info" id="netinfo" aria-live="polite"></aside></div>
+<div style="margin-top:24px"><p class="esn"><span data-l="ca" lang="ca">Aquesta part és en castellà.</span><span data-l="es" lang="es"></span><span data-l="en" lang="en">This part is in Spanish.</span></p>
+<details class="fold "><summary>El recorrido de la señal <small>esquema en texto</small></summary><div class="in md"><pre class="code">perform (Perform CHOP: msec, cpumsec, gpu_mem_used, cpu_mem_used de TouchDesigner) ┐
+Windows por ctypes (GetSystemTimes, GlobalMemoryStatusEx) · NVIDIA por ctypes (nvml.dll) ┴→ util.watch / util.sample
+vals (Constant CHOP: un canal por métrica) → null_out → out1
+levels (Constant CHOP: nivel por fila) · tile_rows (Constant CHOP: métrica, nivel, barra y umbrales de cada fila visible)
+hist_tick (Constant CHOP, cambia en cada muestra) → hist (Script TOP: historial L × 4, rgba32f)
+tile_big → text_big (Text TOP 34 px) · tile_small → text_small (Text TOP 16 px)
+hist + text_big + text_small → tile_glsl → null_tile (opviewer)
+util (lógica) · parexec (Active, Reset, Show*, History, Rate) · exec (onStart / onCreate → refresh; onFrameStart → watch)</pre></div></details>
+<details class="fold "><summary>Operador a operador <small>configuración clave</small></summary><div class="in md"><div class="table-wrap"><table><thead><tr><th>Operador</th><th>Configuración clave</th></tr></thead><tbody><tr><td><code>perform</code></td><td>Perform CHOP con <code>fps</code>, <code>msec</code>, <code>cpumsec</code>, <code>gpumemused</code>, <code>cpumemused</code>; el resto Off (<code>gputemp</code> &quot;Slow&quot; Off: la temperatura sale de NVML; <code>droppedframes</code> es por frame)</td></tr><tr><td><code>vals</code> / <code>null_out</code> / <code>out1</code></td><td>Constant CHOP con los 17 canales (escritos solo si cambian, −1 = no disponible)</td></tr><tr><td><code>levels</code></td><td>Constant CHOP <code>fps cpu ram gpu</code> (0 / 1 / 2)</td></tr><tr><td><code>tile_rows</code></td><td>Constant CHOP <code>r0m r0lv r0bar r0w r0a … r3a rows fill</code>: por fila visible, métrica, nivel (−1 = Off), barra, umbrales; filas y muestras con datos</td></tr><tr><td><code>hist_tick</code></td><td>Constant CHOP <code>tick</code>: +1 en cada muestra (hace cocinar <code>hist</code>)</td></tr><tr><td><code>hist</code></td><td>Script TOP rgba32f con <code>hist_callbacks</code>: copia <code>util.hist_array</code> (fila = métrica, columna = de la muestra más vieja a la más nueva; r valor 0..1, g nivel, b válido)</td></tr><tr><td><code>tile_big</code> / <code>text_big</code></td><td>Spec DAT → Text TOP 640 × alto, Arial bold 34 px, blanco sobre transparente (los valores)</td></tr><tr><td><code>tile_small</code> / <code>text_small</code></td><td>Igual a 16 px (nombre de la fila y dato secundario)</td></tr><tr><td><code>tile_glsl</code> / <code>null_tile</code></td><td>GLSL 640 × (96 × filas) con <code>tile_shader</code>, <code>inputfiltertype</code> nearest; uniforms <code>uM uL uB uW uA</code> (por fila) y <code>uN</code>; <code>opviewer = ./null_tile</code></td></tr><tr><td><code>util</code></td><td>Texto Python (build1 + build2 tras su marca)</td></tr><tr><td><code>parexec</code></td><td>Parameter Execute sobre <code>..</code>: <code>Active Reset Showfps Showcpu Showram Showgpu History Rate</code></td></tr><tr><td><code>exec</code></td><td>Execute DAT: onStart / onCreate → <code>util.refresh</code>; onFrameStart → <code>util.watch</code> (9 µs)</td></tr></tbody></table></div></div></details>
+</div>
+</section>
+<section id="workshop"><div class="sec-head"><h2><span data-l="ca" lang="ca">Taller</span><span data-l="es" lang="es">Taller</span><span data-l="en" lang="en">Workshop</span></h2></div><div class="stackv">
+<h3><span data-l="ca" lang="ca">El codi</span><span data-l="es" lang="es">El código</span><span data-l="en" lang="en">The code</span></h3><div><details class="fold src" id="src-exec"><summary><code>exec</code> <small>python · 18 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python">def onStart():
+	op(&#x27;util&#x27;).module.refresh(parent())
+	return
+
+def onCreate():
+	op(&#x27;util&#x27;).module.refresh(parent())
+	return
+
+def onExit():
+	return
+
+def onFrameStart(frame):
+	op(&#x27;util&#x27;).module.watch(parent())
+	return
+
+def onFrameEnd(frame):
+	return
+</pre></details><details class="fold src" id="src-util"><summary><code>util</code> <small>python · 458 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python"># perfmonCTRL util — fase 1: medición y out1
+import time, os, math, ctypes
+from ctypes import wintypes
+
+CHANS = (&#x27;fps&#x27;, &#x27;fps_target&#x27;, &#x27;frame_ms&#x27;, &#x27;frame_max_ms&#x27;, &#x27;td_cpu_ms&#x27;, &#x27;dropped&#x27;, &#x27;dropped_10s&#x27;,
+		 &#x27;cpu&#x27;, &#x27;ram&#x27;, &#x27;ram_used_gb&#x27;, &#x27;td_ram_gb&#x27;, &#x27;gpu&#x27;, &#x27;vram&#x27;, &#x27;vram_used_gb&#x27;, &#x27;td_vram_gb&#x27;, &#x27;gpu_temp&#x27;, &#x27;level&#x27;)
+ROWS = (&#x27;fps&#x27;, &#x27;cpu&#x27;, &#x27;ram&#x27;, &#x27;gpu&#x27;)
+NA = -1.0
+STATE = {}
+SYS = {}           # recursos del sistema compartidos por todas las instancias (kernel32, NVML)
+
+def st(comp):
+	return STATE.setdefault(comp.path, {})
+
+def _set(p, v):
+	if p.eval() != v:
+		p.val = v
+
+def _ro(p, v):
+	if p.eval() != v:
+		p.readOnly = False
+		p.val = v
+		p.readOnly = True
+
+# ---------- Windows ----------
+class _FT(ctypes.Structure):
+	_fields_ = [(&#x27;lo&#x27;, wintypes.DWORD), (&#x27;hi&#x27;, wintypes.DWORD)]
+
+class _MEM(ctypes.Structure):
+	_fields_ = [(&#x27;dwLength&#x27;, wintypes.DWORD), (&#x27;dwMemoryLoad&#x27;, wintypes.DWORD),
+				(&#x27;ullTotalPhys&#x27;, ctypes.c_ulonglong), (&#x27;ullAvailPhys&#x27;, ctypes.c_ulonglong),
+				(&#x27;ullTotalPageFile&#x27;, ctypes.c_ulonglong), (&#x27;ullAvailPageFile&#x27;, ctypes.c_ulonglong),
+				(&#x27;ullTotalVirtual&#x27;, ctypes.c_ulonglong), (&#x27;ullAvailVirtual&#x27;, ctypes.c_ulonglong),
+				(&#x27;ullAvailExtendedVirtual&#x27;, ctypes.c_ulonglong)]
+
+def _k32():
+	if &#x27;k32&#x27; not in SYS:
+		try:
+			SYS[&#x27;k32&#x27;] = ctypes.windll.kernel32
+		except Exception as e:
+			print(&#x27;perfmonCTRL: sin kernel32&#x27;, e)
+			SYS[&#x27;k32&#x27;] = None
+	return SYS[&#x27;k32&#x27;]
+
+def cpu_times():
+	# (idle, total) del sistema en unidades de 100 ns; None si no se puede leer
+	k = _k32()
+	if k is None:
+		return None
+	i, kk, u = _FT(), _FT(), _FT()
+	if not k.GetSystemTimes(ctypes.byref(i), ctypes.byref(kk), ctypes.byref(u)):
+		return None
+	f = lambda x: (x.hi &lt;&lt; 32) | x.lo
+	return f(i), f(kk) + f(u)
+
+def ram():
+	# (% en uso, usada GB, total GB)
+	k = _k32()
+	if k is None:
+		return NA, NA, NA
+	m = _MEM()
+	m.dwLength = ctypes.sizeof(_MEM)
+	if not k.GlobalMemoryStatusEx(ctypes.byref(m)):
+		return NA, NA, NA
+	g = float(2 ** 30)
+	return float(m.dwMemoryLoad), (m.ullTotalPhys - m.ullAvailPhys) / g, m.ullTotalPhys / g
+
+def cpu_name():
+	try:
+		import winreg
+		key = chr(92).join((&#x27;HARDWARE&#x27;, &#x27;DESCRIPTION&#x27;, &#x27;System&#x27;, &#x27;CentralProcessor&#x27;, &#x27;0&#x27;))
+		k = winreg.OpenKey(winreg.HKEY_LOCAL_MACHINE, key)
+		return str(winreg.QueryValueEx(k, &#x27;ProcessorNameString&#x27;)[0]).strip()
+	except Exception:
+		return &#x27;unknown&#x27;
+
+# ---------- NVIDIA (nvml.dll, viene con el driver) ----------
+class _UTIL(ctypes.Structure):
+	_fields_ = [(&#x27;gpu&#x27;, ctypes.c_uint), (&#x27;memory&#x27;, ctypes.c_uint)]
+
+class _VMEM(ctypes.Structure):
+	_fields_ = [(&#x27;total&#x27;, ctypes.c_ulonglong), (&#x27;free&#x27;, ctypes.c_ulonglong), (&#x27;used&#x27;, ctypes.c_ulonglong)]
+
+class _VMEM2(ctypes.Structure):
+	# la v2 separa la memoria reservada por el driver (la v1 la cuenta como usada: ~150 MB de más frente a nvidia-smi)
+	_fields_ = [(&#x27;version&#x27;, ctypes.c_uint), (&#x27;total&#x27;, ctypes.c_ulonglong), (&#x27;reserved&#x27;, ctypes.c_ulonglong),
+				(&#x27;free&#x27;, ctypes.c_ulonglong), (&#x27;used&#x27;, ctypes.c_ulonglong)]
+
+def vmem(d, h):
+	# (usada, total) en bytes; v2 si el driver la tiene, si no v1; None si falla
+	try:
+		m = _VMEM2()
+		m.version = ctypes.sizeof(_VMEM2) | (2 &lt;&lt; 24)
+		if d.nvmlDeviceGetMemoryInfo_v2(h, ctypes.byref(m)) == 0 and m.total &gt; 0:
+			return m.used, m.total
+	except Exception:
+		pass
+	m = _VMEM()
+	if d.nvmlDeviceGetMemoryInfo(h, ctypes.byref(m)) == 0 and m.total &gt; 0:
+		return m.used, m.total
+	return None
+
+def nvml(retry=False):
+	# {&#x27;dll&#x27;, &#x27;h&#x27;, &#x27;name&#x27;} o None (GPU no NVIDIA o sin driver); se intenta una vez (o con Reset)
+	if &#x27;nv&#x27; in SYS and not retry:
+		return SYS[&#x27;nv&#x27;]
+	SYS[&#x27;nv&#x27;] = None
+	paths = [os.path.join(os.environ.get(&#x27;SystemRoot&#x27;, &#x27;C:&#x27; + chr(92) + &#x27;Windows&#x27;), &#x27;System32&#x27;, &#x27;nvml.dll&#x27;),
+			 os.path.join(os.environ.get(&#x27;ProgramFiles&#x27;, &#x27;&#x27;), &#x27;NVIDIA Corporation&#x27;, &#x27;NVSMI&#x27;, &#x27;nvml.dll&#x27;)]
+	for p in paths:
+		if not os.path.exists(p):
+			continue
+		try:
+			d = ctypes.WinDLL(p)
+			if d.nvmlInit_v2() != 0:
+				continue
+			h = ctypes.c_void_p()
+			if d.nvmlDeviceGetHandleByIndex_v2(0, ctypes.byref(h)) != 0:
+				continue
+			nb = ctypes.create_string_buffer(96)
+			d.nvmlDeviceGetName(h, nb, 96)
+			SYS[&#x27;nv&#x27;] = {&#x27;dll&#x27;: d, &#x27;h&#x27;: h, &#x27;name&#x27;: nb.value.decode(&#x27;utf-8&#x27;, &#x27;replace&#x27;)}
+			break
+		except Exception as e:
+			print(&#x27;perfmonCTRL: NVML&#x27;, p, e)
+	return SYS[&#x27;nv&#x27;]
+
+def gpu():
+	# (% uso, VRAM %, VRAM usada GB, total GB, temperatura C); NA lo que no se pueda leer
+	nv = nvml()
+	if nv is None:
+		return NA, NA, NA, NA, NA
+	d, h = nv[&#x27;dll&#x27;], nv[&#x27;h&#x27;]
+	u, t = _UTIL(), ctypes.c_uint()
+	g = float(2 ** 30)
+	use = float(u.gpu) if d.nvmlDeviceGetUtilizationRates(h, ctypes.byref(u)) == 0 else NA
+	mm = vmem(d, h)
+	if mm is not None:
+		vp, vu, vt = 100.0 * mm[0] / mm[1], mm[0] / g, mm[1] / g
+	else:
+		vp = vu = vt = NA
+	temp = float(t.value) if d.nvmlDeviceGetTemperature(h, 0, ctypes.byref(t)) == 0 else NA
+	return use, vp, vu, vt, temp
+
+# ---------- muestreo ----------
+def level_hi(v, warn, alert):
+	# nivel para algo que es peor cuanto más alto (carga, temperatura); NA = 0
+	if v &lt; 0:
+		return 0
+	return 2 if v &gt;= alert else (1 if v &gt;= warn else 0)
+
+def levels(comp, v):
+	p = comp.par
+	tgt = v[&#x27;fps_target&#x27;] if v[&#x27;fps_target&#x27;] &gt; 0 else 60.0
+	r = 100.0 * v[&#x27;fps&#x27;] / tgt
+	lf = 2 if r &lt; p.Fpsalert.eval() else (1 if r &lt; p.Fpswarn.eval() else 0)
+	lw, la = p.Loadwarn.eval(), p.Loadalert.eval()
+	lc = level_hi(v[&#x27;cpu&#x27;], lw, la)
+	lr = level_hi(v[&#x27;ram&#x27;], lw, la)
+	lg = max(level_hi(v[&#x27;gpu&#x27;], lw, la), level_hi(v[&#x27;vram&#x27;], lw, la),
+			 level_hi(v[&#x27;gpu_temp&#x27;], p.Tempwarn.eval(), p.Tempalert.eval()))
+	return {&#x27;fps&#x27;: lf, &#x27;cpu&#x27;: lc, &#x27;ram&#x27;: lr, &#x27;gpu&#x27;: lg}
+
+def smooth(s, name, val, dt, tau):
+	# media exponencial con el dt real; NA pasa tal cual (y reinicia)
+	prev = s[&#x27;sm&#x27;].get(name)
+	if val &lt; 0 or prev is None or prev &lt; 0 or tau &lt;= 0:
+		s[&#x27;sm&#x27;][name] = val
+		return val
+	a = 1.0 - math.exp(-dt / tau)
+	s[&#x27;sm&#x27;][name] = prev + (val - prev) * a
+	return s[&#x27;sm&#x27;][name]
+
+def sample(comp, t):
+	s = st(comp)
+	dt = max(1e-3, t - s[&#x27;t_sample&#x27;])
+	s[&#x27;t_sample&#x27;] = t
+	tau = float(comp.par.Smooth.eval())
+	v = {}
+	# FPS: frames de verdad desde la última muestra; tiempo de frame (cook) medio y máximo del Perform CHOP
+	fr = max(1, s[&#x27;acc_n&#x27;])
+	v[&#x27;fps&#x27;] = smooth(s, &#x27;fps&#x27;, s[&#x27;acc_n&#x27;] / dt, dt, tau)
+	v[&#x27;fps_target&#x27;] = float(project.cookRate)
+	v[&#x27;frame_ms&#x27;] = smooth(s, &#x27;frame_ms&#x27;, s[&#x27;acc_ms&#x27;] / fr, dt, tau)
+	# el peor frame de los últimos 2 s (sin suavizar: con la media suavizada, un máximo de una sola muestra salía menor)
+	mx = s.setdefault(&#x27;maxes&#x27;, [])
+	mx.append((t, s[&#x27;acc_max&#x27;]))
+	while mx and t - mx[0][0] &gt; 2.0:
+		mx.pop(0)
+	v[&#x27;frame_max_ms&#x27;] = max(m for _, m in mx)
+	v[&#x27;td_cpu_ms&#x27;] = smooth(s, &#x27;td_cpu_ms&#x27;, s[&#x27;acc_cpu&#x27;] / fr, dt, tau)
+	s[&#x27;acc_n&#x27;] = 0
+	s[&#x27;acc_ms&#x27;] = s[&#x27;acc_cpu&#x27;] = s[&#x27;acc_max&#x27;] = 0.0
+	# frames perdidos: total desde Reset y en los últimos 10 s
+	drops = s[&#x27;drops&#x27;]
+	while drops and t - drops[0][0] &gt; 10.0:
+		drops.pop(0)
+	v[&#x27;dropped&#x27;] = float(s[&#x27;dropped&#x27;])
+	v[&#x27;dropped_10s&#x27;] = float(sum(n for _, n in drops))
+	# CPU del sistema
+	ct = cpu_times()
+	cpu = NA
+	if ct is not None and s.get(&#x27;ct&#x27;) is not None:
+		di, dtot = ct[0] - s[&#x27;ct&#x27;][0], ct[1] - s[&#x27;ct&#x27;][1]
+		if dtot &gt; 0:
+			cpu = max(0.0, min(100.0, 100.0 * (1.0 - di / dtot)))
+	s[&#x27;ct&#x27;] = ct
+	v[&#x27;cpu&#x27;] = smooth(s, &#x27;cpu&#x27;, cpu, dt, tau)
+	# RAM
+	rp, ru, rt = ram()
+	v[&#x27;ram&#x27;], v[&#x27;ram_used_gb&#x27;] = rp, ru
+	pf = comp.op(&#x27;perform&#x27;)
+	def pv(name):
+		c = pf.chan(name)
+		return float(c.eval()) if c is not None else NA
+	tr = pv(&#x27;cpu_mem_used&#x27;)
+	v[&#x27;td_ram_gb&#x27;] = tr / 1024.0 if tr &gt;= 0 else NA
+	# GPU
+	gu, vp, vu, vt, temp = gpu()
+	v[&#x27;gpu&#x27;] = smooth(s, &#x27;gpu&#x27;, gu, dt, tau)
+	v[&#x27;vram&#x27;], v[&#x27;vram_used_gb&#x27;] = vp, vu
+	tv = pv(&#x27;gpu_mem_used&#x27;)
+	v[&#x27;td_vram_gb&#x27;] = tv / 1024.0 if tv &gt;= 0 else NA
+	v[&#x27;gpu_temp&#x27;] = temp
+	# niveles: el peor de las filas que se muestran
+	lv = levels(comp, v)
+	show = {&#x27;fps&#x27;: comp.par.Showfps.eval(), &#x27;cpu&#x27;: comp.par.Showcpu.eval(),
+			&#x27;ram&#x27;: comp.par.Showram.eval(), &#x27;gpu&#x27;: comp.par.Showgpu.eval()}
+	v[&#x27;level&#x27;] = float(max([lv[k] for k in ROWS if show[k]] or [0]))
+	s[&#x27;v&#x27;], s[&#x27;lv&#x27;], s[&#x27;rt&#x27;], s[&#x27;vt&#x27;] = v, lv, rt, vt
+	write(comp, v, lv)
+	for f in SAMPLE_HOOKS:
+		f(comp, v, lv)
+
+SAMPLE_HOOKS = []    # enganche de la fase 2 (historial y tile): f(comp, valores, niveles)
+
+def write(comp, v, lv):
+	vc = comp.op(&#x27;vals&#x27;)
+	for i, n in enumerate(CHANS):
+		x = v.get(n, NA)
+		x = round(x, 3) if x &gt;= 0 else NA
+		_set(getattr(vc.par, &#x27;const%dvalue&#x27; % i), x)
+	lc = comp.op(&#x27;levels&#x27;)
+	for i, n in enumerate(ROWS):
+		_set(getattr(lc.par, &#x27;const%dvalue&#x27; % i), float(lv[n]))
+
+def info(comp):
+	s = st(comp)
+	_ro(comp.par.Cpuname, cpu_name())
+	_ro(comp.par.Cores, str(os.cpu_count() or &#x27;&#x27;))
+	rp, ru, rt = ram()
+	_ro(comp.par.Ramtotal, &#x27;%.1f GB&#x27; % rt if rt &gt; 0 else &#x27;unknown&#x27;)
+	nv = nvml()
+	_ro(comp.par.Gpuname, nv[&#x27;name&#x27;] if nv else &#x27;unknown (not NVIDIA)&#x27;)
+	_ro(comp.par.Gpustatus, &#x27;NVIDIA (usage, VRAM, temperature)&#x27; if nv else &#x27;GPU usage not available: only NVIDIA&#x27;)
+
+def reset(comp):
+	s = st(comp)
+	s[&#x27;dropped&#x27;] = 0
+	s[&#x27;drops&#x27;] = []
+	s[&#x27;sm&#x27;] = {}
+	nvml(retry=True)
+	info(comp)
+
+def refresh(comp):
+	STATE.pop(comp.path, None)
+	s = st(comp)
+	t = time.perf_counter()
+	s.update({&#x27;t_sample&#x27;: t, &#x27;t_frame&#x27;: None, &#x27;f_last&#x27;: absTime.frame, &#x27;acc_n&#x27;: 0, &#x27;acc_ms&#x27;: 0.0, &#x27;acc_cpu&#x27;: 0.0,
+			  &#x27;acc_max&#x27;: 0.0, &#x27;dropped&#x27;: 0, &#x27;drops&#x27;: [], &#x27;sm&#x27;: {}, &#x27;ct&#x27;: cpu_times()})
+	info(comp)
+	status(comp)
+
+def status(comp):
+	_ro(comp.par.Status, &#x27;Monitoring&#x27; if comp.par.Active.eval() else &#x27;Off&#x27;)
+
+def watch(comp):
+	# cada frame: cuenta frames, frames perdidos y el tiempo de cook; cada 1 / Rate s, una muestra
+	s = st(comp)
+	if &#x27;acc_n&#x27; not in s:
+		refresh(comp)
+		return
+	if not comp.par.Active.eval():
+		return
+	f = absTime.frame
+	gap = f - s[&#x27;f_last&#x27;]
+	s[&#x27;f_last&#x27;] = f
+	if gap &gt; 1:
+		s[&#x27;dropped&#x27;] += gap - 1
+		s[&#x27;drops&#x27;].append((time.perf_counter(), gap - 1))
+	pf = comp.op(&#x27;perform&#x27;)
+	c1, c2 = pf.chan(&#x27;msec&#x27;), pf.chan(&#x27;cpumsec&#x27;)
+	ms = float(c1.eval()) if c1 is not None else 0.0
+	s[&#x27;acc_n&#x27;] += 1
+	s[&#x27;acc_ms&#x27;] += ms
+	s[&#x27;acc_cpu&#x27;] += float(c2.eval()) if c2 is not None else 0.0
+	if ms &gt; s[&#x27;acc_max&#x27;]:
+		s[&#x27;acc_max&#x27;] = ms
+	t = time.perf_counter()
+	if t - s[&#x27;t_sample&#x27;] &gt;= 1.0 / float(comp.par.Rate.eval()):
+		sample(comp, t)
+
+def on_par(comp, par):
+	if par.name == &#x27;Active&#x27;:
+		s = st(comp)
+		s[&#x27;t_sample&#x27;] = time.perf_counter()
+		s[&#x27;acc_n&#x27;] = 0
+		s[&#x27;acc_ms&#x27;] = s[&#x27;acc_cpu&#x27;] = s[&#x27;acc_max&#x27;] = 0.0
+		s[&#x27;f_last&#x27;] = absTime.frame
+		s[&#x27;ct&#x27;] = cpu_times()
+		status(comp)
+
+def on_pulse(comp, par):
+	if par.name == &#x27;Reset&#x27;:
+		reset(comp)
+
+# ---- build2: tile ----
+import numpy as np
+TILE_W, ROW_H, LMAX = 640, 96, 1200
+LABEL = {&#x27;fps&#x27;: &#x27;FPS&#x27;, &#x27;cpu&#x27;: &#x27;CPU&#x27;, &#x27;ram&#x27;: &#x27;RAM&#x27;, &#x27;gpu&#x27;: &#x27;GPU&#x27;}
+SHOW = {&#x27;fps&#x27;: &#x27;Showfps&#x27;, &#x27;cpu&#x27;: &#x27;Showcpu&#x27;, &#x27;ram&#x27;: &#x27;Showram&#x27;, &#x27;gpu&#x27;: &#x27;Showgpu&#x27;}
+
+def shown(comp):
+	return [k for k in ROWS if getattr(comp.par, SHOW[k]).eval()]
+
+def tile_h(comp):
+	return ROW_H * max(1, len(shown(comp)))
+
+def hist_len(comp):
+	return int(max(8, min(LMAX, round(float(comp.par.History.eval()) * float(comp.par.Rate.eval())))))
+
+def norm(k, v):
+	# valor 0..1 de la gráfica y la barra (FPS frente al objetivo; el resto en %); -1 = no disponible
+	if k == &#x27;fps&#x27;:
+		return min(1.0, v[&#x27;fps&#x27;] / v[&#x27;fps_target&#x27;]) if v[&#x27;fps_target&#x27;] &gt; 0 else -1.0
+	x = v[k]
+	return min(1.0, x / 100.0) if x &gt;= 0 else -1.0
+
+def hist_push(comp, v, lv):
+	s = st(comp)
+	L = hist_len(comp)
+	h = s.get(&#x27;hist&#x27;)
+	if h is None or h.shape[1] != L:
+		h = np.zeros((4, L, 4), dtype=np.float32)
+		s[&#x27;hist&#x27;] = h
+		s[&#x27;hfill&#x27;] = 0
+	h[:, :-1, :] = h[:, 1:, :]
+	for m, k in enumerate(ROWS):
+		x = norm(k, v)
+		h[m, -1, 0] = max(0.0, x)
+		h[m, -1, 1] = float(lv[k])
+		h[m, -1, 2] = 1.0 if x &gt;= 0 else 0.0
+		h[m, -1, 3] = 1.0
+	s[&#x27;hfill&#x27;] = min(L, s.get(&#x27;hfill&#x27;, 0) + 1)
+
+def hist_array(comp):
+	# lo que escribe el Script TOP hist (fila m = métrica m, columna = de la más vieja a la más nueva)
+	h = st(comp).get(&#x27;hist&#x27;)
+	if h is None:
+		return np.zeros((4, 8, 4), dtype=np.float32)
+	return h
+
+def fmt(x, nd=1):
+	return &#x27;%.*f&#x27; % (nd, x) if x &gt;= 0 else chr(8212)
+
+def row_texts(k, v, budget):
+	dot = &#x27;  &#x27; + chr(183) + &#x27;  &#x27;
+	if k == &#x27;fps&#x27;:
+		big = &#x27;%d&#x27; % round(v[&#x27;fps&#x27;])
+		sub = fmt(v[&#x27;frame_ms&#x27;]) + &#x27; ms&#x27; + dot + &#x27;max &#x27; + fmt(v[&#x27;frame_max_ms&#x27;]) + dot + &#x27;%d drop&#x27; % v[&#x27;dropped_10s&#x27;]
+	elif k == &#x27;cpu&#x27;:
+		big = fmt(v[&#x27;cpu&#x27;], 0) + &#x27; %&#x27;
+		sub = &#x27;TD &#x27; + fmt(v[&#x27;td_cpu_ms&#x27;]) + &#x27; / &#x27; + fmt(budget) + &#x27; ms per frame&#x27;
+	elif k == &#x27;ram&#x27;:
+		big = fmt(v[&#x27;ram&#x27;], 0) + &#x27; %&#x27;
+		sub = fmt(v[&#x27;ram_used_gb&#x27;]) + &#x27; / &#x27; + fmt(st_rt[0]) + &#x27; GB&#x27; + dot + &#x27;TD &#x27; + fmt(v[&#x27;td_ram_gb&#x27;])
+	else:
+		big = fmt(v[&#x27;gpu&#x27;], 0) + &#x27; %&#x27; if v[&#x27;gpu&#x27;] &gt;= 0 else chr(8212)
+		sub = &#x27;VRAM &#x27; + fmt(v[&#x27;vram_used_gb&#x27;]) + &#x27; / &#x27; + fmt(st_vt[0]) + &#x27; GB&#x27;
+		if v[&#x27;gpu_temp&#x27;] &gt;= 0:
+			sub += dot + &#x27;%d &#x27; % v[&#x27;gpu_temp&#x27;] + chr(176) + &#x27;C&#x27;
+		sub += dot + &#x27;TD &#x27; + fmt(v[&#x27;td_vram_gb&#x27;], 2)
+	return big, sub
+
+st_rt, st_vt = [-1.0], [-1.0]
+
+def tile_hook(comp, v, lv):
+	hist_push(comp, v, lv)
+	tile_draw(comp, v, lv)
+
+def tile_refresh(comp):
+	# redibuja con la última muestra (Active, Show, History, Rate cambian sin que llegue una muestra nueva)
+	s = st(comp)
+	if s.get(&#x27;v&#x27;) is not None:
+		if s.get(&#x27;hist&#x27;) is not None and s[&#x27;hist&#x27;].shape[1] != hist_len(comp):
+			s[&#x27;hist&#x27;] = None
+			hist_push(comp, s[&#x27;v&#x27;], s[&#x27;lv&#x27;])
+		tile_draw(comp, s[&#x27;v&#x27;], s[&#x27;lv&#x27;])
+
+_on_par_b1 = on_par
+
+def on_par(comp, par):
+	_on_par_b1(comp, par)
+	if par.name in (&#x27;Active&#x27;, &#x27;Showfps&#x27;, &#x27;Showcpu&#x27;, &#x27;Showram&#x27;, &#x27;Showgpu&#x27;, &#x27;History&#x27;, &#x27;Rate&#x27;):
+		tile_refresh(comp)
+
+def tile_draw(comp, v, lv):
+	s = st(comp)
+	st_rt[0], st_vt[0] = s.get(&#x27;rt&#x27;, -1.0), s.get(&#x27;vt&#x27;, -1.0)
+	rows = shown(comp)
+	H = tile_h(comp)
+	budget = 1000.0 / v[&#x27;fps_target&#x27;] if v[&#x27;fps_target&#x27;] &gt; 0 else 0.0
+	big, small = [], []
+	for i, k in enumerate(rows):
+		y0 = H - (i + 1) * ROW_H
+		b, sb = row_texts(k, v, budget)
+		small.append((16, y0 + 72, LABEL[k]))
+		big.append((16, y0 + 34, b))
+		small.append((16, y0 + 10, sb))
+	if not rows:
+		small.append((16, 40, &#x27;no rows shown&#x27;))
+	for name, rr in ((&#x27;tile_big&#x27;, big), (&#x27;tile_small&#x27;, small)):
+		d = comp.op(name)
+		key = tuple(rr)
+		if s.get(name) != key:
+			s[name] = key
+			d.clear()
+			d.appendRow([&#x27;x&#x27;, &#x27;y&#x27;, &#x27;text&#x27;])
+			for r in rr:
+				d.appendRow([str(r[0]), str(r[1]), r[2]])
+	# uniforms (Constant CHOP tile_rows): métrica, nivel, barra, umbrales de cada fila visible
+	tr = comp.op(&#x27;tile_rows&#x27;)
+	p = comp.par
+	vals = []
+	for i in range(4):
+		if i &lt; len(rows):
+			k = rows[i]
+			m = ROWS.index(k)
+			lvl = float(lv[k]) if p.Active.eval() else -1.0
+			bar = max(0.0, norm(k, v))
+			if k == &#x27;fps&#x27;:
+				w, a = p.Fpswarn.eval() / 100.0, p.Fpsalert.eval() / 100.0
+			else:
+				w, a = p.Loadwarn.eval() / 100.0, p.Loadalert.eval() / 100.0
+			vals.append((float(m), lvl, bar, w, a))
+		else:
+			vals.append((-1.0, -1.0, 0.0, 0.0, 0.0))
+	for i, row in enumerate(vals):
+		for j, x in enumerate(row):
+			_set(getattr(tr.par, &#x27;const%dvalue&#x27; % (i * 5 + j)), round(x, 4))
+	_set(tr.par.const20value, float(len(rows)))
+	_set(tr.par.const21value, float(s.get(&#x27;hfill&#x27;, 0)))
+	t = comp.op(&#x27;hist_tick&#x27;)
+	t.par.const0value = (t.par.const0value.eval() + 1) % 100000
+
+if tile_hook not in SAMPLE_HOOKS:
+	SAMPLE_HOOKS.append(tile_hook)
+</pre></details><details class="fold src" id="src-parexec"><summary><code>parexec</code> <small>python · 20 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python">def onValueChange(par, prev):
+	op(&#x27;util&#x27;).module.on_par(parent(), par)
+	return
+
+def onPulse(par):
+	op(&#x27;util&#x27;).module.on_pulse(parent(), par)
+	return
+
+def onExpressionChange(par, val, prev):
+	return
+
+def onExportChange(par, val, prev):
+	return
+
+def onEnableChange(par, val, prev):
+	return
+
+def onModeChange(par, val, prev):
+	return
+</pre></details><details class="fold src" id="src-tile_shader"><summary><code>tile_shader</code> <small>glsl · 61 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="glsl">// perfmonCTRL: tile. Entrada 0 = historial (L x 4: r valor 0..1, g nivel, b válido), 1 = números grandes, 2 = textos pequeños.
+uniform vec4 uM;    // métrica de cada fila visible (0 fps, 1 cpu, 2 ram, 3 gpu; -1 sin fila)
+uniform vec4 uL;    // nivel de cada fila (0 bien, 1 aviso, 2 alerta, -1 apagado)
+uniform vec4 uB;    // barra 0..1 de cada fila
+uniform vec4 uW;    // umbral de aviso (0..1) de cada fila
+uniform vec4 uA;    // umbral de alerta (0..1) de cada fila
+uniform vec4 uN;    // x: filas, y: muestras con datos
+out vec4 fragColor;
+#define ROW 96.0
+#define GX0 300.0
+#define GX1 624.0
+vec3 lcol(float l) {
+	return l &gt; 1.5 ? vec3(0.95, 0.15, 0.12) : l &gt; 0.5 ? vec3(1.0, 0.68, 0.0) : l &gt; -0.5 ? vec3(0.2, 0.85, 0.38) : vec3(0.42);
+}
+float pick(vec4 v, int i) { return i == 0 ? v.x : i == 1 ? v.y : i == 2 ? v.z : v.w; }
+void main() {
+	vec2 R = uTDOutputInfo.res.zw;
+	vec2 p = vUV.st * R;
+	vec3 c = vec3(0.0);
+	int i = int(floor((R.y - p.y) / ROW));
+	float y = p.y - (R.y - float(i + 1) * ROW);        // 0..96 dentro de la fila, desde abajo
+	float m = pick(uM, i);
+	float lv = pick(uL, i);
+	vec3 col = lcol(lv);
+	if (m &gt; -0.5) {
+		// separación entre filas
+		if (i &gt; 0 &amp;&amp; y &gt; ROW - 1.0) c = vec3(0.16);
+		// gráfica: últimos L valores, de izquierda (viejo) a derecha (nuevo)
+		float gy0 = 26.0, gy1 = 86.0;
+		if (p.x &gt;= GX0 &amp;&amp; p.x &lt; GX1 &amp;&amp; y &gt;= gy0 &amp;&amp; y &lt; gy1) {
+			c = vec3(0.07);
+			float L = uTD2DInfos[0].res.z;
+			float t = (p.x - GX0) / (GX1 - GX0);
+			float k = min(L - 1.0, floor(t * L));
+			vec4 h = texelFetch(sTD2DInputs[0], ivec2(int(k), int(m + 0.5)), 0);
+			bool ok = h.b &gt; 0.5 &amp;&amp; k &gt;= L - uN.y;
+			float yy = (y - gy0) / (gy1 - gy0);
+			float px = 1.0 / (gy1 - gy0);
+			// umbrales
+			float w = pick(uW, i), a = pick(uA, i);
+			if (abs(yy - w) &lt; px * 0.5 || abs(yy - a) &lt; px * 0.5) c = vec3(0.22);
+			if (ok) {
+				vec3 sc = lcol(lv &lt; -0.5 ? -1.0 : h.g);
+				if (yy &lt;= h.r) c = mix(c, sc, 0.25);
+				if (abs(yy - h.r) &lt; px * 1.2) c = sc;
+			}
+		}
+		// barra del valor actual
+		if (p.x &gt;= GX0 &amp;&amp; p.x &lt; GX1 &amp;&amp; y &gt;= 12.0 &amp;&amp; y &lt; 18.0) {
+			float f = (p.x - GX0) / (GX1 - GX0);
+			c = f &lt; pick(uB, i) ? col : vec3(0.14);
+		}
+	}
+	vec4 tb = texture(sTD2DInputs[1], vUV.st);
+	vec4 ts = texture(sTD2DInputs[2], vUV.st);
+	vec3 ink = y &gt; 60.0 ? vec3(1.0) : vec3(0.62);    // nombre de la fila en blanco, dato secundario en gris
+	c = mix(c, ink, ts.a);
+	c = mix(c, col, tb.a);                            // el valor grande en el color del nivel
+	fragColor = TDOutputSwizzle(vec4(c, 1.0));
+}
+</pre></details><details class="fold src" id="src-hist_callbacks"><summary><code>hist_callbacks</code> <small>python · 12 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python"># perfmonCTRL: el historial (util.hist_array) a la textura; solo cocina cuando cambia hist_tick (una vez por muestra)
+def onSetupParameters(scriptOp):
+	return
+
+def onPulse(par):
+	return
+
+def onCook(scriptOp):
+	scriptOp.parent().op(&#x27;hist_tick&#x27;)[&#x27;tick&#x27;].eval()
+	scriptOp.copyNumpyArray(scriptOp.parent().op(&#x27;util&#x27;).module.hist_array(scriptOp.parent()))
+	return
+</pre></details></div>
+<div><p class="esn"><span data-l="ca" lang="ca">Aquesta part és en castellà.</span><span data-l="es" lang="es"></span><span data-l="en" lang="en">This part is in Spanish.</span></p>
+<details class="fold "><summary>Decisiones de diseño</summary><div class="in md"><ul><li><b>Sin librerías externas</b>: psutil y pynvml no vienen con TouchDesigner; todo es <code>ctypes</code> a Windows (<code>kernel32</code>, registro) y a <code>nvml.dll</code>, que instala el driver de NVIDIA. El <code>.tox</code> funciona en cualquier Windows; sin NVIDIA, la fila GPU da &quot;—&quot;.</li><li><b>CPU del sistema + CPU de TouchDesigner por frame</b>: TouchDesigner trabaja casi todo en un núcleo, así que el uso del sistema puede ser bajo con TD al límite; lo que dice si va justo es <code>TD x / 16,7 ms</code> (presupuesto = 1000 / fps del proyecto).</li><li><b>FPS medidos, no leídos</b>: frames contados entre dos muestras con el reloj real; frames perdidos por el salto de <code>absTime.frame</code> entre dos inicios de frame (el <code>droppedframes</code> del Perform CHOP es solo del último frame).</li><li><b>El peor frame de los últimos 2 s</b> junto a la media: los tirones se ven aunque la media esté suavizada.</li><li><b>Pocas muestras por segundo</b> (1–10 Hz, 4 en el diseño, 1 en el export por elección del autor) y el tile solo se redibuja con cada muestra: el monitor no debe cambiar lo que mide.</li><li><b>Cada muestra del historial lleva su nivel</b>: la gráfica guarda en ámbar o rojo los tramos malos aunque ya haya pasado.</li><li><b>Umbrales comunes para CPU / RAM / GPU / VRAM</b> (una carga es una carga) y aparte FPS (en % del objetivo) y la temperatura.</li><li><b>VRAM por la v2 de NVML</b>: la v1 cuenta la memoria reservada por el driver como usada (~150 MB de más frente a nvidia-smi).</li><li><b>Info vacía en el <code>.tox</code></b>: los nombres de la CPU y la GPU son de cada máquina y se leen al cargar.</li></ul></div></details>
+<details class="fold "><summary>Lo que falló y cómo se arregló</summary><div class="in md"><div class="table-wrap"><table><thead><tr><th>Síntoma</th><th>Causa</th><th>Solución</th></tr></thead><tbody><tr><td>La VRAM salía ~150 MB por encima de nvidia-smi</td><td><code>nvmlDeviceGetMemoryInfo</code> (v1) cuenta la memoria reservada por el driver como usada</td><td><code>nvmlDeviceGetMemoryInfo_v2</code> (versión en el struct), v1 si el driver no la tiene</td></tr><tr><td><code>max</code> salía menor que la media de ms</td><td>El máximo era el de una sola muestra y la media iba suavizada</td><td>El peor frame de los últimos 2 s</td></tr><tr><td>Con Active Off o al quitar filas, los textos se quedaban con la maqueta anterior</td><td>El tile solo se redibujaba con cada muestra, y apagado no llegan</td><td><code>tile_refresh</code> al cambiar Active, Show, History o Rate (y la lista del <code>parexec</code> ampliada en build2)</td></tr><tr><td>El relleno de la gráfica pesaba demasiado con el valor arriba (FPS, RAM)</td><td>Área al 35 %</td><td>25 %</td></tr><tr><td><code>Get-Counter &#x27;\Processor(_Total)\% Processor Time&#x27;</code> falla al contrastar la CPU</td><td>Los nombres de los contadores de Windows están traducidos (Windows en castellano)</td><td>Contrastar con WMI: <code>Win32_PerfFormattedData_PerfOS_Processor</code></td></tr><tr><td>Una comprobación programada con <code>run</code> no dejaba resultado</td><td>Una excepción dentro de la función programada se pierde sin aviso</td><td>En pruebas, ejecutar la comprobación directamente y leer los errores</td></tr></tbody></table></div></div></details>
+<details class="fold "><summary>Cuánto cuesta</summary><div class="in md"><p>Medido a 60 fps (TouchDesigner 2025.33230, i7-10750H, RTX 3060 Laptop):</p>
+<div class="table-wrap"><table><thead><tr><th>Pieza</th><th>Coste</th></tr></thead><tbody><tr><td><code>watch</code> por frame (cuenta frames y lee <code>msec</code> / <code>cpumsec</code>)</td><td>9 µs</td></tr><tr><td>Una muestra (Windows + NVML + escribir <code>out1</code>)</td><td>0,12 ms, 1–10 veces por segundo</td></tr><tr><td>Tile a la vista</td><td><code>hist</code>, <code>text_big</code>, <code>text_small</code> y <code>tile_glsl</code> cocinan una vez por muestra, ~0,11 ms de CPU cada uno; GPU 0,05 ms</td></tr><tr><td>Tile sin ver</td><td>0 cooks (solo Python)</td></tr></tbody></table></div>
+<p>Contraste: frenando TouchDesigner con 25 ms por frame, 31 fps con 32,2 ms de frame (1000 / 32,2 = 31,1), fila FPS en rojo y frames perdidos contados; CPU frente a WMI (7–10 % frente a 9–16 %, con las consultas de PowerShell cargando la CPU) y GPU frente a nvidia-smi (33–45 % frente a 35–38 % suavizado); VRAM 0,96 GB frente a 988 MiB.</p></div></details>
+</div>
+</div></section>
+<div class="pn"><a class="r-ctrl" href="midiCTRL.html">← midiCTRL</a><a class="r-ctrl" href="powerCTRL.html">powerCTRL →</a></div></div></div></div>
+<script type="application/json" id="mod-data">{"name":"perfmonCTRL","ver":"1.0.0","pages":[{"page":"Monitor","pars":[{"n":"Active","l":"Active","s":"Toggle","t":"Active","d":true},{"n":"Rate","l":"Update Rate","s":"Menu","t":"Rate","d":"1","m":["1 Hz","2 Hz","4 Hz","10 Hz"],"mn":["1","2","4","10"]},{"n":"Smooth","l":"Smooth (s)","s":"Float","t":"Smooth","d":0.5,"r":[0.0,3.0]},{"n":"Showfps","l":"Show FPS","s":"Toggle","t":"Showfps","d":true},{"n":"Showcpu","l":"Show CPU","s":"Toggle","t":"Showcpu","d":true},{"n":"Showram","l":"Show RAM","s":"Toggle","t":"Showram","d":true},{"n":"Showgpu","l":"Show GPU","s":"Toggle","t":"Showgpu","d":true},{"n":"History","l":"History (s)","s":"Int","t":"History","d":30,"r":[5.0,120.0]},{"n":"Reset","l":"Reset Dropped / Peaks","s":"Pulse","t":"Reset"}]},{"page":"Alerts","pars":[{"n":"Fpswarn","l":"FPS Warn (% of target)","s":"Float","t":"Fpswarn","d":95.0,"r":[50.0,100.0]},{"n":"Fpsalert","l":"FPS Alert (% of target)","s":"Float","t":"Fpsalert","d":80.0,"r":[50.0,100.0]},{"n":"Loadwarn","l":"Load Warn (%)","s":"Float","t":"Loadwarn","d":75.0,"r":[50.0,100.0]},{"n":"Loadalert","l":"Load Alert (%)","s":"Float","t":"Loadalert","d":90.0,"r":[50.0,100.0]},{"n":"Tempwarn","l":"GPU Temp Warn (C)","s":"Float","t":"Tempwarn","d":80.0,"r":[50.0,100.0]},{"n":"Tempalert","l":"GPU Temp Alert (C)","s":"Float","t":"Tempalert","d":90.0,"r":[50.0,100.0]}]},{"page":"Info","pars":[{"n":"Cpuname","l":"CPU","s":"Str","t":"Cpuname","ro":1,"d":""},{"n":"Cores","l":"Logical Cores","s":"Str","t":"Cores","ro":1,"d":""},{"n":"Ramtotal","l":"RAM","s":"Str","t":"Ramtotal","ro":1,"d":""},{"n":"Gpuname","l":"GPU","s":"Str","t":"Gpuname","ro":1,"d":""},{"n":"Gpustatus","l":"GPU Readings","s":"Str","t":"Gpustatus","ro":1,"d":""},{"n":"Status","l":"Status","s":"Str","t":"Status","ro":1,"d":""}]},{"page":"About","pars":[{"n":"Version","l":"Version","s":"Str","t":"Version","ro":1,"d":"1.0.0"},{"n":"Module","l":"Module","s":"Str","t":"Module","ro":1,"d":"perfmonCTRL · Módulo 50 · CTRL"},{"n":"Docs","l":"Docs","s":"Str","t":"Docs","ro":1,"d":"docs/modulos/perfmonCTRL_documentacion.md"},{"n":"Author","l":"Author","s":"Str","t":"Author","ro":1,"sec":1,"d":"l1vmet3s.av"},{"n":"License","l":"License","s":"Str","t":"License","ro":1,"d":"CC BY 4.0 · Creative Commons Attribution 4.0 International"},{"n":"Attribution","l":"Attribution","s":"Str","t":"Attribution","ro":1,"d":"perfmonCTRL 1.0.0 by l1vmet3s.av, CC BY 4.0"},{"n":"Licenseurl","l":"License URL","s":"Str","t":"Licenseurl","ro":1,"d":"https://creativecommons.org/licenses/by/4.0/"}]}],"net":[{"n":"exec","ty":"executeDAT","f":"DAT","x":350,"y":-300,"w":130,"h":90,"e":[["fromop","parent()"]]},{"n":"hist","ty":"scriptTOP","f":"TOP","x":875,"y":300,"w":130,"h":90,"rf":["hist_callbacks"]},{"n":"out1","ty":"outCHOP","f":"CHOP","x":525,"y":0,"w":130,"h":90,"i":["null_out"],"e":[["autoexportroot","parent()"]]},{"n":"util","ty":"textDAT","f":"DAT","x":0,"y":-300,"w":130,"h":90},{"n":"vals","ty":"constantCHOP","f":"CHOP","x":175,"y":0,"w":130,"h":90,"e":[["rate","me.time.rate"],["autoexportroot","parent()"]]},{"n":"levels","ty":"constantCHOP","f":"CHOP","x":175,"y":-150,"w":130,"h":90,"e":[["rate","me.time.rate"],["autoexportroot","parent()"]]},{"n":"parexec","ty":"parameterexecuteDAT","f":"DAT","x":175,"y":-300,"w":130,"h":90,"e":[["fromop","parent()"]],"rf":[".."]},{"n":"perform","ty":"performCHOP","f":"CHOP","x":0,"y":0,"w":130,"h":90,"e":[["autoexportroot","parent()"]]},{"n":"null_out","ty":"nullCHOP","f":"CHOP","x":350,"y":0,"w":130,"h":90,"i":["vals"],"e":[["autoexportroot","parent()"]]},{"n":"text_big","ty":"textTOP","f":"TOP","x":875,"y":150,"w":130,"h":90,"e":[["resolutionh","op('util').module.tile_h(parent())"]],"rf":["tile_big"]},{"n":"tile_big","ty":"tableDAT","f":"DAT","x":700,"y":150,"w":130,"h":90},{"n":"hist_tick","ty":"constantCHOP","f":"CHOP","x":700,"y":300,"w":130,"h":90,"e":[["rate","me.time.rate"],["autoexportroot","parent()"]]},{"n":"null_tile","ty":"nullTOP","f":"TOP","x":1225,"y":150,"w":130,"h":90,"i":["tile_glsl"]},{"n":"tile_glsl","ty":"glslTOP","f":"TOP","x":1050,"y":150,"w":130,"h":90,"i":["hist","text_big","text_small"],"e":[["vec0valuex","op('tile_rows')['r0m']"],["vec0valuey","op('tile_rows')['r1m']"],["vec0valuez","op('tile_rows')['r2m']"],["vec0valuew","op('tile_rows')['r3m']"],["resolutionh","op('util').module.tile_h(parent())"],["vec1valuex","op('tile_rows')['r0lv']"],["vec1valuey","op('tile_rows')['r1lv']"],["vec1valuez","op('tile_rows')['r2lv']"],["vec1valuew","op('tile_rows')['r3lv']"],["vec2valuex","op('tile_rows')['r0bar']"],["vec2valuey","op('tile_rows')['r1bar']"],["vec2valuez","op('tile_rows')['r2bar']"]],"rf":["tile_shader"]},{"n":"tile_rows","ty":"constantCHOP","f":"CHOP","x":700,"y":-150,"w":130,"h":90,"e":[["rate","me.time.rate"],["autoexportroot","parent()"]]},{"n":"text_small","ty":"textTOP","f":"TOP","x":875,"y":0,"w":130,"h":90,"e":[["resolutionh","op('util').module.tile_h(parent())"]],"rf":["tile_small"]},{"n":"tile_small","ty":"tableDAT","f":"DAT","x":700,"y":0,"w":130,"h":90},{"n":"tile_shader","ty":"textDAT","f":"DAT","x":1050,"y":300,"w":130,"h":90,"dk":"tile_glsl"},{"n":"hist_callbacks","ty":"textDAT","f":"DAT","x":875,"y":450,"w":130,"h":90,"dk":"hist"}],"notes":{"Active":"Off = deja de medir; el tile queda en gris con la última lectura","Rate":"1 · 2 · 4 · 10 Hz: muestras por segundo (y puntos de la gráfica)","Smooth":"Suavizado exponencial de FPS, tiempos, CPU y GPU; 0 = sin suavizar","Showfps":"Filas del tile (y las que cuentan para <code>level<\/code>)","Showcpu":"Filas del tile (y las que cuentan para <code>level<\/code>)","Showram":"Filas del tile (y las que cuentan para <code>level<\/code>)","Showgpu":"Filas del tile (y las que cuentan para <code>level<\/code>)","History":"Segundos de la gráfica (5–300; como mucho 1200 muestras)","Reset":"Pone a cero los frames perdidos y el suavizado; vuelve a buscar la GPU","Fpswarn":"Ámbar / rojo por debajo de ese % de los fps del proyecto","Fpsalert":"Ámbar / rojo por debajo de ese % de los fps del proyecto","Loadwarn":"CPU, RAM, GPU y VRAM: ámbar / rojo desde ese %","Loadalert":"CPU, RAM, GPU y VRAM: ámbar / rojo desde ese %","Tempwarn":"Temperatura de la GPU (cuenta en la fila GPU)","Tempalert":"Temperatura de la GPU (cuenta en la fila GPU)","Cpuname":"Filas del tile (y las que cuentan para <code>level<\/code>)","Ramtotal":"Filas del tile (y las que cuentan para <code>level<\/code>)","Gpuname":"Filas del tile (y las que cuentan para <code>level<\/code>)","Status":"<code>N segments · N letters · atlas cell N px<\/code>; avisa si las letras se ven más grandes que su celda del atlas","Version":"Versión del módulo","Module":"Nombre original del módulo","Docs":"Solo lectura","Author":"Firma","License":"Puedes usarlo, cambiarlo y compartirlo citando a l1vmet3s.av","Attribution":"Texto para citar","Licenseurl":"La licencia entera"},"types":{"constantCHOP":["Números fixos o calculats amb una expressió.","Números fijos o calculados con una expresión.","Fixed numbers, or numbers computed by an expression."],"executeDAT":["Executa Python al començament o al final de cada frame, o en carregar.","Ejecuta Python al principio o al final de cada frame, o al cargar.","Runs Python at the start or end of each frame, or on load."],"glslTOP":["Un shader: un petit programa que s'executa per a cada píxel a la GPU.","Un shader: un pequeño programa que se ejecuta para cada píxel en la GPU.","A shader: a small program run for every pixel on the GPU."],"nullCHOP":["No fa res: és el punt net d'on llegeixen els altres.","No hace nada: es el punto limpio de donde leen los demás.","Does nothing: it's the clean point others read from."],"nullTOP":["No fa res: el punt net d'on llegeixen els altres.","No hace nada: el punto limpio de donde leen los demás.","Does nothing: the clean point others read from."],"outCHOP":["Sortida de números del mòdul.","Salida de números del módulo.","The module's number output."],"parameterexecuteDAT":["Executa Python quan canvia un paràmetre del panell.","Ejecuta Python cuando cambia un parámetro del panel.","Runs Python when a panel parameter changes."],"performCHOP":["Dades de rendiment de TouchDesigner.","Datos de rendimiento de TouchDesigner.","TouchDesigner's own performance data."],"scriptTOP":["Una imatge calculada amb numpy: gairebé sempre dades.","Una imagen calculada con numpy: casi siempre datos.","An image computed with numpy: nearly always data."],"tableDAT":["Una taula de files i columnes.","Una tabla de filas y columnas.","A table of rows and columns."],"textDAT":["Text: codi Python, un shader o una nota.","Texto: código Python, un shader o una nota.","Text: Python code, a shader or a note."],"textTOP":["Dibuixa text com a imatge.","Dibuja texto como imagen.","Draws text as an image."]}}</script>
+</main>
+<div class="wrap"><footer><span>l1vmet3s.av · <a href="https://github.com/l1vmet3s/touchdesigner">GitHub</a></span><span class="cc"><b>CC BY 4.0</b> <span data-l="ca" lang="ca"><a href="https://creativecommons.org/licenses/by/4.0/deed.ca">Creative Commons Reconeixement 4.0</a></span><span data-l="es" lang="es"><a href="https://creativecommons.org/licenses/by/4.0/deed.es">Creative Commons Reconocimiento 4.0</a></span><span data-l="en" lang="en"><a href="https://creativecommons.org/licenses/by/4.0/deed.en">Creative Commons Attribution 4.0</a></span></span></footer></div>
+<script src="docs.js"></script>
+</body>
+</html>

@@ -1,0 +1,1161 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>midiCTRL · l1vmet3s.av</title>
+<meta name="description" content="MIDI learn in seconds: move any module&#x27;s parameter, move a control, and they&#x27;re linked, with banks and LEDs.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Redaction+35:ital,wght@0,400;0,700;1,400&family=Datatype:wdth,wght@50..100,100..900&display=swap">
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+<div class="top"><div class="wrap"><a class="brand" href="index.html">l1vmet3s<span>.av</span></a><nav><a href="index.html" aria-current="page"><span data-l="ca" lang="ca">Mòduls</span><span data-l="es" lang="es">Módulos</span><span data-l="en" lang="en">Modules</span></a><a href="news.html"><span data-l="ca" lang="ca">Novetats</span><span data-l="es" lang="es">Novedades</span><span data-l="en" lang="en">News</span></a><a href="start.html"><span data-l="ca" lang="ca">Començar</span><span data-l="es" lang="es">Empezar</span><span data-l="en" lang="en">Start</span></a><a href="concepts.html"><span data-l="ca" lang="ca">Idees</span><span data-l="es" lang="es">Ideas</span><span data-l="en" lang="en">Ideas</span></a><a href="method.html"><span data-l="ca" lang="ca">Taller</span><span data-l="es" lang="es">Taller</span><span data-l="en" lang="en">Workshop</span></a></nav>
+<div class="langs" role="group" aria-label="Idioma"><button data-lang="ca">CA</button><button data-lang="es">ES</button><button data-lang="en">EN</button></div></div></div>
+<main>
+<div class="r-ctrl"><header class="wrap mh"><div class="crumb"><a href="index.html"><span data-l="ca" lang="ca">Mòduls</span><span data-l="es" lang="es">Módulos</span><span data-l="en" lang="en">Modules</span></a><span>/</span><a href="index.html?fam=CTRL#moduls">CTRL</a></div>
+<h1>midi<i>CTRL</i></h1><p class="lead"><span data-l="ca" lang="ca">MIDI learn en segons: mous un paràmetre de qualsevol mòdul, mous un control, i queden enllaçats, amb bancs i LED.</span><span data-l="es" lang="es">MIDI learn en segundos: mueves un parámetro de cualquier módulo, mueves un control, y quedan enlazados, con bancos y LED.</span><span data-l="en" lang="en">MIDI learn in seconds: move any module&#x27;s parameter, move a control, and they&#x27;re linked, with banks and LEDs.</span></p>
+<div class="facts"><span>v<b>1.2.1</b></span><span><b>53</b> <span data-l="ca" lang="ca">controls</span><span data-l="es" lang="es">controles</span><span data-l="en" lang="en">controls</span></span><span><b>16</b> <span data-l="ca" lang="ca">operadors</span><span data-l="es" lang="es">operadores</span><span data-l="en" lang="en">operators</span></span><span><b>1102</b> <span data-l="ca" lang="ca">línies de codi</span><span data-l="es" lang="es">líneas de código</span><span data-l="en" lang="en">lines of code</span></span><span><b>27</b> KB</span></div><div class="getbar"><a class="btn primary" href="../tox/CTRL/midiCTRL.tox" download><span data-l="ca" lang="ca">Baixa</span><span data-l="es" lang="es">Descargar</span><span data-l="en" lang="en">Download</span> midiCTRL.tox</a><a class="btn" href="news.html#midiCTRL-1.2.1"><span data-l="ca" lang="ca">Què hi ha de nou</span><span data-l="es" lang="es">Qué hay de nuevo</span><span data-l="en" lang="en">What's new</span></a></div></header>
+<div class="wrap mbody"><aside class="rail"><ol><li><a href="#look"><span data-l="ca" lang="ca">Mirar</span><span data-l="es" lang="es">Mirar</span><span data-l="en" lang="en">Look</span></a></li><li><a href="#use"><span data-l="ca" lang="ca">Usar</span><span data-l="es" lang="es">Usar</span><span data-l="en" lang="en">Use</span></a></li><li><a href="#pars"><span data-l="ca" lang="ca">Paràmetres</span><span data-l="es" lang="es">Parámetros</span><span data-l="en" lang="en">Parameters</span></a></li><li><a href="#understand"><span data-l="ca" lang="ca">Entendre</span><span data-l="es" lang="es">Entender</span><span data-l="en" lang="en">Understand</span></a></li><li><a href="#inside"><span data-l="ca" lang="ca">Per dins</span><span data-l="es" lang="es">Por dentro</span><span data-l="en" lang="en">Inside</span></a></li><li><a href="#workshop"><span data-l="ca" lang="ca">Taller</span><span data-l="es" lang="es">Taller</span><span data-l="en" lang="en">Workshop</span></a></li></ol></aside><div>
+<section id="look" aria-label="Look">
+<div class="mimg tile"><img src="img/midiCTRL.webp" width="900" height="260" alt="midiCTRL"></div>
+<div class="ports"><ul><li><em><span data-l="ca" lang="ca">sense entrades</span><span data-l="es" lang="es">sin entradas</span><span data-l="en" lang="en">no inputs</span></em></li></ul><div class="bx">midiCTRL</div><ul class="o"><li><b>out1</b><span class="fm">CHOP</span><em>values</em></li><li><b>out2</b><span class="fm">CHOP</span><em>last message</em></li></ul></div></section>
+<section id="use"><div class="sec-head"><h2><span data-l="ca" lang="ca">Usar</span><span data-l="es" lang="es">Usar</span><span data-l="en" lang="en">Use</span></h2></div><div class="stackv">
+<div class="try"><b><span data-l="ca" lang="ca">Prova això</span><span data-l="es" lang="es">Prueba esto</span><span data-l="en" lang="en">Try this</span></b><p><span data-l="ca" lang="ca">Activa <code>Learn</code> i enllaça el mateix pad a dos paràmetres: un sol cop pot llançar una escena i un efecte.</span><span data-l="es" lang="es">Activa <code>Learn</code> y enlaza el mismo pad a dos parámetros: un solo golpe puede lanzar una escena y un efecto.</span><span data-l="en" lang="en">Turn on <code>Learn</code> and link the same pad to two parameters: one hit can launch a scene and an effect.</span></p></div>
+<p class="esn"><span data-l="ca" lang="ca">Aquesta part és en castellà.</span><span data-l="es" lang="es"></span><span data-l="en" lang="en">This part is in Spanish.</span></p>
+<div class="md" lang="es"><ol><li>Arrastrar <code>tox/CTRL/midiCTRL.tox</code>; conectar el controlador (con TD abierto: <b>Rescan Devices</b>) y elegirlo en <b>Device</b>.</li><li><b>Learn</b> On (o un pad con <b>Set Learn Pad</b>): mover un parámetro de cualquier módulo y un control, y seguir así; Learn Off al terminar.</li><li><b>Quick Map</b>: Module + Controls + Parameters → Quick Map → tocar la primera perilla de la fila.</li><li>Ajustar en <b>Mappings</b>: Min / Max, Mode (Pickup si se toca también con el ratón; Relative para encoders), Invert, LED On / Off.</li><li><b>Bancos</b>: Use Banks; mapear Next / Prev Bank a dos pads con Learn; los mapeos nuevos van al banco actual.</li><li><b>Feedback</b>: Send Values Back; con pads RGB, LED On / Off da el color. Pulsar una vez cualquier control antes de fiarse de los LED la primera vez (mide el desfase de numeración). Pads de escena (1.1.0): LED Follows / LED When (<code>Scene</code> / N), que Learn rellena solo; LED Off a un valor bajo para que las escenas inactivas se vean tenues. En la JAM, los botones de función mandan CC: un CC no alterna un Toggle (On mientras se pulsa); para alternar, el botón en modo nota.</li><li><b>Presets</b>: Preset File → Save / Load; Load Adds para combinar.</li><li><b>Varios controladores</b>: un midiCTRL por controlador (cada uno escucha un dispositivo). La Maschine JAM, en modo MIDI (Controller Editor de Native Instruments).</li><li><b>Migrar a 1.1.0</b>: sustituir el <code>.tox</code> (mismo nombre y parámetros); los mapeos se conservan al reconstruir y los presets de la 1.0.0 cargan con LED Follows vacío. Para las escenas ya mapeadas, rellenar LED Follows / LED When a mano (o volver a mapearlas con Learn).</li></ol></div>
+<p><a class="btn primary" href="midiCTRL_guide.html"><span data-l="ca" lang="ca">Guia interactiva de midiCTRL</span><span data-l="es" lang="es">Guía interactiva de midiCTRL</span><span data-l="en" lang="en">midiCTRL interactive guide</span></a></p>
+<h3><span data-l="ca" lang="ca">Va bé amb</span><span data-l="es" lang="es">Va bien con</span><span data-l="en" lang="en">Goes well with</span></h3><div class="mate"><a class="r-fx" href="switcherMIX.html">switcherMIX</a><a class="r-src" href="typeGEN.html">typeGEN</a><a class="r-fx" href="decayFX.html">decayFX</a><a class="r-fx" href="analogFX.html">analogFX</a><a class="r-fx" href="strobeFX.html">strobeFX</a><a class="r-fx" href="loopFX.html">loopFX</a></div>
+</div></section>
+<section id="pars"><div class="sec-head"><h2><span data-l="ca" lang="ca">Paràmetres</span><span data-l="es" lang="es">Parámetros</span><span data-l="en" lang="en">Parameters</span></h2></div><p class="hint" style="margin-bottom:16px"><span data-l="ca" lang="ca">El panell real del mòdul amb els seus valors per defecte. Prem una fila per saber què fa; les notes són en castellà.</span><span data-l="es" lang="es">El panel real del módulo con sus valores por defecto. Pulsa una fila para saber qué hace.</span><span data-l="en" lang="en">The module's real panel with its default values. Press a row to see what it does; notes are in Spanish.</span></p><div class="pp" id="panel"></div></section>
+<section id="understand"><div class="sec-head"><h2><span data-l="ca" lang="ca">Entendre</span><span data-l="es" lang="es">Entender</span><span data-l="en" lang="en">Understand</span></h2></div><div class="stackv"><p class="big"><span data-l="ca" lang="ca">Vigila els paràmetres de tots els mòduls per saber què has mogut tu. Després cada missatge MIDI escriu el valor directament, i el paràmetre continua editable amb el ratolí.</span><span data-l="es" lang="es">Vigila los parámetros de todos los módulos para saber qué has movido tú. Después cada mensaje MIDI escribe el valor directamente, y el parámetro sigue editable con el ratón.</span><span data-l="en" lang="en">It watches every module&#x27;s parameters to know what you moved. Then each MIDI message writes the value directly, and the parameter stays editable with the mouse.</span></p>
+<p class="esn"><span data-l="ca" lang="ca">Aquesta part és en castellà.</span><span data-l="es" lang="es"></span><span data-l="en" lang="en">This part is in Spanish.</span></p><div class="cards" lang="es"><div class="card"><h3>Con más detalle</h3><p>Un vigilante de parámetros sobre todos los módulos del proyecto detecta qué has movido, y solo cuenta lo que mueves tú (lo distingue de lo que un módulo cambia solo, como el Auto Switch, por la lista de deshacer de TouchDesigner). Cada mensaje MIDI escribe el parámetro desde Python (sigue editable con el ratón, nada por frame: 0,08 ms por mensaje). El feedback manda bytes MIDI crudos con el desfase de numeración medido, así acierta con cualquier controlador; LED On / Off da el color en pads RGB, y el LED puede seguir a otro parámetro (Learn lo deduce en los botones de escena). Probado con una Akai LPD8 y una Maschine JAM.</p></div><div class="card"><h3>La idea</h3><p>Llegar al directo con el controlador mapeado en un par de minutos y guardar el mapa para el siguiente proyecto.</p></div></div>
+</div></section>
+<section id="inside"><div class="sec-head"><h2><span data-l="ca" lang="ca">Per dins</span><span data-l="es" lang="es">Por dentro</span><span data-l="en" lang="en">Inside</span></h2></div><div class="netbar" id="netbar"></div><div class="inside"><div class="net" id="net"></div><aside class="info" id="netinfo" aria-live="polite"></aside></div>
+<div style="margin-top:24px"><p class="esn"><span data-l="ca" lang="ca">Aquesta part és en castellà.</span><span data-l="es" lang="es"></span><span data-l="en" lang="en">This part is in Spanish.</span></p>
+<details class="fold "><summary>El recorrido de la señal <small>esquema en texto</small></summary><div class="in md"><pre class="code">midi_in (MIDI In DAT, id = su fila en /local/midi/device) → midi_callbacks → util.on_midi
+    Quick Map pendiente → mapea la fila · pad de Learn → Learn On / Off · Learn → completa el mapeo
+    si no: aplica los mapeos de ese control (canal, CC / nota, número; banco activo)
+learn_watch (Parameter Execute sobre los COMPs del proyecto + el propio módulo; activo solo en Learn) → util.on_par
+fb_watch (Parameter Execute sobre los módulos mapeados; activo con Feedback) → util.on_fb → midi_out (MIDI Out CHOP)
+values (Constant: un canal por mapeo, 0–1) → null_values → out1
+last (ch, type, num, value) → null_last → out2
+panel_text (solo se reescribe si cambia) → panel (Text TOP, tile del nodo)
+param_exec (pulsos y cambios del panel) · exec_start (onStart / onCreate → init) · util · build1, build2, build3</pre>
+<p>Mapeos = secuencia de parámetros <code>Map</code> (página Mappings): un bloque por mapeo.</p></div></details>
+<details class="fold "><summary>Operador a operador <small>configuración clave</small></summary><div class="in md"><div class="table-wrap"><table><thead><tr><th>Operador</th><th>Configuración clave</th></tr></thead><tbody><tr><td><code>midi_in</code></td><td>MIDI In DAT, <code>id</code> = fila del dispositivo; <code>callbacks</code> = <code>midi_callbacks</code> (pasa también <code>event.byteData</code>); <code>active</code> solo con Device</td></tr><tr><td><code>/local/midi/device</code></td><td>Tabla del MIDI Device Mapper del proyecto: el módulo añade su fila (<code>id</code>, <code>indevice</code>, <code>outdevice</code> = mismo nombre si existe como salida) con el siguiente id libre si no está; nunca toca las demás</td></tr><tr><td><code>learn_watch</code></td><td>Parameter Execute, <code>op</code> = rutas de los COMPs con pars propios bajo el padre del módulo + el propio módulo (se rellena al activar Learn y se revisa una vez por segundo mientras dura, 1.2.1); pars <code>*</code>, custom, Value Change y On Pulse. 1.1.0: <code>on_par</code> solo acepta lo que cambió el autor (lista de deshacer) y no lo que un pulso cambia después</td></tr><tr><td><code>fb_watch</code></td><td>Parameter Execute sobre los módulos con algún mapeo; activo con Feedback. 1.1.0: un cambio del par de <b>LED Follows</b> también reenvía el LED de ese mapeo</td></tr><tr><td><code>midi_out</code></td><td>MIDI Out CHOP, <code>id</code> = el del dispositivo (o el de Out Device); el feedback manda <b>bytes crudos</b> (<code>send(status, data1, data2)</code>)</td></tr><tr><td><code>values</code></td><td>Constant CHOP, un canal por mapeo; se renombra al cambiar la lista</td></tr><tr><td><code>panel</code></td><td>Text TOP 900×260 con <code>dat = panel_text</code>; solo cocina cuando cambia el texto</td></tr><tr><td><code>param_exec</code></td><td>Parameter Execute sobre el propio COMP: pulsos, Device, Learn, Map*, Bank, Feedback…</td></tr><tr><td><code>exec_start</code></td><td>onStart / onCreate → <code>util.init</code> (rehace el menú de dispositivos, apaga Learn, índice). 1.2.1: onFrameStart → <code>util.learn_tick</code>, con <code>framestart</code> encendido <b>solo con Learn</b></td></tr></tbody></table></div>
+<p>Estado: <code>util.STATE[ruta]</code> (pendientes de Learn / Quick Map, último x por mapeo, Pickup, enviados, silenciados, índice en caché; 1.1.0: <code>justmapped</code> = control recién mapeado, <code>lastpar</code> = último par tocado y su frame, <code>undosig</code> = la entrada de deshacer ya usada, <code>handsig</code> = la lista de deshacer vista por última vez (1.2.1), <code>ledhint</code> = LED deducido por Learn); <code>comp.storage[&#x27;midi_off&#x27;]</code> = desfase de numeración por tipo (se guarda con el proyecto).</p></div></details>
+</div>
+</section>
+<section id="workshop"><div class="sec-head"><h2><span data-l="ca" lang="ca">Taller</span><span data-l="es" lang="es">Taller</span><span data-l="en" lang="en">Workshop</span></h2></div><div class="stackv">
+<h3><span data-l="ca" lang="ca">El codi</span><span data-l="es" lang="es">El código</span><span data-l="en" lang="en">The code</span></h3><div><details class="fold src" id="src-util"><summary><code>util</code> <small>python · 967 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python"># util: dispositivo, learn y aplicación de los mapeos (todo por evento: mensaje MIDI o cambio de par).
+import re
+
+STATE = {}                     # por ruta del COMP: learn pendiente, último x por mapeo, caché de índice
+F = [&#x27;name&#x27;, &#x27;target&#x27;, &#x27;par&#x27;, &#x27;chan&#x27;, &#x27;msg&#x27;, &#x27;number&#x27;, &#x27;min&#x27;, &#x27;max&#x27;, &#x27;mode&#x27;, &#x27;invert&#x27;, &#x27;mbank&#x27;, &#x27;ledon&#x27;, &#x27;ledoff&#x27;,
+	 &#x27;ledpar&#x27;, &#x27;ledval&#x27;]
+
+
+def state(comp):
+	return STATE.setdefault(comp.path, {})
+
+
+# ---- dispositivo
+def inputs():
+	t = op(&#x27;/local/midi/midi_inputs&#x27;)
+	return [t[r, 0].val for r in range(t.numRows)] if t is not None else []
+
+
+def outputs():
+	t = op(&#x27;/local/midi/midi_outputs&#x27;)
+	return [t[r, 0].val for r in range(t.numRows)] if t is not None else []
+
+
+def rescan(comp):
+	names = inputs()
+	p = comp.par.Device
+	p.menuNames = [&#x27;none&#x27;] + names
+	p.menuLabels = [&#x27;(none)&#x27;] + names
+	ensure_device(comp)
+
+
+def ensure_device(comp):
+	&quot;&quot;&quot;Fila del dispositivo en /local/midi/device (la del MIDI Device Mapper): la reutiliza si ya está o
+	añade una con el siguiente id libre. No toca las demás.&quot;&quot;&quot;
+	name = comp.par.Device.eval()
+	mi = comp.op(&#x27;midi_in&#x27;)
+	if not name or name == &#x27;none&#x27;:
+		mi.par.active = False
+		comp.par.Deviceid.val = 0
+		status(comp)
+		return 0
+	t = op(&#x27;/local/midi/device&#x27;)
+	if t is None:
+		return 0
+	ids = []
+	for r in range(1, t.numRows):
+		try:
+			ids.append(int(t[r, &#x27;id&#x27;].val))
+		except Exception:
+			pass
+		if t[r, &#x27;indevice&#x27;].val == name:
+			did = int(t[r, &#x27;id&#x27;].val)
+			break
+	else:
+		did = max(ids) + 1 if ids else 1
+		outn = name if name in outputs() else &#x27;&#x27;
+		row = {&#x27;id&#x27;: did, &#x27;indevice&#x27;: name, &#x27;outdevice&#x27;: outn, &#x27;definition&#x27;: &#x27;&#x27;, &#x27;channel&#x27;: &#x27;&#x27;}
+		t.appendRow([row.get(t[0, c].val, &#x27;&#x27;) for c in range(t.numCols)])
+	mi.par.id = did
+	mi.par.active = True
+	comp.par.Deviceid.val = did
+	status(comp)
+	return did
+
+
+# ---- mapeos (secuencia Map)
+EMPTY = {&#x27;name&#x27;: &#x27;&#x27;, &#x27;target&#x27;: &#x27;&#x27;, &#x27;par&#x27;: &#x27;&#x27;, &#x27;chan&#x27;: 1, &#x27;msg&#x27;: &#x27;cc&#x27;, &#x27;number&#x27;: 0, &#x27;min&#x27;: 0.0, &#x27;max&#x27;: 1.0,
+		 &#x27;mode&#x27;: &#x27;auto&#x27;, &#x27;invert&#x27;: False, &#x27;mbank&#x27;: 0, &#x27;ledon&#x27;: 127, &#x27;ledoff&#x27;: 0, &#x27;ledpar&#x27;: &#x27;&#x27;, &#x27;ledval&#x27;: &#x27;&#x27;}
+
+
+def nmaps(comp):
+	# Una secuencia tiene al menos 1 bloque: un único bloque sin Target = ningún mapeo
+	n = comp.seq.Map.numBlocks
+	if n == 1 and not comp.par.Map0target.eval():
+		return 0
+	return n
+
+
+def get_map(comp, k):
+	d = {}
+	for f in F:
+		p = getattr(comp.par, &#x27;Map%d%s&#x27; % (k, f), None)
+		d[f] = p.eval() if p is not None else None
+	return d
+
+
+def set_map(comp, k, d):
+	for f, v in d.items():
+		p = getattr(comp.par, &#x27;Map%d%s&#x27; % (k, f), None)
+		if p is not None and v is not None:
+			p.val = v
+
+
+def invalidate(comp):
+	&quot;&quot;&quot;La lista de mapeos cambió: índice y canales de out1 de nuevo (al momento, no en el siguiente mensaje).&quot;&quot;&quot;
+	s = state(comp)
+	s.pop(&#x27;index&#x27;, None)
+	s.pop(&#x27;names&#x27;, None)
+	index(comp)
+
+
+def index(comp):
+	&quot;&quot;&quot;(canal, msg, número) → bloques. En caché; se invalida cuando cambia la lista (param_exec).&quot;&quot;&quot;
+	s = state(comp)
+	if s.get(&#x27;index&#x27;) is None:
+		idx = {}
+		for k in range(nmaps(comp)):
+			m = get_map(comp, k)                         # los datos del mapeo, ya leídos: por mensaje no se leen pars
+			idx.setdefault((int(m[&#x27;chan&#x27;]), m[&#x27;msg&#x27;], int(m[&#x27;number&#x27;])), []).append((k, m))
+		s[&#x27;index&#x27;] = idx
+		refresh_values(comp)
+	return s[&#x27;index&#x27;]
+
+
+def target(comp, m):
+	o = comp.parent().op(m[&#x27;target&#x27;]) if m[&#x27;target&#x27;] else None
+	if o is None:
+		o = op(m[&#x27;target&#x27;]) if m[&#x27;target&#x27;] else None
+	return getattr(o.par, m[&#x27;par&#x27;], None) if o is not None and m[&#x27;par&#x27;] else None
+
+
+def kind(par):
+	if par.isPulse or par.isMomentary:
+		return &#x27;pulse&#x27;
+	if par.isToggle:
+		return &#x27;toggle&#x27;
+	if par.isMenu:
+		return &#x27;menu&#x27;
+	if par.isNumber:
+		return &#x27;num&#x27;
+	return None
+
+
+def rel_path(comp, o):
+	base = comp.parent()
+	return o.path[len(base.path) + 1:] if o.path.startswith(base.path + &#x27;/&#x27;) else o.path
+
+
+def same_control(comp, ctl, bank):
+	&quot;&quot;&quot;Bloques de ese control (canal, msg, número) activos en ese banco, en el orden de la lista.&quot;&quot;&quot;
+	out = []
+	for k in range(nmaps(comp)):
+		m = get_map(comp, k)
+		if (int(m[&#x27;chan&#x27;]), m[&#x27;msg&#x27;], int(m[&#x27;number&#x27;])) == tuple(ctl) and int(m[&#x27;mbank&#x27;] or 0) in (0, bank):
+			out.append((k, m))
+	return out
+
+
+def add_map(comp, par, ctl):
+	&quot;&quot;&quot;Same Control: session = un control acumula pars dentro de una sesión de Learn y lo que tenía de antes se
+	sustituye la primera vez (fuera de Learn, p. ej. Quick Map, como replace); replace = el nuevo sustituye a todos;
+	add = siempre se añade. El mismo par en el mismo control nunca se duplica.&quot;&quot;&quot;
+	ch, msg, n = ctl
+	p = comp.par
+	s = state(comp)
+	bank = 0 if par.owner.path == comp.path else current_bank(comp)   # los pars del propio módulo (bancos): siempre activos
+	how = p.Samecontrol.eval()
+	if how == &#x27;session&#x27; and not p.Learn.eval():
+		how = &#x27;replace&#x27;
+	lk = s.setdefault(&#x27;learnkeys&#x27;, set())                # controles ya mapeados en esta sesión de Learn
+	skey = (ch, msg, n, bank)
+	tgt = rel_path(comp, par.owner)
+	for k, m in reversed(same_control(comp, ctl, bank)):
+		if how == &#x27;replace&#x27; or (how == &#x27;session&#x27; and skey not in lk) or (m[&#x27;target&#x27;] == tgt and m[&#x27;par&#x27;] == par.name):
+			delete_map(comp, k)
+	lk.add(skey)
+	k = nmaps(comp)
+	if k &gt;= comp.seq.Map.numBlocks:
+		comp.seq.Map.numBlocks = k + 1                # si no, reutiliza el bloque vacío
+	lo, hi = 0.0, 1.0
+	if kind(par) == &#x27;num&#x27;:
+		lo, hi = par.normMin, par.normMax
+		if hi &lt;= lo:
+			lo, hi = (par.min, par.max) if par.max &gt; par.min else (0.0, 1.0)
+	set_map(comp, k, {&#x27;name&#x27;: &#x27;%s %s&#x27; % (par.owner.name, par.name), &#x27;target&#x27;: rel_path(comp, par.owner), &#x27;par&#x27;: par.name,
+					  &#x27;chan&#x27;: ch, &#x27;msg&#x27;: msg, &#x27;number&#x27;: n, &#x27;min&#x27;: lo, &#x27;max&#x27;: hi, &#x27;mode&#x27;: &#x27;auto&#x27;, &#x27;invert&#x27;: False,
+					  &#x27;mbank&#x27;: bank, &#x27;ledon&#x27;: 127, &#x27;ledoff&#x27;: 0, &#x27;ledpar&#x27;: &#x27;&#x27;, &#x27;ledval&#x27;: &#x27;&#x27;})
+	h = state(comp).get(&#x27;ledhint&#x27;)
+	if h is not None and (par.owner.path, par.name) == (h[0], h[1]):
+		set_map(comp, k, {&#x27;ledpar&#x27;: h[2], &#x27;ledval&#x27;: h[3]})   # Learn vio qué par cambia este botón (ver led_hint)
+	invalidate(comp)
+	both = same_control(comp, ctl, bank)
+	if len(both) &gt; 1:                                # varios pars en este control: todos, en el orden en que se aplican
+		names = &#x27; + &#x27;.join(m[&#x27;par&#x27;] for j, m in both)
+		names = names if len(names) &lt;= 34 else names[:33] + &#x27;~&#x27;
+		s[&#x27;lastmap&#x27;] = &#x27;%s &lt;- %s %d ch%d (%d)&#x27; % (names, msg.upper(), n, ch, len(both))
+	else:
+		s[&#x27;lastmap&#x27;] = &#x27;%s.%s &lt;- %s %d ch%d&#x27; % (par.owner.name, par.name, msg.upper(), n, ch)
+	comp.par.Count.val = nmaps(comp)
+
+
+def delete_map(comp, k):
+	n = nmaps(comp)
+	for j in range(k, n - 1):                        # desplaza los de detrás y quita el último
+		set_map(comp, j, get_map(comp, j + 1))
+	if n &gt; 1:
+		comp.seq.Map.numBlocks = n - 1
+	else:
+		set_map(comp, 0, EMPTY)                      # el último: queda el bloque vacío
+	s = state(comp)
+	s.pop(&#x27;prev&#x27;, None)
+	invalidate(comp)
+	comp.par.Count.val = nmaps(comp)
+
+
+def clear_all(comp):
+	comp.seq.Map.numBlocks = 1
+	set_map(comp, 0, EMPTY)
+	invalidate(comp)
+	comp.par.Count.val = 0
+	status(comp)
+
+
+# ---- learn
+def learn_scope(comp):
+	&quot;&quot;&quot;COMPs con parámetros propios bajo el padre del módulo (no el propio módulo).&quot;&quot;&quot;
+	out = []
+	for o in comp.parent().findChildren(type=COMP, depth=None):
+		if o.path == comp.path or o.path.startswith(comp.path + &#x27;/&#x27;):
+			continue
+		if o.customPars:
+			out.append(o.path)
+	return out
+
+
+def set_learn(comp, on):
+	s = state(comp)
+	s[&#x27;par&#x27;] = s[&#x27;ctl&#x27;] = None
+	s.pop(&#x27;ledhint&#x27;, None)
+	s.pop(&#x27;learnkeys&#x27;, None)                         # Same Control = session: cada Learn empieza de cero
+	s[&#x27;handsig&#x27;] = undo_sig()                        # lo que ya había en la lista de deshacer no es un gesto nuevo
+	w = comp.op(&#x27;learn_watch&#x27;)
+	if on:
+		w.par.op = &#x27; &#x27;.join(learn_scope(comp))
+	w.par.active = bool(on)
+	comp.op(&#x27;exec_start&#x27;).par.framestart = bool(on)  # learn_tick: solo corre con Learn encendido
+	if comp.par.Learn.eval() != bool(on):
+		comp.par.Learn.val = bool(on)
+	status(comp)
+
+
+def learn_tick(comp):
+	&quot;&quot;&quot;Frame Start, solo con Learn: una vez por segundo, los módulos añadidos (o quitados) con Learn ya encendido.&quot;&quot;&quot;
+	s = state(comp)
+	s[&#x27;nscope&#x27;] = s.get(&#x27;nscope&#x27;, 0) + 1
+	if s[&#x27;nscope&#x27;] % 60:
+		return
+	w = comp.op(&#x27;learn_watch&#x27;)
+	scope = &#x27; &#x27;.join(learn_scope(comp))
+	if w.par.op.val != scope:
+		w.par.op = scope
+		w.cook(force=True)                           # no avisa de cambios anteriores a su primer cook
+
+
+def on_par(comp, par):
+	&quot;&quot;&quot;Desde learn_watch: un parámetro movido a mano mientras Learn está activo.&quot;&quot;&quot;
+	if not comp.par.Learn.eval() or par.readOnly or par.mode != ParMode.CONSTANT or kind(par) is None:
+		return
+	if par.owner.path == comp.path and not self_par_ok(comp, par):
+		return
+	s = state(comp)
+	if (par.owner.path, par.name) in s.get(&#x27;written&#x27;, {}).get(absTime.frame, ()):  # lo escribió el propio midiCTRL
+		return
+	who = (par.owner.path, par.name)
+	lp = s.get(&#x27;lastpar&#x27;)
+	if lp is not None and lp[0] != who and absTime.frame - lp[1] &lt;= 30 and kind(par) != &#x27;pulse&#x27;:
+		# otro par que cambia justo después del que tocó el autor (Next Bank → Bank, Scene 3 → Scene): el aviso llega
+		# un par de frames después y es una consecuencia, no lo que se quiere mapear. Un pulso (otro botón) sí cuenta
+		led_hint(comp, lp, par)
+		return
+	if kind(par) != &#x27;pulse&#x27; and not user_change(comp, par, who):
+		return                                   # lo cambió un módulo por código (Auto Switch…), no el autor
+	s[&#x27;lastpar&#x27;] = (who, absTime.frame, kind(par))
+	s[&#x27;par&#x27;] = par
+	if s.get(&#x27;ctl&#x27;) is not None:
+		add_map(comp, par, s[&#x27;ctl&#x27;])
+		s[&#x27;justmapped&#x27;] = s[&#x27;ctl&#x27;]
+		s[&#x27;par&#x27;] = s[&#x27;ctl&#x27;] = None
+	else:
+		s[&#x27;justmapped&#x27;] = None                       # parámetro nuevo: el mismo control ya puede mapearse otra vez
+	status(comp)
+
+
+def user_change(comp, par, who):
+	&quot;&quot;&quot;¿Lo cambió el autor desde la interfaz? Un cambio a mano entra en la lista de deshacer de TD
+	(&#x27;Parameter Change: &lt;label&gt;&#x27;) desde el primer valor de un arrastre; lo que un módulo cambia por código (Auto
+	Switch de switcherMIX: Scene en cada beat) no. Los pulsos no dejan entrada: on_par los acepta siempre.
+	TD guarda mal los caracteres que no son ASCII (&#x27;×&#x27; llega como dos letras): se comparan sin ellos. Reset, pegar y
+	soltar no llevan el nombre: valen si la entrada es nueva desde que se encendió Learn.&quot;&quot;&quot;
+	try:
+		if not ui.undo.globalState:
+			return True                          # sin deshacer no hay forma de saberlo: como antes
+		st = ui.undo.undoStack
+	except Exception:
+		return True
+	if not st:
+		return False
+	s = state(comp)
+	pre = &#x27;Parameter Change: &#x27;
+	if st[0].startswith(pre):
+		if plain(st[0][len(pre):]) != plain(par.label):
+			return False
+	elif st[0] not in HAND or undo_sig() == s.get(&#x27;handsig&#x27;):
+		return False
+	sig = (len(st), tuple(st[:3]))
+	lp = s.get(&#x27;lastpar&#x27;)
+	if sig == s.get(&#x27;undosig&#x27;) and (lp is None or lp[0] != who):
+		return False                             # la misma entrada ya usada y otro par: no es un gesto nuevo
+	s[&#x27;undosig&#x27;] = sig
+	return True
+
+
+HAND = (&#x27;Parameter Change&#x27;, &#x27;Reset Parameter&#x27;, &#x27;Paste Parameter&#x27;, &#x27;Drop Parameter&#x27;, &#x27;Drop Parameter(s)&#x27;,
+		&#x27;Drop Script Parameter&#x27;)
+
+
+def plain(t):
+	return re.sub(&#x27;[^ -~]+&#x27;, &#x27;&#x27;, t).strip()
+
+
+def undo_sig():
+	try:
+		st = ui.undo.undoStack
+		return (len(st), tuple(st[:3]))
+	except Exception:
+		return None
+
+
+def led_hint(comp, lp, par):
+	&quot;&quot;&quot;Learn: un botón con número (Go3) que pone otro par del mismo módulo a ese número (Scene = 3) → su LED sigue
+	a ese par (LED Follows / LED When). Next / Prev / Random no tienen número: no se rellena. Vale en los dos
+	órdenes: si el mapeo ya existe se rellena ahora; si no, add_map lo usa al crearlo.&quot;&quot;&quot;
+	(path, name), kd = lp[0], (lp[2] if len(lp) &gt; 2 else None)
+	mt = re.search(r&#x27;(\d+)$&#x27;, name)
+	if kd != &#x27;pulse&#x27; or mt is None or par.owner.path != path:
+		return
+	n = int(mt.group(1))
+	if par.isMenu:
+		ok = par.eval() == str(n)
+	elif par.isNumber:
+		ok = abs(float(par.eval()) - n) &lt; 1e-6
+	else:
+		ok = False
+	if not ok:
+		return
+	s = state(comp)
+	s[&#x27;ledhint&#x27;] = (path, name, par.name, str(n))
+	for k in range(nmaps(comp)):
+		m = get_map(comp, k)
+		o = comp.parent().op(m[&#x27;target&#x27;]) if m[&#x27;target&#x27;] else None
+		if o is not None and o.path == path and m[&#x27;par&#x27;] == name and not m.get(&#x27;ledpar&#x27;):
+			set_map(comp, k, {&#x27;ledpar&#x27;: par.name, &#x27;ledval&#x27;: str(n)})
+			invalidate(comp)
+
+
+# ---- MIDI
+def on_midi(comp, msg, ch, num, val, raw=None):
+	p = comp.par
+	s = state(comp)
+	m = msg.lower()
+	if &#x27;control&#x27; in m:
+		mt = &#x27;cc&#x27;
+	elif &#x27;note&#x27; in m:
+		mt = &#x27;note&#x27;
+		if &#x27;off&#x27; in m:
+			val = 0
+	else:
+		return
+	ch, num, val = int(ch), int(num), int(val)
+	if raw is not None and len(raw) &gt;= 2:
+		# desfase entre lo que da el MIDI In DAT (índice y canal) y los bytes reales: el feedback manda bytes
+		# crudos con esta corrección (con sendNoteOn se encendía el pad de al lado)
+		# por tipo de mensaje (notas y CC podrían no numerarse igual en TD)
+		off = (int(raw[1]) - num, (int(raw[0]) &amp; 0x0F) - ch)
+		offs = comp.fetch(&#x27;midi_off&#x27;, None, search=False)
+		offs = dict(offs) if isinstance(offs, dict) else {}
+		if offs.get(mt) != off:
+			offs[mt] = off
+			comp.store(&#x27;midi_off&#x27;, offs)                # se guarda con el proyecto: Send All acierta al abrirlo
+	if p.Channel.eval() != &#x27;all&#x27; and str(ch) != p.Channel.eval():
+		return
+	s[&#x27;last&#x27;] = (ch, mt, num, val)
+	write_last(comp, ch, mt, num, val)
+	key = (ch, mt, num)
+	if pre_midi(comp, key, mt, val):                     # fase 2: Quick Map
+		return
+	if s.pop(&#x27;await_pad&#x27;, False):
+		p.Learnpad.val = &#x27;%s:%d:%d&#x27; % (mt, ch, num)
+		s[&#x27;padprev&#x27;] = val
+		status(comp)
+		return
+	if p.Learnpad.eval() == &#x27;%s:%d:%d&#x27; % (mt, ch, num):   # pad de Learn: alterna al pulsar
+		if val &gt; 63 and s.get(&#x27;padprev&#x27;, 0) &lt;= 63:
+			set_learn(comp, not p.Learn.eval())
+		s[&#x27;padprev&#x27;] = val
+		return
+	if p.Learn.eval():
+		if mt == &#x27;note&#x27; and val == 0:                    # el note off de la nota que se acaba de aprender
+			return
+		if s.get(&#x27;justmapped&#x27;) == key:
+			# lo que sigue mandando el control recién mapeado (el CC al soltar un botón, una perilla que se sigue
+			# moviendo) no queda pendiente: si no, el siguiente parámetro se mapeaba a ese control y pisaba el anterior
+			return
+		s[&#x27;justmapped&#x27;] = None
+		s[&#x27;ctl&#x27;] = key
+		if s.get(&#x27;par&#x27;) is not None:
+			add_map(comp, s[&#x27;par&#x27;], key)
+			s[&#x27;par&#x27;] = s[&#x27;ctl&#x27;] = None
+			s[&#x27;justmapped&#x27;] = key
+		status(comp)
+		return
+	for k, m in index(comp).get(key, ()):
+		apply_map(comp, k, m, mt, val)
+
+
+def apply_map(comp, k, m, mt, val):
+	if not bank_on(comp, m):
+		return
+	par = target(comp, m)
+	if par is None:
+		return
+	s = state(comp)
+	prev = s.setdefault(&#x27;prev&#x27;, {})
+	x = val / 127.0
+	mode = m[&#x27;mode&#x27;]
+	if m[&#x27;invert&#x27;] and not mode.startswith(&#x27;relative&#x27;):
+		x = 1.0 - x
+	px = prev.get(k)
+	prev[k] = x
+	set_value(comp, k, x)                           # out1: la posición del control (también en pulsos / pickup)
+	kd = kind(par)
+	lo, hi = float(m[&#x27;min&#x27;]), float(m[&#x27;max&#x27;])
+	press = mt == &#x27;note&#x27; and val &gt; 0
+	new = None
+	if mode.startswith(&#x27;relative&#x27;) and mt == &#x27;cc&#x27;:
+		d = val if val &lt; 64 else val - 128             # complemento a 2: 1 = +1, 127 = −1
+		if mode == &#x27;relative64&#x27;:
+			d = val - 64                               # binario desplazado: 65 = +1, 63 = −1
+		if m[&#x27;invert&#x27;]:
+			d = -d
+		if kd == &#x27;num&#x27;:
+			step = d if par.isInt else d * (hi - lo) / 127.0   # Int: de 1 en 1 (una fracción se perdería al redondear)
+			v = par.eval() + step
+			new = min(max(v, min(lo, hi)), max(lo, hi))
+		elif kd == &#x27;menu&#x27; and d:
+			new = (&#x27;menu&#x27;, max(0, min(len(par.menuNames) - 1, par.menuIndex + (1 if d &gt; 0 else -1))))
+		elif kd == &#x27;toggle&#x27; and d:
+			new = d &gt; 0
+		elif kd == &#x27;pulse&#x27; and d:
+			par.pulse()
+	elif kd == &#x27;num&#x27;:
+		if mt == &#x27;note&#x27;:
+			if mode == &#x27;toggle&#x27;:
+				if press:
+					new = lo if abs(par.eval() - hi) &lt; abs(par.eval() - lo) else hi
+			else:
+				new = hi if press else lo
+		else:
+			v = lo + x * (hi - lo)
+			if mode == &#x27;pickup&#x27;:
+				# sin saltos: escribe cuando el control alcanza (o cruza) el valor actual del parámetro
+				cur = (par.eval() - lo) / (hi - lo) if hi != lo else 0.0
+				picked = s.setdefault(&#x27;picked&#x27;, {})
+				if picked.get(k) is not None and abs(par.eval() - picked[k]) &gt; 1e-6:
+					picked[k] = None                     # lo cambió otro (ratón): hay que volver a recogerlo
+				if picked.get(k) is None:
+					if abs(x - cur) &lt; 0.03 or (px is not None and (px - cur) * (x - cur) &lt;= 0):
+						picked[k] = v
+					else:
+						v = None
+				if v is not None:
+					picked[k] = int(round(v)) if par.isInt else v
+			if v is not None:
+				new = v
+		if new is not None and par.isInt:
+			new = int(round(new))
+	elif kd == &#x27;toggle&#x27;:
+		if mt == &#x27;note&#x27;:
+			if mode == &#x27;momentary&#x27;:
+				new = press
+			elif press:
+				new = not par.eval()
+		else:
+			new = x &gt;= 0.5
+	elif kd == &#x27;pulse&#x27;:
+		if (mt == &#x27;note&#x27; and press) or (mt == &#x27;cc&#x27; and x &gt;= 0.5 and (px is None or px &lt; 0.5)):
+			par.pulse()
+	elif kd == &#x27;menu&#x27;:
+		n = len(par.menuNames)
+		if n:
+			if mt == &#x27;note&#x27;:
+				if press:
+					new = (&#x27;menu&#x27;, (par.menuIndex + 1) % n)
+			else:
+				new = (&#x27;menu&#x27;, min(int(x * n), n - 1))
+	if new is None:
+		return
+	w = s.setdefault(&#x27;written&#x27;, {})
+	w.clear() if absTime.frame not in w else None
+	w.setdefault(absTime.frame, set()).add((par.owner.path, par.name))
+	wrote(comp, k, m, par)                           # ANTES de escribir: el aviso de cambio puede llegar al momento
+	if isinstance(new, tuple):
+		if par.menuIndex != new[1]:
+			par.menuIndex = new[1]
+	elif par.eval() != new:
+		par.val = new
+
+
+# ---- accesores que la fase 2 redefine al final del módulo (Python busca el nombre al llamarlo)
+def bank_on(comp, m):
+	&quot;&quot;&quot;Bancos: en la fase 1 todos los mapeos están activos.&quot;&quot;&quot;
+	return True
+
+
+def current_bank(comp):
+	return 0
+
+
+def self_par_ok(comp, par):
+	&quot;&quot;&quot;Pars del propio módulo que se pueden mapear con Learn (fase 2: Bank, Next / Prev Bank, Send All).&quot;&quot;&quot;
+	return False
+
+
+def pre_midi(comp, key, mt, val):
+	&quot;&quot;&quot;Antes de learn / aplicar (fase 2: Quick Map). True = mensaje consumido.&quot;&quot;&quot;
+	return False
+
+
+def wrote(comp, k, m, par):
+	&quot;&quot;&quot;Justo antes de escribir un par desde MIDI (fase 2: el feedback no lo devuelve).&quot;&quot;&quot;
+	return
+
+
+def extra_status(comp):
+	return []
+
+
+# ---- salidas
+def chan_name(m, k):
+	n = re.sub(r&#x27;[^A-Za-z0-9_]&#x27;, &#x27;_&#x27;, (m[&#x27;name&#x27;] or &#x27;map%d&#x27; % k).strip()) or &#x27;map%d&#x27; % k
+	return n if not n[0].isdigit() else &#x27;m&#x27; + n
+
+
+def refresh_values(comp):
+	c = comp.op(&#x27;values&#x27;)
+	n = nmaps(comp)
+	names = [chan_name(get_map(comp, k), k) for k in range(n)]
+	seen = {}
+	for i, nm in enumerate(names):                     # nombres únicos
+		if nm in seen:
+			names[i] = &#x27;%s_%d&#x27; % (nm, i)
+		seen[nm] = 1
+	c.seq.const.numBlocks = max(n, 1)
+	if n == 0:
+		c.par.const0name = &#x27;none&#x27;
+		c.par.const0value = 0
+	for i, nm in enumerate(names):
+		if c.par[&#x27;const%dname&#x27; % i].eval() != nm:
+			c.par[&#x27;const%dname&#x27; % i] = nm
+	state(comp)[&#x27;names&#x27;] = names
+	comp.par.Count.val = n
+
+
+def set_value(comp, k, x):
+	c = comp.op(&#x27;values&#x27;)
+	p = c.par[&#x27;const%dvalue&#x27; % k]
+	if p is not None and p.eval() != x:
+		p.val = x
+
+
+def write_last(comp, ch, mt, num, val):
+	c = comp.op(&#x27;last&#x27;)
+	for i, v in enumerate((ch, 0 if mt == &#x27;cc&#x27; else 1, num, val / 127.0)):
+		if c.par[&#x27;const%dvalue&#x27; % i].eval() != v:
+			c.par[&#x27;const%dvalue&#x27; % i] = v
+	txt = &#x27;%s %d  ch %d  = %d&#x27; % (&#x27;CC&#x27; if mt == &#x27;cc&#x27; else &#x27;Note&#x27;, num, ch, val)
+	comp.par.Lastmsg.val = txt
+	status(comp)
+
+
+def status(comp):
+	p = comp.par
+	s = state(comp)
+	if p.Learn.eval():
+		if s.get(&#x27;par&#x27;) is not None:
+			st = &#x27;LEARN: %s.%s - now move a control&#x27; % (s[&#x27;par&#x27;].owner.name, s[&#x27;par&#x27;].name)
+		elif s.get(&#x27;ctl&#x27;) is not None:
+			st = &#x27;LEARN: %s %d ch%d - now move a parameter&#x27; % (s[&#x27;ctl&#x27;][1].upper(), s[&#x27;ctl&#x27;][2], s[&#x27;ctl&#x27;][0])
+		else:
+			st = &#x27;LEARN: move a parameter and a control&#x27;
+	elif s.get(&#x27;await_pad&#x27;):
+		st = &#x27;Press the pad / control for Learn&#x27;
+	else:
+		st = &#x27;Ready&#x27;
+	if p.Status.eval() != st:
+		p.Status.val = st
+	dev = p.Device.eval() if p.Device.eval() not in (&#x27;&#x27;, &#x27;none&#x27;) else &#x27;(no device)&#x27;
+	lines = [&#x27;DEVICE  %s&#x27; % dev, st, &#x27;LAST    %s&#x27; % (p.Lastmsg.eval() or &#x27;-&#x27;),
+			 &#x27;MAP     %s&#x27; % s.get(&#x27;lastmap&#x27;, &#x27;-&#x27;), &#x27;MAPS    %d&#x27; % nmaps(comp)] + extra_status(comp)
+	t = comp.op(&#x27;panel_text&#x27;)
+	txt = chr(10).join(lines)
+	if t.text != txt:
+		t.text = txt
+
+
+def init(comp):
+	STATE.pop(comp.path, None)
+	comp.par.Lastmsg.val = &#x27;&#x27;                       # el último mensaje de la sesión anterior no sirve
+	for i in range(4):
+		comp.op(&#x27;last&#x27;).par[&#x27;const%dvalue&#x27; % i] = 0
+	rescan(comp)
+	set_learn(comp, False)
+	invalidate(comp)
+	index(comp)
+	status(comp)
+
+
+# ---- fase 2 ----
+import json
+import os
+
+SELF_PARS = (&#x27;Bank&#x27;, &#x27;Banknext&#x27;, &#x27;Bankprev&#x27;, &#x27;Sendall&#x27;)
+
+
+# ---- bancos
+def current_bank(comp):
+	return int(comp.par.Bank.eval()) if comp.par.Usebanks.eval() else 0
+
+
+def bank_on(comp, m):
+	return not comp.par.Usebanks.eval() or int(m[&#x27;mbank&#x27;] or 0) in (0, int(comp.par.Bank.eval()))
+
+
+def self_par_ok(comp, par):
+	return par.name in SELF_PARS
+
+
+_learn_scope_1 = learn_scope
+
+
+def learn_scope(comp):
+	&quot;&quot;&quot;Los módulos del proyecto y el propio midiCTRL (para mapear Bank, Next / Prev Bank y Send All).&quot;&quot;&quot;
+	return _learn_scope_1(comp) + [comp.path]
+
+
+def bank_step(comp, d):
+	p = comp.par
+	p.Bank.val = (int(p.Bank.eval()) - 1 + d) % 8 + 1     # Learn: el cambio de Bank que sigue al pulso lo ignora on_par
+	bank_changed(comp)
+
+
+def bank_changed(comp):
+	state(comp).pop(&#x27;picked&#x27;, None)              # Pickup: el banco nuevo se recoge de nuevo
+	send_all(comp)
+	status(comp)
+
+
+# ---- Quick Map
+def qm_start(comp):
+	state(comp)[&#x27;await_qm&#x27;] = True
+	status(comp)
+
+
+def qm_pars(comp, o):
+	p = comp.par
+	want = p.Qmkind.eval()
+	out = []
+	for par in o.customPars:
+		if par.readOnly or par.mode != ParMode.CONSTANT:
+			continue
+		k = kind(par)
+		if k is None:
+			continue
+		if want == &#x27;sliders&#x27; and k not in (&#x27;num&#x27;, &#x27;menu&#x27;):
+			continue
+		if want == &#x27;buttons&#x27; and k not in (&#x27;toggle&#x27;, &#x27;pulse&#x27;):
+			continue
+		out.append(par)
+	return out
+
+
+def pre_midi(comp, key, mt, val):
+	s = state(comp)
+	if not s.get(&#x27;await_qm&#x27;):
+		# pads (notas) con Feedback: el estado resultante vuelve al pad un frame después, al pulsar Y al soltar
+		# (al soltar el pad apaga su LED aunque el Toggle siga en On)
+		if mt == &#x27;note&#x27; and fb_ready(comp) and not comp.par.Learn.eval():
+			run(&#x27;args[0].op(&quot;util&quot;).module.send_key(args[0], args[1])&#x27;, comp, key, delayFrames=1)
+		return False
+	if mt == &#x27;note&#x27; and val == 0:
+		return True
+	s[&#x27;await_qm&#x27;] = False
+	o = comp.par.Qmtarget.eval()
+	if o is None:
+		s[&#x27;lastmap&#x27;] = &#x27;Quick Map: choose a module first&#x27;
+		status(comp)
+		return True
+	ch, msg, n0 = key
+	pars = qm_pars(comp, o)[:int(comp.par.Qmcount.eval())]
+	for i, par in enumerate(pars):
+		if n0 + i &gt; 127:
+			break
+		add_map(comp, par, (ch, msg, n0 + i))
+	s[&#x27;lastmap&#x27;] = &#x27;Quick Map: %d pars of %s &lt;- %s %d-%d&#x27; % (len(pars), o.name, msg.upper(), n0, n0 + len(pars) - 1)
+	status(comp)
+	return True
+
+
+# ---- feedback
+def fb_ready(comp):
+	return comp.par.Feedback.eval() and comp.op(&#x27;midi_out&#x27;).par.active.eval()
+
+
+def out_device(comp):
+	&quot;&quot;&quot;Fila de salida: la del dispositivo de entrada (Out Device = same) o una propia para otro.&quot;&quot;&quot;
+	name = comp.par.Outdevice.eval()
+	t = op(&#x27;/local/midi/device&#x27;)
+	mo = comp.op(&#x27;midi_out&#x27;)
+	if not comp.par.Feedback.eval() or t is None:
+		mo.par.active = False
+		return
+	if name in (&#x27;&#x27;, &#x27;same&#x27;):
+		mo.par.id = comp.op(&#x27;midi_in&#x27;).par.id.eval()
+		mo.par.active = bool(comp.par.Deviceid.eval())
+		return
+	ids = []
+	for r in range(1, t.numRows):
+		try:
+			ids.append(int(t[r, &#x27;id&#x27;].val))
+		except Exception:
+			pass
+		if t[r, &#x27;outdevice&#x27;].val == name and not t[r, &#x27;indevice&#x27;].val:
+			did = int(t[r, &#x27;id&#x27;].val)
+			break
+	else:
+		did = max(ids) + 1 if ids else 1
+		row = {&#x27;id&#x27;: did, &#x27;indevice&#x27;: &#x27;&#x27;, &#x27;outdevice&#x27;: name, &#x27;definition&#x27;: &#x27;&#x27;, &#x27;channel&#x27;: &#x27;&#x27;}
+		t.appendRow([row.get(t[0, c].val, &#x27;&#x27;) for c in range(t.numCols)])
+	mo.par.id = did
+	mo.par.active = True
+
+
+def rescan_out(comp):
+	p = comp.par.Outdevice
+	names = outputs()
+	p.menuNames = [&#x27;same&#x27;] + names
+	p.menuLabels = [&#x27;Same as Input&#x27;] + names
+
+
+def fb_scope(comp):
+	&quot;&quot;&quot;Los módulos que tienen algún mapeo: fb_watch los vigila.&quot;&quot;&quot;
+	ops = set()
+	for k in range(nmaps(comp)):
+		o = comp.parent().op(comp.par[&#x27;Map%dtarget&#x27; % k].eval())
+		if o is not None:
+			ops.add(o.path)
+	w = comp.op(&#x27;fb_watch&#x27;)
+	w.par.op = &#x27; &#x27;.join(sorted(ops))
+	w.par.active = bool(ops) and bool(comp.par.Feedback.eval())
+
+
+def control_value(m, par):
+	&quot;&quot;&quot;Valor MIDI 0..127 que corresponde al estado actual del par (la inversa del mapeo).&quot;&quot;&quot;
+	k = kind(par)
+	lo, hi = float(m[&#x27;min&#x27;]), float(m[&#x27;max&#x27;])
+	if k == &#x27;num&#x27;:
+		x = (par.eval() - lo) / (hi - lo) if hi != lo else 0.0
+	elif k == &#x27;toggle&#x27;:
+		x = 1.0 if par.eval() else 0.0
+	elif k == &#x27;menu&#x27;:
+		n = len(par.menuNames)
+		x = par.menuIndex / float(n - 1) if n &gt; 1 else 0.0
+	else:
+		return None
+	x = min(max(x, 0.0), 1.0)
+	if m[&#x27;invert&#x27;]:
+		x = 1.0 - x
+	return int(round(x * 127))
+
+
+def led_follows(m, par):
+	&quot;&quot;&quot;LED Follows / LED When: True si el par que sigue el LED (del mismo módulo) vale LED When. None = no existe.&quot;&quot;&quot;
+	lp = getattr(par.owner.par, m[&#x27;ledpar&#x27;], None)
+	if lp is None:
+		return None
+	w = str(m.get(&#x27;ledval&#x27;) or &#x27;&#x27;).strip()
+	if lp.isMenu:
+		return lp.eval() == w
+	try:
+		return abs(float(lp.eval()) - float(w)) &lt; 1e-6
+	except (TypeError, ValueError):
+		return str(lp.eval()) == w
+
+
+def led_owner(comp, k, m):
+	&quot;&quot;&quot;Un control con varios mapeos (pad = escena + efecto): el LED lo lleva el primero de la lista activo en el banco
+	actual; los demás no mandan nada (si no, el LED recibe órdenes contradictorias).&quot;&quot;&quot;
+	key = (int(m[&#x27;chan&#x27;]), m[&#x27;msg&#x27;], int(m[&#x27;number&#x27;]))
+	for j, mm in index(comp).get(key, ()):
+		if bank_on(comp, mm):
+			return j == k
+	return True
+
+
+def send(comp, m, par, force=False, k=None):
+	if not fb_ready(comp) or m[&#x27;mode&#x27;].startswith(&#x27;relative&#x27;) or not bank_on(comp, m):
+		return
+	if k is not None and not led_owner(comp, k, m):
+		return
+	if m.get(&#x27;ledpar&#x27;):
+		on = led_follows(m, par)                 # pads de escena: encendido mientras su escena esté activa
+		v = None if on is None else (127 if on else 0)
+	else:
+		v = control_value(m, par)
+	if v is None:
+		return
+	if m[&#x27;msg&#x27;] == &#x27;note&#x27; or kind(par) == &#x27;toggle&#x27; or m.get(&#x27;ledpar&#x27;):
+		# pads y botones: encendido / apagado con los valores LED On / Off del mapeo (color en controladores RGB)
+		lon = m.get(&#x27;ledon&#x27;)
+		lon = 127 if lon is None else int(lon)
+		loff = int(m.get(&#x27;ledoff&#x27;) or 0)
+		v = lon if v &gt;= 64 else loff
+	s = state(comp)
+	sent = s.setdefault(&#x27;sent&#x27;, {})
+	key = (int(m[&#x27;chan&#x27;]), m[&#x27;msg&#x27;], int(m[&#x27;number&#x27;]))
+	if not force and absTime.frame - s.get(&#x27;muted&#x27;, {}).get(key, -10) &lt;= 1:
+		return                                       # lo acaba de mandar el propio controlador
+	if not force and sent.get(key) == v:
+		return
+	sent[key] = v
+	mo = comp.op(&#x27;midi_out&#x27;)
+	# bytes crudos con el desfase medido en la entrada (índice y canal del MIDI In DAT frente a los bytes
+	# reales): la misma nota / CC que mandó el control, sin depender de &#x27;One Based Index&#x27;
+	offs = comp.fetch(&#x27;midi_off&#x27;, None, search=False)
+	if isinstance(offs, dict):                       # por tipo; si aún no llegó ese tipo, el del otro
+		noff, coff = offs.get(m[&#x27;msg&#x27;]) or next(iter(offs.values()), (0, -1))
+	elif isinstance(offs, (tuple, list)) and len(offs) == 2:
+		noff, coff = offs                            # guardado por una versión anterior (uno para todo)
+	else:
+		noff, coff = 0, -1
+	chan = min(max(key[0] + coff, 0), 15)
+	num = min(max(key[2] + noff, 0), 127)
+	if m[&#x27;msg&#x27;] == &#x27;cc&#x27;:
+		status_ = 0xB0 | chan
+	else:
+		status_ = (0x90 if v &gt; 0 else 0x80) | chan
+	try:
+		mo.send(status_, num, v)
+	except Exception as e:
+		s[&#x27;lastmap&#x27;] = &#x27;Feedback error: %s&#x27; % e
+
+
+def wrote(comp, k, m, par):
+	# lo que acaba de llegar de una perilla / fader (CC) no se le devuelve (faders motorizados: temblarían). Se
+	# llama antes de escribir: el aviso de fb_watch puede llegar al momento o al frame siguiente. Las notas
+	# (pads) no se silencian: su LED debe mostrar el estado resultante (lo manda send_key)
+	if m[&#x27;msg&#x27;] == &#x27;cc&#x27;:
+		state(comp).setdefault(&#x27;muted&#x27;, {})[(int(m[&#x27;chan&#x27;]), m[&#x27;msg&#x27;], int(m[&#x27;number&#x27;]))] = absTime.frame
+
+
+def send_key(comp, key):
+	&quot;&quot;&quot;El estado actual de los pars mapeados a ese control (canal, msg, número), forzado.&quot;&quot;&quot;
+	for k, m in index(comp).get(tuple(key), ()):
+		par = target(comp, m)
+		if par is not None:
+			send(comp, m, par, force=True, k=k)
+
+
+def on_fb(comp, par):
+	&quot;&quot;&quot;Desde fb_watch: un par mapeado cambió (ratón, otro módulo, preset…).&quot;&quot;&quot;
+	if not fb_ready(comp):
+		return
+	for k in range(nmaps(comp)):
+		m = get_map(comp, k)
+		if m[&#x27;par&#x27;] != par.name and m.get(&#x27;ledpar&#x27;) != par.name:     # el par mapeado o el que sigue su LED
+			continue
+		tp = target(comp, m)                     # objetos Par nuevos en cada acceso: comparar por módulo y nombre
+		if tp is not None and tp.owner.path == par.owner.path:
+			send(comp, m, tp, k=k)
+
+
+def send_all(comp):
+	if not fb_ready(comp):
+		return
+	for k in range(nmaps(comp)):
+		m = get_map(comp, k)
+		par = target(comp, m)
+		if par is not None:
+			send(comp, m, par, force=True, k=k)
+
+
+# ---- presets
+def save_preset(comp):
+	path = comp.par.Presetfile.eval()
+	if not path:
+		comp.par.Presetinfo.val = &#x27;Choose a Preset File&#x27;
+		return
+	if not path.lower().endswith(&#x27;.json&#x27;):
+		path += &#x27;.json&#x27;
+	data = {&#x27;version&#x27;: 1, &#x27;device&#x27;: comp.par.Device.eval(), &#x27;learnpad&#x27;: comp.par.Learnpad.eval(),
+			&#x27;maps&#x27;: [get_map(comp, k) for k in range(nmaps(comp))]}
+	try:
+		with open(path, &#x27;w&#x27;, encoding=&#x27;utf-8&#x27;) as f:
+			json.dump(data, f, indent=1)
+		comp.par.Presetinfo.val = &#x27;Saved %d mappings: %s&#x27; % (len(data[&#x27;maps&#x27;]), os.path.basename(path))
+	except Exception as e:
+		comp.par.Presetinfo.val = &#x27;Save error: %s&#x27; % e
+
+
+def load_preset(comp):
+	path = comp.par.Presetfile.eval()
+	try:
+		with open(path, encoding=&#x27;utf-8&#x27;) as f:
+			data = json.load(f)
+	except Exception as e:
+		comp.par.Presetinfo.val = &#x27;Load error: %s&#x27; % e
+		return
+	maps = [m for m in data.get(&#x27;maps&#x27;, []) if m.get(&#x27;target&#x27;)]
+	if not comp.par.Merge.eval():
+		clear_all(comp)
+	start = nmaps(comp)
+	if maps:
+		comp.seq.Map.numBlocks = start + len(maps)
+		for i, m in enumerate(maps):
+			if &#x27;mbank&#x27; not in m and &#x27;bank&#x27; in m:      # presets guardados antes del cambio de nombre
+				m[&#x27;mbank&#x27;] = m[&#x27;bank&#x27;]
+			set_map(comp, start + i, {f: m.get(f, EMPTY[f]) for f in F})
+	if data.get(&#x27;learnpad&#x27;) and not comp.par.Learnpad.eval():
+		comp.par.Learnpad.val = data[&#x27;learnpad&#x27;]
+	missing = sorted({m[&#x27;target&#x27;] for m in maps if comp.parent().op(m[&#x27;target&#x27;]) is None})
+	invalidate(comp)
+	fb_scope(comp)
+	send_all(comp)
+	comp.par.Presetinfo.val = &#x27;Loaded %d mappings%s&#x27; % (len(maps), (&#x27;; missing: &#x27; + &#x27;, &#x27;.join(missing)) if missing else &#x27;&#x27;)
+	status(comp)
+
+
+def extra_status(comp):
+	p = comp.par
+	s = state(comp)
+	out = []
+	if p.Usebanks.eval():
+		out.append(&#x27;BANK    %d&#x27; % int(p.Bank.eval()))
+	if s.get(&#x27;await_qm&#x27;):
+		o = p.Qmtarget.eval()
+		out.append(&#x27;QUICK MAP  %s: touch the first control&#x27; % (o.name if o is not None else &#x27;(choose a module)&#x27;))
+	return out
+
+
+_init_1 = init
+
+
+def init(comp):
+	_init_1(comp)
+	rescan_out(comp)
+	out_device(comp)
+	fb_scope(comp)
+
+
+_invalidate_1 = invalidate
+
+
+def invalidate(comp):
+	_invalidate_1(comp)
+	if comp.op(&#x27;fb_watch&#x27;) is not None:
+		fb_scope(comp)
+</pre></details><details class="fold src" id="src-fb_watch"><summary><code>fb_watch</code> <small>python · 23 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python"># fb_watch: un par mapeado cambió → su valor vuelve al controlador (Feedback)
+def onValueChange(par, prev):
+	op(&#x27;util&#x27;).module.on_fb(parent(), par)
+	return
+
+def onPulse(par):
+	return
+
+def onValuesChanged(changes):
+	return
+
+def onExpressionChange(par, val, prev):
+	return
+
+def onExportChange(par, val, prev):
+	return
+
+def onEnableChange(par, val, prev):
+	return
+
+def onModeChange(par, val, prev):
+	return
+</pre></details><details class="fold src" id="src-exec_start"><summary><code>exec_start</code> <small>python · 13 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python"># exec_start: al abrir el proyecto o crear el módulo, dispositivos y estado
+def onStart():
+	run(&#x27;args[0].op(&quot;util&quot;).module.init(args[0])&#x27;, parent(), delayFrames=2)
+	return
+
+def onCreate():
+	run(&#x27;args[0].op(&quot;util&quot;).module.init(args[0])&#x27;, parent(), delayFrames=2)
+	return
+
+def onFrameStart(frame):                             # activo solo con Learn (util.set_learn)
+	op(&#x27;util&#x27;).module.learn_tick(parent())
+	return
+</pre></details><details class="fold src" id="src-panel_text"><summary><code>panel_text</code> <small>text · 5 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="text">DEVICE  (no device)
+Ready
+LAST    -
+MAP     -
+MAPS    0</pre></details><details class="fold src" id="src-param_exec"><summary><code>param_exec</code> <small>python · 64 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python"># param_exec: pulsos y cambios del panel
+def onPulse(par):
+	u = op(&#x27;util&#x27;).module
+	c = par.owner
+	if par.name == &#x27;Rescan&#x27;:
+		u.rescan(c)
+	elif par.name == &#x27;Setlearnpad&#x27;:
+		u.state(c)[&#x27;await_pad&#x27;] = True
+		u.status(c)
+	elif par.name == &#x27;Clearlearnpad&#x27;:
+		c.par.Learnpad.val = &#x27;&#x27;
+	elif par.name == &#x27;Clearall&#x27;:
+		u.clear_all(c)
+	elif par.sequenceBlock is not None and par.name.endswith(&#x27;delete&#x27;):
+		u.delete_map(c, par.sequenceBlock.index)
+		return                                       # borrar quita el último bloque: este par puede ya no existir
+	# ---- fase 2 ----
+	if par.name == &#x27;Banknext&#x27;:
+		u.bank_step(c, 1)
+	elif par.name == &#x27;Bankprev&#x27;:
+		u.bank_step(c, -1)
+	elif par.name == &#x27;Qmstart&#x27;:
+		u.qm_start(c)
+	elif par.name == &#x27;Sendall&#x27;:
+		u.send_all(c)
+	elif par.name == &#x27;Savepreset&#x27;:
+		u.save_preset(c)
+	elif par.name == &#x27;Loadpreset&#x27;:
+		u.load_preset(c)
+	return
+
+def onValueChange(par, prev):
+	u = op(&#x27;util&#x27;).module
+	c = par.owner
+	if par.name == &#x27;Device&#x27;:
+		u.ensure_device(c)
+	elif par.name == &#x27;Learn&#x27;:
+		u.set_learn(c, par.eval())
+	elif par.name.startswith(&#x27;Map&#x27;):
+		u.invalidate(c)
+	# ---- fase 2 ----
+	if par.name in (&#x27;Bank&#x27;, &#x27;Usebanks&#x27;):
+		u.bank_changed(c)
+	elif par.name in (&#x27;Feedback&#x27;, &#x27;Outdevice&#x27;):
+		u.out_device(c)
+		u.fb_scope(c)
+		u.send_all(c)
+	return
+
+def onValuesChanged(changes):
+	return
+
+def onExpressionChange(par, val, prev):
+	return
+
+def onExportChange(par, val, prev):
+	return
+
+def onEnableChange(par, val, prev):
+	return
+
+def onModeChange(par, val, prev):
+	return
+</pre></details><details class="fold src" id="src-learn_watch"><summary><code>learn_watch</code> <small>python · 24 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python"># learn_watch: el parámetro que el autor mueve con el ratón mientras Learn está activo
+def onValueChange(par, prev):
+	op(&#x27;util&#x27;).module.on_par(parent(), par)
+	return
+
+def onPulse(par):
+	op(&#x27;util&#x27;).module.on_par(parent(), par)
+	return
+
+def onValuesChanged(changes):
+	return
+
+def onExpressionChange(par, val, prev):
+	return
+
+def onExportChange(par, val, prev):
+	return
+
+def onEnableChange(par, val, prev):
+	return
+
+def onModeChange(par, val, prev):
+	return
+</pre></details><details class="fold src" id="src-midi_callbacks"><summary><code>midi_callbacks</code> <small>python · 6 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python"># midi_callbacks: cada mensaje al util
+def onReceiveMIDI(dat, event):
+	raw = bytes(event.byteData) if getattr(event, &#x27;byteData&#x27;, None) is not None else None
+	op(&#x27;util&#x27;).module.on_midi(parent(), event.message, event.channel, event.index, event.value, raw)
+	return
+</pre></details></div>
+<div><p class="esn"><span data-l="ca" lang="ca">Aquesta part és en castellà.</span><span data-l="es" lang="es"></span><span data-l="en" lang="en">This part is in Spanish.</span></p>
+<details class="fold "><summary>Decisiones de diseño</summary><div class="in md"><ul><li><b>Learn con el ratón</b>: un Parameter Execute DAT acepta una lista de OPs; con todos los COMPs del proyecto, el siguiente parámetro que se mueva es el destino. Activo solo durante Learn (nada vigila fuera de él). Se ignoran los pars de solo lectura, en modo expresión y los que acaba de escribir el propio módulo.</li><li><b>Valores por Python, no exports</b>: el par sigue constante y editable con el ratón; cualquier tipo de par (pulsos, menús) se maneja igual; nada por frame. El índice de mapeos guarda ya sus datos (no se leen 11 pars por mensaje): 0,185 → 0,083 ms por mensaje.</li><li><b>Dispositivo sin el Device Mapper</b>: la lista de entradas está en <code>/local/midi/midi_inputs</code>; la fila de <code>/local/midi/device</code> la añade el módulo. Es configuración del proyecto, documentada (no viaja en el <code>.tox</code>).</li><li><b>Bytes crudos para el feedback</b>: el MIDI In DAT numera desde 1 (la nota 36 del pad 1 de la LPD8 llegaba como 37) y con <code>sendNoteOn</code> se encendía el pad de al lado. El desfase se mide en cada mensaje (índice de TD frente a los bytes reales), <b>por tipo</b> (notas / CC) y se guarda; el feedback manda bytes con esa corrección. Vale para cualquier controlador.</li><li><b>Feedback</b>: lo que llega de una perilla / fader (CC) no se le devuelve (un fader motorizado temblaría); a un pad (nota) sí se le devuelve el estado resultante, un frame después, al pulsar <b>y al soltar</b> (el pad apaga su LED al soltar aunque el Toggle siga en On). LED On / Off por mapeo para el color.</li><li><b>Bancos mapeables con el mismo Learn</b> (Next / Prev Bank, Send All): sin pantalla aparte para &quot;pads de banco&quot;.</li><li><b>Target relativo al padre del módulo</b>: un preset sirve en otro proyecto con los mismos módulos; los que falten se avisan.</li><li><b>El <code>.tox</code> sale vacío</b>: mapeos y dispositivo son del proyecto, no defaults del módulo.</li><li><b>Learn solo con lo que hace el autor</b> (1.1.0). Tres reglas en <code>on_midi</code> / <code>on_par</code>, cada una de un fallo real con la JAM:<ul><li>Lo que sigue mandando el control recién mapeado (el CC 0 al soltar un botón, una perilla que se sigue girando) no queda pendiente, hasta que llega otro control o se toca otro par.</li><li>Otro par (no pulso) que cambia en los 30 frames siguientes al que tocó el autor es una <b>consecuencia</b> (Next Bank → Bank, Scene 3 → Scene: el aviso llega ~2 frames después) y no lo sustituye. Sustituye al arreglo específico de Bank de las primeras pruebas (<code>bank_auto</code>), que ya no hace falta.</li><li>Un cambio que no sea un pulso cuenta solo si la última entrada de la <b>lista de deshacer</b> de TD es <code>Parameter Change: &lt;label&gt;</code> de ese par y es un gesto nuevo (o el mismo par que se sigue arrastrando): los cambios por código de otro módulo (Auto Switch de switcherMIX, cada beat) no dejan entrada. Los pulsos no dejan entrada y se aceptan siempre. Sin deshacer activo, como en la 1.0.0. Medido con un registro de las pruebas del autor: la entrada existe desde el primer valor de un arrastre; el par bajo el ratón (<code>ui.rolloverPar</code>) no sirve (se sale del campo al arrastrar). 1.2.1: se comparan solo los caracteres ASCII de la etiqueta (TD guarda los demás estropeados) y las entradas sin nombre de parámetro (Reset, pegar, soltar) valen si son nuevas.</li></ul></li><li><b>Los módulos nuevos, una revisión por segundo y solo con Learn</b> (1.2.1): nada avisa de que alguien ha soltado un COMP en la red. <code>learn_tick</code> rehace la lista de <code>learn_watch</code> con un contador propio y <code>exec_start</code> apaga su Frame Start al terminar: con Learn apagado el módulo sigue sin gastar nada por frame.</li><li><b>LED Follows / LED When</b> (1.1.0), en vez de un modo &quot;escena&quot; para switcherMIX: vale para cualquier par de cualquier módulo (un pad encendido mientras un menú está en una opción). Learn lo deduce por el número del nombre del pulso: Next / Prev / Random, que no tienen estado activo, quedan sin rellenar.</li></ul></div></details>
+<details class="fold "><summary>Lo que falló y cómo se arregló</summary><div class="in md"><div class="table-wrap"><table><thead><tr><th>Síntoma</th><th>Causa</th><th>Solución</th></tr></thead><tbody><tr><td><code>Minimum size is 1 block</code> al construir</td><td>Una secuencia de parámetros no admite 0 bloques</td><td>Sin mapeos queda un bloque vacío (Target vacío) que no cuenta y que el primer mapeo reutiliza</td></tr><tr><td><code>Map0channel</code> no existía y el filtro Channel de la página MIDI desaparecía</td><td>El par del bloque <code>Channel</code> chocaba con el <code>Channel</code> de la página MIDI</td><td>Par del bloque <code>Chan</code></td></tr><tr><td>Tras reconstruir, los mapeos perdían su banco (<code>Map0bank</code> no existía)</td><td>El par del bloque <code>Bank</code> chocaba con el <code>Bank</code> de la página Banks (fase 2): en la primera pasada existía, al rehacer las páginas se perdía</td><td>Par del bloque <code>Mbank</code>; los presets con <code>bank</code> se leen igual</td></tr><tr><td>Nombre de menú vacío: <code>SystemError</code> al rehacer el menú Device</td><td>Un menú no admite <code>&#x27;&#x27;</code> como nombre</td><td>Token <code>none</code></td></tr><tr><td>El pad de Learn se perdía al reconstruir</td><td>Es un par de solo lectura y el build no los guardaba</td><td>Se conserva aparte (dato del autor)</td></tr><tr><td>El feedback no se enviaba al cambiar un par con el ratón</td><td>Comparaba parámetros con <code>is</code>: TD crea un objeto <code>Par</code> nuevo en cada acceso</td><td>Comparar por ruta del módulo y nombre (también en &quot;el propio módulo&quot;)</td></tr><tr><td>Un pad mapeado a un Toggle no recibía su estado</td><td>El feedback silenciaba todo lo que venía del propio controlador</td><td>Solo se silencian los CC; las notas reciben el estado al pulsar y al soltar</td></tr><tr><td>Se encendía el pad de al lado</td><td>El MIDI In DAT numera desde 1 y el MIDI Out (One Based Off) desde 0</td><td>Bytes crudos con el desfase medido por tipo de mensaje</td></tr><tr><td><code>onCreate</code> apagaba Learn en la prueba</td><td><code>init</code> diferido 2 frames tras crear el COMP</td><td>Del arnés de prueba (el COMP se creaba dentro de la prueba); en uso normal es el arranque</td></tr><tr><td>Los canales de <code>out1</code> no se renombraban al borrar un mapeo</td><td>El índice se rehacía en el siguiente mensaje</td><td><code>invalidate</code> rehace índice y canales al momento</td></tr><tr><td>1.1.0: con Learn, Next / Prev Bank se mapeaban como <code>Bank</code></td><td>El pulso cambia <code>Bank</code> y ese aviso llega a <code>learn_watch</code> ~2 frames después: sustituía al pulso pendiente</td><td><code>on_par</code>: otro par no pulso que cambia ≤ 30 frames después del último tocado es una consecuencia</td></tr><tr><td>1.1.0: Scene 2–6 de switcherMIX se mapeaban al slider <code>Scene</code> (los pads &quot;cruzaban&quot; escenas)</td><td>Lo mismo: <code>go()</code> escribe <code>Scene</code>. Scene 1 salía bien porque ya era la escena activa</td><td>La misma regla (general, para cualquier módulo)</td></tr><tr><td>1.1.0: con la JAM, Learn continuo dejaba solo el último mapeo</td><td>Los botones mandan CC 127 al pulsar y CC 0 al soltar; el de soltar quedaba como control pendiente y el siguiente par se mapeaba a él (Replace borraba el anterior). La LPD8 manda notas y el note off ya se ignoraba</td><td><code>justmapped</code>: los mensajes del control recién mapeado se ignoran hasta que llega otro control o se toca otro par</td></tr><tr><td>1.1.0: con el Auto Switch de switcherMIX activo, el fader se mapeaba a <code>Scene</code> en vez de a Dry/Wet</td><td><code>Scene</code> cambia por código en cada beat y Learn lo tomaba como un cambio del autor; con el fader aún mandando, Replace cambiaba Dry/Wet por Scene</td><td><code>user_change</code>: solo cuenta lo que está en la lista de deshacer (<code>Parameter Change: &lt;label&gt;</code>); diagnosticado con un registro de <code>on_par</code> durante una prueba del autor</td></tr><tr><td>1.1.0: X roja al borrar el <b>último</b> mapeo (<code>param_exec</code> línea 17: <i>Invalid Par object</i>)</td><td><code>delete_map</code> destruye el último bloque, que contiene el propio pulso Delete, y la parte de la fase 2 de <code>onPulse</code> leía <code>par.name</code> después</td><td><code>return</code> justo después de <code>delete_map</code></td></tr><tr><td>1.1.0: los pads de escena no mostraban qué escena está activa</td><td>Un pulso no tiene estado que devolver (<code>control_value</code> = None)</td><td>LED Follows / LED When; Learn los rellena solo</td></tr><tr><td>1.1.0: no se podía probar <code>user_change</code> por MCP</td><td>Cada <code>execute_code</code> es un bloque de deshacer <code>MCP execute_code</code>: un bloque con nombre dentro se funde con él</td><td>En la copia de prueba, <code>ui</code> falso en el módulo <code>util</code> (<code>u.ui = …</code>) con una lista de deshacer controlada; la prueba real, el autor con el ratón</td></tr><tr><td>1.2.0: un pad no podía llevar una escena y un efecto a la vez</td><td>Replace borraba el mapeo anterior del mismo control; sin Replace, Learn duplicaba el mismo par</td><td>Same Control (session / replace / add) y LED del primer mapeo (<code>led_owner</code>)</td></tr><tr><td>1.2.1: Size (× height) de typeGEN (y todo lo que lleve ×, · o tildes) no se podía mapear con Learn</td><td>La lista de deshacer guarda mal lo que no es ASCII (<code>×</code> → <code>Ã—</code>) y <code>user_change</code> comparaba la etiqueta exacta: parecía un cambio por código</td><td>Comparar solo los caracteres ASCII (<code>plain</code>)</td></tr><tr><td>1.2.1: Reset Parameter, pegar o soltar un valor no contaban como cambio a mano</td><td>Esas entradas no llevan el nombre del parámetro</td><td>Lista <code>HAND</code>: se aceptan si la lista de deshacer ha cambiado desde la última vez (<code>undo_sig</code>)</td></tr><tr><td>1.2.1: un módulo añadido con Learn encendido no se aprendía hasta apagarlo y volverlo a encender</td><td>La lista de COMPs vigilados solo se calculaba al encender Learn</td><td><code>learn_tick</code>, una vez por segundo</td></tr></tbody></table></div></div></details>
+<details class="fold "><summary>Cuánto cuesta</summary><div class="in md"><p>Python por evento, nada por frame (con Learn encendido, una revisión por segundo de los módulos de la red: 1,4 ms con 76 COMPs, 1.2.1):</p>
+<ul><li><b>0,083 ms por mensaje MIDI</b> con 20 mapeos (antes de cachear los datos del mapeo, 0,185 ms).</li><li>Learn: un callback por par movido, solo con Learn activo (1.1.0: más la lectura de la lista de deshacer, solo en ese callback).</li><li>LED Follows: un envío por mapeo afectado cuando cambia el par que sigue (seis pads de escena en cada cambio de escena; los repetidos se omiten).</li><li>Feedback: un envío por cambio de un par mapeado (los repetidos se omiten); al pulsar / soltar un pad, uno un frame después.</li><li>El tile (Text TOP) solo cocina cuando cambia su texto.</li></ul></div></details>
+</div>
+</div></section>
+<div class="pn"><a class="r-ctrl" href="consoleCTRL.html">← consoleCTRL</a><a class="r-ctrl" href="perfmonCTRL.html">perfmonCTRL →</a></div></div></div></div>
+<script type="application/json" id="mod-data">{"name":"midiCTRL","ver":"1.2.1","pages":[{"page":"MIDI","pars":[{"n":"Device","l":"Device","s":"StrMenu","t":"Device","d":"none","m":["(none)"],"mn":["none"]},{"n":"Rescan","l":"Rescan Devices","s":"Pulse","t":"Rescan"},{"n":"Deviceid","l":"Device ID (in /local/midi/device)","s":"Int","t":"Deviceid","ro":1,"d":0,"r":[0.0,1.0]},{"n":"Channel","l":"Channel","s":"Menu","t":"Channel","d":"all","m":["All","1","2","3","4","5","6","7","8","9","10","11","12","13","14","15","16"],"mn":["all","1","2","3","4","5","6","7","8","9","10","11","12","13","14","15","16"]},{"n":"Lastmsg","l":"Last Message","s":"Str","t":"Lastmsg","ro":1,"sec":1,"d":""}]},{"page":"Learn","pars":[{"n":"Learn","l":"Learn","s":"Toggle","t":"Learn","d":false},{"n":"Status","l":"Status","s":"Str","t":"Status","ro":1,"d":"Ready"},{"n":"Samecontrol","l":"Same Control","s":"Menu","t":"Samecontrol","d":"session","m":["Add in This Learn (replace older)","Replace","Add (keep all)"],"mn":["session","replace","add"]},{"n":"Learnpad","l":"Learn Pad (toggles Learn)","s":"Str","t":"Learnpad","ro":1,"sec":1,"d":""},{"n":"Setlearnpad","l":"Set Learn Pad (next control)","s":"Pulse","t":"Setlearnpad"},{"n":"Clearlearnpad","l":"Clear Learn Pad","s":"Pulse","t":"Clearlearnpad"}]},{"page":"Mappings","pars":[{"n":"Count","l":"Mappings","s":"Int","t":"Count","ro":1,"d":0,"r":[0.0,1.0]},{"n":"Clearall","l":"Clear All Mappings","s":"Pulse","t":"Clearall"},{"n":"Map","l":"Map","s":"Sequence","t":"Map"},{"n":"Map0name","l":"Name","s":"Str","t":"Map0name","blk":1,"d":""},{"n":"Map0target","l":"Target (module)","s":"Str","t":"Map0target","blk":1,"d":""},{"n":"Map0par","l":"Parameter","s":"Str","t":"Map0par","blk":1,"d":""},{"n":"Map0chan","l":"Channel","s":"Int","t":"Map0chan","blk":1,"d":1,"r":[1.0,16.0]},{"n":"Map0msg","l":"Message","s":"Menu","t":"Map0msg","blk":1,"d":"cc","m":["CC","Note"],"mn":["cc","note"]},{"n":"Map0number","l":"CC / Note Number","s":"Int","t":"Map0number","blk":1,"d":0,"r":[0.0,127.0]},{"n":"Map0min","l":"Min","s":"Float","t":"Map0min","blk":1,"d":0.0,"r":[0.0,1.0]},{"n":"Map0max","l":"Max","s":"Float","t":"Map0max","blk":1,"d":1.0,"r":[0.0,1.0]},{"n":"Map0mode","l":"Mode","s":"Menu","t":"Map0mode","blk":1,"d":"auto","m":["Auto (by parameter type)","Toggle (note: flip)","Momentary (note: while held)","Pickup (no jumps)","Relative (encoder, 2s complement)","Relative 64 (encoder, offset 64)"],"mn":["auto","toggle","momentary","pickup","relative","relative64"]},{"n":"Map0invert","l":"Invert","s":"Toggle","t":"Map0invert","blk":1,"d":false},{"n":"Map0mbank","l":"Bank (0 = all)","s":"Int","t":"Map0mbank","blk":1,"d":0,"r":[0.0,8.0]},{"n":"Map0ledon","l":"LED On (feedback value / color)","s":"Int","t":"Map0ledon","blk":1,"d":127,"r":[0.0,127.0]},{"n":"Map0ledoff","l":"LED Off","s":"Int","t":"Map0ledoff","blk":1,"d":0,"r":[0.0,127.0]},{"n":"Map0ledpar","l":"LED Follows (par of the module)","s":"Str","t":"Map0ledpar","blk":1,"d":""},{"n":"Map0ledval","l":"LED When (value)","s":"Str","t":"Map0ledval","blk":1,"d":""},{"n":"Map0delete","l":"Delete","s":"Pulse","t":"Map0delete","blk":1}]},{"page":"Banks","pars":[{"n":"Usebanks","l":"Use Banks","s":"Toggle","t":"Usebanks","d":false},{"n":"Bank","l":"Bank","s":"Int","t":"Bank","d":1,"r":[1.0,8.0]},{"n":"Banknext","l":"Next Bank","s":"Pulse","t":"Banknext"},{"n":"Bankprev","l":"Prev Bank","s":"Pulse","t":"Bankprev"}]},{"page":"Quick Map","pars":[{"n":"Qmtarget","l":"Module","s":"COMP","t":"Qmtarget","d":""},{"n":"Qmcount","l":"Controls","s":"Int","t":"Qmcount","d":8,"r":[1.0,16.0]},{"n":"Qmkind","l":"Parameters","s":"Menu","t":"Qmkind","d":"sliders","m":["Sliders (Float / Int / Menu)","Buttons (Toggle / Pulse)","All"],"mn":["sliders","buttons","all"]},{"n":"Qmstart","l":"Quick Map (then touch the first control)","s":"Pulse","t":"Qmstart"}]},{"page":"Feedback","pars":[{"n":"Feedback","l":"Send Values Back (MIDI Out)","s":"Toggle","t":"Feedback","d":false},{"n":"Outdevice","l":"Out Device","s":"StrMenu","t":"Outdevice","d":"same","m":["Same as Input"],"mn":["same"]},{"n":"Sendall","l":"Send All","s":"Pulse","t":"Sendall"}]},{"page":"Presets","pars":[{"n":"Presetfile","l":"Preset File (.json)","s":"File","t":"Presetfile","d":""},{"n":"Savepreset","l":"Save","s":"Pulse","t":"Savepreset"},{"n":"Loadpreset","l":"Load","s":"Pulse","t":"Loadpreset"},{"n":"Merge","l":"Load Adds (instead of Replace)","s":"Toggle","t":"Merge","d":false},{"n":"Presetinfo","l":"Info","s":"Str","t":"Presetinfo","ro":1,"d":""}]},{"page":"About","pars":[{"n":"Version","l":"Version","s":"Str","t":"Version","ro":1,"d":"1.2.1"},{"n":"Module","l":"Module","s":"Str","t":"Module","ro":1,"d":"midiCTRL · Módulo 35 · CTRL"},{"n":"Docs","l":"Docs","s":"Str","t":"Docs","ro":1,"d":"docs/modulos/midiCTRL_documentacion.md"},{"n":"Author","l":"Author","s":"Str","t":"Author","ro":1,"sec":1,"d":"l1vmet3s.av"},{"n":"License","l":"License","s":"Str","t":"License","ro":1,"d":"CC BY 4.0 · Creative Commons Attribution 4.0 International"},{"n":"Attribution","l":"Attribution","s":"Str","t":"Attribution","ro":1,"d":"midiCTRL 1.2.1 by l1vmet3s.av, CC BY 4.0"},{"n":"Licenseurl","l":"License URL","s":"Str","t":"Licenseurl","ro":1,"d":"https://creativecommons.org/licenses/by/4.0/"}]}],"net":[{"n":"last","ty":"constantCHOP","f":"CHOP","x":-600,"y":-300,"w":130,"h":90,"e":[["rate","me.time.rate"],["autoexportroot","parent()"]]},{"n":"out1","ty":"outCHOP","f":"CHOP","x":-250,"y":-150,"w":130,"h":90,"i":["null_values"],"e":[["autoexportroot","parent()"]]},{"n":"out2","ty":"outCHOP","f":"CHOP","x":-250,"y":-300,"w":130,"h":90,"i":["null_last"],"e":[["autoexportroot","parent()"]]},{"n":"util","ty":"textDAT","f":"DAT","x":-600,"y":300,"w":130,"h":90},{"n":"panel","ty":"textTOP","f":"TOP","x":-425,"y":-450,"w":130,"h":90,"rf":["panel_text"]},{"n":"values","ty":"constantCHOP","f":"CHOP","x":-600,"y":-150,"w":130,"h":90,"e":[["rate","me.time.rate"],["autoexportroot","parent()"]]},{"n":"midi_in","ty":"midiinDAT","f":"DAT","x":-600,"y":150,"w":130,"h":90,"e":[["fromop","parent()"]],"rf":["/local/midi/device","midi_callbacks"]},{"n":"fb_watch","ty":"parameterexecuteDAT","f":"DAT","x":-250,"y":0,"w":130,"h":90,"e":[["fromop","parent()"]]},{"n":"midi_out","ty":"midioutCHOP","f":"CHOP","x":-600,"y":0,"w":130,"h":90,"e":[["timecodeop","me.time.timecode"],["autoexportroot","parent()"]],"rf":["/local/midi/device"]},{"n":"null_last","ty":"nullCHOP","f":"CHOP","x":-425,"y":-300,"w":130,"h":90,"i":["last"],"e":[["autoexportroot","parent()"]]},{"n":"exec_start","ty":"executeDAT","f":"DAT","x":100,"y":150,"w":130,"h":90,"e":[["fromop","parent()"]]},{"n":"panel_text","ty":"textDAT","f":"DAT","x":-600,"y":-450,"w":130,"h":90},{"n":"param_exec","ty":"parameterexecuteDAT","f":"DAT","x":-75,"y":150,"w":130,"h":90,"e":[["fromop","parent()"]],"rf":[".."]},{"n":"learn_watch","ty":"parameterexecuteDAT","f":"DAT","x":-250,"y":150,"w":130,"h":90,"e":[["fromop","parent()"]]},{"n":"null_values","ty":"nullCHOP","f":"CHOP","x":-425,"y":-150,"w":130,"h":90,"i":["values"],"e":[["autoexportroot","parent()"]]},{"n":"midi_callbacks","ty":"textDAT","f":"DAT","x":-425,"y":150,"w":130,"h":90}],"notes":{"Device":"Entradas MIDI de la máquina (<code>/local/midi/midi_inputs<\/code>)","Rescan":"Rehace el menú (al conectar un controlador con TD abierto)","Deviceid":"Solo lectura: su fila en <code>/local/midi/device<\/code>","Channel":"All / 1–16: filtra los mensajes","Lastmsg":"Solo lectura","Learn":"Sigue activo hasta apagarlo: parámetro + control, parámetro + control… Vale también con los módulos que se sueltan en la red mientras está encendido (1.2.1; tardan como mucho un segundo en contar)","Status":"Solo lectura: qué falta (&quot;move a control&quot; / &quot;move a parameter&quot;)","Samecontrol":"1.2.0 (sustituye a Replace). <b>Add in This Learn (replace older)<\/b>: dentro de una sesión de Learn un control acumula pars y lo que tenía de antes se sustituye la primera vez (fuera de Learn, como Replace); <b>Replace<\/b>: el nuevo sustituye a todos; <b>Add (keep all)<\/b>: siempre se añade. El mismo par en el mismo control nunca se duplica","Learnpad":"Solo lectura: <code>note:canal:número<\/code> o <code>cc:…<\/code>; ese control alterna Learn","Count":"Step","Clearall":"Vacía la lista","Map0name":"Nombre del canal en <code>out1<\/code>","Map0target":"Relativo al padre del módulo (<a href=\"strobeFX.html\"><code>strobeFX<\/code><\/a>): los presets valen en otros proyectos con los mismos módulos","Map0par":"El parámetro (en color, la 1.ª componente: <code>Colorr<\/code>); en Value con un CHOP, el canal","Map0chan":"All / 1–16: filtra los mensajes","Map0number":"El índice que da TD (ver §6)","Map0min":"Rango del Float / Int","Map0max":"Rango del Float / Int","Map0mode":"Auto (por tipo de par) · Toggle · Momentary · Pickup · Relative (complemento a 2) · Relative 64 (binario desplazado)","Map0invert":"Rampa al revés","Map0mbank":"No <code>Bank<\/code>: ya existe en la página Banks","Map0ledon":"Valor de feedback de pads y botones (color en controladores RGB)","Map0ledoff":"Valor de feedback de pads y botones (color en controladores RGB)","Map0ledpar":"1.1.0. Par del mismo módulo que decide el LED; vacío = el del par mapeado","Map0ledval":"1.1.0. Valor con el que va LED On (número, o el nombre de una opción de menú); si no, LED Off","Map0delete":"Pulso","Usebanks":"Con bancos, los mapeos nuevos entran en el banco actual","Bank":"1–8; los mapeos de banco 0 siempre activos","Banknext":"Se mapean con el mismo Learn (quedan en banco 0). Pulsarlos con Learn activo cambia de banco: lo que se mapee después va al banco nuevo","Bankprev":"Se mapean con el mismo Learn (quedan en banco 0). Pulsarlos con Learn activo cambia de banco: lo que se mapee después va al banco nuevo","Qmtarget":"Una fila por módulo (bloques de 15 pars)","Qmcount":"1–16","Qmstart":"Los primeros N pars del módulo a N controles seguidos desde el que se toque","Outdevice":"O cualquier salida MIDI (se da de alta en la tabla)","Sendall":"Reenvía el estado de todos los mapeos (también al cambiar de banco); mapeable con Learn","Loadpreset":"Carga el texto del menú Preset","Presetinfo":"Estado","Version":"Versión del módulo","Module":"Nombre original del módulo","Docs":"Solo lectura","Author":"Firma","License":"Puedes usarlo, cambiarlo y compartirlo citando a l1vmet3s.av","Attribution":"Texto para citar","Licenseurl":"La licencia entera"},"types":{"constantCHOP":["Números fixos o calculats amb una expressió.","Números fijos o calculados con una expresión.","Fixed numbers, or numbers computed by an expression."],"executeDAT":["Executa Python al començament o al final de cada frame, o en carregar.","Ejecuta Python al principio o al final de cada frame, o al cargar.","Runs Python at the start or end of each frame, or on load."],"midiinDAT":["Rep els missatges MIDI, un per fila.","Recibe los mensajes MIDI, uno por fila.","Receives MIDI messages, one per row."],"midioutCHOP":["Envia MIDI al controlador.","Envía MIDI al controlador.","Sends MIDI to the controller."],"nullCHOP":["No fa res: és el punt net d'on llegeixen els altres.","No hace nada: es el punto limpio de donde leen los demás.","Does nothing: it's the clean point others read from."],"outCHOP":["Sortida de números del mòdul.","Salida de números del módulo.","The module's number output."],"parameterexecuteDAT":["Executa Python quan canvia un paràmetre del panell.","Ejecuta Python cuando cambia un parámetro del panel.","Runs Python when a panel parameter changes."],"textDAT":["Text: codi Python, un shader o una nota.","Texto: código Python, un shader o una nota.","Text: Python code, a shader or a note."],"textTOP":["Dibuixa text com a imatge.","Dibuja texto como imagen.","Draws text as an image."]}}</script>
+</main>
+<div class="wrap"><footer><span>l1vmet3s.av · <a href="https://github.com/l1vmet3s/touchdesigner">GitHub</a></span><span class="cc"><b>CC BY 4.0</b> <span data-l="ca" lang="ca"><a href="https://creativecommons.org/licenses/by/4.0/deed.ca">Creative Commons Reconeixement 4.0</a></span><span data-l="es" lang="es"><a href="https://creativecommons.org/licenses/by/4.0/deed.es">Creative Commons Reconocimiento 4.0</a></span><span data-l="en" lang="en"><a href="https://creativecommons.org/licenses/by/4.0/deed.en">Creative Commons Attribution 4.0</a></span></span></footer></div>
+<script src="docs.js"></script>
+</body>
+</html>

@@ -1,0 +1,486 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>videoOUT · l1vmet3s.av</title>
+<meta name="description" content="The project&#x27;s outputs in one node: NDI, Spout and display, full screen, by area or in a window.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Redaction+35:ital,wght@0,400;0,700;1,400&family=Datatype:wdth,wght@50..100,100..900&display=swap">
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+<div class="top"><div class="wrap"><a class="brand" href="index.html">l1vmet3s<span>.av</span></a><nav><a href="index.html" aria-current="page"><span data-l="ca" lang="ca">Mòduls</span><span data-l="es" lang="es">Módulos</span><span data-l="en" lang="en">Modules</span></a><a href="news.html"><span data-l="ca" lang="ca">Novetats</span><span data-l="es" lang="es">Novedades</span><span data-l="en" lang="en">News</span></a><a href="start.html"><span data-l="ca" lang="ca">Començar</span><span data-l="es" lang="es">Empezar</span><span data-l="en" lang="en">Start</span></a><a href="concepts.html"><span data-l="ca" lang="ca">Idees</span><span data-l="es" lang="es">Ideas</span><span data-l="en" lang="en">Ideas</span></a><a href="method.html"><span data-l="ca" lang="ca">Taller</span><span data-l="es" lang="es">Taller</span><span data-l="en" lang="en">Workshop</span></a></nav>
+<div class="langs" role="group" aria-label="Idioma"><button data-lang="ca">CA</button><button data-lang="es">ES</button><button data-lang="en">EN</button></div></div></div>
+<main>
+<div class="r-out"><header class="wrap mh"><div class="crumb"><a href="index.html"><span data-l="ca" lang="ca">Mòduls</span><span data-l="es" lang="es">Módulos</span><span data-l="en" lang="en">Modules</span></a><span>/</span><a href="index.html?fam=OUT#moduls">OUT</a></div>
+<h1>video<i>OUT</i></h1><p class="lead"><span data-l="ca" lang="ca">Les sortides del projecte en un node: NDI, Spout i pantalla completa, per zona o en finestra.</span><span data-l="es" lang="es">Las salidas del proyecto en un nodo: NDI, Spout y pantalla completa, por zona o en ventana.</span><span data-l="en" lang="en">The project&#x27;s outputs in one node: NDI, Spout and display, full screen, by area or in a window.</span></p>
+<div class="facts"><span>v<b>1.0.1</b></span><span><b>37</b> <span data-l="ca" lang="ca">controls</span><span data-l="es" lang="es">controles</span><span data-l="en" lang="en">controls</span></span><span><b>31</b> <span data-l="ca" lang="ca">operadors</span><span data-l="es" lang="es">operadores</span><span data-l="en" lang="en">operators</span></span><span><b>424</b> <span data-l="ca" lang="ca">línies de codi</span><span data-l="es" lang="es">líneas de código</span><span data-l="en" lang="en">lines of code</span></span><span><b>14</b> KB</span></div><div class="getbar"><a class="btn primary" href="../tox/OUT/videoOUT.tox" download><span data-l="ca" lang="ca">Baixa</span><span data-l="es" lang="es">Descargar</span><span data-l="en" lang="en">Download</span> videoOUT.tox</a></div></header>
+<div class="wrap mbody"><aside class="rail"><ol><li><a href="#look"><span data-l="ca" lang="ca">Mirar</span><span data-l="es" lang="es">Mirar</span><span data-l="en" lang="en">Look</span></a></li><li><a href="#use"><span data-l="ca" lang="ca">Usar</span><span data-l="es" lang="es">Usar</span><span data-l="en" lang="en">Use</span></a></li><li><a href="#pars"><span data-l="ca" lang="ca">Paràmetres</span><span data-l="es" lang="es">Parámetros</span><span data-l="en" lang="en">Parameters</span></a></li><li><a href="#understand"><span data-l="ca" lang="ca">Entendre</span><span data-l="es" lang="es">Entender</span><span data-l="en" lang="en">Understand</span></a></li><li><a href="#inside"><span data-l="ca" lang="ca">Per dins</span><span data-l="es" lang="es">Por dentro</span><span data-l="en" lang="en">Inside</span></a></li><li><a href="#workshop"><span data-l="ca" lang="ca">Taller</span><span data-l="es" lang="es">Taller</span><span data-l="en" lang="en">Workshop</span></a></li></ol></aside><div>
+<section id="look" aria-label="Look">
+<div class="mimg tile"><img src="img/videoOUT.webp" width="400" height="200" alt="videoOUT"></div>
+<div class="ports"><ul><li><b>in1</b><span class="fm">TOP</span><em>image</em></li><li><b>in2</b><span class="fm">CHOP</span><em>audio (NDI)</em></li></ul><div class="bx">videoOUT</div><ul class="o"><li><b>out1</b><span class="fm">TOP</span><em>image (thru)</em></li><li><b>out2</b><span class="fm">CHOP</span><em>state</em></li></ul></div></section>
+<section id="use"><div class="sec-head"><h2><span data-l="ca" lang="ca">Usar</span><span data-l="es" lang="es">Usar</span><span data-l="en" lang="en">Use</span></h2></div><div class="stackv">
+<div class="try"><b><span data-l="ca" lang="ca">Prova això</span><span data-l="es" lang="es">Prueba esto</span><span data-l="en" lang="en">Try this</span></b><p><span data-l="ca" lang="ca">Activa <code>Spout</code> i obre un altre programa que el rebi: la imatge hi arriba sense cables ni captura.</span><span data-l="es" lang="es">Activa <code>Spout</code> y abre otro programa que lo reciba: la imagen llega sin cables ni captura.</span><span data-l="en" lang="en">Turn on <code>Spout</code> and open another program that receives it: the image arrives with no cables or capture.</span></p></div>
+<p class="esn"><span data-l="ca" lang="ca">Aquesta part és en castellà.</span><span data-l="es" lang="es"></span><span data-l="en" lang="en">This part is in Spanish.</span></p>
+<div class="md" lang="es"><ol><li>Arrastrar <code>tox/OUT/videoOUT.tox</code>; la imagen a <code>in1</code> (o en mitad de la cadena: <code>out1</code> la deja pasar).</li><li><b>NDI / Spout</b>: poner un Name si se quiere (vacío = <code>TD &lt;módulo&gt;</code>), Alpha según el receptor (Opaque suele valer) y encender. Conectar antes del show: encender da un tirón de 3–4 frames. Si NDI no aparece en otro equipo, revisar el cortafuegos de Windows.</li><li><b>Pantalla completa</b>: Display, Mode Fullscreen, Fit y encender Screen. Para el directo, Always on Top.</li><li><b>Panel cuya zona visible es menor que la del monitor</b> (caso 1024 × 384): Mode Area, Display = el monitor, Width / Height = lo que el panel muestra de verdad y X / Y = su esquina; ajustar X / Y en directo hasta que la imagen caiga. Match Display devuelve el monitor entero.</li><li><b>Ventana independiente</b>: Mode Window, Width / Height, X / Y, Borders; moverla a mano y pulsar Remember Window Position.</li><li>Los LEDs: gris apagado, verde enviando, ámbar esperando (receptores de NDI, monitor, apertura). <code>out2</code> da los mismos estados.</li><li>Prueba en la misma máquina: un NDI In con <code>Extra Search IPs = 127.0.0.1</code> y un Syphon Spout In con el nombre del emisor.</li></ol></div>
+<h3><span data-l="ca" lang="ca">Va bé amb</span><span data-l="es" lang="es">Va bien con</span><span data-l="en" lang="en">Goes well with</span></h3><div class="mate"><a class="r-ctrl" href="consoleCTRL.html">consoleCTRL</a><a class="r-ctrl" href="midiCTRL.html">midiCTRL</a><a class="r-out" href="ledOUT.html">ledOUT</a></div>
+</div></section>
+<section id="pars"><div class="sec-head"><h2><span data-l="ca" lang="ca">Paràmetres</span><span data-l="es" lang="es">Parámetros</span><span data-l="en" lang="en">Parameters</span></h2></div><p class="hint" style="margin-bottom:16px"><span data-l="ca" lang="ca">El panell real del mòdul amb els seus valors per defecte. Prem una fila per saber què fa; les notes són en castellà.</span><span data-l="es" lang="es">El panel real del módulo con sus valores por defecto. Pulsa una fila para saber qué hace.</span><span data-l="en" lang="en">The module's real panel with its default values. Press a row to see what it does; notes are in Spanish.</span></p><div class="pp" id="panel"></div></section>
+<section id="understand"><div class="sec-head"><h2><span data-l="ca" lang="ca">Entendre</span><span data-l="es" lang="es">Entender</span><span data-l="en" lang="en">Understand</span></h2></div><div class="stackv"><p class="big"><span data-l="ca" lang="ca">Una sortida apagada no processa res. La pantalla treballa en píxels reals i, en mode Area, col·loca la imatge en un rectangle del monitor que pots moure en directe.</span><span data-l="es" lang="es">Una salida apagada no procesa nada. La pantalla trabaja en píxeles reales y, en modo Area, coloca la imagen en un rectángulo del monitor que puedes mover en directo.</span><span data-l="en" lang="en">An output that is off processes nothing. The display works in real pixels and, in Area mode, places the image in a rectangle of the monitor you can move live.</span></p>
+<p class="esn"><span data-l="ca" lang="ca">Aquesta part és en castellà.</span><span data-l="es" lang="es"></span><span data-l="en" lang="en">This part is in Spanish.</span></p><div class="cards" lang="es"><div class="card"><h3>Con más detalle</h3><p>Una salida apagada no cocina nada; encenderla da un tirón de unos 4 frames, así que conviene hacerlo antes del show. NDI no frena el show si la red va lenta (salta frames) y puede llevar el audio; NDI y Spout aceptan alfa opaco, premultiplicado o recto. La pantalla trabaja en píxeles reales (no los escalados de Windows) y coloca la imagen con paneles dentro de una ventana a monitor completo, sin el límite de 1280 px de la licencia no comercial. Medido con una captura del monitor: la imagen cae píxel a píxel donde se pide. Con NDI, Spout y pantalla completa a la vez, 0 frames perdidos.</p></div><div class="card"><h3>La idea</h3><p>Sacar el show a OBS, a otro programa o a un panel externo sin tocar la red, y ajustar a ojo, en directo, dónde cae la imagen en un panel que solo enseña una parte del monitor.</p></div></div>
+<h3><span data-l="ca" lang="ca">Les idees que hi ha a sota</span><span data-l="es" lang="es">Las ideas que hay debajo</span><span data-l="en" lang="en">The ideas underneath</span></h3><div class="mate"><a href="concepts.html#alfa"><span data-l="ca" lang="ca">Vores netes</span><span data-l="es" lang="es">Bordes limpios</span><span data-l="en" lang="en">Clean edges</span></a><a href="concepts.html#cost"><span data-l="ca" lang="ca">El que no es veu no gasta</span><span data-l="es" lang="es">Lo que no se ve no gasta</span><span data-l="en" lang="en">What isn't seen costs nothing</span></a></div>
+</div></section>
+<section id="inside"><div class="sec-head"><h2><span data-l="ca" lang="ca">Per dins</span><span data-l="es" lang="es">Por dentro</span><span data-l="en" lang="en">Inside</span></h2></div><div class="netbar" id="netbar"></div><div class="inside"><div class="net" id="net"></div><aside class="info" id="netinfo" aria-live="polite"></aside></div>
+<div style="margin-top:24px"><p class="esn"><span data-l="ca" lang="ca">Aquesta part és en castellà.</span><span data-l="es" lang="es"></span><span data-l="en" lang="en">This part is in Spanish.</span></p>
+<details class="fold "><summary>El recorrido de la señal <small>esquema en texto</small></summary><div class="in md"><pre class="code">in1 → out1 (paso directo)
+in2 (CHOP, audio opcional) → ndi_send.audiochop (con Audio On y el cable puesto)
+
+NDI    in1 → ndi_gate (Switch: Off = empty) → ndi_size (Fit) → ndi_alpha (GLSL) → ndi_send (NDI Out) → ndi_info (Info CHOP)
+Spout  in1 → sp_gate  (Switch: Off = empty) → sp_size  (Fit) → sp_alpha  (GLSL) → sp_send  (Syphon Spout Out)
+Screen in1 → scr_gate (Switch: Off = empty) → null_screen → scr_view (Container negro, sizefromwindow)
+              scr_view: in1 (In TOP) + scr_area (Container con la imagen de fondo, topfill = Fit)  → scr_win (Window COMP, dpiscaling native)
+
+state (Constant: ndi, spout, screen, receivers, skipped) → null_state → out2
+led (Constant: estado de las 3 filas del tile) · tile_spec → tile_text → tile_led (GLSL) → null_tile
+util (lógica) · parexec (pars → util.on_par) · exec (onStart / onCreate → refresh; onFrameStart → watch)</pre>
+<p><code>empty</code> es un Constant 16 × 16 transparente: lo que ve una rama apagada, así que lo de aguas arriba de esa rama no cocina.</p></div></details>
+<details class="fold "><summary>Operador a operador <small>configuración clave</small></summary><div class="in md"><div class="table-wrap"><table><thead><tr><th>Operador</th><th>Configuración clave</th></tr></thead><tbody><tr><td><code>util</code></td><td>Texto Python (build1 + fase 2 de build2): nombres, estado, tile, ventana y monitores</td></tr><tr><td><code>parexec</code></td><td>Parameter Execute sobre <code>..</code> con los pars de NDI, Spout y Screen (valueChange y onPulse) → <code>util.on_par</code></td></tr><tr><td><code>exec</code></td><td>Execute DAT: onStart / onCreate → <code>util.refresh</code>; onFrameStart → <code>util.watch</code> (3–17 µs)</td></tr><tr><td><code>ndi_gate</code> / <code>sp_gate</code> / <code>scr_gate</code></td><td>Switch TOP, <code>index = 0 si el interruptor está On, si no 1</code> (entrada 1 = <code>empty</code>)</td></tr><tr><td><code>ndi_size</code> / <code>sp_size</code></td><td>Fit TOP <code>fitbest</code>, <code>outputresolution</code> por expresión (input / half / custom) y <code>resolutionw/h</code> de los pars</td></tr><tr><td><code>ndi_alpha</code> / <code>sp_alpha</code></td><td>GLSL con <code>alpha_shader</code> común, <code>uA.x</code> = índice de Alpha</td></tr><tr><td><code>ndi_send</code></td><td>NDI Out: <code>active</code> = Ndi, <code>name</code> = <code>util.ndi_name</code>, <code>includealpha</code> = Alpha ≠ opaque, <code>audiochop</code> = <code>in2</code> con Audio On y cable, <b><code>lowperformancebehavior = skipframes</code></b>, <code>fps</code> = la del proyecto (lo escribe <code>util.sync</code>)</td></tr><tr><td><code>ndi_info</code></td><td>Info CHOP del NDI Out: <code>num_connected</code>, <code>skipped_frames</code> (solo se lee con NDI On)</td></tr><tr><td><code>sp_send</code></td><td>Syphon Spout Out: <code>active</code> = Spout, <code>sendername</code> = <code>util.spout_name</code></td></tr><tr><td><code>scr_view</code></td><td>Container negro, <code>sizefromwindow</code>; contiene <code>in1</code> (la imagen entra por el conector del Container) y <code>scr_area</code></td></tr><tr><td><code>scr_area</code></td><td>Container con <code>top = in1</code>; <code>topfill</code> = best / outside / off / native según Fit; en Fullscreen y Window <code>hmode</code> / <code>vmode</code> = fill; en Area, fixed con x, y, w, h (y desde abajo)</td></tr><tr><td><code>scr_win</code></td><td>Window COMP: <code>winop = scr_view</code>, <code>dpiscaling = native</code>, <code>justifyoffsetto = specifydisplay</code>, <code>display</code> = índice del monitor, <code>closeescape</code> Off, <code>allowminimize</code> Off; fullscreen / area = <code>size fill</code> sin bordes; window = <code>size custom</code> + offset (Y con el signo cambiado)</td></tr><tr><td><code>state</code> / <code>null_state</code> / <code>out2</code></td><td>Constant CHOP <code>ndi spout screen receivers skipped</code>, escrito solo si cambia</td></tr><tr><td><code>led</code></td><td>Constant CHOP <code>led0..2</code>: −1 sin fila, 0 apagado, 1 enviando, 2 esperando</td></tr><tr><td><code>tile_spec</code> / <code>tile_text</code> / <code>tile_led</code></td><td>Spec DAT (x, y, texto por fila) → Text TOP 400 × 200 → GLSL que dibuja los LEDs</td></tr></tbody></table></div></div></details>
+</div>
+</section>
+<section id="workshop"><div class="sec-head"><h2><span data-l="ca" lang="ca">Taller</span><span data-l="es" lang="es">Taller</span><span data-l="en" lang="en">Workshop</span></h2></div><div class="stackv">
+<h3><span data-l="ca" lang="ca">El codi</span><span data-l="es" lang="es">El código</span><span data-l="en" lang="en">The code</span></h3><div><details class="fold src" id="src-exec"><summary><code>exec</code> <small>python · 18 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python">def onStart():
+	op(&#x27;util&#x27;).module.refresh(parent())
+	return
+
+def onCreate():
+	op(&#x27;util&#x27;).module.refresh(parent())
+	return
+
+def onExit():
+	return
+
+def onFrameStart(frame):
+	op(&#x27;util&#x27;).module.watch(parent())
+	return
+
+def onFrameEnd(frame):
+	return
+</pre></details><details class="fold src" id="src-util"><summary><code>util</code> <small>python · 352 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python"># videoOUT util — fase 1: NDI + Spout
+STATE = {}
+TILE_ROWS = []      # enganche de las fases siguientes: f(comp) -&gt; (etiqueta, led, detalle); led -1 oculta la fila
+
+def base_name(comp):
+	return &#x27;TD &#x27; + comp.name
+
+def ndi_name(comp):
+	n = comp.par.Ndiname.eval().strip()
+	return n if n else base_name(comp)
+
+def spout_name(comp):
+	n = comp.par.Spoutname.eval().strip()
+	return n if n else base_name(comp)
+
+def screen_on(comp):
+	return 0
+
+def ndi_stats(comp):
+	# (receptores conectados, frames perdidos) del NDI Out; (0, 0) si está apagado
+	if not comp.par.Ndi.eval():
+		return 0, 0
+	i = comp.op(&#x27;ndi_info&#x27;)
+	try:
+		return int(i[&#x27;num_connected&#x27;].eval()), int(i[&#x27;skipped_frames&#x27;].eval())
+	except Exception:
+		return 0, 0
+
+def _set(p, v):
+	if p.eval() != v:
+		p.val = v
+
+def _ro(p, v):
+	if p.eval() != v:
+		p.readOnly = False
+		p.val = v
+		p.readOnly = True
+
+def rows(comp, rx):
+	ndi_on = bool(comp.par.Ndi.eval())
+	sp_on = bool(comp.par.Spout.eval())
+	if ndi_on:
+		ndi = (&#x27;NDI&#x27;, 2 if rx == 0 else 1, ndi_name(comp) + &#x27; &#x27; + chr(183) + &#x27; %d rx&#x27; % rx)
+	else:
+		ndi = (&#x27;NDI&#x27;, 0, &#x27;off&#x27;)
+	sp = (&#x27;SPOUT&#x27;, 1, spout_name(comp)) if sp_on else (&#x27;SPOUT&#x27;, 0, &#x27;off&#x27;)
+	out = [ndi, sp]
+	for f in TILE_ROWS:
+		out.append(f(comp))
+	return out
+
+def sync(comp, rx=None, skipped=None):
+	# refleja el estado en out2, el tile y los pars de solo lectura (solo escribe lo que cambia)
+	if rx is None:
+		rx, skipped = ndi_stats(comp)
+	ndi_on = bool(comp.par.Ndi.eval())
+	sp_on = bool(comp.par.Spout.eval())
+	rate = float(project.cookRate)
+	snd = comp.op(&#x27;ndi_send&#x27;)
+	if snd is not None and abs(snd.par.fps.eval() - rate) &gt; 1e-6:
+		snd.par.fps = rate
+	st = comp.op(&#x27;state&#x27;)
+	for i, v in enumerate((1 if ndi_on else 0, 1 if sp_on else 0, screen_on(comp), rx, skipped)):
+		_set(getattr(st.par, &#x27;const%dvalue&#x27; % i), v)
+	rs = rows(comp, rx)
+	lc = comp.op(&#x27;led&#x27;)
+	for i in range(3):
+		_set(getattr(lc.par, &#x27;const%dvalue&#x27; % i), rs[i][1] if i &lt; len(rs) else -1)
+	spec = []
+	for k, (label, led, detail) in enumerate(rs[:3]):
+		if led &gt;= 0:
+			y = 135 - 50 * k
+			spec.append((46, y, label))
+			spec.append((160, y, detail))
+	d = comp.op(&#x27;tile_spec&#x27;)
+	key = tuple(spec)
+	s = STATE.setdefault(comp.path, {})
+	if s.get(&#x27;spec&#x27;) != key:
+		s[&#x27;spec&#x27;] = key
+		d.clear()
+		d.appendRow([&#x27;x&#x27;, &#x27;y&#x27;, &#x27;text&#x27;])
+		for x, y, t in spec:
+			d.appendRow([str(x), str(y), t])
+	if ndi_on:
+		_ro(comp.par.Ndistate, &#x27;Sending &#x27; + chr(183) + &#x27; &#x27; + (&#x27;waiting for receivers&#x27; if rx == 0 else &#x27;%d receiver%s&#x27; % (rx, &#x27;&#x27; if rx == 1 else &#x27;s&#x27;)))
+	else:
+		_ro(comp.par.Ndistate, &#x27;Off&#x27;)
+	_ro(comp.par.Spoutstate, &#x27;Sending&#x27; if sp_on else &#x27;Off&#x27;)
+	s[&#x27;key&#x27;] = (ndi_on, sp_on, rx, rate)
+	s[&#x27;skipped&#x27;] = skipped
+
+def refresh(comp):
+	sync(comp)
+
+def watch(comp):
+	rx, sk = ndi_stats(comp)
+	s = STATE.get(comp.path) or {}
+	key = (bool(comp.par.Ndi.eval()), bool(comp.par.Spout.eval()), rx, float(project.cookRate))
+	if s.get(&#x27;key&#x27;) != key:
+		sync(comp, rx, sk)
+	elif sk != s.get(&#x27;skipped&#x27;):
+		_set(comp.op(&#x27;state&#x27;).par.const4value, sk)
+		s[&#x27;skipped&#x27;] = sk
+
+def on_par(comp, par):
+	sync(comp)
+
+# ---- fase 2 ----
+
+FITMAP = {&#x27;best&#x27;: &#x27;best&#x27;, &#x27;outside&#x27;: &#x27;outside&#x27;, &#x27;stretch&#x27;: &#x27;off&#x27;, &#x27;native&#x27;: &#x27;native&#x27;}      # Fit → TOP Fill del Container
+CURSOR = {&#x27;hidden&#x27;: &#x27;nocursor&#x27;, &#x27;move&#x27;: &#x27;cursoronmove&#x27;, &#x27;always&#x27;: &#x27;alwaysvisible&#x27;}
+SCREEN_PARS = (&#x27;Screen&#x27;, &#x27;Screenmode&#x27;, &#x27;Screendisplay&#x27;, &#x27;Screenfit&#x27;, &#x27;Screenx&#x27;, &#x27;Screeny&#x27;, &#x27;Screenwidth&#x27;, &#x27;Screenheight&#x27;,
+               &#x27;Screenborders&#x27;, &#x27;Screentop&#x27;, &#x27;Screencursor&#x27;, &#x27;Screenvsync&#x27;)
+
+def mon_label(m):
+	return &#x27;Display %d %s %s%s&#x27; % (m.index + 1, chr(183), m.description, &#x27; (primary)&#x27; if m.isPrimary else &#x27;&#x27;)
+
+def mon_sig():
+	return tuple((m.index, m.left, m.top, m.width, m.height, m.isPrimary, m.description) for m in monitors)
+
+def sync_displays(comp):
+	# Display: Primary + los monitores de la máquina (por su etiqueta; un monitor que no está no se sustituye por otro)
+	labels = [mon_label(m) for m in monitors]
+	names = [&#x27;primary&#x27;] + labels
+	cur = comp.par.Screendisplay
+	if list(cur.menuNames) != names:
+		cur.menuNames = names
+		cur.menuLabels = [&#x27;Primary display&#x27;] + labels
+
+def resolve(comp):
+	v = comp.par.Screendisplay.eval()
+	for m in monitors:
+		if v == &#x27;primary&#x27;:
+			if m.isPrimary:
+				return m
+		elif v == mon_label(m):
+			return m
+	return None
+
+def screen_cfg(comp, m):
+	# (lienzo ancho, alto, rectángulo (x, y, w, h) desde arriba-izquierda) del modo actual
+	mode = comp.par.Screenmode.eval()
+	x, y = int(comp.par.Screenx.eval()), int(comp.par.Screeny.eval())
+	w, h = max(2, int(comp.par.Screenwidth.eval())), max(2, int(comp.par.Screenheight.eval()))
+	dw, dh = (m.width, m.height) if m is not None else (1920, 1080)
+	if mode == &#x27;window&#x27;:
+		return w, h, (0, 0, w, h)
+	if mode == &#x27;area&#x27;:
+		return dw, dh, (x, y, w, h)
+	return dw, dh, (0, 0, dw, dh)
+
+def _setp(o, name, v):
+	p = getattr(o.par, name)
+	if p.eval() != v:
+		p.val = v
+
+def write_cfg(comp, m):
+	# scr_area: en area, el rectángulo (y se cuenta desde abajo en los paneles); en full / window llena la ventana
+	ar = comp.op(&#x27;scr_view&#x27;).op(&#x27;scr_area&#x27;)
+	cw, ch, r = screen_cfg(comp, m)
+	if comp.par.Screenmode.eval() == &#x27;area&#x27;:
+		_setp(ar, &#x27;hmode&#x27;, &#x27;fixed&#x27;)
+		_setp(ar, &#x27;vmode&#x27;, &#x27;fixed&#x27;)
+		_setp(ar, &#x27;x&#x27;, r[0])
+		_setp(ar, &#x27;y&#x27;, ch - r[1] - r[3])
+		_setp(ar, &#x27;w&#x27;, r[2])
+		_setp(ar, &#x27;h&#x27;, r[3])
+	else:
+		_setp(ar, &#x27;hmode&#x27;, &#x27;fill&#x27;)
+		_setp(ar, &#x27;vmode&#x27;, &#x27;fill&#x27;)
+	_setp(ar, &#x27;topfill&#x27;, FITMAP[comp.par.Screenfit.eval()])
+
+def win_params(comp, m):
+	# parámetros del Window COMP: en full / area la ventana cubre el monitor (fill); en window, su tamaño y posición
+	mode = comp.par.Screenmode.eval()
+	p = {&#x27;display&#x27;: m.index, &#x27;borders&#x27;: False, &#x27;size&#x27;: &#x27;fill&#x27;, &#x27;winoffsetx&#x27;: 0, &#x27;winoffsety&#x27;: 0}
+	if mode == &#x27;window&#x27;:
+		w, h = max(2, int(comp.par.Screenwidth.eval())), max(2, int(comp.par.Screenheight.eval()))
+		p.update({&#x27;borders&#x27;: bool(comp.par.Screenborders.eval()), &#x27;size&#x27;: &#x27;custom&#x27;, &#x27;winw&#x27;: w, &#x27;winh&#x27;: h,
+		          &#x27;winoffsetx&#x27;: int(comp.par.Screenx.eval()), &#x27;winoffsety&#x27;: -int(comp.par.Screeny.eval())})
+	p.update({&#x27;alwaysontop&#x27;: bool(comp.par.Screentop.eval()), &#x27;cursorvisible&#x27;: CURSOR[comp.par.Screencursor.eval()],
+	          &#x27;vsyncmode&#x27;: comp.par.Screenvsync.eval()})
+	return p
+
+def apply_win(comp, params):
+	win = comp.op(&#x27;scr_win&#x27;)
+	win.par.title = &#x27;TD &#x27; + comp.name
+	win.par.justifyoffsetto = &#x27;specifydisplay&#x27;
+	win.par.justifyh = &#x27;left&#x27;
+	win.par.justifyv = &#x27;top&#x27;
+	win.par.dpiscaling = &#x27;native&#x27;          # px reales (con usedpiscale una ventana de 1024 px a 125 % mide 1280)
+	win.par.closeescape = False
+	win.par.allowminimize = False
+	win.par.bordersinsize = False
+	for k, v in params.items():
+		setattr(win.par, k, v)
+
+def screen_apply(comp):
+	s = STATE.setdefault(comp.path, {})
+	want = bool(comp.par.Screen.eval())
+	win = comp.op(&#x27;scr_win&#x27;)
+	m = resolve(comp)
+	write_cfg(comp, m)
+	if not want or m is None:
+		s[&#x27;tok&#x27;] = s.get(&#x27;tok&#x27;, 0) + 1          # cancela una apertura pendiente
+		s[&#x27;pending&#x27;] = False
+		s[&#x27;was_open&#x27;] = False
+		s.pop(&#x27;cfg&#x27;, None)
+		if win.isOpen:
+			win.par.winclose.pulse()
+		return
+	params = win_params(comp, m)
+	sig = tuple(sorted(params.items())) + (m.index, m.left, m.top, m.width, m.height)
+	if win.isOpen and s.get(&#x27;cfg&#x27;) == sig:
+		return                                   # nada estructural: area / Fit / X Y se mueven por uniforms, sin reabrir
+	s[&#x27;cfg&#x27;] = sig
+	s[&#x27;tok&#x27;] = s.get(&#x27;tok&#x27;, 0) + 1
+	s[&#x27;pending&#x27;] = True
+	s[&#x27;was_open&#x27;] = False
+	delay = 1
+	if win.isOpen:
+		win.par.winclose.pulse()
+		delay = 3
+	apply_win(comp, params)
+	run(&quot;op(&#x27;&quot; + comp.path + &quot;&#x27;).op(&#x27;util&#x27;).module.do_open(&#x27;&quot; + comp.path + &quot;&#x27;, &quot; + str(s[&#x27;tok&#x27;]) + &quot;)&quot;, delayFrames=delay)
+
+def do_open(path, tok):
+	comp = op(path)
+	if comp is None:
+		return
+	s = STATE.setdefault(comp.path, {})
+	if s.get(&#x27;tok&#x27;) != tok or not comp.par.Screen.eval():
+		return
+	win = comp.op(&#x27;scr_win&#x27;)
+	if not win.isOpen:
+		win.par.winopen.pulse()
+	s[&#x27;pending&#x27;] = False
+
+def screen_open(comp):
+	win = comp.op(&#x27;scr_win&#x27;)
+	return bool(win is not None and win.isOpen)
+
+def match_display(comp):
+	m = resolve(comp)
+	if m is None:
+		return
+	comp.par.Screenx = 0
+	comp.par.Screeny = 0
+	comp.par.Screenwidth = m.width
+	comp.par.Screenheight = m.height
+
+def remember(comp):
+	# Remember Window Position: lee dónde está la ventana (la haya movido o redimensionado el usuario) y lo guarda en X, Y, Width, Height
+	win = comp.op(&#x27;scr_win&#x27;)
+	m = resolve(comp)
+	if comp.par.Screenmode.eval() != &#x27;window&#x27; or m is None or not win.isOpen:
+		return
+	x = win.x - m.left                          # X, Y: esquina del borde exterior (como se coloca al abrir)
+	y = (m.top + 1) - win.y - win.height
+	comp.par.Screenx = x
+	comp.par.Screeny = y
+	comp.par.Screenwidth = win.contentWidth
+	comp.par.Screenheight = win.contentHeight
+	s = STATE.setdefault(comp.path, {})
+	params = win_params(comp, m)
+	s[&#x27;cfg&#x27;] = tuple(sorted(params.items())) + (m.index, m.left, m.top, m.width, m.height)    # no reabrir por haberlo guardado
+
+def screen_status(comp):
+	if not comp.par.Screen.eval():
+		return &#x27;Off&#x27;
+	m = resolve(comp)
+	if m is None:
+		return &#x27;Waiting for display (&#x27; + comp.par.Screendisplay.eval() + &#x27;)&#x27;
+	if not screen_open(comp):
+		return &#x27;Opening &#x27; + chr(183) + &#x27; Display %d&#x27; % (m.index + 1)
+	cw, ch, r = screen_cfg(comp, m)
+	mode = comp.par.Screenmode.eval()
+	t = &#x27;Open &#x27; + chr(183) + &#x27; Display %d (%d x %d)&#x27; % (m.index + 1, m.width, m.height)
+	if mode == &#x27;full&#x27;:
+		return t + &#x27; &#x27; + chr(183) + &#x27; fullscreen&#x27;
+	if mode == &#x27;area&#x27;:
+		return t + &#x27; &#x27; + chr(183) + &#x27; area %d x %d at %d, %d&#x27; % (r[2], r[3], r[0], r[1])
+	return t + &#x27; &#x27; + chr(183) + &#x27; window %d x %d&#x27; % (cw, ch)
+
+def screen_row(comp):
+	if not comp.par.Screen.eval():
+		return (&#x27;SCREEN&#x27;, 0, &#x27;off&#x27;)
+	m = resolve(comp)
+	if m is None:
+		return (&#x27;SCREEN&#x27;, 2, &#x27;waiting display&#x27;)
+	if not screen_open(comp):
+		return (&#x27;SCREEN&#x27;, 2, &#x27;opening&#x27;)
+	cw, ch, r = screen_cfg(comp, m)
+	mode = comp.par.Screenmode.eval()
+	if mode == &#x27;full&#x27;:
+		return (&#x27;SCREEN&#x27;, 1, &#x27;D%d full&#x27; % (m.index + 1))
+	if mode == &#x27;area&#x27;:
+		return (&#x27;SCREEN&#x27;, 1, &#x27;D%d area %dx%d&#x27; % (m.index + 1, r[2], r[3]))
+	return (&#x27;SCREEN&#x27;, 1, &#x27;D%d win %dx%d&#x27; % (m.index + 1, cw, ch))
+
+def screen_on(comp):
+	return 1 if screen_open(comp) else 0
+
+TILE_ROWS[:] = [screen_row]
+_on_par_b1 = on_par
+_refresh_b1 = refresh
+_watch_b1 = watch
+_sync_b1 = sync
+
+def sync(comp, rx=None, skipped=None):
+	_sync_b1(comp, rx, skipped)
+	_ro(comp.par.Screenstate, screen_status(comp))
+
+def on_par(comp, par):
+	n = par.name
+	if n in SCREEN_PARS:
+		screen_apply(comp)
+		sync(comp)
+	elif n == &#x27;Screenmatch&#x27;:
+		match_display(comp)
+	elif n == &#x27;Screenremember&#x27;:
+		remember(comp)
+	else:
+		_on_par_b1(comp, par)
+
+def refresh(comp):
+	sync_displays(comp)
+	screen_apply(comp)
+	_refresh_b1(comp)
+
+def watch(comp):
+	_watch_b1(comp)
+	s = STATE.setdefault(comp.path, {})
+	s[&#x27;n&#x27;] = s.get(&#x27;n&#x27;, 0) + 1
+	opened = screen_open(comp)
+	want = bool(comp.par.Screen.eval())
+	if want and opened:
+		s[&#x27;was_open&#x27;] = True
+	elif want and s.get(&#x27;was_open&#x27;) and not s.get(&#x27;pending&#x27;):
+		s[&#x27;was_open&#x27;] = False                    # la ventana se cerró desde fuera (Alt + F4...): el interruptor se apaga
+		comp.par.Screen = False
+	if s[&#x27;n&#x27;] % 15 == 0:
+		sig = mon_sig()
+		if sig != s.get(&#x27;mons&#x27;):
+			s[&#x27;mons&#x27;] = sig
+			sync_displays(comp)
+			screen_apply(comp)                   # un monitor que aparece abre la ventana; uno que desaparece la cierra
+			sync(comp)
+	if opened != s.get(&#x27;open&#x27;):
+		s[&#x27;open&#x27;] = opened
+		sync(comp)
+</pre></details><details class="fold src" id="src-parexec"><summary><code>parexec</code> <small>python · 20 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python">def onValueChange(par, prev):
+	op(&#x27;util&#x27;).module.on_par(parent(), par)
+	return
+
+def onPulse(par):
+	op(&#x27;util&#x27;).module.on_par(parent(), par)
+	return
+
+def onExpressionChange(par, val, prev):
+	return
+
+def onExportChange(par, val, prev):
+	return
+
+def onEnableChange(par, val, prev):
+	return
+
+def onModeChange(par, val, prev):
+	return
+</pre></details><details class="fold src" id="src-alpha_shader"><summary><code>alpha_shader</code> <small>glsl · 12 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="glsl">// videoOUT: alfa de lo que se envía. Entrada premultiplicada (como sale de los módulos de la librería).
+//   Opaque: el color sobre negro, alfa 1 · Premultiplied: tal cual · Straight: alfa recta (rgb / a)
+uniform vec4 uA;    // modo: 0 opaque, 1 premultiplied, 2 straight
+out vec4 fragColor;
+void main() {
+	vec4 c = texture(sTD2DInputs[0], vUV.st);
+	vec4 o = c;
+	if (uA.x &lt; 0.5) o = vec4(c.rgb, 1.0);
+	else if (uA.x &gt; 1.5) o = c.a &gt; 1e-5 ? vec4(c.rgb / c.a, c.a) : vec4(0.0);
+	fragColor = TDOutputSwizzle(o);
+}
+</pre></details><details class="fold src" id="src-tile_led_shader"><summary><code>tile_led_shader</code> <small>glsl · 22 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="glsl">// videoOUT: tile. LEDs de las filas (apagado gris, enviando verde, esperando receptores ámbar) sobre el texto.
+uniform vec4 uS;    // estado de las 3 filas: -1 sin fila, 0 apagado, 1 enviando, 2 esperando
+out vec4 fragColor;
+void main() {
+	vec4 base = texture(sTD2DInputs[0], vUV.st);
+	vec2 res = uTD2DInfos[0].res.zw;
+	vec2 p = floor(vUV.st * res) + 0.5;
+	vec3 c = base.rgb;
+	float ys[3] = float[3](144.0, 94.0, 44.0);
+	float st[3] = float[3](uS.x, uS.y, uS.z);
+	for (int i = 0; i &lt; 3; i++) {
+		if (st[i] &lt; -0.5) continue;
+		float d = length(p - vec2(22.0, ys[i]));
+		float ring = clamp(1.5 - abs(d - 8.0), 0.0, 1.0);
+		float fill = clamp(8.0 - d, 0.0, 1.0);
+		vec3 col = st[i] &gt; 1.5 ? vec3(1.0, 0.68, 0.0) : (st[i] &gt; 0.5 ? vec3(0.2, 0.85, 0.38) : vec3(0.42));
+		c = mix(c, col, ring);
+		if (st[i] &gt; 0.5) c = mix(c, col, fill);
+	}
+	fragColor = TDOutputSwizzle(vec4(c, 1.0));
+}
+</pre></details></div>
+<div><p class="esn"><span data-l="ca" lang="ca">Aquesta part és en castellà.</span><span data-l="es" lang="es"></span><span data-l="en" lang="en">This part is in Spanish.</span></p>
+<details class="fold "><summary>Decisiones de diseño</summary><div class="in md"><ul><li><b>Un solo módulo con tres salidas independientes</b>, todas Off al cargar. Se pueden usar NDI y pantalla a la vez.</li><li><b>Name vacío = <code>TD &lt;módulo&gt;</code></b>: único aunque haya varias instancias (Spout retiene el nombre del emisor, checklist #86).</li><li><b>Alpha en tres modos</b> (Opaque / Premultiplied / Straight): los módulos de la librería sacan premultiplicado y cada receptor espera una cosa. Opaque por defecto (sobre negro, alfa 1: lo que se ve).</li><li><b>NDI en <code>skipframes</code></b>: con <code>stallmainthread</code> una red lenta frenaría todo el show.</li><li><b>Apagado = Switch a un Constant vacío</b>: la rama no cocina (0 cooks medidos). Encender cuesta un tirón de 3–4 frames.</li><li><b>La pantalla se coloca con Containers, no con un TOP del tamaño del monitor</b>: con la licencia no comercial un TOP de 1920 × 1080 sale a 1280 × 720 y la ventana lo estiraría 1,5× (el panel recibiría la imagen más grande). Un Container dentro de una ventana a monitor completo no tiene ese límite y se recoloca en directo (son pars del Container).</li><li><b>Area en vez de mover la ventana</b>: cambiar la posición de un Window COMP abierto exige cerrar y abrir; el rectángulo dentro de una ventana ya abierta se mueve al instante. Window sigue existiendo para una ventana independiente.</li><li><b>Píxeles reales</b> (<code>dpiscaling = native</code>): con el 125 % de Windows una ventana de 1024 px mide 1280.</li><li><b>Y hacia abajo</b> en la interfaz (el Window COMP cuenta hacia arriba): el módulo cambia el signo.</li><li><b>Monitores por su etiqueta</b> (<code>Display 2 · MARS DISPLAY</code>), no por el índice: un monitor que desaparece no hace saltar la salida a otro; mientras no está, la ventana espera y se abre sola al volver.</li><li><b>Cerrar la ventana desde fuera apaga el interruptor</b> (no se vuelve a abrir sola); Esc no la cierra.</li><li><b>Always on Top Off por defecto</b>: sin bordes, encima de todo y sin Esc sería una ventana difícil de quitar. Se enciende para el directo.</li><li><b>Remember Window Position</b>: guarda el borde exterior (X, Y) y el contenido (Width, Height), para que al reabrir caiga en el mismo sitio.</li><li>Otras salidas (Touch Out, Blackmagic, ST2110…) quedan fuera.</li></ul></div></details>
+<details class="fold "><summary>Lo que falló y cómo se arregló</summary><div class="in md"><div class="table-wrap"><table><thead><tr><th>Síntoma</th><th>Causa</th><th>Solución</th></tr></thead><tbody><tr><td><code>spoutoutTOP</code> no existe</td><td>En esta build es <code>syphonspoutoutTOP</code> (<code>active</code> por defecto On, <code>sendername</code>)</td><td>Usar ese tipo y apagarlo en el build</td></tr><tr><td>El NDI In de prueba no ve la fuente de la misma máquina</td><td>Sin <code>Extra Search IPs</code> no descubre fuentes locales</td><td><code>extraips = 127.0.0.1</code> en el receptor de la prueba</td></tr><tr><td>Un píxel recibido sale a la mitad (0,25 en vez de 0,5)</td><td>El Constant TOP premultiplica por el alfa por defecto (<code>premultrgbbyalpha</code>)</td><td>La prueba esperaba otro valor: el módulo pasaba bien el color (Opaque = rgb premultiplicado sobre negro)</td></tr><tr><td>Una ventana de 1024 px mide 1280</td><td><code>dpiscaling</code> por defecto es <code>usedpiscale</code> (125 % en esta máquina)</td><td><code>native</code></td></tr><tr><td>La ventana con offset Y sube en vez de bajar</td><td><code>winoffsety</code> cuenta hacia arriba (origen abajo-izquierda)</td><td>La interfaz usa Y hacia abajo y escribe <code>−Y</code></td></tr><tr><td>Cambiar X / Y / tamaño con la ventana abierta no la mueve</td><td>El Window COMP solo los aplica al abrir</td><td>Reabrir (cerrar y abrir 3 frames después, con testigo); Area no lo necesita</td></tr><tr><td>El lienzo de 1920 × 1080 sale a 1280 × 720</td><td>Licencia no comercial (#236)</td><td>Sin lienzo: Container dentro de la ventana</td></tr><tr><td>La medida con el Screen Grab daba diferencias</td><td>Dos causas: otra ventana del usuario encima del monitor (un rectángulo sólido ajeno) y medir antes de que la ventana se redibujara</td><td>Esperar ≥ 10 frames y excluir el rectángulo ajeno; fuera de él, 0 píxeles distintos</td></tr><tr><td>Remember movía la ventana por el ancho del borde al reabrir</td><td>Guardaba la esquina del contenido; X, Y colocan el borde exterior</td><td>X, Y del borde exterior (<code>win.x</code>, <code>win.y</code>) y Width / Height del contenido</td></tr><tr><td>El fondo del Container exterior mostraba la imagen vieja</td><td>Una versión anterior del build dejaba <code>top</code> en <code>scr_view</code></td><td><code>top</code> vacío en el build (se limpia al re-ejecutar)</td></tr><tr><td>Cerrar la ventana con Alt + F4 dejaba el interruptor encendido</td><td>El interruptor y la ventana eran independientes</td><td><code>watch</code> detecta que se cerró sin orden del módulo y apaga Screen</td></tr></tbody></table></div></div></details>
+<details class="fold "><summary>Cuánto cuesta</summary><div class="in md"><p>Medido a 1280 × 720, 60 fps, imagen en movimiento (TouchDesigner 2025.33230):</p>
+<div class="table-wrap"><table><thead><tr><th>Pieza</th><th>Coste</th></tr></thead><tbody><tr><td>Todo Off</td><td>0 cooks; <code>watch</code> 7,6 µs por frame</td></tr><tr><td>Encender NDI o Spout</td><td>un tirón de 3–4 frames una vez (Spout 44 ms, NDI 66 ms)</td></tr><tr><td>NDI (1 receptor) + Spout</td><td>~0,34 ms de CPU y ~1,3 ms de GPU por frame (NDI ~0,7 ms de GPU; las pasadas de tamaño y alfa, ~0,1–0,2 ms cada una)</td></tr><tr><td>NDI On</td><td><code>watch</code> 17 µs por frame (lee el Info CHOP)</td></tr><tr><td>Fullscreen 1920 × 1080 en el monitor externo + NDI + Spout</td><td>120 frames a 60 fps sin perder ninguno</td></tr><tr><td>Tile</td><td>solo cocina cuando cambia el estado (un cook)</td></tr></tbody></table></div></div></details>
+</div>
+</div></section>
+<div class="pn"><a class="r-ctrl" href="textbankCTRL.html">← textbankCTRL</a><a class="r-out" href="ledOUT.html">ledOUT →</a></div></div></div></div>
+<script type="application/json" id="mod-data">{"name":"videoOUT","ver":"1.0.1","pages":[{"page":"NDI","pars":[{"n":"Ndi","l":"NDI","s":"Toggle","t":"Ndi","d":false},{"n":"Ndiname","l":"Name (empty = TD <module>)","s":"Str","t":"Ndiname","d":""},{"n":"Ndialpha","l":"Alpha","s":"Menu","t":"Ndialpha","d":"opaque","m":["Opaque","Premultiplied","Straight"],"mn":["opaque","premult","straight"]},{"n":"Ndisize","l":"Size","s":"Menu","t":"Ndisize","d":"input","m":["Input","Half","Custom"],"mn":["input","half","custom"]},{"n":"Ndiwidth","l":"Custom Width","s":"Int","t":"Ndiwidth","d":1920,"r":[16.0,4096.0]},{"n":"Ndiheight","l":"Custom Height","s":"Int","t":"Ndiheight","d":1080,"r":[16.0,4096.0]},{"n":"Ndiaudio","l":"Audio (in2)","s":"Toggle","t":"Ndiaudio","d":true},{"n":"Ndistate","l":"State","s":"Str","t":"Ndistate","ro":1,"d":"Off"}]},{"page":"Spout","pars":[{"n":"Spout","l":"Spout","s":"Toggle","t":"Spout","d":false},{"n":"Spoutname","l":"Name (empty = TD <module>)","s":"Str","t":"Spoutname","d":""},{"n":"Spoutalpha","l":"Alpha","s":"Menu","t":"Spoutalpha","d":"opaque","m":["Opaque","Premultiplied","Straight"],"mn":["opaque","premult","straight"]},{"n":"Spoutsize","l":"Size","s":"Menu","t":"Spoutsize","d":"input","m":["Input","Half","Custom"],"mn":["input","half","custom"]},{"n":"Spoutwidth","l":"Custom Width","s":"Int","t":"Spoutwidth","d":1920,"r":[16.0,4096.0]},{"n":"Spoutheight","l":"Custom Height","s":"Int","t":"Spoutheight","d":1080,"r":[16.0,4096.0]},{"n":"Spoutstate","l":"State","s":"Str","t":"Spoutstate","ro":1,"d":"Off"}]},{"page":"Screen","pars":[{"n":"Screen","l":"Screen","s":"Toggle","t":"Screen","d":false},{"n":"Screenmode","l":"Mode","s":"Menu","t":"Screenmode","d":"window","m":["Fullscreen","Area (rectangle on the display)","Window"],"mn":["full","area","window"]},{"n":"Screendisplay","l":"Display","s":"StrMenu","t":"Screendisplay","d":"primary","m":["Primary display"],"mn":["primary"]},{"n":"Screenfit","l":"Fit","s":"Menu","t":"Screenfit","d":"outside","m":["Fit (bars)","Fill (crop)","Stretch","Native size"],"mn":["best","outside","stretch","native"]},{"n":"Screenx","l":"X (from left)","s":"Int","t":"Screenx","d":0,"r":[-4096.0,4096.0]},{"n":"Screeny","l":"Y (from top)","s":"Int","t":"Screeny","d":0,"r":[-4096.0,4096.0]},{"n":"Screenwidth","l":"Width","s":"Int","t":"Screenwidth","d":1024,"r":[16.0,4096.0]},{"n":"Screenheight","l":"Height","s":"Int","t":"Screenheight","d":384,"r":[16.0,4096.0]},{"n":"Screenmatch","l":"Match Display","s":"Pulse","t":"Screenmatch"},{"n":"Screenremember","l":"Remember Window Position","s":"Pulse","t":"Screenremember"},{"n":"Screenborders","l":"Window Borders","s":"Toggle","t":"Screenborders","d":false},{"n":"Screentop","l":"Always on Top","s":"Toggle","t":"Screentop","d":false},{"n":"Screencursor","l":"Cursor","s":"Menu","t":"Screencursor","d":"hidden","m":["Hidden","When moving","Always"],"mn":["hidden","move","always"]},{"n":"Screenvsync","l":"V-Sync","s":"Menu","t":"Screenvsync","d":"enabled","m":["Enabled","Disabled"],"mn":["enabled","disabled"]},{"n":"Screenstate","l":"State","s":"Str","t":"Screenstate","ro":1,"d":"Off"}]},{"page":"About","pars":[{"n":"Version","l":"Version","s":"Str","t":"Version","ro":1,"d":"1.0.1"},{"n":"Module","l":"Module","s":"Str","t":"Module","ro":1,"d":"videoOUT · Módulo 46 · OUT"},{"n":"Docs","l":"Docs","s":"Str","t":"Docs","ro":1,"d":"docs/modulos/videoOUT_documentacion.md"},{"n":"Author","l":"Author","s":"Str","t":"Author","ro":1,"sec":1,"d":"l1vmet3s.av"},{"n":"License","l":"License","s":"Str","t":"License","ro":1,"d":"CC BY 4.0 · Creative Commons Attribution 4.0 International"},{"n":"Attribution","l":"Attribution","s":"Str","t":"Attribution","ro":1,"d":"videoOUT 1.0.1 by l1vmet3s.av, CC BY 4.0"},{"n":"Licenseurl","l":"License URL","s":"Str","t":"Licenseurl","ro":1,"d":"https://creativecommons.org/licenses/by/4.0/"}]}],"net":[{"n":"in1","ty":"inTOP","f":"TOP","x":0,"y":125,"w":130,"h":90},{"n":"in2","ty":"inCHOP","f":"CHOP","x":0,"y":-375,"w":130,"h":90,"e":[["autoexportroot","parent()"]]},{"n":"led","ty":"constantCHOP","f":"CHOP","x":350,"y":-400,"w":130,"h":90,"e":[["rate","me.time.rate"],["autoexportroot","parent()"]]},{"n":"exec","ty":"executeDAT","f":"DAT","x":350,"y":-600,"w":130,"h":90,"e":[["fromop","parent()"]]},{"n":"out1","ty":"outTOP","f":"TOP","x":175,"y":375,"w":130,"h":90,"i":["in1"]},{"n":"out2","ty":"outCHOP","f":"CHOP","x":700,"y":-250,"w":130,"h":90,"i":["null_state"],"e":[["autoexportroot","parent()"]]},{"n":"util","ty":"textDAT","f":"DAT","x":0,"y":-600,"w":130,"h":90},{"n":"empty","ty":"constantTOP","f":"TOP","x":175,"y":0,"w":130,"h":90},{"n":"state","ty":"constantCHOP","f":"CHOP","x":350,"y":-250,"w":130,"h":90,"e":[["rate","me.time.rate"],["autoexportroot","parent()"]]},{"n":"parexec","ty":"parameterexecuteDAT","f":"DAT","x":175,"y":-600,"w":130,"h":90,"e":[["fromop","parent()"]],"rf":[".."]},{"n":"scr_win","ty":"windowCOMP","f":"COMP","x":875,"y":-750,"w":160,"h":130,"e":[["title","me"]],"rf":["scr_view","./out1"]},{"n":"sp_gate","ty":"switchTOP","f":"TOP","x":350,"y":0,"w":130,"h":90,"i":["in1","empty"],"e":[["index","0 if parent().par.Spout.eval() else 1"]]},{"n":"sp_send","ty":"syphonspoutoutTOP","f":"TOP","x":875,"y":0,"w":130,"h":90,"i":["sp_alpha"],"e":[["active","parent().par.Spout.eval()"],["sendername","mod('util').spout_name(parent())"]]},{"n":"sp_size","ty":"fitTOP","f":"TOP","x":525,"y":0,"w":130,"h":90,"i":["sp_gate"],"e":[["outputresolution","{'input': 'useinput', 'half': 'half', 'custom': 'custom'}[parent().par.Spoutsize.eval()]"],["resolutionw","parent().par.Spoutwidth"],["resolutionh","parent().par.Spoutheight"]]},{"n":"ndi_gate","ty":"switchTOP","f":"TOP","x":350,"y":250,"w":130,"h":90,"i":["in1","empty"],"e":[["index","0 if parent().par.Ndi.eval() else 1"]]},{"n":"ndi_info","ty":"infoCHOP","f":"CHOP","x":1050,"y":250,"w":130,"h":90,"e":[["autoexportroot","parent()"]],"rf":["ndi_send"]},{"n":"ndi_send","ty":"ndioutTOP","f":"TOP","x":875,"y":250,"w":130,"h":90,"i":["ndi_alpha"],"e":[["active","parent().par.Ndi.eval()"],["name","mod('util').ndi_name(parent())"],["fps","me.time.rate"],["includealpha","parent().par.Ndialpha.eval() != 'opaque'"],["audiochop","'in2' if parent().par.Ndiaudio.eval() and op('in2').numChans > 0 else ''"]],"rf":["ndi_send_grouptable"]},{"n":"ndi_size","ty":"fitTOP","f":"TOP","x":525,"y":250,"w":130,"h":90,"i":["ndi_gate"],"e":[["outputresolution","{'input': 'useinput', 'half': 'half', 'custom': 'custom'}[parent().par.Ndisize.eval()]"],["resolutionw","parent().par.Ndiwidth"],["resolutionh","parent().par.Ndiheight"]]},{"n":"scr_gate","ty":"switchTOP","f":"TOP","x":350,"y":-750,"w":130,"h":90,"i":["in1","empty"],"e":[["index","0 if parent().par.Screen.eval() else 1"]]},{"n":"scr_view","ty":"containerCOMP","f":"COMP","x":700,"y":-750,"w":160,"h":130,"i":["null_screen"],"e":[["resizecomp","me"],["repocomp","me"]],"rf":["/sys/drag","/sys/drop","./out1"],"ch":2},{"n":"sp_alpha","ty":"glslTOP","f":"TOP","x":700,"y":0,"w":130,"h":90,"i":["sp_size"],"e":[["vec0valuex","['opaque', 'premult', 'straight'].index(parent().par.Spoutalpha.eval())"]],"rf":["alpha_shader"]},{"n":"tile_led","ty":"glslTOP","f":"TOP","x":1575,"y":250,"w":130,"h":90,"i":["tile_text"],"e":[["vec0valuex","op('led')['led0']"],["vec0valuey","op('led')['led1']"],["vec0valuez","op('led')['led2']"]],"rf":["tile_led_shader"]},{"n":"ndi_alpha","ty":"glslTOP","f":"TOP","x":700,"y":250,"w":130,"h":90,"i":["ndi_size"],"e":[["vec0valuex","['opaque', 'premult', 'straight'].index(parent().par.Ndialpha.eval())"]],"rf":["alpha_shader"]},{"n":"null_tile","ty":"nullTOP","f":"TOP","x":1750,"y":250,"w":130,"h":90,"i":["tile_led"]},{"n":"tile_spec","ty":"tableDAT","f":"DAT","x":1225,"y":250,"w":130,"h":90},{"n":"tile_text","ty":"textTOP","f":"TOP","x":1400,"y":250,"w":130,"h":90,"rf":["tile_spec"]},{"n":"null_state","ty":"nullCHOP","f":"CHOP","x":525,"y":-250,"w":130,"h":90,"i":["state"],"e":[["autoexportroot","parent()"]]},{"n":"null_screen","ty":"nullTOP","f":"TOP","x":525,"y":-750,"w":130,"h":90,"i":["scr_gate"]},{"n":"alpha_shader","ty":"textDAT","f":"DAT","x":700,"y":400,"w":130,"h":90,"dk":"ndi_alpha"},{"n":"tile_led_shader","ty":"textDAT","f":"DAT","x":1575,"y":400,"w":130,"h":90,"dk":"tile_led"},{"n":"ndi_send_grouptable","ty":"tableDAT","f":"DAT","x":0,"y":-120,"w":130,"h":90,"dk":"ndi_send"}],"notes":{"Ndi":"Conecta / desconecta la fuente NDI","Ndiname":"Vacío = <code>TD &lt;nombre del módulo&gt;<\/code> (único con varias instancias)","Ndialpha":"Opaque (sobre negro, alfa 1) · Premultiplied (como sale de los módulos) · Straight (rgb / a); NDI incluye alfa si no es Opaque","Ndisize":"Input · Half · Custom (con barras, sin deformar)","Ndiwidth":"Con Size Custom","Ndiheight":"Con Size Custom","Ndiaudio":"Manda <code>in2<\/code> por NDI si hay cable","Ndistate":"Off · Sending · waiting for receivers · Sending · N receivers","Spout":"Conecta / desconecta el emisor","Spoutname":"Vacío = <code>TD &lt;nombre del módulo&gt;<\/code>","Spoutalpha":"Como en NDI","Spoutwidth":"Con Size Custom","Spoutheight":"Con Size Custom","Spoutstate":"Off · Sending","Screen":"Abre / cierra la ventana (si se cierra desde fuera, el interruptor se apaga)","Screendisplay":"Primary + los monitores de la máquina por su nombre; un monitor que no está no se sustituye por otro","Screenx":"En Area: esquina del rectángulo; en Window: esquina de la ventana; en px del monitor","Screeny":"En Area: esquina del rectángulo; en Window: esquina de la ventana; en px del monitor","Screenwidth":"Tamaño del rectángulo o del contenido de la ventana","Screenheight":"Tamaño del rectángulo o del contenido de la ventana","Screenmatch":"X = Y = 0 y Width / Height = el monitor entero","Screenremember":"Window: lee dónde está la ventana y lo guarda en X, Y, Width y Height","Screenborders":"Solo en Window","Screentop":"Encenderlo para el directo","Screenstate":"Open · Display N (W x H) · área / ventana","Version":"Versión del módulo","Module":"Nombre original del módulo","Docs":"Solo lectura","Author":"Firma","License":"Puedes usarlo, cambiarlo y compartirlo citando a l1vmet3s.av","Attribution":"Texto para citar","Licenseurl":"La licencia entera"},"types":{"constantCHOP":["Números fixos o calculats amb una expressió.","Números fijos o calculados con una expresión.","Fixed numbers, or numbers computed by an expression."],"constantTOP":["Un color pla, o una imatge buida d'un píxel que no costa res.","Un color plano, o una imagen vacía que no cuesta nada.","A flat colour, or an empty image that costs nothing."],"containerCOMP":["Un tros d'interfície.","Un trozo de interfaz.","A piece of interface."],"executeDAT":["Executa Python al començament o al final de cada frame, o en carregar.","Ejecuta Python al principio o al final de cada frame, o al cargar.","Runs Python at the start or end of each frame, or on load."],"fitTOP":["Encaixa la imatge en una mida respectant la proporció.","Encaja la imagen en un tamaño respetando la proporción.","Fits the image to a size keeping its aspect."],"glslTOP":["Un shader: un petit programa que s'executa per a cada píxel a la GPU.","Un shader: un pequeño programa que se ejecuta para cada píxel en la GPU.","A shader: a small program run for every pixel on the GPU."],"inCHOP":["Entrada de números del mòdul.","Entrada de números del módulo.","The module's number input."],"inTOP":["Entrada d'imatge del mòdul.","Entrada de imagen del módulo.","The module's image input."],"infoCHOP":["Dades d'un altre operador com a canals.","Datos de otro operador como canales.","Another operator's data as channels."],"ndioutTOP":["Envia vídeo per xarxa (NDI).","Envía vídeo por red (NDI).","Sends video over the network (NDI)."],"nullCHOP":["No fa res: és el punt net d'on llegeixen els altres.","No hace nada: es el punto limpio de donde leen los demás.","Does nothing: it's the clean point others read from."],"nullTOP":["No fa res: el punt net d'on llegeixen els altres.","No hace nada: el punto limpio de donde leen los demás.","Does nothing: the clean point others read from."],"outCHOP":["Sortida de números del mòdul.","Salida de números del módulo.","The module's number output."],"outTOP":["Sortida d'imatge del mòdul.","Salida de imagen del módulo.","The module's image output."],"parameterexecuteDAT":["Executa Python quan canvia un paràmetre del panell.","Ejecuta Python cuando cambia un parámetro del panel.","Runs Python when a panel parameter changes."],"switchTOP":["Tria una imatge. La que no es tria no es calcula.","Elige una imagen. La que no se elige no se calcula.","Picks an image. The one not picked isn't computed."],"syphonspoutoutTOP":["Passa la imatge a un altre programa (Spout).","Pasa la imagen a otro programa (Spout).","Passes the image to another program (Spout)."],"tableDAT":["Una taula de files i columnes.","Una tabla de filas y columnas.","A table of rows and columns."],"textDAT":["Text: codi Python, un shader o una nota.","Texto: código Python, un shader o una nota.","Text: Python code, a shader or a note."],"textTOP":["Dibuixa text com a imatge.","Dibuja texto como imagen.","Draws text as an image."],"windowCOMP":["Una finestra de sortida.","Una ventana de salida.","An output window."]}}</script>
+</main>
+<div class="wrap"><footer><span>l1vmet3s.av · <a href="https://github.com/l1vmet3s/touchdesigner">GitHub</a></span><span class="cc"><b>CC BY 4.0</b> <span data-l="ca" lang="ca"><a href="https://creativecommons.org/licenses/by/4.0/deed.ca">Creative Commons Reconeixement 4.0</a></span><span data-l="es" lang="es"><a href="https://creativecommons.org/licenses/by/4.0/deed.es">Creative Commons Reconocimiento 4.0</a></span><span data-l="en" lang="en"><a href="https://creativecommons.org/licenses/by/4.0/deed.en">Creative Commons Attribution 4.0</a></span></span></footer></div>
+<script src="docs.js"></script>
+</body>
+</html>

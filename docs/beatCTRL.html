@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>beatCTRL · l1vmet3s.av</title>
+<meta name="description" content="A clock in tempo with one output per signal: pulse, gate, ramp, envelope, counter and random values.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Redaction+35:ital,wght@0,400;0,700;1,400&family=Datatype:wdth,wght@50..100,100..900&display=swap">
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+<div class="top"><div class="wrap"><a class="brand" href="index.html">l1vmet3s<span>.av</span></a><nav><a href="index.html" aria-current="page"><span data-l="ca" lang="ca">Mòduls</span><span data-l="es" lang="es">Módulos</span><span data-l="en" lang="en">Modules</span></a><a href="news.html"><span data-l="ca" lang="ca">Novetats</span><span data-l="es" lang="es">Novedades</span><span data-l="en" lang="en">News</span></a><a href="start.html"><span data-l="ca" lang="ca">Començar</span><span data-l="es" lang="es">Empezar</span><span data-l="en" lang="en">Start</span></a><a href="concepts.html"><span data-l="ca" lang="ca">Idees</span><span data-l="es" lang="es">Ideas</span><span data-l="en" lang="en">Ideas</span></a><a href="method.html"><span data-l="ca" lang="ca">Taller</span><span data-l="es" lang="es">Taller</span><span data-l="en" lang="en">Workshop</span></a></nav>
+<div class="langs" role="group" aria-label="Idioma"><button data-lang="ca">CA</button><button data-lang="es">ES</button><button data-lang="en">EN</button></div></div></div>
+<main>
+<div class="r-ctrl"><header class="wrap mh"><div class="crumb"><a href="index.html"><span data-l="ca" lang="ca">Mòduls</span><span data-l="es" lang="es">Módulos</span><span data-l="en" lang="en">Modules</span></a><span>/</span><a href="index.html?fam=CTRL#moduls">CTRL</a></div>
+<h1>beat<i>CTRL</i></h1><p class="lead"><span data-l="ca" lang="ca">Un rellotge a tempo amb una sortida per senyal: pols, gate, rampa, envolupant, comptador i valors a l&#x27;atzar.</span><span data-l="es" lang="es">Un reloj a tempo con una salida por señal: pulso, gate, rampa, envolvente, contador y valores al azar.</span><span data-l="en" lang="en">A clock in tempo with one output per signal: pulse, gate, ramp, envelope, counter and random values.</span></p>
+<div class="facts"><span>v<b>1.0.0</b></span><span><b>31</b> <span data-l="ca" lang="ca">controls</span><span data-l="es" lang="es">controles</span><span data-l="en" lang="en">controls</span></span><span><b>38</b> <span data-l="ca" lang="ca">operadors</span><span data-l="es" lang="es">operadores</span><span data-l="en" lang="en">operators</span></span><span><b>304</b> <span data-l="ca" lang="ca">línies de codi</span><span data-l="es" lang="es">líneas de código</span><span data-l="en" lang="en">lines of code</span></span><span><b>20</b> KB</span></div><div class="getbar"><a class="btn primary" href="../tox/CTRL/beatCTRL.tox" download><span data-l="ca" lang="ca">Baixa</span><span data-l="es" lang="es">Descargar</span><span data-l="en" lang="en">Download</span> beatCTRL.tox</a></div></header>
+<div class="wrap mbody"><aside class="rail"><ol><li><a href="#look"><span data-l="ca" lang="ca">Mirar</span><span data-l="es" lang="es">Mirar</span><span data-l="en" lang="en">Look</span></a></li><li><a href="#use"><span data-l="ca" lang="ca">Usar</span><span data-l="es" lang="es">Usar</span><span data-l="en" lang="en">Use</span></a></li><li><a href="#pars"><span data-l="ca" lang="ca">Paràmetres</span><span data-l="es" lang="es">Parámetros</span><span data-l="en" lang="en">Parameters</span></a></li><li><a href="#understand"><span data-l="ca" lang="ca">Entendre</span><span data-l="es" lang="es">Entender</span><span data-l="en" lang="en">Understand</span></a></li><li><a href="#inside"><span data-l="ca" lang="ca">Per dins</span><span data-l="es" lang="es">Por dentro</span><span data-l="en" lang="en">Inside</span></a></li><li><a href="#workshop"><span data-l="ca" lang="ca">Taller</span><span data-l="es" lang="es">Taller</span><span data-l="en" lang="en">Workshop</span></a></li></ol></aside><div>
+<section id="look" aria-label="Look">
+<div class="mimg tile"><img src="img/beatCTRL.webp" width="256" height="96" alt="beatCTRL"></div>
+<div class="ports"><ul><li><b>in1</b><span class="fm">CHOP</span></li></ul><div class="bx">beatCTRL</div><ul class="o"><li><b>out1</b><span class="fm">CHOP</span><em>pulse</em></li><li><b>out2</b><span class="fm">CHOP</span><em>gate</em></li><li><b>out3</b><span class="fm">CHOP</span><em>ramp</em></li><li><b>out4</b><span class="fm">CHOP</span><em>env</em></li><li><b>out5</b><span class="fm">CHOP</span><em>count</em></li><li><b>out6</b><span class="fm">CHOP</span><em>rand</em></li><li><b>out7</b><span class="fm">CHOP</span><em>randsmooth</em></li><li><b>out8</b><span class="fm">CHOP</span><em>all</em></li></ul></div></section>
+<section id="use"><div class="sec-head"><h2><span data-l="ca" lang="ca">Usar</span><span data-l="es" lang="es">Usar</span><span data-l="en" lang="en">Use</span></h2></div><div class="stackv">
+<div class="try"><b><span data-l="ca" lang="ca">Prova això</span><span data-l="es" lang="es">Prueba esto</span><span data-l="en" lang="en">Try this</span></b><p><span data-l="ca" lang="ca">Connecta la sortida env a la mida d&#x27;una figura i canvia <code>Every</code>: ja tens un pols a tempo fet per tu.</span><span data-l="es" lang="es">Conecta la salida env al tamaño de una figura y cambia <code>Every</code>: ya tienes un pulso a tempo hecho por ti.</span><span data-l="en" lang="en">Wire the env output to a shape&#x27;s size and change <code>Every</code>: that&#x27;s a tempo pulse you made yourself.</span></p></div>
+<p class="esn"><span data-l="ca" lang="ca">Aquesta part és en castellà.</span><span data-l="es" lang="es"></span><span data-l="en" lang="en">This part is in Spanish.</span></p>
+<div class="md" lang="es"><ol><li>Arrastrar <code>tox/CTRL/beatCTRL.tox</code> al proyecto.</li><li>Elegir Every y cablear la salida que haga falta: <code>pulse</code> a un trigger, <code>rand</code> a un parámetro (o <code>op(&#x27;beatCTRL/out8&#x27;)[&#x27;rand&#x27;]</code>), <code>env</code> a un flash, <code>ramp</code> a una animación.</li><li>Alinear con el tema: Resync en el primer tiempo, o Tap Tempo al ritmo si no hay tempo.</li><li>Disparo externo: Trigger = Input y un pulso (o el <code>kick</code> de audioCTRL) en <code>in1</code>.</li></ol></div>
+<h3><span data-l="ca" lang="ca">Va bé amb</span><span data-l="es" lang="es">Va bien con</span><span data-l="en" lang="en">Goes well with</span></h3><div class="mate"><a class="r-ctrl" href="audioCTRL.html">audioCTRL</a><a class="r-fx" href="switcherMIX.html">switcherMIX</a><a class="r-src" href="patternGEN.html">patternGEN</a><a class="r-src" href="mediaGEN.html">mediaGEN</a><a class="r-ctrl" href="stepseqCTRL.html">stepseqCTRL</a><a class="r-fx" href="HueRotateFX.html">HueRotateFX</a></div>
+</div></section>
+<section id="pars"><div class="sec-head"><h2><span data-l="ca" lang="ca">Paràmetres</span><span data-l="es" lang="es">Parámetros</span><span data-l="en" lang="en">Parameters</span></h2></div><p class="hint" style="margin-bottom:16px"><span data-l="ca" lang="ca">El panell real del mòdul amb els seus valors per defecte. Prem una fila per saber què fa; les notes són en castellà.</span><span data-l="es" lang="es">El panel real del módulo con sus valores por defecto. Pulsa una fila para saber qué hace.</span><span data-l="en" lang="en">The module's real panel with its default values. Press a row to see what it does; notes are in Spanish.</span></p><div class="pp" id="panel"></div></section>
+<section id="understand"><div class="sec-head"><h2><span data-l="ca" lang="ca">Entendre</span><span data-l="es" lang="es">Entender</span><span data-l="en" lang="en">Understand</span></h2></div><div class="stackv"><p class="big"><span data-l="ca" lang="ca">Tot surt del mateix comptador de beats. El que és continu es calcula amb una fórmula; Python només intervé en el moment del tret.</span><span data-l="es" lang="es">Todo sale del mismo contador de beats. Lo continuo se calcula con una fórmula; Python solo interviene en el momento del disparo.</span><span data-l="en" lang="en">Everything comes from the same beat counter. Continuous signals are a formula; Python only steps in at the moment of the trigger.</span></p>
+<p class="esn"><span data-l="ca" lang="ca">Aquesta part és en castellà.</span><span data-l="es" lang="es"></span><span data-l="en" lang="en">This part is in Spanish.</span></p><div class="cards" lang="es"><div class="card"><h3>Con más detalle</h3><p>Every de ¼ a 16 beats, Offset, Resync, Tap Tempo y disparo externo. Python solo en cada disparo; lo continuo, por expresión.</p></div><div class="card"><h3>La idea</h3><p>Juntar las herramientas de soporte (Beat, RandomNum) en una con salidas que se cablean directamente.</p></div></div>
+<h3><span data-l="ca" lang="ca">Les idees que hi ha a sota</span><span data-l="es" lang="es">Las ideas que hay debajo</span><span data-l="en" lang="en">The ideas underneath</span></h3><div class="mate"><a href="concepts.html#rellotge"><span data-l="ca" lang="ca">Un sol rellotge</span><span data-l="es" lang="es">Un solo reloj</span><span data-l="en" lang="en">One clock</span></a></div>
+</div></section>
+<section id="inside"><div class="sec-head"><h2><span data-l="ca" lang="ca">Per dins</span><span data-l="es" lang="es">Por dentro</span><span data-l="en" lang="en">Inside</span></h2></div><div class="netbar" id="netbar"></div><div class="inside"><div class="net" id="net"></div><aside class="info" id="netinfo" aria-live="polite"></aside></div>
+<div style="margin-top:24px"><p class="esn"><span data-l="ca" lang="ca">Aquesta part és en castellà.</span><span data-l="es" lang="es"></span><span data-l="en" lang="en">This part is in Spanish.</span></p>
+<details class="fold "><summary>El recorrido de la señal <small>esquema en texto</small></summary><div class="in md"><pre class="code">beat_rate (beats/s por expresión) → beat_speed (Speed CHOP: integra) → null_beats
+clock (step = floor(posición / Every)) → null_clock (Cook Always) → exec_clock (step cambia → disparo Beat)
+in1 → null_in (Cook Always) → exec_in (flanco de subida del 1.er canal → disparo Input)
+param_exec: Resync · Tap · Reset Count · Random Channels
+util.fire(): Chance → count, aleatorios, pulso de un frame → state (Constant CHOP)
+live (Constant CHOP por expresión): gate, ramp, env, randsmooth
+state + live → merge_all → null_all (Cook Always) → sel_&lt;canal&gt; → out1 … out7 · null_all → out8
+panel_bg (GLSL) + panel_text (Text TOP) → panel_comp → null_panel  (tile del nodo)</pre>
+<h3>Salidas (orden de los conectores)</h3>
+<div class="table-wrap"><table><thead><tr><th>#</th><th>Canal</th><th>Qué es</th></tr></thead><tbody><tr><td>1</td><td><code>pulse</code></td><td>1 durante un frame en cada disparo</td></tr><tr><td>2</td><td><code>gate</code></td><td>1 durante la primera parte del intervalo (Gate Length)</td></tr><tr><td>3</td><td><code>ramp</code></td><td>0 → 1 a lo largo del intervalo</td></tr><tr><td>4</td><td><code>env</code></td><td>Golpe 1 → 0 tras cada disparo (Env Decay, Env Curve)</td></tr><tr><td>5</td><td><code>count</code></td><td>Contador de disparos; en bucle 0 … Steps−1 si Steps &gt; 0</td></tr><tr><td>6</td><td><code>rand</code></td><td>Aleatorio nuevo en cada disparo (Min–Max, Int o Float); con Random Channels &gt; 1: <code>rand1</code> … <code>randN</code></td></tr><tr><td>7</td><td><code>randsmooth</code></td><td>Del aleatorio anterior al nuevo a lo largo del intervalo; <code>randsmooth1</code> … <code>randsmoothN</code></td></tr><tr><td>8</td><td><code>all</code></td><td>Todos los canales (para <code>op(&#x27;beatCTRL/out8&#x27;)[&#x27;rand&#x27;]</code> o un CHOP Execute)</td></tr></tbody></table></div></div></details>
+<details class="fold "><summary>Operador a operador <small>configuración clave</small></summary><div class="in md"><div class="table-wrap"><table><thead><tr><th>Operador</th><th>Configuración clave</th></tr></thead><tbody><tr><td><code>beat_rate</code> → <code>beat_speed</code> → <code>null_beats</code></td><td>Constant CHOP = <code>util.rate()</code> (beats/s; 0 con Active off) → Speed CHOP integra → beats sin saltos al cambiar el tempo</td></tr><tr><td><code>clock</code> → <code>null_clock</code> → <code>exec_clock</code></td><td><code>step = int(util.pos() // 1)</code>; Null <b>Cook Always</b> (un CHOP Execute no tira de su CHOP); valueChange → <code>fire(&#x27;beat&#x27;)</code></td></tr><tr><td><code>in1</code> → <code>null_in</code> → <code>exec_in</code></td><td>offToOn del primer canal → <code>fire(&#x27;input&#x27;)</code></td></tr><tr><td><code>state</code></td><td>Constant CHOP: <code>pulse</code>, <code>count</code>, aleatorios (nombres según Random Channels; los vacíos no salen)</td></tr><tr><td><code>live</code></td><td>Constant CHOP por expresión: <code>gate</code>, <code>ramp</code>, <code>env</code>, <code>randsmooth…</code></td></tr><tr><td><code>sel_rand</code> / <code>sel_randsmooth</code></td><td>Select <code>rand rand[1-4]</code> / <code>randsmooth randsmooth[1-4]</code> (<code>rand*</code> cogería randsmooth)</td></tr><tr><td><code>out1…out8</code></td><td>Out CHOP, label = nombre del canal; el orden de los conectores sigue el nombre</td></tr><tr><td><code>panel_text</code></td><td>Text TOP 256 × 96, Auto Size <b>Fit If Too Big</b>; texto por expresión que depende de <code>state</code> (solo cocina al disparar)</td></tr><tr><td><code>panel_bg</code></td><td>GLSL: destello (<code>env</code>), barra de fase (<code>ramp</code>), marca de gate</td></tr><tr><td>COMP</td><td><code>opviewer</code> = <code>null_panel</code> (Panel on) o <code>out8</code>; Tempo / Beats (in) con <code>me.op(&#x27;util&#x27;)</code></td></tr></tbody></table></div></div></details>
+</div>
+</section>
+<section id="workshop"><div class="sec-head"><h2><span data-l="ca" lang="ca">Taller</span><span data-l="es" lang="es">Taller</span><span data-l="en" lang="en">Workshop</span></h2></div><div class="stackv">
+<h3><span data-l="ca" lang="ca">El codi</span><span data-l="es" lang="es">El código</span><span data-l="en" lang="en">The code</span></h3><div><details class="fold src" id="src-util"><summary><code>util</code> <small>python · 225 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python"># util: tempo, disparos y valores. Python solo en cada disparo (fire); lo continuo por expresión.
+# Estado en comp.storage: bc_origin (beats del último Resync), bc_last (beats del último disparo),
+# bc_count, bc_rand, bc_prev, bc_rng (generador con Seed).
+import random
+
+
+def rate(comp):
+	&quot;&quot;&quot;Beats por segundo (0 con Active off). Lo integra beat_speed: sin saltos al cambiar el tempo.&quot;&quot;&quot;
+	p = comp.par
+	if not p.Active.eval():
+		return 0.0
+	mode = p.Sync.eval()
+	if mode == &#x27;manual&#x27;:
+		return max(p.Bpm.eval(), 1.0) / 60.0
+	if mode == &#x27;free&#x27;:
+		return 1.0
+	t = op(&#x27;/local/time&#x27;)
+	try:
+		return float(t.par.tempo.eval()) / 60.0 if t is not None else float(comp.time.tempo) / 60.0
+	except Exception:
+		return 2.0
+
+
+def beats(comp):
+	&quot;&quot;&quot;Timeline: el reloj común de la librería (libclock), alineado con los demás módulos; congelado
+	con Active off. Manual / Free: el contador propio (beat_speed).&quot;&quot;&quot;
+	lc = comp.op(&#x27;libclock&#x27;)
+	if comp.par.Sync.eval() == &#x27;timeline&#x27; and lc is not None:
+		if comp.par.Active.eval():
+			b = lc.module.beats()
+			comp.store(&#x27;bc_frozen&#x27;, b)
+			return b
+		return comp.fetch(&#x27;bc_frozen&#x27;, 0.0, search=False)
+	n = comp.op(&#x27;null_beats&#x27;)
+	return float(n[0].eval()) if n is not None and n.numChans else 0.0
+
+
+def origin(comp):
+	&quot;&quot;&quot;Origen de la rejilla: en Timeline la del reloj común (Resync global); si no, el propio.&quot;&quot;&quot;
+	return 0.0 if comp.par.Sync.eval() == &#x27;timeline&#x27; else comp.fetch(&#x27;bc_origin&#x27;, 0.0, search=False)
+
+
+def every(comp):
+	return float(comp.par.Every.eval())
+
+
+def pos(comp):
+	&quot;&quot;&quot;Posición en intervalos de Every desde el último Resync, con Offset.&quot;&quot;&quot;
+	return (beats(comp) - origin(comp) - comp.par.Offset.eval()) / every(comp)
+
+
+def ramp(comp):
+	&quot;&quot;&quot;0 → 1 en cada intervalo. Con Trigger = Beat, la fase exacta de la rejilla; con Input, el
+	tiempo desde el último disparo (en intervalos de Every).&quot;&quot;&quot;
+	if comp.par.Trigger.eval() == &#x27;beat&#x27;:
+		x = pos(comp)
+		return x - int(x // 1)
+	since = (beats(comp) - comp.fetch(&#x27;bc_last&#x27;, -1e9, search=False)) / every(comp)
+	return min(max(since, 0.0), 1.0)
+
+
+def gate(comp):
+	return 1.0 if ramp(comp) &lt; comp.par.Gatelength.eval() else 0.0
+
+
+def env(comp):
+	&quot;&quot;&quot;Golpe que cae de 1 a 0 tras cada disparo en Decay × intervalo, con curva.&quot;&quot;&quot;
+	since = (beats(comp) - comp.fetch(&#x27;bc_last&#x27;, -1e9, search=False)) / every(comp)
+	x = 1.0 - since / max(comp.par.Decay.eval(), 0.01)
+	return max(x, 0.0) ** max(comp.par.Curve.eval(), 0.01)
+
+
+def nrand(comp):
+	return min(max(int(comp.par.Randchannels.eval()), 1), 4)
+
+
+def randsmooth(comp, k=0):
+	&quot;&quot;&quot;Del aleatorio anterior al nuevo a lo largo del intervalo (curva suave), canal k.&quot;&quot;&quot;
+	a = (comp.fetch(&#x27;bc_prev&#x27;, [0.0], search=False) + [0.0] * 4)[k]
+	b = (comp.fetch(&#x27;bc_rand&#x27;, [0.0], search=False) + [0.0] * 4)[k]
+	t = ramp(comp)
+	t = t * t * (3.0 - 2.0 * t)
+	return a + (b - a) * t
+
+
+def names(comp):
+	&quot;&quot;&quot;Nombres de los canales de aleatorio: &#x27;rand&#x27; con 1 canal, rand1..randN con más.&quot;&quot;&quot;
+	n = nrand(comp)
+	if n == 1:
+		return [&#x27;rand&#x27;], [&#x27;randsmooth&#x27;]
+	return [&#x27;rand%d&#x27; % (k + 1) for k in range(n)], [&#x27;randsmooth%d&#x27; % (k + 1) for k in range(n)]
+
+
+def configure(comp):
+	&quot;&quot;&quot;Pone los nombres de canal según Random Channels (los vacíos no salen).&quot;&quot;&quot;
+	r, s = names(comp)
+	st, lv = comp.op(&#x27;state&#x27;), comp.op(&#x27;live&#x27;)
+	for k in range(4):
+		if st is not None:
+			setattr(st.par, &#x27;const%dname&#x27; % (k + 2), r[k] if k &lt; len(r) else &#x27;&#x27;)
+		if lv is not None:
+			setattr(lv.par, &#x27;const%dname&#x27; % (k + 3), s[k] if k &lt; len(s) else &#x27;&#x27;)
+	push(comp, 0.0)
+
+
+def rng(comp):
+	g = comp.fetch(&#x27;bc_rng&#x27;, None, search=False)
+	seed = int(comp.par.Seed.eval())
+	if g is None or comp.fetch(&#x27;bc_seed&#x27;, None, search=False) != seed:
+		g = random.Random(seed) if seed &gt; 0 else random.Random()
+		comp.store(&#x27;bc_rng&#x27;, g)
+		comp.store(&#x27;bc_seed&#x27;, seed)
+	return g
+
+
+def draw(comp, prev):
+	p = comp.par
+	lo, hi = sorted((p.Min.eval(), p.Max.eval()))
+	g = rng(comp)
+	if p.Randmode.eval() == &#x27;float&#x27;:
+		return g.uniform(lo, hi)
+	lo, hi = int(round(lo)), int(round(hi))
+	v = g.randint(lo, hi)
+	if p.Norepeat.eval() and hi &gt; lo:
+		while v == prev:
+			v = g.randint(lo, hi)
+	return float(v)
+
+
+def chance_rng(comp):
+	&quot;&quot;&quot;Generador aparte para Chance (con Seed, la misma secuencia de disparos y huecos).&quot;&quot;&quot;
+	g = comp.fetch(&#x27;bc_crng&#x27;, None, search=False)
+	seed = int(comp.par.Seed.eval())
+	if g is None or comp.fetch(&#x27;bc_cseed&#x27;, None, search=False) != seed:
+		g = random.Random(seed * 7919 + 13) if seed &gt; 0 else random.Random()
+		comp.store(&#x27;bc_crng&#x27;, g)
+		comp.store(&#x27;bc_cseed&#x27;, seed)
+	return g
+
+
+def fire(comp, source):
+	&quot;&quot;&quot;Un disparo: source = &#x27;beat&#x27; o &#x27;input&#x27; (según Trigger). Chance decide si ocurre; si
+	ocurre, cuenta, sortea los aleatorios y da el pulso de un frame.&quot;&quot;&quot;
+	p = comp.par
+	trig = p.Trigger.eval()
+	if not p.Active.eval() or (trig != &#x27;both&#x27; and trig != source):
+		return
+	if chance_rng(comp).random() &gt;= p.Chance.eval():
+		return
+	comp.store(&#x27;bc_last&#x27;, beats(comp))
+	n = comp.fetch(&#x27;bc_count&#x27;, -1, search=False) + 1
+	steps = int(p.Steps.eval())
+	if steps &gt; 0:
+		n %= steps
+	comp.store(&#x27;bc_count&#x27;, n)
+	prev = list(comp.fetch(&#x27;bc_rand&#x27;, [0.0], search=False)) + [0.0] * 4
+	prev = prev[:4]
+	comp.store(&#x27;bc_prev&#x27;, prev)
+	comp.store(&#x27;bc_rand&#x27;, [draw(comp, prev[k]) for k in range(4)])
+	push(comp, 1.0)
+	run(&quot;args[0].op(&#x27;util&#x27;).module.push(args[0], 0.0)&quot;, comp, delayFrames=1)   # pulso de un frame
+
+
+def push(comp, pulse):
+	&quot;&quot;&quot;Escribe los valores de evento en el Constant CHOP &#x27;state&#x27;.&quot;&quot;&quot;
+	st = comp.op(&#x27;state&#x27;)
+	if st is None:
+		return
+	st.par.const0value = pulse
+	st.par.const1value = comp.fetch(&#x27;bc_count&#x27;, 0, search=False)
+	vals = list(comp.fetch(&#x27;bc_rand&#x27;, [0.0], search=False)) + [0.0] * 4
+	for k in range(4):
+		setattr(st.par, &#x27;const%dvalue&#x27; % (k + 2), vals[k])
+
+
+def resync(comp):
+	&quot;&quot;&quot;La rejilla empieza ahora (fase 0); Offset se sigue sumando encima. En Timeline es GLOBAL:
+	mueve el reloj común y realinea todos los módulos de la librería a la vez.&quot;&quot;&quot;
+	lc = comp.op(&#x27;libclock&#x27;)
+	if comp.par.Sync.eval() == &#x27;timeline&#x27; and lc is not None:
+		lc.module.resync()
+	else:
+		comp.store(&#x27;bc_origin&#x27;, beats(comp))
+
+
+def tap(comp):
+	&quot;&quot;&quot;Tap Tempo: con 2+ toques seguidos (&lt; 2 s entre ellos) el BPM es la media de los últimos
+	intervalos; pasa a Manual BPM y la fase queda en el último toque.&quot;&quot;&quot;
+	now = absTime.seconds
+	taps = [t for t in comp.fetch(&#x27;bc_taps&#x27;, [], search=False) if now - t &lt; 2.0 * 4]
+	if taps and now - taps[-1] &gt; 2.0:
+		taps = []
+	taps = (taps + [now])[-5:]
+	comp.store(&#x27;bc_taps&#x27;, taps)
+	if len(taps) &gt;= 2:
+		gaps = [b - a for a, b in zip(taps, taps[1:])]
+		bpm = 60.0 / (sum(gaps) / len(gaps))
+		p = comp.par
+		p.Bpm = round(min(max(bpm, 40.0), 300.0), 2)
+		p.Sync = &#x27;manual&#x27;
+		resync(comp)
+
+
+def tempo(comp):
+	return round(rate(comp) * 60.0, 2)
+
+
+def reset_count(comp):
+	comp.store(&#x27;bc_count&#x27;, -1)
+	push(comp, 0.0)
+
+
+def label(comp):
+	&quot;&quot;&quot;Texto del panel del tile.&quot;&quot;&quot;
+	p = comp.par
+	n = comp.fetch(&#x27;bc_count&#x27;, 0, search=False)
+	vals = list(comp.fetch(&#x27;bc_rand&#x27;, [0.0], search=False))[:nrand(comp)]
+	fmt = &#x27;%d&#x27; if p.Randmode.eval() == &#x27;int&#x27; else &#x27;%.2f&#x27;
+	every = p.Every.eval()
+	every = {&#x27;0.25&#x27;: &#x27;1/4&#x27;, &#x27;0.5&#x27;: &#x27;1/2&#x27;}.get(every, every)
+	# tres líneas: los aleatorios en la suya (4 Float no cabían junto a count)
+	lines = [&#x27;%.1f BPM  ·  every %s&#x27; % (tempo(comp), every), &#x27;count %d&#x27; % max(n, 0),
+			 &#x27;rand  &#x27; + &#x27;  &#x27;.join(fmt % v for v in vals)]
+	return chr(10).join(lines)
+</pre></details><details class="fold src" id="src-exec_in"><summary><code>exec_in</code> <small>python · 17 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python">def onOffToOn(channel, sampleIndex, val, prev):
+	if channel.index == 0:
+		op(&#x27;util&#x27;).module.fire(parent(), &#x27;input&#x27;)
+	return
+
+def whileOn(channel, sampleIndex, val, prev):
+	return
+
+def onOnToOff(channel, sampleIndex, val, prev):
+	return
+
+def whileOff(channel, sampleIndex, val, prev):
+	return
+
+def onValueChange(channel, sampleIndex, val, prev):
+	return
+</pre></details><details class="fold src" id="src-exec_clock"><summary><code>exec_clock</code> <small>python · 16 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python">def onOffToOn(channel, sampleIndex, val, prev):
+	return
+
+def whileOn(channel, sampleIndex, val, prev):
+	return
+
+def onOnToOff(channel, sampleIndex, val, prev):
+	return
+
+def whileOff(channel, sampleIndex, val, prev):
+	return
+
+def onValueChange(channel, sampleIndex, val, prev):
+	op(&#x27;util&#x27;).module.fire(parent(), &#x27;beat&#x27;)
+	return
+</pre></details><details class="fold src" id="src-param_exec"><summary><code>param_exec</code> <small>python · 30 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python">def onValueChange(par, prev):
+	if par.name == &#x27;Randchannels&#x27;:
+		op(&#x27;util&#x27;).module.configure(parent())
+	return
+
+def onValuesChanged(changes):
+	return
+
+def onPulse(par):
+	u = op(&#x27;util&#x27;).module
+	if par.name == &#x27;Resync&#x27;:
+		u.resync(parent())
+	elif par.name == &#x27;Resetcount&#x27;:
+		u.reset_count(parent())
+	elif par.name == &#x27;Tap&#x27;:
+		u.tap(parent())
+	return
+
+def onExpressionChange(par, val, prev):
+	return
+
+def onExportChange(par, val, prev):
+	return
+
+def onEnableChange(par, val, prev):
+	return
+
+def onModeChange(par, val, prev):
+	return
+</pre></details><details class="fold src" id="src-panel_shader"><summary><code>panel_shader</code> <small>glsl · 16 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="glsl">// panel_bg: fondo con destello del golpe (env), barra de fase (ramp) y marca de gate
+uniform vec4 uP;   // x = ramp, y = env, z = gate, w = pulse
+out vec4 fragColor;
+void main()
+{
+	vec2 uv = vUV.st;
+	vec3 col = vec3(0.07) + vec3(0.95, 0.55, 0.15) * 0.45 * clamp(uP.y, 0.0, 1.0);
+	if (uv.y &lt; 0.12)                                   // barra de fase
+	{
+		col = vec3(0.16);
+		if (uv.x &lt; uP.x) col = mix(vec3(0.25, 0.75, 0.4), vec3(1.0), clamp(uP.w, 0.0, 1.0));
+	}
+	if (uv.y &gt; 0.12 &amp;&amp; uv.y &lt; 0.16 &amp;&amp; uP.z &gt; 0.5) col = vec3(0.25, 0.75, 0.4);   // gate
+	fragColor = TDOutputSwizzle(vec4(col, 1.0));
+}
+</pre></details></div>
+<div><p class="esn"><span data-l="ca" lang="ca">Aquesta part és en castellà.</span><span data-l="es" lang="es"></span><span data-l="en" lang="en">This part is in Spanish.</span></p>
+<details class="fold "><summary>Decisiones de diseño</summary><div class="in md"><ul><li><b>Una salida por canal</b> (a petición del autor): cablear directo sin Select; <code>out8</code> con todo para referencias.</li><li><b>Reloj interno integrado</b> (como mediaGEN / patternGEN) en vez de Beat CHOP: Every de ¼ a 16, Offset, Resync y Tap Tempo; no salta al cambiar el tempo.</li><li><b>Trigger Input</b> para seguir usándolo como RandomNum (un pulso o el <code>kick</code> de audioCTRL en <code>in1</code>).</li><li><b>Chance</b> y <b>Random Channels</b>: variación en directo sin más módulos.</li><li><b>Defaults de requisito</b> (Every 1, Random Channels 1) fijados en build2 aparte de los valores.</li><li><b>Panel</b> que solo cocina lo que cambia: el texto al disparar, el fondo cada frame (y solo cuando el tile se ve).</li></ul></div></details>
+<details class="fold "><summary>Lo que falló y cómo se arregló</summary><div class="in md"><div class="table-wrap"><table><thead><tr><th>Síntoma</th><th>Causa</th><th>Solución</th></tr></thead><tbody><tr><td>RandomNum antiguo ignoraba From / To</td><td>La tabla de export apuntaba mal; el rango salía de un Constant fijo 0–100</td><td>Min / Max reales en beatCTRL</td></tr><tr><td>El módulo se perdió al cerrar TD sin guardar</td><td>Solo existía en el proyecto</td><td>Reconstruido desde <code>builds/beatCTRL/build1.py</code> (los builds del repo son la fuente)</td></tr><tr><td>4 aleatorios Float no cabían en el panel</td><td>Una sola línea de texto</td><td>Tres líneas + Text TOP Fit If Too Big</td></tr><tr><td>Panel con ~2,5 ms de CPU en el texto</td><td>La expresión dependía de <code>null_all</code> (cambia cada frame)</td><td>Depende de <code>state</code> (solo cambia al disparar) → ~0,3 ms al disparar</td></tr><tr><td><code>\n</code> &quot;literal&quot; en el texto</td><td>Era la consola del MCP (repr + JSON); el salto era real</td><td>Igualmente <code>chr(10)</code></td></tr><tr><td>Defaults Every 1/2 y 4 aleatorios en el export</td><td>build2 copia los valores en uso</td><td>Defaults fijos para Every y Random Channels</td></tr></tbody></table></div></div></details>
+<details class="fold "><summary>Cuánto cuesta</summary><div class="in md"><p>RTX 3060 laptop: lógica (reloj, <code>live</code>, Execute) ~0,4 ms de CPU por frame; <code>fire</code> 0,09 ms por disparo. Panel (solo con el tile visible): fondo ~0,08 ms por frame, texto ~0,3 ms al disparar.</p></div></details>
+</div>
+</div></section>
+<div class="pn"><a class="r-ctrl" href="audioCTRL.html">← audioCTRL</a><a class="r-ctrl" href="beatsyncCTRL.html">beatsyncCTRL →</a></div></div></div></div>
+<script type="application/json" id="mod-data">{"name":"beatCTRL","ver":"1.0.0","pages":[{"page":"Clock","pars":[{"n":"Active","l":"Active","s":"Toggle","t":"Active","d":true},{"n":"Trigger","l":"Trigger","s":"Menu","t":"Trigger","d":"beat","m":["Beat","Input (in1)","Beat + Input"],"mn":["beat","input","both"]},{"n":"Every","l":"Every (beats)","s":"Menu","t":"Every","d":"1","m":["1/4","1/2","1","2","4","8","16"],"mn":["0.25","0.5","1","2","4","8","16"]},{"n":"Sync","l":"Tempo Sync","s":"Menu","t":"Sync","d":"timeline","m":["Timeline Tempo","Manual BPM","Free (1 beat = 1 s)"],"mn":["timeline","manual","free"]},{"n":"Bpm","l":"Manual BPM","s":"Float","t":"Bpm","d":124.0,"r":[40.0,200.0]},{"n":"Offset","l":"Offset (beats)","s":"Float","t":"Offset","d":0.0,"r":[-4.0,4.0]},{"n":"Resync","l":"Resync (phase = 0 now)","s":"Pulse","t":"Resync"},{"n":"Tap","l":"Tap Tempo","s":"Pulse","t":"Tap"},{"n":"Resetcount","l":"Reset Count","s":"Pulse","t":"Resetcount"},{"n":"Tempo","l":"Tempo (BPM, in)","s":"Float","t":"Tempo","ro":1,"e":1,"r":[0.0,1.0]},{"n":"Beats","l":"Beats (in)","s":"Float","t":"Beats","ro":1,"e":1,"r":[0.0,1.0]}]},{"page":"Shape","pars":[{"n":"Gatelength","l":"Gate Length","s":"Float","t":"Gatelength","d":0.5,"r":[0.0,1.0]},{"n":"Decay","l":"Env Decay","s":"Float","t":"Decay","d":0.5,"r":[0.01,1.0]},{"n":"Curve","l":"Env Curve","s":"Float","t":"Curve","d":2.0,"r":[0.25,8.0]},{"n":"Steps","l":"Count Steps (0 = no wrap)","s":"Int","t":"Steps","d":0,"r":[0.0,64.0]}]},{"page":"Random","pars":[{"n":"Randmode","l":"Mode","s":"Menu","t":"Randmode","d":"int","m":["Int","Float"],"mn":["int","float"]},{"n":"Min","l":"Min","s":"Float","t":"Min","d":-300.0,"r":[-100.0,100.0]},{"n":"Max","l":"Max","s":"Float","t":"Max","d":300.0,"r":[-100.0,100.0]},{"n":"Norepeat","l":"No Repeat (Int)","s":"Toggle","t":"Norepeat","d":true},{"n":"Seed","l":"Seed (0 = random)","s":"Int","t":"Seed","d":0,"r":[0.0,9999.0]},{"n":"Randchannels","l":"Random Channels","s":"Int","t":"Randchannels","d":1,"r":[1.0,4.0]},{"n":"Chance","l":"Chance","s":"Float","t":"Chance","d":1.0,"r":[0.0,1.0]}]},{"page":"View","pars":[{"n":"Panel","l":"Panel in Node Tile","s":"Toggle","t":"Panel","d":true}]},{"page":"About","pars":[{"n":"Version","l":"Version","s":"Str","t":"Version","ro":1,"d":"1.0.0"},{"n":"Module","l":"Module","s":"Str","t":"Module","ro":1,"d":"beatCTRL · Módulo 23 · CTRL"},{"n":"Replaces","l":"Replaces","s":"Str","t":"Replaces","ro":1,"d":"Beat, RandomNum, RandomNumFloat"},{"n":"Docs","l":"Docs","s":"Str","t":"Docs","ro":1,"d":"docs/modulos/beatCTRL_documentacion.md"},{"n":"Author","l":"Author","s":"Str","t":"Author","ro":1,"sec":1,"d":"l1vmet3s.av"},{"n":"License","l":"License","s":"Str","t":"License","ro":1,"d":"CC BY 4.0 · Creative Commons Attribution 4.0 International"},{"n":"Attribution","l":"Attribution","s":"Str","t":"Attribution","ro":1,"d":"beatCTRL 1.0.0 by l1vmet3s.av, CC BY 4.0"},{"n":"Licenseurl","l":"License URL","s":"Str","t":"Licenseurl","ro":1,"d":"https://creativecommons.org/licenses/by/4.0/"}]}],"net":[{"n":"in1","ty":"inCHOP","f":"CHOP","x":0,"y":-200,"w":130,"h":90,"e":[["autoexportroot","parent()"]]},{"n":"live","ty":"constantCHOP","f":"CHOP","x":0,"y":-550,"w":130,"h":90,"e":[["const0value","op('util').module.gate(parent())"],["rate","me.time.rate"],["autoexportroot","parent()"],["const1value","op('util').module.ramp(parent())"],["const2value","op('util').module.env(parent())"],["const3value","op('util').module.randsmooth(parent(), 0)"],["const4value","op('util').module.randsmooth(parent(), 1)"],["const5value","op('util').module.randsmooth(parent(), 2)"],["const6value","op('util').module.randsmooth(parent(), 3)"]]},{"n":"out1","ty":"outCHOP","f":"CHOP","x":800,"y":-200,"w":130,"h":90,"i":["sel_pulse"],"e":[["autoexportroot","parent()"]]},{"n":"out2","ty":"outCHOP","f":"CHOP","x":800,"y":-320,"w":130,"h":90,"i":["sel_gate"],"e":[["autoexportroot","parent()"]]},{"n":"out3","ty":"outCHOP","f":"CHOP","x":800,"y":-440,"w":130,"h":90,"i":["sel_ramp"],"e":[["autoexportroot","parent()"]]},{"n":"out4","ty":"outCHOP","f":"CHOP","x":800,"y":-560,"w":130,"h":90,"i":["sel_env"],"e":[["autoexportroot","parent()"]]},{"n":"out5","ty":"outCHOP","f":"CHOP","x":800,"y":-680,"w":130,"h":90,"i":["sel_count"],"e":[["autoexportroot","parent()"]]},{"n":"out6","ty":"outCHOP","f":"CHOP","x":800,"y":-800,"w":130,"h":90,"i":["sel_rand"],"e":[["autoexportroot","parent()"]]},{"n":"out7","ty":"outCHOP","f":"CHOP","x":800,"y":-920,"w":130,"h":90,"i":["sel_randsmooth"],"e":[["autoexportroot","parent()"]]},{"n":"out8","ty":"outCHOP","f":"CHOP","x":800,"y":-1040,"w":130,"h":90,"i":["null_all"],"e":[["autoexportroot","parent()"]]},{"n":"util","ty":"textDAT","f":"DAT","x":0,"y":400,"w":130,"h":90},{"n":"clock","ty":"constantCHOP","f":"CHOP","x":0,"y":0,"w":130,"h":90,"e":[["const0value","int(op('util').module.pos(parent()) // 1)"],["rate","me.time.rate"],["autoexportroot","parent()"]]},{"n":"state","ty":"constantCHOP","f":"CHOP","x":0,"y":-400,"w":130,"h":90,"e":[["rate","me.time.rate"],["autoexportroot","parent()"]]},{"n":"exec_in","ty":"chopexecuteDAT","f":"DAT","x":400,"y":-200,"w":130,"h":90,"e":[["fromop","parent()"]],"rf":["null_in"]},{"n":"null_in","ty":"nullCHOP","f":"CHOP","x":200,"y":-200,"w":130,"h":90,"i":["in1"],"e":[["autoexportroot","parent()"]]},{"n":"sel_env","ty":"selectCHOP","f":"CHOP","x":600,"y":-560,"w":130,"h":90,"i":["null_all"],"e":[["autoexportroot","parent()"]]},{"n":"libclock","ty":"textDAT","f":"DAT","x":200,"y":400,"w":130,"h":90},{"n":"null_all","ty":"nullCHOP","f":"CHOP","x":400,"y":-450,"w":130,"h":90,"i":["merge_all"],"e":[["autoexportroot","parent()"]]},{"n":"panel_bg","ty":"glslTOP","f":"TOP","x":1000,"y":0,"w":130,"h":90,"e":[["vec0valuex","op('null_all')['ramp'].eval()"],["vec0valuey","op('null_all')['env'].eval()"],["vec0valuez","op('null_all')['gate'].eval()"],["vec0valuew","op('null_all')['pulse'].eval()"]],"rf":["panel_shader","panel_bg_compute"]},{"n":"sel_gate","ty":"selectCHOP","f":"CHOP","x":600,"y":-320,"w":130,"h":90,"i":["null_all"],"e":[["autoexportroot","parent()"]]},{"n":"sel_ramp","ty":"selectCHOP","f":"CHOP","x":600,"y":-440,"w":130,"h":90,"i":["null_all"],"e":[["autoexportroot","parent()"]]},{"n":"sel_rand","ty":"selectCHOP","f":"CHOP","x":600,"y":-800,"w":130,"h":90,"i":["null_all"],"e":[["autoexportroot","parent()"]]},{"n":"beat_rate","ty":"constantCHOP","f":"CHOP","x":0,"y":200,"w":130,"h":90,"e":[["const0value","op('util').module.rate(parent())"],["rate","me.time.rate"],["autoexportroot","parent()"]]},{"n":"merge_all","ty":"mergeCHOP","f":"CHOP","x":200,"y":-450,"w":130,"h":90,"i":["state","live"],"e":[["autoexportroot","parent()"]]},{"n":"sel_count","ty":"selectCHOP","f":"CHOP","x":600,"y":-680,"w":130,"h":90,"i":["null_all"],"e":[["autoexportroot","parent()"]]},{"n":"sel_pulse","ty":"selectCHOP","f":"CHOP","x":600,"y":-200,"w":130,"h":90,"i":["null_all"],"e":[["autoexportroot","parent()"]]},{"n":"beat_speed","ty":"speedCHOP","f":"CHOP","x":200,"y":200,"w":130,"h":90,"i":["beat_rate"],"e":[["autoexportroot","parent()"]]},{"n":"exec_clock","ty":"chopexecuteDAT","f":"DAT","x":400,"y":0,"w":130,"h":90,"e":[["fromop","parent()"]],"rf":["null_clock"]},{"n":"null_beats","ty":"nullCHOP","f":"CHOP","x":400,"y":200,"w":130,"h":90,"i":["beat_speed"],"e":[["autoexportroot","parent()"]]},{"n":"null_clock","ty":"nullCHOP","f":"CHOP","x":200,"y":0,"w":130,"h":90,"i":["clock"],"e":[["autoexportroot","parent()"]]},{"n":"null_panel","ty":"nullTOP","f":"TOP","x":1400,"y":0,"w":130,"h":90,"i":["panel_comp"]},{"n":"panel_comp","ty":"compositeTOP","f":"TOP","x":1200,"y":0,"w":130,"h":90,"i":["panel_text","panel_bg"]},{"n":"panel_text","ty":"textTOP","f":"TOP","x":1000,"y":-160,"w":130,"h":90,"e":[["text","op('util').module.label(parent()) + ('' if op('state')['pulse'] is None else '')"]]},{"n":"param_exec","ty":"parameterexecuteDAT","f":"DAT","x":600,"y":400,"w":130,"h":90,"e":[["fromop","parent()"]],"rf":[".."]},{"n":"panel_shader","ty":"textDAT","f":"DAT","x":1000,"y":160,"w":130,"h":90},{"n":"panel_bg_info","ty":"infoDAT","f":"DAT","x":160,"y":-120,"w":130,"h":90,"dk":"panel_bg","rf":["panel_bg"]},{"n":"sel_randsmooth","ty":"selectCHOP","f":"CHOP","x":600,"y":-920,"w":130,"h":90,"i":["null_all"],"e":[["autoexportroot","parent()"]]},{"n":"panel_bg_compute","ty":"textDAT","f":"DAT","x":320,"y":-120,"w":130,"h":90,"dk":"panel_bg"}],"notes":{"Active":"Off = reloj parado y sin disparos","Trigger":"Beat (reloj interno) / Input (in1) / Beat + Input","Every":"1/4, 1/2, 1, 2, 4, 8, 16 (default fijo, no se copia del valor al exportar)","Bpm":"Lo pone también Tap Tempo","Offset":"Desplaza la rejilla (0,5 con Every 1 = contratiempo)","Resync":"La rejilla empieza ahora (dispara)","Tap":"2+ toques &lt; 2 s → BPM medio de los 4 últimos, Manual BPM y fase en el último toque","Tempo":"Solo lectura","Beats":"Solo lectura","Gatelength":"Fracción del intervalo","Decay":"Fracción del intervalo en que <code>env<\/code> llega a 0","Curve":"1 = lineal · alto = golpe seco","Steps":"Bandas planas (0 = continuo)","Min":"Rango (se ordenan solos si Min &gt; Max)","Max":"Rango (se ordenan solos si Min &gt; Max)","Norepeat":"Nunca repite el valor anterior","Seed":"&gt; 0 = misma secuencia de aleatorios y de Chance cada vez","Randchannels":"1–4 aleatorios independientes (default fijo)","Chance":"Probabilidad de cada disparo (pulse, count y rand)","Version":"Versión del módulo","Module":"Nombre original del módulo","Docs":"Solo lectura","Author":"Firma","License":"Puedes usarlo, cambiarlo y compartirlo citando a l1vmet3s.av","Attribution":"Texto para citar","Licenseurl":"La licencia entera"},"types":{"chopexecuteDAT":["Executa Python quan canvia un canal: el cop d'un beat, per exemple.","Ejecuta Python cuando cambia un canal: el golpe de un beat, por ejemplo.","Runs Python when a channel changes: a beat hit, for instance."],"compositeTOP":["Barreja dues imatges amb un mode (Over, Add, Multiply…).","Mezcla dos imágenes con un modo (Over, Add, Multiply…).","Blends two images with a mode (Over, Add, Multiply…)."],"constantCHOP":["Números fixos o calculats amb una expressió.","Números fijos o calculados con una expresión.","Fixed numbers, or numbers computed by an expression."],"glslTOP":["Un shader: un petit programa que s'executa per a cada píxel a la GPU.","Un shader: un pequeño programa que se ejecuta para cada píxel en la GPU.","A shader: a small program run for every pixel on the GPU."],"inCHOP":["Entrada de números del mòdul.","Entrada de números del módulo.","The module's number input."],"infoDAT":["Informa d'un altre operador: aquí, els errors de compilació del shader.","Informa de otro operador: aquí, los errores de compilación del shader.","Reports on another operator: here, the shader's compile errors."],"mergeCHOP":["Ajunta canals de diversos CHOP.","Junta canales de varios CHOP.","Joins channels from several CHOPs."],"nullCHOP":["No fa res: és el punt net d'on llegeixen els altres.","No hace nada: es el punto limpio de donde leen los demás.","Does nothing: it's the clean point others read from."],"nullTOP":["No fa res: el punt net d'on llegeixen els altres.","No hace nada: el punto limpio de donde leen los demás.","Does nothing: the clean point others read from."],"outCHOP":["Sortida de números del mòdul.","Salida de números del módulo.","The module's number output."],"parameterexecuteDAT":["Executa Python quan canvia un paràmetre del panell.","Ejecuta Python cuando cambia un parámetro del panel.","Runs Python when a panel parameter changes."],"selectCHOP":["Tria canals d'un altre CHOP.","Elige canales de otro CHOP.","Picks channels from another CHOP."],"speedCHOP":["Suma amb el temps: converteix velocitat en posició. Així es compten els beats.","Suma con el tiempo: convierte velocidad en posición. Así se cuentan los beats.","Adds up over time: turns speed into position. That's how beats are counted."],"textDAT":["Text: codi Python, un shader o una nota.","Texto: código Python, un shader o una nota.","Text: Python code, a shader or a note."],"textTOP":["Dibuixa text com a imatge.","Dibuja texto como imagen.","Draws text as an image."]}}</script>
+</main>
+<div class="wrap"><footer><span>l1vmet3s.av · <a href="https://github.com/l1vmet3s/touchdesigner">GitHub</a></span><span class="cc"><b>CC BY 4.0</b> <span data-l="ca" lang="ca"><a href="https://creativecommons.org/licenses/by/4.0/deed.ca">Creative Commons Reconeixement 4.0</a></span><span data-l="es" lang="es"><a href="https://creativecommons.org/licenses/by/4.0/deed.es">Creative Commons Reconocimiento 4.0</a></span><span data-l="en" lang="en"><a href="https://creativecommons.org/licenses/by/4.0/deed.en">Creative Commons Attribution 4.0</a></span></span></footer></div>
+<script src="docs.js"></script>
+</body>
+</html>

@@ -1,0 +1,1743 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sceneCTRL · l1vmet3s.av</title>
+<meta name="description" content="Stores another module&#x27;s settings as scenes with a thumbnail and jumps between them: with a pad, a click, on the beat or on an audio hit.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Redaction+35:ital,wght@0,400;0,700;1,400&family=Datatype:wdth,wght@50..100,100..900&display=swap">
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+<div class="top"><div class="wrap"><a class="brand" href="index.html">l1vmet3s<span>.av</span></a><nav><a href="index.html" aria-current="page"><span data-l="ca" lang="ca">Mòduls</span><span data-l="es" lang="es">Módulos</span><span data-l="en" lang="en">Modules</span></a><a href="news.html"><span data-l="ca" lang="ca">Novetats</span><span data-l="es" lang="es">Novedades</span><span data-l="en" lang="en">News</span></a><a href="start.html"><span data-l="ca" lang="ca">Començar</span><span data-l="es" lang="es">Empezar</span><span data-l="en" lang="en">Start</span></a><a href="concepts.html"><span data-l="ca" lang="ca">Idees</span><span data-l="es" lang="es">Ideas</span><span data-l="en" lang="en">Ideas</span></a><a href="method.html"><span data-l="ca" lang="ca">Taller</span><span data-l="es" lang="es">Taller</span><span data-l="en" lang="en">Workshop</span></a></nav>
+<div class="langs" role="group" aria-label="Idioma"><button data-lang="ca">CA</button><button data-lang="es">ES</button><button data-lang="en">EN</button></div></div></div>
+<main>
+<div class="r-ctrl"><header class="wrap mh"><div class="crumb"><a href="index.html"><span data-l="ca" lang="ca">Mòduls</span><span data-l="es" lang="es">Módulos</span><span data-l="en" lang="en">Modules</span></a><span>/</span><a href="index.html?fam=CTRL#moduls">CTRL</a></div>
+<h1>scene<i>CTRL</i></h1><p class="lead"><span data-l="ca" lang="ca">Desa els ajustos d&#x27;un altre mòdul com a escenes amb miniatura i salta de l&#x27;una a l&#x27;altra: amb un pad, un clic, a beat o amb el cop de l&#x27;àudio.</span><span data-l="es" lang="es">Guarda los ajustes de otro módulo como escenas con miniatura y salta de una a otra: con un pad, un clic, a beat o con el golpe del audio.</span><span data-l="en" lang="en">Stores another module&#x27;s settings as scenes with a thumbnail and jumps between them: with a pad, a click, on the beat or on an audio hit.</span></p>
+<div class="facts"><span>v<b>1.0.1</b></span><span><b>125</b> <span data-l="ca" lang="ca">controls</span><span data-l="es" lang="es">controles</span><span data-l="en" lang="en">controls</span></span><span><b>43</b> <span data-l="ca" lang="ca">operadors</span><span data-l="es" lang="es">operadores</span><span data-l="en" lang="en">operators</span></span><span><b>1683</b> <span data-l="ca" lang="ca">línies de codi</span><span data-l="es" lang="es">líneas de código</span><span data-l="en" lang="en">lines of code</span></span><span><b>68</b> KB</span></div><div class="getbar"><a class="btn primary" href="../tox/CTRL/sceneCTRL.tox" download><span data-l="ca" lang="ca">Baixa</span><span data-l="es" lang="es">Descargar</span><span data-l="en" lang="en">Download</span> sceneCTRL.tox</a><a class="btn" href="news.html#city3D-1.1.1"><span data-l="ca" lang="ca">Què hi ha de nou</span><span data-l="es" lang="es">Qué hay de nuevo</span><span data-l="en" lang="en">What's new</span></a></div></header>
+<div class="wrap mbody"><aside class="rail"><ol><li><a href="#look"><span data-l="ca" lang="ca">Mirar</span><span data-l="es" lang="es">Mirar</span><span data-l="en" lang="en">Look</span></a></li><li><a href="#use"><span data-l="ca" lang="ca">Usar</span><span data-l="es" lang="es">Usar</span><span data-l="en" lang="en">Use</span></a></li><li><a href="#pars"><span data-l="ca" lang="ca">Paràmetres</span><span data-l="es" lang="es">Parámetros</span><span data-l="en" lang="en">Parameters</span></a></li><li><a href="#understand"><span data-l="ca" lang="ca">Entendre</span><span data-l="es" lang="es">Entender</span><span data-l="en" lang="en">Understand</span></a></li><li><a href="#inside"><span data-l="ca" lang="ca">Per dins</span><span data-l="es" lang="es">Por dentro</span><span data-l="en" lang="en">Inside</span></a></li><li><a href="#workshop"><span data-l="ca" lang="ca">Taller</span><span data-l="es" lang="es">Taller</span><span data-l="en" lang="en">Workshop</span></a></li></ol></aside><div>
+<section id="look" aria-label="Look">
+<div class="mimg tile"><img src="img/sceneCTRL.webp" width="640" height="344" alt="sceneCTRL"></div>
+<div class="ports"><ul><li><b>in1</b><span class="fm">CHOP</span><em>audio</em></li></ul><div class="bx">sceneCTRL</div><ul class="o"><li><b>out1</b><span class="fm">CHOP</span><em>state</em></li></ul></div></section>
+<section id="use"><div class="sec-head"><h2><span data-l="ca" lang="ca">Usar</span><span data-l="es" lang="es">Usar</span><span data-l="en" lang="en">Use</span></h2></div><div class="stackv">
+<div class="try"><b><span data-l="ca" lang="ca">Prova això</span><span data-l="es" lang="es">Prueba esto</span><span data-l="en" lang="en">Try this</span></b><p><span data-l="ca" lang="ca">Desa dues escenes molt diferents, posa <code>Transition</code> en Morph i torna enrere a mig camí: surt d&#x27;on és, no de l&#x27;escena anterior.</span><span data-l="es" lang="es">Guarda dos escenas muy distintas, pon <code>Transition</code> en Morph y vuelve atrás a medio camino: sale de donde está, no de la escena anterior.</span><span data-l="en" lang="en">Store two very different scenes, set <code>Transition</code> to Morph and go back halfway: it leaves from where it is, not from the previous scene.</span></p></div>
+<p class="esn"><span data-l="ca" lang="ca">Aquesta part és en castellà.</span><span data-l="es" lang="es"></span><span data-l="en" lang="en">This part is in Spanish.</span></p>
+<div class="md" lang="es"><ol><li>Arrastrar <code>tox/CTRL/sceneCTRL.tox</code> a la <b>misma red</b> que el módulo y elegirlo en <b>Target</b>.</li><li>Ajustar el módulo, pulsar <b>STORE</b> en el tile y hacer clic en una celda. Repetir con cada look. Ponerles nombre en Names.</li><li>Saltar: clic en la celda, <b>&lt;</b> <b>&gt;</b> <b>RND</b>, o <b>Scene 1…16</b> mapeados a pads con midiCTRL. Con <code>LED Follows = Scene</code> el pad de la escena activa se queda encendido.</li><li><b>AUTO</b> para que cambie solo: cada cuántos beats o golpes, en la página Auto. Para los golpes, encender Audio y elegir audioCTRL o cablear <code>in1</code>.</li><li><b>Transition = Morph</b> para viajar de una a otra. Si un parámetro molesta a medio camino, Learn y <b>Jump</b>.</li><li>Para dejar un parámetro en la mano (un fader) aunque cambie la escena: Learn, moverlo, <b>Ignore</b>.</li><li>Las escenas viajan dentro del <code>.toe</code>. Para otro proyecto: <b>Save Bank</b> allí y <b>Load Bank…</b> aquí.</li><li>El tile: flúor = activa; ámbar = STORE encendido o la que espera su beat; barra = avance del morph; cuadrado rojo = la has tocado y no la has guardado.</li></ol>
+<p><b>Límites</b>: no guarda listas (las tiras de ledOUT, los mapeos de midiCTRL, los textos de textbankCTRL) ni lo que haya dentro del módulo; las rutas de archivos se guardan tal cual y en otro ordenador pueden no existir.</p></div>
+<h3><span data-l="ca" lang="ca">Va bé amb</span><span data-l="es" lang="es">Va bien con</span><span data-l="en" lang="en">Goes well with</span></h3><div class="mate"><a class="r-ctrl" href="audioCTRL.html">audioCTRL</a><a class="r-src" href="typeGEN.html">typeGEN</a><a class="r-ctrl" href="midiCTRL.html">midiCTRL</a><a class="r-src" href="city3D.html">city3D</a><a class="r-ctrl" href="textbankCTRL.html">textbankCTRL</a><a class="r-out" href="ledOUT.html">ledOUT</a></div>
+</div></section>
+<section id="pars"><div class="sec-head"><h2><span data-l="ca" lang="ca">Paràmetres</span><span data-l="es" lang="es">Parámetros</span><span data-l="en" lang="en">Parameters</span></h2></div><p class="hint" style="margin-bottom:16px"><span data-l="ca" lang="ca">El panell real del mòdul amb els seus valors per defecte. Prem una fila per saber què fa; les notes són en castellà.</span><span data-l="es" lang="es">El panel real del módulo con sus valores por defecto. Pulsa una fila para saber qué hace.</span><span data-l="en" lang="en">The module's real panel with its default values. Press a row to see what it does; notes are in Spanish.</span></p><div class="pp" id="panel"></div></section>
+<section id="understand"><div class="sec-head"><h2><span data-l="ca" lang="ca">Entendre</span><span data-l="es" lang="es">Entender</span><span data-l="en" lang="en">Understand</span></h2></div><div class="stackv"><p class="big"><span data-l="ca" lang="ca">Fa una foto de tots els paràmetres i, en tornar-hi, només escriu els que canvien i de cop. En el morph només viatgen els números que el mòdul pot moure sense refer res; la resta salta.</span><span data-l="es" lang="es">Hace una foto de todos los parámetros y, al volver, escribe solo los que cambian y de golpe. En el morph viajan solo los números que el módulo puede mover sin rehacer nada; el resto salta.</span><span data-l="en" lang="en">It takes a snapshot of every parameter and, on the way back, writes only the ones that change, all at once. In a morph only the numbers the module can move without rebuilding anything travel; the rest jump.</span></p>
+<p class="esn"><span data-l="ca" lang="ca">Aquesta part és en castellà.</span><span data-l="es" lang="es"></span><span data-l="en" lang="en">This part is in Spanish.</span></p><div class="cards" lang="es"><div class="card"><h3>Con más detalle</h3><p>Guarda todos los parámetros y decide al volver cuáles cambia: lo que es montaje (audio, tempo, resolución) se queda como está, y cualquier otro se puede dejar libre para la mano. Escribe solo lo que cambia y hace que el módulo se rehaga una sola vez, no una por parámetro: una escena con 150 cambios pasa de un segundo de parón a unos 8 ms. Quieto, 5 µs por frame.</p></div><div class="card"><h3>La idea</h3><p>Preparar varios looks de un mismo módulo con calma y tocarlos en directo como notas.</p></div></div>
+<h3><span data-l="ca" lang="ca">Les idees que hi ha a sota</span><span data-l="es" lang="es">Las ideas que hay debajo</span><span data-l="en" lang="en">The ideas underneath</span></h3><div class="mate"><a href="concepts.html#rellotge"><span data-l="ca" lang="ca">Un sol rellotge</span><span data-l="es" lang="es">Un solo reloj</span><span data-l="en" lang="en">One clock</span></a><a href="concepts.html#modular"><span data-l="ca" lang="ca">El so mou un control</span><span data-l="es" lang="es">El sonido mueve un control</span><span data-l="en" lang="en">Sound moves a control</span></a><a href="concepts.html#textures"><span data-l="ca" lang="ca">Imatges com a dades</span><span data-l="es" lang="es">Imágenes como datos</span><span data-l="en" lang="en">Images as data</span></a></div>
+</div></section>
+<section id="inside"><div class="sec-head"><h2><span data-l="ca" lang="ca">Per dins</span><span data-l="es" lang="es">Por dentro</span><span data-l="en" lang="en">Inside</span></h2></div><div class="netbar" id="netbar"></div><div class="inside"><div class="net" id="net"></div><aside class="info" id="netinfo" aria-live="polite"></aside></div>
+<div style="margin-top:24px"><p class="esn"><span data-l="ca" lang="ca">Aquesta part és en castellà.</span><span data-l="es" lang="es"></span><span data-l="en" lang="en">This part is in Spanish.</span></p>
+<details class="fold "><summary>El recorrido de la señal <small>esquema en texto</small></summary><div class="in md"><pre class="code">in1 (audio / nivel) → am_* (núcleo audiomod: bandas y golpes) ── o un audioCTRL del proyecto, sin cable
+list_exec (Parameter Execute, pars propios)  → util.on_change / on_pulse
+target_exec (Parameter Execute, SOLO los pars guardables del módulo) → util: «tocada sin guardar», Learn
+start (Execute) → onStart / onCreate: util.on_start · onFrameStart: util.tick (Auto, morph, espera, revisión cada 30)
+bank (Text DAT) = JSON con las escenas (valores y miniatura)
+util → escribe los pars del módulo · state (Constant CHOP) → null_out → out1
+
+thumb_sel (Select: 1.ª salida de imagen del módulo) → thumb_fit (256 × 144)      solo se procesan al hacer una foto
+tile_size ─┬→ tile_data (Script TOP: rects) ──┐
+           ├→ thumbs (Script TOP: atlas 4 × 4) ┼→ tile_glsl → null_tile → tile (Container) = opviewer
+           └→ tile_spec → tile_txt (Text TOP) ─┘
+tile_click (Panel Execute) → util.tile_click (escena, STORE, &lt;, &gt;, RND, AUTO)</pre></div></details>
+<details class="fold "><summary>Operador a operador <small>configuración clave</small></summary><div class="in md"><div class="table-wrap"><table><thead><tr><th>Operador</th><th>Configuración clave</th></tr></thead><tbody><tr><td><code>util</code></td><td>Texto Python en tres secciones: build1, build2 (<code># ---- build2: transición, auto y audio ----</code>) y build3 (<code># ---- build3: tile, miniaturas y archivos ----</code>)</td></tr><tr><td><code>bank</code></td><td>Text DAT con el JSON: <code>{&#x27;module&#x27;, &#x27;scenes&#x27;: {&#x27;1&#x27;: {&#x27;pars&#x27;: {nombre: valor}, &#x27;thumb&#x27;: JPEG en base64}}}</code></td></tr><tr><td><code>list_exec</code></td><td><code>op = ..</code>, <code>pars = *</code>, custom On, valuechange y onpulse</td></tr><tr><td><code>target_exec</code></td><td><code>op</code> por expresión (<code>util.target_path</code>) y <code>pars</code> = la lista de guardables: no despierta con los Level del módulo</td></tr><tr><td><code>start</code></td><td>Execute: onStart, onCreate y onFrameStart</td></tr><tr><td><code>state</code> → <code>null_out</code> → <code>out1</code></td><td>Constant CHOP de 7 canales, escrito solo si cambia</td></tr><tr><td><code>thumb_sel</code> → <code>thumb_fit</code></td><td>Select TOP a la primera salida TOP del módulo → Fit <code>fitbest</code> 256 × 144, rgba8, <code>inputfiltertype mipmap</code>; visores apagados</td></tr><tr><td><code>tile_size</code></td><td>Constant CHOP: w, h, n, caja de la barra, <code>tick</code> (redibujar) y <code>pics</code> (miniaturas)</td></tr><tr><td><code>tile_data</code> / <code>thumbs</code></td><td>Script TOP N × 3 rgba32f (caja, relleno, tinta) / atlas 1024 × 576 rgba8; cada uno lee su contador</td></tr><tr><td><code>tile_txt</code></td><td>Text TOP con Spec DAT, Arial bold 16 px, blanco sobre transparente; el GLSL lo colorea por zonas</td></tr><tr><td><code>tile_glsl</code></td><td>Rects, miniaturas, textos y la barra del morph (<code>uProg</code> lee <code>state</code>: avanza sin redibujar nada más)</td></tr><tr><td><code>tile</code> / <code>tile_click</code></td><td>Container con <code>top = null_tile</code>, <code>topfill best</code> / Panel Execute <code>lselect</code>, offtoon</td></tr><tr><td><code>audiomod</code>, <code>libclock</code></td><td>Núcleos comunes (<code>builds/_shared/</code>); audiomod solo con la página Audio</td></tr></tbody></table></div></div></details>
+</div>
+</section>
+<section id="workshop"><div class="sec-head"><h2><span data-l="ca" lang="ca">Taller</span><span data-l="es" lang="es">Taller</span><span data-l="en" lang="en">Workshop</span></h2></div><div class="stackv">
+<h3><span data-l="ca" lang="ca">El codi</span><span data-l="es" lang="es">El código</span><span data-l="en" lang="en">The code</span></h3><div><details class="fold src" id="src-bank"><summary><code>bank</code> <small>text · 1 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="text">{&quot;scenes&quot;:{},&quot;module&quot;:&quot;&quot;}</pre></details><details class="fold src" id="src-util"><summary><code>util</code> <small>python · 1532 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python"># sceneCTRL util — fase 1: banco de escenas, ir a una escena en corte, filtro, excepciones y out1. Todo por evento;
+# cada 30 frames, una revisión barata (módulo renombrado, pars nuevos, bloques de la secuencia).
+import json
+import random
+import re
+
+NSC = 16
+NOSTYLE = (&#x27;Pulse&#x27;, &#x27;Momentary&#x27;, &#x27;Header&#x27;, &#x27;Sequence&#x27;)
+# Skip Setup: lo que es montaje y no parte del look (cambiarlo en directo da tirones o pierde la calibración)
+SETUP_PARS = (&#x27;Sync&#x27;, &#x27;Bpm&#x27;, &#x27;Outres&#x27;, &#x27;Outsize1&#x27;, &#x27;Outsize2&#x27;, &#x27;Outw&#x27;, &#x27;Outh&#x27;, &#x27;Antialias&#x27;, &#x27;Outputs&#x27;, &#x27;Bypass&#x27;)
+SETUP_PAGES = (&#x27;Audio&#x27;, &#x27;Detector&#x27;, &#x27;Transport&#x27;, &#x27;History&#x27;, &#x27;Buffer&#x27;, &#x27;Network&#x27;, &#x27;Strips&#x27;, &#x27;Setup&#x27;, &#x27;Device&#x27;)
+SETTLE = (1, 2, 4)                               # frames en los que se repasa la escena recién puesta
+STATE = {}
+
+
+def state(comp):
+	return STATE.setdefault(comp.path, {})
+
+
+def put(p, v):
+	if p.eval() != v:
+		p.val = v
+
+
+def info(comp, msg):
+	put(comp.par.Info, msg)
+
+
+# ---- el módulo
+def base(comp):
+	return comp.parent()
+
+
+def allowed(comp, o):
+	return (o is not None and o.isCOMP and o.path != comp.path and not comp.path.startswith(o.path + &#x27;/&#x27;)
+			and len(o.customPages) &gt; 0)
+
+
+def target(comp):
+	n = comp.par.Target.eval()
+	o = base(comp).op(n) if n else None
+	return o if allowed(comp, o) else None
+
+
+def target_path(comp):
+	o = target(comp)                             # expresión de target_exec: &#x27;&#x27; sin módulo
+	return o.path if o is not None else &#x27;&#x27;
+
+
+class Menu:
+	def __init__(self, names, labels=None):
+		self.menuNames = names
+		self.menuLabels = labels or names
+
+
+def mods(comp):
+	&quot;&quot;&quot;La lista del menú como Dependency: la expresión se vuelve a evaluar cuando cambia.&quot;&quot;&quot;
+	return state(comp).setdefault(&#x27;mods&#x27;, tdu.Dependency([]))
+
+
+def scan(comp):
+	&quot;&quot;&quot;Los módulos que se pueden elegir. Desde el Execute (on_start y tick), nunca desde la expresión del menú: mirar los
+	vecinos en una expresión deja en la red una línea con cada uno.&quot;&quot;&quot;
+	names = sorted([o.name for o in base(comp).children if allowed(comp, o)], key=str.lower)
+	if names != mods(comp).peekVal:
+		mods(comp).val = names
+
+
+def target_menu(comp):
+	return Menu(list(mods(comp).val))
+
+
+def storable(comp):
+	&quot;&quot;&quot;[(par, página)] que se pueden guardar. En caché: Par.readOnly cuesta ~0,6 ms por par (140 ms en 230 pars).&quot;&quot;&quot;
+	s, o = state(comp), target(comp)
+	if o is None:
+		return []
+	k = (o.id, len(o.customPars))
+	if s.get(&#x27;stkey&#x27;) != k:
+		s[&#x27;stnames&#x27;] = [(p.name, p.page.name) for p in o.customPars
+						if p.style not in NOSTYLE and p.sequenceBlock is None and p.page.name != &#x27;About&#x27; and not p.readOnly]
+		s[&#x27;stkey&#x27;] = k
+	out = []
+	for n, pg in s[&#x27;stnames&#x27;]:
+		p = getattr(o.par, n, None)
+		if p is not None:
+			out.append((p, pg))
+	return out
+
+
+def par_menu(comp):
+	try:
+		ps = storable(comp)
+		return Menu([p.name for p, pg in ps], [&#x27;%s · %s&#x27; % (pg, plabel(p)) for p, pg in ps])
+	except Exception:
+		return Menu([])
+
+
+def plabel(p):
+	return p.label if len(p.tuplet) == 1 else &#x27;%s (%s)&#x27; % (p.label, p.name)
+
+
+# ---- el filtro
+def exceptions(comp):
+	d = {}
+	for k in range(comp.seq.Exc.numBlocks):
+		n = getattr(comp.par, &#x27;Exc%dpar&#x27; % k).eval()
+		if n:
+			d[n] = getattr(comp.par, &#x27;Exc%ddo&#x27; % k).eval()
+	return d
+
+
+def skipped(comp):
+	return [x.strip() for x in comp.par.Skippages.eval().split(&#x27;,&#x27;) if x.strip()]
+
+
+def scope(comp):
+	&quot;&quot;&quot;Nombres de los pars que las escenas tocan (en caché: se rehace al cambiar el módulo o el filtro).&quot;&quot;&quot;
+	s = state(comp)
+	if s.get(&#x27;scope&#x27;) is None:
+		o = target(comp)
+		out = []
+		if o is not None:
+			setup = bool(comp.par.Skipsetup.eval())
+			pages = set(skipped(comp)) | (set(SETUP_PAGES) if setup else set())
+			exc = exceptions(comp)
+			for p, pg in storable(comp):
+				if pg in pages or exc.get(p.name) == &#x27;ignore&#x27;:
+					continue
+				if setup and p.name in SETUP_PARS:
+					continue
+				out.append(p.name)
+		s[&#x27;scope&#x27;] = out
+	return s[&#x27;scope&#x27;]
+
+
+def refilter(comp):
+	&quot;&quot;&quot;Módulo o filtro nuevos: rehacer el ámbito, lo que vigila target_exec y el menú de páginas.&quot;&quot;&quot;
+	s = state(comp)
+	s[&#x27;scope&#x27;] = None
+	names = scope(comp)
+	o = target(comp)
+	s[&#x27;sig&#x27;] = signature(comp)
+	te = comp.op(&#x27;target_exec&#x27;)
+	watch = [p.name for p, pg in storable(comp)]
+	put(te.par.pars, &#x27; &#x27;.join(watch) or &#x27;-&#x27;)
+	te.cook(force=True)
+	sk = skipped(comp)
+	pn, pl = [&#x27;pick&#x27;], [&#x27;Choose…&#x27;]
+	if o is not None:
+		for pg in o.customPages:
+			if pg.name != &#x27;About&#x27;:
+				pn.append(pg.name)
+				pl.append((&#x27;skipped · &#x27; if pg.name in sk else &#x27;&#x27;) + pg.name)
+	q = comp.par.Togglepage
+	if list(q.menuNames) != pn or list(q.menuLabels) != pl:
+		q.menuNames, q.menuLabels = pn, pl
+	put(q, &#x27;pick&#x27;)
+	s[&#x27;mod&#x27;] = None
+	review(comp)
+
+
+def signature(comp):
+	o = target(comp)
+	return (o.path if o is not None else &#x27;&#x27;, len(o.customPars) if o is not None else 0,
+			comp.seq.Exc.numBlocks)
+
+
+# ---- el banco
+def bank(comp):
+	s = state(comp)
+	if s.get(&#x27;bank&#x27;) is None:
+		try:
+			s[&#x27;bank&#x27;] = json.loads(comp.op(&#x27;bank&#x27;).text or &#x27;{}&#x27;)
+		except Exception as e:
+			print(&#x27;sceneCTRL: bank no se puede leer:&#x27;, e)
+			s[&#x27;bank&#x27;] = {}
+		s[&#x27;bank&#x27;].setdefault(&#x27;scenes&#x27;, {})
+	return s[&#x27;bank&#x27;]
+
+
+def write_bank(comp, keep_undo=True):
+	d = comp.op(&#x27;bank&#x27;)
+	if keep_undo:
+		state(comp)[&#x27;undo&#x27;] = d.text
+	d.text = json.dumps(bank(comp), ensure_ascii=False, separators=(&#x27;,&#x27;, &#x27;:&#x27;))
+
+
+def scene(comp, n):
+	return bank(comp)[&#x27;scenes&#x27;].get(str(n))
+
+
+def used(comp):
+	return int(comp.par.Scenes.eval())
+
+
+def filled(comp):
+	return [i for i in range(1, used(comp) + 1) if scene(comp, i)]
+
+
+def name_of(comp, n):
+	return getattr(comp.par, &#x27;Name%d&#x27; % n).eval() or &#x27;Scene %d&#x27; % n
+
+
+def title(comp, n):
+	nm = getattr(comp.par, &#x27;Name%d&#x27; % n).eval()
+	return &#x27;%d · %s&#x27; % (n, nm) if nm else &#x27;Scene %d&#x27; % n
+
+
+def current(comp):
+	return int(comp.fetch(&#x27;sc_current&#x27;, 0, search=False))
+
+
+def set_current(comp, n):
+	comp.store(&#x27;sc_current&#x27;, n)
+	put(comp.par.Scene, n)
+
+
+def value(p):
+	&quot;&quot;&quot;Valor guardable en JSON; None si el par no es constante (lo lleva una expresión, un bind…).&quot;&quot;&quot;
+	if p.mode != ParMode.CONSTANT:
+		return None
+	if p.style == &#x27;Toggle&#x27;:
+		return bool(p.eval())
+	if p.isNumber:
+		return int(p.eval()) if p.style == &#x27;Int&#x27; else float(p.eval())
+	if p.isMenu:
+		return str(p.eval())
+	return str(p.val) if p.val is not None else &#x27;&#x27;
+
+
+def same(a, b):
+	if isinstance(a, float) or isinstance(b, float):
+		try:
+			return abs(a - b) &lt;= 1e-6 * max(1.0, abs(a), abs(b))
+		except TypeError:
+			return False
+	return a == b
+
+
+def snapshot(comp):
+	out = {}
+	for p, pg in storable(comp):
+		v = value(p)
+		if v is not None:
+			out[p.name] = v
+	return out
+
+
+def store_scene(comp, n, quiet=False):
+	o = target(comp)
+	if o is None:
+		info(comp, &#x27;Choose a Target first&#x27;)
+		return False
+	if n &lt; 1 or n &gt; used(comp):
+		info(comp, &#x27;Choose a scene first (Store, then press a Scene)&#x27;)
+		return False
+	b = bank(comp)
+	b[&#x27;module&#x27;] = o.name
+	old = b[&#x27;scenes&#x27;].get(str(n))
+	b[&#x27;scenes&#x27;][str(n)] = make_scene(comp, n)
+	write_bank(comp)
+	set_current(comp, n)
+	stop(comp)                                   # a medio morph: se guarda lo que se ve y ahí se queda
+	s = state(comp)
+	s[&#x27;token&#x27;] = s.get(&#x27;token&#x27;, 0) + 1           # un repaso pendiente de la escena anterior ya no cuenta
+	s[&#x27;mod&#x27;] = None
+	s[&#x27;note&#x27;] = (&#x27;updated&#x27; if old else &#x27;stored&#x27;)
+	review(comp)
+	return True
+
+
+def clear_scene(comp, n):
+	if not scene(comp, n):
+		info(comp, &#x27;No scene to clear&#x27;)
+		return
+	bank(comp)[&#x27;scenes&#x27;].pop(str(n))
+	write_bank(comp)
+	set_current(comp, 0)
+	state(comp)[&#x27;mod&#x27;] = None
+	state(comp)[&#x27;note&#x27;] = &#x27;%s cleared&#x27; % title(comp, n)
+	review(comp)
+
+
+def undo(comp):
+	s = state(comp)
+	t = s.get(&#x27;undo&#x27;)
+	if t is None:
+		info(comp, &#x27;Nothing to undo&#x27;)
+		return
+	d = comp.op(&#x27;bank&#x27;)
+	s[&#x27;undo&#x27;] = d.text                           # pulsarlo otra vez lo rehace
+	d.text = t
+	s[&#x27;bank&#x27;] = None
+	if not scene(comp, current(comp)):
+		set_current(comp, 0)
+	s[&#x27;mod&#x27;] = None
+	s[&#x27;note&#x27;] = &#x27;store undone&#x27;
+	review(comp)
+
+
+# ---- ir a una escena
+def press(comp, n):
+	&quot;&quot;&quot;Un pad de escena: con Store armado guarda ahí; si no, va.&quot;&quot;&quot;
+	if comp.par.Store.eval():
+		comp.par.Store.val = False               # antes de guardar: el Status ya no dice STORE
+		if not store_scene(comp, n):
+			comp.par.Store.val = True
+		return
+	request(comp, n)
+
+
+# Ganchos que build2 redefine (Quantize, morph)
+def request(comp, n):
+	go(comp, n)
+
+
+def stop(comp):
+	state(comp)[&#x27;busy&#x27;] = False
+
+
+def moving(comp):
+	return False
+
+
+def extra_note(comp):
+	return &#x27;&#x27;
+
+
+# Ganchos que build3 redefine (tile y miniaturas)
+def make_scene(comp, n):
+	return {&#x27;pars&#x27;: snapshot(comp)}
+
+
+def draw(comp):
+	return
+
+
+
+
+def go(comp, n):
+	o = target(comp)
+	sc = scene(comp, n)
+	cur = current(comp)
+	if o is None or not sc or n &gt; used(comp):
+		info(comp, &#x27;Choose a Target first&#x27; if o is None else &#x27;%s is empty&#x27; % title(comp, n))
+		put(comp.par.Scene, cur)
+		return False
+	s = state(comp)
+	if cur and n != cur and comp.par.Onleave.eval() == &#x27;keep&#x27; and not moving(comp) and scene(comp, cur) and differs(comp, cur):
+		bank(comp)[&#x27;scenes&#x27;][str(cur)] = make_scene(comp, cur)
+		write_bank(comp)
+	set_current(comp, n)
+	s[&#x27;note&#x27;] = &#x27;&#x27;
+	apply_scene(comp, n)
+	flash(comp)
+	return True
+
+
+def apply_scene(comp, n):
+	write(comp, scene(comp, n)[&#x27;pars&#x27;])
+	settle_start(comp, n)
+
+
+# Escribir de golpe: hay módulos que recalculan todo por cada par que cambia (typeGEN maqueta, Modulate re-enruta):
+# 150 pars = casi 1 s de parón. Sus Parameter Execute se apagan 2 frames y lo suyo se llama una sola vez.
+def batch_of(comp, o):
+	s = state(comp)
+	if s.get(&#x27;bkey&#x27;) != o.id:
+		out = []
+		for d in o.findChildren(type=parameterexecuteDAT, depth=1):
+			if d.name == &#x27;am_param_exec&#x27;:
+				out.append((d.name, None))
+			elif d.par.pars.eval().strip() == &#x27;*&#x27;:
+				t = d.text
+				i = t.find(&#x27;def onValueChange&#x27;)
+				j = t.find(&#x27;def &#x27;, i + 5)
+				m = re.findall(&quot;op[(]&#x27;util&#x27;[)][.]module[.]([a-z_]+)[(]parent[(][)][)]&quot;, t[i:j if j &gt; 0 else len(t)])
+				if len(m) == 1:
+					out.append((d.name, m[0]))
+		s[&#x27;batch&#x27;] = out
+		s[&#x27;bkey&#x27;] = o.id
+	return s[&#x27;batch&#x27;]
+
+
+def batch_on(o, names):
+	for n in names:
+		d = o.op(n)
+		if d is not None:
+			d.par.active = True
+
+
+def batch_flush(comp, o, changed, light=None):
+	&quot;&quot;&quot;light (morph): nombres que solo leen los shaders; si no cambió nada más, basta con despertar el render.&quot;&quot;&quot;
+	u, am = o.op(&#x27;util&#x27;), o.op(&#x27;audiomod&#x27;)
+	easy = bool(light) and light.issuperset(changed)
+	for n, fn in batch_of(comp, o):
+		try:
+			if fn and easy and hasattr(u.module, &#x27;wake&#x27;):
+				u.module.wake(o)
+			elif fn:
+				getattr(u.module, fn)(o)
+			elif any(x[:1] == &#x27;M&#x27; and (x.endswith(&#x27;target&#x27;) or x.endswith(&#x27;src&#x27;)) for x in changed):
+				am.module.state(o).pop(&#x27;modcache&#x27;, None)
+				am.module.route(o)
+			if not fn and (&#x27;Audioctrl&#x27; in changed or &#x27;Audiosource&#x27; in changed):
+				am.module.state(o).pop(&#x27;ctrl&#x27;, None)
+		except Exception as e:
+			print(&#x27;sceneCTRL: %s de %s: %s&#x27; % (fn or &#x27;Modulate&#x27;, o.name, e))
+
+
+def mod_ranges(comp, o):
+	&quot;&quot;&quot;Rango de los sliders Min / Max de Modulate (solo aspecto; ~8 ms por slot): uno por revisión y fuera de Perform.&quot;&quot;&quot;
+	am = o.op(&#x27;audiomod&#x27;)
+	if am is None or ui.performMode or getattr(o.par, &#x27;M1target&#x27;, None) is None:
+		return
+	k2p = {k.lower(): k for k, pg in state(comp).get(&#x27;stnames&#x27;, [])}
+	for i in range(1, 7):
+		b = getattr(o.par, k2p.get(getattr(o.par, &#x27;M%dtarget&#x27; % i).eval(), &#x27;-&#x27;), None)
+		q = getattr(o.par, &#x27;M%dmin&#x27; % i)
+		if b is not None and (q.normMin != b.normMin or q.normMax != b.normMax):
+			am.module.mod_ranges(o, i)
+			return
+
+
+def write(comp, vals):
+	&quot;&quot;&quot;Escribe en el módulo lo que cambia. Devuelve (cambiados, no válidos).&quot;&quot;&quot;
+	o = target(comp)
+	bad, changed = 0, []
+	dats = [n for n, fn in batch_of(comp, o) if o.op(n) is not None and o.op(n).par.active.eval()]
+	off = False
+	par = o.par
+	for name in scope(comp):
+		if name not in vals:
+			continue
+		p = getattr(par, name, None)
+		if p is None or p.mode != ParMode.CONSTANT:
+			continue
+		v = vals[name]
+		if same(value(p), v):
+			continue
+		if p.style == &#x27;Menu&#x27; and v not in p.menuNames:
+			bad += 1                             # opción que ya no existe en esta versión
+			continue
+		try:
+			if not off:
+				off = True
+				hush(comp, o, dats)
+			p.val = v
+			changed.append(name)
+		except Exception as e:
+			bad += 1
+			print(&#x27;sceneCTRL:&#x27;, name, e)
+	s = state(comp)
+	s[&#x27;bad&#x27;] = bad
+	if off:
+		wake(comp, o)
+		batch_flush(comp, o, changed)
+	return len(changed), bad
+
+
+def hush(comp, o, dats):
+	&quot;&quot;&quot;Apaga los Parameter Execute del módulo que se llaman aparte (batch) y el nuestro que lo vigila.&quot;&quot;&quot;
+	s = state(comp)
+	s[&#x27;off&#x27;] = sorted(set(s.get(&#x27;off&#x27;, [])) | set(dats))
+	for n in dats:
+		o.op(n).par.active = False
+	comp.op(&#x27;target_exec&#x27;).par.active = False
+
+
+def wake(comp, o):
+	&quot;&quot;&quot;Los enciende 2 frames después del último cambio (antes, avisarían de todo lo escrito).&quot;&quot;&quot;
+	s = state(comp)
+	s[&#x27;offn&#x27;] = s.get(&#x27;offn&#x27;, 0) + 1
+	run(&quot;args[0].op(&#x27;util&#x27;).module.write_end(args[0], args[1], args[2])&quot;, comp, o, s[&#x27;offn&#x27;], delayFrames=2)
+
+
+def write_end(comp, o, n):
+	s = state(comp)
+	if n == s.get(&#x27;offn&#x27;) and comp.valid:
+		if o.valid:
+			batch_on(o, s.get(&#x27;off&#x27;, []))
+		s[&#x27;off&#x27;] = []
+		comp.op(&#x27;target_exec&#x27;).par.active = True
+
+
+def settle_start(comp, n):
+	s = state(comp)
+	s[&#x27;token&#x27;] = s.get(&#x27;token&#x27;, 0) + 1
+	s[&#x27;busy&#x27;] = True
+	for k in SETTLE:
+		run(&quot;args[0].op(&#x27;util&#x27;).module.settle(args[0], args[1], args[2], args[3])&quot;, comp, n, s[&#x27;token&#x27;],
+			k == SETTLE[-1], delayFrames=k)
+
+
+def settle(comp, n, token, last):
+	&quot;&quot;&quot;Repaso: un módulo puede tocar sus propios pars al cambiarle otro (Modulate: Target nuevo → Min / Max).&quot;&quot;&quot;
+	if not comp.valid:
+		return
+	s = state(comp)
+	if token != s.get(&#x27;token&#x27;) or target(comp) is None or not scene(comp, n):
+		return
+	d, b = write(comp, scene(comp, n)[&#x27;pars&#x27;])
+	s[&#x27;fixed&#x27;] = s.get(&#x27;fixed&#x27;, 0) + d
+	if last:
+		s[&#x27;busy&#x27;] = False
+		review(comp)
+
+
+def flash(comp):
+	comp.op(&#x27;state&#x27;).par.const1value = 1
+	run(&quot;args[0].op(&#x27;state&#x27;).par.const1value = 0&quot;, comp, delayFrames=1)
+
+
+def step(comp, d):
+	f = filled(comp)
+	if not f:
+		info(comp, &#x27;No scenes stored yet&#x27;)
+		return
+	c = current(comp)
+	if c in f:
+		request(comp, f[(f.index(c) + d) % len(f)])
+	elif d &gt; 0:
+		request(comp, next((x for x in f if x &gt; c), f[0]))
+	else:
+		request(comp, next((x for x in reversed(f) if x &lt; c), f[-1]))
+
+
+def random_scene(comp):
+	f = [x for x in filled(comp) if x != current(comp)]
+	if f:
+		request(comp, random.choice(f))
+
+
+# ---- ¿tocado desde que se guardó? estado, Status y out1
+def differs(comp, n):
+	o, sc = target(comp), scene(comp, n)
+	if o is None or not sc:
+		return 0
+	vals = sc[&#x27;pars&#x27;]
+	k = 0
+	for name in scope(comp):
+		if name in vals:
+			p = getattr(o.par, name, None)
+			if p is not None and p.mode == ParMode.CONSTANT and not same(value(p), vals[name]):
+				k += 1
+	return k
+
+
+def review(comp):
+	s = state(comp)
+	s[&#x27;pending&#x27;] = False
+	o, c = target(comp), current(comp)
+	mod = differs(comp, c) if c else 0
+	armed = bool(comp.par.Store.eval())
+	if o is None:
+		msg = &#x27;Choose a Target&#x27; if not comp.par.Target.eval() else &#x27;%s not found&#x27; % comp.par.Target.eval()
+	elif armed:
+		msg = &#x27;STORE: press a Scene&#x27;
+	else:
+		f = filled(comp)
+		msg = title(comp, c) if c else &#x27;No scene&#x27;
+		if s.get(&#x27;note&#x27;):
+			msg += &#x27; · &#x27; + s[&#x27;note&#x27;] if c else &#x27;&#x27;
+			msg = msg if c else s[&#x27;note&#x27;]
+		if mod:
+			msg += &#x27; · %d edited&#x27; % mod
+		if extra_note(comp):
+			msg += &#x27; · &#x27; + extra_note(comp)
+		if s.get(&#x27;bad&#x27;):
+			msg += &#x27; · %d not valid here&#x27; % s[&#x27;bad&#x27;]
+		msg += &#x27; · %d stored · %d parameters&#x27; % (len(f), len(scope(comp)))
+		m = bank(comp).get(&#x27;module&#x27;)
+		if f and m and m != o.name:
+			msg += &#x27; · stored from %s&#x27; % m
+	info(comp, msg)
+	st = comp.op(&#x27;state&#x27;).par
+	put(st.const0value, c)
+	put(st.const2value, 1 if mod else 0)
+	put(st.const3value, 1 if armed else 0)
+	draw(comp)
+
+
+def schedule(comp):
+	s = state(comp)
+	if not s.get(&#x27;pending&#x27;):
+		s[&#x27;pending&#x27;] = True
+		run(&quot;args[0].op(&#x27;util&#x27;).module.review(args[0])&quot;, comp, delayFrames=1)
+
+
+# ---- eventos
+def on_target(comp, par):
+	&quot;&quot;&quot;target_exec: cambió un par guardable del módulo.&quot;&quot;&quot;
+	s = state(comp)
+	if s.get(&#x27;busy&#x27;):
+		return                                   # lo está escribiendo la escena
+	s[&#x27;note&#x27;] = &#x27;&#x27;
+	if comp.par.Learn.eval():
+		add_exception(comp, par.name)
+		return
+	if current(comp):
+		schedule(comp)
+
+
+def add_exception(comp, name):
+	if name in exceptions(comp):
+		return
+	n = comp.seq.Exc.numBlocks
+	k = 0 if n == 1 and not comp.par.Exc0par.eval() else n
+	if k == n:
+		comp.seq.Exc.numBlocks = n + 1
+	getattr(comp.par, &#x27;Exc%dpar&#x27; % k).val = name
+	getattr(comp.par, &#x27;Exc%ddo&#x27; % k).val = &#x27;ignore&#x27;
+	refilter(comp)
+
+
+def delete_exception(comp, k):
+	n = comp.seq.Exc.numBlocks
+	for j in range(k, n - 1):
+		for f in (&#x27;par&#x27;, &#x27;do&#x27;):
+			getattr(comp.par, &#x27;Exc%d%s&#x27; % (j, f)).val = getattr(comp.par, &#x27;Exc%d%s&#x27; % (j + 1, f)).eval()
+	if n &gt; 1:
+		comp.seq.Exc.numBlocks = n - 1
+	else:
+		comp.par.Exc0par.val = &#x27;&#x27;
+		comp.par.Exc0do.val = &#x27;ignore&#x27;
+	refilter(comp)
+
+
+def on_change(comp, par, prev):
+	if par.readOnly:
+		return
+	n = par.name
+	if n == &#x27;Scene&#x27;:
+		v = int(par.eval())
+		if v != current(comp):                   # 0 = ninguna
+			if v:
+				press(comp, v)
+			else:
+				put(par, current(comp))
+	elif n == &#x27;Target&#x27;:
+		o = target(comp)
+		comp.store(&#x27;sc_id&#x27;, o.id if o is not None else 0)
+		refilter(comp)
+	elif n == &#x27;Togglepage&#x27;:
+		v = par.eval()
+		if v != &#x27;pick&#x27;:
+			sk = skipped(comp)
+			sk = [x for x in sk if x != v] if v in sk else sk + [v]
+			comp.par.Skippages.val = &#x27;, &#x27;.join(sk)
+			par.val = &#x27;pick&#x27;
+	elif n in (&#x27;Skipsetup&#x27;, &#x27;Skippages&#x27;) or par.sequenceBlock is not None:
+		refilter(comp)
+	elif n == &#x27;Learn&#x27;:
+		if par.eval():
+			info(comp, &#x27;LEARN: move the parameters the scenes must not touch&#x27;)
+		else:
+			review(comp)
+	elif n in (&#x27;Store&#x27;, &#x27;Scenes&#x27;) or n.startswith(&#x27;Name&#x27;):
+		state(comp)[&#x27;note&#x27;] = &#x27;&#x27;
+		review(comp)
+
+
+def on_pulse(comp, par):
+	n = par.name
+	b = par.sequenceBlock
+	if b is not None:
+		delete_exception(comp, b.index)
+		return                                   # el par puede no existir ya (#311)
+	if n.startswith(&#x27;Go&#x27;) and n[2:].isdigit():
+		press(comp, int(n[2:]))
+	elif n == &#x27;Next&#x27;:
+		step(comp, 1)
+	elif n == &#x27;Prev&#x27;:
+		step(comp, -1)
+	elif n == &#x27;Random&#x27;:
+		random_scene(comp)
+	elif n == &#x27;Update&#x27;:
+		store_scene(comp, current(comp))
+	elif n == &#x27;Storenew&#x27;:
+		e = next((i for i in range(1, used(comp) + 1) if not scene(comp, i)), None)
+		if e is None:
+			info(comp, &#x27;All %d scenes are full: raise Scenes Used&#x27; % used(comp))
+		else:
+			store_scene(comp, e)
+	elif n == &#x27;Clearscene&#x27;:
+		clear_scene(comp, current(comp))
+	elif n == &#x27;Undo&#x27;:
+		undo(comp)
+
+
+def tick(comp, frame):
+	&quot;&quot;&quot;Cada frame: el slider Scene manda (dos cambios seguidos entre avisos del Parameter Execute no llegan).&quot;&quot;&quot;
+	v = int(comp.par.Scene.eval())
+	if v != current(comp):
+		on_change(comp, comp.par.Scene, None)
+	s = state(comp)                              # contador propio: con frames perdidos, frame % 30 se salta revisiones
+	s[&#x27;ntick&#x27;] = s.get(&#x27;ntick&#x27;, 0) + 1
+	if s[&#x27;ntick&#x27;] % 30 == 0:
+		scan(comp)
+		check(comp)
+
+
+def check(comp):
+	&quot;&quot;&quot;Cada 30 frames: el módulo cambió de nombre, se rehízo o hay bloques nuevos en las excepciones.&quot;&quot;&quot;
+	if target(comp) is None:
+		i = comp.fetch(&#x27;sc_id&#x27;, 0, search=False)
+		o = op(i) if i else None
+		if o is not None and o.parent() == base(comp) and allowed(comp, o):
+			b = bank(comp)
+			if b.get(&#x27;module&#x27;) == comp.par.Target.eval():
+				b[&#x27;module&#x27;] = o.name
+				write_bank(comp, keep_undo=False)
+			comp.par.Target.val = o.name         # renombrado: lo seguimos
+			return
+	if signature(comp) != state(comp).get(&#x27;sig&#x27;):
+		o = target(comp)
+		comp.store(&#x27;sc_id&#x27;, o.id if o is not None else comp.fetch(&#x27;sc_id&#x27;, 0, search=False))
+		refilter(comp)
+	elif target(comp) is not None:
+		mod_ranges(comp, target(comp))
+
+
+def on_start(comp):
+	scan(comp)
+	o = target(comp)
+	if o is not None:                            # guardado justo en un cambio de escena: nada se queda apagado
+		batch_on(o, [n for n, fn in batch_of(comp, o)])
+	comp.store(&#x27;sc_id&#x27;, o.id if o is not None else 0)     # los ids cambian al abrir el proyecto
+	comp.op(&#x27;target_exec&#x27;).par.active = True
+	comp.par.Store.val = False
+	comp.par.Learn.val = False
+	refilter(comp)
+
+
+# ---- build2: transición, auto y audio ----
+import math
+
+REST = 1e9
+
+
+# ---- reloj: el común de la librería o el BPM manual; se lee una vez por frame desde tick y los pads
+def beats(comp):
+	if comp.par.Sync.eval() == &#x27;timeline&#x27;:
+		return comp.op(&#x27;libclock&#x27;).module.beats()
+	s = state(comp)
+	f = absTime.frame
+	if &#x27;mb&#x27; not in s:
+		s[&#x27;mb&#x27;], s[&#x27;mf&#x27;] = 0.0, f
+	df = f - s[&#x27;mf&#x27;]
+	if df &lt; 0 or df &gt; 600:
+		df = 1
+	s[&#x27;mb&#x27;] += df / max(project.cookRate, 1.0) * comp.par.Bpm.eval() / 60.0
+	s[&#x27;mf&#x27;] = f
+	return s[&#x27;mb&#x27;]
+
+
+def resync(comp):
+	if comp.par.Sync.eval() == &#x27;timeline&#x27;:
+		comp.op(&#x27;libclock&#x27;).module.resync()
+	else:
+		state(comp)[&#x27;mb&#x27;] = 0.0
+	state(comp)[&#x27;ak&#x27;] = None
+
+
+# ---- morph
+def curve(kind, t):
+	if kind == &#x27;smooth&#x27;:
+		return t * t * (3.0 - 2.0 * t)
+	if kind == &#x27;in&#x27;:
+		return t * t
+	if kind == &#x27;out&#x27;:
+		return 1.0 - (1.0 - t) * (1.0 - t)
+	return t
+
+
+def light_names(comp, o):
+	&quot;&quot;&quot;Los números que se pueden mover cada frame sin rehacer nada caro: los destinos de Modulate del módulo.
+	None = el módulo no lleva audiomod con Modulate: valen todos los Float.&quot;&quot;&quot;
+	am = o.op(&#x27;audiomod&#x27;)
+	if am is None or getattr(o.par, &#x27;M1target&#x27;, None) is None:
+		return None
+	return set(x[2] for x in am.module.targets(o))
+
+
+def can_morph(comp, o, p, light, exc, vals):
+	if p.style not in (&#x27;Float&#x27;, &#x27;Int&#x27;, &#x27;RGB&#x27;, &#x27;RGBA&#x27;, &#x27;XY&#x27;, &#x27;XYZ&#x27;, &#x27;XYZW&#x27;, &#x27;UV&#x27;, &#x27;UVW&#x27;, &#x27;WH&#x27;):
+		return False
+	if exc.get(p.name) == &#x27;jump&#x27;:
+		return False
+	m = re.match(&#x27;^M([1-6])(min|max)$&#x27;, p.name)
+	if m and getattr(o.par, &#x27;M1target&#x27;, None) is not None:     # Min / Max: solo si el slot hace lo mismo en las dos
+		return all(vals.get(&#x27;M%s%s&#x27; % (m.group(1), x)) == getattr(o.par, &#x27;M%s%s&#x27; % (m.group(1), x)).eval()
+				   for x in (&#x27;target&#x27;, &#x27;src&#x27;))
+	if p.style in (&#x27;RGB&#x27;, &#x27;RGBA&#x27;) or comp.par.Morphwhat.eval() == &#x27;all&#x27;:
+		return True
+	return p.style != &#x27;Int&#x27; if light is None else p.name in light
+
+
+def now_of(comp, unit):
+	return beats(comp) if unit == &#x27;beats&#x27; else absTime.seconds
+
+
+def moving(comp):
+	return state(comp).get(&#x27;morph&#x27;) is not None
+
+
+def apply_scene(comp, n):
+	&quot;&quot;&quot;build1: corte. Aquí, corte o morph desde lo que se ve ahora (también a medio morph).&quot;&quot;&quot;
+	s = state(comp)
+	if comp.par.Transition.eval() != &#x27;morph&#x27;:
+		end_morph(comp)
+		write(comp, scene(comp, n)[&#x27;pars&#x27;])
+		settle_start(comp, n)
+		return
+	o = target(comp)
+	vals = scene(comp, n)[&#x27;pars&#x27;]
+	light, exc = light_names(comp, o), exceptions(comp)
+	items, jump = [], {}
+	for name in scope(comp):
+		p = getattr(o.par, name, None)
+		if name not in vals or p is None or p.mode != ParMode.CONSTANT:
+			continue
+		a, b = value(p), vals[name]
+		if same(a, b):
+			continue
+		if can_morph(comp, o, p, light, exc, vals):
+			items.append((p, a, b, p.style == &#x27;Int&#x27;))
+		else:
+			jump[name] = b
+	unit = comp.par.Morphunit.eval()
+	dur = float(comp.par.Morphbeats.eval()) if unit == &#x27;beats&#x27; else comp.par.Morphtime.eval()
+	s[&#x27;token&#x27;] = s.get(&#x27;token&#x27;, 0) + 1           # un repaso pendiente de la escena anterior ya no cuenta
+	s[&#x27;busy&#x27;] = True
+	s[&#x27;morph&#x27;] = {&#x27;n&#x27;: n, &#x27;o&#x27;: o, &#x27;items&#x27;: items, &#x27;jump&#x27;: jump, &#x27;unit&#x27;: unit, &#x27;t0&#x27;: now_of(comp, unit),
+				  &#x27;dur&#x27;: max(dur, 1e-3), &#x27;light&#x27;: light, &#x27;curve&#x27;: comp.par.Curve.eval(),
+				  &#x27;snap&#x27;: {&#x27;start&#x27;: 0.0, &#x27;middle&#x27;: 0.5, &#x27;end&#x27;: 1.0}[comp.par.Snapat.eval()]}
+	hush(comp, o, [d for d, fn in batch_of(comp, o) if o.op(d) is not None])
+	morph_step(comp)
+	review(comp)
+
+
+def morph_step(comp):
+	s = state(comp)
+	m = s[&#x27;morph&#x27;]
+	o = m[&#x27;o&#x27;]
+	if not o.valid:
+		s[&#x27;morph&#x27;] = None
+		return
+	t = min(max((now_of(comp, m[&#x27;unit&#x27;]) - m[&#x27;t0&#x27;]) / m[&#x27;dur&#x27;], 0.0), 1.0)
+	changed = []
+	if m[&#x27;jump&#x27;] and t &gt;= m[&#x27;snap&#x27;]:
+		for name, v in m[&#x27;jump&#x27;].items():
+			p = getattr(o.par, name, None)
+			if p is None or (p.style == &#x27;Menu&#x27; and v not in p.menuNames):
+				continue
+			try:
+				p.val = v
+				changed.append(name)
+			except Exception as e:
+				print(&#x27;sceneCTRL:&#x27;, name, e)
+		m[&#x27;jump&#x27;] = {}
+	k = curve(m[&#x27;curve&#x27;], t)
+	if k != m.get(&#x27;k&#x27;):
+		m[&#x27;k&#x27;] = k
+		for p, a, b, whole in m[&#x27;items&#x27;]:
+			v = b if t &gt;= 1.0 else a + (b - a) * k
+			p.val = int(round(v)) if whole else v
+			changed.append(p.name)
+	if changed:
+		batch_flush(comp, o, changed, m[&#x27;light&#x27;] if t &lt; 1.0 else None)   # al llegar, siempre el completo
+	put(comp.op(&#x27;state&#x27;).par.const5value, t if t &lt; 1.0 else 0)
+	if t &gt;= 1.0:
+		n = m[&#x27;n&#x27;]
+		end_morph(comp)
+		if scene(comp, n):
+			write(comp, scene(comp, n)[&#x27;pars&#x27;])  # lo que falte (opciones no válidas incluidas, para el Status)
+			settle_start(comp, n)
+
+
+def end_morph(comp):
+	s = state(comp)
+	m = s.get(&#x27;morph&#x27;)
+	if m is not None:
+		s[&#x27;morph&#x27;] = None
+		put(comp.op(&#x27;state&#x27;).par.const5value, 0)
+		wake(comp, m[&#x27;o&#x27;])
+
+
+def stop(comp):
+	end_morph(comp)
+	state(comp)[&#x27;busy&#x27;] = False
+	cancel_wait(comp)
+
+
+# ---- Quantize: los pads esperan al golpe; el último manda, repetir el que espera lo cancela
+def cancel_wait(comp):
+	state(comp)[&#x27;wait&#x27;] = None
+	put(comp.op(&#x27;state&#x27;).par.const6value, 0)
+
+
+def request(comp, n):
+	q = comp.par.Quantize.eval()
+	s = state(comp)
+	if q == &#x27;now&#x27; or target(comp) is None or not scene(comp, n) or n &gt; used(comp):
+		cancel_wait(comp)
+		go(comp, n)
+		return
+	put(comp.par.Scene, current(comp))           # el slider no enseña la escena hasta que entra
+	w = s.get(&#x27;wait&#x27;)
+	if w is not None and w[0] == n:
+		cancel_wait(comp)
+	else:
+		u = float(q)
+		s[&#x27;wait&#x27;] = (n, (math.floor(beats(comp) / u + 1e-6) + 1.0) * u)
+		put(comp.op(&#x27;state&#x27;).par.const6value, n)
+	review(comp)
+
+
+def extra_note(comp):
+	s = state(comp)
+	w = s.get(&#x27;wait&#x27;)
+	if w is not None:
+		return &#x27;waiting: %s&#x27; % title(comp, w[0])
+	return &#x27;morphing&#x27; if moving(comp) else &#x27;&#x27;
+
+
+# ---- Auto
+def audio_on(comp):
+	return comp.op(&#x27;audiomod&#x27;).module.hits_live(comp)
+
+
+def since_hit(comp):
+	return absTime.seconds - state(comp).get(&#x27;hit&#x27;, -REST)
+
+
+def in_break(comp):
+	return bool(comp.par.Breakpause.eval()) and audio_on(comp) and since_hit(comp) &gt; comp.par.Breaktime.eval()
+
+
+def auto_by(comp, what):
+	&quot;&quot;&quot;¿Cambia Auto con &#x27;beat&#x27; / &#x27;hit&#x27;? Sin audio, Audio Hit va por beats (nunca parado).&quot;&quot;&quot;
+	a = comp.par.Auto.eval()
+	if a == &#x27;off&#x27;:
+		return False
+	live = a != &#x27;beat&#x27; and audio_on(comp)
+	if what == &#x27;hit&#x27;:
+		return live
+	return a != &#x27;hit&#x27; or not live
+
+
+def rotation(comp):
+	return [i for i in filled(comp) if getattr(comp.par, &#x27;Use%d&#x27; % i).eval()]
+
+
+def auto_step(comp, sure=False):
+	s = state(comp)
+	if s.get(&#x27;wait&#x27;) is not None or comp.par.Store.eval() or target(comp) is None:
+		return                                   # un pad esperando manda; con Store armado no se mueve nada
+	if not sure and random.random() &gt;= comp.par.Chance.eval():
+		return
+	f, c = rotation(comp), current(comp)
+	order = comp.par.Order.eval()
+	if not [x for x in f if x != c]:
+		return
+	if order == &#x27;random&#x27;:
+		n = random.choice([x for x in f if x != c])
+	elif order == &#x27;pingpong&#x27;:
+		d = s.get(&#x27;dir&#x27;, 1)
+		side = [x for x in f if (x &gt; c if d &gt; 0 else x &lt; c)]
+		if not side:
+			d = -d
+			side = [x for x in f if (x &gt; c if d &gt; 0 else x &lt; c)]
+		s[&#x27;dir&#x27;] = d
+		n = side[0] if d &gt; 0 else side[-1]
+	else:
+		n = next((x for x in f if x &gt; c), f[0])
+	go(comp, n)
+
+
+def on_hit_extra(comp):
+	&quot;&quot;&quot;Desde audiomod.on_hit: pulso hit; la vuelta de un break cambia ya (sin Chance); cada N golpes, un paso.&quot;&quot;&quot;
+	s = state(comp)
+	brk = in_break(comp)
+	s[&#x27;hit&#x27;] = absTime.seconds
+	comp.op(&#x27;state&#x27;).par.const4value = 1
+	run(&quot;args[0].op(&#x27;state&#x27;).par.const4value = 0&quot;, comp, delayFrames=1)
+	if comp.par.Auto.eval() == &#x27;off&#x27;:
+		return
+	if brk:
+		put(comp.par.Inbreak, False)
+		if comp.par.Breakdrop.eval():
+			s[&#x27;hitc&#x27;] = 0
+			auto_step(comp, sure=True)
+			return
+	if auto_by(comp, &#x27;hit&#x27;):
+		s[&#x27;hitc&#x27;] = s.get(&#x27;hitc&#x27;, 0) + 1
+		if s[&#x27;hitc&#x27;] &gt;= max(int(comp.par.Hitevery.eval()), 1):
+			s[&#x27;hitc&#x27;] = 0
+			auto_step(comp)
+
+
+_tick_1 = tick
+
+
+def tick(comp, frame):
+	s = state(comp)
+	w = s.get(&#x27;wait&#x27;)
+	fired = False
+	if w is not None and beats(comp) &gt;= w[1] - 1e-6:
+		cancel_wait(comp)
+		go(comp, w[0])
+		fired = True
+	if auto_by(comp, &#x27;beat&#x27;):
+		k = math.floor(beats(comp) / float(comp.par.Every.eval()) + 1e-6)
+		last, key = s.get(&#x27;ak&#x27;), comp.par.Every.eval()
+		s[&#x27;ak&#x27;] = (key, k)
+		if last is not None and last[0] == key and last[1] != k and not fired and not in_break(comp):
+			auto_step(comp)
+	else:
+		s[&#x27;ak&#x27;] = None
+	if moving(comp):
+		morph_step(comp)
+	if frame % 15 == 0:
+		put(comp.par.Inbreak, in_break(comp))
+	_tick_1(comp, frame)
+
+
+_on_pulse_1 = on_pulse
+
+
+def on_pulse(comp, par):
+	if par.name == &#x27;Resync&#x27;:
+		resync(comp)
+		return
+	_on_pulse_1(comp, par)
+
+
+_on_change_1 = on_change
+
+
+def on_change(comp, par, prev):
+	if par.name == &#x27;Target&#x27;:
+		stop(comp)
+	elif par.name == &#x27;Quantize&#x27; and state(comp).get(&#x27;wait&#x27;) is not None:
+		cancel_wait(comp)
+		review(comp)
+	_on_change_1(comp, par, prev)
+
+
+# ---- build3: tile, miniaturas y archivos ----
+import base64
+import os
+import cv2
+import numpy as np
+
+TW = 640                                         # ancho del tile (px)
+TH = (256, 144)                                  # miniatura
+HEAD, PAD, GAP, LAB = 48, 12, 8, 26
+BG = (0.024, 0.024, 0.024)
+CELL = (0.085, 0.085, 0.08)
+BTN = (0.16, 0.16, 0.155)
+LINE = (0.3, 0.3, 0.28)
+ACC = (0.863, 1.0, 0.18)
+INK = (0.024, 0.024, 0.024)
+TXT = (0.96, 0.96, 0.94)
+DIM = (0.5, 0.5, 0.48)
+AMB = (1.0, 0.6, 0.18)
+PUTS = (cv2.IMWRITE_JPEG_QUALITY, 82)
+
+
+# ---- miniaturas
+def out_path(comp):
+	&quot;&quot;&quot;Expresión de thumb_sel: la primera salida de imagen del módulo (&#x27;&#x27; si no tiene).&quot;&quot;&quot;
+	o = target(comp)
+	if o is not None:
+		for c in o.outputConnectors:
+			t = c.outOP
+			if t is not None and t.family == &#x27;TOP&#x27;:
+				return t.path
+	return &#x27;&#x27;
+
+
+def grab(comp):
+	&quot;&quot;&quot;JPEG en base64 de lo que sale ahora del módulo, sobre el fondo del tile. None si no hay imagen.&quot;&quot;&quot;
+	if not out_path(comp):
+		return None
+	try:
+		f = comp.op(&#x27;thumb_fit&#x27;)
+		comp.op(&#x27;thumb_sel&#x27;).cook(force=True)
+		f.cook(force=True)
+		a = np.clip(f.numpyArray(delayed=False), 0.0, 1.0)
+		if a.shape[:2] != (TH[1], TH[0]):
+			return None
+		rgb = a[..., :3] + (1.0 - a[..., 3:4]) * np.array(CELL, np.float32)
+		img = (np.clip(rgb, 0.0, 1.0)[::-1, :, ::-1] * 255.0 + 0.5).astype(np.uint8)
+		ok, buf = cv2.imencode(&#x27;.jpg&#x27;, img, PUTS)
+		return base64.b64encode(buf.tobytes()).decode(&#x27;ascii&#x27;) if ok else None
+	except Exception as e:
+		print(&#x27;sceneCTRL: miniatura:&#x27;, e)
+		return None
+
+
+def make_scene(comp, n):
+	d = {&#x27;pars&#x27;: snapshot(comp)}
+	t = grab(comp)
+	if t:
+		d[&#x27;thumb&#x27;] = t
+	return d
+
+
+def retake(comp):
+	n = current(comp)
+	if not n or not scene(comp, n):
+		return False
+	t = grab(comp)
+	if not t:
+		return False
+	scene(comp, n)[&#x27;thumb&#x27;] = t
+	write_bank(comp, keep_undo=False)
+	draw(comp)
+	return True
+
+
+def visit_thumb(comp):
+	&quot;&quot;&quot;Escenas de antes (o cargadas) sin miniatura: se toma al estar en ellas, quietas y sin tocar.&quot;&quot;&quot;
+	s, n = state(comp), current(comp)
+	sc = scene(comp, n) if n else None
+	if not sc or sc.get(&#x27;thumb&#x27;) or s.get(&#x27;busy&#x27;) or moving(comp) or n in s.get(&#x27;tries&#x27;, ()):
+		return
+	if absTime.frame - s.get(&#x27;went&#x27;, 0) &lt; 12 or comp.op(&#x27;state&#x27;).par.const2value.eval() or not out_path(comp):
+		return
+	s[&#x27;tries&#x27;] = set(s.get(&#x27;tries&#x27;, ())) | {n}
+	retake(comp)
+
+
+_go_2 = go
+
+
+def go(comp, n):
+	state(comp)[&#x27;went&#x27;] = absTime.frame
+	return _go_2(comp, n)
+
+
+def atlas(comp):
+	&quot;&quot;&quot;Atlas 4 × 4 (RGBA 8 bits, la fila 0 abajo): solo decodifica las que cambian.&quot;&quot;&quot;
+	s = state(comp)
+	if s.get(&#x27;atlas&#x27;) is None:
+		s[&#x27;atlas&#x27;] = np.zeros((TH[1] * 4, TH[0] * 4, 4), np.uint8)
+		s[&#x27;akeys&#x27;] = {}
+	return s[&#x27;atlas&#x27;]
+
+
+def update_atlas(comp):
+	a, s = atlas(comp), state(comp)
+	hit = False
+	for i in range(1, NSC + 1):
+		sc = scene(comp, i)
+		t = sc.get(&#x27;thumb&#x27;) if sc else None
+		if s[&#x27;akeys&#x27;].get(i) == t:
+			continue
+		s[&#x27;akeys&#x27;][i] = t
+		hit = True
+		r, c = divmod(i - 1, 4)
+		y, x = r * TH[1], c * TH[0]
+		a[y:y + TH[1], x:x + TH[0]] = 0
+		if t:
+			try:
+				img = cv2.imdecode(np.frombuffer(base64.b64decode(t), np.uint8), cv2.IMREAD_COLOR)
+				if img.shape[:2] != (TH[1], TH[0]):
+					img = cv2.resize(img, TH)
+				a[y:y + TH[1], x:x + TH[0], :3] = img[::-1, :, ::-1]
+				a[y:y + TH[1], x:x + TH[0], 3] = 255
+			except Exception as e:
+				print(&#x27;sceneCTRL: miniatura %d: %s&#x27; % (i, e))
+	return hit
+
+
+# ---- tile
+def text_w(comp, t):
+	c = state(comp).setdefault(&#x27;tw&#x27;, {})
+	if t not in c:
+		if len(c) &gt; 1000:
+			c.clear()
+		try:
+			c[t] = float(comp.op(&#x27;tile_txt&#x27;).evalTextSize(t)[0])
+		except Exception:
+			c[t] = 8.0 * len(t)
+	return c[t]
+
+
+def fit(comp, t, w):
+	if text_w(comp, t) &lt;= w:
+		return t
+	while len(t) &gt; 1 and text_w(comp, t + chr(8230)) &gt; w:
+		t = t[:-1]
+	return t + chr(8230)
+
+
+def auto_label(comp):
+	a = comp.par.Auto.eval()
+	if a == &#x27;off&#x27;:
+		return &#x27;AUTO&#x27;
+	ev = comp.par.Every
+	beat = &#x27;%s beat%s&#x27; % (ev.menuLabels[ev.menuIndex], &#x27;&#x27; if float(ev.eval()) &lt;= 1 else &#x27;s&#x27;)
+	h = int(comp.par.Hitevery.eval())
+	hit = &#x27;hit&#x27; if h == 1 else &#x27;%d hits&#x27; % h
+	return &#x27;AUTO  &#x27; + {&#x27;beat&#x27;: beat, &#x27;hit&#x27;: hit, &#x27;beathit&#x27;: beat + &#x27; + &#x27; + hit}[a]
+
+
+def look_key(comp):
+	&quot;&quot;&quot;Lo que cambia el tile y no pasa por review (revisado cada 15 frames).&quot;&quot;&quot;
+	w = state(comp).get(&#x27;wait&#x27;)
+	p = comp.par
+	return (p.Inbreak.eval(), p.Auto.eval(), p.Every.eval(), p.Hitevery.eval(), current(comp), w[0] if w else 0,
+			tuple(getattr(p, &#x27;Use%d&#x27; % i).eval() for i in range(1, NSC + 1)))
+
+
+def blink(comp):
+	return state(comp).get(&#x27;wait&#x27;) is not None and int(absTime.frame // 10) % 2 == 0
+
+
+def draw(comp):
+	if comp.op(&#x27;tile_size&#x27;) is None:
+		return
+	s = state(comp)
+	s[&#x27;look&#x27;] = look_key(comp)
+	n, cur = used(comp), current(comp)
+	w = s.get(&#x27;wait&#x27;)
+	wait = w[0] if w else 0
+	armed = bool(comp.par.Store.eval())
+	auto = comp.par.Auto.eval() != &#x27;off&#x27;
+	cols = 2 if n &lt;= 4 else 3 if n &lt;= 9 else 4
+	nrow = (n + cols - 1) // cols
+	cw = (TW - 2 * PAD - GAP * (cols - 1)) / cols
+	ih = round(cw * 9 / 16)
+	ch = ih + LAB
+	H = int(HEAD + nrow * (ch + GAP) - GAP + PAD)
+	rects, texts, hits = [], [], []
+	bar = (0, 0, 0, 0)
+
+	def rect(x0, y0, x1, y1, fill=None, ink=None, pic=0):
+		rects.append((x0, y0, x1, y1, fill, ink, pic))
+
+	def label(x, yc, t, ink, right=False):
+		tw = text_w(comp, t)
+		x0 = x - tw if right else x
+		texts.append((x0, H - yc - 5, t))
+		rect(x0 - 1, yc - 11, x0 + tw + 2, yc + 11, None, ink)
+
+	def button(x1, t, what, fill, ink):
+		x0 = x1 - text_w(comp, t) - 20
+		rect(x0, 9, x1, HEAD - 11, fill)
+		label(x0 + 10, HEAD / 2 - 1, t, ink)
+		hits.append((x0, 4, x1, HEAD - 6, what, 0))
+		return x0 - 6
+
+	rect(0, 0, TW, H, BG)
+	o = target(comp)
+	x = TW - PAD
+	brk = auto and bool(comp.par.Inbreak.eval())
+	x = button(x, auto_label(comp), &#x27;auto&#x27;, (AMB if brk else ACC) if auto else BTN, INK if auto else TXT)
+	for t, what in ((&#x27;RND&#x27;, &#x27;random&#x27;), (&#x27;&gt;&#x27;, &#x27;next&#x27;), (&#x27;&lt;&#x27;, &#x27;prev&#x27;)):
+		x = button(x, t, what, BTN, TXT)
+	x = button(x, &#x27;STORE&#x27;, &#x27;store&#x27;, AMB if armed else BTN, INK if armed else TXT)
+	label(PAD, HEAD / 2 - 1, fit(comp, o.name if o is not None else &#x27;Choose a Target&#x27;, x - PAD - 10), TXT if o is not None else AMB)
+	for i in range(1, n + 1):
+		r, c = divmod(i - 1, cols)
+		x0 = round(PAD + c * (cw + GAP))
+		x1 = round(PAD + c * (cw + GAP) + cw)
+		y0 = HEAD + r * (ch + GAP)
+		y1, ym = y0 + ch, y0 + ih
+		sc = scene(comp, i)
+		on, wt = i == cur, i == wait
+		edge = ACC if on else AMB if armed or (wt and blink(comp)) else LINE
+		b = 3 if on or wt or armed else 1
+		rect(x0, y0, x1, y1, edge)
+		rect(x0 + b, y0 + b, x1 - b, y1 - b, CELL if sc else BG)
+		if sc and sc.get(&#x27;thumb&#x27;):
+			rect(x0 + b, y0 + b, x1 - b, ym, None, None, i)
+		if on:
+			rect(x0, ym, x1, y1, ACC)
+			bar = (x0 + 3, ym - 9, x1 - 3, ym)
+			if comp.op(&#x27;state&#x27;).par.const2value.eval():
+				rect(x1 - 18, ym + 8, x1 - 8, ym + 18, (0.9, 0.2, 0.1))   # tocada desde que se guardó
+		elif wt and blink(comp):
+			rect(x0, ym, x1, y1, AMB)
+		inr = bool(getattr(comp.par, &#x27;Use%d&#x27; % i).eval())
+		ink = INK if on or (wt and blink(comp)) else TXT if sc and (inr or not auto) else DIM
+		label(x0 + 9, ym + LAB / 2, str(i), ink)
+		nm = getattr(comp.par, &#x27;Name%d&#x27; % i).eval()
+		if nm:
+			label(x0 + 32, ym + LAB / 2, fit(comp, nm, x1 - x0 - 56), ink)
+		hits.append((x0, y0, x1, y1, &#x27;go&#x27;, i))
+
+	s[&#x27;hits&#x27;], s[&#x27;H&#x27;] = hits, H
+	key = tuple(texts)
+	if s.get(&#x27;tkey&#x27;) != key:
+		s[&#x27;tkey&#x27;] = key
+		comp.op(&#x27;tile_spec&#x27;).text = chr(10).join([&#x27;x&#x27; + chr(9) + &#x27;y&#x27; + chr(9) + &#x27;text&#x27;] +
+			[&#x27;%.1f%s%.1f%s%s&#x27; % (a, chr(9), b, chr(9), t.replace(chr(9), &#x27; &#x27;).replace(chr(10), &#x27; &#x27;)) for a, b, t in texts])
+	arr = np.zeros((3, len(rects), 4), np.float32)
+	for k, (x0, y0, x1, y1, fill, ink, pic) in enumerate(rects):
+		arr[0, k] = (x0, y0, x1, y1)
+		if fill is not None:
+			arr[1, k] = fill + (1.0,)
+		if pic:
+			arr[1, k] = (pic, 0.0, 0.0, 2.0)
+		if ink is not None:
+			arr[2, k] = ink + (1.0,)
+	ts = comp.op(&#x27;tile_size&#x27;).par
+	old = s.get(&#x27;tarr&#x27;)
+	if old is None or old.shape != arr.shape or not np.array_equal(old, arr):
+		s[&#x27;tarr&#x27;] = arr
+		for k, v in enumerate((H, len(rects)) + bar):
+			put(getattr(ts, &#x27;const%dvalue&#x27; % (k + 1)), v)
+		ts.const7value = (ts.const7value.eval() + 1) % 100000
+	if update_atlas(comp):
+		ts.const8value = (ts.const8value.eval() + 1) % 100000
+
+
+def tile_array(comp):
+	a = state(comp).get(&#x27;tarr&#x27;)
+	return a if a is not None else np.zeros((3, 1, 4), np.float32)
+
+
+def tile_click(comp, u, v):
+	s = state(comp)
+	x, y = u * TW, (1.0 - v) * s.get(&#x27;H&#x27;, 1)
+	for x0, y0, x1, y1, what, i in s.get(&#x27;hits&#x27;, []):
+		if x0 &lt;= x &lt; x1 and y0 &lt;= y &lt; y1:
+			if what == &#x27;go&#x27;:
+				press(comp, i)
+			elif what == &#x27;store&#x27;:
+				comp.par.Store.val = not comp.par.Store.eval()
+			elif what == &#x27;auto&#x27;:
+				a = comp.par.Auto.eval()
+				if a != &#x27;off&#x27;:
+					comp.store(&#x27;sc_auto&#x27;, a)
+					comp.par.Auto.val = &#x27;off&#x27;
+				else:
+					comp.par.Auto.val = comp.fetch(&#x27;sc_auto&#x27;, &#x27;beat&#x27;, search=False)
+			elif what == &#x27;random&#x27;:
+				random_scene(comp)
+			else:
+				step(comp, 1 if what == &#x27;next&#x27; else -1)
+			draw(comp)
+			return
+
+
+# ---- bancos en .json
+def bank_dir(comp):
+	d = comp.par.Bankfolder.eval()
+	return d if d else os.path.join(os.path.expanduser(&#x27;~&#x27;), &#x27;Documents&#x27;, &#x27;l1vmet3s_av&#x27;, &#x27;sceneCTRL&#x27;)
+
+
+def safe(name):
+	return re.sub(&#x27;[^A-Za-z0-9 _.()-]&#x27;, &#x27;_&#x27;, name).strip(&#x27; .&#x27;)
+
+
+def bank_menu(comp):
+	d = bank_dir(comp)
+	try:
+		f = sorted((x[:-5] for x in os.listdir(d) if x.lower().endswith(&#x27;.json&#x27;)), key=str.lower)
+	except OSError:
+		f = []
+	p = comp.par.Loadbank
+	names = [&#x27;pick&#x27;] + [&#x27;f%d&#x27; % i for i in range(len(f))]
+	labels = [&#x27;Load&#x27; + chr(8230)] + f
+	if list(p.menuNames) != names or list(p.menuLabels) != labels:
+		p.menuNames, p.menuLabels = names, labels
+	put(p, &#x27;pick&#x27;)
+
+
+def save_bank(comp):
+	o = target(comp)
+	name = safe(comp.par.Bankname.eval() or (o.name if o is not None else bank(comp).get(&#x27;module&#x27;, &#x27;&#x27;)))
+	if not name or not bank(comp)[&#x27;scenes&#x27;]:
+		put(comp.par.Bankinfo, &#x27;Nothing to save&#x27; if name else &#x27;Write a Bank Name&#x27;)
+		return
+	data = {&#x27;sceneCTRL&#x27;: 1, &#x27;module&#x27;: bank(comp).get(&#x27;module&#x27;, &#x27;&#x27;), &#x27;used&#x27;: used(comp),
+			&#x27;names&#x27;: {str(i): getattr(comp.par, &#x27;Name%d&#x27; % i).eval() for i in range(1, NSC + 1)},
+			&#x27;use&#x27;: {str(i): bool(getattr(comp.par, &#x27;Use%d&#x27; % i).eval()) for i in range(1, NSC + 1)},
+			&#x27;filter&#x27;: {&#x27;setup&#x27;: bool(comp.par.Skipsetup.eval()), &#x27;pages&#x27;: comp.par.Skippages.eval(), &#x27;exc&#x27;: exceptions(comp)},
+			&#x27;scenes&#x27;: bank(comp)[&#x27;scenes&#x27;]}
+	try:
+		d = bank_dir(comp)
+		os.makedirs(d, exist_ok=True)
+		path = os.path.join(d, name + &#x27;.json&#x27;)
+		with open(path + &#x27;.tmp&#x27;, &#x27;w&#x27;, encoding=&#x27;utf-8&#x27;) as f:
+			json.dump(data, f, ensure_ascii=False, indent=1)
+		os.replace(path + &#x27;.tmp&#x27;, path)
+		put(comp.par.Bankinfo, &#x27;Saved %d scenes: %s.json&#x27; % (len(data[&#x27;scenes&#x27;]), name))
+	except Exception as e:
+		put(comp.par.Bankinfo, &#x27;Save error: %s&#x27; % e)
+	bank_menu(comp)
+
+
+def labels(comp):
+	ns = [&#x27;Scenes&#x27;] + [a + str(i) for i in range(1, NSC + 1) for a in (&#x27;Name&#x27;, &#x27;Use&#x27;)]
+	return [(n, getattr(comp.par, n).eval()) for n in ns]
+
+
+_undo_2 = undo
+
+
+def undo(comp):
+	&quot;&quot;&quot;Deshacer la carga de un banco devuelve también los nombres, las casillas de Auto y el nº de escenas.&quot;&quot;&quot;
+	l = state(comp).pop(&#x27;loaded&#x27;, None)
+	same_bank = l is not None and l[0] == comp.op(&#x27;bank&#x27;).text
+	r = _undo_2(comp)
+	if same_bank:
+		for n, v in l[1]:
+			put(getattr(comp.par, n), v)
+	draw(comp)
+	return r
+
+
+def load_bank(comp, name):
+	try:
+		with open(os.path.join(bank_dir(comp), name + &#x27;.json&#x27;), encoding=&#x27;utf-8&#x27;) as f:
+			data = json.load(f)
+		new = {int(k): v for k, v in data[&#x27;scenes&#x27;].items() if isinstance(v.get(&#x27;pars&#x27;), dict) and 1 &lt;= int(k) &lt;= NSC}
+	except Exception as e:
+		put(comp.par.Bankinfo, &#x27;Load error: %s&#x27; % e)
+		return
+	stop(comp)
+	was = labels(comp)
+	b = bank(comp)
+	merge = bool(comp.par.Mergebank.eval()) and bool(b[&#x27;scenes&#x27;])
+	names, use = data.get(&#x27;names&#x27;, {}), data.get(&#x27;use&#x27;, {})
+	n = 0
+	if merge:
+		free = [i for i in range(1, NSC + 1) if not scene(comp, i)]
+		pairs = list(zip(sorted(new), free))
+	else:
+		b[&#x27;scenes&#x27;] = {}
+		b[&#x27;module&#x27;] = data.get(&#x27;module&#x27;, &#x27;&#x27;)
+		pairs = [(i, i) for i in sorted(new)]
+		for i in range(1, NSC + 1):
+			put(getattr(comp.par, &#x27;Name%d&#x27; % i), names.get(str(i), &#x27;&#x27;))
+			put(getattr(comp.par, &#x27;Use%d&#x27; % i), bool(use.get(str(i), True)))
+	for i, j in pairs:
+		b[&#x27;scenes&#x27;][str(j)] = new[i]
+		if merge:
+			put(getattr(comp.par, &#x27;Name%d&#x27; % j), names.get(str(i), &#x27;&#x27;))
+			put(getattr(comp.par, &#x27;Use%d&#x27; % j), bool(use.get(str(i), True)))
+		n += 1
+	if pairs:
+		last = max(j for i, j in pairs)
+		put(comp.par.Scenes, max(used(comp), last) if merge else max(min(int(data.get(&#x27;used&#x27;, last)), NSC), last))
+	f = data.get(&#x27;filter&#x27;)
+	if f and not merge:
+		put(comp.par.Skipsetup, bool(f.get(&#x27;setup&#x27;, True)))
+		put(comp.par.Skippages, f.get(&#x27;pages&#x27;, &#x27;&#x27;))
+		ex = list(f.get(&#x27;exc&#x27;, {}).items()) or [(&#x27;&#x27;, &#x27;ignore&#x27;)]
+		comp.seq.Exc.numBlocks = len(ex)
+		for k, (pn, do) in enumerate(ex):
+			getattr(comp.par, &#x27;Exc%dpar&#x27; % k).val = pn
+			getattr(comp.par, &#x27;Exc%ddo&#x27; % k).val = do
+	write_bank(comp)
+	state(comp)[&#x27;loaded&#x27;] = (comp.op(&#x27;bank&#x27;).text, was)
+	if not merge:
+		set_current(comp, 0)
+	state(comp)[&#x27;tries&#x27;] = set()
+	msg = &#x27;Loaded %d scenes: %s&#x27; % (n, name)
+	if n &lt; len(new):
+		msg += &#x27; (%d did not fit)&#x27; % (len(new) - n)
+	put(comp.par.Bankinfo, msg)
+	refilter(comp)
+
+
+_on_change_2 = on_change
+
+
+def on_change(comp, par, prev):
+	n = par.name
+	if n == &#x27;Loadbank&#x27;:
+		v = par.eval()
+		if v != &#x27;pick&#x27;:
+			name = par.menuLabels[par.menuIndex]
+			par.val = &#x27;pick&#x27;
+			load_bank(comp, name)
+		return
+	if n == &#x27;Bankfolder&#x27;:
+		bank_menu(comp)
+		return
+	_on_change_2(comp, par, prev)
+
+
+_on_pulse_2 = on_pulse
+
+
+def on_pulse(comp, par):
+	n = par.name
+	if n == &#x27;Savebank&#x27;:
+		save_bank(comp)
+	elif n == &#x27;Refreshbanks&#x27;:
+		bank_menu(comp)
+	elif n == &#x27;Openbanks&#x27;:
+		os.makedirs(bank_dir(comp), exist_ok=True)
+		os.startfile(bank_dir(comp))
+	elif n == &#x27;Thumb&#x27;:
+		put(comp.par.Bankinfo, &#x27;Thumbnail retaken&#x27; if retake(comp) else &#x27;No thumbnail: go to a scene first&#x27;)
+	else:
+		_on_pulse_2(comp, par)
+
+
+_tick_2 = tick
+
+
+def tick(comp, frame):
+	_tick_2(comp, frame)
+	s = state(comp)
+	if s.get(&#x27;wait&#x27;) is not None and frame % 10 == 0:
+		draw(comp)                               # la que espera parpadea
+	elif frame % 15 == 0:
+		if s.get(&#x27;look&#x27;) != look_key(comp):
+			draw(comp)
+		visit_thumb(comp)
+
+
+_on_start_2 = on_start
+
+
+def on_start(comp):
+	s = state(comp)
+	for k in (&#x27;tkey&#x27;, &#x27;tarr&#x27;, &#x27;atlas&#x27;):
+		s.pop(k, None)
+	bank_menu(comp)
+	_on_start_2(comp)
+</pre></details><details class="fold src" id="src-start"><summary><code>start</code> <small>python · 31 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python"># start: al abrir el proyecto o soltar el .tox, y revisión cada 30 frames
+def onStart():
+	op(&#x27;util&#x27;).module.on_start(me.parent())
+	return
+
+def onCreate():
+	op(&#x27;util&#x27;).module.on_start(me.parent())
+	return
+
+def onExit():
+	return
+
+def onFrameStart(frame):
+	op(&#x27;util&#x27;).module.tick(me.parent(), frame)
+	return
+
+def onFrameEnd(frame):
+	return
+
+def onPlayStateChange(state):
+	return
+
+def onDeviceChange():
+	return
+
+def onProjectPreSave():
+	return
+
+def onProjectPostSave():
+	return
+</pre></details><details class="fold src" id="src-list_exec"><summary><code>list_exec</code> <small>python · 21 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python"># list_exec: pars del propio sceneCTRL → util
+def onValueChange(par, prev):
+	op(&#x27;util&#x27;).module.on_change(me.parent(), par, prev)
+	return
+
+def onPulse(par):
+	op(&#x27;util&#x27;).module.on_pulse(me.parent(), par)
+	return
+
+def onExpressionChange(par, val, prev):
+	return
+
+def onExportChange(par, val, prev):
+	return
+
+def onEnableChange(par, val, prev):
+	return
+
+def onModeChange(par, val, prev):
+	return
+</pre></details><details class="fold src" id="src-thumbs_cb"><summary><code>thumbs_cb</code> <small>python · 13 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python"># thumbs: solo se procesa cuando cambia tile_size (pics)
+def onSetupParameters(scriptOp):
+	return
+
+def onPulse(par):
+	return
+
+def onCook(scriptOp):
+	c = scriptOp.parent()
+	c.op(&#x27;tile_size&#x27;)[&#x27;pics&#x27;].eval()
+	scriptOp.copyNumpyArray(c.op(&#x27;util&#x27;).module.atlas(c))
+	return
+</pre></details><details class="fold src" id="src-tile_click"><summary><code>tile_click</code> <small>python · 18 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python"># tile_click: un clic en el tile (escena, Store, Prev, Next, Random, Auto)
+def onOffToOn(panelValue):
+	t = me.parent().op(&#x27;tile&#x27;)
+	op(&#x27;util&#x27;).module.tile_click(me.parent(), float(t.panel.u), float(t.panel.v))
+	return
+
+def whileOn(panelValue):
+	return
+
+def onOnToOff(panelValue):
+	return
+
+def whileOff(panelValue):
+	return
+
+def onValueChange(panelValue, prev):
+	return
+</pre></details><details class="fold src" id="src-target_exec"><summary><code>target_exec</code> <small>python · 21 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python"># target_exec: pars del módulo elegido → util
+def onValueChange(par, prev):
+	op(&#x27;util&#x27;).module.on_target(me.parent(), par)
+	return
+
+def onPulse(par):
+	pass
+	return
+
+def onExpressionChange(par, val, prev):
+	return
+
+def onExportChange(par, val, prev):
+	return
+
+def onEnableChange(par, val, prev):
+	return
+
+def onModeChange(par, val, prev):
+	return
+</pre></details><details class="fold src" id="src-tile_shader"><summary><code>tile_shader</code> <small>glsl · 33 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="glsl">// tile. Entrada 0 = rects (N x 3: fila 0 caja x0 y0 x1 y1 en px, y hacia abajo; fila 1 relleno, alfa 2 = miniatura nº r;
+// fila 2 tinta del texto). Entrada 1 = textos en blanco. Entrada 2 = atlas 4 x 4 de miniaturas. El último rect manda.
+uniform float uN;
+uniform vec4 uBar;    // barra del morph en la escena activa (px)
+uniform float uProg;
+out vec4 fragColor;
+void main() {
+	vec2 R = uTDOutputInfo.res.zw;
+	vec2 p = vUV.st * R;
+	p.y = R.y - p.y;
+	vec3 c = vec3(0.024);
+	vec3 ink = vec3(0.96);
+	int n = int(uN + 0.5);
+	for (int i = 0; i &lt; n; i++) {
+		vec4 r = texelFetch(sTD2DInputs[0], ivec2(i, 0), 0);
+		if (p.x &gt;= r.x &amp;&amp; p.x &lt; r.z &amp;&amp; p.y &gt;= r.y &amp;&amp; p.y &lt; r.w) {
+			vec4 f = texelFetch(sTD2DInputs[0], ivec2(i, 1), 0);
+			vec4 k = texelFetch(sTD2DInputs[0], ivec2(i, 2), 0);
+			if (f.a &gt; 1.5) {
+				int j = int(f.r + 0.5) - 1;
+				vec2 q = (p - r.xy) / (r.zw - r.xy);
+				q = clamp(vec2(q.x, 1.0 - q.y), 0.004, 0.996);
+				c = textureLod(sTD2DInputs[2], (vec2(float(j - (j / 4) * 4), float(j / 4)) + q) / 4.0, 0.0).rgb;
+			} else if (f.a &gt; 0.0) c = f.rgb;
+			if (k.a &gt; 0.0) ink = k.rgb;
+		}
+	}
+	c = mix(c, ink, texture(sTD2DInputs[1], vUV.st).a);
+	if (uProg &gt; 0.0 &amp;&amp; p.y &gt;= uBar.y &amp;&amp; p.y &lt; uBar.w &amp;&amp; p.x &gt;= uBar.x &amp;&amp; p.x &lt; uBar.z)
+		c = p.x &lt; mix(uBar.x, uBar.z, uProg) &amp;&amp; p.y &lt; uBar.w - 2.0 &amp;&amp; p.y &gt;= uBar.y + 2.0 ? vec3(0.863, 1.0, 0.18) : vec3(0.024);
+	fragColor = TDOutputSwizzle(vec4(c, 1.0));
+}
+</pre></details><details class="fold src" id="src-tile_data_cb"><summary><code>tile_data_cb</code> <small>python · 13 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python"># tile_data: solo se procesa cuando cambia tile_size (tick)
+def onSetupParameters(scriptOp):
+	return
+
+def onPulse(par):
+	return
+
+def onCook(scriptOp):
+	c = scriptOp.parent()
+	c.op(&#x27;tile_size&#x27;)[&#x27;tick&#x27;].eval()
+	scriptOp.copyNumpyArray(c.op(&#x27;util&#x27;).module.tile_array(c))
+	return
+</pre></details></div>
+<div><p class="esn"><span data-l="ca" lang="ca">Aquesta part és en castellà.</span><span data-l="es" lang="es"></span><span data-l="en" lang="en">This part is in Spanish.</span></p>
+<details class="fold "><summary>Decisiones de diseño</summary><div class="in md"><ul><li><b>Se guarda todo lo guardable y se filtra al ir a la escena</b>, no al guardarla: cambiar el filtro vale también para las escenas que ya existían, y quitar una excepción recupera el valor guardado.</li><li><b>Qué no entra nunca</b>: pulsos, solo lectura, parámetros por expresión, listas (secuencias) y About.</li><li><b>Store armado + pad</b> en vez de un botón de guardar por escena: los mismos 16 pads sirven para ir y para guardar, y en directo no se guarda por error.</li><li><b>Auto, Quantize y morph se deciden al inicio del frame</b>, con el reloj común: el cambio cae en el mismo golpe que los demás módulos.</li><li><b>El morph sale de lo que hay ahora mismo</b>, no de la escena anterior: se puede interrumpir o invertir a medio camino.</li><li><b>Solo viajan los números ligeros</b> (Light): los destinos de Modulate de cada módulo ya son, por definición, los que se pueden mover cada frame sin rehacer geometría ni maquetas. El resto salta en Snap At.</li><li><b>Min / Max de un slot de Modulate</b> solo se interpolan si el slot lleva el mismo Target y Source en las dos escenas: entre dos destinos distintos los números no significan lo mismo.</li><li><b>La miniatura va dentro de la escena</b> (JPEG de 4–25 KB): viaja con el <code>.toe</code> y con el <code>.json</code> sin archivos sueltos.</li><li><b>Sin miniatura en vivo</b>: es la foto de cuando se guardó. Procesar 16 versiones del módulo a la vez no es viable.</li><li><b>Un tile, no 16 paneles</b>: rects y textos en texturas, y los clics por zonas guardadas al dibujar.</li><li><b>Los bancos no llevan el Target</b>: un banco de typeGEN se puede cargar con un typeGEN que se llame de otra forma.</li></ul></div></details>
+<details class="fold "><summary>Lo que falló y cómo se arregló</summary><div class="in md"><div class="table-wrap"><table><thead><tr><th>Síntoma</th><th>Causa</th><th>Solución</th></tr></thead><tbody><tr><td>Cambiar de escena en typeGEN paraba la imagen ~1 s</td><td>El módulo vuelve a maquetar por <b>cada</b> parámetro que cambia, y la escena cambia 152</td><td>Apagar dos frames los Parameter Execute del módulo que llaman a una sola función y llamarla una vez al final: 7–9 ms</td></tr><tr><td>Leer qué parámetros son guardables costaba 140 ms</td><td><code>Par.readOnly</code> tarda ~0,6 ms por parámetro</td><td>Lista en caché, rehecha solo si cambia el nº de parámetros</td></tr><tr><td>El cambio costaba decenas de ms más con Modulate</td><td>Escribir <code>normMin</code> / <code>normMax</code> cuesta ~4 ms</td><td>Los rangos de los sliders se ajustan después, uno por revisión y fuera de Perform</td></tr><tr><td>Dos saltos rápidos con el slider Scene: se perdía uno</td><td>El Parameter Execute avisa una vez, un frame después</td><td><code>tick</code> compara Scene cada frame</td></tr><tr><td>Tras el morph, la imagen de typeGEN no era la de la escena</td><td>El giro cambia cuántas líneas caben y el morph ligero no vuelve a maquetar</td><td>En el último frame, siempre la función completa del módulo</td></tr><tr><td>El estado se quedaba en «STORE: press a Scene»</td><td>Store se apagaba después de guardar y volvía a escribirlo</td><td>Apagar Store antes de guardar</td></tr><tr><td>Miniaturas de city3D con las líneas rotas</td><td>Reducir 5× leyendo un solo píxel de cada cinco</td><td>Fit TOP con <code>inputfiltertype = mipmap</code></td></tr><tr><td>En las pruebas, varias escenas con la misma miniatura</td><td>Se cambiaba el módulo y se hacía la foto en la misma llamada: los uniforms de un GLSL MAT se evalúan una vez por frame</td><td>Esperar unos frames, como pasa con la mano</td></tr><tr><td>Deshacer la carga de un banco dejaba nombres en celdas vacías</td><td>Undo solo devolvía las escenas</td><td>Undo de una carga restaura también nombres, casillas de Auto y Scenes Used</td></tr><tr><td>El módulo aparecía enlazado con todos los vecinos en la red</td><td>El menú Target los miraba desde su expresión: TD dibuja una línea por cada uno</td><td><code>scan</code> prepara la lista desde el Execute y el menú solo lee una <code>tdu.Dependency</code></td></tr><tr><td>Un módulo nuevo o renombrado a veces no se veía</td><td>La revisión miraba <code>frame % 30</code>: con frames perdidos se saltaba</td><td>Contador propio</td></tr></tbody></table></div></div></details>
+<details class="fold "><summary>Cuánto cuesta</summary><div class="in md"><div class="table-wrap"><table><thead><tr><th>Situación</th><th>Coste</th></tr></thead><tbody><tr><td>En reposo</td><td>~5 µs por frame; el tile no se redibuja (0–1 veces en 60 frames)</td></tr><tr><td>Ir a una escena (Cut)</td><td>typeGEN 7–9 ms · city3D 5–8 ms · ditherFX 0,2 ms, una vez</td></tr><tr><td>Morph</td><td>typeGEN, escena normal: el frame medio no cambia. Peor caso (rejilla con muchas letras): +9 ms por frame. city3D con 112 números: +1 ms</td></tr><tr><td>Guardar una escena con su miniatura</td><td>~10 ms</td></tr><tr><td>Redibujar el tile</td><td>0,4 ms</td></tr></tbody></table></div>
+<p>Lo que tarde el módulo en rehacerse es suyo: en city3D, pasar a una escena con <b>otro trazado de calles</b> cuesta ~170 ms (rehace la ciudad). Las que solo cambian look, colores o cámara no lo pagan.</p>
+<p>Comprobado: escenas con casi todos los parámetros al azar, ida y vuelta, con 0 diferencias en typeGEN (194 parámetros), city3D (295) y ditherFX (31); un morph de 4 beats dura 4 beats y llega exacto; 8 golpes cada 2 = 4 cambios; banco guardado y cargado idéntico.</p></div></details>
+</div>
+</div></section>
+<div class="pn"><a class="r-ctrl" href="pulsesyncCTRL.html">← pulsesyncCTRL</a><a class="r-ctrl" href="setupCTRL.html">setupCTRL →</a></div></div></div></div>
+<script type="application/json" id="mod-data">{"name":"sceneCTRL","ver":"1.0.1","pages":[{"page":"Scenes","pars":[{"n":"Target","l":"Target (module)","s":"StrMenu","t":"Target","d":""},{"n":"Scene","l":"Scene","s":"Int","t":"Scene","d":0,"r":[0.0,16.0]},{"n":"Scenes","l":"Scenes Used","s":"Int","t":"Scenes","d":8,"r":[1.0,16.0]},{"n":"Prev","l":"Prev","s":"Pulse","t":"Prev","sec":1},{"n":"Next","l":"Next","s":"Pulse","t":"Next"},{"n":"Random","l":"Random","s":"Pulse","t":"Random"},{"n":"Go1","l":"Scene 1","s":"Pulse","t":"Go1","sec":1},{"n":"Go2","l":"Scene 2","s":"Pulse","t":"Go2"},{"n":"Go3","l":"Scene 3","s":"Pulse","t":"Go3"},{"n":"Go4","l":"Scene 4","s":"Pulse","t":"Go4"},{"n":"Go5","l":"Scene 5","s":"Pulse","t":"Go5"},{"n":"Go6","l":"Scene 6","s":"Pulse","t":"Go6"},{"n":"Go7","l":"Scene 7","s":"Pulse","t":"Go7"},{"n":"Go8","l":"Scene 8","s":"Pulse","t":"Go8"},{"n":"Go9","l":"Scene 9","s":"Pulse","t":"Go9"},{"n":"Go10","l":"Scene 10","s":"Pulse","t":"Go10"},{"n":"Go11","l":"Scene 11","s":"Pulse","t":"Go11"},{"n":"Go12","l":"Scene 12","s":"Pulse","t":"Go12"},{"n":"Go13","l":"Scene 13","s":"Pulse","t":"Go13"},{"n":"Go14","l":"Scene 14","s":"Pulse","t":"Go14"},{"n":"Go15","l":"Scene 15","s":"Pulse","t":"Go15"},{"n":"Go16","l":"Scene 16","s":"Pulse","t":"Go16"},{"n":"Store","l":"Store (then press a Scene)","s":"Toggle","t":"Store","sec":1,"d":false},{"n":"Update","l":"Store in Current Scene","s":"Pulse","t":"Update"},{"n":"Storenew","l":"Store in Next Empty Scene","s":"Pulse","t":"Storenew"},{"n":"Clearscene","l":"Clear Current Scene","s":"Pulse","t":"Clearscene"},{"n":"Undo","l":"Undo Last Store / Clear","s":"Pulse","t":"Undo"},{"n":"Onleave","l":"Unsaved Edits on Leave","s":"Menu","t":"Onleave","d":"discard","m":["Discard","Keep (store them)"],"mn":["discard","keep"]},{"n":"Info","l":"Status","s":"Str","t":"Info","ro":1,"sec":1,"d":"Choose a Target"}]},{"page":"Names","pars":[{"n":"Name1","l":"Scene 1","s":"Str","t":"Name1","d":""},{"n":"Use1","l":"Scene 1 in Auto","s":"Toggle","t":"Use1","d":true},{"n":"Name2","l":"Scene 2","s":"Str","t":"Name2","sec":1,"d":""},{"n":"Use2","l":"Scene 2 in Auto","s":"Toggle","t":"Use2","d":true},{"n":"Name3","l":"Scene 3","s":"Str","t":"Name3","sec":1,"d":""},{"n":"Use3","l":"Scene 3 in Auto","s":"Toggle","t":"Use3","d":true},{"n":"Name4","l":"Scene 4","s":"Str","t":"Name4","sec":1,"d":""},{"n":"Use4","l":"Scene 4 in Auto","s":"Toggle","t":"Use4","d":true},{"n":"Name5","l":"Scene 5","s":"Str","t":"Name5","sec":1,"d":""},{"n":"Use5","l":"Scene 5 in Auto","s":"Toggle","t":"Use5","d":true},{"n":"Name6","l":"Scene 6","s":"Str","t":"Name6","sec":1,"d":""},{"n":"Use6","l":"Scene 6 in Auto","s":"Toggle","t":"Use6","d":true},{"n":"Name7","l":"Scene 7","s":"Str","t":"Name7","sec":1,"d":""},{"n":"Use7","l":"Scene 7 in Auto","s":"Toggle","t":"Use7","d":true},{"n":"Name8","l":"Scene 8","s":"Str","t":"Name8","sec":1,"d":""},{"n":"Use8","l":"Scene 8 in Auto","s":"Toggle","t":"Use8","d":true},{"n":"Name9","l":"Scene 9","s":"Str","t":"Name9","sec":1,"d":""},{"n":"Use9","l":"Scene 9 in Auto","s":"Toggle","t":"Use9","d":true},{"n":"Name10","l":"Scene 10","s":"Str","t":"Name10","sec":1,"d":""},{"n":"Use10","l":"Scene 10 in Auto","s":"Toggle","t":"Use10","d":true},{"n":"Name11","l":"Scene 11","s":"Str","t":"Name11","sec":1,"d":""},{"n":"Use11","l":"Scene 11 in Auto","s":"Toggle","t":"Use11","d":true},{"n":"Name12","l":"Scene 12","s":"Str","t":"Name12","sec":1,"d":""},{"n":"Use12","l":"Scene 12 in Auto","s":"Toggle","t":"Use12","d":true},{"n":"Name13","l":"Scene 13","s":"Str","t":"Name13","sec":1,"d":""},{"n":"Use13","l":"Scene 13 in Auto","s":"Toggle","t":"Use13","d":true},{"n":"Name14","l":"Scene 14","s":"Str","t":"Name14","sec":1,"d":""},{"n":"Use14","l":"Scene 14 in Auto","s":"Toggle","t":"Use14","d":true},{"n":"Name15","l":"Scene 15","s":"Str","t":"Name15","sec":1,"d":""},{"n":"Use15","l":"Scene 15 in Auto","s":"Toggle","t":"Use15","d":true},{"n":"Name16","l":"Scene 16","s":"Str","t":"Name16","sec":1,"d":""},{"n":"Use16","l":"Scene 16 in Auto","s":"Toggle","t":"Use16","d":true}]},{"page":"Transition","pars":[{"n":"Transition","l":"Transition","s":"Menu","t":"Transition","d":"cut","m":["Cut","Morph"],"mn":["cut","morph"]},{"n":"Morphunit","l":"Morph Unit","s":"Menu","t":"Morphunit","d":"beats","m":["Beats","Seconds"],"mn":["beats","seconds"]},{"n":"Morphbeats","l":"Morph Beats","s":"Menu","t":"Morphbeats","d":"4","m":["1/4","1/2","1","2","4","8","16","32"],"mn":["0.25","0.5","1","2","4","8","16","32"]},{"n":"Morphtime","l":"Morph Time (s)","s":"Float","t":"Morphtime","d":2.0,"r":[0.05,20.0]},{"n":"Curve","l":"Curve","s":"Menu","t":"Curve","d":"smooth","m":["Smooth","Linear","Ease In","Ease Out"],"mn":["smooth","linear","in","out"]},{"n":"Snapat","l":"Menus, Toggles & Texts Change at","s":"Menu","t":"Snapat","d":"start","m":["Start","Middle","End"],"mn":["start","middle","end"]},{"n":"Morphwhat","l":"Numbers that Morph","s":"Menu","t":"Morphwhat","d":"light","m":["Light (the rest jump)","All (may be heavy)"],"mn":["light","all"]},{"n":"Quantize","l":"Pads Wait for","s":"Menu","t":"Quantize","sec":1,"d":"now","m":["Nothing (now)","Next Beat","Next Bar","Next 4 Bars"],"mn":["now","1","4","16"]}]},{"page":"Auto","pars":[{"n":"Auto","l":"Auto Change","s":"Menu","t":"Auto","d":"off","m":["Off","On Beat","On Audio Hit","On Beat + Audio Hit"],"mn":["off","beat","hit","beathit"]},{"n":"Every","l":"Every (beats)","s":"Menu","t":"Every","d":"4","m":["1/4","1/2","1","2","4","8","16","32","64"],"mn":["0.25","0.5","1","2","4","8","16","32","64"]},{"n":"Hitevery","l":"Every N Hits","s":"Int","t":"Hitevery","d":4,"r":[1.0,32.0]},{"n":"Chance","l":"Chance","s":"Float","t":"Chance","d":1.0,"r":[0.0,1.0]},{"n":"Order","l":"Order","s":"Menu","t":"Order","d":"sequential","m":["Sequential","Ping-Pong","Random (no repeat)"],"mn":["sequential","pingpong","random"]},{"n":"Sync","l":"Tempo Sync","s":"Menu","t":"Sync","sec":1,"d":"timeline","m":["Timeline (project tempo)","Manual BPM"],"mn":["timeline","manual"]},{"n":"Bpm","l":"Manual BPM","s":"Float","t":"Bpm","d":120.0,"r":[40.0,240.0]},{"n":"Resync","l":"Resync","s":"Pulse","t":"Resync"}]},{"page":"Audio","pars":[{"n":"Audio","l":"Enable","s":"Toggle","t":"Audio","d":false},{"n":"Audiosource","l":"Source","s":"Menu","t":"Audiosource","sec":1,"d":"input","m":["Input (in1)","audioCTRL (no cable)"],"mn":["input","ctrl"]},{"n":"Audioctrl","l":"audioCTRL (empty = first found)","s":"StrMenu","t":"Audioctrl","d":""},{"n":"Audioinput","l":"Input Type","s":"Menu","t":"Audioinput","d":"auto","m":["Auto","Level (0-1)","Raw Audio"],"mn":["auto","level","raw"]},{"n":"Audiochan","l":"Channel (empty = all / level)","s":"Str","t":"Audiochan","d":""},{"n":"Lowsplit","l":"Low / Mid Split (Hz)","s":"Float","t":"Lowsplit","sec":1,"d":200.0,"r":[40.0,1000.0]},{"n":"Highsplit","l":"Mid / High Split (Hz)","s":"Float","t":"Highsplit","d":2500.0,"r":[500.0,12000.0]},{"n":"Audiogain","l":"Gain (raw)","s":"Float","t":"Audiogain","d":2.0,"r":[0.0,20.0]},{"n":"Lowtrim","l":"Low Trim","s":"Float","t":"Lowtrim","sec":1,"d":1.0,"r":[0.0,4.0]},{"n":"Midtrim","l":"Mid Trim","s":"Float","t":"Midtrim","d":1.0,"r":[0.0,4.0]},{"n":"Hightrim","l":"High Trim","s":"Float","t":"Hightrim","d":1.0,"r":[0.0,4.0]},{"n":"Audiogate","l":"Gate","s":"Float","t":"Audiogate","d":0.02,"r":[0.0,0.5]},{"n":"Audiolag","l":"Smooth (s)","s":"Float","t":"Audiolag","d":0.08,"r":[0.0,1.0]},{"n":"Hitband","l":"Hit Band","s":"Menu","t":"Hitband","sec":1,"d":"low","m":["Low","Mid","High","Full"],"mn":["low","mid","high","full"]},{"n":"Hitlevel","l":"Hit Level","s":"Float","t":"Hitlevel","d":0.5,"r":[0.0,1.0]},{"n":"Breakpause","l":"Pause in Breaks","s":"Toggle","t":"Breakpause","sec":1,"d":false},{"n":"Breaktime","l":"Break After (s without hits)","s":"Float","t":"Breaktime","d":2.0,"r":[0.25,16.0]},{"n":"Breakdrop","l":"Fire on Return","s":"Toggle","t":"Breakdrop","d":true},{"n":"Inbreak","l":"In Break","s":"Toggle","t":"Inbreak","ro":1,"d":false},{"n":"Levellow","l":"Level Low","s":"Float","t":"Levellow","ro":1,"sec":1,"e":1,"r":[0.0,1.0]},{"n":"Levelmid","l":"Level Mid","s":"Float","t":"Levelmid","ro":1,"e":1,"r":[0.0,1.0]},{"n":"Levelhigh","l":"Level High","s":"Float","t":"Levelhigh","ro":1,"e":1,"r":[0.0,1.0]},{"n":"Levelfull","l":"Level Full","s":"Float","t":"Levelfull","ro":1,"e":1,"r":[0.0,1.0]},{"n":"Hits","l":"Hits","s":"Int","t":"Hits","ro":1,"d":0,"r":[0.0,1.0]}]},{"page":"Filter","pars":[{"n":"Skipsetup","l":"Skip Setup (audio, tempo, resolution)","s":"Toggle","t":"Skipsetup","d":true},{"n":"Togglepage","l":"Skip / Include Page","s":"Menu","t":"Togglepage","d":"pick","m":["Choose…"],"mn":["pick"]},{"n":"Skippages","l":"Skipped Pages","s":"Str","t":"Skippages","d":""},{"n":"Learn","l":"Learn (move a parameter)","s":"Toggle","t":"Learn","sec":1,"d":false},{"n":"Exc","l":"Exception","s":"Sequence","t":"Exc","sec":1},{"n":"Exc0par","l":"Parameter","s":"StrMenu","t":"Exc0par","blk":1,"d":""},{"n":"Exc0do","l":"Do","s":"Menu","t":"Exc0do","blk":1,"d":"ignore","m":["Ignore (scenes never touch it)","Jump (no morph)"],"mn":["ignore","jump"]},{"n":"Exc0delete","l":"Delete","s":"Pulse","t":"Exc0delete","blk":1}]},{"page":"Files","pars":[{"n":"Bankname","l":"Bank Name (empty = module)","s":"Str","t":"Bankname","d":""},{"n":"Savebank","l":"Save Bank","s":"Pulse","t":"Savebank"},{"n":"Loadbank","l":"Load Bank","s":"Menu","t":"Loadbank","sec":1,"d":"pick","m":["Load…"],"mn":["pick"]},{"n":"Mergebank","l":"Add to Empty Scenes (keep mine)","s":"Toggle","t":"Mergebank","d":false},{"n":"Bankfolder","l":"Folder (empty = Documents)","s":"Folder","t":"Bankfolder","sec":1,"d":""},{"n":"Openbanks","l":"Open Folder","s":"Pulse","t":"Openbanks"},{"n":"Refreshbanks","l":"Refresh List","s":"Pulse","t":"Refreshbanks"},{"n":"Thumb","l":"Retake Thumbnail (current scene)","s":"Pulse","t":"Thumb","sec":1},{"n":"Bankinfo","l":"Info","s":"Str","t":"Bankinfo","ro":1,"sec":1,"d":""}]},{"page":"About","pars":[{"n":"Version","l":"Version","s":"Str","t":"Version","ro":1,"d":"1.0.1"},{"n":"Module","l":"Module","s":"Str","t":"Module","ro":1,"d":"sceneCTRL · Módulo 56 · CTRL"},{"n":"Docs","l":"Docs","s":"Str","t":"Docs","ro":1,"d":"docs/modulos/sceneCTRL_documentacion.md"},{"n":"Author","l":"Author","s":"Str","t":"Author","ro":1,"sec":1,"d":"l1vmet3s.av"},{"n":"License","l":"License","s":"Str","t":"License","ro":1,"d":"CC BY 4.0 · Creative Commons Attribution 4.0 International"},{"n":"Attribution","l":"Attribution","s":"Str","t":"Attribution","ro":1,"d":"sceneCTRL 1.0.1 by l1vmet3s.av, CC BY 4.0"},{"n":"Licenseurl","l":"License URL","s":"Str","t":"Licenseurl","ro":1,"d":"https://creativecommons.org/licenses/by/4.0/"}]}],"net":[{"n":"hit","ty":"constantCHOP","f":"CHOP","x":100,"y":-650,"w":130,"h":90,"e":[["rate","me.time.rate"],["autoexportroot","parent()"]]},{"n":"in1","ty":"inCHOP","f":"CHOP","x":-600,"y":-1000,"w":130,"h":90,"e":[["autoexportroot","parent()"]]},{"n":"bank","ty":"textDAT","f":"DAT","x":-600,"y":450,"w":130,"h":90},{"n":"out1","ty":"outCHOP","f":"CHOP","x":50,"y":0,"w":130,"h":90,"i":["null_out"],"e":[["autoexportroot","parent()"]]},{"n":"tile","ty":"containerCOMP","f":"COMP","x":1175,"y":100,"w":160,"h":130,"e":[["w","op('tile_size')['w']"],["h","op('tile_size')['h']"],["resizecomp","me"],["repocomp","me"]],"rf":["null_tile","/sys/drag","/sys/drop","./out1"]},{"n":"util","ty":"textDAT","f":"DAT","x":-600,"y":300,"w":130,"h":90},{"n":"start","ty":"executeDAT","f":"DAT","x":-600,"y":0,"w":130,"h":90,"e":[["fromop","parent()"]]},{"n":"state","ty":"constantCHOP","f":"CHOP","x":-300,"y":0,"w":130,"h":90,"e":[["rate","me.time.rate"],["autoexportroot","parent()"]]},{"n":"am_cfg","ty":"tableDAT","f":"DAT","x":100,"y":-800,"w":130,"h":90},{"n":"am_lag","ty":"lagCHOP","f":"CHOP","x":-425,"y":-800,"w":130,"h":90,"i":["am_levels"],"e":[["lag1","parent().par.Audiolag"],["lag2","parent().par.Audiolag"],["autoexportroot","parent()"]]},{"n":"am_low","ty":"audiofilterCHOP","f":"CHOP","x":-75,"y":-900,"w":130,"h":90,"i":["am_mono"],"e":[["cutofffrequency","parent().par.Lowsplit"],["autoexportroot","parent()"]]},{"n":"am_mid","ty":"audiofilterCHOP","f":"CHOP","x":100,"y":-1000,"w":130,"h":90,"i":["am_midhp"],"e":[["cutofffrequency","parent().par.Highsplit"],["autoexportroot","parent()"]]},{"n":"am_rms","ty":"analyzeCHOP","f":"CHOP","x":450,"y":-1000,"w":130,"h":90,"i":["am_merge"],"e":[["autoexportroot","parent()"]]},{"n":"thumbs","ty":"scriptTOP","f":"TOP","x":650,"y":300,"w":130,"h":90,"rf":["thumbs_cb"]},{"n":"am_high","ty":"audiofilterCHOP","f":"CHOP","x":-75,"y":-1100,"w":130,"h":90,"i":["am_mono"],"e":[["cutofffrequency","parent().par.Highsplit"],["autoexportroot","parent()"]]},{"n":"am_mono","ty":"mathCHOP","f":"CHOP","x":-250,"y":-1000,"w":130,"h":90,"i":["am_select"],"e":[["autoexportroot","parent()"]]},{"n":"am_hitin","ty":"constantCHOP","f":"CHOP","x":-600,"y":-650,"w":130,"h":90,"e":[["const0value","op('audiomod').module.hit_in(parent())"],["rate","me.time.rate"],["autoexportroot","parent()"]]},{"n":"am_level","ty":"nullCHOP","f":"CHOP","x":-250,"y":-800,"w":130,"h":90,"i":["am_lag"],"e":[["autoexportroot","parent()"]]},{"n":"am_merge","ty":"mergeCHOP","f":"CHOP","x":275,"y":-1000,"w":130,"h":90,"i":["am_low","am_mid","am_high","am_mono"],"e":[["autoexportroot","parent()"]]},{"n":"am_midhp","ty":"audiofilterCHOP","f":"CHOP","x":-75,"y":-1000,"w":130,"h":90,"i":["am_mono"],"e":[["cutofffrequency","parent().par.Lowsplit"],["autoexportroot","parent()"]]},{"n":"audiomod","ty":"textDAT","f":"DAT","x":-425,"y":450,"w":130,"h":90},{"n":"libclock","ty":"textDAT","f":"DAT","x":-425,"y":300,"w":130,"h":90},{"n":"null_out","ty":"nullCHOP","f":"CHOP","x":-125,"y":0,"w":130,"h":90,"i":["state"],"e":[["autoexportroot","parent()"]]},{"n":"tile_txt","ty":"textTOP","f":"TOP","x":475,"y":100,"w":130,"h":90,"e":[["resolutionw","op('tile_size')['w']"],["resolutionh","op('tile_size')['h']"]],"rf":["tile_spec"]},{"n":"am_levels","ty":"constantCHOP","f":"CHOP","x":-600,"y":-800,"w":130,"h":90,"e":[["const0value","op('audiomod').module.gated(parent(), 0)"],["rate","me.time.rate"],["autoexportroot","parent()"],["const1value","op('audiomod').module.gated(parent(), 1)"],["const2value","op('audiomod').module.gated(parent(), 2)"],["const3value","op('audiomod').module.gated(parent(), 3)"]]},{"n":"am_select","ty":"selectCHOP","f":"CHOP","x":-425,"y":-1000,"w":130,"h":90,"i":["in1"],"e":[["channames","parent().par.Audiochan.eval().strip() or '*'"],["autoexportroot","parent()"]]},{"n":"list_exec","ty":"parameterexecuteDAT","f":"DAT","x":-600,"y":150,"w":130,"h":90,"e":[["fromop","parent()"]],"rf":[".."]},{"n":"null_tile","ty":"nullTOP","f":"TOP","x":1000,"y":100,"w":130,"h":90,"i":["tile_glsl"]},{"n":"thumb_fit","ty":"fitTOP","f":"TOP","x":475,"y":-200,"w":130,"h":90,"i":["thumb_sel"]},{"n":"thumb_sel","ty":"selectTOP","f":"TOP","x":300,"y":-200,"w":130,"h":90,"e":[["top","op('util').module.out_path(parent())"]]},{"n":"thumbs_cb","ty":"textDAT","f":"DAT","x":650,"y":430,"w":130,"h":90,"dk":"thumbs"},{"n":"tile_data","ty":"scriptTOP","f":"TOP","x":475,"y":300,"w":130,"h":90,"rf":["tile_data_cb"]},{"n":"tile_glsl","ty":"glslTOP","f":"TOP","x":825,"y":100,"w":130,"h":90,"i":["tile_data","tile_txt","thumbs"],"e":[["vec0valuex","op('tile_size')['n']"],["resolutionw","op('tile_size')['w']"],["resolutionh","op('tile_size')['h']"],["vec1valuex","op('tile_size')['bx0']"],["vec1valuey","op('tile_size')['by0']"],["vec1valuez","op('tile_size')['bx1']"],["vec1valuew","op('tile_size')['by1']"],["vec2valuex","op('state')['progress']"]],"rf":["tile_shader"]},{"n":"tile_size","ty":"constantCHOP","f":"CHOP","x":300,"y":300,"w":130,"h":90,"e":[["rate","me.time.rate"],["autoexportroot","parent()"]]},{"n":"tile_spec","ty":"tableDAT","f":"DAT","x":300,"y":100,"w":130,"h":90},{"n":"am_hitnull","ty":"nullCHOP","f":"CHOP","x":-250,"y":-650,"w":130,"h":90,"i":["am_hitlogic"],"e":[["cooktype","'always' if parent().par.Audio else 'selective'"],["autoexportroot","parent()"]]},{"n":"tile_click","ty":"panelexecuteDAT","f":"DAT","x":1175,"y":-50,"w":130,"h":90,"e":[["fromop","parent()"]],"rf":["tile"]},{"n":"am_exec_hit","ty":"chopexecuteDAT","f":"DAT","x":-75,"y":-650,"w":130,"h":90,"e":[["fromop","parent()"]],"rf":["am_hitnull"]},{"n":"am_hitlogic","ty":"logicCHOP","f":"CHOP","x":-425,"y":-650,"w":130,"h":90,"i":["am_hitin"],"e":[["autoexportroot","parent()"]]},{"n":"target_exec","ty":"parameterexecuteDAT","f":"DAT","x":-425,"y":150,"w":130,"h":90,"e":[["fromop","parent()"],["op","op('util').module.target_path(parent())"]]},{"n":"tile_shader","ty":"textDAT","f":"DAT","x":825,"y":230,"w":130,"h":90,"dk":"tile_glsl"},{"n":"tile_data_cb","ty":"textDAT","f":"DAT","x":475,"y":430,"w":130,"h":90,"dk":"tile_data"},{"n":"am_param_exec","ty":"parameterexecuteDAT","f":"DAT","x":-75,"y":-800,"w":130,"h":90,"e":[["fromop","parent()"]],"rf":[".."]}],"notes":{"Target":"El módulo que controla, entre los COMPs de la misma red. Si lo renombras, lo sigue. Elegir otro módulo no borra las escenas: se aplican los parámetros que coincidan por nombre","Scene":"La escena actual; moverlo salta a ella (para un encoder o un fader). 0 = ninguna. Una escena vacía no hace nada","Scenes":"Cuántas escenas enseña el tile y recorren Next / Prev / Random / Auto","Prev":"Escena guardada anterior, en ciclo","Next":"Escena guardada siguiente, en ciclo (salta las vacías)","Random":"Una al azar, nunca la que ya está","Go1":"La escena actual; moverlo salta a ella (para un encoder o un fader). 0 = ninguna. Una escena vacía no hace nada","Go2":"La escena actual; moverlo salta a ella (para un encoder o un fader). 0 = ninguna. Una escena vacía no hace nada","Go3":"La escena actual; moverlo salta a ella (para un encoder o un fader). 0 = ninguna. Una escena vacía no hace nada","Go4":"La escena actual; moverlo salta a ella (para un encoder o un fader). 0 = ninguna. Una escena vacía no hace nada","Go5":"La escena actual; moverlo salta a ella (para un encoder o un fader). 0 = ninguna. Una escena vacía no hace nada","Go6":"La escena actual; moverlo salta a ella (para un encoder o un fader). 0 = ninguna. Una escena vacía no hace nada","Go7":"La escena actual; moverlo salta a ella (para un encoder o un fader). 0 = ninguna. Una escena vacía no hace nada","Go8":"La escena actual; moverlo salta a ella (para un encoder o un fader). 0 = ninguna. Una escena vacía no hace nada","Go9":"La escena actual; moverlo salta a ella (para un encoder o un fader). 0 = ninguna. Una escena vacía no hace nada","Go10":"La escena actual; moverlo salta a ella (para un encoder o un fader). 0 = ninguna. Una escena vacía no hace nada","Go11":"La escena actual; moverlo salta a ella (para un encoder o un fader). 0 = ninguna. Una escena vacía no hace nada","Go12":"La escena actual; moverlo salta a ella (para un encoder o un fader). 0 = ninguna. Una escena vacía no hace nada","Go13":"La escena actual; moverlo salta a ella (para un encoder o un fader). 0 = ninguna. Una escena vacía no hace nada","Go14":"La escena actual; moverlo salta a ella (para un encoder o un fader). 0 = ninguna. Una escena vacía no hace nada","Go15":"La escena actual; moverlo salta a ella (para un encoder o un fader). 0 = ninguna. Una escena vacía no hace nada","Go16":"La escena actual; moverlo salta a ella (para un encoder o un fader). 0 = ninguna. Una escena vacía no hace nada","Store":"Encendido: el siguiente pad, clic o número guarda el módulo tal como está en esa escena, y se apaga solo","Update":"Guarda los cambios en la escena actual","Storenew":"Guarda en la primera vacía de las Scenes Used; si están todas llenas, avisa","Clearscene":"Borra la escena actual del banco; el módulo se queda como está","Undo":"Deshace el último guardado, borrado o carga de un banco","Onleave":"Qué pasa con lo que has tocado sin guardar al irte a otra escena: se pierde, o se guarda en la que dejas. Opciones: Discard · Keep (store them)","Info":"Escena, escenas guardadas, parámetros que cambian, y los avisos (STORE, waiting, morphing…)","Name1":"La escena actual; moverlo salta a ella (para un encoder o un fader). 0 = ninguna. Una escena vacía no hace nada","Use1":"Apagado: Auto no la elige; con un pad o un clic se puede ir igual","Name2":"La escena actual; moverlo salta a ella (para un encoder o un fader). 0 = ninguna. Una escena vacía no hace nada","Use2":"Apagado: Auto no la elige; con un pad o un clic se puede ir igual","Name3":"La escena actual; moverlo salta a ella (para un encoder o un fader). 0 = ninguna. Una escena vacía no hace nada","Use3":"Apagado: Auto no la elige; con un pad o un clic se puede ir igual","Name4":"La escena actual; moverlo salta a ella (para un encoder o un fader). 0 = ninguna. Una escena vacía no hace nada","Use4":"Apagado: Auto no la elige; con un pad o un clic se puede ir igual","Name5":"La escena actual; moverlo salta a ella (para un encoder o un fader). 0 = ninguna. Una escena vacía no hace nada","Use5":"Apagado: Auto no la elige; con un pad o un clic se puede ir igual","Name6":"La escena actual; moverlo salta a ella (para un encoder o un fader). 0 = ninguna. Una escena vacía no hace nada","Use6":"Apagado: Auto no la elige; con un pad o un clic se puede ir igual","Name7":"La escena actual; moverlo salta a ella (para un encoder o un fader). 0 = ninguna. Una escena vacía no hace nada","Use7":"Apagado: Auto no la elige; con un pad o un clic se puede ir igual","Name8":"La escena actual; moverlo salta a ella (para un encoder o un fader). 0 = ninguna. Una escena vacía no hace nada","Use8":"Apagado: Auto no la elige; con un pad o un clic se puede ir igual","Name9":"La escena actual; moverlo salta a ella (para un encoder o un fader). 0 = ninguna. Una escena vacía no hace nada","Use9":"Apagado: Auto no la elige; con un pad o un clic se puede ir igual","Name10":"La escena actual; moverlo salta a ella (para un encoder o un fader). 0 = ninguna. Una escena vacía no hace nada","Use10":"Apagado: Auto no la elige; con un pad o un clic se puede ir igual","Name11":"La escena actual; moverlo salta a ella (para un encoder o un fader). 0 = ninguna. Una escena vacía no hace nada","Use11":"Apagado: Auto no la elige; con un pad o un clic se puede ir igual","Name12":"La escena actual; moverlo salta a ella (para un encoder o un fader). 0 = ninguna. Una escena vacía no hace nada","Use12":"Apagado: Auto no la elige; con un pad o un clic se puede ir igual","Name13":"La escena actual; moverlo salta a ella (para un encoder o un fader). 0 = ninguna. Una escena vacía no hace nada","Use13":"Apagado: Auto no la elige; con un pad o un clic se puede ir igual","Name14":"La escena actual; moverlo salta a ella (para un encoder o un fader). 0 = ninguna. Una escena vacía no hace nada","Use14":"Apagado: Auto no la elige; con un pad o un clic se puede ir igual","Name15":"La escena actual; moverlo salta a ella (para un encoder o un fader). 0 = ninguna. Una escena vacía no hace nada","Use15":"Apagado: Auto no la elige; con un pad o un clic se puede ir igual","Name16":"La escena actual; moverlo salta a ella (para un encoder o un fader). 0 = ninguna. Una escena vacía no hace nada","Use16":"Apagado: Auto no la elige; con un pad o un clic se puede ir igual","Transition":"Cut = de golpe. Morph = los números y los colores viajan de una escena a otra. Opciones: Cut · Morph","Morphunit":"Duración del morph en beats del proyecto o en segundos. Opciones: Beats · Seconds","Morphbeats":"Duración en beats. Opciones: 1/4 · 1/2 · 1 · 2 · 4 · 8 · 16 · 32","Morphtime":"Duración en segundos","Curve":"Cómo acelera y frena el morph. Opciones: Smooth · Linear · Ease In · Ease Out","Snapat":"Lo que no se puede interpolar (menús, interruptores, textos) cambia al principio, a la mitad o al final. Opciones: Start · Middle · End","Morphwhat":"Light = los números que el módulo mueve sin rehacer nada (los destinos de su Modulate) y los colores; el resto salta. All = todos los números: puede ir a tirones si el módulo recalcula algo con cada cambio. Opciones: Light (the rest jump) · All (may be heavy)","Quantize":"El pad o el clic espera al siguiente beat, compás o grupo de 4 compases. Otro pad sustituye al que espera; el mismo, lo cancela. Opciones: Nothing (now) · Next Beat · Next Bar · Next 4 Bars","Auto":"Cambio automático: cada N beats, cada N golpes de audio o los dos. Sin audio, los golpes van por beats. Opciones: Off · On Beat · On Audio Hit · On Beat + Audio Hit","Every":"Cada cuántos beats. Opciones: 1/4 · 1/2 · 1 · 2 · 4 · 8 · 16 · 32 · 64","Hitevery":"Cada cuántos golpes","Chance":"Probabilidad de que cambie en cada ocasión","Order":"En orden, ida y vuelta, o al azar sin repetir la actual. Opciones: Sequential · Ping-Pong · Random (no repeat)","Sync":"Timeline = el reloj común de la librería (cae en el mismo golpe que los demás módulos). Opciones: Timeline (project tempo) · Manual BPM","Bpm":"Tempo propio con Sync Manual","Resync":"Pone el «1» en este momento (en Timeline, para todos los módulos)","Audio":"Off: los slots de audio dejan el par tal cual; los modos de golpe vuelven a beats","Audiosource":"Input (in N) / audioCTRL (no cable)","Audioctrl":"Menú vivo: hermanos primero, después el resto del proyecto","Audioinput":"Auto (Raw si &gt; 1 kHz) / Level (0-1) / Raw Audio","Audiochan":"Con Level: canal del nivel; <code>band1..3<\/code> se usan si existen","Lowsplit":"Solo Raw","Highsplit":"Solo Raw","Audiogain":"Solo Raw; × compensación interna por banda (1 / 2,5 / 10 / 1)","Lowtrim":"Por banda, también con audioCTRL","Midtrim":"Por banda, también con audioCTRL","Hightrim":"Por banda, también con audioCTRL","Audiogate":"Por debajo, 0; encima se reescala a 0..1","Audiolag":"Lag de subida y bajada","Hitlevel":"Umbral del golpe (mínimo 0,12 s entre golpes)","Breakpause":"Sin golpes durante un rato, Auto se para también por beats","Breaktime":"Segundos sin golpes para considerarlo un break","Breakdrop":"El primer golpe tras el break cambia de escena al momento","Inbreak":"Lectura: ahora está en pausa","Levellow":"Lectura","Levelmid":"Lectura","Levelhigh":"Lectura","Levelfull":"Lectura","Hits":"Nº de golpes","Skipsetup":"Deja fuera lo que es montaje y no imagen: audio, tempo, resolución, antialias, nº de salidas, Bypass y las páginas de conexión, dispositivo o memoria","Togglepage":"Añade o quita una página entera de lo que cambian las escenas","Skippages":"Las páginas que quedan fuera","Learn":"Encendido, mueve un parámetro del módulo y se añade como excepción","Exc":"La lista de excepciones; un bloque vacío no cuenta","Exc0par":"El parámetro","Exc0do":"Ignore = las escenas no lo tocan (queda libre para la mano o un fader). Jump = cambia, pero nunca con morph. Opciones: Ignore (scenes never touch it) · Jump (no morph)","Exc0delete":"Quita esta excepción","Bankname":"Nombre del archivo; vacío = el del módulo","Savebank":"Guarda todas las escenas, con miniaturas, nombres, casillas de Auto y filtro. El mismo nombre se sobrescribe","Loadbank":"Los bancos de la carpeta. Elegir uno lo carga y vuelve a Load…; no cambia el módulo hasta que vas a una escena","Mergebank":"Encendido: las escenas cargadas van a los huecos libres y las tuyas se quedan. Apagado: lo sustituye todo","Bankfolder":"Vacía = Documentos/l1vmet3s_av/sceneCTRL","Openbanks":"Abre la carpeta en Windows (la crea si falta)","Refreshbanks":"Vuelve a leer la carpeta","Thumb":"Repite la foto de la escena actual con lo que sale ahora","Bankinfo":"Resultado del último guardado o carga","Version":"Versión del módulo","Module":"Nombre original del módulo","Docs":"Solo lectura","Author":"Firma","License":"Puedes usarlo, cambiarlo y compartirlo citando a l1vmet3s.av","Attribution":"Texto para citar","Licenseurl":"La licencia entera"},"types":{"analyzeCHOP":["Resumeix molts valors en un: mitjana, màxim, potència.","Resume muchos valores en uno: media, máximo, potencia.","Sums up many values into one: average, maximum, power."],"audiofilterCHOP":["Deixa passar una part del so: greus, mitjos o aguts.","Deja pasar una parte del sonido: graves, medios o agudos.","Lets part of the sound through: lows, mids or highs."],"chopexecuteDAT":["Executa Python quan canvia un canal: el cop d'un beat, per exemple.","Ejecuta Python cuando cambia un canal: el golpe de un beat, por ejemplo.","Runs Python when a channel changes: a beat hit, for instance."],"constantCHOP":["Números fixos o calculats amb una expressió.","Números fijos o calculados con una expresión.","Fixed numbers, or numbers computed by an expression."],"containerCOMP":["Un tros d'interfície.","Un trozo de interfaz.","A piece of interface."],"executeDAT":["Executa Python al començament o al final de cada frame, o en carregar.","Ejecuta Python al principio o al final de cada frame, o al cargar.","Runs Python at the start or end of each frame, or on load."],"fitTOP":["Encaixa la imatge en una mida respectant la proporció.","Encaja la imagen en un tamaño respetando la proporción.","Fits the image to a size keeping its aspect."],"glslTOP":["Un shader: un petit programa que s'executa per a cada píxel a la GPU.","Un shader: un pequeño programa que se ejecuta para cada píxel en la GPU.","A shader: a small program run for every pixel on the GPU."],"inCHOP":["Entrada de números del mòdul.","Entrada de números del módulo.","The module's number input."],"lagCHOP":["Suavitza un senyal: atac i caiguda.","Suaviza una señal: ataque y caída.","Smooths a signal: attack and release."],"logicCHOP":["Converteix un valor en 0 o 1 segons un llindar.","Convierte un valor en 0 o 1 según un umbral.","Turns a value into 0 or 1 by a threshold."],"mathCHOP":["Opera amb canals: multiplica, suma, canvia de rang.","Opera con canales: multiplica, suma, cambia de rango.","Operates on channels: multiplies, adds, remaps."],"mergeCHOP":["Ajunta canals de diversos CHOP.","Junta canales de varios CHOP.","Joins channels from several CHOPs."],"nullCHOP":["No fa res: és el punt net d'on llegeixen els altres.","No hace nada: es el punto limpio de donde leen los demás.","Does nothing: it's the clean point others read from."],"nullTOP":["No fa res: el punt net d'on llegeixen els altres.","No hace nada: el punto limpio de donde leen los demás.","Does nothing: the clean point others read from."],"outCHOP":["Sortida de números del mòdul.","Salida de números del módulo.","The module's number output."],"panelexecuteDAT":["Executa Python quan es toca una interfície.","Ejecuta Python cuando se toca una interfaz.","Runs Python when an interface is touched."],"parameterexecuteDAT":["Executa Python quan canvia un paràmetre del panell.","Ejecuta Python cuando cambia un parámetro del panel.","Runs Python when a panel parameter changes."],"scriptTOP":["Una imatge calculada amb numpy: gairebé sempre dades.","Una imagen calculada con numpy: casi siempre datos.","An image computed with numpy: nearly always data."],"selectCHOP":["Tria canals d'un altre CHOP.","Elige canales de otro CHOP.","Picks channels from another CHOP."],"selectTOP":["Agafa la imatge d'un altre TOP, també de fora del mòdul.","Toma la imagen de otro TOP, también de fuera del módulo.","Takes the image of another TOP, even outside the module."],"tableDAT":["Una taula de files i columnes.","Una tabla de filas y columnas.","A table of rows and columns."],"textDAT":["Text: codi Python, un shader o una nota.","Texto: código Python, un shader o una nota.","Text: Python code, a shader or a note."],"textTOP":["Dibuixa text com a imatge.","Dibuja texto como imagen.","Draws text as an image."]}}</script>
+</main>
+<div class="wrap"><footer><span>l1vmet3s.av · <a href="https://github.com/l1vmet3s/touchdesigner">GitHub</a></span><span class="cc"><b>CC BY 4.0</b> <span data-l="ca" lang="ca"><a href="https://creativecommons.org/licenses/by/4.0/deed.ca">Creative Commons Reconeixement 4.0</a></span><span data-l="es" lang="es"><a href="https://creativecommons.org/licenses/by/4.0/deed.es">Creative Commons Reconocimiento 4.0</a></span><span data-l="en" lang="en"><a href="https://creativecommons.org/licenses/by/4.0/deed.en">Creative Commons Attribution 4.0</a></span></span></footer></div>
+<script src="docs.js"></script>
+</body>
+</html>
