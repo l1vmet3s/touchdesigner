@@ -1139,6 +1139,25 @@
    ]
   },
   {
+   "name": "mapOUT",
+   "cat": "OUT",
+   "version": "1.0.0",
+   "file": "tox/OUT/mapOUT.tox",
+   "size": 83542,
+   "sha256": "7974b4ba6e9c55c28a88eab2df61fe2ba62ab0fa6351201a4aae444b04f0ca41",
+   "what": {
+    "ca": "Mapping de projecció: col·loca la imatge sobre façanes, caixes o columnes arrossegant les cantonades, amb corbes, màscares i fusió entre projectors.",
+    "es": "Mapping de proyección: coloca la imagen sobre fachadas, cajas o columnas arrastrando las esquinas, con curvas, máscaras y fusión entre proyectores.",
+    "en": "Projection mapping: fit the image onto façades, boxes or columns by dragging corners, with curves, masks and blending between projectors."
+   },
+   "date": "2026-12-04",
+   "news": {
+    "ca": "Mòdul nou. Mapping de projecció amb finestra pròpia: trossos d'imatge amb les quatre cantonades en perspectiva, corbes, retalls, màscares, color i fusió entre projectors. Cada sala es desa en un fitxer.",
+    "es": "Módulo nuevo. Mapping de proyección con ventana propia: trozos de imagen con las cuatro esquinas en perspectiva, curvas, recortes, máscaras, color y fusión entre proyectores. Cada sala se guarda en un archivo.",
+    "en": "New module. Projection mapping with its own window: pieces of image with four-corner perspective, curves, cut-outs, masks, colour and blending between projectors. Each venue is saved to a file."
+   }
+  },
+  {
    "name": "ledOUT",
    "cat": "OUT",
    "version": "1.1.1",

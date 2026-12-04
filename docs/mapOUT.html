@@ -1,0 +1,2725 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>mapOUT · l1vmet3s.av</title>
+<meta name="description" content="Projection mapping: fit the image onto façades, boxes or columns by dragging corners, with curves, masks and blending between projectors.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Redaction+35:ital,wght@0,400;0,700;1,400&family=Datatype:wdth,wght@50..100,100..900&display=swap">
+<link rel="stylesheet" href="docs.css">
+<link rel="alternate" type="application/rss+xml" title="l1vmet3s.av" href="feed-en.xml">
+</head>
+<body>
+<div class="top"><div class="wrap"><a class="brand" href="index.html">l1vmet3s<span>.av</span></a><nav><a href="index.html" aria-current="page"><span data-l="ca" lang="ca">Mòduls</span><span data-l="es" lang="es">Módulos</span><span data-l="en" lang="en">Modules</span></a><a href="news.html"><span data-l="ca" lang="ca">Novetats</span><span data-l="es" lang="es">Novedades</span><span data-l="en" lang="en">News</span></a><a href="start.html"><span data-l="ca" lang="ca">Començar</span><span data-l="es" lang="es">Empezar</span><span data-l="en" lang="en">Start</span></a><a href="concepts.html"><span data-l="ca" lang="ca">Idees</span><span data-l="es" lang="es">Ideas</span><span data-l="en" lang="en">Ideas</span></a><a href="method.html"><span data-l="ca" lang="ca">Taller</span><span data-l="es" lang="es">Taller</span><span data-l="en" lang="en">Workshop</span></a><a href="contact.html"><span data-l="ca" lang="ca">Contacte</span><span data-l="es" lang="es">Contacto</span><span data-l="en" lang="en">Contact</span></a></nav>
+<div class="langs" role="group" aria-label="Idioma"><button data-lang="ca">CA</button><button data-lang="es">ES</button><button data-lang="en">EN</button></div></div></div>
+<main>
+<div class="r-out"><header class="wrap mh"><div class="crumb"><a href="index.html"><span data-l="ca" lang="ca">Mòduls</span><span data-l="es" lang="es">Módulos</span><span data-l="en" lang="en">Modules</span></a><span>/</span><a href="index.html?fam=OUT#moduls">OUT</a></div>
+<h1>map<i>OUT</i></h1><p class="lead"><span data-l="ca" lang="ca">Mapping de projecció: col·loca la imatge sobre façanes, caixes o columnes arrossegant les cantonades, amb corbes, màscares i fusió entre projectors.</span><span data-l="es" lang="es">Mapping de proyección: coloca la imagen sobre fachadas, cajas o columnas arrastrando las esquinas, con curvas, máscaras y fusión entre proyectores.</span><span data-l="en" lang="en">Projection mapping: fit the image onto façades, boxes or columns by dragging corners, with curves, masks and blending between projectors.</span></p>
+<div class="facts"><span>v<b>1.0.0</b></span><span><b>104</b> <span data-l="ca" lang="ca">controls</span><span data-l="es" lang="es">controles</span><span data-l="en" lang="en">controls</span></span><span><b>66</b> <span data-l="ca" lang="ca">operadors</span><span data-l="es" lang="es">operadores</span><span data-l="en" lang="en">operators</span></span><span><b>2664</b> <span data-l="ca" lang="ca">línies de codi</span><span data-l="es" lang="es">líneas de código</span><span data-l="en" lang="en">lines of code</span></span><span><b>81</b> KB</span></div><div class="getbar"><a class="btn primary" href="../tox/OUT/mapOUT.tox" download><span data-l="ca" lang="ca">Baixa</span><span data-l="es" lang="es">Descargar</span><span data-l="en" lang="en">Download</span> mapOUT.tox</a><a class="btn" href="news.html#mapOUT-1.0.0"><span data-l="ca" lang="ca">Què hi ha de nou</span><span data-l="es" lang="es">Qué hay de nuevo</span><span data-l="en" lang="en">What's new</span></a><a class="btn" href="https://github.com/l1vmet3s/touchdesigner/issues/new?template=bug.yml&amp;title=mapOUT:+&amp;module=mapOUT&amp;version=1.0.0"><span data-l="ca" lang="ca">Alguna cosa falla?</span><span data-l="es" lang="es">¿Algo falla?</span><span data-l="en" lang="en">Something wrong?</span></a></div></header>
+<div class="wrap mbody"><aside class="rail"><ol><li><a href="#look"><span data-l="ca" lang="ca">Mirar</span><span data-l="es" lang="es">Mirar</span><span data-l="en" lang="en">Look</span></a></li><li><a href="#use"><span data-l="ca" lang="ca">Usar</span><span data-l="es" lang="es">Usar</span><span data-l="en" lang="en">Use</span></a></li><li><a href="#pars"><span data-l="ca" lang="ca">Paràmetres</span><span data-l="es" lang="es">Parámetros</span><span data-l="en" lang="en">Parameters</span></a></li><li><a href="#understand"><span data-l="ca" lang="ca">Entendre</span><span data-l="es" lang="es">Entender</span><span data-l="en" lang="en">Understand</span></a></li><li><a href="#inside"><span data-l="ca" lang="ca">Per dins</span><span data-l="es" lang="es">Por dentro</span><span data-l="en" lang="en">Inside</span></a></li><li><a href="#workshop"><span data-l="ca" lang="ca">Taller</span><span data-l="es" lang="es">Taller</span><span data-l="en" lang="en">Workshop</span></a></li></ol></aside><div>
+<section id="look" aria-label="Look">
+<div class="mimg"><img src="img/mapOUT.webp" width="1520" height="820" alt="mapOUT"></div>
+<div class="ports"><ul><li><b>in1</b><span class="fm">TOP</span><em>Image 1</em></li><li><b>in2</b><span class="fm">TOP</span><em>Image 2</em></li><li><b>in3</b><span class="fm">TOP</span><em>Image 3</em></li><li><b>in4</b><span class="fm">TOP</span><em>Image 4</em></li></ul><div class="bx">mapOUT</div><ul class="o"><li><b>out1</b><span class="fm">TOP</span><em>Mapped image</em></li></ul></div></section>
+<section id="use"><div class="sec-head"><h2><span data-l="ca" lang="ca">Usar</span><span data-l="es" lang="es">Usar</span><span data-l="en" lang="en">Use</span></h2></div><div class="stackv">
+<div class="try"><b><span data-l="ca" lang="ca">Prova això</span><span data-l="es" lang="es">Prueba esto</span><span data-l="en" lang="en">Try this</span></b><p><span data-l="ca" lang="ca">Sense projector: obre la finestra amb <code>Open / Close Editor</code>, posa <code>Test Card</code> a Input i arrossega una cantonada. Després activa <code>Mouse Lines</code> i mira la sortida del node mentre mous el ratolí.</span><span data-l="es" lang="es">Sin proyector: abre la ventana con <code>Open / Close Editor</code>, pon <code>Test Card</code> en Input y arrastra una esquina. Después activa <code>Mouse Lines</code> y mira la salida del nodo mientras mueves el ratón.</span><span data-l="en" lang="en">No projector needed: open the window with <code>Open / Close Editor</code>, set <code>Test Card</code> to Input and drag a corner. Then turn on <code>Mouse Lines</code> and watch the node&#x27;s output as you move the mouse.</span></p></div>
+<p class="esn"><span data-l="ca" lang="ca">Aquesta part és en castellà.</span><span data-l="es" lang="es"></span><span data-l="en" lang="en">This part is in Spanish.</span></p>
+<div class="md" lang="es"><ol><li>Arrastrar <code>tox/OUT/mapOUT.tox</code>, conectar la imagen a la primera entrada y <a href="videoOUT.html"><code>videoOUT</code></a> a la salida.</li><li>En la página <b>Output</b>, la resolución del proyector.</li><li><b>Open / Close Editor</b>. Con <b>Card out</b> se enfoca y se cuadra el proyector; con <b>Card in</b> se ve cómo se deforma la imagen.</li><li>En <b>OUTPUT</b> → <b>Points</b>, arrastrar las cuatro esquinas hasta que coincidan con la pared. En <b>INPUT</b>, elegir qué trozo de imagen enseña ese slice.</li><li><b>+ Slice</b> para la siguiente superficie. <b>+ Mask</b> para lo que no debe recibir luz (una ventana, una puerta).</li><li>Superficie curva: <b>Warp</b>, subir columnas o filas y mover los puntos. Forma irregular: <b>Shape</b>.</li><li><b>Setup</b> → Name → <b>Save Setup</b>. Y <b>Lock shapes</b> antes del directo.</li></ol>
+<p><b>Dos proyectores</b>: dos mapOUT con la misma entrada. A cada uno se le da su trozo con unos píxeles en común, y ese número va en Blend Right del de la izquierda y en Blend Left del de la derecha. Con <b>Identify</b> en los dos, ajustar Blend Gamma hasta que la zona común se vea igual y, con la imagen en negro, Black Level.</p>
+<p><b>Teclas</b> (con el ratón en el lienzo):</p>
+<div class="table-wrap"><table><thead><tr><th>Tecla</th><th>Qué hace</th></tr></thead><tbody><tr><td>I, O</td><td>INPUT, OUTPUT</td></tr><tr><td>P, T, W, H</td><td>Points, Transform, Warp, Shape</td></tr><tr><td>Flechas</td><td>Mueven 1 px el slice o los puntos elegidos. Con Shift, 10; con Ctrl, 0,1</td></tr><tr><td>Shift + clic</td><td>Elige más puntos</td></tr><tr><td>Shift, Alt, Ctrl al arrastrar</td><td>En Transform: recto o sin perder la proporción, desde el centro (o copia al mover), sin imán</td></tr><tr><td>Ctrl + A, Ctrl + D</td><td>Todos los puntos, duplicar</td></tr><tr><td>Ctrl + Z, Ctrl + Y</td><td>Deshacer, rehacer</td></tr><tr><td>Supr</td><td>Borra el slice o, en Shape, los puntos elegidos</td></tr><tr><td>C</td><td>En Shape: punto curvo o esquina</td></tr><tr><td>M</td><td>Máscara nueva</td></tr><tr><td>S, F, G, X</td><td>Imán, encajar la vista, rejilla, líneas del ratón</td></tr><tr><td>Esc</td><td>Suelta lo que se arrastra y lo deja como estaba</td></tr><tr><td>Rueda, botón central, Espacio + arrastrar</td><td>Zoom y mover la vista</td></tr></tbody></table></div>
+<p><b>Export</b>: COMP vacío → build1 → build2 → unos frames después, build3 y guardar en la misma llamada → <code>tools/sign_tox.py</code> → cargar en frío. build3 borra los slices: nunca sobre la instancia de un montaje.</p>
+<p><b>Límites</b>: 64 slices; 16 × 16 divisiones de malla; dos máscaras invertidas no suman ventanas (cada una tapa la de la otra: para varias ventanas, recortar los slices); el deshacer se pierde al cerrar el proyecto.</p></div>
+<h3><span data-l="ca" lang="ca">Va bé amb</span><span data-l="es" lang="es">Va bien con</span><span data-l="en" lang="en">Goes well with</span></h3><div class="mate"><a class="r-out" href="videoOUT.html">videoOUT</a><a class="r-ctrl" href="libraryCTRL.html">libraryCTRL</a></div>
+</div></section>
+<section id="pars"><div class="sec-head"><h2><span data-l="ca" lang="ca">Paràmetres</span><span data-l="es" lang="es">Parámetros</span><span data-l="en" lang="en">Parameters</span></h2></div><p class="hint" style="margin-bottom:16px"><span data-l="ca" lang="ca">El panell real del mòdul amb els seus valors per defecte. Prem una fila per saber què fa; les notes són en castellà.</span><span data-l="es" lang="es">El panel real del módulo con sus valores por defecto. Pulsa una fila para saber qué hace.</span><span data-l="en" lang="en">The module's real panel with its default values. Press a row to see what it does; notes are in Spanish.</span></p><div class="pp" id="panel"></div></section>
+<section id="understand"><div class="sec-head"><h2><span data-l="ca" lang="ca">Entendre</span><span data-l="es" lang="es">Entender</span><span data-l="en" lang="en">Understand</span></h2></div><div class="stackv"><p class="big"><span data-l="ca" lang="ca">Cada tros d&#x27;imatge es pinta sobre una malla elàstica. Mous els punts i la targeta gràfica hi estira la imatge respectant la perspectiva, com si l&#x27;enganxessis a la paret.</span><span data-l="es" lang="es">Cada trozo de imagen se pinta sobre una malla elástica. Mueves los puntos y la tarjeta gráfica estira la imagen respetando la perspectiva, como si la pegaras a la pared.</span><span data-l="en" lang="en">Each piece of the image is painted on an elastic mesh. You move the points and the graphics card stretches the image with correct perspective, as if you were pasting it on the wall.</span></p>
+<h3><span data-l="ca" lang="ca">Les idees que hi ha a sota</span><span data-l="es" lang="es">Las ideas que hay debajo</span><span data-l="en" lang="en">The ideas underneath</span></h3><div class="mate"><a href="concepts.html#cost"><span data-l="ca" lang="ca">El que no es veu no gasta</span><span data-l="es" lang="es">Lo que no se ve no gasta</span><span data-l="en" lang="en">What isn't seen costs nothing</span></a><a href="concepts.html#textures"><span data-l="ca" lang="ca">Imatges com a dades</span><span data-l="es" lang="es">Imágenes como datos</span><span data-l="en" lang="en">Images as data</span></a></div>
+</div></section>
+<section id="inside"><div class="sec-head"><h2><span data-l="ca" lang="ca">Per dins</span><span data-l="es" lang="es">Por dentro</span><span data-l="en" lang="en">Inside</span></h2></div><div class="netbar" id="netbar"></div><div class="inside"><div class="net" id="net"></div><aside class="info" id="netinfo" aria-live="polite"></aside></div>
+<div style="margin-top:24px"><p class="esn"><span data-l="ca" lang="ca">Aquesta part és en castellà.</span><span data-l="es" lang="es"></span><span data-l="en" lang="en">This part is in Spanish.</span></p>
+<details class="fold "><summary>El recorrido de la señal <small>esquema en texto</small></summary><div class="in md"><pre class="code">in1 … in4 (sin cable = empty) ─┐
+card_in … card_in4 ────────────┴→ src_sw … src_sw4  (imagen, carta de ajuste o nada: la que no usa ningún slice no se procesa)
+                                        │
+mesh  (Script TOP: 49 × 49 vértices por slice) ─┐
+look  (Script TOP: opacidad efectiva y elegido) ─┼→ map_mat (GLSL MAT) → map_geo (una malla por slice) → map_render ─┐
+shape (Script TOP: color, fusión y contornos) ──┘                                    map_cam ↗          card_out ───┴→ out_sw
+out_sw → over (rejilla y cruz del ratón) → over_sw → null_out → out1
+
+state  (Constant: nº de slices, tamaño de la salida y de cada entrada)      cursor (Constant: posición del ratón)
+util   (toda la lógica)    parexec (pars → util)    exec (al cargar → sync; cada frame → tick)
+
+Ventana (solo abierta): win (Window COMP) → editor (Container)
+  side   = null_side   ← side_glsl ← side_data (cajas) + side_txt (textos)
+  canvas = null_canvas ← canvas_glsl ← ed_src (entrada o salida) + items_render (líneas y tiradores) + canvas_txt (nombres)
+  tabs   = pestañas      params = Parameter COMP con la página elegida
+  canvas_exec, side_exec, tabs_exec (Panel Execute) y keys (Keyboard In) → util      ed_state (Constant: vista y contadores)</pre></div></details>
+<details class="fold "><summary>Operador a operador <small>configuración clave</small></summary><div class="in md"><div class="table-wrap"><table><thead><tr><th>Operador</th><th>Configuración clave</th></tr></thead><tbody><tr><td><code>in1</code> … <code>in4</code></td><td>Por defecto, <code>empty</code> (16 × 16 transparente)</td></tr><tr><td><code>src_sw</code> … <code>src_sw4</code></td><td><code>index</code> = <code>util.route()</code>: 0 imagen, 1 carta de ajuste, 2 nada. Una entrada que no usa ningún slice no se procesa</td></tr><tr><td><code>mesh</code></td><td>Script TOP rgba32f: 49 × 49 vértices por slice, seguidos en filas de 1024. Cada uno, posición <b>homogénea</b> (x·w, y·w, w): la GPU interpola la imagen con la perspectiva exacta</td></tr><tr><td><code>look</code></td><td>Script TOP: opacidad efectiva (On, Solo, Opacity) y slice elegido. Aparte de <code>mesh</code> para que un fader no rehaga la malla</td></tr><tr><td><code>shape</code></td><td>Script TOP: por slice, 4 texeles de cabecera (contorno; tono y marcas; ganancias y entrada; fusión) y sus lados en grupos de 8 con su caja</td></tr><tr><td><code>map_geo</code></td><td>Grid SOP de 49 × 49 instanciado <code>slices</code> veces (cuenta manual); <code>map_mat</code> sin profundidad y con mezcla premultiplicada: el orden de la lista es el de pintado</td></tr><tr><td><code>map_mat</code></td><td>Entradas con mipmap y anisotropía 8x; <code>mesh</code>, <code>look</code> y <code>shape</code> con <code>nearest</code></td></tr><tr><td><code>map_render</code></td><td>Antialias 8x (los bordes entre slices no dejan costura); resolución y fondo por expresión</td></tr><tr><td><code>card_in*</code>, <code>card_out</code></td><td>El mismo shader de carta de ajuste, al tamaño de cada entrada y al de la salida</td></tr><tr><td><code>over</code>, <code>over_sw</code></td><td>Rejilla y cruz del ratón. Apagadas, <code>over</code> no se procesa</td></tr><tr><td><code>state</code>, <code>cursor</code></td><td>Constant CHOPs que solo se escriben al cambiar. La cruz va aparte para que mover el ratón no recalcule nada más</td></tr><tr><td><code>parexec</code></td><td>Parameter Execute sobre <code>..</code>, <code>* ^Status ^Setupstate</code>, con <code>valueschanged</code> (los cambios del frame juntos)</td></tr><tr><td><code>exec</code></td><td><code>onStart</code> y <code>onCreate</code> → <code>sync</code>; cada frame, <code>tick</code> (¿ha cambiado el nº de bloques?) y cada 30, tamaños y cables</td></tr><tr><td><code>win</code></td><td><code>winop</code> vacío salvo mientras está abierta; 1520 × 820, <code>dpiscaling</code> native, Always on Top</td></tr><tr><td><code>editor</code></td><td><code>side</code> 232 px, <code>canvas</code> lo que quede, <code>tabs</code> + <code>params</code> 420 px. <code>util.fit_panels</code> los recoloca al cambiar la ventana</td></tr><tr><td><code>params</code></td><td>Parameter COMP con <code>pagenames</code> Off y <code>pagescope</code> = la pestaña elegida</td></tr><tr><td><code>keys</code></td><td>Keyboard In con <code>panels = editor/canvas</code>: solo escucha con el lienzo activo</td></tr></tbody></table></div>
+<h3>La forma de un slice</h3>
+<p>Vive en su propio bloque de la lista (<code>Slicekgeo</code>), como JSON en fracciones. Así viaja con el <code>.tox</code>, con copiar y pegar y con libraryCTRL, y vale para cualquier resolución.</p>
+<div class="table-wrap"><table><thead><tr><th>Clave</th><th>Qué es</th></tr></thead><tbody><tr><td><code>i</code></td><td>Trozo de entrada: centro x, y, ancho, alto y giro</td></tr><tr><td><code>q</code></td><td>Las cuatro esquinas en la salida: TL, TR, BR, BL</td></tr><tr><td><code>fx</code>, <code>fy</code></td><td>Reflejos</td></tr><tr><td><code>w</code></td><td>Malla: modo (<code>m</code>), columnas (<code>c</code>), filas (<code>r</code>), puntos (<code>p</code>) y tiradores puestos a mano (<code>t</code>). Los puntos están en el cuadrado del slice <b>antes</b> de la perspectiva</td></tr><tr><td><code>o</code>, <code>inv</code>, <code>s</code></td><td>Recorte: puntos (x, y, curvo o no), invertido y borde suave</td></tr><tr><td><code>k</code></td><td>1 = máscara</td></tr><tr><td><code>c</code>, <code>key</code>, <code>bg</code></td><td>Color, Is Key, Black Background</td></tr><tr><td><code>e</code></td><td>Fusión izquierda, derecha, arriba y abajo, en píxeles de la entrada</td></tr><tr><td><code>n</code></td><td>Entrada (0 = <code>in1</code>)</td></tr></tbody></table></div></div></details>
+</div>
+</section>
+<section id="workshop"><div class="sec-head"><h2><span data-l="ca" lang="ca">Taller</span><span data-l="es" lang="es">Taller</span><span data-l="en" lang="en">Workshop</span></h2></div><div class="stackv">
+<h3><span data-l="ca" lang="ca">El codi</span><span data-l="es" lang="es">El código</span><span data-l="en" lang="en">The code</span></h3><div><details class="fold src" id="src-exec"><summary><code>exec</code> <small>python · 30 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python">def onStart():
+	op(&#x27;util&#x27;).module.on_start(me.parent())
+	return
+
+def onCreate():
+	op(&#x27;util&#x27;).module.on_start(me.parent())
+	return
+
+def onExit():
+	return
+
+def onFrameStart(frame):
+	op(&#x27;util&#x27;).module.tick(me.parent())
+	return
+
+def onFrameEnd(frame):
+	return
+
+def onPlayStateChange(state):
+	return
+
+def onDeviceChange():
+	return
+
+def onProjectPreSave():
+	return
+
+def onProjectPostSave():
+	return
+</pre></details><details class="fold src" id="src-util"><summary><code>util</code> <small>python · 2190 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python"># mapOUT util — fase 1: slices, perspectiva, página Selected. Por frame solo se mira si cambió el nº de slices.
+# Forma de un slice (JSON en SliceKgeo, fracciones 0..1, origen arriba a la izquierda):
+#   i = [x, y, w, h, giro en grados] del trozo de entrada (x, y = centro);  q = [x, y] de TL, TR, BR, BL en la salida
+#   fx, fy = volteos. Vacío = la imagen entera en toda la salida.
+#   w = subdivisiones {m: 0 Linear / 1 Bezier, c, r: columnas y filas, p: x y de cada punto (por filas) en el cuadrado unidad, ANTES de
+#       la perspectiva de q, t: tiradores puestos a mano {punto: [tangente en u, tangente en v]}}. Sin w = plano, sin subdividir.
+#   o = contorno [x, y, 1 si curvo] en el cuadrado unidad, inv = 1 lo de dentro es lo que se quita, s = borde suave en px de la salida.
+#   n = entrada que enseña (0 = in1, la que hay si falta).
+#   k = 1: mascara = negro con la forma de o (inv: negro por fuera), en su sitio de la lista: tapa lo que tiene debajo.
+#   c = color [brillo, contraste, gamma, r, g, b] (1 = igual), key = 1: el alfa en blanco, bg = 1: negro opaco detras.
+#   e = fusion con otro proyector [izquierda, derecha, arriba, abajo] en px de la ENTRADA: el mismo numero en los dos proyectores.
+import json
+import os
+import numpy as np
+
+MAXS = 64
+GRID, MAXD, TEXW, NIN = 49, 16, 1024, 4
+FIELDS = (&#x27;name&#x27;, &#x27;on&#x27;, &#x27;opacity&#x27;, &#x27;solo&#x27;, &#x27;geo&#x27;)
+FULLQ = [[0.0, 0.0], [1.0, 0.0], [1.0, 1.0], [0.0, 1.0]]
+CORNERS = (&#x27;Tl&#x27;, &#x27;Tr&#x27;, &#x27;Br&#x27;, &#x27;Bl&#x27;)
+SEL = (&#x27;Source&#x27;, &#x27;Inx&#x27;, &#x27;Iny&#x27;, &#x27;Inw&#x27;, &#x27;Inh&#x27;, &#x27;Inrot&#x27;, &#x27;Flipx&#x27;, &#x27;Flipy&#x27;, &#x27;Boxx&#x27;, &#x27;Boxy&#x27;, &#x27;Boxw&#x27;, &#x27;Boxh&#x27;,
+	   &#x27;Tlx&#x27;, &#x27;Tly&#x27;, &#x27;Trx&#x27;, &#x27;Try&#x27;, &#x27;Brx&#x27;, &#x27;Bry&#x27;, &#x27;Blx&#x27;, &#x27;Bly&#x27;, &#x27;Warpmode&#x27;, &#x27;Warpcols&#x27;, &#x27;Warprows&#x27;, &#x27;Cutinvert&#x27;, &#x27;Soft&#x27;)
+CPARS = (&#x27;Cbright&#x27;, &#x27;Ccontrast&#x27;, &#x27;Cgamma&#x27;, &#x27;Cred&#x27;, &#x27;Cgreen&#x27;, &#x27;Cblue&#x27;)
+BPARS = (&#x27;Blendl&#x27;, &#x27;Blendr&#x27;, &#x27;Blendt&#x27;, &#x27;Blendb&#x27;)
+COLOR = CPARS + BPARS + (&#x27;Iskey&#x27;, &#x27;Blackbg&#x27;)
+SEL = SEL + COLOR
+PROJ = (&#x27;Projbright&#x27;, &#x27;Projcontrast&#x27;, &#x27;Projgamma&#x27;, &#x27;Projred&#x27;, &#x27;Projgreen&#x27;, &#x27;Projblue&#x27;)
+SETUP_OUT = PROJ + (&#x27;Edgegamma&#x27;, &#x27;Edgepower&#x27;, &#x27;Edgelum&#x27;, &#x27;Blackr&#x27;, &#x27;Blackg&#x27;, &#x27;Blackb&#x27;, &#x27;Backgroundr&#x27;, &#x27;Backgroundg&#x27;, &#x27;Backgroundb&#x27;, &#x27;Backgrounda&#x27;)
+WMODES = (&#x27;linear&#x27;, &#x27;bezier&#x27;)
+STATE = {}
+SHAPES = {&#x27;Shapenone&#x27;: [p + [0] for p in FULLQ], &#x27;Shapetri&#x27;: [[0.5, 0, 0], [1, 1, 0], [0, 1, 0]],
+		  &#x27;Shapehex&#x27;: [[0.25, 0, 0], [0.75, 0, 0], [1, 0.5, 0], [0.75, 1, 0], [0.25, 1, 0], [0, 0.5, 0]],
+		  &#x27;Shapecircle&#x27;: [[0.5 + 0.5 * float(np.sin(a * np.pi / 4)), 0.5 - 0.5 * float(np.cos(a * np.pi / 4)), 1] for a in range(8)]}
+
+
+def state(comp):
+	return STATE.setdefault(comp.path, {&#x27;frame&#x27;: 0})
+
+
+# ---- tamaños
+def project_size():
+	win = op(&#x27;/perform&#x27;)
+	c = win.par.winop.eval() if win is not None else None
+	if c is not None and hasattr(c.par, &#x27;w&#x27;):
+		return int(c.par.w.eval()), int(c.par.h.eval())
+	return 1280, 720
+
+
+def size(comp):
+	if comp.par.Outres.eval() == &#x27;custom&#x27;:
+		return int(comp.par.Outsize1.eval()), int(comp.par.Outsize2.eval())
+	return project_size()
+
+
+def connected(comp):
+	return tuple(bool(c.connections) for c in comp.inputConnectors)
+
+
+def used(comp):
+	&quot;&quot;&quot;Que entradas enseña algun slice.&quot;&quot;&quot;
+	out = [False] * NIN
+	for k in range(count(comp)):
+		txt = bp(comp, k, &#x27;geo&#x27;).eval()
+		if &#x27;&quot;k&quot;:1&#x27; not in txt:
+			out[next((j for j in range(1, NIN) if &#x27;&quot;n&quot;:%d&#x27; % j in txt), 0)] = True
+	return tuple(out)
+
+
+def route(comp, j):
+	&quot;&quot;&quot;Entrada j: 0 la imagen, 1 la carta de ajuste, 2 nada (no la usa ningun slice: no cocina).&quot;&quot;&quot;
+	return (1 if comp.par.Testcard.eval() == &#x27;input&#x27; else 0) if used(comp)[j] else 2
+
+
+def in_sizes(comp):
+	&quot;&quot;&quot;Tamaño de cada entrada. Las que no se usan no se miran: leer su tamaño las haria cocinar.&quot;&quot;&quot;
+	out, z = [], size(comp)
+	for j, (c, u) in enumerate(zip(connected(comp), used(comp))):
+		t = comp.op(&#x27;in%d&#x27; % (j + 1))
+		out.append((t.width, t.height) if c and u and t.width &gt; 0 and t.height &gt; 0 else z)
+	return tuple(out)
+
+
+def src_size(comp, g=None):
+	&quot;&quot;&quot;Tamaño de la entrada de un slice (por defecto, el elegido).&quot;&quot;&quot;
+	g = get_geo(comp, sel(comp)) if g is None else g
+	return (state(comp).get(&#x27;in&#x27;) or in_sizes(comp))[g.get(&#x27;n&#x27;, 0)]
+
+
+def state_sizes(comp):
+	st = comp.op(&#x27;state&#x27;)
+	return int(st[&#x27;slices&#x27;].eval()), [(st[&#x27;in%dw&#x27; % (j + 1)].eval(), st[&#x27;in%dh&#x27; % (j + 1)].eval()) for j in range(NIN)], (st[&#x27;outw&#x27;].eval(), st[&#x27;outh&#x27;].eval())
+
+
+# ---- la forma de un slice
+def parse(text):
+	g = {&#x27;i&#x27;: [0.5, 0.5, 1.0, 1.0, 0.0], &#x27;q&#x27;: [list(p) for p in FULLQ], &#x27;fx&#x27;: 0, &#x27;fy&#x27;: 0}
+	if text:
+		try:
+			g.update(json.loads(text))
+		except Exception as e:
+			print(&#x27;mapOUT: forma ilegible, se usa la completa:&#x27;, e)
+	return g
+
+
+def dump(g):
+	def rnd(v):
+		if isinstance(v, (list, tuple)):
+			return [rnd(x) for x in v]
+		return round(v, 7) if isinstance(v, float) else v
+	return json.dumps({k: rnd(v) for k, v in g.items()}, separators=(&#x27;,&#x27;, &#x27;:&#x27;))
+
+
+def count(comp):
+	return comp.seq.Slice.numBlocks
+
+
+def sel(comp):
+	return min(max(int(comp.par.Select.eval()), 1), count(comp)) - 1
+
+
+def bp(comp, k, f):
+	return getattr(comp.par, &#x27;Slice%d%s&#x27; % (k, f))
+
+
+def get_geo(comp, k):
+	return parse(bp(comp, k, &#x27;geo&#x27;).eval())
+
+
+def set_geo(comp, k, g):
+	put(bp(comp, k, &#x27;geo&#x27;), dump(g))
+
+
+def put(p, v):
+	if p.eval() != v:
+		p.val = v
+
+
+# ---- perspectiva
+def homography(q):
+	&quot;&quot;&quot;3 x 3 del cuadrado unidad a las 4 esquinas, o None si el cuadrilatero no es convexo (cruzado o con un pico hacia dentro).&quot;&quot;&quot;
+	(x0, y0), (x1, y1), (x2, y2), (x3, y3) = q
+	dx1, dx2, sx = x1 - x2, x3 - x2, x0 - x1 + x2 - x3
+	dy1, dy2, sy = y1 - y2, y3 - y2, y0 - y1 + y2 - y3
+	det = dx1 * dy2 - dx2 * dy1
+	if abs(det) &lt; 1e-9:
+		return None
+	g = (sx * dy2 - dx2 * sy) / det
+	h = (dx1 * sy - sx * dy1) / det
+	if min(1.0, 1.0 + g, 1.0 + h, 1.0 + g + h) &lt; 1e-3:
+		return None
+	return np.array([[x1 - x0 + g * x1, x3 - x0 + h * x3, x0],
+					 [y1 - y0 + g * y1, y3 - y0 + h * y3, y0],
+					 [g, h, 1.0]])
+
+
+def project(q, u, v):
+	&quot;&quot;&quot;(X, Y, W) homogeneos de los puntos (u, v) del slice. Sin perspectiva posible, bilineal.&quot;&quot;&quot;
+	H = homography(q)
+	if H is None:
+		P = [(1 - u) * (1 - v) * q[0][a] + u * (1 - v) * q[1][a] + u * v * q[2][a] + (1 - u) * v * q[3][a] for a in (0, 1)]
+		return np.stack([P[0], P[1], np.ones_like(u)], -1)
+	return np.stack([u, v, np.ones_like(u)], -1) @ H.T
+
+
+def unproject(q, N, guess):
+	&quot;&quot;&quot;Lo contrario de project: puntos de la salida (…, 2) -&gt; cuadrado unidad. None si alguno cae detras del horizonte.&quot;&quot;&quot;
+	H = homography(q)
+	if H is not None:
+		h = np.concatenate([N, np.ones(N.shape[:-1] + (1,))], -1) @ np.linalg.inv(H).T
+		if (h[..., 2] &lt;= 0).any() or (h[..., 2] &gt; 1000).any():
+			return None
+		return h[..., :2] / h[..., 2:]
+	q = np.array(q, dtype=float)                 # bilineal: Newton desde donde estaba
+	P, e = np.array(guess, dtype=float), q[0] - q[1] + q[2] - q[3]
+	for _ in range(12):
+		u, v = P[..., :1], P[..., 1:]
+		F = q[0] + u * (q[1] - q[0]) + v * (q[3] - q[0]) + u * v * e - N
+		a, b = q[1] - q[0] + v * e, q[3] - q[0] + u * e
+		det = a[..., 0] * b[..., 1] - a[..., 1] * b[..., 0]
+		det = np.where(np.abs(det) &lt; 1e-9, 1e-9, det)
+		P = P - np.stack([F[..., 0] * b[..., 1] - F[..., 1] * b[..., 0], a[..., 0] * F[..., 1] - a[..., 1] * F[..., 0]], -1) / det[..., None]
+	return P if np.isfinite(P).all() and np.abs(P).max() &lt; 50 else None
+
+
+# ---- subdivisiones
+def flat(c, r):
+	u, v = np.meshgrid(np.arange(c + 1) / c, np.arange(r + 1) / r)
+	return np.stack([u, v], -1)
+
+
+def get_w(g):
+	&quot;&quot;&quot;{m, c, r, P (filas, columnas, 2), t {punto: [tu, tv]}}&quot;&quot;&quot;
+	w = g.get(&#x27;w&#x27;)
+	if not w:
+		return {&#x27;m&#x27;: 0, &#x27;c&#x27;: 1, &#x27;r&#x27;: 1, &#x27;P&#x27;: flat(1, 1), &#x27;t&#x27;: {}}
+	return {&#x27;m&#x27;: w[&#x27;m&#x27;], &#x27;c&#x27;: w[&#x27;c&#x27;], &#x27;r&#x27;: w[&#x27;r&#x27;], &#x27;P&#x27;: np.array(w[&#x27;p&#x27;], dtype=float).reshape(w[&#x27;r&#x27;] + 1, w[&#x27;c&#x27;] + 1, 2),
+			&#x27;t&#x27;: {int(k): np.array(t, dtype=float) for k, t in w.get(&#x27;t&#x27;, {}).items()}}
+
+
+def set_w(g, w):
+	if w[&#x27;m&#x27;] == 0 and w[&#x27;c&#x27;] == w[&#x27;r&#x27;] == 1 and np.abs(w[&#x27;P&#x27;] - flat(1, 1)).max() &lt; 1e-6:
+		g.pop(&#x27;w&#x27;, None)
+		return g
+	g[&#x27;w&#x27;] = {&#x27;m&#x27;: w[&#x27;m&#x27;], &#x27;c&#x27;: w[&#x27;c&#x27;], &#x27;r&#x27;: w[&#x27;r&#x27;], &#x27;p&#x27;: w[&#x27;P&#x27;].ravel().round(7).tolist()}
+	if w[&#x27;t&#x27;]:
+		g[&#x27;w&#x27;][&#x27;t&#x27;] = {str(k): np.round(t, 7).tolist() for k, t in w[&#x27;t&#x27;].items()}
+	return g
+
+
+def diff(c):
+	&quot;&quot;&quot;Tangente automatica de cada punto a partir de sus vecinos (por division).&quot;&quot;&quot;
+	D = np.zeros((c + 1, c + 1))
+	if c == 1:
+		D[:] = (-1, 1)
+		return D
+	for i in range(1, c):
+		D[i, i - 1], D[i, i + 1] = -0.5, 0.5
+	D[0, :3], D[c, c - 2:] = (-1.5, 2, -0.5), (0.5, -2, 1.5)
+	return D
+
+
+def basis(u, c, bez):
+	&quot;&quot;&quot;Peso de cada punto (A) y de cada tangente (B) en las posiciones u de un lado.&quot;&quot;&quot;
+	u = np.asarray(u, dtype=float) * c
+	i = np.clip(np.floor(u + 1e-9).astype(int), 0, c - 1)
+	t, n = u - i, np.arange(len(u))
+	A, B = np.zeros((len(u), c + 1)), np.zeros((len(u), c + 1))
+	if bez:
+		A[n, i], A[n, i + 1] = (2 * t - 3) * t * t + 1, (3 - 2 * t) * t * t
+		B[n, i], B[n, i + 1] = ((t - 2) * t + 1) * t, (t - 1) * t * t
+	else:
+		A[n, i], A[n, i + 1] = 1 - t, t
+	return A, B
+
+
+def tangents(w):
+	P = w[&#x27;P&#x27;]
+	Pu, Pv = diff(w[&#x27;c&#x27;]) @ P, (diff(w[&#x27;r&#x27;]) @ P.transpose(1, 0, 2)).transpose(1, 0, 2)
+	for k, (tu, tv) in w[&#x27;t&#x27;].items():
+		j, i = divmod(k, w[&#x27;c&#x27;] + 1)
+		if j &lt;= w[&#x27;r&#x27;]:
+			Pu[j, i], Pv[j, i] = tu, tv
+	return Pu, Pv
+
+
+def surface(w, u, v):
+	&quot;&quot;&quot;Puntos del cuadrado unidad deformado en la rejilla u x v: (len v, len u, 2).&quot;&quot;&quot;
+	(Au, Bu), (Av, Bv) = basis(u, w[&#x27;c&#x27;], w[&#x27;m&#x27;]), basis(v, w[&#x27;r&#x27;], w[&#x27;m&#x27;])
+	S = lambda a, M, b: (a @ M.transpose(2, 0, 1) @ b.T).transpose(1, 2, 0)
+	out = S(Av, w[&#x27;P&#x27;], Au)
+	if w[&#x27;m&#x27;]:
+		Pu, Pv = tangents(w)
+		Puv = ((diff(w[&#x27;r&#x27;]) @ Pu.transpose(1, 0, 2)).transpose(1, 0, 2) + diff(w[&#x27;c&#x27;]) @ Pv) / 2
+		out = out + S(Av, Pu, Bu) + S(Bv, Pv, Au) + S(Bv, Puv, Bu)
+	return out
+
+
+def out_pts(g, P):
+	&quot;&quot;&quot;Cuadrado unidad -&gt; fraccion de la salida.&quot;&quot;&quot;
+	h = project(g[&#x27;q&#x27;], P[..., 0], P[..., 1])
+	return h[..., :2] / np.maximum(h[..., 2:], 1e-3)
+
+
+def resize_warp(g, c, r):
+	&quot;&quot;&quot;Otro numero de divisiones sin mover la forma.&quot;&quot;&quot;
+	w = get_w(g)
+	u, v = np.arange(c + 1) / c, np.arange(r + 1) / r
+	n = dict(w, c=c, r=r, P=surface(w, u, v), t={})
+	if w[&#x27;m&#x27;] and w[&#x27;t&#x27;]:
+		e = 1e-4
+		d = lambda x: (np.maximum(x - e, 0), np.minimum(x + e, 1))
+		(u0, u1), (v0, v1) = d(u), d(v)
+		Tu = (surface(w, u1, v) - surface(w, u0, v)) / (u1 - u0)[None, :, None] / c
+		Tv = (surface(w, u, v1) - surface(w, u, v0)) / (v1 - v0)[:, None, None] / r
+		n[&#x27;t&#x27;] = {j * (c + 1) + i: np.stack([Tu[j, i], Tv[j, i]]) for j in range(r + 1) for i in range(c + 1)}
+	return set_w(g, n)
+
+
+def corner_ids(w):
+	c, r = w[&#x27;c&#x27;], w[&#x27;r&#x27;]
+	return [0, c, r * (c + 1) + c, r * (c + 1)]
+
+
+def move_nodes(g, new):
+	&quot;&quot;&quot;Copia de la forma con los puntos {n: (x, y) en la salida} en su sitio nuevo; los demas no se mueven. Las 4 esquinas de la malla
+	son las del slice: al mover una, q la sigue. None si no hay perspectiva que lo aguante.&quot;&quot;&quot;
+	g = parse(dump(g))
+	w = get_w(g)
+	P = w[&#x27;P&#x27;].reshape(-1, 2)
+	N = out_pts(g, P)
+	for k, p in new.items():
+		N[k] = p
+	q = [[float(a) for a in N[k]] for k in corner_ids(w)]
+	if homography(q) is None or not any(k in new for k in corner_ids(w)):
+		q = g[&#x27;q&#x27;]
+	if q is g[&#x27;q&#x27;]:
+		ks = list(new)
+		X = unproject(q, N[ks], P[ks])
+		if X is None:
+			return None
+		P[ks] = X
+	else:
+		Q = unproject(q, N, P)
+		if Q is None:
+			return None
+		if w[&#x27;t&#x27;]:
+			ks = list(w[&#x27;t&#x27;])
+			T = np.stack([w[&#x27;t&#x27;][k] for k in ks])
+			E = unproject(q, out_pts(g, P[ks][:, None] + T / 3), P[ks][:, None] + T / 3)
+			if E is None:
+				return None
+			w[&#x27;t&#x27;] = {k: (E[n] - Q[k]) * 3 for n, k in enumerate(ks)}
+		g[&#x27;q&#x27;], P = q, Q
+	w[&#x27;P&#x27;] = P.reshape(w[&#x27;P&#x27;].shape)
+	return set_w(g, w)
+
+
+def knots(c):
+	&quot;&quot;&quot;Posiciones de los vertices de un lado: siempre hay uno en cada linea de division.&quot;&quot;&quot;
+	return np.interp(np.arange(GRID), np.round(np.arange(c + 1) * (GRID - 1) / c), np.arange(c + 1) / c)
+
+
+# ---- contornos: recorte de un slice y mascaras
+def rim(g):
+	&quot;&quot;&quot;Puntos del contorno: (n, 3) = x, y en el cuadrado unidad y 1 si el punto es curvo. Sin contorno, las 4 esquinas.&quot;&quot;&quot;
+	return np.array(g.get(&#x27;o&#x27;) or [p + [0] for p in FULLQ], dtype=float)
+
+
+def set_rim(g, o):
+	if not g.get(&#x27;k&#x27;) and len(o) == 4 and np.abs(o - rim({})).max() &lt; 1e-6:
+		g.pop(&#x27;o&#x27;, None)
+	else:
+		g[&#x27;o&#x27;] = [[round(float(a), 7), round(float(b), 7), int(c)] for a, b, c in o]
+	return g
+
+
+def surface_at(w, p):
+	&quot;&quot;&quot;surface en puntos sueltos (n, 2).&quot;&quot;&quot;
+	(Au, Bu), (Av, Bv) = basis(p[:, 0], w[&#x27;c&#x27;], w[&#x27;m&#x27;]), basis(p[:, 1], w[&#x27;r&#x27;], w[&#x27;m&#x27;])
+	S = lambda a, M, b: np.einsum(&#x27;nj,jix,ni-&gt;nx&#x27;, a, M, b)
+	out = S(Av, w[&#x27;P&#x27;], Au)
+	if w[&#x27;m&#x27;]:
+		Pu, Pv = tangents(w)
+		Puv = ((diff(w[&#x27;r&#x27;]) @ Pu.transpose(1, 0, 2)).transpose(1, 0, 2) + diff(w[&#x27;c&#x27;]) @ Pv) / 2
+		out = out + S(Av, Pu, Bu) + S(Bv, Pv, Au) + S(Bv, Puv, Bu)
+	return out
+
+
+def curve(C, sm, flat_n):
+	&quot;&quot;&quot;Contorno cerrado que pasa por C, en tramos: lista de (len, 2) sin el punto final. Los puntos curvos, con tangente segun sus vecinos.&quot;&quot;&quot;
+	n, out = len(C), []
+	L = [max(np.hypot(*(C[(i + 1) % n] - C[i])), 1e-9) for i in range(n)]
+	for i in range(n):
+		j = (i + 1) % n
+		a, b = C[i], C[j]
+		if not (sm[i] or sm[j]):
+			t = (np.arange(flat_n) / flat_n)[:, None]
+			out.append(a + (b - a) * t)
+			continue
+		t = (np.arange(16) / 16)[:, None]
+		ha = (b - C[i - 1]) * 0.375 * L[i] / (L[i] + L[i - 1]) if sm[i] else 0.0
+		hb = (C[(j + 1) % n] - a) * 0.375 * L[i] / (L[i] + L[j]) if sm[j] else 0.0
+		out.append((1 - t) ** 3 * a + 3 * (1 - t) ** 2 * t * (a + ha) + 3 * (1 - t) * t * t * (b - hb) + t ** 3 * b)
+	return out
+
+
+def contour(g, inz, outz, tab=&#x27;out&#x27;, mids=False):
+	&quot;&quot;&quot;Contorno en fracciones de la salida (o de la entrada): (n, 2). mids = solo el punto medio de cada lado.&quot;&quot;&quot;
+	o = rim(g)
+	if g.get(&#x27;k&#x27;):                                   # mascara: las curvas se calculan en px de la salida
+		z = np.array(outz, dtype=float)
+		T = curve(out_pts(g, o[:, :2]) * z, o[:, 2], 2 if mids else 1)
+	else:
+		z = np.array([max(abs(g[&#x27;i&#x27;][2]) * inz[0], 1.0), max(abs(g[&#x27;i&#x27;][3]) * inz[1], 1.0)])
+		T = curve(o[:, :2] * z, o[:, 2], 2 if mids else (16 if g.get(&#x27;w&#x27;) and tab == &#x27;out&#x27; else 1))
+	L = np.stack([t[len(t) // 2] for t in T]) if mids else np.concatenate(T)
+	L = L / z
+	if g.get(&#x27;k&#x27;):
+		return L
+	L = np.clip(L, 0.0, 1.0)
+	if tab == &#x27;in&#x27;:
+		return np.stack(input_uv(g, L[:, 0], L[:, 1], *inz), -1)
+	return out_pts(g, surface_at(get_w(g), L) if g.get(&#x27;w&#x27;) else L)
+
+
+def rim_pts(g, inz, tab=&#x27;out&#x27;):
+	&quot;&quot;&quot;Los puntos del contorno, en fracciones de la salida o de la entrada.&quot;&quot;&quot;
+	p = rim(g)[:, :2]
+	if tab == &#x27;in&#x27;:
+		return np.stack(input_uv(g, p[:, 0], p[:, 1], *inz), -1)
+	return out_pts(g, surface_at(get_w(g), p) if g.get(&#x27;w&#x27;) and not g.get(&#x27;k&#x27;) else p)
+
+
+def move_rim(g, new, inz, tab=&#x27;out&#x27;):
+	&quot;&quot;&quot;Copia con los puntos del contorno {n: (x, y) en fracciones} en su sitio nuevo. None si no se puede.&quot;&quot;&quot;
+	g, ks = parse(dump(g)), list(new)
+	o, N = rim(g), np.array([new[k] for k in new], dtype=float)
+	if g.get(&#x27;k&#x27;):                                   # el marco de la mascara se ajusta a sus puntos
+		X = rim_pts(g, inz)
+		X[ks] = N
+		lo, hi = X.min(0), X.max(0)
+		d = np.maximum(hi - lo, 1e-4)
+		g[&#x27;q&#x27;] = [[float(lo[0] + a * d[0]), float(lo[1] + b * d[1])] for a, b in FULLQ]
+		o[:, :2] = (X - lo) / d
+		return set_rim(g, o)
+	P = o[ks, :2]
+	if tab == &#x27;in&#x27;:
+		x, y, w, h, r = g[&#x27;i&#x27;]
+		d, t = (N - (x, y)) * inz, np.radians(r)
+		X = np.stack([(np.cos(t) * d[:, 0] + np.sin(t) * d[:, 1]) / (w * inz[0] or 1), (np.cos(t) * d[:, 1] - np.sin(t) * d[:, 0]) / (h * inz[1] or 1)], -1) + 0.5
+		X = np.where((g[&#x27;fx&#x27;], g[&#x27;fy&#x27;]), 1 - X, X)
+	elif not g.get(&#x27;w&#x27;):
+		X = unproject(g[&#x27;q&#x27;], N, P)
+	else:
+		w = get_w(g)
+		Q = unproject(g[&#x27;q&#x27;], N, surface_at(w, P))
+		if Q is None:
+			return None
+		X, e = P.copy(), 1e-4
+		for _ in range(15):                          # Newton: de la malla deformada al cuadrado unidad
+			F = surface_at(w, X) - Q
+			a, b = (surface_at(w, X + (e, 0)) - Q - F) / e, (surface_at(w, X + (0, e)) - Q - F) / e
+			det = a[:, 0] * b[:, 1] - a[:, 1] * b[:, 0]
+			det = np.where(np.abs(det) &lt; 1e-6, 1e-6, det)
+			s = np.stack([F[:, 0] * b[:, 1] - F[:, 1] * b[:, 0], a[:, 0] * F[:, 1] - a[:, 1] * F[:, 0]], -1) / det[:, None]
+			X = np.clip(X - np.clip(s, -0.2, 0.2), -0.2, 1.2)
+	if X is None or not np.isfinite(X).all():
+		return None
+	o[ks, :2] = np.clip(X, 0.0, 1.0)
+	return set_rim(g, o)
+
+
+def add_rim(g, i, inz, outz):
+	&quot;&quot;&quot;Punto nuevo en medio del lado i (queda detras de i).&quot;&quot;&quot;
+	o = rim(g)
+	M = contour(g, inz, outz, &#x27;in&#x27; if not g.get(&#x27;k&#x27;) else &#x27;out&#x27;, True)[i]
+	s = 1 if o[i, 2] and o[(i + 1) % len(o), 2] else 0
+	n = set_rim(parse(dump(g)), np.insert(o, i + 1, [*o[i, :2], s], 0))
+	return move_rim(n, {i + 1: M}, inz, &#x27;in&#x27; if not g.get(&#x27;k&#x27;) else &#x27;out&#x27;)
+
+
+def blends(g, inz):
+	&quot;&quot;&quot;Fusion de cada lado (izquierda, derecha, arriba, abajo) en fraccion del slice.&quot;&quot;&quot;
+	s = [max(abs(g[&#x27;i&#x27;][2 + j // 2]) * inz[j // 2], 1.0) for j in range(4)]
+	return [min(max(float(a), 0.0) / b, 1.0) for a, b in zip(g.get(&#x27;e&#x27;) or (0, 0, 0, 0), s)]
+
+
+def shape(comp):
+	&quot;&quot;&quot;Textura de datos por slice: 4 texeles en orden de dibujo (donde empieza su contorno, cuantos grupos, borde suave / alto, 1 mascara +
+	2 invertido; brillo, contraste, gamma, 1 key + 2 fondo negro; ganancias r g b; fusion de los 4 lados) y detras los contornos: grupos de 9: la caja de 8 lados seguidos y los 8 lados (a, b), en fracciones de la salida. El shader se salta los grupos lejanos.&quot;&quot;&quot;
+	n, ins, outz = state_sizes(comp)
+	s = state(comp)
+	cache, new = s.get(&#x27;shape&#x27;, {}), {}
+	head, segs, at = np.zeros((4 * max(n, 1), 4)), [], 4 * max(n, 1)
+	for j in range(n):
+		txt = bp(comp, n - 1 - j, &#x27;geo&#x27;).eval()
+		key = (txt, tuple(ins), outz)
+		m = cache.get(key)
+		if m is None:
+			g = parse(txt)
+			inz = ins[g.get(&#x27;n&#x27;, 0)]
+			soft, inv, k = float(g.get(&#x27;s&#x27;, 0)), g.get(&#x27;inv&#x27;, 0), g.get(&#x27;k&#x27;, 0)
+			if g.get(&#x27;o&#x27;) or soft or inv or k:
+				L = contour(g, inz, outz)
+				e = -(-len(L) // 8) * 8
+				Q = np.concatenate([L, np.repeat(L[:1], e + 1 - len(L), 0)])      # cerrado y completado con lados de largo 0
+				S = np.concatenate([Q[:-1], Q[1:]], 1).reshape(-1, 8, 4)
+				X, Y = S[..., 0::2].reshape(len(S), -1), S[..., 1::2].reshape(len(S), -1)
+				B = np.stack([X.min(1), Y.min(1), X.max(1), Y.max(1)], -1)[:, None]
+				m = (np.concatenate([B, S], 1).reshape(-1, 4), soft / outz[1], k + 2 * inv)
+			else:
+				m = (np.zeros((0, 4)), 0.0, 0)
+			c = [1.0] * 6 if k else [float(a) for a in g.get(&#x27;c&#x27;) or [1.0] * 6]
+			m += ((c[:3] + [0 if k else g.get(&#x27;key&#x27;, 0) + 2 * g.get(&#x27;bg&#x27;, 0)], c[3:] + [g.get(&#x27;n&#x27;, 0)], [0.0] * 4 if k else blends(g, inz)),)
+		new[key] = m
+		head[4 * j] = at, len(m[0]) // 9, m[1], m[2]
+		head[4 * j + 1:4 * j + 4] = m[3]
+		segs.append(m[0])
+		at += len(m[0])
+	s[&#x27;shape&#x27;] = new
+	h = -(-at // TEXW)
+	out = np.zeros((h * TEXW, 4), dtype=np.float32)
+	out[:at] = np.concatenate([head] + segs)
+	return out.reshape(h, TEXW, 4)
+
+
+def input_uv(g, u, v, inw, inh):
+	&quot;&quot;&quot;Punto de la imagen de entrada (fraccion, arriba a la izquierda) de cada punto del slice.&quot;&quot;&quot;
+	x, y, w, h, r = g[&#x27;i&#x27;]
+	a = 1 - u if g[&#x27;fx&#x27;] else u
+	b = 1 - v if g[&#x27;fy&#x27;] else v
+	px, py = (a - 0.5) * w * inw, (b - 0.5) * h * inh
+	t = np.radians(r)
+	return x + (np.cos(t) * px - np.sin(t) * py) / inw, y + (np.sin(t) * px + np.cos(t) * py) / inh
+
+
+def mesh(comp):
+	&quot;&quot;&quot;Textura de vertices, seguidos: por slice, todos sus X Y W y despues todas sus uv (entrada + slice). El slice 1 va el ultimo (encima).&quot;&quot;&quot;
+	n, ins, outz = state_sizes(comp)
+	s = state(comp)
+	cache = s.get(&#x27;mesh&#x27;, {})
+	K = GRID * GRID
+	h = -(-2 * K * max(n, 1) // TEXW)
+	out = np.zeros((h * TEXW, 4), dtype=np.float32)
+	new = {}
+	for j in range(n):
+		txt = bp(comp, n - 1 - j, &#x27;geo&#x27;).eval()
+		key = (txt, tuple(ins), outz)
+		m = cache.get(key)
+		if m is None:
+			g = parse(txt)
+			inw, inh = ins[g.get(&#x27;n&#x27;, 0)]
+			if g.get(&#x27;k&#x27;):                           # mascara: un rectangulo recto que la contiene (invertida, toda la salida)
+				lo, hi = np.full(2, -0.01), np.full(2, 1.01)
+				if not g.get(&#x27;inv&#x27;):
+					L, e = contour(g, (inw, inh), outz), (float(g.get(&#x27;s&#x27;, 0)) + 4) / np.array(outz)
+					lo, hi = np.clip(L.min(0) - e, lo, hi), np.clip(L.max(0) + e, lo, hi)
+				X, Y = np.meshgrid(np.linspace(lo[0], hi[0], GRID), np.linspace(lo[1], hi[1], GRID))
+				m = np.zeros((2, K, 4), dtype=np.float32)
+				m[0, :, 0], m[0, :, 1], m[0, :, 2] = X.ravel(), Y.ravel(), 1.0
+				new[key] = m
+				out[2 * K * j:2 * K * (j + 1)] = m.reshape(-1, 4)
+				continue
+			w = get_w(g)
+			u, v = knots(w[&#x27;c&#x27;]), knots(w[&#x27;r&#x27;])
+			U, V = np.meshgrid(u, v)
+			S = surface(w, u, v)
+			m = np.zeros((2, K, 4), dtype=np.float32)
+			X = project(g[&#x27;q&#x27;], S[..., 0], S[..., 1])
+			X[..., 2] = np.maximum(X[..., 2], 1e-3)
+			m[0, :, :3] = X.reshape(-1, 3)
+			tu, tv = input_uv(g, U, V, inw, inh)
+			m[1] = np.stack([tu, tv, U, V], -1).reshape(-1, 4)
+		new[key] = m
+		out[2 * K * j:2 * K * (j + 1)] = m.reshape(-1, 4)
+	s[&#x27;mesh&#x27;] = new
+	return out.reshape(h, TEXW, 4)
+
+
+def is_mask(comp, k):
+	return &#x27;&quot;k&quot;:1&#x27; in bp(comp, k, &#x27;geo&#x27;).eval()
+
+
+def look(comp):
+	&quot;&quot;&quot;Un texel por slice en orden de dibujo: opacidad efectiva (On, Solo, Opacity) y 1 si es el elegido.&quot;&quot;&quot;
+	n = int(comp.op(&#x27;state&#x27;)[&#x27;slices&#x27;].eval())
+	out = np.zeros((1, max(n, 1), 4), dtype=np.float32)
+	mask = [is_mask(comp, k) for k in range(n)]      # una mascara tapa tambien con un Solo puesto
+	solo = [bool(bp(comp, k, &#x27;solo&#x27;).eval()) and not mask[k] for k in range(n)]
+	anysolo, pick = any(solo), int(comp.par.Select.eval()) - 1
+	for k in range(n):
+		on = bool(bp(comp, k, &#x27;on&#x27;).eval()) and (solo[k] or mask[k] or not anysolo)
+		out[0, n - 1 - k] = (float(bp(comp, k, &#x27;opacity&#x27;).eval()) if on else 0.0, 1.0 if k == pick else 0.0, 0.0, 0.0)
+	return out
+
+
+# ---- pagina Selected: los numeros del slice elegido, en pixeles
+def box(q):
+	xs, ys = [p[0] for p in q], [p[1] for p in q]
+	return (min(xs) + max(xs)) / 2, (min(ys) + max(ys)) / 2, max(xs) - min(xs), max(ys) - min(ys)
+
+
+def values(comp, g):
+	iw, ih = src_size(comp, g)
+	ow, oh = size(comp)
+	x, y, w, h, r = g[&#x27;i&#x27;]
+	bx, by, bw, bh = box(g[&#x27;q&#x27;])
+	d = {&#x27;Inx&#x27;: x * iw, &#x27;Iny&#x27;: y * ih, &#x27;Inw&#x27;: w * iw, &#x27;Inh&#x27;: h * ih, &#x27;Inrot&#x27;: r, &#x27;Flipx&#x27;: bool(g[&#x27;fx&#x27;]), &#x27;Flipy&#x27;: bool(g[&#x27;fy&#x27;]),
+		 &#x27;Boxx&#x27;: bx * ow, &#x27;Boxy&#x27;: by * oh, &#x27;Boxw&#x27;: bw * ow, &#x27;Boxh&#x27;: bh * oh}
+	for c, p in zip(CORNERS, g[&#x27;q&#x27;]):
+		d[c + &#x27;x&#x27;], d[c + &#x27;y&#x27;] = p[0] * ow, p[1] * oh
+	w = g.get(&#x27;w&#x27;) or {&#x27;m&#x27;: 0, &#x27;c&#x27;: 1, &#x27;r&#x27;: 1}
+	d[&#x27;Warpmode&#x27;], d[&#x27;Warpcols&#x27;], d[&#x27;Warprows&#x27;] = WMODES[w[&#x27;m&#x27;]], w[&#x27;c&#x27;], w[&#x27;r&#x27;]
+	d[&#x27;Cutinvert&#x27;], d[&#x27;Soft&#x27;] = bool(g.get(&#x27;inv&#x27;)), float(g.get(&#x27;s&#x27;, 0))
+	d.update(zip(CPARS, g.get(&#x27;c&#x27;) or [1.0] * 6))
+	d.update(zip(BPARS, g.get(&#x27;e&#x27;) or [0.0] * 4))
+	d[&#x27;Source&#x27;] = &#x27;in%d&#x27; % (g.get(&#x27;n&#x27;, 0) + 1)
+	d[&#x27;Iskey&#x27;], d[&#x27;Blackbg&#x27;] = bool(g.get(&#x27;key&#x27;)), bool(g.get(&#x27;bg&#x27;))
+	return d
+
+
+def match_in(comp, g):
+	&quot;&quot;&quot;La salida pasa a ser un rectangulo con las proporciones del trozo de entrada: mismo centro e inclinacion, dentro de lo que ocupaba.&quot;&quot;&quot;
+	(iw, ih), z = src_size(comp, g), np.array(size(comp), dtype=float)
+	q = np.array(g[&#x27;q&#x27;], dtype=float) * z
+	top, bot, left, right = q[1] - q[0], q[2] - q[3], q[3] - q[0], q[2] - q[1]
+	w, h = (np.hypot(*top) + np.hypot(*bot)) / 2, (np.hypot(*left) + np.hypot(*right)) / 2
+	a, b = max(abs(g[&#x27;i&#x27;][2]) * iw, 1.0), max(abs(g[&#x27;i&#x27;][3]) * ih, 1.0)
+	s, u = min(w / a, h / b), top + bot
+	u = u / np.hypot(*u) if np.hypot(*u) &gt; 1e-6 else np.array((1.0, 0.0))
+	v = np.array((-u[1], u[0])) * (1 if u[0] * (left + right)[1] - u[1] * (left + right)[0] &gt;= 0 else -1)     # reflejado sigue reflejado
+	c = q.mean(0)
+	g[&#x27;q&#x27;] = [[float(x) for x in (c + (m - 0.5) * a * s * u + (n - 0.5) * b * s * v) / z] for m, n in FULLQ]
+
+
+def same(a, b):
+	return a == b if isinstance(a, (bool, str)) else abs(float(a) - float(b)) &lt; 2e-3
+
+
+def load_selected(comp):
+	&quot;&quot;&quot;Panel = slice elegido. Solo escribe lo que cambia.&quot;&quot;&quot;
+	k = sel(comp)
+	ranges(comp)
+	state(comp)[&#x27;shown&#x27;] = (k, bp(comp, k, &#x27;geo&#x27;).eval())
+	for n, v in values(comp, get_geo(comp, k)).items():
+		p = getattr(comp.par, n)
+		if not same(v, p.eval()):
+			p.val = v if isinstance(v, (bool, str)) else round(v, 3)
+
+
+def edit_selected(comp, names):
+	&quot;&quot;&quot;Pars de Selected que ha tocado el usuario -&gt; forma del slice elegido. Los ecos de load_selected no cambian nada.&quot;&quot;&quot;
+	k = sel(comp)
+	if state(comp).get(&#x27;shown&#x27;) != (k, bp(comp, k, &#x27;geo&#x27;).eval()):
+		return load_selected(comp)               # el panel aun enseñaba otro slice: sus numeros no son de este
+	g = get_geo(comp, k)
+	now = values(comp, g)
+	v = {n: getattr(comp.par, n).eval() for n in names}
+	v = {n: x for n, x in v.items() if not same(now[n], x)}
+	if not v:
+		return
+	if comp.par.Lock.eval():
+		return load_selected(comp)
+	iw, ih = src_size(comp)
+	ow, oh = size(comp)
+	for j, (n, s) in enumerate(((&#x27;Inx&#x27;, iw), (&#x27;Iny&#x27;, ih), (&#x27;Inw&#x27;, iw), (&#x27;Inh&#x27;, ih), (&#x27;Inrot&#x27;, 1.0))):
+		if n in v:
+			g[&#x27;i&#x27;][j] = v[n] / s
+	for n, f in ((&#x27;Flipx&#x27;, &#x27;fx&#x27;), (&#x27;Flipy&#x27;, &#x27;fy&#x27;)):
+		if n in v:
+			g[f] = int(v[n])
+	bx, by, bw, bh = box(g[&#x27;q&#x27;])
+	for a, c, b, pn, wn, s in ((0, bx, bw, &#x27;Boxx&#x27;, &#x27;Boxw&#x27;, ow), (1, by, bh, &#x27;Boxy&#x27;, &#x27;Boxh&#x27;, oh)):
+		nc = v[pn] / s if pn in v else c
+		f = max(v[wn] / s, 1e-4) / b if wn in v and b &gt; 1e-6 else 1.0
+		if pn in v or wn in v:
+			for p in g[&#x27;q&#x27;]:
+				p[a] = nc + (p[a] - c) * f
+	for j, c in enumerate(CORNERS):
+		for a, s in ((0, ow), (1, oh)):
+			n = c + &#x27;xy&#x27;[a]
+			if n in v:
+				g[&#x27;q&#x27;][j][a] = v[n] / s
+	if g.get(&#x27;k&#x27;):
+		v = {n: x for n, x in v.items() if not n.startswith(&#x27;Warp&#x27;) and n not in COLOR + (&#x27;Source&#x27;,)}   # una mascara no tiene malla ni color
+	for n, f in ((&#x27;Cutinvert&#x27;, &#x27;inv&#x27;), (&#x27;Soft&#x27;, &#x27;s&#x27;)):
+		if n in v:
+			g[f] = int(v[n]) if f == &#x27;inv&#x27; else float(v[n])
+			if not g[f]:
+				g.pop(f)
+	for ns, f, z in ((CPARS, &#x27;c&#x27;, 1.0), (BPARS, &#x27;e&#x27;, 0.0)):
+		if any(n in v for n in ns):
+			g[f] = [float(v.get(n, now[n])) for n in ns]
+			if all(abs(a - z) &lt; 1e-6 for a in g[f]):
+				g.pop(f)
+	if &#x27;Source&#x27; in v:
+		g[&#x27;n&#x27;] = int(v[&#x27;Source&#x27;][2:]) - 1
+		if not g[&#x27;n&#x27;]:
+			g.pop(&#x27;n&#x27;)
+	for n, f in ((&#x27;Iskey&#x27;, &#x27;key&#x27;), (&#x27;Blackbg&#x27;, &#x27;bg&#x27;)):
+		if n in v:
+			g[f] = int(v[n])
+			if not g[f]:
+				g.pop(f)
+	if &#x27;Warpmode&#x27; in v:
+		w = get_w(g)
+		w[&#x27;m&#x27;] = WMODES.index(v[&#x27;Warpmode&#x27;])
+		set_w(g, w)
+	if &#x27;Warpcols&#x27; in v or &#x27;Warprows&#x27; in v:
+		resize_warp(g, int(v.get(&#x27;Warpcols&#x27;, now[&#x27;Warpcols&#x27;])), int(v.get(&#x27;Warprows&#x27;, now[&#x27;Warprows&#x27;])))
+	set_geo(comp, k, g)
+	load_selected(comp)
+
+
+def ranges(comp):
+	&quot;&quot;&quot;Recorrido de los sliders = tamaño real. Escribir normMax es lento: solo si cambia.&quot;&quot;&quot;
+	(iw, ih), (ow, oh) = src_size(comp), size(comp)
+	for names, hi in (((&#x27;Inx&#x27;, &#x27;Inw&#x27;), iw), ((&#x27;Iny&#x27;, &#x27;Inh&#x27;), ih), ((&#x27;Boxx&#x27;, &#x27;Boxw&#x27;, &#x27;Tlx&#x27;, &#x27;Trx&#x27;, &#x27;Brx&#x27;, &#x27;Blx&#x27;), ow),
+					  ((&#x27;Boxy&#x27;, &#x27;Boxh&#x27;, &#x27;Tly&#x27;, &#x27;Try&#x27;, &#x27;Bry&#x27;, &#x27;Bly&#x27;), oh),
+					  ((&#x27;Blendl&#x27;, &#x27;Blendr&#x27;), iw / 2), ((&#x27;Blendt&#x27;, &#x27;Blendb&#x27;), ih / 2)):
+		for n in names:
+			p = getattr(comp.par, n)
+			if p.normMax != hi:
+				p.normMax = hi
+
+
+# ---- la lista
+def rows(comp):
+	return [{f: bp(comp, k, f).eval() for f in FIELDS} for k in range(count(comp))]
+
+
+def write_rows(comp, rs, pick):
+	comp.seq.Slice.numBlocks = max(len(rs), 1)
+	for k, r in enumerate(rs):
+		for f in FIELDS:
+			put(bp(comp, k, f), r[f])
+	put(comp.par.Select, pick + 1)
+	sync(comp)
+
+
+def new_name(rs, base=&#x27;Slice&#x27;):
+	used = {r[&#x27;name&#x27;] for r in rs}
+	i = sum(r[&#x27;name&#x27;].startswith(base) for r in rs) + 1
+	while &#x27;%s %d&#x27; % (base, i) in used:
+		i += 1
+	return &#x27;%s %d&#x27; % (base, i)
+
+
+def blank(name, geo=&#x27;&#x27;):
+	return {&#x27;name&#x27;: name, &#x27;on&#x27;: True, &#x27;opacity&#x27;: 1.0, &#x27;solo&#x27;: False, &#x27;geo&#x27;: geo}
+
+
+def act(comp, name):
+	&quot;&quot;&quot;Botones. Cada uno, un paso de deshacer.&quot;&quot;&quot;
+	if comp.par.Lock.eval():
+		return
+	edit_selected(comp, SEL)                     # numeros tocados en este mismo frame, antes de actuar
+	rs, k = rows(comp), sel(comp)
+	g = parse(rs[k][&#x27;geo&#x27;])
+	if name in (&#x27;Add&#x27;, &#x27;Addmask&#x27;, &#x27;Duplicate&#x27;) and len(rs) &gt;= MAXS:
+		return status(comp, &#x27;No more than %d slices&#x27; % MAXS)
+	ui.undo.startBlock(&#x27;mapOUT &#x27; + name)
+	try:
+		if name == &#x27;Add&#x27;:
+			rs.insert(0, blank(new_name(rs), dump({&#x27;q&#x27;: [[0.25, 0.25], [0.75, 0.25], [0.75, 0.75], [0.25, 0.75]]})))
+			write_rows(comp, rs, 0)
+		elif name == &#x27;Addmask&#x27;:
+			ow, oh = size(comp)
+			a, b = 0.25 * min(ow, oh) / ow, 0.25 * min(ow, oh) / oh
+			q = [[0.5 + (x - 0.5) * 2 * a, 0.5 + (y - 0.5) * 2 * b] for x, y in FULLQ]
+			rs.insert(0, blank(new_name(rs, &#x27;Mask&#x27;), dump({&#x27;k&#x27;: 1, &#x27;q&#x27;: q})))
+			write_rows(comp, rs, 0)
+		elif name == &#x27;Duplicate&#x27;:
+			g[&#x27;q&#x27;] = [[p[0] + 0.02, p[1] + 0.02] for p in g[&#x27;q&#x27;]]
+			rs.insert(k, dict(rs[k], name=new_name(rs, &#x27;Mask&#x27; if g.get(&#x27;k&#x27;) else &#x27;Slice&#x27;), solo=False, geo=dump(g)))
+			write_rows(comp, rs, k)
+		elif name == &#x27;Delete&#x27;:
+			rs.pop(k)
+			rs = rs or [blank(&#x27;Slice 1&#x27;)]
+			write_rows(comp, rs, min(k, len(rs) - 1))
+		elif name in (&#x27;Up&#x27;, &#x27;Down&#x27;):
+			j = k + (-1 if name == &#x27;Up&#x27; else 1)
+			if 0 &lt;= j &lt; len(rs):
+				rs[k], rs[j] = rs[j], rs[k]
+				write_rows(comp, rs, j)
+		elif name in (&#x27;Resetin&#x27;, &#x27;Matchout&#x27;, &#x27;Resetout&#x27;, &#x27;Squareout&#x27;, &#x27;Flatwarp&#x27;, &#x27;Autocurve&#x27;, &#x27;Resetcolor&#x27;, &#x27;Matchin&#x27;) or name in SHAPES:
+			if name == &#x27;Resetin&#x27;:
+				g[&#x27;i&#x27;], g[&#x27;fx&#x27;], g[&#x27;fy&#x27;] = [0.5, 0.5, 1.0, 1.0, 0.0], 0, 0
+			elif name == &#x27;Matchout&#x27;:
+				g[&#x27;i&#x27;] = list(box(g[&#x27;q&#x27;])) + [0.0]
+			elif name == &#x27;Resetout&#x27;:
+				g[&#x27;q&#x27;] = [list(p) for p in FULLQ]
+				g.pop(&#x27;w&#x27;, None)
+			elif name in SHAPES:
+				set_rim(g, np.array(SHAPES[name], dtype=float))
+			elif name == &#x27;Flatwarp&#x27;:
+				w = get_w(g)
+				set_w(g, dict(w, P=flat(w[&#x27;c&#x27;], w[&#x27;r&#x27;]), t={}))
+			elif name == &#x27;Matchin&#x27;:
+				if g.get(&#x27;k&#x27;):
+					return
+				match_in(comp, g)
+			elif name == &#x27;Resetcolor&#x27;:
+				g.pop(&#x27;c&#x27;, None)
+			elif name == &#x27;Autocurve&#x27;:
+				set_w(g, dict(get_w(g), t={}))
+			else:
+				x, y, w, h = box(g[&#x27;q&#x27;])
+				g[&#x27;q&#x27;] = [[x + (a - 0.5) * w, y + (b - 0.5) * h] for a, b in FULLQ]
+			set_geo(comp, k, g)
+			load_selected(comp)
+	finally:
+		ui.undo.endBlock()
+
+
+# ---- ajustes de la sala en un .json: slices, mascaras y lo del proyector (Output), menos la resolucion
+def setup_dir(comp):
+	return comp.par.Setupfolder.eval().strip() or os.path.join(os.path.expanduser(&#x27;~&#x27;), &#x27;Documents&#x27;, &#x27;l1vmet3s_av&#x27;, &#x27;mapOUT&#x27;)
+
+
+def setup_list(comp):
+	try:
+		names = sorted(f[:-5] for f in os.listdir(setup_dir(comp)) if f.lower().endswith(&#x27;.json&#x27;))
+	except OSError:
+		names = []
+	p = comp.par.Setupload
+	if list(p.menuNames) != [&#x27;pick&#x27;] + names:
+		p.menuNames, p.menuLabels = [&#x27;pick&#x27;] + names, [&#x27;Load&#x27; + chr(8230)] + names
+	return names
+
+
+def setup_save(comp):
+	name = &#x27;&#x27;.join(c if c.isalnum() or c in &#x27; -_&#x27; else &#x27;_&#x27; for c in comp.par.Setupname.eval().strip()).strip()[:64]
+	if not name or name == &#x27;pick&#x27;:
+		return put(comp.par.Setupstate, &#x27;Write a Name first&#x27;)
+	edit_selected(comp, SEL)
+	data = {&#x27;module&#x27;: &#x27;mapOUT&#x27;, &#x27;version&#x27;: comp.par.Version.eval(), &#x27;made_for&#x27;: list(size(comp)), &#x27;slices&#x27;: rows(comp),
+			&#x27;output&#x27;: {n: getattr(comp.par, n).eval() for n in SETUP_OUT}}
+	d = setup_dir(comp)
+	try:
+		os.makedirs(d, exist_ok=True)
+		path = os.path.join(d, name + &#x27;.json&#x27;)
+		with open(path + &#x27;.tmp&#x27;, &#x27;w&#x27;, encoding=&#x27;utf-8&#x27;) as f:
+			json.dump(data, f, indent=1, ensure_ascii=False)
+		os.replace(path + &#x27;.tmp&#x27;, path)
+	except OSError as e:
+		return put(comp.par.Setupstate, &#x27;Save failed: %s&#x27; % e)
+	setup_list(comp)
+	put(comp.par.Setupstate, &#x27;Saved &#x27; + name)
+
+
+def setup_load(comp, name):
+	if comp.par.Lock.eval():
+		return put(comp.par.Setupstate, &#x27;Shapes are locked&#x27;)
+	try:                                             # todo leido y comprobado antes de tocar nada
+		with open(os.path.join(setup_dir(comp), name + &#x27;.json&#x27;), encoding=&#x27;utf-8&#x27;) as f:
+			data = json.load(f)
+		if data.get(&#x27;module&#x27;) != &#x27;mapOUT&#x27; or not data[&#x27;slices&#x27;]:
+			raise ValueError(&#x27;not a mapOUT setup&#x27;)
+		rs = []
+		for r in data[&#x27;slices&#x27;][:MAXS]:
+			if r[&#x27;geo&#x27;]:
+				json.loads(r[&#x27;geo&#x27;])
+			rs.append({&#x27;name&#x27;: str(r[&#x27;name&#x27;]), &#x27;on&#x27;: bool(r[&#x27;on&#x27;]), &#x27;opacity&#x27;: float(r[&#x27;opacity&#x27;]), &#x27;solo&#x27;: bool(r[&#x27;solo&#x27;]), &#x27;geo&#x27;: str(r[&#x27;geo&#x27;])})
+		out = {n: float(v) for n, v in data.get(&#x27;output&#x27;, {}).items() if n in SETUP_OUT}
+		made = tuple(data.get(&#x27;made_for&#x27;) or size(comp))
+	except Exception as e:
+		return put(comp.par.Setupstate, &#x27;Load failed: %s&#x27; % e)
+	commit(comp)
+	write_rows(comp, rs, 0)
+	for n, v in out.items():
+		put(getattr(comp.par, n), v)
+	commit(comp)
+	put(comp.par.Setupstate, &#x27;Loaded &#x27; + name + (&#x27;&#x27; if made == tuple(size(comp)) else &#x27; (made for %d x %d)&#x27; % made))
+
+
+def commit(comp):
+	&quot;&quot;&quot;Paso de deshacer (lo pone build2).&quot;&quot;&quot;
+
+
+# ---- avisos
+def status(comp, msg=None):
+	if msg is None:
+		rs, masks = rows(comp), sum(is_mask(comp, k) for k in range(count(comp)))
+		hid = sum(1 for r in rs if not r[&#x27;on&#x27;])
+		n = len(rs) - masks
+		msg = &#x27;1 slice&#x27; if n == 1 else &#x27;%d slices&#x27; % n
+		if masks:
+			msg += &#x27;, 1 mask&#x27; if masks == 1 else &#x27;, %d masks&#x27; % masks
+		if hid:
+			msg += &#x27;, %d off&#x27; % hid
+		if any(r[&#x27;solo&#x27;] for r in rs):
+			msg += &#x27; · SOLO&#x27;
+		w, h = size(comp)
+		msg += &#x27; · %d x %d&#x27; % (w, h)
+		t = comp.op(&#x27;null_out&#x27;)
+		if 0 &lt; t.width &lt; w:
+			msg += &#x27; (the license gives %d x %d)&#x27; % (t.width, t.height)
+		lost = [j + 1 for j, (c, u_) in enumerate(zip(connected(comp), used(comp))) if u_ and not c]
+		if lost:
+			msg += &#x27; · no input&#x27; + (&#x27;&#x27; if lost == [1] else &#x27; &#x27; + &#x27;, &#x27;.join(str(j) for j in lost))
+	put(comp.par.Status, msg)
+
+
+def sync(comp):
+	&quot;&quot;&quot;Nº de slices y tamaños -&gt; state (lo leen mesh, look y el render) y panel.&quot;&quot;&quot;
+	s, st = state(comp), comp.op(&#x27;state&#x27;)
+	s[&#x27;n&#x27;], s[&#x27;in&#x27;], s[&#x27;out&#x27;], s[&#x27;con&#x27;] = count(comp), in_sizes(comp), size(comp), connected(comp)
+	s[&#x27;used&#x27;] = used(comp)
+	for j, v in enumerate((min(s[&#x27;n&#x27;], MAXS),) + tuple(s[&#x27;out&#x27;]) + tuple(a for z in s[&#x27;in&#x27;] for a in z)):
+		put(getattr(st.par, &#x27;const%dvalue&#x27; % j), v)
+	if int(comp.par.Select.eval()) &gt; s[&#x27;n&#x27;]:
+		comp.par.Select = s[&#x27;n&#x27;]
+	load_selected(comp)
+	status(comp)
+	if &#x27;setups&#x27; not in s:
+		s[&#x27;setups&#x27;] = True
+		setup_list(comp)
+
+
+def on_changed(comp, names):
+	if &#x27;Setupfolder&#x27; in names:
+		setup_list(comp)
+	if &#x27;Setupload&#x27; in names and comp.par.Setupload.eval() != &#x27;pick&#x27;:
+		name = comp.par.Setupload.eval()
+		comp.par.Setupload = &#x27;pick&#x27;
+		return setup_load(comp, name)
+	k = &#x27;Slice%dgeo&#x27; % sel(comp)
+	if &#x27;Select&#x27; in names or k in names:
+		if int(comp.par.Select.eval()) &gt; count(comp):
+			comp.par.Select = count(comp)
+		load_selected(comp)
+	else:
+		mine = [n for n in names if n in SEL]
+		if mine:
+			edit_selected(comp, mine)
+	if any(n.startswith(&#x27;Out&#x27;) for n in names) or (any(n.endswith(&#x27;geo&#x27;) for n in names) and used(comp) != state(comp).get(&#x27;used&#x27;)):
+		sync(comp)
+	elif any(n.startswith(&#x27;Slice&#x27;) and not n.endswith(&#x27;geo&#x27;) for n in names):
+		status(comp)
+
+
+def on_pulse(comp, name):
+	if name == &#x27;Setupsave&#x27;:
+		setup_save(comp)
+	elif name == &#x27;Setuprefresh&#x27;:
+		put(comp.par.Setupstate, &#x27;%d setups in the folder&#x27; % len(setup_list(comp)))
+	elif name == &#x27;Resetproj&#x27;:
+		for n in PROJ:
+			put(getattr(comp.par, n), 1.0)
+	else:
+		act(comp, name)
+
+
+def tick(comp):
+	&quot;&quot;&quot;Cada frame: si han cambiado los bloques con + / -. Cada 30: tamaños y cable (sin pedir la imagen si nadie la mira).&quot;&quot;&quot;
+	s = state(comp)
+	s[&#x27;frame&#x27;] += 1
+	if count(comp) != s.get(&#x27;n&#x27;):
+		return sync(comp)
+	if s[&#x27;frame&#x27;] &gt;= 30:
+		s[&#x27;frame&#x27;] = 0
+		t = comp.op(&#x27;map_render&#x27;).totalCooks
+		moved = connected(comp) != s.get(&#x27;con&#x27;) or size(comp) != s.get(&#x27;out&#x27;)
+		if moved or (t != s.get(&#x27;cooks&#x27;) and in_sizes(comp) != s.get(&#x27;in&#x27;)):
+			sync(comp)
+		s[&#x27;cooks&#x27;] = t
+
+
+# ---- build2: ventana de edición ----
+# Espacio = px de la imagen de entrada (Input) o de la salida (Output), y hacia abajo. Vista = px del lienzo de la ventana.
+import math
+
+SW, PW, TH = 232, 420, 34                              # anchos de la lista y de los parametros
+FLU, WHITE, GREY, CYAN = (0.863, 1.0, 0.18), (0.96, 0.96, 0.94), (0.45, 0.45, 0.42), (0.18, 0.95, 1.0)
+HANDLES = [(-1, -1), (0, -1), (1, -1), (1, 0), (1, 1), (0, 1), (-1, 1), (-1, 0)]
+ARROWS = {&#x27;left&#x27;: (-1, 0), &#x27;right&#x27;: (1, 0), &#x27;up&#x27;: (0, -1), &#x27;down&#x27;: (0, 1)}
+VKEYS = {&#x27;left&#x27;: 0x25, &#x27;up&#x27;: 0x26, &#x27;right&#x27;: 0x27, &#x27;down&#x27;: 0x28, &#x27;space&#x27;: 0x20}
+GRAB = 11                                        # px de la vista para coger un tirador
+SNAP = 7                                         # px de la vista a los que salta el iman
+SEL = SEL + (&#x27;Selname&#x27;, &#x27;Selopacity&#x27;)
+
+
+def ed(comp):
+	s = state(comp)
+	if &#x27;ed&#x27; not in s:
+		s[&#x27;ed&#x27;] = {&#x27;open&#x27;: False, &#x27;age&#x27;: 0, &#x27;tab&#x27;: &#x27;out&#x27;, &#x27;mode&#x27;: &#x27;points&#x27;, &#x27;snap&#x27;: True, &#x27;picks&#x27;: {sel(comp)}, &#x27;pts&#x27;: set(),
+				   &#x27;view&#x27;: {}, &#x27;drag&#x27;: None, &#x27;lines&#x27;: [None, None], &#x27;held&#x27;: {}, &#x27;scroll&#x27;: 0, &#x27;hits&#x27;: [], &#x27;dirty&#x27;: False, &#x27;read&#x27;: &#x27;&#x27;}
+	return s[&#x27;ed&#x27;]
+
+
+def is_open(comp):
+	return ed(comp)[&#x27;open&#x27;]
+
+
+# ---- vista
+def cv(comp):
+	st = comp.op(&#x27;ed_state&#x27;)
+	return st[&#x27;cw&#x27;].eval(), st[&#x27;ch&#x27;].eval()
+
+
+def space(comp, tab):
+	return size(comp) if tab == &#x27;out&#x27; else src_size(comp)
+
+
+def vkey(comp):
+	&quot;&quot;&quot;Cada entrada guarda su propio zoom.&quot;&quot;&quot;
+	t = ed(comp)[&#x27;tab&#x27;]
+	return (t, get_geo(comp, sel(comp)).get(&#x27;n&#x27;, 0)) if t == &#x27;in&#x27; else t
+
+
+def hidden(comp, g, tab):
+	&quot;&quot;&quot;En Input solo se ven los slices de la misma entrada que el elegido.&quot;&quot;&quot;
+	return tab == &#x27;in&#x27; and bool(g.get(&#x27;k&#x27;) or g.get(&#x27;n&#x27;, 0) != get_geo(comp, sel(comp)).get(&#x27;n&#x27;, 0))
+
+
+def mates(comp):
+	&quot;&quot;&quot;Los elegidos que se mueven juntos.&quot;&quot;&quot;
+	e = ed(comp)
+	return [k for k in sorted(picks(comp)) if k == sel(comp) or not hidden(comp, get_geo(comp, k), e[&#x27;tab&#x27;])]
+
+
+def view(comp):
+	&quot;&quot;&quot;(cx, cy, z): centro de la vista en px del espacio y zoom.&quot;&quot;&quot;
+	e = ed(comp)
+	t = vkey(comp)
+	v = e[&#x27;view&#x27;].get(t)
+	if v is None:
+		(W, H), (w, h) = space(comp, e[&#x27;tab&#x27;]), cv(comp)
+		v = e[&#x27;view&#x27;][t] = [W / 2, H / 2, max(min((w - 70) / W, (h - 110) / H), 0.01)]
+	return v
+
+
+def to_view(comp, p):
+	(cx, cy, z), (w, h) = view(comp), cv(comp)
+	return (p[0] - cx) * z + w / 2, (p[1] - cy) * z + h / 2
+
+
+def to_space(comp, x, y):
+	(cx, cy, z), (w, h) = view(comp), cv(comp)
+	return (x - w / 2) / z + cx, (y - h / 2) / z + cy
+
+
+def zoom_at(comp, x, y, f):
+	v, (w, h) = view(comp), cv(comp)
+	p = to_space(comp, x, y)
+	v[2] = min(max(v[2] * f, 0.02), 40.0)
+	v[0], v[1] = p[0] - (x - w / 2) / v[2], p[1] - (y - h / 2) / v[2]
+
+
+# ---- formas en px del espacio
+def frame(comp, g, tab):
+	&quot;&quot;&quot;Marco para escalar y girar: centro, giro (rad), medio ancho y medio alto.&quot;&quot;&quot;
+	W, H = space(comp, tab)
+	if tab == &#x27;in&#x27;:
+		x, y, w, h, r = g[&#x27;i&#x27;]
+		return (x * W, y * H), math.radians(r), abs(w) * W / 2, abs(h) * H / 2
+	x, y, w, h = box(g[&#x27;q&#x27;])
+	return (x * W, y * H), 0.0, w * W / 2, h * H / 2
+
+
+def rot(a, x, y):
+	c, s = math.cos(a), math.sin(a)
+	return c * x - s * y, s * x + c * y
+
+
+def outline(comp, g, tab):
+	&quot;&quot;&quot;Las 4 esquinas en px del espacio (TL, TR, BR, BL).&quot;&quot;&quot;
+	if tab == &#x27;out&#x27;:
+		W, H = space(comp, tab)
+		return [(p[0] * W, p[1] * H) for p in g[&#x27;q&#x27;]]
+	c, a, hw, hh = frame(comp, g, tab)
+	out = []
+	for sx, sy in ((-1, -1), (1, -1), (1, 1), (-1, 1)):
+		x, y = rot(a, sx * hw, sy * hh)
+		out.append((c[0] + x, c[1] + y))
+	return out
+
+
+def shift(comp, g, tab, dx, dy):
+	&quot;&quot;&quot;Copia de la forma movida (px del espacio).&quot;&quot;&quot;
+	W, H = space(comp, tab)
+	g = parse(dump(g))
+	if tab == &#x27;in&#x27;:
+		g[&#x27;i&#x27;][0] += dx / W
+		g[&#x27;i&#x27;][1] += dy / H
+	else:
+		g[&#x27;q&#x27;] = [[p[0] + dx / W, p[1] + dy / H] for p in g[&#x27;q&#x27;]]
+	return g
+
+
+def inside(p, poly):
+	ok, n = False, len(poly)
+	for i in range(n):
+		(x0, y0), (x1, y1) = poly[i], poly[i - 1]
+		if (y0 &gt; p[1]) != (y1 &gt; p[1]) and p[0] &lt; (x1 - x0) * (p[1] - y0) / (y1 - y0) + x0:
+			ok = not ok
+	return ok
+
+
+def handles(comp, g, tab, mode):
+	&quot;&quot;&quot;[(clase, dato, punto)] del slice elegido.&quot;&quot;&quot;
+	if tab == &#x27;in&#x27; and g.get(&#x27;k&#x27;):
+		return []
+	if mode == &#x27;shape&#x27;:
+		return [(&#x27;pt&#x27;, i, p) for i, p in enumerate(rim_xy(comp, g, tab))] + [(&#x27;mid&#x27;, i, p) for i, p in enumerate(rim_xy(comp, g, tab, True))]
+	if tab == &#x27;out&#x27; and mode == &#x27;points&#x27;:
+		return [(&#x27;pt&#x27;, i, p) for i, p in enumerate(outline(comp, g, tab))]
+	if tab == &#x27;out&#x27; and mode == &#x27;warp&#x27;:
+		return [(&#x27;tg&#x27;, k, p) for k, p in grips(comp, g, ed(comp)[&#x27;pts&#x27;])] + [(&#x27;pt&#x27;, i, p) for i, p in enumerate(nodes(comp, g))]
+	c, a, hw, hh = frame(comp, g, tab)
+	out = []
+	for hx, hy in HANDLES:
+		x, y = rot(a, hx * hw, hy * hh)
+		out.append((&#x27;sc&#x27;, (hx, hy), (c[0] + x, c[1] + y)))
+	x, y = rot(a, 0, -hh - 28 / view(comp)[2])
+	out.append((&#x27;ro&#x27;, None, (c[0] + x, c[1] + y)))
+	return out
+
+
+def slice_at(comp, p):
+	tab = ed(comp)[&#x27;tab&#x27;]
+	for k in range(count(comp)):
+		g = get_geo(comp, k)
+		if not hidden(comp, g, tab) and inside(p, edge(comp, g, tab)):
+			return k
+	return None
+
+
+# ---- iman
+def targets(comp, skip, own=()):
+	&quot;&quot;&quot;Lineas a las que se pega: bordes y centro del lienzo, esquinas y centro de los demas slices.&quot;&quot;&quot;
+	tab = ed(comp)[&#x27;tab&#x27;]
+	W, H = space(comp, tab)
+	xs, ys = [0, W / 2, W], [0, H / 2, H]
+	pts = list(own)
+	for k in range(count(comp)):
+		if k not in skip:
+			g = get_geo(comp, k)
+			if hidden(comp, g, tab):
+				continue
+			o = outline(comp, g, tab)
+			pts += o + [box(o)[:2]] + (rim_xy(comp, g, tab) if g.get(&#x27;o&#x27;) else [])
+			if tab == &#x27;out&#x27; and g.get(&#x27;w&#x27;):              # los puntos del borde de su malla
+				c, r = g[&#x27;w&#x27;][&#x27;c&#x27;], g[&#x27;w&#x27;][&#x27;r&#x27;]
+				pts += [p for i, p in enumerate(nodes(comp, g)) if i % (c + 1) in (0, c) or i // (c + 1) in (0, r)]
+	return xs + [p[0] for p in pts], ys + [p[1] for p in pts]
+
+
+def snap_to(comp, pts, tg, on):
+	&quot;&quot;&quot;Correccion (dx, dy) para que el punto mas cercano caiga en una linea; apunta las lineas para dibujarlas.&quot;&quot;&quot;
+	e = ed(comp)
+	e[&#x27;lines&#x27;] = [None, None]
+	if not on:
+		return 0.0, 0.0
+	out, lim = [0.0, 0.0], SNAP / view(comp)[2]
+	for a in (0, 1):
+		best = min(((abs(t - p[a]), t - p[a], t) for p in pts for t in tg[a]), default=None)
+		if best is not None and best[0] &lt;= lim:
+			out[a], e[&#x27;lines&#x27;][a] = best[1], best[2]
+	return tuple(out)
+
+
+# ---- elegir
+def pick(comp, k, add=False):
+	e = ed(comp)
+	if k != sel(comp):
+		e[&#x27;pts&#x27;] = set()
+	if add:
+		if k in e[&#x27;picks&#x27;] and len(e[&#x27;picks&#x27;]) &gt; 1:
+			e[&#x27;picks&#x27;].discard(k)
+			k = min(e[&#x27;picks&#x27;]) if k == sel(comp) else sel(comp)
+		else:
+			e[&#x27;picks&#x27;].add(k)
+	elif k not in e[&#x27;picks&#x27;] or add is None:
+		e[&#x27;picks&#x27;] = {k}
+	e[&#x27;picks&#x27;].add(k)
+	if is_mask(comp, k):
+		e[&#x27;tab&#x27;] = &#x27;out&#x27;                             # las mascaras viven en la salida
+	if sel(comp) != k:
+		comp.par.Select = k + 1
+		load_selected(comp)
+
+
+def picks(comp):
+	e = ed(comp)
+	e[&#x27;picks&#x27;] = {k for k in e[&#x27;picks&#x27;] if k &lt; count(comp)}
+	if sel(comp) not in e[&#x27;picks&#x27;]:
+		e[&#x27;picks&#x27;] = {sel(comp)}
+	return e[&#x27;picks&#x27;]
+
+
+def edge(comp, g, tab):
+	&quot;&quot;&quot;Contorno real del slice (px del espacio): con subdivisiones, el de la malla.&quot;&quot;&quot;
+	if g.get(&#x27;o&#x27;) or g.get(&#x27;k&#x27;):
+		return [tuple(p) for p in (contour(g, src_size(comp, g), size(comp), tab) * space(comp, tab)).tolist()]
+	return border(comp, g, tab)
+
+
+def border(comp, g, tab):
+	&quot;&quot;&quot;El slice entero, sin recortar.&quot;&quot;&quot;
+	if tab == &#x27;in&#x27; or not g.get(&#x27;w&#x27;):
+		return outline(comp, g, tab)
+	w = get_w(g)
+	nu, nv = ((w[&#x27;c&#x27;], w[&#x27;r&#x27;]) if not w[&#x27;m&#x27;] else (max(36, 2 * w[&#x27;c&#x27;]), max(36, 2 * w[&#x27;r&#x27;])))
+	u, v = np.arange(nu + 1) / nu, np.arange(nv + 1) / nv
+	L, R = surface(w, (0, 1), v).transpose(1, 0, 2)
+	T, B = surface(w, u, (0, 1))
+	P = np.concatenate([T[:-1], R[:-1], B[:0:-1], L[:0:-1]])
+	return [tuple(p) for p in (out_pts(g, P) * size(comp)).tolist()]
+
+
+def nodes(comp, g):
+	&quot;&quot;&quot;Puntos de la malla en px de la salida.&quot;&quot;&quot;
+	return [tuple(p) for p in (out_pts(g, get_w(g)[&#x27;P&#x27;].reshape(-1, 2)) * size(comp)).tolist()]
+
+
+def grips(comp, g, pts):
+	&quot;&quot;&quot;Tiradores Bezier de los puntos elegidos: [((punto, eje, sentido), xy)]&quot;&quot;&quot;
+	w = get_w(g)
+	if not w[&#x27;m&#x27;] or len(pts) &gt; 6:                   # con muchos puntos elegidos, solo estorban
+		return []
+	T, c, r, out = tangents(w), w[&#x27;c&#x27;], w[&#x27;r&#x27;], []
+	for k in sorted(pts):
+		j, i = divmod(k, c + 1)
+		if j &gt; r:
+			continue
+		for a, n, hi in ((0, i, c), (1, j, r)):
+			for s in (-1, 1):
+				if 0 &lt;= n + s &lt;= hi:
+					p = out_pts(g, w[&#x27;P&#x27;][j, i] + s * T[a][j, i] / 3) * size(comp)
+					out.append(((k, a, s), (float(p[0]), float(p[1]))))
+	return out
+
+
+def mode_of(comp):
+	&quot;&quot;&quot;points / transform / warp / shape que de verdad se edita: en Input no hay Points ni Warp, y una mascara no tiene malla.&quot;&quot;&quot;
+	e = ed(comp)
+	m = e[&#x27;mode&#x27;]
+	if e[&#x27;tab&#x27;] == &#x27;in&#x27;:
+		return &#x27;shape&#x27; if m == &#x27;shape&#x27; else &#x27;transform&#x27;
+	return &#x27;shape&#x27; if m == &#x27;warp&#x27; and is_mask(comp, sel(comp)) else m
+
+
+def warping(comp):
+	return mode_of(comp) == &#x27;warp&#x27;
+
+
+def dotted(comp):
+	&quot;&quot;&quot;Modos con puntos sueltos: arrastrar en vacio los elige.&quot;&quot;&quot;
+	return mode_of(comp) in (&#x27;warp&#x27;, &#x27;shape&#x27;)
+
+
+def rim_xy(comp, g, tab, mids=False):
+	z = src_size(comp, g)
+	P = contour(g, z, size(comp), tab, True) if mids else rim_pts(g, z, tab)
+	return [tuple(p) for p in (P * space(comp, tab)).tolist()]
+
+
+def dots(comp, g):
+	&quot;&quot;&quot;Los puntos que se editan en el modo actual, en px del espacio.&quot;&quot;&quot;
+	m = mode_of(comp)
+	if m == &#x27;shape&#x27;:
+		return rim_xy(comp, g, ed(comp)[&#x27;tab&#x27;])
+	return nodes(comp, g) if m == &#x27;warp&#x27; else (outline(comp, g, &#x27;out&#x27;) if m == &#x27;points&#x27; else [])
+
+
+# ---- raton en el lienzo
+def mods(comp):
+	p = comp.op(&#x27;editor/canvas&#x27;).panel
+	return bool(p.shift.val), bool(p.ctrl.val), bool(p.alt.val)
+
+
+def press(comp, btn, x, y):
+	e = ed(comp)
+	p = to_space(comp, x, y)
+	if btn != &#x27;l&#x27; or &#x27;space&#x27; in e[&#x27;held&#x27;]:
+		e[&#x27;drag&#x27;] = {&#x27;kind&#x27;: &#x27;pan&#x27;, &#x27;x&#x27;: x, &#x27;y&#x27;: y, &#x27;v&#x27;: list(view(comp))}
+		return
+	sh, ct, al = mods(comp)
+	tab, k = e[&#x27;tab&#x27;], sel(comp)
+	g, z, lock = get_geo(comp, k), view(comp)[2], bool(comp.par.Lock.eval())
+	d = {&#x27;kind&#x27;: None, &#x27;x&#x27;: x, &#x27;y&#x27;: y, &#x27;p&#x27;: p, &#x27;on&#x27;: False, &#x27;tab&#x27;: tab, &#x27;k&#x27;: k}
+	near = min(((math.hypot(q[0] - p[0], q[1] - p[1]) * z, c, v, q) for c, v, q in handles(comp, g, tab, mode_of(comp))), key=lambda h: h[0], default=(1e9,))
+	if near[0] &lt;= GRAB and near[1] == &#x27;mid&#x27; and not lock:          # punto nuevo en mitad de un lado, y se arrastra
+		n = add_rim(g, near[2], src_size(comp), size(comp))
+		if n is not None:
+			e[&#x27;pts&#x27;], e[&#x27;made&#x27;] = {near[2] + 1}, True
+			e[&#x27;dims&#x27;] = (k, len(rim(n)))
+			d.update(kind=&#x27;pt&#x27;, val=near[2] + 1, at=near[3], was=g)
+			set_geo(comp, k, n)
+	elif near[0] &lt;= GRAB and not lock:
+		d.update(kind=near[1], val=near[2], at=near[3])
+		if near[1] == &#x27;pt&#x27;:
+			i = near[2]
+			if sh:
+				e[&#x27;pts&#x27;] ^= {i}
+			elif i not in e[&#x27;pts&#x27;]:
+				e[&#x27;pts&#x27;] = {i}
+	elif dotted(comp):
+		d.update(kind=&#x27;rect&#x27;, had=set(e[&#x27;pts&#x27;]) if sh else set())   # arrastrar elige puntos; un clic, el slice de debajo
+	elif not (tab == &#x27;in&#x27; and g.get(&#x27;k&#x27;)) and inside(p, edge(comp, g, tab)) and not sh:
+		d[&#x27;kind&#x27;] = &#x27;body&#x27;                       # el elegido manda; sin arrastrar, al soltar se elige el de encima
+		d[&#x27;alt&#x27;] = al
+	else:
+		j = slice_at(comp, p)
+		if j is None:
+			e[&#x27;pts&#x27;] = set()
+			if not sh:
+				e[&#x27;picks&#x27;] = {k}
+		else:
+			pick(comp, j, sh)
+			d.update(kind=&#x27;body&#x27;, k=sel(comp), fresh=True, alt=al)
+	if lock and d[&#x27;kind&#x27;] in (&#x27;body&#x27;, &#x27;rect&#x27;):
+		d[&#x27;kind&#x27;] = &#x27;locked&#x27;
+	e[&#x27;drag&#x27;] = d if d[&#x27;kind&#x27;] else None
+	draw(comp)
+
+
+def begin(comp, d):
+	&quot;&quot;&quot;El raton ya se ha movido: guarda como estaba todo.&quot;&quot;&quot;
+	e = ed(comp)
+	d[&#x27;on&#x27;] = True
+	if d[&#x27;kind&#x27;] == &#x27;body&#x27; and d.get(&#x27;alt&#x27;):
+		duplicate(comp, 0.0)
+	d[&#x27;k&#x27;] = sel(comp)
+	d[&#x27;ks&#x27;] = mates(comp) if d[&#x27;kind&#x27;] == &#x27;body&#x27; else [d[&#x27;k&#x27;]]
+	d[&#x27;geo&#x27;] = {k: get_geo(comp, k) for k in d[&#x27;ks&#x27;]}
+	o = outline(comp, d[&#x27;geo&#x27;][d[&#x27;k&#x27;]], d[&#x27;tab&#x27;])
+	d[&#x27;o&#x27;] = o
+	if d[&#x27;kind&#x27;] == &#x27;pt&#x27; and mode_of(comp) == &#x27;shape&#x27;:
+		N = d[&#x27;nodes&#x27;] = rim_xy(comp, d[&#x27;geo&#x27;][d[&#x27;k&#x27;]], d[&#x27;tab&#x27;])
+		d[&#x27;tg&#x27;] = targets(comp, set(d[&#x27;ks&#x27;]), [q for i, q in enumerate(N) if i not in e[&#x27;pts&#x27;]] + ([] if d[&#x27;geo&#x27;][d[&#x27;k&#x27;]].get(&#x27;k&#x27;) else o))
+		return
+	if d[&#x27;kind&#x27;] == &#x27;pt&#x27; and warping(comp):
+		N, c = nodes(comp, d[&#x27;geo&#x27;][d[&#x27;k&#x27;]]), get_w(d[&#x27;geo&#x27;][d[&#x27;k&#x27;]])[&#x27;c&#x27;] + 1
+		d[&#x27;nodes&#x27;], k = N, d[&#x27;val&#x27;]
+		d[&#x27;tg&#x27;] = targets(comp, set(d[&#x27;ks&#x27;]))        # de los suyos, solo la columna y la fila del punto
+		rest = [(i, q) for i, q in enumerate(N) if i not in e[&#x27;pts&#x27;]]
+		d[&#x27;tg&#x27;] = (d[&#x27;tg&#x27;][0] + [q[0] for i, q in rest if i % c == k % c], d[&#x27;tg&#x27;][1] + [q[1] for i, q in rest if i // c == k // c])
+	else:
+		d[&#x27;tg&#x27;] = targets(comp, set(d[&#x27;ks&#x27;]), [q for i, q in enumerate(o) if i not in e[&#x27;pts&#x27;]] if d[&#x27;kind&#x27;] == &#x27;pt&#x27; else ())
+
+
+def drag(comp, x, y):
+	e = ed(comp)
+	d = e[&#x27;drag&#x27;]
+	if d is None or d[&#x27;kind&#x27;] == &#x27;locked&#x27;:
+		return
+	if d[&#x27;kind&#x27;] == &#x27;pan&#x27;:
+		v = view(comp)
+		v[0], v[1] = d[&#x27;v&#x27;][0] - (x - d[&#x27;x&#x27;]) / d[&#x27;v&#x27;][2], d[&#x27;v&#x27;][1] - (y - d[&#x27;y&#x27;]) / d[&#x27;v&#x27;][2]
+		return draw(comp)
+	if not d[&#x27;on&#x27;]:
+		if math.hypot(x - d[&#x27;x&#x27;], y - d[&#x27;y&#x27;]) &lt; 3:
+			return
+		d.update(on=True) if d[&#x27;kind&#x27;] == &#x27;rect&#x27; else begin(comp, d)
+	elif (x, y) == d.get(&#x27;last&#x27;) and mods(comp) == d.get(&#x27;mods&#x27;):
+		return
+	d[&#x27;last&#x27;], d[&#x27;mods&#x27;] = (x, y), mods(comp)
+	sh, ct, al = d[&#x27;mods&#x27;]
+	if d[&#x27;kind&#x27;] == &#x27;rect&#x27;:
+		p = to_space(comp, x, y)
+		(x0, x1), (y0, y1) = sorted((p[0], d[&#x27;p&#x27;][0])), sorted((p[1], d[&#x27;p&#x27;][1]))
+		d[&#x27;box&#x27;] = (x0, y0, x1, y1)
+		e[&#x27;pts&#x27;] = d[&#x27;had&#x27;] | {i for i, q in enumerate(dots(comp, get_geo(comp, d[&#x27;k&#x27;]))) if x0 &lt;= q[0] &lt;= x1 and y0 &lt;= q[1] &lt;= y1}
+		return draw(comp)
+	k, tab, g = d[&#x27;k&#x27;], d[&#x27;tab&#x27;], d[&#x27;geo&#x27;][d[&#x27;k&#x27;]]
+	W, H = space(comp, tab)
+	p = to_space(comp, x, y)
+	dx, dy = p[0] - d[&#x27;p&#x27;][0], p[1] - d[&#x27;p&#x27;][1]
+	snap = e[&#x27;snap&#x27;] and not ct
+	e[&#x27;lines&#x27;] = [None, None]
+	if d[&#x27;kind&#x27;] in (&#x27;pt&#x27;, &#x27;body&#x27;):
+		if sh:
+			dx, dy = (dx, 0.0) if abs(dx) &gt;= abs(dy) else (0.0, dy)
+		base = [d[&#x27;at&#x27;]] if d[&#x27;kind&#x27;] == &#x27;pt&#x27; else d[&#x27;o&#x27;] + [box(d[&#x27;o&#x27;])[:2]]
+		ax, ay = snap_to(comp, [(q[0] + dx, q[1] + dy) for q in base], d[&#x27;tg&#x27;], snap)
+		if sh and dx == 0.0:
+			ax, e[&#x27;lines&#x27;][0] = 0.0, None
+		elif sh:
+			ay, e[&#x27;lines&#x27;][1] = 0.0, None
+		dx, dy = dx + ax, dy + ay
+		if d[&#x27;kind&#x27;] == &#x27;body&#x27;:
+			for j in d[&#x27;ks&#x27;]:
+				set_geo(comp, j, shift(comp, d[&#x27;geo&#x27;][j], tab, dx, dy))
+			e[&#x27;read&#x27;] = &#x27;X %.1f   Y %.1f&#x27; % tuple(v + w for v, w in zip(box(d[&#x27;o&#x27;])[:2], (dx, dy)))
+		else:
+			set_geo(comp, k, moved(comp, g, d.get(&#x27;nodes&#x27;), dx, dy) or get_geo(comp, k))
+			e[&#x27;read&#x27;] = &#x27;X %.1f   Y %.1f&#x27; % (d[&#x27;at&#x27;][0] + dx, d[&#x27;at&#x27;][1] + dy)
+	elif d[&#x27;kind&#x27;] == &#x27;tg&#x27;:
+		i, a, s = d[&#x27;val&#x27;]
+		n, w = parse(dump(g)), get_w(g)
+		T, j = tangents(w), divmod(i, w[&#x27;c&#x27;] + 1)
+		X = unproject(g[&#x27;q&#x27;], np.array([p[0] / W, p[1] / H]), w[&#x27;P&#x27;][j] + s * T[a][j] / 3)
+		if X is not None:
+			t = np.stack([T[0][j], T[1][j]])
+			t[a] = s * 3 * (X - w[&#x27;P&#x27;][j])
+			w[&#x27;t&#x27;][i] = t
+			set_geo(comp, k, set_w(n, w))
+		e[&#x27;read&#x27;] = &#x27;Curve&#x27;
+	elif d[&#x27;kind&#x27;] == &#x27;sc&#x27;:
+		c, a, hw, hh = frame(comp, g, tab)
+		hx, hy = d[&#x27;val&#x27;]
+		h = (d[&#x27;at&#x27;][0] + dx, d[&#x27;at&#x27;][1] + dy)
+		if a == 0.0:
+			ax, ay = snap_to(comp, [h], d[&#x27;tg&#x27;], snap)
+			h = (h[0] + (ax if hx else 0.0), h[1] + (ay if hy else 0.0))
+			e[&#x27;lines&#x27;] = [e[&#x27;lines&#x27;][0] if hx else None, e[&#x27;lines&#x27;][1] if hy else None]
+		l = rot(-a, h[0] - c[0], h[1] - c[1])
+		A, f, half = [0.0, 0.0], [1.0, 1.0], (max(hw, 1e-3), max(hh, 1e-3))
+		for i, s in ((0, hx), (1, hy)):
+			if s:
+				A[i] = 0.0 if al else -s * half[i]
+				f[i] = max((l[i] - A[i]) / (s * half[i] - A[i]), 1.0 / half[i])
+		if sh:
+			f = [max(f)] * 2 if hx and hy else [f[0 if hx else 1]] * 2
+		n = parse(dump(g))
+		if tab == &#x27;in&#x27;:
+			ox, oy = rot(a, A[0] * (1 - f[0]), A[1] * (1 - f[1]))
+			n[&#x27;i&#x27;][0], n[&#x27;i&#x27;][1] = (c[0] + ox) / W, (c[1] + oy) / H
+			n[&#x27;i&#x27;][2], n[&#x27;i&#x27;][3] = g[&#x27;i&#x27;][2] * f[0], g[&#x27;i&#x27;][3] * f[1]
+		else:
+			n[&#x27;q&#x27;] = [[(c[0] + A[0] + (q[0] - c[0] - A[0]) * f[0]) / W, (c[1] + A[1] + (q[1] - c[1] - A[1]) * f[1]) / H] for q in d[&#x27;o&#x27;]]
+		set_geo(comp, k, n)
+		e[&#x27;read&#x27;] = &#x27;W %.1f   H %.1f&#x27; % (2 * hw * f[0], 2 * hh * f[1])
+	elif d[&#x27;kind&#x27;] == &#x27;ro&#x27;:
+		c, a, hw, hh = frame(comp, g, tab)
+		t = math.degrees(math.atan2(p[1] - c[1], p[0] - c[0]) - math.atan2(d[&#x27;p&#x27;][1] - c[1], d[&#x27;p&#x27;][0] - c[0]))
+		n = parse(dump(g))
+		if tab == &#x27;in&#x27;:
+			t = g[&#x27;i&#x27;][4] + t
+			t = round(t / 15) * 15.0 if sh else t
+			t = n[&#x27;i&#x27;][4] = (t + 180) % 360 - 180
+		else:
+			t = (t + 180) % 360 - 180
+			t = round(t / 15) * 15.0 if sh else t
+			n[&#x27;q&#x27;] = []
+			for q in d[&#x27;o&#x27;]:
+				rx, ry = rot(math.radians(t), q[0] - c[0], q[1] - c[1])
+				n[&#x27;q&#x27;].append([(c[0] + rx) / W, (c[1] + ry) / H])
+		set_geo(comp, k, n)
+		e[&#x27;read&#x27;] = &#x27;Rotate %.1f&#x27; % t
+	load_selected(comp)
+	draw(comp)
+
+
+def moved(comp, g, N, dx, dy):
+	&quot;&quot;&quot;La forma con las esquinas o los puntos de malla elegidos movidos (px de la salida).&quot;&quot;&quot;
+	e, (W, H) = ed(comp), size(comp)
+	if mode_of(comp) == &#x27;shape&#x27;:
+		(W, H), tab = space(comp, e[&#x27;tab&#x27;]), e[&#x27;tab&#x27;]
+		N = N or rim_xy(comp, g, tab)
+		return move_rim(g, {i: ((N[i][0] + dx) / W, (N[i][1] + dy) / H) for i in e[&#x27;pts&#x27;] if i &lt; len(N)}, src_size(comp), tab)
+	if warping(comp):
+		N = N or nodes(comp, g)
+		return move_nodes(g, {i: ((N[i][0] + dx) / W, (N[i][1] + dy) / H) for i in e[&#x27;pts&#x27;] if i &lt; len(N)})
+	n = parse(dump(g))
+	for i in e[&#x27;pts&#x27;]:
+		n[&#x27;q&#x27;][i] = [g[&#x27;q&#x27;][i][0] + dx / W, g[&#x27;q&#x27;][i][1] + dy / H]
+	return n
+
+
+def release(comp):
+	e = ed(comp)
+	d, e[&#x27;drag&#x27;] = e[&#x27;drag&#x27;], None
+	e[&#x27;lines&#x27;], e[&#x27;read&#x27;] = [None, None], &#x27;&#x27;
+	if d is not None and d[&#x27;kind&#x27;] != &#x27;pan&#x27;:
+		if d[&#x27;on&#x27;] or &#x27;was&#x27; in d:
+			load_selected(comp)
+			commit(comp)
+		elif d[&#x27;kind&#x27;] in (&#x27;body&#x27;, &#x27;locked&#x27;, &#x27;rect&#x27;) and not d.get(&#x27;fresh&#x27;):
+			j = slice_at(comp, d[&#x27;p&#x27;])
+			if j is not None:
+				pick(comp, j, None)
+			e[&#x27;pts&#x27;] = set()
+	draw(comp)
+
+
+def wheel(comp, w):
+	cw, ch = cv(comp)
+	x, y = mouse(comp) or (cw / 2, ch / 2)
+	if w and ed(comp)[&#x27;drag&#x27;] is None:
+		zoom_at(comp, x, y, 1.15 ** max(min(w, 4), -4))
+		draw(comp)
+
+
+# ---- teclado
+def down(name):
+	&quot;&quot;&quot;Sigue pulsada de verdad (si la ventana pierde el foco, no llega el aviso de soltar).&quot;&quot;&quot;
+	try:
+		import ctypes
+		return bool(ctypes.windll.user32.GetAsyncKeyState(VKEYS[name]) &amp; 0x8000)
+	except Exception:
+		return False
+
+
+def nudge(comp, dx, dy):
+	e = ed(comp)
+	if comp.par.Lock.eval() or e[&#x27;drag&#x27;] is not None:
+		return
+	tab = e[&#x27;tab&#x27;]
+	if mode_of(comp) != &#x27;transform&#x27; and e[&#x27;pts&#x27;]:
+		k = sel(comp)
+		set_geo(comp, k, moved(comp, get_geo(comp, k), None, dx, dy) or get_geo(comp, k))
+	else:
+		for k in mates(comp):
+			set_geo(comp, k, shift(comp, get_geo(comp, k), tab, dx, dy))
+	load_selected(comp)
+	draw(comp)
+
+
+def key(comp, name, on, sh, ct):
+	e = ed(comp)
+	if name in ARROWS or name == &#x27;space&#x27;:
+		if not on:
+			e[&#x27;held&#x27;].pop(name, None)
+			return
+		e[&#x27;held&#x27;][name] = [0, 10.0 if sh else (0.1 if ct else 1.0)]
+		if name in ARROWS:
+			s = e[&#x27;held&#x27;][name][1]
+			nudge(comp, ARROWS[name][0] * s, ARROWS[name][1] * s)
+		return
+	if not on:
+		return
+	if name == &#x27;esc&#x27;:
+		d = e[&#x27;drag&#x27;]
+		if d is not None and d.get(&#x27;on&#x27;) and &#x27;geo&#x27; in d:
+			for k, g in d[&#x27;geo&#x27;].items():
+				set_geo(comp, k, d.get(&#x27;was&#x27;, g))
+			e[&#x27;drag&#x27;], e[&#x27;lines&#x27;], e[&#x27;read&#x27;] = None, [None, None], &#x27;&#x27;
+			load_selected(comp)
+		else:
+			e[&#x27;pts&#x27;], e[&#x27;drag&#x27;] = set(), None
+	elif ct and name == &#x27;a&#x27;:
+		e[&#x27;pts&#x27;] = set(range(len(dots(comp, get_geo(comp, sel(comp))))))
+	elif ct and name in (&#x27;z&#x27;, &#x27;y&#x27;):
+		return step(comp, 1 if name == &#x27;y&#x27; or sh else -1)
+	elif ct and name == &#x27;d&#x27;:
+		return tool(comp, &#x27;Duplicate&#x27;)
+	elif ct:
+		return
+	elif name in (&#x27;delete&#x27;, &#x27;backspace&#x27;):
+		if mode_of(comp) == &#x27;shape&#x27; and e[&#x27;pts&#x27;]:
+			return cut_points(comp)
+		return tool(comp, &#x27;Delete&#x27;)
+	elif name in (&#x27;i&#x27;, &#x27;o&#x27;, &#x27;p&#x27;, &#x27;t&#x27;, &#x27;w&#x27;, &#x27;h&#x27;, &#x27;c&#x27;, &#x27;m&#x27;, &#x27;s&#x27;, &#x27;f&#x27;, &#x27;g&#x27;, &#x27;x&#x27;):
+		return tool(comp, {&#x27;i&#x27;: &#x27;in&#x27;, &#x27;o&#x27;: &#x27;out&#x27;, &#x27;p&#x27;: &#x27;points&#x27;, &#x27;t&#x27;: &#x27;transform&#x27;, &#x27;w&#x27;: &#x27;warp&#x27;, &#x27;h&#x27;: &#x27;shape&#x27;, &#x27;c&#x27;: &#x27;curve&#x27;, &#x27;m&#x27;: &#x27;Addmask&#x27;, &#x27;s&#x27;: &#x27;snap&#x27;, &#x27;f&#x27;: &#x27;fit&#x27;, &#x27;g&#x27;: &#x27;Grid&#x27;, &#x27;x&#x27;: &#x27;Cursor&#x27;}[name])
+	draw(comp)
+
+
+def edit_rim(comp, f):
+	&quot;&quot;&quot;Cambia la lista de puntos del contorno elegido: f(o) -&gt; o nuevo o None.&quot;&quot;&quot;
+	if comp.par.Lock.eval() or ed(comp)[&#x27;drag&#x27;] is not None:
+		return
+	k = sel(comp)
+	g = get_geo(comp, k)
+	o = f(rim(g))
+	if o is not None:
+		g = set_rim(g, o)
+		set_geo(comp, k, (move_rim(g, {0: rim_pts(g, src_size(comp))[0]}, src_size(comp)) or g) if g.get(&#x27;k&#x27;) else g)
+		load_selected(comp)
+		commit(comp)
+	draw(comp)
+
+
+def cut_points(comp):
+	e = ed(comp)
+
+	def f(o):
+		keep = [i for i in range(len(o)) if i not in e[&#x27;pts&#x27;]]
+		if len(keep) &lt; 3:
+			return status(comp, &#x27;A shape needs 3 points&#x27;)
+		e[&#x27;pts&#x27;] = set()
+		return o[keep]
+	edit_rim(comp, f)
+
+
+def curve_points(comp):
+	&quot;&quot;&quot;Los puntos elegidos (o todos) pasan a curvos; si ya lo son, a esquinas.&quot;&quot;&quot;
+	def f(o):
+		ks = [i for i in ed(comp)[&#x27;pts&#x27;] if i &lt; len(o)] or list(range(len(o)))
+		o[ks, 2] = 0 if o[ks, 2].all() else 1
+		return o
+	edit_rim(comp, f)
+
+
+# ---- lista con varios elegidos
+def duplicate(comp, off=0.02):
+	rs, ks, out, new = rows(comp), picks(comp), [], []
+	first = sel(comp)
+	if len(rs) + len(ks) &gt; MAXS:
+		return status(comp, &#x27;No more than %d slices&#x27; % MAXS)
+	at = 0
+	for i, r in enumerate(rs):
+		if i in ks:
+			g, f = parse(r[&#x27;geo&#x27;]), &#x27;i&#x27; if ed(comp)[&#x27;tab&#x27;] == &#x27;in&#x27; else &#x27;q&#x27;
+			if off and f == &#x27;i&#x27;:
+				g[&#x27;i&#x27;][0], g[&#x27;i&#x27;][1] = g[&#x27;i&#x27;][0] + off, g[&#x27;i&#x27;][1] + off
+			elif off:
+				g[&#x27;q&#x27;] = [[p[0] + off, p[1] + off] for p in g[&#x27;q&#x27;]]
+			new.append(len(out))
+			if i == first:
+				at = len(out)
+			out.append(dict(r, name=new_name(rs + out, &#x27;Mask&#x27; if g.get(&#x27;k&#x27;) else &#x27;Slice&#x27;), solo=False, geo=dump(g)))
+		out.append(r)
+	write_rows(comp, out, at)
+	ed(comp)[&#x27;picks&#x27;] = set(new)
+
+
+def remove(comp):
+	ks = picks(comp)
+	rs = [r for i, r in enumerate(rows(comp)) if i not in ks] or [blank(&#x27;Slice 1&#x27;)]
+	k = min(min(ks), len(rs) - 1)
+	write_rows(comp, rs, k)
+	ed(comp)[&#x27;picks&#x27;] = {k}
+
+
+_act_b1 = act
+
+
+def act(comp, name):
+	if name == &#x27;Openeditor&#x27;:
+		return close_editor(comp) if comp.op(&#x27;win&#x27;).isOpen else open_editor(comp)
+	if comp.par.Lock.eval():
+		return
+	e = ed(comp)
+	many = e[&#x27;open&#x27;] and len(picks(comp)) &gt; 1
+	if many and name in (&#x27;Duplicate&#x27;, &#x27;Delete&#x27;):
+		edit_selected(comp, SEL)
+		ui.undo.startBlock(&#x27;mapOUT &#x27; + name)
+		try:
+			duplicate(comp) if name == &#x27;Duplicate&#x27; else remove(comp)
+		finally:
+			ui.undo.endBlock()
+	else:
+		_act_b1(comp, name)
+		e[&#x27;picks&#x27;] = {sel(comp)}
+		if name == &#x27;Addmask&#x27;:
+			e[&#x27;tab&#x27;], e[&#x27;mode&#x27;] = &#x27;out&#x27;, &#x27;shape&#x27;
+	e[&#x27;pts&#x27;] = set()
+	commit(comp)
+	e[&#x27;dirty&#x27;] = True
+
+
+# ---- deshacer propio (formas, nombres y lista; On, Opacity y Solo son de directo y no cuentan)
+def snapshot(comp):
+	return rows(comp), sel(comp)
+
+
+def same_map(a, b):
+	return [(r[&#x27;name&#x27;], r[&#x27;geo&#x27;]) for r in a[0]] == [(r[&#x27;name&#x27;], r[&#x27;geo&#x27;]) for r in b[0]]
+
+
+def commit(comp):
+	s = state(comp)
+	s[&#x27;mark&#x27;] = None
+	h, cur = s.setdefault(&#x27;hist&#x27;, []), snapshot(comp)
+	if h and same_map(h[s[&#x27;hi&#x27;]], cur):
+		return
+	del h[s.get(&#x27;hi&#x27;, -1) + 1:]
+	h.append(cur)
+	del h[:-200]
+	s[&#x27;hi&#x27;] = len(h) - 1
+
+
+def step(comp, d):
+	&quot;&quot;&quot;-1 deshace, +1 rehace.&quot;&quot;&quot;
+	if comp.par.Lock.eval() or ed(comp)[&#x27;drag&#x27;] is not None:
+		return
+	commit(comp)
+	s = state(comp)
+	i = s[&#x27;hi&#x27;] + d
+	if not 0 &lt;= i &lt; len(s[&#x27;hist&#x27;]):
+		return
+	s[&#x27;hi&#x27;] = i
+	rs, k = s[&#x27;hist&#x27;][i]
+	e, keep = ed(comp), [r[&#x27;name&#x27;] for r in rs] == [r[&#x27;name&#x27;] for r in rows(comp)]
+	if keep:
+		k = sel(comp)                                # la lista no cambia: sigue elegido el mismo
+	live = {r[&#x27;name&#x27;]: r for r in rows(comp)}
+	out = [dict(r, **{f: live[r[&#x27;name&#x27;]][f] for f in (&#x27;on&#x27;, &#x27;opacity&#x27;, &#x27;solo&#x27;)}) if r[&#x27;name&#x27;] in live else dict(r) for r in rs]
+	write_rows(comp, out, k)
+	if not keep:
+		e[&#x27;picks&#x27;], e[&#x27;pts&#x27;] = {k}, set()
+	s[&#x27;mark&#x27;] = None
+	draw(comp)
+
+
+# ---- botones y lista del lado izquierdo
+def tool(comp, a, arg=None):
+	e = ed(comp)
+	if a in (&#x27;in&#x27;, &#x27;out&#x27;):
+		e[&#x27;tab&#x27;], e[&#x27;pts&#x27;], e[&#x27;drag&#x27;] = a, set(), None
+	elif a == &#x27;curve&#x27;:
+		return curve_points(comp) if mode_of(comp) == &#x27;shape&#x27; else None
+	elif a == &#x27;Cutinvert&#x27;:
+		edit_par(comp, a, not comp.par.Cutinvert.eval())
+	elif a in (&#x27;points&#x27;, &#x27;transform&#x27;, &#x27;warp&#x27;, &#x27;shape&#x27;):
+		e[&#x27;mode&#x27;], e[&#x27;pts&#x27;], e[&#x27;drag&#x27;] = a, set(), None
+		if a in (&#x27;points&#x27;, &#x27;warp&#x27;):
+			e[&#x27;tab&#x27;] = &#x27;out&#x27;
+	elif a in WMODES:
+		edit_par(comp, &#x27;Warpmode&#x27;, a)
+	elif a in (&#x27;Warpcols&#x27;, &#x27;Warprows&#x27;):
+		edit_par(comp, a, min(max(int(getattr(comp.par, a).eval()) + arg, 1), MAXD))
+	elif a == &#x27;snap&#x27;:
+		e[&#x27;snap&#x27;] = not e[&#x27;snap&#x27;]
+	elif a == &#x27;fit&#x27;:
+		e[&#x27;view&#x27;].pop(vkey(comp), None)
+	elif a in (&#x27;undo&#x27;, &#x27;redo&#x27;):
+		return step(comp, -1 if a == &#x27;undo&#x27; else 1)
+	elif a == &#x27;Source&#x27;:
+		edit_par(comp, a, arg)
+	elif a == &#x27;Grid&#x27;:
+		m = comp.par.Grid.menuNames
+		comp.par.Grid = m[(comp.par.Grid.menuIndex + 1) % len(m)]
+	elif a == &#x27;card&#x27;:
+		comp.par.Testcard = arg
+	elif a in (&#x27;Guides&#x27;, &#x27;Identify&#x27;, &#x27;Lock&#x27;, &#x27;Cursor&#x27;):
+		p = getattr(comp.par, a)
+		p.val = not p.eval()
+	elif a == &#x27;pick&#x27;:
+		sh = comp.op(&#x27;editor/side&#x27;).panel
+		pick(comp, arg, True if (sh.shift.val or sh.ctrl.val) else None)
+	elif a in (&#x27;on&#x27;, &#x27;solo&#x27;):
+		p = bp(comp, arg, a)
+		p.val = not p.eval()
+	else:
+		act(comp, a)
+	e[&#x27;dirty&#x27;] = True
+	draw(comp)
+
+
+def edit_par(comp, name, v):
+	if not comp.par.Lock.eval():
+		edit_selected(comp, SEL)
+		getattr(comp.par, name).val = v
+		edit_selected(comp, [name])
+		commit(comp)
+
+
+def side_click(comp, u, v):
+	st = comp.op(&#x27;ed_state&#x27;)
+	x, y = u * SW, (1 - v) * st[&#x27;ch&#x27;].eval()
+	for x0, y0, x1, y1, a, arg in reversed(ed(comp)[&#x27;hits&#x27;]):
+		if x0 &lt;= x &lt; x1 and y0 &lt;= y &lt; y1:
+			tool(comp, a, arg)
+			break
+	comp.op(&#x27;editor/canvas&#x27;).setFocus()
+
+
+def side_wheel(comp, w):
+	e = ed(comp)
+	e[&#x27;scroll&#x27;] = max(e[&#x27;scroll&#x27;] - (1 if w &gt; 0 else -1), 0)
+	draw(comp)
+
+
+# ---- dibujo
+def tw(comp, t):
+	&quot;&quot;&quot;Ancho de un texto en px (en cache: medir es lento).&quot;&quot;&quot;
+	c = state(comp).setdefault(&#x27;tw&#x27;, {})
+	if t not in c:
+		c[t] = comp.op(&#x27;side_txt&#x27;).evalTextSize(t)[0] if t else 0.0
+	return c[t]
+
+
+def cut(comp, t, w):
+	if tw(comp, t) &lt;= w:
+		return t
+	while t and tw(comp, t + &#x27;…&#x27;) &gt; w:
+		t = t[:-1]
+	return t + &#x27;…&#x27;
+
+
+def table(dat, rs, k=1.0):
+	&quot;&quot;&quot;Escribe el Spec DAT de una vez y solo si cambia.&quot;&quot;&quot;
+	if k &lt; 1:
+		rs = [(round(x * k), round(y * k), t) for x, y, t in rs]
+	txt = chr(10).join(chr(9).join(str(c) for c in r) for r in [(&#x27;x&#x27;, &#x27;y&#x27;, &#x27;text&#x27;)] + (rs or [(0, -50, &#x27; &#x27;)]))
+	if dat.text.strip() != txt.strip():
+		dat.text = txt
+
+
+def side_draw(comp):
+	&quot;&quot;&quot;Cajas (x0 y0 x1 y1, relleno, tinta), textos y zonas de clic de la lista.&quot;&quot;&quot;
+	e, boxes, txt, hits = ed(comp), [], [], []
+	H = comp.op(&#x27;ed_state&#x27;)[&#x27;ch&#x27;].eval()
+	lock = bool(comp.par.Lock.eval())
+
+	def rect(x, y, w, h, fill, ink=WHITE):
+		boxes.append(((x, y, x + w, y + h), fill + (1.0,), ink + (1.0,)))
+
+	def label(t, x, y, h, w=None):
+		t = cut(comp, t, (w or 400) - 6)
+		px = x if w is None else x + (w - tw(comp, t)) / 2
+		txt.append((round(px), round(H - (y + h / 2) - 5), t))
+
+	def button(t, x, y, w, h, a, arg=None, on=False, dim=False):
+		line = FLU if on else (0.30, 0.30, 0.28)
+		rect(x, y, w, h, line)
+		rect(x + 1, y + 1, w - 2, h - 2, FLU if on else (0.04, 0.04, 0.04), (0.02, 0.02, 0.02) if on else (GREY if dim else WHITE))
+		label(t, x, y, h, w)
+		hits.append((x, y, x + w, y + h, a, arg))
+
+	rect(0, 0, SW, H, (0.024, 0.024, 0.024))
+	rect(SW - 1, 0, 1, H, (0.30, 0.30, 0.28))
+	x0, w = 10, SW - 21
+	h2 = (w - 6) / 2
+	y = 10
+	button(&#x27;INPUT&#x27;, x0, y, h2, 32, &#x27;in&#x27;, on=e[&#x27;tab&#x27;] == &#x27;in&#x27;)
+	button(&#x27;OUTPUT&#x27;, x0 + h2 + 6, y, h2, 32, &#x27;out&#x27;, on=e[&#x27;tab&#x27;] == &#x27;out&#x27;)
+	y += 38
+	md, msk = mode_of(comp), is_mask(comp, sel(comp))
+	for i, (t, a) in enumerate(((&#x27;Points&#x27;, &#x27;points&#x27;), (&#x27;Transform&#x27;, &#x27;transform&#x27;), (&#x27;Warp&#x27;, &#x27;warp&#x27;), (&#x27;Shape&#x27;, &#x27;shape&#x27;))):
+		button(t, x0 + (i % 2) * (h2 + 6), y + (i // 2) * 32, h2, 26, a, on=md == a, dim=(e[&#x27;tab&#x27;] == &#x27;in&#x27; and i in (0, 2)) or (msk and i == 2))
+	y += 72
+	if md == &#x27;shape&#x27;:
+		o = rim(get_geo(comp, sel(comp)))
+		m4 = (w - 12) / 4
+		for i, (t, a) in enumerate(((&#x27;Rect&#x27;, &#x27;Shapenone&#x27;), (&#x27;Tri&#x27;, &#x27;Shapetri&#x27;), (&#x27;Hex&#x27;, &#x27;Shapehex&#x27;), (&#x27;Oval&#x27;, &#x27;Shapecircle&#x27;))):
+			button(t, x0 + i * (m4 + 4), y, m4, 26, a, dim=lock)
+		y += 32
+		ks = [i for i in e[&#x27;pts&#x27;] if i &lt; len(o)] or list(range(len(o)))
+		button(&#x27;Curved points&#x27;, x0, y, h2 + 12, 26, &#x27;curve&#x27;, on=bool(o[ks, 2].all()), dim=lock)
+		button(&#x27;Invert&#x27;, x0 + h2 + 18, y, h2 - 12, 26, &#x27;Cutinvert&#x27;, on=bool(comp.par.Cutinvert.eval()), dim=lock)
+		y += 40
+	if warping(comp):
+		q = get_geo(comp, sel(comp)).get(&#x27;w&#x27;) or {&#x27;m&#x27;: 0, &#x27;c&#x27;: 1, &#x27;r&#x27;: 1}
+		for i, (t, a) in enumerate(((&#x27;Linear&#x27;, &#x27;linear&#x27;), (&#x27;Bezier&#x27;, &#x27;bezier&#x27;))):
+			button(t, x0 + i * (h2 + 6), y, h2, 26, a, on=q[&#x27;m&#x27;] == i, dim=lock)
+		y += 32
+		for i, (t, n, a) in enumerate(((&#x27;col&#x27;, q[&#x27;c&#x27;], &#x27;Warpcols&#x27;), (&#x27;row&#x27;, q[&#x27;r&#x27;], &#x27;Warprows&#x27;))):
+			x = x0 + i * (h2 + 6)
+			button(&#x27;−&#x27;, x, y, 26, 26, a, -1, dim=lock or n &lt;= 1)
+			label(&#x27;%d %s%s&#x27; % (n, t, &#x27;&#x27; if n == 1 else &#x27;s&#x27;), x + 26, y, 26, h2 - 52)
+			button(&#x27;+&#x27;, x + h2 - 26, y, 26, 26, a, 1, dim=lock or n &gt;= MAXD)
+		y += 32
+		button(&#x27;Flatten&#x27;, x0, y, h2, 26, &#x27;Flatwarp&#x27;, dim=lock)
+		button(&#x27;Smooth&#x27;, x0 + h2 + 6, y, h2, 26, &#x27;Autocurve&#x27;, dim=lock or not q[&#x27;m&#x27;])
+		y += 40
+	if not msk:
+		n0, c4 = get_geo(comp, sel(comp)).get(&#x27;n&#x27;, 0), (w - 62) / NIN
+		label(&#x27;Source&#x27;, x0, y, 26)
+		for i, c_ in enumerate(connected(comp)):
+			button(str(i + 1), x0 + 50 + i * (c4 + 4), y, c4, 26, &#x27;Source&#x27;, &#x27;in%d&#x27; % (i + 1), on=i == n0, dim=lock or not c_)
+		y += 32
+		button(&#x27;Match input proportions&#x27;, x0, y, w, 26, &#x27;Matchin&#x27;, dim=lock)
+		y += 40
+	button(&#x27;+ Slice&#x27;, x0, y, h2, 26, &#x27;Add&#x27;, dim=lock)
+	button(&#x27;+ Mask&#x27;, x0 + h2 + 6, y, h2, 26, &#x27;Addmask&#x27;, dim=lock)
+	y += 32
+	b = (w - 12) / 4
+	for i, (t, a) in enumerate(((&#x27;Copy&#x27;, &#x27;Duplicate&#x27;), (&#x27;Delete&#x27;, &#x27;Delete&#x27;), (&#x27;▲&#x27;, &#x27;Up&#x27;), (&#x27;▼&#x27;, &#x27;Down&#x27;))):
+		button(t, x0 + i * (b + 4), y, b, 26, a, dim=lock)
+	y += 34
+	foot = 6 * 32 + 12
+	s_ = state(comp)
+	n, fit = count(comp), max(int((H - foot - y) // 30), 1)
+	e[&#x27;scroll&#x27;] = min(e[&#x27;scroll&#x27;], max(n - fit, 0))
+	ps, k0 = picks(comp), sel(comp)
+	for k in range(e[&#x27;scroll&#x27;], min(n, e[&#x27;scroll&#x27;] + fit)):
+		on, solo, chosen = bool(bp(comp, k, &#x27;on&#x27;).eval()), bool(bp(comp, k, &#x27;solo&#x27;).eval()), k in ps
+		rect(x0, y, w, 27, FLU if k == k0 else ((0.40, 0.46, 0.10) if chosen else (0.10, 0.10, 0.095)),
+			 (0.02, 0.02, 0.02) if k == k0 else (WHITE if on else GREY))
+		hits.append((x0, y, x0 + w, y + 27, &#x27;pick&#x27;, k))
+		label(cut(comp, bp(comp, k, &#x27;name&#x27;).eval() or &#x27;Slice&#x27;, w - 78), x0 + 36, y, 27)
+		rect(x0 + 5, y + 4, 24, 19, (0.04, 0.04, 0.04), FLU if on else GREY)
+		label(&#x27;On&#x27; if on else &#x27;—&#x27;, x0 + 5, y + 4, 19, 24)
+		hits.append((x0, y, x0 + 32, y + 27, &#x27;on&#x27;, k))
+		if is_mask(comp, k):
+			label(&#x27;mask&#x27;, x0 + w - 44, y, 27)
+			y += 30
+			continue
+		if any(s_[&#x27;used&#x27;][1:]):                          # con varias entradas, cual enseña cada uno
+			label(&#x27;in %d&#x27; % (get_geo(comp, k).get(&#x27;n&#x27;, 0) + 1), x0 + w - 60, y, 27)
+		rect(x0 + w - 29, y + 4, 24, 19, CYAN if solo else (0.04, 0.04, 0.04), (0.02, 0.02, 0.02) if solo else GREY)
+		label(&#x27;S&#x27;, x0 + w - 29, y + 4, 19, 24)
+		hits.append((x0 + w - 32, y, x0 + w, y + 27, &#x27;solo&#x27;, k))
+		y += 30
+	if n &gt; fit:
+		rect(x0 + w + 3, y - fit * 30 + fit * 30 * e[&#x27;scroll&#x27;] / n, 4, fit * 30 * fit / n, GREY)
+	y = H - foot
+	c3 = (w - 8) / 3
+	tc = comp.par.Testcard.eval()
+	for i, (t, a) in enumerate(((&#x27;No card&#x27;, &#x27;off&#x27;), (&#x27;Card in&#x27;, &#x27;input&#x27;), (&#x27;Card out&#x27;, &#x27;output&#x27;))):
+		button(t, x0 + i * (c3 + 4), y, c3, 26, &#x27;card&#x27;, a, on=tc == a and a != &#x27;off&#x27;, dim=a == &#x27;off&#x27; and tc == &#x27;off&#x27;)
+	y += 32
+	button(&#x27;Guides&#x27;, x0, y, h2, 26, &#x27;Guides&#x27;, on=bool(comp.par.Guides.eval()))
+	button(&#x27;Identify&#x27;, x0 + h2 + 6, y, h2, 26, &#x27;Identify&#x27;, on=bool(comp.par.Identify.eval()))
+	y += 32
+	gm = comp.par.Grid.eval()
+	button({&#x27;off&#x27;: &#x27;Grid&#x27;, &#x27;window&#x27;: &#x27;Grid: window&#x27;, &#x27;all&#x27;: &#x27;Grid: projection&#x27;}[gm], x0, y, h2 + 12, 26, &#x27;Grid&#x27;, on=gm != &#x27;off&#x27;)
+	button(&#x27;Mouse lines&#x27;, x0 + h2 + 18, y, h2 - 12, 26, &#x27;Cursor&#x27;, on=bool(comp.par.Cursor.eval()))
+	y += 32
+	button(&#x27;Snap&#x27;, x0, y, h2, 26, &#x27;snap&#x27;, on=e[&#x27;snap&#x27;])
+	button(&#x27;Fit view&#x27;, x0 + h2 + 6, y, h2, 26, &#x27;fit&#x27;)
+	y += 32
+	s = state(comp)
+	hi, hn = s.get(&#x27;hi&#x27;, 0), len(s.get(&#x27;hist&#x27;, ()))
+	button(&#x27;Undo&#x27;, x0, y, h2, 26, &#x27;undo&#x27;, dim=hi &lt;= 0 and s.get(&#x27;mark&#x27;) is None)
+	button(&#x27;Redo&#x27;, x0 + h2 + 6, y, h2, 26, &#x27;redo&#x27;, dim=hi &gt;= hn - 1)
+	y += 32
+	button(&#x27;SHAPES LOCKED&#x27; if lock else &#x27;Lock shapes&#x27;, x0, y, w, 26, &#x27;Lock&#x27;, on=lock)
+	e[&#x27;hits&#x27;] = hits
+	table(comp.op(&#x27;side_spec&#x27;), txt)
+	return np.array([[b[i] for b in boxes] for i in range(3)], dtype=np.float32)
+
+
+def canvas_draw(comp):
+	&quot;&quot;&quot;Lineas y tiradores (px de la vista) y nombres. Filas: a b, color, (tipo, grosor, relleno, -). Tipo 0 linea, 1 cuadro, 2 circulo, 3 fondo.&quot;&quot;&quot;
+	e, items, txt = ed(comp), [], []
+	tab, (W, H), (w, h) = e[&#x27;tab&#x27;], space(comp, e[&#x27;tab&#x27;]), cv(comp)
+	vx, vy, z = view(comp)
+	V = lambda p: ((p[0] - vx) * z + w / 2, (p[1] - vy) * z + h / 2)
+
+	def line(a, b, col, al=1.0, t=1.0):
+		items.append((a + b, col + (al,), (0.0, t, 0.0, 0.0)))
+
+	def text(t, x, y, col=(0.02, 0.02, 0.02), al=0.75):
+		m = tw(comp, t)
+		items.append(((x - 5, y - 10, x + m + 5, y + 10), col + (al,), (3.0, 0.0, 0.0, 0.0)))
+		txt.append((round(x), round(h - y - 5), t))
+
+	a, b, c, d = V((0, 0)), V((W, 0)), V((W, H)), V((0, H))
+	for p, q in ((a, b), (b, c), (c, d), (d, a)):
+		line(p, q, GREY, 0.9)
+	k0, ps = sel(comp), picks(comp)
+	g0 = get_geo(comp, k0)
+	w0 = get_w(g0)
+	md = mode_of(comp)
+	dims = (k0, w0[&#x27;c&#x27;], w0[&#x27;r&#x27;]) if md == &#x27;warp&#x27; else ((k0, len(rim(g0))) if md == &#x27;shape&#x27; else None)
+	if e.get(&#x27;dims&#x27;) != dims:                        # otra malla: los puntos elegidos ya no son esos
+		e[&#x27;dims&#x27;], e[&#x27;pts&#x27;] = dims, set()
+	order = [k for k in range(count(comp) - 1, -1, -1) if k != k0] + [k0]
+	names = []
+	for k in order:
+		g = get_geo(comp, k)
+		if hidden(comp, g, tab):
+			continue
+		o = [V(p) for p in edge(comp, g, tab)]
+		on = bool(bp(comp, k, &#x27;on&#x27;).eval())
+		col, al, t = (FLU, 1.0, 2.0) if k == k0 else ((FLU, 0.7, 1.0) if k in ps else ((CYAN if g.get(&#x27;k&#x27;) else WHITE) if on else GREY, 0.8 if on else 0.5, 1.0))
+		if g.get(&#x27;o&#x27;) and not g.get(&#x27;k&#x27;):                    # el slice entero, flojo, detras de su recorte
+			b_ = [V(p) for p in border(comp, g, tab)]
+			for i in range(len(b_)):
+				line(b_[i], b_[(i + 1) % len(b_)], FLU if k == k0 else WHITE, 0.4 if k == k0 else 0.2)
+		if k == k0 and md == &#x27;warp&#x27; and w0[&#x27;c&#x27;] * w0[&#x27;r&#x27;] &gt; 1:       # lineas de la malla
+			a_ = max(48 // max(w0[&#x27;c&#x27;], w0[&#x27;r&#x27;]), 2) if w0[&#x27;m&#x27;] else 1
+			u_, v_ = np.arange(w0[&#x27;c&#x27;] * a_ + 1) / (w0[&#x27;c&#x27;] * a_), np.arange(w0[&#x27;r&#x27;] * a_ + 1) / (w0[&#x27;r&#x27;] * a_)
+			for L in list(surface(w0, u_, np.arange(1, w0[&#x27;r&#x27;]) / w0[&#x27;r&#x27;])) + list(surface(w0, np.arange(1, w0[&#x27;c&#x27;]) / w0[&#x27;c&#x27;], v_).transpose(1, 0, 2)):
+				q_ = [V(p) for p in (out_pts(g, L) * (W, H)).tolist()]
+				for i in range(len(q_) - 1):
+					line(q_[i], q_[i + 1], FLU, 0.6)
+		for i in range(len(o)):
+			line(o[i], o[(i + 1) % len(o)], col, al, t)
+		x, y, bw, bh = box(o)
+		nm = bp(comp, k, &#x27;name&#x27;).eval() or &#x27;Slice&#x27;
+		if not (k == k0 and dims) and bw &gt; tw(comp, nm) + 20 and bh &gt; 40 and -50 &lt; x &lt; w + 50 and -50 &lt; y &lt; h + 50:
+			names.append((nm, x - tw(comp, nm) / 2, y))
+	for j, b in enumerate(blends(g0, src_size(comp)) if g0.get(&#x27;e&#x27;) and not g0.get(&#x27;k&#x27;) else ()):      # donde acaba la fusion
+		if b &gt; 0:
+			m, f = np.linspace(0, 1, 49 if g0.get(&#x27;w&#x27;) else 2), np.array([b if j % 2 == 0 else 1 - b])
+			if tab == &#x27;in&#x27;:
+				L = np.stack(input_uv(g0, *((f + 0 * m, m) if j &lt; 2 else (m, f + 0 * m)), W, H), -1)
+			else:
+				L = out_pts(g0, surface(w0, *((f, m) if j &lt; 2 else (m, f))).reshape(-1, 2))
+			q_ = [V(p) for p in (L * (W, H)).tolist()]
+			for i in range(len(q_) - 1):
+				line(q_[i], q_[i + 1], CYAN, 0.8)
+	for j, (p, q) in enumerate((((e[&#x27;lines&#x27;][0], 0), (e[&#x27;lines&#x27;][0], H)), ((0, e[&#x27;lines&#x27;][1]), (W, e[&#x27;lines&#x27;][1])))):
+		if e[&#x27;lines&#x27;][j] is not None:
+			p, q = V(p), V(q)
+			line((p[0], -5.0) if j == 0 else (-5.0, p[1]), (q[0], h + 5.0) if j == 0 else (w + 5.0, q[1]), CYAN, 0.9)
+	for n in names:
+		text(*n)
+	if not comp.par.Lock.eval():
+		g = g0
+		hs = handles(comp, g, tab, md)
+		if dims:
+			N = [p for c_, v, p in hs if c_ == &#x27;pt&#x27;]
+			for c_, v, p in hs:
+				if c_ == &#x27;tg&#x27;:
+					line(V(N[v[0]]), V(p), CYAN, 0.9)
+		big = 8.0 if len(hs) &lt; 60 else 6.0
+		if hs and hs[-1][0] == &#x27;ro&#x27;:
+			if tab == &#x27;out&#x27;:                         # el marco de escalar, si la forma no es un rectangulo
+				for i in range(0, 8, 2):
+					line(V(hs[i][2]), V(hs[(i + 2) % 8][2]), FLU, 0.45)
+			line(V(hs[1][2]), V(hs[-1][2]), FLU, 0.8)
+		for c_, v, p in hs:
+			x, y = V(p)
+			if c_ == &#x27;pt&#x27;:
+				items.append(((x, y, x, y), FLU + (1.0,), (2.0, big, 1.0 if v in e[&#x27;pts&#x27;] else 0.0, 0.0)))
+			elif c_ == &#x27;mid&#x27;:
+				items.append(((x, y, x, y), FLU + (0.8,), (2.0, 3.5, 1.0, 0.0)))
+			elif c_ == &#x27;tg&#x27;:
+				items.append(((x, y, x, y), CYAN + (1.0,), (1.0, 4.5, 0.0, 0.0)))
+			else:
+				items.append(((x, y, x, y), FLU + (1.0,), (2.0 if c_ == &#x27;ro&#x27; else 1.0, 5.0, 0.0, 0.0)))
+	r_ = (e[&#x27;drag&#x27;] or {}).get(&#x27;box&#x27;)
+	if r_:
+		a, b, c, d = V((r_[0], r_[1])), V((r_[2], r_[1])), V((r_[2], r_[3])), V((r_[0], r_[3]))
+		for p, q in ((a, b), (b, c), (c, d), (d, a)):
+			line(p, q, CYAN, 0.9)
+	lock = bool(comp.par.Lock.eval())
+	if e[&#x27;read&#x27;]:
+		hint = e[&#x27;read&#x27;]
+	elif lock:
+		hint = &#x27;Shapes locked&#x27;
+	elif tab == &#x27;in&#x27; and g0.get(&#x27;k&#x27;):
+		hint = &#x27;Masks are edited in OUTPUT&#x27;
+	elif md == &#x27;shape&#x27;:
+		hint = &#x27;Drag a point · Small dots: drag to add one · Delete: remove · C: curved or corner · Drag an empty area: select&#x27;
+	elif dims:
+		hint = &#x27;Drag a point · Drag an empty area: select points · Ctrl+A: all · Arrows: move them&#x27; + (&#x27; · Blue handles: bend the curve&#x27; if w0[&#x27;m&#x27;] else &#x27;&#x27;)
+	elif tab == &#x27;out&#x27; and e[&#x27;mode&#x27;] == &#x27;points&#x27;:
+		n = len(e[&#x27;pts&#x27;])
+		hint = &#x27;Drag a corner or the slice · Shift-click: more corners · Arrows: %s&#x27; % (&#x27;move the corner%s&#x27; % (&#x27;&#x27; if n == 1 else &#x27;s&#x27;) if n else &#x27;move the slice&#x27;)
+	else:
+		hint = &#x27;Drag, resize or rotate · Shift: straight / keep ratio · Alt: from the center, or copy · Ctrl: no snap&#x27;
+	text(&#x27;%s   %d x %d   %d%%&#x27; % (&#x27;INPUT&#x27; if tab == &#x27;in&#x27; else &#x27;OUTPUT&#x27;, W, H, round(view(comp)[2] * 100)), 14, 20)
+	text(hint, 14, h - 18)
+	table(comp.op(&#x27;canvas_spec&#x27;), txt, comp.op(&#x27;ed_state&#x27;)[&#x27;k&#x27;].eval())
+	s = state(comp)
+	s[&#x27;nitems&#x27;] = len(items)
+	a = np.zeros((3, -(-len(items) // 1024) * 1024, 4), dtype=np.float32)   # filas de 1024: la licencia no pasa de 1280
+	a[:, :len(items)] = np.array([[i[j] for i in items] for j in range(3)])
+	return a.reshape(3, -1, 1024, 4).transpose(1, 0, 2, 3).reshape(-1, 1024, 4)
+
+
+def draw(comp):
+	&quot;&quot;&quot;Recalcula lo que se ve en la ventana. Solo con la ventana abierta.&quot;&quot;&quot;
+	e = ed(comp)
+	if not e[&#x27;open&#x27;]:
+		return
+	e[&#x27;dirty&#x27;] = False
+	st, v, (W, H) = comp.op(&#x27;ed_state&#x27;), view(comp), space(comp, e[&#x27;tab&#x27;])
+	s = state(comp)
+	s[&#x27;items&#x27;], s[&#x27;boxes&#x27;] = canvas_draw(comp), side_draw(comp)
+	for n, x in ((&#x27;cx&#x27;, v[0]), (&#x27;cy&#x27;, v[1]), (&#x27;z&#x27;, v[2]), (&#x27;w&#x27;, W), (&#x27;h&#x27;, H), (&#x27;out&#x27;, 1 if e[&#x27;tab&#x27;] == &#x27;out&#x27; else 0),
+				 (&#x27;items&#x27;, s[&#x27;nitems&#x27;]), (&#x27;boxes&#x27;, s[&#x27;boxes&#x27;].shape[1]), (&#x27;tick&#x27;, (st[&#x27;tick&#x27;].eval() + 1) % 1000000), (&#x27;src&#x27;, get_geo(comp, sel(comp)).get(&#x27;n&#x27;, 0)),
+				 (&#x27;grid&#x27;, comp.par.Griddiv.eval() if comp.par.Grid.eval() == &#x27;window&#x27; or (comp.par.Grid.eval() == &#x27;all&#x27; and e[&#x27;tab&#x27;] == &#x27;in&#x27;) else 0)):
+		setc(st, n, x)
+
+
+def setc(st, name, x):
+	for i in range(st.seq.const.numBlocks):
+		if getattr(st.par, &#x27;const%dname&#x27; % i).eval() == name:
+			return put(getattr(st.par, &#x27;const%dvalue&#x27; % i), x)
+
+
+# ---- ventana
+def open_editor(comp):
+	e, w = ed(comp), comp.op(&#x27;win&#x27;)
+	w.par.title = &#x27;mapOUT · &#x27; + comp.name
+	w.par.winop = &#x27;editor&#x27;
+	e.update(open=True, age=0, drag=None, held={}, view={}, dirty=True)
+	commit(comp)
+	run(&quot;args[0].valid and args[0].par.winopen.pulse()&quot;, w, delayRef=op.TDResources, delayFrames=2)
+	e[&#x27;loop&#x27;] = e.get(&#x27;loop&#x27;, 0) + 1
+	loop(comp, e[&#x27;loop&#x27;])
+
+
+def loop(comp, token):
+	&quot;&quot;&quot;Reloj de la ventana: con el timeline en pausa no hay onFrameStart (ni whileOn de los paneles) y se quedaba trabada.&quot;&quot;&quot;
+	if not comp.valid or not is_open(comp) or ed(comp).get(&#x27;loop&#x27;) != token:
+		return
+	s = state(comp)
+	if s.get(&#x27;beat&#x27;) == s.get(&#x27;beat_seen&#x27;):
+		tick(comp)
+	s[&#x27;beat_seen&#x27;] = s.get(&#x27;beat&#x27;)
+	run(&quot;args[0].valid and args[0].op(&#x27;util&#x27;).module.loop(args[0], args[1])&quot;, comp, token, delayRef=op.TDResources, delayFrames=1)
+
+
+def mouse(comp):
+	&quot;&quot;&quot;El raton de verdad, en px de la vista: con el timeline en pausa los paneles no actualizan su posicion (los clics si).&quot;&quot;&quot;
+	uv = comp.op(&#x27;editor/canvas&#x27;).locateMouseUV()
+	w, h = cv(comp)
+	return uv and (uv[0] * w, (1 - uv[1]) * h)
+
+
+def follow(comp):
+	&quot;&quot;&quot;Arrastre con el timeline en pausa.&quot;&quot;&quot;
+	if ed(comp)[&#x27;drag&#x27;] is None or comp.time.play:
+		return
+	p = comp.op(&#x27;editor/canvas&#x27;).panel
+	if not (p.lselect.val or p.mselect.val or p.rselect.val):
+		return release(comp)
+	q = mouse(comp)
+	if q and q != ed(comp).get(&#x27;was&#x27;):               # quieto no hay nada que recalcular
+		ed(comp)[&#x27;was&#x27;] = q
+		drag(comp, *q)
+
+
+def point(comp):
+	&quot;&quot;&quot;La cruz del raton en la salida: donde esta el raton en el lienzo, en OUTPUT.&quot;&quot;&quot;
+	e, st, on = ed(comp), comp.op(&#x27;cursor&#x27;).par, 0
+	if comp.par.Cursor.eval() and e[&#x27;tab&#x27;] == &#x27;out&#x27; and (comp.op(&#x27;editor/canvas&#x27;).panel.inside.val or e[&#x27;drag&#x27;] or not comp.time.play):
+		q, (w, h), (W, H) = mouse(comp), cv(comp), size(comp)
+		if q and 0 &lt;= q[0] &lt;= w and 0 &lt;= q[1] &lt;= h:
+			x, y = to_space(comp, *q)
+			if 0 &lt;= x &lt;= W and 0 &lt;= y &lt;= H:
+				on = 1
+				put(st.const0value, x / W)
+				put(st.const1value, y / H)
+	put(st.const2value, on)
+
+
+def close_editor(comp):
+	e, w = ed(comp), comp.op(&#x27;win&#x27;)
+	if w.isOpen:
+		w.par.winclose.pulse()
+	e.update(open=False, drag=None, held={})
+	put(comp.op(&#x27;cursor&#x27;).par.const2value, 0)
+	run(&quot;args[0].valid and setattr(args[0].par, &#x27;winop&#x27;, &#x27;&#x27;)&quot;, w, delayRef=op.TDResources, delayFrames=2)
+
+
+def fit_panels(comp):
+	&quot;&quot;&quot;Lista, lienzo y parametros al tamaño de la ventana.&quot;&quot;&quot;
+	q, st = comp.op(&#x27;editor&#x27;), comp.op(&#x27;ed_state&#x27;)
+	W, H = max(int(q.width), SW + PW + 200), max(int(q.height), 420)
+	cw = W - SW - PW
+	c = q.op(&#x27;canvas&#x27;).par
+	if (st[&#x27;cw&#x27;].eval(), st[&#x27;ch&#x27;].eval()) == (cw, H) == (c.w.eval(), c.h.eval()) and (q.op(&#x27;params&#x27;).par.w.eval(), q.op(&#x27;params&#x27;).par.h.eval()) == (PW, H - TH):
+		return False
+	for n, x, y, w, h in ((&#x27;side&#x27;, 0, 0, SW, H), (&#x27;canvas&#x27;, SW, 0, cw, H), (&#x27;params&#x27;, SW + cw, 0, PW, H - TH), (&#x27;tabs&#x27;, SW + cw, H - TH, PW, TH)):
+		c = q.op(n)
+		for p, v in ((&#x27;x&#x27;, x), (&#x27;y&#x27;, y), (&#x27;w&#x27;, w), (&#x27;h&#x27;, h)):
+			put(getattr(c.par, p), v)
+	setc(st, &#x27;cw&#x27;, cw)
+	setc(st, &#x27;ch&#x27;, H)
+	t = comp.op(&#x27;canvas_glsl&#x27;)                       # con la licencia no comercial ningun TOP pasa de 1280 px: los textos, a escala
+	setc(st, &#x27;k&#x27;, 1)
+	t.cook(force=True)
+	setc(st, &#x27;k&#x27;, min(t.width / cw, 1.0))
+	ed(comp)[&#x27;view&#x27;] = {}
+	return True
+
+
+def ed_tick(comp):
+	e = ed(comp)
+	e[&#x27;age&#x27;] += 1
+	if e[&#x27;age&#x27;] &gt; 30 and not comp.op(&#x27;win&#x27;).isOpen:
+		return close_editor(comp)                    # cerrada con la X
+	if e[&#x27;age&#x27;] == 10:
+		comp.op(&#x27;editor/canvas&#x27;).setFocus()
+	follow(comp)
+	point(comp)
+	for n in (&#x27;canvas&#x27;, &#x27;side&#x27;):                     # cada diente de la rueda, un cambio: si se queda puesto, el siguiente igual no avisa
+		w = comp.op(&#x27;editor/&#x27; + n).panel.wheel
+		if w.val:
+			w.val = 0
+	if fit_panels(comp):
+		e[&#x27;dirty&#x27;] = True
+	for n in list(e[&#x27;held&#x27;]):
+		if not down(n):
+			e[&#x27;held&#x27;].pop(n)
+			continue
+		t = e[&#x27;held&#x27;][n]
+		t[0] += 1
+		if n in ARROWS and t[0] &gt; 20 and t[0] % 2 == 0:
+			nudge(comp, ARROWS[n][0] * t[1], ARROWS[n][1] * t[1])
+	if e[&#x27;dirty&#x27;]:
+		draw(comp)
+
+
+# ---- enganches con la fase 1
+_tick_b1, _on_changed_b1, _sync_b1, _values_b1, _same_b1, _edit_b1 = tick, on_changed, sync, values, same, edit_selected
+
+
+def same(a, b):
+	return a == b if isinstance(a, str) else _same_b1(a, b)
+
+
+def values(comp, g):
+	k = sel(comp)
+	return dict(_values_b1(comp, g), Selname=bp(comp, k, &#x27;name&#x27;).eval(), Selopacity=float(bp(comp, k, &#x27;opacity&#x27;).eval()))
+
+
+def edit_selected(comp, names):
+	k = sel(comp)
+	if state(comp).get(&#x27;shown&#x27;) == (k, bp(comp, k, &#x27;geo&#x27;).eval()):
+		for n, f in ((&#x27;Selname&#x27;, &#x27;name&#x27;), (&#x27;Selopacity&#x27;, &#x27;opacity&#x27;)):
+			if n in names:
+				put(bp(comp, k, f), getattr(comp.par, n).eval())
+	_edit_b1(comp, [n for n in names if n not in (&#x27;Selname&#x27;, &#x27;Selopacity&#x27;)])
+
+
+def on_changed(comp, names):
+	_on_changed_b1(comp, names)
+	k = sel(comp)
+	if &#x27;Slice%dname&#x27; % k in names or &#x27;Slice%dopacity&#x27; % k in names:
+		load_selected(comp)
+	if any(n.startswith(&#x27;Slice&#x27;) and n[-3:] in (&#x27;geo&#x27;, &#x27;ame&#x27;) for n in names):
+		state(comp)[&#x27;mark&#x27;] = 0
+	ed(comp)[&#x27;dirty&#x27;] = True
+
+
+def sync(comp):
+	_sync_b1(comp)
+	state(comp)[&#x27;mark&#x27;] = 0
+	e = ed(comp)
+	if state(comp).get(&#x27;spaces&#x27;) != (state(comp)[&#x27;in&#x27;], size(comp)):
+		state(comp)[&#x27;spaces&#x27;] = (state(comp)[&#x27;in&#x27;], size(comp))
+		e[&#x27;view&#x27;] = {}
+	e[&#x27;dirty&#x27;] = True
+
+
+def tick(comp):
+	_tick_b1(comp)
+	s = state(comp)
+	s[&#x27;beat&#x27;] = s.get(&#x27;beat&#x27;, 0) + 1
+	if s.get(&#x27;mark&#x27;) is not None:
+		s[&#x27;mark&#x27;] += 1
+		if s[&#x27;mark&#x27;] &gt; 15 and ed(comp)[&#x27;drag&#x27;] is None:
+			commit(comp)
+			ed(comp)[&#x27;dirty&#x27;] = True
+	if ed(comp)[&#x27;open&#x27;]:
+		ed_tick(comp)
+
+
+def on_start(comp):
+	w = comp.op(&#x27;win&#x27;)
+	if w.isOpen:
+		w.par.winclose.pulse()                       # TD reabre al cargar las ventanas que se guardaron abiertas
+	w.par.winop = &#x27;&#x27;
+	put(comp.op(&#x27;cursor&#x27;).par.const2value, 0)
+	sync(comp)
+</pre></details><details class="fold src" id="src-parexec"><summary><code>parexec</code> <small>python · 23 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python">def onValuesChanged(changes):
+	op(&#x27;util&#x27;).module.on_changed(me.parent(), [c.par.name for c in changes])
+	return
+
+def onPulse(par):
+	op(&#x27;util&#x27;).module.on_pulse(me.parent(), par.name)
+	return
+
+def onValueChange(par, prev):
+	return
+
+def onExpressionChange(par, val, prev):
+	return
+
+def onExportChange(par, val, prev):
+	return
+
+def onEnableChange(par, val, prev):
+	return
+
+def onModeChange(par, val, prev):
+	return
+</pre></details><details class="fold src" id="src-map_pixel"><summary><code>map_pixel</code> <small>glsl · 111 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="glsl">// map_mat (pixel): la imagen (premultiplicada) con su opacidad; encima, guias del slice en px de la salida.
+uniform sampler2D sSrc;
+uniform sampler2D sSrc2;
+uniform sampler2D sSrc3;
+uniform sampler2D sSrc4;
+uniform vec4 uMode;        // x = guias, y = identify
+uniform vec4 uTone;        // del proyector: brillo, contraste, gamma
+uniform vec4 uGain;
+uniform vec4 uEdge;        // curva de la fusion: potencia, luminancia, gamma
+uniform vec4 uBlack;       // negro de la zona sin fusion
+flat in vec4 vTone;
+flat in vec4 vGain;
+flat in vec4 vBlend;
+in vec2 vTex;
+in vec2 vCell;
+flat in vec4 vLook;
+flat in vec4 vHead;
+noperspective in vec2 vOut;
+uniform sampler2D sShape;
+out vec4 oFragColor;
+const int TEXW = 1024;
+float Ink(float d, float w) { return clamp(w * 0.5 + 0.5 - d, 0.0, 1.0); }   // linea de w px a distancia d
+vec4 Shp(int i) { return texelFetch(sShape, ivec2(i % TEXW, i / TEXW), 0); }
+// distancia en px al contorno (negativa dentro), hasta far. n grupos de 8 lados desde o. R = px de la salida
+float Rim(vec2 p, vec2 R, int o, int n, float far) {
+	float d = far * far;
+	bool in_ = false;
+	for (int g = 0; g &lt; n; g++, o += 9) {
+		vec4 b = Shp(o);
+		vec2 m = max(max(b.xy - p, p - b.zw), vec2(0.0)) * R;
+		bool near = dot(m, m) &lt; d, row = p.y &gt;= b.y &amp;&amp; p.y &lt;= b.w &amp;&amp; p.x &lt;= b.z;
+		if (!near) {
+			if (row) {                                                         // todo el grupo a la derecha: basta con sus extremos
+				if (p.x &lt; b.x) { if ((Shp(o + 1).y &gt; p.y) != (Shp(o + 8).w &gt; p.y)) in_ = !in_; continue; }
+			} else continue;
+		}
+		for (int i = o + 1; i &lt; o + 9; i++) {
+			vec4 s = Shp(i);
+			vec2 a = (s.xy - p) * R, c = (s.zw - p) * R, e = c - a;
+			vec2 q = a + e * clamp(-dot(a, e) / max(dot(e, e), 1e-9), 0.0, 1.0);
+			d = min(d, dot(q, q));
+			if ((s.y &gt; p.y) != (s.w &gt; p.y) &amp;&amp; a.x - a.y * e.x / e.y &gt; 0.0) in_ = !in_;
+		}
+	}
+	return in_ ? -sqrt(d) : sqrt(d);
+}
+vec4 Grade(vec4 c, vec3 t, vec3 g) {
+	if (c.a &lt;= 0.0 || (t == vec3(1.0) &amp;&amp; g == vec3(1.0))) return c;
+	vec3 s = max((c.rgb / c.a * g * t.x - 0.5) * t.y + 0.5, vec3(0.0));
+	return vec4(pow(s, vec3(1.0 / t.z)) * c.a, c.a);
+}
+// x = 0 en el borde, 1 donde acaba la fusion. Con luminancia 0.5 las dos rampas suman 1 (en luz)
+float Ramp(float x, float w) {
+	if (w &lt;= 0.0) return 1.0;
+	x = clamp(x / w, 0.0, 1.0);
+	float f = x &lt; 0.5 ? uEdge.y * pow(2.0 * x, uEdge.x) : 1.0 - (1.0 - uEdge.y) * pow(2.0 - 2.0 * x, uEdge.x);
+	return pow(f, 1.0 / uEdge.z);
+}
+void main() {
+	vec2 R = 1.0 / max(abs(vec2(dFdx(vOut.x), dFdy(vOut.y))), vec2(1e-7));
+	int n = int(vHead.y + 0.5), kind = int(vHead.w + 0.5);
+	bool isMask = (kind &amp; 1) == 1, inv = (kind &amp; 2) == 2;
+	float soft = vHead.z * R.y, d = n &gt; 0 ? Rim(vOut, R, int(vHead.x + 0.5), n, soft + 6.0) : -1e6;
+	if (inv) d = -d;                                                           // d &lt; 0: lo que se ve (slice) o lo que se tapa (mascara)
+	if (isMask) d = -d;                                                        // el degradado cae siempre en la parte que se ve
+	float v = soft &gt; 0.5 ? smoothstep(0.0, soft, -d) : clamp(0.5 - d, 0.0, 1.0);
+	vec2 ft = fwidth(vTex), fc = max(fwidth(vCell), vec2(1e-6));
+	float f1 = max(fwidth(vCell.x - vCell.y), 1e-6), f2 = max(fwidth(vCell.x + vCell.y), 1e-6);
+	vec2 uv = vec2(vTex.x, 1.0 - vTex.y);
+	int src = int(vGain.w + 0.5);                                              // el mismo en todo el slice
+	vec4 c = src == 0 ? texture(sSrc, uv) : src == 1 ? texture(sSrc2, uv) : src == 2 ? texture(sSrc3, uv) : texture(sSrc4, uv);
+	// fuera de la imagen no hay nada (con un px de margen: el antialias del borde muestrea un poco mas alla)
+	vec2 a = step(-ft, vTex) * step(vTex, 1.0 + ft);
+	c *= a.x * a.y;
+	bool mine = vLook.y &gt; 0.5;
+	if (isMask) {
+		float a = (1.0 - v) * vLook.x;
+		c = vec4(vec3(uMode.y &gt; 0.5 &amp;&amp; mine ? a : 0.0), a);
+		if (uMode.x &gt; 0.5) c = mix(c, vec4(mine ? vec3(0.863, 1.0, 0.18) : vec3(0.18, 0.95, 1.0), 1.0), Ink(abs(d), mine ? 3.0 : 1.5));
+		oFragColor = TDOutputSwizzle(c);
+		return;
+	}
+	int flags = int(vTone.w + 0.5);
+	bool white = uMode.y &gt; 0.5 &amp;&amp; mine;                                        // identify: blanco, pero con su fusion (asi se comprueba)
+	c = Grade(c, vTone.xyz, vGain.rgb);
+	if ((flags &amp; 1) == 1) c = vec4(c.aaa, 1.0);
+	if ((flags &amp; 2) == 2) c.a = 1.0;
+	c = white ? vec4(1.0) : Grade(c, uTone.xyz, uGain.rgb);
+	vec4 side = clamp(vec4(vCell.x, 1.0 - vCell.x, vCell.y, 1.0 - vCell.y), 0.0, 1.0);
+	c *= Ramp(side.x, vBlend.x) * Ramp(side.y, vBlend.y) * Ramp(side.z, vBlend.z) * Ramp(side.w, vBlend.w);
+	vec4 far = mix(vec4(1.0), clamp((side - vBlend) / fc.xxyy + 0.5, 0.0, 1.0), step(vec4(1e-6), vBlend));
+	vec3 k = uBlack.rgb * far.x * far.y * far.z * far.w;                       // la fusion suma el negro de dos proyectores: se iguala el resto
+	c = vec4(c.rgb * (1.0 - k) + k, c.a + (1.0 - c.a) * max(k.r, max(k.g, k.b)));
+	c *= v * (white ? 1.0 : vLook.x);
+	if (uMode.x &gt; 0.5) {
+		vec2 e = min(vCell, 1.0 - vCell) / fc;
+		float g = Ink(min(e.x, e.y), mine ? 6.0 : 3.0);                        // el borde se ve solo por dentro: 3 y 1,5 px
+		if (mine) {
+			vec2 q = abs(fract(vCell * 8.0 + 0.5) - 0.5) / (8.0 * fc);
+			g = max(g, 0.7 * Ink(min(q.x, q.y), 1.0));
+			g = max(g, 0.5 * Ink(min(abs(vCell.x - vCell.y) / f1, abs(vCell.x + vCell.y - 1.0) / f2), 1.0));
+		}
+		vec4 b = mix(vec4(1e6), abs(side - vBlend) / fc.xxyy, step(vec4(1e-6), vBlend));
+		g = max(g, Ink(min(min(b.x, b.y), min(b.z, b.w)), mine ? 2.0 : 1.0));  // donde acaba la fusion
+		g *= clamp(0.5 - d, 0.0, 1.0);
+		if (n &gt; 0) g = max(g, Ink(abs(d), mine ? 3.0 : 1.5));
+		c = mix(c, vec4(mine ? vec3(0.863, 1.0, 0.18) : vec3(1.0), 1.0), g);
+	}
+	oFragColor = TDOutputSwizzle(c);
+}
+</pre></details><details class="fold src" id="src-side_exec"><summary><code>side_exec</code> <small>python · 21 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python"># side_exec (Panel Execute): clic y rueda en la lista
+def onOffToOn(panelValue):
+	p = panelValue.owner.panel
+	if panelValue.name == &#x27;lselect&#x27;:
+		op(&#x27;util&#x27;).module.side_click(me.parent(), float(p.u.val), float(p.v.val))
+	return
+
+def whileOn(panelValue):
+	return
+
+def onOnToOff(panelValue):
+	return
+
+def whileOff(panelValue):
+	return
+
+def onValueChange(panelValue, prev):
+	if panelValue.name == &#x27;wheel&#x27; and panelValue.val:
+		op(&#x27;util&#x27;).module.side_wheel(me.parent(), float(panelValue.val))
+	return
+</pre></details><details class="fold src" id="src-tabs_exec"><summary><code>tabs_exec</code> <small>python · 17 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python"># tabs_exec (Panel Execute): pestañas de los parametros
+def onOffToOn(panelValue):
+	me.parent().op(&#x27;editor/params&#x27;).par.pagescope = panelValue.owner.name[4:]
+	return
+
+def whileOn(panelValue):
+	return
+
+def onOnToOff(panelValue):
+	return
+
+def whileOff(panelValue):
+	return
+
+def onValueChange(panelValue, prev):
+	return
+</pre></details><details class="fold src" id="src-card_pixel"><summary><code>card_pixel</code> <small>glsl · 24 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="glsl">// Carta de ajuste: rejilla cuadrada (lado corto / 8) centrada, diagonales, circulos, cruz del centro, marco de 2 px y
+// color segun la posicion (de izquierda a derecha, mas claro arriba) para reconocer cada zona.
+out vec4 fragColor;
+float L(float d, float w) { return clamp(w * 0.5 + 0.5 - d, 0.0, 1.0); }
+void main() {
+	vec2 res = uTDOutputInfo.res.zw, p = vUV.st * res, c = p - 0.5 * res;
+	float s = min(res.x, res.y), cell = s / 8.0;
+	vec2 id = floor(c / cell);
+	float chk = mod(id.x + id.y, 2.0);
+	vec3 hue = clamp(abs(mod(vUV.s * 5.0 + vec3(0.0, 4.0, 2.0), 6.0) - 3.0) - 1.0, 0.0, 1.0);
+	vec3 col = mix(vec3(0.5), hue, 0.75) * mix(0.15, 0.55, vUV.t) * (0.5 + chk);
+	vec2 g = abs(fract(c / cell + 0.5) - 0.5) * cell;
+	float w = 0.8 * L(min(g.x, g.y), 1.0);
+	vec2 n = normalize(vec2(res.y, res.x));
+	w = max(w, 0.7 * L(min(abs(dot(c, vec2(n.x, -n.y))), abs(dot(c, n))), 1.5));
+	float r = length(c);
+	w = max(w, L(min(abs(r - 0.48 * s), abs(r - cell)), 2.0));
+	vec2 m = abs(c);
+	if (max(m.x, m.y) &lt; cell) w = max(w, L(min(m.x, m.y), 3.0));
+	vec2 e = min(p, res - p);
+	w = max(w, step(min(e.x, e.y), 2.0));
+	fragColor = TDOutputSwizzle(vec4(mix(col, vec3(1.0), w), 1.0));
+}
+</pre></details><details class="fold src" id="src-map_vertex"><summary><code>map_vertex</code> <small>glsl · 34 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="glsl">// map_mat (vertex): una instancia = un slice (la ultima es el slice 1, encima). La malla lee de mesh sus vertices en
+// coordenadas homogeneas: la GPU interpola con la perspectiva exacta de las 4 esquinas.
+uniform sampler2D sMesh;
+uniform sampler2D sLook;
+out vec2 vTex;             // punto de la imagen de entrada (origen arriba a la izquierda)
+out vec2 vCell;            // punto del slice, 0..1
+flat out vec4 vLook;
+flat out vec4 vHead;       // contorno: donde empieza, cuantos lados, borde suave (fraccion del alto), 1 mascara + 2 invertido
+flat out vec4 vTone;       // brillo, contraste, gamma, 1 key + 2 fondo negro
+flat out vec4 vGain;       // ganancias r g b y entrada
+flat out vec4 vBlend;      // fusion izquierda, derecha, arriba, abajo (fraccion del slice)
+noperspective out vec2 vOut;   // punto de la salida, 0..1
+uniform sampler2D sShape;
+const int SIDE = 49;
+const int TEXW = 1024;
+void main() {
+	int s = TDInstanceID();
+	ivec2 ij = ivec2(TDPos().xy * float(SIDE - 1) + 0.5);
+	int k = ij.y * SIDE + ij.x;
+	int a = 2 * SIDE * SIDE * s + k, b = a + SIDE * SIDE;
+	vec3 h = texelFetch(sMesh, ivec2(a % TEXW, a / TEXW), 0).xyz;
+	vec4 t = texelFetch(sMesh, ivec2(b % TEXW, b / TEXW), 0);
+	vLook = texelFetch(sLook, ivec2(s, 0), 0);
+	vHead = texelFetch(sShape, ivec2(4 * s, 0), 0);
+	vTone = texelFetch(sShape, ivec2(4 * s + 1, 0), 0);
+	vGain = texelFetch(sShape, ivec2(4 * s + 2, 0), 0);
+	vBlend = texelFetch(sShape, ivec2(4 * s + 3, 0), 0);
+	vOut = h.xy / h.z;
+	vTex = t.xy;
+	vCell = t.zw;
+	gl_Position = vec4(2.0 * h.x - h.z, h.z - 2.0 * h.y, 0.5 * h.z, h.z);
+	if (vLook.x &lt;= 0.0) gl_Position = vec4(2.0, 2.0, 0.5, 1.0);
+}
+</pre></details><details class="fold src" id="src-over_pixel"><summary><code>over_pixel</code> <small>glsl · 24 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="glsl">// Encima de todo: rejilla cuadrada centrada (lado corto / divisiones; los ejes, el doble de gruesos) y la cruz del raton.
+uniform vec4 uGrid;        // x = divisiones (0 = sin rejilla), y = grosor en px
+uniform vec4 uGcol;
+uniform vec4 uCur;         // x, y (fraccion, origen arriba), 1 si se ve y grosor en px
+uniform vec4 uCol;
+out vec4 fragColor;
+float L(float d, float w) { return clamp(w * 0.5 + 0.5 - d, 0.0, 1.0); }
+void main() {
+	vec2 R = uTDOutputInfo.res.zw, p = vUV.st * R, q = p - 0.5 * R;
+	vec4 c = texture(sTD2DInputs[0], vUV.st);
+	if (uGrid.x &gt; 0.5) {
+		float cell = min(R.x, R.y) / uGrid.x;
+		vec2 g = abs(fract(q / cell + 0.5) - 0.5) * cell;
+		c = mix(c, vec4(uGcol.rgb, 1.0), uGcol.a * max(L(min(g.x, g.y), uGrid.y), L(min(abs(q.x), abs(q.y)), 2.0 * uGrid.y)));
+	}
+	if (uCur.z &gt; 0.5) {
+		vec2 d = abs(p - vec2(uCur.x, 1.0 - uCur.y) * R);
+		float w = uCur.w, m = min(d.x, d.y);
+		c = mix(c, vec4(0.0, 0.0, 0.0, 1.0), 0.6 * L(m, w + 2.0));
+		c = mix(c, vec4(uCol.rgb, 1.0), L(m, w));
+	}
+	fragColor = TDOutputSwizzle(c);
+}
+</pre></details><details class="fold src" id="src-canvas_exec"><summary><code>canvas_exec</code> <small>python · 28 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python"># canvas (Panel Execute): raton en editor/canvas
+def xy(panelValue):
+	p, c = panelValue.owner.panel, me.parent().op(&#x27;ed_state&#x27;)
+	return float(p.trueu.val) * c[&#x27;cw&#x27;].eval(), (1 - float(p.truev.val)) * c[&#x27;ch&#x27;].eval()
+
+def onOffToOn(panelValue):
+	if panelValue.name != &#x27;wheel&#x27;:                   # la rueda hacia delante tambien pasa de 0 a 1
+		op(&#x27;util&#x27;).module.press(me.parent(), panelValue.name[0], *xy(panelValue))
+	return
+
+def whileOn(panelValue):
+	if panelValue.name != &#x27;wheel&#x27; and me.time.play:
+		op(&#x27;util&#x27;).module.drag(me.parent(), *xy(panelValue))
+	return
+
+def onOnToOff(panelValue):
+	if panelValue.name != &#x27;wheel&#x27;:
+		op(&#x27;util&#x27;).module.release(me.parent())
+	return
+
+def whileOff(panelValue):
+	return
+
+def onValueChange(panelValue, prev):
+	if panelValue.name == &#x27;wheel&#x27; and panelValue.val:
+		op(&#x27;util&#x27;).module.wheel(me.parent(), float(panelValue.val))
+	return
+</pre></details><details class="fold src" id="src-items_pixel"><summary><code>items_pixel</code> <small>glsl · 15 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="glsl">// items_mat (pixel): premultiplicado, borde de 1 px. Cuadro y circulo: fondo negro y trazo de 2 px (o llenos).
+in vec2 vP;
+flat in vec2 vH;
+flat in vec4 vC;
+flat in vec4 vT;
+out vec4 oFragColor;
+void main() {
+	vec2 q = abs(vP) - vH;
+	float d = vT.x &gt; 1.5 &amp;&amp; vT.x &lt; 2.5 ? length(vP) - vH.x : max(q.x, q.y);
+	float a = clamp(0.5 - d, 0.0, 1.0) * vC.a;
+	vec3 c = vC.rgb;
+	if (vT.x &gt; 0.5 &amp;&amp; vT.x &lt; 2.5 &amp;&amp; vT.z &lt; 0.5) c = mix(vec3(0.02), c, clamp(d + 2.5, 0.0, 1.0));
+	oFragColor = TDOutputSwizzle(vec4(c * a, a));
+}
+</pre></details><details class="fold src" id="src-items_vertex"><summary><code>items_vertex</code> <small>glsl · 26 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="glsl">// items_mat (vertex): un quad por elemento, en px de la vista (y hacia abajo). Linea: a lo largo de a-b; cuadro y circulo:
+// alrededor de a; fondo: la caja a-b.
+uniform sampler2D sItems;
+uniform vec4 uView;        // ancho y alto de la vista
+out vec2 vP;               // px desde el centro, en los ejes del elemento
+flat out vec2 vH;          // medio tamaño
+flat out vec4 vC;
+flat out vec4 vT;
+void main() {
+	int i = TDInstanceID();
+	vec4 ab = texelFetch(sItems, ivec2(i % 1024, 3 * (i / 1024) + 0), 0);
+	vC = texelFetch(sItems, ivec2(i % 1024, 3 * (i / 1024) + 1), 0);
+	vT = texelFetch(sItems, ivec2(i % 1024, 3 * (i / 1024) + 2), 0);
+	vec2 c = 0.5 * (ab.xy + ab.zw), ax = vec2(1.0, 0.0);
+	if (vT.x &lt; 0.5) {
+		vec2 d = ab.zw - ab.xy;
+		float l = length(d);
+		if (l &gt; 1e-4) ax = d / l;
+		vH = vec2(0.5 * l + 0.5 * vT.y, 0.5 * vT.y);
+	} else if (vT.x &lt; 2.5) vH = vec2(vT.y);
+	else vH = 0.5 * abs(ab.zw - ab.xy);
+	vP = TDPos().xy * 2.0 * (vH + 1.5);
+	vec2 p = c + ax * vP.x + vec2(-ax.y, ax.x) * vP.y;
+	gl_Position = vec4(2.0 * p.x / uView.x - 1.0, 1.0 - 2.0 * p.y / uView.y, 0.5, 1.0);
+}
+</pre></details><details class="fold src" id="src-keys_callbacks"><summary><code>keys_callbacks</code> <small>python · 8 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python"># keys (Keyboard In): solo con el lienzo de la ventana activo
+def onKey(dat, key, character, alt, lAlt, rAlt, ctrl, lCtrl, rCtrl, shift, lShift, rShift, state, *rest):
+	op(&#x27;util&#x27;).module.key(me.parent(), key, bool(state), bool(shift), bool(ctrl))
+	return
+
+def onShortcut(dat, shortcutName, *rest):
+	return
+</pre></details><details class="fold src" id="src-look_callbacks"><summary><code>look_callbacks</code> <small>python · 12 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python"># look (Script TOP): solo cocina al cambiar un par que lee.
+def onSetupParameters(scriptOp):
+	return
+
+def onPulse(par):
+	return
+
+def onCook(scriptOp):
+	comp = scriptOp.parent()
+	scriptOp.copyNumpyArray(comp.op(&#x27;util&#x27;).module.look(comp))
+	return
+</pre></details><details class="fold src" id="src-mesh_callbacks"><summary><code>mesh_callbacks</code> <small>python · 12 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python"># mesh (Script TOP): solo cocina al cambiar un par que lee.
+def onSetupParameters(scriptOp):
+	return
+
+def onPulse(par):
+	return
+
+def onCook(scriptOp):
+	comp = scriptOp.parent()
+	scriptOp.copyNumpyArray(comp.op(&#x27;util&#x27;).module.mesh(comp))
+	return
+</pre></details><details class="fold src" id="src-shape_callbacks"><summary><code>shape_callbacks</code> <small>python · 12 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python"># shape (Script TOP): solo cocina al cambiar un par que lee.
+def onSetupParameters(scriptOp):
+	return
+
+def onPulse(par):
+	return
+
+def onCook(scriptOp):
+	comp = scriptOp.parent()
+	scriptOp.copyNumpyArray(comp.op(&#x27;util&#x27;).module.shape(comp))
+	return
+</pre></details><details class="fold src" id="src-side_glsl_pixel"><summary><code>side_glsl_pixel</code> <small>glsl · 19 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="glsl">// Lado izquierdo de la ventana. Entrada 0 = cajas (N x 3: caja x0 y0 x1 y1 con y hacia abajo, relleno, tinta del texto), entrada 1 =
+// textos en blanco. La ultima caja manda.
+uniform vec4 uC;           // x = nº de cajas
+out vec4 fragColor;
+void main() {
+	vec2 R = uTDOutputInfo.res.zw;
+	vec2 p = vec2(vUV.s, 1.0 - vUV.t) * R;
+	vec3 c = vec3(0.024), ink = vec3(0.95);
+	int n = int(uC.x + 0.5);
+	for (int i = 0; i &lt; n; i++) {
+		vec4 r = texelFetch(sTD2DInputs[0], ivec2(i, 0), 0);
+		if (p.x &gt;= r.x &amp;&amp; p.x &lt; r.z &amp;&amp; p.y &gt;= r.y &amp;&amp; p.y &lt; r.w) {
+			c = texelFetch(sTD2DInputs[0], ivec2(i, 1), 0).rgb;
+			ink = texelFetch(sTD2DInputs[0], ivec2(i, 2), 0).rgb;
+		}
+	}
+	fragColor = TDOutputSwizzle(vec4(mix(c, ink, texture(sTD2DInputs[1], vUV.st).a), 1.0));
+}
+</pre></details><details class="fold src" id="src-canvas_glsl_pixel"><summary><code>canvas_glsl_pixel</code> <small>glsl · 26 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="glsl">// Lienzo de la ventana: la imagen colocada con zoom y desplazamiento, lo de fuera en gris, y encima lineas, tiradores y textos.
+uniform vec4 uC;           // centro de la vista (px de la imagen) y zoom
+uniform vec4 uS;           // tamaño de la imagen y de la vista
+uniform vec4 uGcol;        // color de la rejilla
+uniform vec4 uGw;          // x = grosor en px de la imagen
+out vec4 fragColor;
+void main() {
+	vec2 p = vec2(vUV.s, 1.0 - vUV.t) * uS.zw;
+	vec2 uv = ((p - 0.5 * uS.zw) / uC.z + uC.xy) / uS.xy;
+	vec4 i = texture(sTD2DInputs[0], vec2(uv.x, 1.0 - uv.y));
+	bool in_ = uv.x &gt;= 0.0 &amp;&amp; uv.y &gt;= 0.0 &amp;&amp; uv.x &lt;= 1.0 &amp;&amp; uv.y &lt;= 1.0;
+	vec3 c = in_ ? i.rgb : vec3(0.075, 0.075, 0.07);
+	if (uC.w &gt; 0.5 &amp;&amp; in_) {                                                   // rejilla de la ventana: como en la proyeccion, pero nunca menos de 1 px
+		float cell = min(uS.x, uS.y) / uC.w;
+		vec2 q = (uv - 0.5) * uS.xy, g = abs(fract(q / cell + 0.5) - 0.5) * cell * uC.z;
+		q = abs(q) * uC.z;
+		float w = max(uGw.x * uC.z, 1.0);
+		c = mix(c, uGcol.rgb, uGcol.a * max(clamp(w * 0.5 + 0.5 - min(g.x, g.y), 0.0, 1.0), clamp(w + 0.5 - min(q.x, q.y), 0.0, 1.0)));
+	}
+	vec4 o = texture(sTD2DInputs[1], vUV.st);
+	c = o.rgb + c * (1.0 - o.a);
+	vec4 t = texture(sTD2DInputs[2], vUV.st);
+	c = mix(c, vec3(0.96, 0.96, 0.94), t.a);
+	fragColor = TDOutputSwizzle(vec4(c, 1.0));
+}
+</pre></details><details class="fold src" id="src-side_data_callbacks"><summary><code>side_data_callbacks</code> <small>python · 16 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python"># side_data (Script TOP): lo que calculó util.draw; cocina con cada redibujado (tick).
+import numpy as np
+
+def onSetupParameters(scriptOp):
+	return
+
+def onPulse(par):
+	return
+
+def onCook(scriptOp):
+	comp = scriptOp.parent()
+	comp.op(&#x27;ed_state&#x27;)[&#x27;tick&#x27;].eval()
+	a = comp.op(&#x27;util&#x27;).module.state(comp).get(&#x27;boxes&#x27;)
+	scriptOp.copyNumpyArray(np.zeros((3, 1, 4), dtype=np.float32) if a is None else a)
+	return
+</pre></details><details class="fold src" id="src-items_data_callbacks"><summary><code>items_data_callbacks</code> <small>python · 16 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python"># items_data (Script TOP): lo que calculó util.draw; cocina con cada redibujado (tick).
+import numpy as np
+
+def onSetupParameters(scriptOp):
+	return
+
+def onPulse(par):
+	return
+
+def onCook(scriptOp):
+	comp = scriptOp.parent()
+	comp.op(&#x27;ed_state&#x27;)[&#x27;tick&#x27;].eval()
+	a = comp.op(&#x27;util&#x27;).module.state(comp).get(&#x27;items&#x27;)
+	scriptOp.copyNumpyArray(np.zeros((3, 1, 4), dtype=np.float32) if a is None else a)
+	return
+</pre></details></div>
+<div><p class="esn"><span data-l="ca" lang="ca">Aquesta part és en castellà.</span><span data-l="es" lang="es"></span><span data-l="en" lang="en">This part is in Spanish.</span></p>
+<details class="fold "><summary>Decisiones de diseño</summary><div class="in md"><ul><li><b>Un proyector por módulo</b> y <a href="videoOUT.html"><code>videoOUT</code></a> detrás: mapOUT no abre ninguna pantalla. Dos proyectores son dos mapOUT con las mismas entradas, cada uno con su lista, y se pueden dormir o copiar por separado.</li><li><b>Una salida y cuatro entradas.</b> Los logos no tienen que viajar dentro de la imagen del mapping, y cada slice dice cuál enseña.</li><li><b>La forma, en el bloque de cada slice</b> y en fracciones. No hay tabla ni storage que se pueda perder al copiar el módulo.</li><li><b>Malla densa con coordenadas homogéneas</b>, y no una deformación por píxel: perspectiva exacta, warp, recorte y fusión usan la misma malla, y 64 slices cuestan casi lo mismo que uno.</li><li><b>Los puntos del warp, antes de la perspectiva</b>: primero se cuadran las esquinas y después se curva. Si el proyector se mueve, se recolocan las cuatro esquinas y la curva va detrás.</li><li><b>Una máscara es una fila más de la lista.</b> On, Opacity, orden, copiar, imán y deshacer ya funcionaban; no hay otro sistema que aprender.</li><li><b>La fusión, en píxeles de la entrada</b>: es el único número que es el mismo en los dos proyectores aunque estén a distancias distintas.</li><li><b>Deshacer propio</b> para formas, nombres y lista. On, Opacity y Solo no cuentan: son de directo, y deshacer una esquina no debe apagar un slice.</li><li><b>La ventana, dibujada en TOPs</b> (cajas, textos y líneas) y no con un Panel COMP por botón: no hay que reconstruir nada al añadir slices y cerrada no gasta.</li><li><b>Rejilla encima de la imagen.</b> Detrás, un slice a pantalla completa la taparía.</li><li><b>El <code>.tox</code> sale neutro</b>: un slice a pantalla completa y las ayudas apagadas. Un mapping es de una sala, no del módulo.</li></ul></div></details>
+<details class="fold "><summary>Lo que falló y cómo se arregló</summary><div class="in md"><div class="table-wrap"><table><thead><tr><th>Síntoma</th><th>Causa</th><th>Solución</th></tr></thead><tbody><tr><td>Los tiradores no se movían y la ventana parecía trabada</td><td>Timeline en pausa: no hay <code>onFrameStart</code> y los paneles no actualizan <code>trueu</code> / <code>truev</code> (los clics sí)</td><td>Reloj propio de la ventana (<code>run</code> con <code>delayRef = op.TDResources</code>) y <code>locateMouseUV</code> mientras se arrastra</td></tr><tr><td>La rueda alejaba pero no acercaba, y después no respondía nada</td><td>Hacia delante, <code>wheel</code> pasa de 0 a 1 y el Panel Execute lo da también como <code>onOffToOn</code>: empezaba un arrastre que no terminaba</td><td>Filtrar por el nombre del valor y devolver <code>wheel</code> a 0</td></tr><tr><td>Los controles de la derecha salían cortados a cualquier ancho</td><td>En un Parameter COMP con <code>pagenames</code> On, la barra de desplazamiento tapa los controles</td><td>Pestañas propias y <code>pagescope</code> con una sola página</td></tr><tr><td>Al cambiar el tamaño de la ventana, los paneles se quedaban como estaban</td><td>Se comparaba con el último tamaño guardado, que podía coincidir</td><td>Comparar con los parámetros reales de los paneles</td></tr><tr><td>Al borrar o cambiar de slice justo después de escribir un número, se aplicaba al otro</td><td>El aviso del Parameter Execute llega un frame después</td><td><code>shown</code> apunta de qué slice son los números del panel; los botones aplican antes lo pendiente</td></tr><tr><td>Las comparaciones de imagen fallaban justo después de ejecutar build1</td><td>Los uniforms nuevos de un GLSL MAT valen en el frame siguiente</td><td>Comparar en otra llamada</td></tr><tr><td><code>Page.sort</code> no encontraba un color</td><td>Pide el nombre del grupo, no el de la componente</td><td><code>p.tupletName</code></td></tr><tr><td>Una entrada sin usar se procesaba igual</td><td>Leer su <code>width</code> ya la hace procesar</td><td>No mirar el tamaño de las entradas que ningún slice usa</td></tr></tbody></table></div></div></details>
+<details class="fold "><summary>Cuánto cuesta</summary><div class="in md"><p>Medido a 1280 × 720 en un TouchDesigner aparte, salvo donde se dice.</p>
+<div class="table-wrap"><table><thead><tr><th>Qué</th><th>Medido</th></tr></thead><tbody><tr><td>16 slices rectangulares</td><td>0,40 ms de CPU y 0,35 de GPU</td></tr><tr><td>64 slices con malla de 8 × 8</td><td>0,40 ms de CPU y 0,49 de GPU</td></tr><tr><td>6 máscaras y 16 slices ovalados a pantalla completa</td><td>3,8 ms de GPU (con la tarjeta en reposo: orientativo)</td></tr><tr><td>Vigilante por frame, con la ventana cerrada</td><td>25–60 µs</td></tr><tr><td>Ventana abierta, arrastrar un punto Bezier de 4 × 4</td><td>5 ms</td></tr><tr><td>Ventana abierta en un proyecto real</td><td>60 fps; mapOUT, 0,95 ms de CPU y 1,0 de GPU</td></tr><tr><td>Cargar el <code>.tox</code></td><td>0,14 s</td></tr></tbody></table></div>
+<p>Precisión, comprobada con números: sin tocar nada, la salida es igual a la entrada (diferencia 0); esquinas en perspectiva, error de 0,015 px; dos slices que comparten borde, sin costura; recortes contra el polígono exacto, diferencia media de 0,0002; las dos rampas de una fusión de 320 px suman la imagen original (diferencia máxima 1e-5).</p>
+<p><b>Sin probar</b>: la fusión con dos proyectores de verdad.</p></div></details>
+</div>
+</div></section>
+<div class="pn"><a class="r-out" href="videoOUT.html">← videoOUT</a><a class="r-out" href="ledOUT.html">ledOUT →</a></div></div></div></div>
+<script type="application/json" id="mod-data">{"name":"mapOUT","ver":"1.0.0","pages":[{"page":"Map","pars":[{"n":"Openeditor","l":"Open / Close Editor","s":"Pulse","t":"Openeditor"},{"n":"Testcard","l":"Test Card","s":"Menu","t":"Testcard","sec":1,"d":"off","m":["Off","Input (through the slices)","Output (the whole projector)"],"mn":["off","input","output"]},{"n":"Guides","l":"Show Guides in Output","s":"Toggle","t":"Guides","d":false},{"n":"Identify","l":"Identify (selected slice in white)","s":"Toggle","t":"Identify","d":false},{"n":"Select","l":"Selected Slice","s":"Int","t":"Select","sec":1,"d":1,"r":[1.0,8.0]},{"n":"Add","l":"Add Slice","s":"Pulse","t":"Add","sec":1},{"n":"Addmask","l":"Add Mask","s":"Pulse","t":"Addmask"},{"n":"Duplicate","l":"Duplicate Slice","s":"Pulse","t":"Duplicate"},{"n":"Delete","l":"Delete Slice","s":"Pulse","t":"Delete"},{"n":"Up","l":"Bring Forward","s":"Pulse","t":"Up"},{"n":"Down","l":"Send Backward","s":"Pulse","t":"Down"},{"n":"Lock","l":"Lock Shapes","s":"Toggle","t":"Lock","sec":1,"d":false},{"n":"Status","l":"Status","s":"Str","t":"Status","ro":1,"d":"1 slice · 720 x 720 · no input"}]},{"page":"Slices","pars":[{"n":"Slice","l":"Slice","s":"Sequence","t":"Slice"},{"n":"Slice0name","l":"Name","s":"Str","t":"Slice0name","blk":1,"d":"Slice 1"},{"n":"Slice0on","l":"On","s":"Toggle","t":"Slice0on","blk":1,"d":true},{"n":"Slice0opacity","l":"Opacity","s":"Float","t":"Slice0opacity","blk":1,"d":1.0,"r":[0.0,1.0]},{"n":"Slice0solo","l":"Solo","s":"Toggle","t":"Slice0solo","blk":1,"d":false},{"n":"Slice0geo","l":"Shape (data)","s":"Str","t":"Slice0geo","blk":1,"d":""}]},{"page":"Selected","pars":[{"n":"Selname","l":"Name","s":"Str","t":"Selname","d":"Slice 1"},{"n":"Source","l":"Source","s":"Menu","t":"Source","d":"in1","m":["Input 1","Input 2","Input 3","Input 4"],"mn":["in1","in2","in3","in4"]},{"n":"Selopacity","l":"Opacity","s":"Float","t":"Selopacity","d":1.0,"r":[0.0,1.0]},{"n":"Soft","l":"Edge Softness (px)","s":"Float","t":"Soft","d":0.0,"r":[0.0,200.0]},{"n":"Cutinvert","l":"Invert Shape","s":"Toggle","t":"Cutinvert","d":false},{"n":"Inx","l":"Input X","s":"Float","t":"Inx","sec":1,"d":640.0,"r":[0.0,720.0]},{"n":"Iny","l":"Input Y","s":"Float","t":"Iny","d":360.0,"r":[0.0,720.0]},{"n":"Inw","l":"Input Width","s":"Float","t":"Inw","d":1280.0,"r":[0.0,720.0]},{"n":"Inh","l":"Input Height","s":"Float","t":"Inh","d":720.0,"r":[0.0,720.0]},{"n":"Inrot","l":"Input Rotate","s":"Float","t":"Inrot","d":0.0,"r":[-180.0,180.0]},{"n":"Flipx","l":"Flip X","s":"Toggle","t":"Flipx","d":false},{"n":"Flipy","l":"Flip Y","s":"Toggle","t":"Flipy","d":false},{"n":"Matchout","l":"Input = Output Box","s":"Pulse","t":"Matchout"},{"n":"Resetin","l":"Reset Input","s":"Pulse","t":"Resetin"},{"n":"Boxx","l":"Output X","s":"Float","t":"Boxx","sec":1,"d":640.0,"r":[0.0,720.0]},{"n":"Boxy","l":"Output Y","s":"Float","t":"Boxy","d":360.0,"r":[0.0,720.0]},{"n":"Boxw","l":"Output Width","s":"Float","t":"Boxw","d":1280.0,"r":[0.0,720.0]},{"n":"Boxh","l":"Output Height","s":"Float","t":"Boxh","d":720.0,"r":[0.0,720.0]},{"n":"Tlx","l":"Top Left X","s":"Float","t":"Tlx","sec":1,"d":0.0,"r":[0.0,720.0]},{"n":"Tly","l":"Top Left Y","s":"Float","t":"Tly","d":0.0,"r":[0.0,720.0]},{"n":"Trx","l":"Top Right X","s":"Float","t":"Trx","d":1280.0,"r":[0.0,720.0]},{"n":"Try","l":"Top Right Y","s":"Float","t":"Try","d":0.0,"r":[0.0,720.0]},{"n":"Brx","l":"Bottom Right X","s":"Float","t":"Brx","d":1280.0,"r":[0.0,720.0]},{"n":"Bry","l":"Bottom Right Y","s":"Float","t":"Bry","d":720.0,"r":[0.0,720.0]},{"n":"Blx","l":"Bottom Left X","s":"Float","t":"Blx","d":0.0,"r":[0.0,720.0]},{"n":"Bly","l":"Bottom Left Y","s":"Float","t":"Bly","d":720.0,"r":[0.0,720.0]},{"n":"Squareout","l":"Straighten Output","s":"Pulse","t":"Squareout","sec":1},{"n":"Resetout","l":"Reset Output","s":"Pulse","t":"Resetout"},{"n":"Matchin","l":"Match Input Proportions","s":"Pulse","t":"Matchin"},{"n":"Warpmode","l":"Warp","s":"Menu","t":"Warpmode","sec":1,"d":"linear","m":["Linear","Bezier"],"mn":["linear","bezier"]},{"n":"Warpcols","l":"Warp Columns","s":"Int","t":"Warpcols","d":1,"r":[1.0,8.0]},{"n":"Warprows","l":"Warp Rows","s":"Int","t":"Warprows","d":1,"r":[1.0,8.0]},{"n":"Autocurve","l":"Smooth Curves","s":"Pulse","t":"Autocurve"},{"n":"Flatwarp","l":"Flatten Warp","s":"Pulse","t":"Flatwarp"},{"n":"Shapenone","l":"Shape: Rectangle","s":"Pulse","t":"Shapenone","sec":1},{"n":"Shapetri","l":"Shape: Triangle","s":"Pulse","t":"Shapetri"},{"n":"Shapehex","l":"Shape: Hexagon","s":"Pulse","t":"Shapehex"},{"n":"Shapecircle","l":"Shape: Ellipse","s":"Pulse","t":"Shapecircle"}]},{"page":"Color","pars":[{"n":"Cbright","l":"Brightness","s":"Float","t":"Cbright","d":1.0,"r":[0.0,2.0]},{"n":"Ccontrast","l":"Contrast","s":"Float","t":"Ccontrast","d":1.0,"r":[0.0,2.0]},{"n":"Cgamma","l":"Gamma","s":"Float","t":"Cgamma","d":1.0,"r":[0.2,3.0]},{"n":"Cred","l":"Red","s":"Float","t":"Cred","d":1.0,"r":[0.0,2.0]},{"n":"Cgreen","l":"Green","s":"Float","t":"Cgreen","d":1.0,"r":[0.0,2.0]},{"n":"Cblue","l":"Blue","s":"Float","t":"Cblue","d":1.0,"r":[0.0,2.0]},{"n":"Resetcolor","l":"Reset Color","s":"Pulse","t":"Resetcolor"},{"n":"Blackbg","l":"Black Background","s":"Toggle","t":"Blackbg","sec":1,"d":false},{"n":"Iskey","l":"Is Key (alpha as white)","s":"Toggle","t":"Iskey","d":false},{"n":"Blendl","l":"Blend Left (input px)","s":"Float","t":"Blendl","sec":1,"d":0.0,"r":[0.0,360.0]},{"n":"Blendr","l":"Blend Right (input px)","s":"Float","t":"Blendr","d":0.0,"r":[0.0,360.0]},{"n":"Blendt","l":"Blend Top (input px)","s":"Float","t":"Blendt","d":0.0,"r":[0.0,360.0]},{"n":"Blendb","l":"Blend Bottom (input px)","s":"Float","t":"Blendb","d":0.0,"r":[0.0,360.0]}]},{"page":"Output","pars":[{"n":"Outres","l":"Output Resolution","s":"Menu","t":"Outres","d":"project","m":["Project","Custom"],"mn":["project","custom"]},{"n":"Outsize1","l":"Custom Size","s":"Int","t":"Outsize","d":1920,"r":[1.0,3840.0]},{"n":"Outsize2","l":"Custom Size","s":"Int","t":"Outsize","d":1080,"r":[1.0,3840.0]},{"n":"Backgroundr","l":"Background","s":"RGBA","t":"Background","d":0.0,"r":[0.0,1.0]},{"n":"Backgroundg","l":"Background","s":"RGBA","t":"Background","d":0.0,"r":[0.0,1.0]},{"n":"Backgroundb","l":"Background","s":"RGBA","t":"Background","d":0.0,"r":[0.0,1.0]},{"n":"Backgrounda","l":"Background","s":"RGBA","t":"Background","d":1.0,"r":[0.0,1.0]},{"n":"Projbright","l":"Projector Brightness","s":"Float","t":"Projbright","sec":1,"d":1.0,"r":[0.0,2.0]},{"n":"Projcontrast","l":"Projector Contrast","s":"Float","t":"Projcontrast","d":1.0,"r":[0.0,2.0]},{"n":"Projgamma","l":"Projector Gamma","s":"Float","t":"Projgamma","d":1.0,"r":[0.2,3.0]},{"n":"Projred","l":"Projector Red","s":"Float","t":"Projred","d":1.0,"r":[0.0,2.0]},{"n":"Projgreen","l":"Projector Green","s":"Float","t":"Projgreen","d":1.0,"r":[0.0,2.0]},{"n":"Projblue","l":"Projector Blue","s":"Float","t":"Projblue","d":1.0,"r":[0.0,2.0]},{"n":"Resetproj","l":"Reset Projector Color","s":"Pulse","t":"Resetproj"},{"n":"Edgegamma","l":"Blend Gamma","s":"Float","t":"Edgegamma","sec":1,"d":2.2,"r":[1.0,3.0]},{"n":"Edgepower","l":"Blend Power","s":"Float","t":"Edgepower","d":2.0,"r":[1.0,4.0]},{"n":"Edgelum","l":"Blend Luminance","s":"Float","t":"Edgelum","d":0.5,"r":[0.0,1.0]},{"n":"Blackr","l":"Black Level","s":"RGBA","t":"Black","d":0.0,"r":[0.0,0.2]},{"n":"Blackg","l":"Black Level","s":"RGBA","t":"Black","d":0.0,"r":[0.0,0.2]},{"n":"Blackb","l":"Black Level","s":"RGBA","t":"Black","d":0.0,"r":[0.0,0.2]}]},{"page":"View","pars":[{"n":"Grid","l":"Grid","s":"Menu","t":"Grid","d":"off","m":["Off","Window","Window + Projection"],"mn":["off","window","all"]},{"n":"Griddiv","l":"Grid Divisions","s":"Int","t":"Griddiv","d":8,"r":[2.0,32.0]},{"n":"Gridcolorr","l":"Grid Color","s":"RGBA","t":"Gridcolor","d":0.18,"r":[0.0,1.0]},{"n":"Gridcolorg","l":"Grid Color","s":"RGBA","t":"Gridcolor","d":0.95,"r":[0.0,1.0]},{"n":"Gridcolorb","l":"Grid Color","s":"RGBA","t":"Gridcolor","d":1.0,"r":[0.0,1.0]},{"n":"Gridcolora","l":"Grid Color","s":"RGBA","t":"Gridcolor","d":0.6,"r":[0.0,1.0]},{"n":"Gridwidth","l":"Grid Line Width (px)","s":"Float","t":"Gridwidth","d":1.0,"r":[1.0,10.0]},{"n":"Cursor","l":"Mouse Lines","s":"Toggle","t":"Cursor","sec":1,"d":false},{"n":"Cursorcolorr","l":"Mouse Line Color","s":"RGBA","t":"Cursorcolor","d":1.0,"r":[0.0,1.0]},{"n":"Cursorcolorg","l":"Mouse Line Color","s":"RGBA","t":"Cursorcolor","d":0.1,"r":[0.0,1.0]},{"n":"Cursorcolorb","l":"Mouse Line Color","s":"RGBA","t":"Cursorcolor","d":0.8,"r":[0.0,1.0]},{"n":"Cursorwidth","l":"Mouse Line Width (px)","s":"Float","t":"Cursorwidth","d":2.0,"r":[1.0,20.0]}]},{"page":"Setup","pars":[{"n":"Setupfolder","l":"Folder (empty = Documents)","s":"Folder","t":"Setupfolder","d":""},{"n":"Setupname","l":"Name","s":"Str","t":"Setupname","d":""},{"n":"Setupsave","l":"Save Setup","s":"Pulse","t":"Setupsave"},{"n":"Setupload","l":"Load Setup","s":"Menu","t":"Setupload","sec":1,"d":"pick","m":["Load…"],"mn":["pick"]},{"n":"Setuprefresh","l":"Refresh","s":"Pulse","t":"Setuprefresh"},{"n":"Setupstate","l":"State","s":"Str","t":"Setupstate","ro":1,"d":""}]},{"page":"About","pars":[{"n":"Version","l":"Version","s":"Str","t":"Version","ro":1,"d":"1.0.0"},{"n":"Module","l":"Module","s":"Str","t":"Module","ro":1,"d":"mapOUT · Módulo 58 · OUT"},{"n":"Docs","l":"Docs","s":"Str","t":"Docs","ro":1,"d":"docs/modulos/mapOUT_documentacion.md"},{"n":"Author","l":"Author","s":"Str","t":"Author","ro":1,"sec":1,"d":"l1vmet3s.av"},{"n":"License","l":"License","s":"Str","t":"License","ro":1,"d":"CC BY 4.0 · Creative Commons Attribution 4.0 International"},{"n":"Attribution","l":"Attribution","s":"Str","t":"Attribution","ro":1,"d":"mapOUT 1.0.0 by l1vmet3s.av, CC BY 4.0"},{"n":"Licenseurl","l":"License URL","s":"Str","t":"Licenseurl","ro":1,"d":"https://creativecommons.org/licenses/by/4.0/"}]}],"net":[{"n":"in1","ty":"inTOP","f":"TOP","x":-400,"y":0,"w":130,"h":90,"i":["empty"]},{"n":"in2","ty":"inTOP","f":"TOP","x":-1400,"y":150,"w":130,"h":90,"i":["empty"]},{"n":"in3","ty":"inTOP","f":"TOP","x":-1400,"y":-150,"w":130,"h":90,"i":["empty"]},{"n":"in4","ty":"inTOP","f":"TOP","x":-1400,"y":-450,"w":130,"h":90,"i":["empty"]},{"n":"win","ty":"windowCOMP","f":"COMP","x":825,"y":-700,"w":160,"h":130,"rf":["./out1"]},{"n":"exec","ty":"executeDAT","f":"DAT","x":0,"y":400,"w":130,"h":90,"e":[["fromop","parent()"]]},{"n":"keys","ty":"keyboardinDAT","f":"DAT","x":1000,"y":-850,"w":130,"h":90,"e":[["fromop","parent()"]],"rf":["editor/canvas","keys_callbacks"]},{"n":"look","ty":"scriptTOP","f":"TOP","x":0,"y":150,"w":130,"h":90,"rf":["look_callbacks"]},{"n":"mesh","ty":"scriptTOP","f":"TOP","x":-200,"y":150,"w":130,"h":90,"rf":["mesh_callbacks"]},{"n":"out1","ty":"outTOP","f":"TOP","x":1225,"y":0,"w":130,"h":90,"i":["null_out"]},{"n":"over","ty":"glslTOP","f":"TOP","x":700,"y":-150,"w":130,"h":90,"i":["out_sw"],"e":[["vec0valuex","parent().par.Griddiv if parent().par.Grid == 'all' else 0"],["vec0valuey","parent().par.Gridwidth"],["vec1valuex","op('cursor')['x']"],["vec1valuey","op('cursor')['y']"],["vec1valuez","op('cursor')['on']"],["vec1valuew","parent().par.Cursorwidth"],["vec2valuex","parent().par.Cursorcolorr"],["vec2valuey","parent().par.Cursorcolorg"],["vec2valuez","parent().par.Cursorcolorb"],["vec3valuex","parent().par.Gridcolorr"],["vec3valuey","parent().par.Gridcolorg"],["vec3valuez","parent().par.Gridcolorb"]],"rf":["over_pixel"]},{"n":"util","ty":"textDAT","f":"DAT","x":-400,"y":400,"w":130,"h":90},{"n":"empty","ty":"constantTOP","f":"TOP","x":-600,"y":0,"w":130,"h":90},{"n":"shape","ty":"scriptTOP","f":"TOP","x":175,"y":280,"w":130,"h":90,"rf":["shape_callbacks"]},{"n":"state","ty":"constantCHOP","f":"CHOP","x":-400,"y":150,"w":130,"h":90,"e":[["rate","me.time.rate"],["autoexportroot","parent()"]]},{"n":"cursor","ty":"constantCHOP","f":"CHOP","x":525,"y":-450,"w":130,"h":90,"e":[["rate","me.time.rate"],["autoexportroot","parent()"]]},{"n":"ed_src","ty":"switchTOP","f":"TOP","x":-50,"y":-820,"w":130,"h":90,"i":["src_sw","null_out","src_sw2","src_sw3","src_sw4"],"e":[["index","1 if op('ed_state')['out'] else (0, 2, 3, 4)[int(op('ed_state')['src'])]"]]},{"n":"editor","ty":"containerCOMP","f":"COMP","x":650,"y":-700,"w":160,"h":130,"e":[["resizecomp","me"],["repocomp","me"]],"rf":["/sys/drag","/sys/drop","./out1"],"ch":9},{"n":"out_sw","ty":"switchTOP","f":"TOP","x":525,"y":0,"w":130,"h":90,"i":["map_render","card_out"],"e":[["index","1 if parent().par.Testcard.eval() == 'output' else 0"]]},{"n":"src_sw","ty":"switchTOP","f":"TOP","x":-200,"y":0,"w":130,"h":90,"i":["in1","card_in","empty"],"e":[["index","mod('util').route(parent(), 0)"]]},{"n":"card_in","ty":"glslTOP","f":"TOP","x":-400,"y":-150,"w":130,"h":90,"e":[["resolutionw","op('state')['in1w']"],["resolutionh","op('state')['in1h']"]],"rf":["card_pixel"]},{"n":"map_cam","ty":"cameraCOMP","f":"COMP","x":175,"y":0,"w":160,"h":130,"rf":["./out1"],"ch":1},{"n":"map_geo","ty":"geometryCOMP","f":"COMP","x":175,"y":150,"w":160,"h":130,"e":[["numinstances","op('state')['slices']"]],"rf":["map_mat","./out1"],"ch":1},{"n":"map_mat","ty":"glslMAT","f":"MAT","x":350,"y":150,"w":130,"h":90,"e":[["vec0valuex","parent().par.Guides"],["vec0valuey","parent().par.Identify"],["skelrootpath","parent()"],["vec1valuex","parent().par.Projbright"],["vec1valuey","parent().par.Projcontrast"],["vec1valuez","parent().par.Projgamma"],["vec2valuex","parent().par.Projred"],["vec2valuey","parent().par.Projgreen"],["vec2valuez","parent().par.Projblue"],["vec3valuex","parent().par.Edgepower"],["vec3valuey","parent().par.Edgelum"],["vec3valuez","parent().par.Edgegamma"]],"rf":["map_vertex","map_pixel","src_sw","mesh","look","shape","src_sw2","src_sw3","src_sw4"]},{"n":"over_sw","ty":"switchTOP","f":"TOP","x":875,"y":0,"w":130,"h":90,"i":["out_sw","over"],"e":[["index","1 if parent().par.Grid == 'all' or op('cursor')['on'] else 0"]]},{"n":"parexec","ty":"parameterexecuteDAT","f":"DAT","x":-200,"y":400,"w":130,"h":90,"e":[["fromop","parent()"]],"rf":[".."]},{"n":"src_sw2","ty":"switchTOP","f":"TOP","x":-1200,"y":150,"w":130,"h":90,"i":["in2","card_in2","empty"],"e":[["index","mod('util').route(parent(), 1)"]]},{"n":"src_sw3","ty":"switchTOP","f":"TOP","x":-1200,"y":-150,"w":130,"h":90,"i":["in3","card_in3","empty"],"e":[["index","mod('util').route(parent(), 2)"]]},{"n":"src_sw4","ty":"switchTOP","f":"TOP","x":-1200,"y":-450,"w":130,"h":90,"i":["in4","card_in4","empty"],"e":[["index","mod('util').route(parent(), 3)"]]},{"n":"card_in2","ty":"glslTOP","f":"TOP","x":-1400,"y":0,"w":130,"h":90,"e":[["resolutionw","op('state')['in2w']"],["resolutionh","op('state')['in2h']"]],"rf":["card_pixel"]},{"n":"card_in3","ty":"glslTOP","f":"TOP","x":-1400,"y":-300,"w":130,"h":90,"e":[["resolutionw","op('state')['in3w']"],["resolutionh","op('state')['in3h']"]],"rf":["card_pixel"]},{"n":"card_in4","ty":"glslTOP","f":"TOP","x":-1400,"y":-600,"w":130,"h":90,"e":[["resolutionw","op('state')['in4w']"],["resolutionh","op('state')['in4h']"]],"rf":["card_pixel"]},{"n":"card_out","ty":"glslTOP","f":"TOP","x":-400,"y":-300,"w":130,"h":90,"e":[["resolutionw","mod('util').size(parent())[0]"],["resolutionh","mod('util').size(parent())[1]"]],"rf":["card_pixel"]},{"n":"ed_state","ty":"constantCHOP","f":"CHOP","x":-400,"y":-700,"w":130,"h":90,"e":[["rate","me.time.rate"],["autoexportroot","parent()"]]},{"n":"null_out","ty":"nullTOP","f":"TOP","x":1050,"y":0,"w":130,"h":90,"i":["over_sw"]},{"n":"side_txt","ty":"textTOP","f":"TOP","x":-50,"y":-1100,"w":130,"h":90,"e":[["resolutionh","op('ed_state')['ch']"]],"rf":["side_spec"]},{"n":"items_geo","ty":"geometryCOMP","f":"COMP","x":125,"y":-580,"w":160,"h":130,"e":[["numinstances","op('ed_state')['items']"]],"rf":["items_mat","./out1"],"ch":1},{"n":"items_mat","ty":"glslMAT","f":"MAT","x":-50,"y":-580,"w":130,"h":90,"e":[["vec0valuex","op('ed_state')['cw']"],["vec0valuey","op('ed_state')['ch']"],["skelrootpath","parent()"]],"rf":["items_vertex","items_pixel","items_data"]},{"n":"map_pixel","ty":"textDAT","f":"DAT","x":525,"y":270,"w":130,"h":90},{"n":"null_side","ty":"nullTOP","f":"TOP","x":300,"y":-1220,"w":130,"h":90,"i":["side_glsl"]},{"n":"side_data","ty":"scriptTOP","f":"TOP","x":-225,"y":-1100,"w":130,"h":90,"rf":["side_data_callbacks"]},{"n":"side_exec","ty":"panelexecuteDAT","f":"DAT","x":825,"y":-850,"w":130,"h":90,"e":[["fromop","parent()"]],"rf":["editor/side"]},{"n":"side_glsl","ty":"glslTOP","f":"TOP","x":125,"y":-1220,"w":130,"h":90,"i":["side_data","side_txt"],"e":[["vec0valuex","op('ed_state')['boxes']"],["resolutionh","op('ed_state')['ch']"]],"rf":["side_glsl_pixel"]},{"n":"side_spec","ty":"tableDAT","f":"DAT","x":-50,"y":-980,"w":130,"h":90},{"n":"tabs_exec","ty":"panelexecuteDAT","f":"DAT","x":475,"y":-850,"w":130,"h":90,"e":[["fromop","parent()"]],"rf":["editor/tabs/tab_*"]},{"n":"canvas_txt","ty":"textTOP","f":"TOP","x":125,"y":-960,"w":130,"h":90,"e":[["fontsizex","13 * op('ed_state')['k']"],["resolutionw","int(op('ed_state')['cw'] * op('ed_state')['k'])"],["resolutionh","int(op('ed_state')['ch'] * op('ed_state')['k'])"]],"rf":["canvas_spec"]},{"n":"card_pixel","ty":"textDAT","f":"DAT","x":-200,"y":-300,"w":130,"h":90},{"n":"items_data","ty":"scriptTOP","f":"TOP","x":-225,"y":-700,"w":130,"h":90,"rf":["items_data_callbacks"]},{"n":"map_render","ty":"renderTOP","f":"TOP","x":350,"y":0,"w":130,"h":90,"e":[["bgcolorr","parent().par.Backgroundr * parent().par.Backgrounda"],["bgcolorg","parent().par.Backgroundg * parent().par.Backgrounda"],["bgcolorb","parent().par.Backgroundb * parent().par.Backgrounda"],["bgcolora","parent().par.Backgrounda"],["resolutionw","mod('util').size(parent())[0]"],["resolutionh","mod('util').size(parent())[1]"]],"rf":["map_cam","map_geo"]},{"n":"map_vertex","ty":"textDAT","f":"DAT","x":350,"y":270,"w":130,"h":90},{"n":"over_pixel","ty":"textDAT","f":"DAT","x":700,"y":-300,"w":130,"h":90},{"n":"canvas_exec","ty":"panelexecuteDAT","f":"DAT","x":650,"y":-850,"w":130,"h":90,"e":[["fromop","parent()"]],"rf":["editor/canvas"]},{"n":"canvas_glsl","ty":"glslTOP","f":"TOP","x":300,"y":-700,"w":130,"h":90,"i":["ed_src","items_render","canvas_txt"],"e":[["vec0valuex","op('ed_state')['cx']"],["vec0valuey","op('ed_state')['cy']"],["vec0valuez","op('ed_state')['z']"],["vec0valuew","op('ed_state')['grid']"],["resolutionw","int(op('ed_state')['cw'] * op('ed_state')['k'])"],["resolutionh","int(op('ed_state')['ch'] * op('ed_state')['k'])"],["vec1valuex","op('ed_state')['w']"],["vec1valuey","op('ed_state')['h']"],["vec1valuez","op('ed_state')['cw']"],["vec1valuew","op('ed_state')['ch']"],["vec2valuex","parent().par.Gridcolorr"],["vec2valuey","parent().par.Gridcolorg"]],"rf":["canvas_glsl_pixel"]},{"n":"canvas_spec","ty":"tableDAT","f":"DAT","x":125,"y":-840,"w":130,"h":90},{"n":"items_pixel","ty":"textDAT","f":"DAT","x":125,"y":-430,"w":130,"h":90},{"n":"null_canvas","ty":"nullTOP","f":"TOP","x":475,"y":-700,"w":130,"h":90,"i":["canvas_glsl"]},{"n":"items_render","ty":"renderTOP","f":"TOP","x":-50,"y":-700,"w":130,"h":90,"e":[["resolutionw","int(op('ed_state')['cw'] * op('ed_state')['k'])"],["resolutionh","int(op('ed_state')['ch'] * op('ed_state')['k'])"]],"rf":["map_cam","items_geo"]},{"n":"items_vertex","ty":"textDAT","f":"DAT","x":-50,"y":-430,"w":130,"h":90},{"n":"keys_callbacks","ty":"textDAT","f":"DAT","x":1000,"y":-730,"w":130,"h":90},{"n":"look_callbacks","ty":"textDAT","f":"DAT","x":0,"y":270,"w":130,"h":90},{"n":"mesh_callbacks","ty":"textDAT","f":"DAT","x":-200,"y":270,"w":130,"h":90},{"n":"shape_callbacks","ty":"textDAT","f":"DAT","x":175,"y":400,"w":130,"h":90},{"n":"side_glsl_pixel","ty":"textDAT","f":"DAT","x":125,"y":-1100,"w":130,"h":90},{"n":"canvas_glsl_pixel","ty":"textDAT","f":"DAT","x":300,"y":-580,"w":130,"h":90},{"n":"side_data_callbacks","ty":"textDAT","f":"DAT","x":-225,"y":-980,"w":130,"h":90},{"n":"items_data_callbacks","ty":"textDAT","f":"DAT","x":-225,"y":-580,"w":130,"h":90}],"notes":{"Openeditor":"Abre la ventana de edición","Testcard":"Carta de ajuste. Input: pasa por los slices, para ver cómo se deforma. Output: el proyector entero sin deformar, para enfocar y cuadrar","Guides":"Proyecta los bordes y la malla de los slices","Identify":"El slice elegido en blanco, con su fusión puesta: para saber cuál es y para igualar dos proyectores","Select":"El slice que enseña el panel. El 1 es el de encima","Add":"Slice nuevo encima de los demás","Addmask":"Máscara: una forma negra que tapa lo que tiene debajo en la lista","Duplicate":"Copia el elegido con todo lo suyo","Delete":"Borra el elegido. Si era el último, queda uno a pantalla completa","Up":"Lo sube en la lista: tapa a más","Down":"Lo baja en la lista","Lock":"Bloquea formas, trozos y color para no moverlos sin querer. On, Opacity y Solo siguen funcionando","Status":"Nº de slices, tamaño de la salida y qué entrada en uso no tiene cable","Slice0name":"Nombre en la ventana","Slice0on":"Se ve o no se ve","Slice0opacity":"Opacidad","Slice0solo":"Solo se ven los que lo tienen. Las máscaras siguen tapando","Slice0geo":"La forma entera, en un texto. Lo escribe el módulo: no hace falta tocarlo","Selname":"Nombre del elegido","Source":"Qué entrada enseña","Selopacity":"La misma que la de la lista","Soft":"Borde suave, en píxeles de la salida","Cutinvert":"En un slice, la forma pasa a ser un agujero. En una máscara, tapa todo menos lo de dentro","Inx":"Centro del trozo de entrada","Iny":"Centro del trozo de entrada","Inw":"Ancho del trozo","Inh":"Alto del trozo","Inrot":"Giro del trozo, en grados","Flipx":"Reflejo horizontal de la imagen dentro del slice","Flipy":"Reflejo vertical","Matchout":"El trozo de entrada pasa a ser justo lo que ocupa el slice en la salida: la imagen queda donde estaba y el slice solo la recorta","Resetin":"Vuelve a la entrada entera, sin giro ni reflejos","Boxx":"Centro de la caja que ocupa el slice","Boxy":"Centro de la caja que ocupa el slice","Boxw":"Ancho de la caja: escala el slice","Boxh":"Alto de la caja","Tlx":"Las cuatro esquinas, para afinar a mano","Tly":"Las cuatro esquinas, para afinar a mano","Trx":"Las cuatro esquinas, para afinar a mano","Try":"Las cuatro esquinas, para afinar a mano","Brx":"Las cuatro esquinas, para afinar a mano","Bry":"Las cuatro esquinas, para afinar a mano","Blx":"Las cuatro esquinas, para afinar a mano","Bly":"Las cuatro esquinas, para afinar a mano","Squareout":"Quita la perspectiva: rectángulo recto en el mismo sitio","Resetout":"El slice a pantalla completa, sin malla","Matchin":"El slice toma las proporciones de su trozo de entrada, sin deformar la imagen: dentro de lo que ocupaba, con su centro y su inclinación","Warpmode":"Linear: tramos rectos entre puntos. Bezier: curvas","Warpcols":"Divisiones a lo ancho (1–16). Cambiarlas conserva la forma que ya había","Warprows":"Divisiones a lo alto (1–16)","Autocurve":"Olvida los tiradores puestos a mano: curvas suaves automáticas","Flatwarp":"Deja la malla plana (las esquinas no se mueven)","Shapenone":"Sin recorte","Shapetri":"Recorte en triángulo","Shapehex":"Recorte en hexágono","Shapecircle":"Recorte en óvalo, con 8 puntos curvos que se pueden mover","Cbright":"Multiplica la luz","Ccontrast":"Alrededor del gris medio","Cgamma":"Tonos medios","Cred":"Ganancia del rojo","Cgreen":"Ganancia del verde","Cblue":"Ganancia del azul","Resetcolor":"Los seis a 1","Blackbg":"El slice tapa lo de debajo también donde su imagen es transparente","Iskey":"Enseña el alfa de la imagen en blanco","Blendl":"Fusión con otro proyector por la izquierda, en píxeles de la entrada: el mismo número en los dos proyectores","Blendr":"Por la derecha","Blendt":"Por arriba","Blendb":"Por abajo","Outres":"Project: la del proyecto. Custom: la del proyector","Outsize1":"Ancho","Outsize2":"Alto","Backgroundr":"Lo que se ve donde no hay slices. Con alfa 0, la salida es transparente","Backgroundg":"Lo que se ve donde no hay slices. Con alfa 0, la salida es transparente","Backgroundb":"Lo que se ve donde no hay slices. Con alfa 0, la salida es transparente","Backgrounda":"Lo que se ve donde no hay slices. Con alfa 0, la salida es transparente","Projbright":"Los mismos seis controles de Color, para todo el proyector","Projred":"Para igualar la temperatura de dos proyectores","Resetproj":"Los seis a 1","Edgegamma":"La gamma del proyector: se ajusta en la sala hasta que la zona de fusión no se vea ni más clara ni más oscura","Edgepower":"Lo brusca que es la curva de la fusión","Edgelum":"Luz en el centro de la fusión. Con 0,5 las dos rampas suman justo la imagen","Blackr":"Levanta el negro fuera de la fusión para igualarlo al de la zona doble (dos proyectores suman sus negros)","Blackg":"Levanta el negro fuera de la fusión para igualarlo al de la zona doble (dos proyectores suman sus negros)","Blackb":"Levanta el negro fuera de la fusión para igualarlo al de la zona doble (dos proyectores suman sus negros)","Grid":"Rejilla encima de la imagen. Window: solo en la ventana. Window + Projection: también en la pared","Griddiv":"Cuántas celdas caben en el lado corto","Gridcolorr":"Color y transparencia","Gridcolorg":"Color y transparencia","Gridcolorb":"Color y transparencia","Gridcolora":"Color y transparencia","Gridwidth":"Grosor en píxeles de la salida. Los ejes del centro, el doble","Cursor":"Dos líneas que se cruzan en la proyección donde tienes el ratón en la ventana (pestaña OUTPUT). Al cerrar la ventana se quitan","Cursorcolorr":"Color","Cursorcolorg":"Color","Cursorcolorb":"Color","Cursorwidth":"Grosor en píxeles de la salida","Setupfolder":"Vacía: <code>Documentos/l1vmet3s_av/mapOUT<\/code>","Setupname":"Nombre de la sala","Setupsave":"Guarda. Con el mismo nombre, sobrescribe","Setupload":"Carga una sala. Los slices se pueden deshacer con Ctrl+Z; la página Output, no","Setuprefresh":"Vuelve a leer la carpeta","Setupstate":"Qué se ha guardado o cargado, y avisa si la sala se hizo para otra resolución","Version":"Versión del módulo","Module":"Nombre original del módulo","Docs":"Solo lectura","Author":"Firma","License":"Puedes usarlo, cambiarlo y compartirlo citando a l1vmet3s.av","Attribution":"Texto para citar","Licenseurl":"La licencia entera"},"types":{"cameraCOMP":["La càmera.","La cámara.","The camera."],"constantCHOP":["Números fixos o calculats amb una expressió.","Números fijos o calculados con una expresión.","Fixed numbers, or numbers computed by an expression."],"constantTOP":["Un color pla, o una imatge buida d'un píxel que no costa res.","Un color plano, o una imagen vacía que no cuesta nada.","A flat colour, or an empty image that costs nothing."],"containerCOMP":["Un tros d'interfície.","Un trozo de interfaz.","A piece of interface."],"executeDAT":["Executa Python al començament o al final de cada frame, o en carregar.","Ejecuta Python al principio o al final de cada frame, o al cargar.","Runs Python at the start or end of each frame, or on load."],"geometryCOMP":["La geometria que es dibuixa, sovint moltes còpies d'una mateixa peça.","La geometría que se dibuja, a menudo muchas copias de una misma pieza.","The geometry being drawn, often many copies of one piece."],"glslMAT":["Un material amb codi propi: decideix on cau cada vèrtex i de quin color és.","Un material con código propio: decide dónde cae cada vértice y de qué color es.","A material with its own code: decides where each vertex lands and its colour."],"glslTOP":["Un shader: un petit programa que s'executa per a cada píxel a la GPU.","Un shader: un pequeño programa que se ejecuta para cada píxel en la GPU.","A shader: a small program run for every pixel on the GPU."],"inTOP":["Entrada d'imatge del mòdul.","Entrada de imagen del módulo.","The module's image input."],"keyboardinDAT":["Rep les tecles que prems.","Recibe las teclas que pulsas.","Receives the keys you press."],"nullTOP":["No fa res: el punt net d'on llegeixen els altres.","No hace nada: el punto limpio de donde leen los demás.","Does nothing: the clean point others read from."],"outTOP":["Sortida d'imatge del mòdul.","Salida de imagen del módulo.","The module's image output."],"panelexecuteDAT":["Executa Python quan es toca una interfície.","Ejecuta Python cuando se toca una interfaz.","Runs Python when an interface is touched."],"parameterexecuteDAT":["Executa Python quan canvia un paràmetre del panell.","Ejecuta Python cuando cambia un parámetro del panel.","Runs Python when a panel parameter changes."],"renderTOP":["Dibuixa la geometria vista per la càmera.","Dibuja la geometría vista por la cámara.","Draws the geometry as seen by the camera."],"scriptTOP":["Una imatge calculada amb numpy: gairebé sempre dades.","Una imagen calculada con numpy: casi siempre datos.","An image computed with numpy: nearly always data."],"switchTOP":["Tria una imatge. La que no es tria no es calcula.","Elige una imagen. La que no se elige no se calcula.","Picks an image. The one not picked isn't computed."],"tableDAT":["Una taula de files i columnes.","Una tabla de filas y columnas.","A table of rows and columns."],"textDAT":["Text: codi Python, un shader o una nota.","Texto: código Python, un shader o una nota.","Text: Python code, a shader or a note."],"textTOP":["Dibuixa text com a imatge.","Dibuja texto como imagen.","Draws text as an image."],"windowCOMP":["Una finestra de sortida.","Una ventana de salida.","An output window."]}}</script>
+</main>
+<div class="wrap"><footer><span>l1vmet3s.av · <a href="https://www.instagram.com/l1vmet3s.av">Instagram</a> · <a href="https://github.com/l1vmet3s/touchdesigner">GitHub</a></span><span class="cc"><b>CC BY 4.0</b> <span data-l="ca" lang="ca"><a href="https://creativecommons.org/licenses/by/4.0/deed.ca">Creative Commons Reconeixement 4.0</a></span><span data-l="es" lang="es"><a href="https://creativecommons.org/licenses/by/4.0/deed.es">Creative Commons Reconocimiento 4.0</a></span><span data-l="en" lang="en"><a href="https://creativecommons.org/licenses/by/4.0/deed.en">Creative Commons Attribution 4.0</a></span></span></footer></div>
+<script src="docs.js"></script>
+</body>
+</html>

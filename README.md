@@ -1,6 +1,6 @@
 # l1vmet3s.av
 
-Say *llumetes*, "little lights" in Catalan. **56 TouchDesigner modules** for live visuals and installations. Every `.tox` is self-contained: drag it into your project and it works.
+Say *llumetes*, "little lights" in Catalan. **57 TouchDesigner modules** for live visuals and installations. Every `.tox` is self-contained: drag it into your project and it works.
 
 **[Website and documentation: llumetes.pages.dev](https://llumetes.pages.dev/)** · [Download all](https://llumetes.pages.dev/l1vmet3s-td.zip) · [News](https://llumetes.pages.dev/docs/news.html) · [Instagram](https://www.instagram.com/l1vmet3s.av) · [CC BY 4.0](LICENSE.md)
 
@@ -24,7 +24,7 @@ One file puts the whole library inside your TouchDesigner and keeps it up to dat
 **FX** · [HueRotateFX](https://llumetes.pages.dev/docs/HueRotateFX.html) · [bwFX](https://llumetes.pages.dev/docs/bwFX.html) · [gradmapFX](https://llumetes.pages.dev/docs/gradmapFX.html) · [chromaFX](https://llumetes.pages.dev/docs/chromaFX.html) · [sliceRadialFX](https://llumetes.pages.dev/docs/sliceRadialFX.html) · [ditherFX](https://llumetes.pages.dev/docs/ditherFX.html) · [decayFX](https://llumetes.pages.dev/docs/decayFX.html) · [analogFX](https://llumetes.pages.dev/docs/analogFX.html) · [printFX](https://llumetes.pages.dev/docs/printFX.html) · [smearFX](https://llumetes.pages.dev/docs/smearFX.html) · [tiledeformFX](https://llumetes.pages.dev/docs/tiledeformFX.html) · [liquidwarpFX](https://llumetes.pages.dev/docs/liquidwarpFX.html) · [gridmaskFX](https://llumetes.pages.dev/docs/gridmaskFX.html) · [blobtrackFX](https://llumetes.pages.dev/docs/blobtrackFX.html) · [timeMachineFX](https://llumetes.pages.dev/docs/timeMachineFX.html) · [strobeFX](https://llumetes.pages.dev/docs/strobeFX.html) · [loopFX](https://llumetes.pages.dev/docs/loopFX.html) · [stackFX](https://llumetes.pages.dev/docs/stackFX.html)  
 **MIX** · [composeMIX](https://llumetes.pages.dev/docs/composeMIX.html) · [mixer6MIX](https://llumetes.pages.dev/docs/mixer6MIX.html) · [switcherMIX](https://llumetes.pages.dev/docs/switcherMIX.html)  
 **CTRL** · [audioCTRL](https://llumetes.pages.dev/docs/audioCTRL.html) · [beatCTRL](https://llumetes.pages.dev/docs/beatCTRL.html) · [beatsyncCTRL](https://llumetes.pages.dev/docs/beatsyncCTRL.html) · [consoleCTRL](https://llumetes.pages.dev/docs/consoleCTRL.html) · [libraryCTRL](https://llumetes.pages.dev/docs/libraryCTRL.html) · [midiCTRL](https://llumetes.pages.dev/docs/midiCTRL.html) · [perfmonCTRL](https://llumetes.pages.dev/docs/perfmonCTRL.html) · [powerCTRL](https://llumetes.pages.dev/docs/powerCTRL.html) · [pulsesyncCTRL](https://llumetes.pages.dev/docs/pulsesyncCTRL.html) · [sceneCTRL](https://llumetes.pages.dev/docs/sceneCTRL.html) · [setupCTRL](https://llumetes.pages.dev/docs/setupCTRL.html) · [stepseqCTRL](https://llumetes.pages.dev/docs/stepseqCTRL.html) · [textbankCTRL](https://llumetes.pages.dev/docs/textbankCTRL.html)  
-**OUT** · [videoOUT](https://llumetes.pages.dev/docs/videoOUT.html) · [ledOUT](https://llumetes.pages.dev/docs/ledOUT.html)  
+**OUT** · [videoOUT](https://llumetes.pages.dev/docs/videoOUT.html) · [mapOUT](https://llumetes.pages.dev/docs/mapOUT.html) · [ledOUT](https://llumetes.pages.dev/docs/ledOUT.html)  
 **XPORT** · [recXPORT](https://llumetes.pages.dev/docs/recXPORT.html) · [stillXPORT](https://llumetes.pages.dev/docs/stillXPORT.html)  
 
 ## What is in this repository
@@ -41,6 +41,6 @@ Found a bug or have an idea? Open an [issue](https://github.com/l1vmet3s/touchde
 
 ---
 
-**CA** · Es llegeix *llumetes*. 56 mòduls per a TouchDesigner, per a directes visuals i instal·lacions. Comença amb [libraryCTRL.tox](https://llumetes.pages.dev/tox/CTRL/libraryCTRL.tox): posa tota la biblioteca dins del teu TouchDesigner i la manté al dia. La [web](https://llumetes.pages.dev/) és en català. Pots obrir issues en català.
+**CA** · Es llegeix *llumetes*. 57 mòduls per a TouchDesigner, per a directes visuals i instal·lacions. Comença amb [libraryCTRL.tox](https://llumetes.pages.dev/tox/CTRL/libraryCTRL.tox): posa tota la biblioteca dins del teu TouchDesigner i la manté al dia. La [web](https://llumetes.pages.dev/) és en català. Pots obrir issues en català.
 
-**ES** · Se lee *llumetes*. 56 módulos para TouchDesigner, para directos visuales e instalaciones. Empieza con [libraryCTRL.tox](https://llumetes.pages.dev/tox/CTRL/libraryCTRL.tox): pone toda la librería dentro de tu TouchDesigner y la mantiene al día. La [web](https://llumetes.pages.dev/) está en castellano. Puedes abrir issues en castellano.
+**ES** · Se lee *llumetes*. 57 módulos para TouchDesigner, para directos visuales e instalaciones. Empieza con [libraryCTRL.tox](https://llumetes.pages.dev/tox/CTRL/libraryCTRL.tox): pone toda la librería dentro de tu TouchDesigner y la mantiene al día. La [web](https://llumetes.pages.dev/) está en castellano. Puedes abrir issues en castellano.
