@@ -1,5 +1,5 @@
 # decayFX — build3: preparación para exportar
-# Ejecutar DENTRO del COMP al final (build1 → build2 → build3). Idempotente.
+# Ejecutar DENTRO del COMP al final (build1 → build2 → build4 → build3). Idempotente.
 #
 #   - borra DATs acoplados sin uso; coloca los build* y comprueba solapes
 #   - default = valor actual (salvo pulsos, solo lectura y expresiones) + defaults fijos
@@ -7,7 +7,7 @@
 # Exportar desde una COPIA de la instancia del autor (sus valores pasan a default), sin entradas.
 
 comp = me.parent()
-VERSION = '1.2.1'
+VERSION = '1.2.2'
 
 OP_STYLES = ('OP', 'TOP', 'CHOP', 'SOP', 'DAT', 'COMP', 'MAT', 'POP', 'Object', 'PanelCOMP')
 refs = set()
@@ -26,7 +26,7 @@ for o in list(comp.findChildren(depth=None)):
 		print('build3: borro', o.path)
 		o.destroy()
 
-for i, n in enumerate(('build1', 'build2', 'build3')):
+for i, n in enumerate(('build1', 'build2', 'build3', 'build4')):
 	b = comp.op(n)
 	if b is not None:
 		b.nodeX, b.nodeY = -800 + i * 175, 1450

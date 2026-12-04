@@ -559,25 +559,20 @@
   {
    "name": "decayFX",
    "cat": "FX",
-   "version": "1.2.1",
+   "version": "1.2.2",
    "file": "tox/FX/decayFX.tox",
-   "size": 70782,
-   "sha256": "3cce3997ad047099ceddd0eebc326c2b5f360347cc32a04740179a8556eda8d4",
+   "size": 72494,
+   "sha256": "961ec9317ab68444b50b16472b03c743d2025ebea9d6ce4230c1d5a8667b075f",
    "what": {
     "ca": "Desintegra la imatge amb un sol fader: píxels ordenats per brillantor, regalims, blocs, pols i glitch.",
     "es": "Desintegra la imagen con un solo fader: píxeles ordenados por brillo, chorreones, bloques, polvo y glitch.",
     "en": "Disintegrates the image with one fader: pixels sorted by brightness, drips, blocks, dust and glitch."
    },
-   "date": "2026-12-03",
+   "date": "2026-12-04",
    "news": {
-    "ca": "Els mòduls que escolten el so gasten menys quan no hi ha cap audioCTRL al projecte, el troben sols quan n'afegeixes un i ja no dibuixen línies entre ells a la xarxa.",
-    "es": "Los módulos que escuchan el sonido gastan menos cuando no hay ningún audioCTRL en el proyecto, lo encuentran solos cuando añades uno y ya no dibujan líneas entre ellos en la red.",
-    "en": "Modules that listen to sound use less when there is no audioCTRL in the project, find it on their own once you add one, and no longer draw lines between each other in the network."
-   },
-   "note": {
-    "ca": "Tots surten amb l'àudio apagat. Canvia'ls tots alhora al projecte: la millora es nota quan no en queda cap d'antic.",
-    "es": "Todos salen con el audio apagado. Cámbialos todos a la vez en el proyecto: la mejora se nota cuando no queda ninguno antiguo.",
-    "en": "They all ship with audio off. Replace them all at once in your project: the gain shows when no old one is left."
+    "ca": "Fa servir molta menys CPU amb la mateixa imatge, sobretot amb `Direction` en Angle, Radial o Circular.",
+    "es": "Usa mucha menos CPU con la misma imagen, sobre todo con `Direction` en Angle, Radial o Circular.",
+    "en": "Uses much less CPU with the same image, especially with `Direction` set to Angle, Radial or Circular."
    }
   },
   {
