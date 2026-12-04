@@ -39,12 +39,15 @@ def text_dat(name, x, y, text):
 	setpar(d, 'language', 'python')
 	return d
 
-CTLF = ['type', 'label', 'target', 'par', 'widget', 'min', 'max', 'step', 'height', 'size', 'show']
+CTLF = ['type', 'label', 'target', 'par', 'widget', 'min', 'max', 'step', 'height', 'size', 'show', 'metric']
+# métricas de las filas Performance (build6); las nuevas, al final
+METRICS = ['fps', 'cpu', 'gpu', 'ram', 'vram', 'temp', 'dropped']
+METRIC_LABELS = ['FPS', 'CPU', 'GPU', 'RAM', 'VRAM', 'GPU Temp', 'Dropped Frames (10 s)']
 SIZES = ['1', '3/4', '2/3', '1/2', '1/3', '1/4']
 SIZE_LABELS = ['1/1 (full width)', '3/4', '2/3', '1/2', '1/3', '1/4']
-TYPES = ['control', 'section', 'text', 'separator', 'preview', 'bpm', 'meter', 'value', 'reset']
+TYPES = ['control', 'section', 'text', 'separator', 'preview', 'bpm', 'meter', 'value', 'reset', 'perf', 'bands']
 TYPE_LABELS = ['Control (parameter)', 'Section', 'Text', 'Separator', 'Preview (TOP)', 'BPM / Beat', 'Audio Meter',
-			   'Value (read only)', 'Restore Button (installation values)']
+			   'Value (read only)', 'Restore Button (installation values)', 'Performance (perfmonCTRL)', 'Audio Bands (audioCTRL)']
 WIDGETS = ['auto', 'slider', 'toggle', 'button', 'segments', 'dropdown', 'color', 'field', 'file']
 WIDGET_LABELS = ['Auto (by parameter type)', 'Slider', 'Toggle', 'Button', 'Segments (menu, 2-4 options)',
 				 'Dropdown (menu)', 'Color (hue / saturation / brightness)', 'Text Field', 'File / Folder']
@@ -78,8 +81,8 @@ for pg in list(comp.customPages):
 
 pg = comp.appendCustomPage('Controls')
 p = pg.appendMenu('Add', label='Add Item')[0]
-p.menuNames = ['pick'] + TYPES[1:]
-p.menuLabels = ['Add…'] + TYPE_LABELS[1:]
+p.menuNames = ['pick'] + TYPES[1:] + ['perfset']
+p.menuLabels = ['Add…'] + TYPE_LABELS[1:] + ['Performance: FPS + CPU + GPU + RAM']
 p.default = p.val = 'pick'
 p = pg.appendSequence('Ctl', label='Item')[0]
 p.startSection = True
@@ -103,11 +106,19 @@ p.menuNames, p.menuLabels = SIZES, SIZE_LABELS
 p.default = '1'
 p = pg.appendToggle('Show', label='Show')[0]
 p.default = True
+p = pg.appendMenu('Metric', label='Metric (Performance)')[0]
+p.menuNames, p.menuLabels = METRICS, METRIC_LABELS
+p.default = 'fps'
 pg.appendPulse('Up', label='Move Up')
 pg.appendPulse('Down', label='Move Down')
 pg.appendPulse('Delete', label='Delete')
-comp.seq.Ctl.blockSize = 14
+comp.seq.Ctl.blockSize = 15
 comp.seq.Ctl.numBlocks = max(len(ctls), 1)
+# TD puede devolver a un bloque la definición que tenía antes (menú sin las opciones nuevas): la del bloque 0 a todos
+for k in range(1, comp.seq.Ctl.numBlocks):
+	for f in ('type', 'widget', 'size', 'metric'):
+		p, t0 = getattr(comp.par, 'Ctl%d%s' % (k, f)), getattr(comp.par, 'Ctl0' + f)
+		p.menuNames, p.menuLabels = t0.menuNames, t0.menuLabels
 for k, row in enumerate(ctls):
 	if row.get('type') is None:
 		row['type'] = 'control'
@@ -115,6 +126,8 @@ for k, row in enumerate(ctls):
 		row['height'] = 0.0
 	if row.get('size') not in SIZES:
 		row['size'] = '1'
+	if row.get('metric') not in METRICS:
+		row['metric'] = 'fps'
 	for f in CTLF:
 		p = getattr(comp.par, 'Ctl%d%s' % (k, f), None)
 		if p is not None and row.get(f) is not None:
@@ -228,13 +241,25 @@ text_dat('libclock', -600, 450, LIBCLOCK)
 # ---------------------------------------------------------------------------
 # 3. util: fase 2 (sustituye funciones de build1; se corta en la marca al re-ejecutar)
 # ---------------------------------------------------------------------------
-UTIL2 = r'''F = ['type', 'label', 'target', 'par', 'widget', 'min', 'max', 'step', 'height', 'size', 'show']
+UTIL2 = r'''F = ['type', 'label', 'target', 'par', 'widget', 'min', 'max', 'step', 'height', 'size', 'show', 'metric']
 EMPTY = {'type': 'control', 'label': '', 'target': '', 'par': '', 'widget': 'auto', 'min': 0.0, 'max': 1.0,
-		 'step': 0.0, 'height': 0.0, 'size': '1', 'show': True}
+		 'step': 0.0, 'height': 0.0, 'size': '1', 'show': True, 'metric': 'fps'}
 FRAC = {'1': 1.0, '3/4': 0.75, '2/3': 2.0 / 3.0, '1/2': 0.5, '1/3': 1.0 / 3.0, '1/4': 0.25}
-DISPLAY = ('section', 'text', 'separator', 'preview', 'bpm', 'meter', 'value', 'reset')
+DISPLAY = ('section', 'text', 'separator', 'preview', 'bpm', 'meter', 'value', 'reset', 'perf', 'bands')
 ADD_LABEL = {'section': 'Section', 'text': 'Instructions for the operator', 'separator': '', 'preview': 'Output',
-			 'bpm': 'Tempo', 'meter': 'Audio', 'value': 'Value', 'reset': 'Restore'}
+			 'bpm': 'Tempo', 'meter': 'Audio', 'value': 'Value', 'reset': 'Restore', 'perf': '', 'bands': 'Audio Bands'}
+
+
+_set_ctl_b1 = set_ctl
+
+
+def set_ctl(comp, k, d):
+	if k:                                            # un bloque que vuelve a crearse puede traer un menú antiguo
+		for f in ('type', 'widget', 'size', 'metric'):
+			p, t0 = getattr(comp.par, 'Ctl%d%s' % (k, f), None), getattr(comp.par, 'Ctl0' + f, None)
+			if p is not None and t0 is not None and list(p.menuNames) != list(t0.menuNames):
+				p.menuNames, p.menuLabels = t0.menuNames, t0.menuLabels
+	_set_ctl_b1(comp, k, d)
 
 
 def nctl(comp):
@@ -856,6 +881,7 @@ def bind_panels(comp, lst):
 def _bind_panels(comp, lst, tok):
 	if state(comp).get('ptok') == tok:
 		comp.op('panel_exec').par.panels = lst
+		comp.op('panel_exec').cook(force=True)       # sin cocinar, el primer clic tras reconstruir se pierde
 
 
 def pack_lines(items, gap):

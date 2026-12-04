@@ -941,20 +941,25 @@
   {
    "name": "consoleCTRL",
    "cat": "CTRL",
-   "version": "1.1.0",
+   "version": "1.2.0",
    "file": "tox/CTRL/consoleCTRL.tox",
-   "size": 54934,
-   "sha256": "8cf52dd72c62ee82c76c68eca1ee945d595fdb0a93a318a80a36b40c1c0f4995",
+   "size": 70798,
+   "sha256": "11250f6600109add467993e2f34d910ff6d76e3450ff911f2858d9f07597d758",
    "what": {
     "ca": "Una consola per a qui opera una instal·lació: només els controls que tu tries, amb el teu disseny, en una finestra pròpia.",
     "es": "Una consola para quien opera una instalación: solo los controles que tú eliges, con tu diseño, en una ventana propia.",
     "en": "A console for whoever runs an installation: only the controls you choose, with your design, in its own window."
    },
-   "date": "2026-12-03",
+   "date": "2026-12-04",
    "news": {
-    "ca": "Learn agafa qualsevol paràmetre editable: també textos, fonts, mides, fitxers i operadors. Les llistes llargues s'obren en dos tocs.",
-    "es": "Learn coge cualquier parámetro editable: también textos, fuentes, tamaños, archivos y operadores. Las listas largas se abren en dos toques.",
-    "en": "Learn picks up any editable parameter: texts, fonts, sizes, files and operators too. Long lists open in two taps."
+    "ca": "Ordena la consola arrossegant, hi pots posar el rendiment de l'ordinador (FPS, CPU, GPU, RAM) i les bandes d'audioCTRL per triar-ne el rang.",
+    "es": "Ordena la consola arrastrando, puedes poner el rendimiento del ordenador (FPS, CPU, GPU, RAM) y las bandas de audioCTRL para elegir su rango.",
+    "en": "Reorder the console by dragging, add the computer's performance (FPS, CPU, GPU, RAM) and the audioCTRL bands to set their range."
+   },
+   "note": {
+    "ca": "La consola queda centrada: abans tenia més marge a l'esquerra que a la dreta.",
+    "es": "La consola queda centrada: antes tenía más margen a la izquierda que a la derecha.",
+    "en": "The console is now centred: it used to have more margin on the left than on the right."
    },
    "keep": {
     "storage": [

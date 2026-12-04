@@ -1,5 +1,5 @@
 # consoleCTRL — build4: preparación para exportar
-# Ejecutar DENTRO del COMP al final (build1 → build2 → build3 → build4). Idempotente. Exportar desde una COPIA limpia.
+# Ejecutar DENTRO del COMP al final (build1 → build2 → build3 → build5 → build6 → build7 → build4). Idempotente. Exportar desde una COPIA limpia.
 #
 #   - el .tox sale VACÍO: sin controles ni filas de información (la consola es de cada proyecto, no del módulo),
 #     sin valores de instalación, sin archivo de persistencia ni estado
@@ -8,7 +8,7 @@
 #   - borra DATs acoplados sin uso, coloca los build* y comprueba solapes; página About; solo páginas propias
 
 comp = me.parent()
-VERSION = '1.1.0'
+VERSION = '1.2.0'
 
 OP_STYLES = ('OP', 'TOP', 'CHOP', 'SOP', 'DAT', 'COMP', 'MAT', 'POP', 'Object', 'PanelCOMP')
 refs = set()
@@ -28,7 +28,7 @@ for o in list(comp.findChildren(depth=None)):
 		print('build4: borro', o.path)
 		o.destroy()
 
-for i, n in enumerate(('build1', 'build2', 'build3', 'build4')):
+for i, n in enumerate(('build1', 'build2', 'build3', 'build5', 'build6', 'build7', 'build4')):
 	b = comp.op(n)
 	if b is not None:
 		b.nodeX, b.nodeY = -1250 + i * 175, 650
