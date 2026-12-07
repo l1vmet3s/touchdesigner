@@ -1,0 +1,609 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>blobGEN · l1vmet3s.av</title>
+<meta name="description" content="Liquid shapes with a 2000s tribal feel: fat tubes that melt together, points, drops and thorns, morphing into a new figure in tempo or on the audio hit.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Redaction+35:ital,wght@0,400;0,700;1,400&family=Datatype:wdth,wght@50..100,100..900&display=swap">
+<link rel="stylesheet" href="docs.css">
+<link rel="alternate" type="application/rss+xml" title="l1vmet3s.av" href="feed-en.xml">
+</head>
+<body>
+<div class="top"><div class="wrap"><a class="brand" href="index.html">l1vmet3s<span>.av</span></a><nav><a href="index.html" aria-current="page"><span data-l="ca" lang="ca">Mòduls</span><span data-l="es" lang="es">Módulos</span><span data-l="en" lang="en">Modules</span></a><a href="news.html"><span data-l="ca" lang="ca">Novetats</span><span data-l="es" lang="es">Novedades</span><span data-l="en" lang="en">News</span></a><a href="start.html"><span data-l="ca" lang="ca">Començar</span><span data-l="es" lang="es">Empezar</span><span data-l="en" lang="en">Start</span></a><a href="concepts.html"><span data-l="ca" lang="ca">Idees</span><span data-l="es" lang="es">Ideas</span><span data-l="en" lang="en">Ideas</span></a><a href="method.html"><span data-l="ca" lang="ca">Taller</span><span data-l="es" lang="es">Taller</span><span data-l="en" lang="en">Workshop</span></a><a href="contact.html"><span data-l="ca" lang="ca">Contacte</span><span data-l="es" lang="es">Contacto</span><span data-l="en" lang="en">Contact</span></a></nav>
+<div class="langs" role="group" aria-label="Idioma"><button data-lang="ca">CA</button><button data-lang="es">ES</button><button data-lang="en">EN</button></div></div></div>
+<main>
+<div class="r-src"><header class="wrap mh"><div class="crumb"><a href="index.html"><span data-l="ca" lang="ca">Mòduls</span><span data-l="es" lang="es">Módulos</span><span data-l="en" lang="en">Modules</span></a><span>/</span><a href="index.html?fam=GEN#moduls">GEN</a></div>
+<h1>blob<i>GEN</i></h1><p class="lead"><span data-l="ca" lang="ca">Formes líquides d&#x27;aire tribal dels 2000: tubs gruixuts que es fonen, puntes, gotes i espines, que muten a una altra figura a tempo o amb el cop de l&#x27;àudio.</span><span data-l="es" lang="es">Formas líquidas de aire tribal de los 2000: tubos gordos que se funden, puntas, gotas y espinas, que mutan a otra figura a tempo o con el golpe del audio.</span><span data-l="en" lang="en">Liquid shapes with a 2000s tribal feel: fat tubes that melt together, points, drops and thorns, morphing into a new figure in tempo or on the audio hit.</span></p>
+<div class="facts"><span>v<b>1.0.0</b></span><span><b>135</b> <span data-l="ca" lang="ca">controls</span><span data-l="es" lang="es">controles</span><span data-l="en" lang="en">controls</span></span><span><b>57</b> <span data-l="ca" lang="ca">operadors</span><span data-l="es" lang="es">operadores</span><span data-l="en" lang="en">operators</span></span><span><b>540</b> <span data-l="ca" lang="ca">línies de codi</span><span data-l="es" lang="es">líneas de código</span><span data-l="en" lang="en">lines of code</span></span><span><b>57</b> KB</span></div><div class="getbar"><a class="btn primary" href="../tox/GEN/blobGEN.tox" download><span data-l="ca" lang="ca">Baixa</span><span data-l="es" lang="es">Descargar</span><span data-l="en" lang="en">Download</span> blobGEN.tox</a><a class="btn" href="news.html#blobGEN-1.0.0"><span data-l="ca" lang="ca">Què hi ha de nou</span><span data-l="es" lang="es">Qué hay de nuevo</span><span data-l="en" lang="en">What's new</span></a><a class="btn" href="https://github.com/l1vmet3s/touchdesigner/issues/new?template=bug.yml&amp;title=blobGEN:+&amp;module=blobGEN&amp;version=1.0.0"><span data-l="ca" lang="ca">Alguna cosa falla?</span><span data-l="es" lang="es">¿Algo falla?</span><span data-l="en" lang="en">Something wrong?</span></a></div></header>
+<div class="wrap mbody"><aside class="rail"><ol><li><a href="#look"><span data-l="ca" lang="ca">Mirar</span><span data-l="es" lang="es">Mirar</span><span data-l="en" lang="en">Look</span></a></li><li><a href="#use"><span data-l="ca" lang="ca">Usar</span><span data-l="es" lang="es">Usar</span><span data-l="en" lang="en">Use</span></a></li><li><a href="#pars"><span data-l="ca" lang="ca">Paràmetres</span><span data-l="es" lang="es">Parámetros</span><span data-l="en" lang="en">Parameters</span></a></li><li><a href="#understand"><span data-l="ca" lang="ca">Entendre</span><span data-l="es" lang="es">Entender</span><span data-l="en" lang="en">Understand</span></a></li><li><a href="#inside"><span data-l="ca" lang="ca">Per dins</span><span data-l="es" lang="es">Por dentro</span><span data-l="en" lang="en">Inside</span></a></li><li><a href="#workshop"><span data-l="ca" lang="ca">Taller</span><span data-l="es" lang="es">Taller</span><span data-l="en" lang="en">Workshop</span></a></li></ol></aside><div>
+<section id="look" aria-label="Look">
+<div class="mimg"><img src="img/blobGEN.webp" width="1120" height="630" alt="blobGEN"></div>
+<div class="ports"><ul><li><b>in1</b><span class="fm">TOP</span></li><li><b>in2</b><span class="fm">CHOP</span><em>audio</em></li></ul><div class="bx">blobGEN</div><ul class="o"><li><b>out1</b><span class="fm">TOP</span><em>Blobs</em></li></ul></div></section>
+<section id="use"><div class="sec-head"><h2><span data-l="ca" lang="ca">Usar</span><span data-l="es" lang="es">Usar</span><span data-l="en" lang="en">Use</span></h2></div><div class="stackv">
+<div class="try"><b><span data-l="ca" lang="ca">Prova això</span><span data-l="es" lang="es">Prueba esto</span><span data-l="en" lang="en">Try this</span></b><p><span data-l="ca" lang="ca">Prem <code>Mutate</code> unes quantes vegades i després puja <code>Melt</code>: les mateixes formes passen de tubs separats a una sola taca. Prova <code>Symmetry</code> en Radial.</span><span data-l="es" lang="es">Pulsa <code>Mutate</code> unas cuantas veces y después sube <code>Melt</code>: las mismas formas pasan de tubos separados a una sola mancha. Prueba <code>Symmetry</code> en Radial.</span><span data-l="en" lang="en">Press <code>Mutate</code> a few times, then raise <code>Melt</code>: the same shapes go from separate tubes to a single blob. Try <code>Symmetry</code> set to Radial.</span></p></div>
+<p class="esn"><span data-l="ca" lang="ca">Aquesta part és en castellà.</span><span data-l="es" lang="es"></span><span data-l="en" lang="en">This part is in Spanish.</span></p>
+<div class="md" lang="es"><ol><li>Arrastrar <code>tox/GEN/blobGEN.tox</code> y poner <code>out1</code> encima o debajo del visual (premultiplicado; con Background Alpha 1, opaco).</li><li><b>Shape</b>: Seed para otra familia de figuras, Worms, Thickness, Melt (cuánto se funden), Spikes (puntas), Compact, espinas y gotas. <b>Motion</b>: Wobble, Warp, Rotate / Spin y Parts Spin.</li><li><b>Mutate</b>: Trigger Beat cada Every beats (o Manual con el pulso Mutate, mapeable a un pad), Chance, Glide en beats y Overshoot.</li><li><b>Symmetry</b>: Mirror Left / Right, Top / Bottom, Both o Radial, con el lado que se copia; Source X / Y para emblemas y flores.</li><li><b>Look</b>: Fill Color, Input (<code>in1</code>, cualquier imagen dentro de las formas) o None; Outline e Inlines para el dibujo de líneas.</li><li><b>Audio</b>: Source audioCTRL (sin cable) o <code>in2</code> desde <a href="setupCTRL.html"><code>setupCTRL</code></a> (<code>out1</code>) o un nivel de <a href="audioCTRL.html"><code>audioCTRL</code></a>. Swell hincha las formas con el nivel; Trigger Audio Hit muta con el golpe.</li><li>Mapear con midiCTRL lo que se toque en directo: Mutate, Thickness, Melt, Spikes, Swell, Spin, Symmetry.</li></ol>
+<p>El <code>.tox</code> sale con los valores del autor: sin relleno y con 8 líneas interiores finas (el dibujo de líneas), fondo negro opaco, las partes girando y Trigger Manual. Para la mancha flúor rellena: Fill Color, Inlines 0 y Background Alpha 0.</p>
+<p><b>Export</b> (mantenedores):</p>
+<ol start="8"><li>Copia de la instancia validada en <code>test_box</code>, sin entradas y con el nombre <a href="blobGEN.html"><code>blobGEN</code></a>.</li><li><b>build5</b>: defaults = valores + FIXED (Audio Off, Output Project); limpia storage, golpes, mutación y relojes; página About; solo páginas propias.</li><li>Guardar en <code>tox/GEN/</code> y firmar (<code>tools/sign_tox.py</code>, <code>tools/check_sign.py</code>).</li><li>Cargar en frío y comprobar: valores = defaults, sin rutas, sin errores ni avisos, imagen correcta.</li><li>Probarlo en un proyecto nuevo.</li></ol>
+<p><b>Límites</b>: 12 gusanos, 3 espinas por gusano y 8 gotas; 8 líneas interiores; la figura nueva sale siempre del mismo Seed (Seed × 100003 + nº de mutación): con el mismo Seed, la misma secuencia de figuras.</p></div>
+<h3><span data-l="ca" lang="ca">Va bé amb</span><span data-l="es" lang="es">Va bien con</span><span data-l="en" lang="en">Goes well with</span></h3><div class="mate"><a class="r-ctrl" href="audioCTRL.html">audioCTRL</a><a class="r-ctrl" href="midiCTRL.html">midiCTRL</a><a class="r-ctrl" href="setupCTRL.html">setupCTRL</a></div>
+</div></section>
+<section id="pars"><div class="sec-head"><h2><span data-l="ca" lang="ca">Paràmetres</span><span data-l="es" lang="es">Parámetros</span><span data-l="en" lang="en">Parameters</span></h2></div><p class="hint" style="margin-bottom:16px"><span data-l="ca" lang="ca">El panell real del mòdul amb els seus valors per defecte. Prem una fila per saber què fa; les notes són en castellà.</span><span data-l="es" lang="es">El panel real del módulo con sus valores por defecto. Pulsa una fila para saber qué hace.</span><span data-l="en" lang="en">The module's real panel with its default values. Press a row to see what it does; notes are in Spanish.</span></p><div class="pp" id="panel"></div></section>
+<section id="understand"><div class="sec-head"><h2><span data-l="ca" lang="ca">Entendre</span><span data-l="es" lang="es">Entender</span><span data-l="en" lang="en">Understand</span></h2></div><div class="stackv"><p class="big"><span data-l="ca" lang="ca">Uns esquelets invisibles, com cucs, guien la forma: cada píxel mira com de lluny és de l&#x27;esquelet més proper i els trossos propers es fonen en un de sol. Per això la figura sempre es llegeix com un únic objecte, també en mirall.</span><span data-l="es" lang="es">Unos esqueletos invisibles, como gusanos, guían la forma: cada píxel mira lo lejos que está del esqueleto más cercano y los trozos cercanos se funden en uno solo. Por eso la figura se lee siempre como un único objeto, también en espejo.</span><span data-l="en" lang="en">Invisible skeletons, like worms, guide the shape: each pixel checks how far it is from the nearest skeleton, and nearby pieces melt into one. That is why the figure always reads as a single object, mirrored too.</span></p>
+<h3><span data-l="ca" lang="ca">Les idees que hi ha a sota</span><span data-l="es" lang="es">Las ideas que hay debajo</span><span data-l="en" lang="en">The ideas underneath</span></h3><div class="mate"><a href="concepts.html#rellotge"><span data-l="ca" lang="ca">Un sol rellotge</span><span data-l="es" lang="es">Un solo reloj</span><span data-l="en" lang="en">One clock</span></a><a href="concepts.html#modular"><span data-l="ca" lang="ca">El so mou un control</span><span data-l="es" lang="es">El sonido mueve un control</span><span data-l="en" lang="en">Sound moves a control</span></a><a href="concepts.html#textures"><span data-l="ca" lang="ca">Imatges com a dades</span><span data-l="es" lang="es">Imágenes como datos</span><span data-l="en" lang="en">Images as data</span></a><a href="concepts.html#atzar"><span data-l="ca" lang="ca">Atzar repetible</span><span data-l="es" lang="es">Azar repetible</span><span data-l="en" lang="en">Repeatable randomness</span></a></div>
+</div></section>
+<section id="inside"><div class="sec-head"><h2><span data-l="ca" lang="ca">Per dins</span><span data-l="es" lang="es">Por dentro</span><span data-l="en" lang="en">Inside</span></h2></div><div class="netbar" id="netbar"></div><div class="inside"><div class="net" id="net"></div><aside class="info" id="netinfo" aria-live="polite"></aside></div>
+<div style="margin-top:24px"><p class="esn"><span data-l="ca" lang="ca">Aquesta part és en castellà.</span><span data-l="es" lang="es"></span><span data-l="en" lang="en">This part is in Spanish.</span></p>
+<details class="fold "><summary>El recorrido de la señal <small>esquema en texto</small></summary><div class="in md"><pre class="code">poses       (Script TOP 20 × 56, 32f: pose A / B de cada cadena; solo cocina al cambiar un par de la pose o al mutar)
+  → skel_glsl  (GLSL 47 × 56, 32f: curva Catmull-Rom de cada cadena con su radio; caja de la cadena en la columna 46)
+  → field_glsl (GLSL, distancia con signo a Full / Half / Quarter, 16f: plegado de la simetría, Warp, unión suave)
+  → look_glsl  (GLSL a la resolución de salida: borde, relleno, contorno, líneas interiores, fondo) ─→ null_out → out1
+in1 ─→ fill_src (Switch: in1 solo con Fill Input; si no, fill_empty 16 × 16 transparente) ─→ look_glsl (entrada 1)
+
+rates → speed_time → null_time (Cook Always)      reloj, bamboleo, ondulado y bultos integrados
+mstate (Constant: t0 de la última mutación)
+TEMPO   beat_rate → beat_speed ─┐
+        beat_lib (libclock) ────┴→ beat_src → null_beats (Cook Always)
+        mut_step (⌊beats / Every⌋) → null_step (Cook Always) → step_exec → util.on_step
+GIROS   spin_rate_whole / parts / source → spin_speed_* (loop 0–1440°) → null_spin_* (Cook Always)
+AUDIO   in2 → am_* (núcleo audiomod: filtros, niveles, golpes → util.on_hit_extra)
+
+util · audiomod · libclock · parexec (Mutate, Resync) · poses_callbacks</pre>
+<p>Cadenas (filas de <code>poses</code> y <code>skel_glsl</code>): 12 <b>gusanos</b> (16 puntos de control), 3 <b>espinas</b> por gusano (6 puntos) y 8 <b>gotas</b> (centro + dirección de la cola). Worms, Thorns per Worm y Drops dicen cuántas se ven; las demás están, con radio 0.</p></div></details>
+<details class="fold "><summary>Operador a operador <small>configuración clave</small></summary><div class="in md"><div class="table-wrap"><table><thead><tr><th>Operador</th><th>Configuración clave</th></tr></thead><tbody><tr><td><code>poses</code></td><td>Script TOP rgba32f 20 × 56 (<code>poses_callbacks</code> → <code>util.poses</code>): por texel, el lado A en xy y el B en zw. Columnas 0–15 puntos (gotas: 0 centro, 1 dirección), 16 azar de grosor / Thorn Chance / tamaño, 17 azar de los extremos, 18 fase y frecuencia de los bultos, 19 punto del gusano del que sale la espina. Solo cocina al cambiar un par de la pose (los lee al construir la clave de la caché) o al mutar (<code>cook(force)</code>)</td></tr><tr><td><code>skel_glsl</code></td><td>GLSL TOP 47 × 56 rgba32f, entrada <code>nearest</code>. Columnas 0–45 = puntos de la curva (x, y, radio, nº de puntos de la cadena); 46 = caja de lo visible (vacía: min &gt; max). Uniforms <code>uA uB uC uD</code> (forma), <code>uT</code> (reloj integrado), <code>uG</code> (t0, Glide en s, Overshoot), <code>uE</code> (Swell), <code>uP</code> (giro de las partes, Parts Variation)</td></tr><tr><td><code>field_glsl</code></td><td>GLSL TOP rgba16float a <code>util.field_size</code> (salida / Field Resolution). Uniforms <code>uM</code> (Melt, Warp, Warp Scale, ondulado), <code>uR</code> (aspecto), <code>uY</code> (simetría, lados, Segments), <code>uZ</code> (centro, giro de la figura, Seam), <code>uK</code> (Source X / Y, giro del origen)</td></tr><tr><td><code>look_glsl</code></td><td>GLSL TOP rgba8fixed a <code>util.canvas</code>, entrada <code>linear</code> y Extend <code>hold</code>. Uniforms <code>uF</code> (Color, Opacity), <code>uBg</code>, <code>uS</code> (Softness, alto en px), <code>uL</code> (Fill, Outline, Outline Width, Inlines), <code>uLc</code> (Line Color), <code>uI</code> (Inline Spacing / Width)</td></tr><tr><td><code>fill_src</code> / <code>fill_empty</code></td><td>Switch: <code>in1</code> solo con Fill Input o Input × Color; si no, un Constant 16 × 16 transparente (<code>in1</code> no se procesa)</td></tr><tr><td><code>rates</code> → <code>speed_time</code> → <code>null_time</code></td><td>Canales <code>t</code> (1 / s), <code>wob</code>, <code>warp</code>, <code>bulge</code> (las velocidades); integrar evita saltos al cambiarlas. Null Cook Always</td></tr><tr><td><code>mstate</code></td><td>Constant <code>t0</code>: hora de la última mutación (lo escribe <code>util.mutate</code>)</td></tr><tr><td><code>beat_*</code>, <code>null_beats</code></td><td>Reloj común con Timeline (<code>beat_lib</code> = <code>libclock.held</code>), Speed CHOP con Manual / Free</td></tr><tr><td><code>mut_step</code> → <code>null_step</code> → <code>step_exec</code></td><td><code>util.step</code> (−1 = no dispara a beats); el CHOP Execute llama a <code>util.on_step</code> en cada cambio de paso (el primer valor no dispara)</td></tr><tr><td><code>spin_*</code></td><td><code>spin_rate_X</code> = velocidad × beats / s; Speed CHOP con Limit <code>loop</code> 0–1440 y <code>reset</code> = velocidad 0 (vuelve a 0); Null Cook Always (lo leen uniforms)</td></tr><tr><td><code>parexec</code></td><td>Parameter Execute sobre <code>..</code>: pulsos Mutate y Resync</td></tr><tr><td><code>audiomod</code>, <code>am_*</code></td><td>Núcleo de audio común, red desde (1050, −1250); <code>util.on_hit_extra</code> recibe los golpes</td></tr><tr><td>COMP</td><td><code>opviewer = ./out1</code>; solo páginas propias</td></tr></tbody></table></div></div></details>
+</div>
+</section>
+<section id="workshop"><div class="sec-head"><h2><span data-l="ca" lang="ca">Taller</span><span data-l="es" lang="es">Taller</span><span data-l="en" lang="en">Workshop</span></h2></div><div class="stackv">
+<h3><span data-l="ca" lang="ca">El codi</span><span data-l="es" lang="es">El código</span><span data-l="en" lang="en">The code</span></h3><div><details class="fold src" id="src-util"><summary><code>util</code> <small>python · 225 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python"># util de blobGEN: lienzo, poses (lado A / B por cadena) y Mutate.
+# Cadenas: filas 0..MW-1 gusanos (K puntos), luego MW*NS espinas (NT puntos, NS por gusano) y ND gotas (centro + cola).
+# Columnas de un lado (2 valores por texel; el texel guarda A en xy y B en zw):
+#   0..15 puntos (x, y) · gotas: 0 centro, 1 dirección de la cola
+#   16 (azar de grosor / de Thorn Chance / de tamaño de gota, -) · 17 (azar extremo 1, azar extremo 2)
+#   18 (fase de los bultos, frecuencia) · 19 (índice del punto del gusano del que sale la espina, -)
+# Las poses salen de una semilla (Seed × 100003 + nº de mutación) y de los pars de forma: cambiar Length, Curl,
+# Spread o Thorn Length rehace la pose al momento. Una mutación a medio Glide congela lo que se ve como lado A.
+import math
+import numpy as np
+K, MW, NS, NT, ND, COLS = 16, 12, 3, 6, 8, 20
+ROWS = MW + MW * NS + ND
+def pv(comp, name, default):
+	p = getattr(comp.par, name, None)
+	return p.eval() if p is not None else default
+def canvas(comp):
+	if comp.par.Outres.eval() == &#x27;custom&#x27;:
+		return int(comp.par.Outsize1.eval()), int(comp.par.Outsize2.eval())
+	win = op(&#x27;/perform&#x27;)
+	c = win.par.winop.eval() if win is not None else None
+	if c is not None and hasattr(c.par, &#x27;w&#x27;):
+		return int(c.par.w.eval()), int(c.par.h.eval())
+	return 1920, 1080
+def aspect(comp):
+	w, h = canvas(comp)
+	return w / max(h, 1)
+def field_size(comp, axis):
+	d = int(pv(comp, &#x27;Fieldres&#x27;, &#x27;2&#x27;))
+	return max(16, canvas(comp)[axis] // d)
+def gen_side(comp, n, asp):
+	rng = np.random.default_rng(int(pv(comp, &#x27;Seed&#x27;, 1)) * 100003 + int(n))
+	S = np.zeros((ROWS, COLS, 2), dtype=np.float32)
+	L = 0.11 * pv(comp, &#x27;Length&#x27;, 1.0)
+	curl = pv(comp, &#x27;Curl&#x27;, 1.0)
+	sp = pv(comp, &#x27;Spread&#x27;, 0.85)
+	tl = 0.09 * pv(comp, &#x27;Thornlength&#x27;, 1.0)
+	# Compact: los gusanos nacen junto a un núcleo común (con algo de juego) y salen hacia fuera, pero un radio
+	# (menor cuanto más Compact) los hace volver hacia el núcleo y el margen al borde crece → una sola masa con
+	# brazos dentro del cuadro; 0 = repartidos por la zona de Spread. Los sorteos se hacen siempre (la pose no cambia
+	# de familia).
+	cp = pv(comp, &#x27;Compact&#x27;, 0.0)
+	bx, by = asp * 0.95 - 0.2 * cp, 0.92 - 0.2 * cp
+	cx, cy = rng.uniform(-0.25, 0.25) * asp * sp, rng.uniform(-0.2, 0.2) * sp
+	for w in range(MW):
+		x, y = rng.uniform(-asp * sp, asp * sp), rng.uniform(-sp, sp)
+		a, c = rng.uniform(0, 2 * math.pi), rng.uniform(-1, 1)
+		jr, ja, jo = rng.uniform(0.0, 0.35), rng.uniform(0, 2 * math.pi), rng.uniform(-0.6, 0.6)
+		if cp &gt; 0.0:
+			x = x + (cx + math.cos(ja) * jr * sp - x) * cp
+			y = y + (cy + math.sin(ja) * jr * sp - y) * cp
+			out = math.atan2(y - cy, x - cx) if (x - cx) ** 2 + (y - cy) ** 2 &gt; 1e-6 else ja
+			da = math.atan2(math.sin(out + jo - a), math.cos(out + jo - a))
+			a += da * cp
+		pts, angs = [], []
+		R = max(sp * (1.3 - 0.45 * cp), 0.15)
+		for k in range(K):
+			pts.append((x, y))
+			angs.append(a)
+			c = min(1.3, max(-1.3, c + rng.uniform(-0.22, 0.22)))
+			a += c * 0.33 * curl
+			if cp &gt; 0.0:
+				dx, dy = (x - cx) / max(asp * 0.8, 1.0), y - cy
+				d = math.hypot(dx, dy)
+				if d &gt; R:
+					back = math.atan2(cy - y, cx - x)
+					db = math.atan2(math.sin(back - a), math.cos(back - a))
+					a += db * min(1.0, (d - R) / (0.3 * R)) * 0.22 * cp
+			x += math.cos(a) * L
+			y += math.sin(a) * L
+			if abs(x) &gt; bx:
+				a = math.pi - a
+				x = math.copysign(bx, x)
+			if abs(y) &gt; by:
+				a = -a
+				y = math.copysign(by, y)
+		S[w, :K] = pts
+		S[w, 16] = (rng.random(), 0)
+		S[w, 17] = (rng.random(), rng.random())
+		S[w, 18] = (rng.uniform(0, 2 * math.pi), rng.uniform(2.5, 5))
+		for t in range(NS):
+			r = MW + w * NS + t
+			j = int(rng.integers(3, K - 4))
+			side = 1 if rng.random() &lt; 0.5 else -1
+			sa = angs[j] + side * rng.uniform(0.7, 1.4)
+			sc = -side * rng.uniform(0.25, 0.55) * max(curl, 0.2)
+			sx, sy = pts[j]
+			for q in range(NT):
+				S[r, q] = (sx, sy)
+				sa += sc
+				sx += math.cos(sa) * tl
+				sy += math.sin(sa) * tl
+			S[r, 16] = (rng.random(), 0)
+			S[r, 19] = (j, 0)
+	for d in range(ND):
+		r = MW + MW * NS + d
+		a = rng.uniform(0, 2 * math.pi)
+		dx, dy = rng.uniform(-asp * sp, asp * sp), rng.uniform(-sp, sp)
+		S[r, 0] = (dx + (cx - dx) * cp * 0.6, dy + (cy - dy) * cp * 0.6)
+		S[r, 1] = (math.cos(a), math.sin(a))
+		S[r, 16] = (rng.random(), 0)
+	return S
+def state(comp):
+	st = comp.fetch(&#x27;blob_state&#x27;, None)
+	if not isinstance(st, dict) or &#x27;A&#x27; not in st:
+		st = {&#x27;A&#x27;: (&#x27;seed&#x27;, 0), &#x27;B&#x27;: (&#x27;seed&#x27;, 0), &#x27;n&#x27;: 0}
+		comp.store(&#x27;blob_state&#x27;, st)
+	return st
+def side(comp, spec, asp):
+	if spec[0] == &#x27;arr&#x27; and getattr(spec[1], &#x27;shape&#x27;, None) == (ROWS, COLS, 2):
+		return spec[1]
+	n = spec[1] if spec[0] == &#x27;seed&#x27; else 0
+	# caché (~2 ms por pose): la clave lee todos los pars de la pose, así el Script TOP sigue dependiendo de ellos
+	key = (comp.path, int(n), round(asp, 4)) + tuple(pv(comp, k, 0.0) for k in
+		(&#x27;Seed&#x27;, &#x27;Length&#x27;, &#x27;Curl&#x27;, &#x27;Spread&#x27;, &#x27;Thornlength&#x27;, &#x27;Compact&#x27;))
+	S = _SIDES.get(key)
+	if S is None:
+		S = gen_side(comp, n, asp)
+		if len(_SIDES) &gt; 12:
+			_SIDES.pop(next(iter(_SIDES)))
+		_SIDES[key] = S
+	return S
+_SIDES = {}
+def poses(comp):
+	st = state(comp)
+	asp = aspect(comp)
+	a = np.zeros((ROWS, COLS, 4), dtype=np.float32)
+	a[..., 0:2] = side(comp, st[&#x27;A&#x27;], asp)
+	a[..., 2:4] = side(comp, st[&#x27;B&#x27;], asp)
+	return a
+def swell(comp):
+	&quot;&quot;&quot;Factor de grosor por el audio (build3 lo redefine con la página Audio).&quot;&quot;&quot;
+	return 1.0
+def glide_s(comp):
+	&quot;&quot;&quot;Glide en segundos (build2 lo redefine con Unit = Beats).&quot;&quot;&quot;
+	return pv(comp, &#x27;Glide&#x27;, 0.45)
+def ease(comp):
+	t = comp.op(&#x27;null_time&#x27;)[&#x27;t&#x27;].eval()
+	t0 = comp.op(&#x27;mstate&#x27;)[&#x27;t0&#x27;].eval()
+	g = glide_s(comp)
+	f = 1.0 if g &lt;= 1e-3 else min(1.0, max(0.0, (t - t0) / g))
+	c1 = pv(comp, &#x27;Overshoot&#x27;, 0.6) * 2.0
+	u = f - 1.0
+	return f, 1.0 + (c1 + 1.0) * u * u * u + c1 * u * u, t
+def mutate(comp):
+	&quot;&quot;&quot;Figura nueva desde lo que se ve. Mutate Amount &lt; 1: solo ese tanto del camino hacia la nueva.&quot;&quot;&quot;
+	st = state(comp)
+	f, e, t = ease(comp)
+	asp = aspect(comp)
+	if f &lt; 1.0:
+		A = side(comp, st[&#x27;A&#x27;], asp)
+		B = side(comp, st[&#x27;B&#x27;], asp)
+		st[&#x27;A&#x27;] = (&#x27;arr&#x27;, (A + (B - A) * e).astype(np.float32))
+	else:
+		st[&#x27;A&#x27;] = st[&#x27;B&#x27;]
+	st[&#x27;n&#x27;] = int(st.get(&#x27;n&#x27;, 0)) + 1
+	amt = pv(comp, &#x27;Mutateamount&#x27;, 1.0)
+	if amt &gt;= 0.999:
+		st[&#x27;B&#x27;] = (&#x27;seed&#x27;, st[&#x27;n&#x27;])
+	else:
+		A = side(comp, st[&#x27;A&#x27;], asp)
+		N = gen_side(comp, st[&#x27;n&#x27;], asp)
+		st[&#x27;B&#x27;] = (&#x27;arr&#x27;, (A + (N - A) * amt).astype(np.float32))
+	comp.store(&#x27;blob_state&#x27;, st)
+	comp.op(&#x27;mstate&#x27;).par.const0value = t
+	comp.op(&#x27;poses&#x27;).cook(force=True)
+
+# ---- build2: tempo ----
+
+import random
+def bpm(comp):
+	s = pv(comp, &#x27;Sync&#x27;, &#x27;timeline&#x27;)
+	if s == &#x27;manual&#x27;:
+		return max(pv(comp, &#x27;Bpm&#x27;, 120.0), 1.0)
+	if s == &#x27;free&#x27;:
+		return 60.0
+	return comp.op(&#x27;libclock&#x27;).module.tempo()
+def rate(comp):
+	return bpm(comp) / 60.0
+def glide_s(comp):
+	if pv(comp, &#x27;Glideunit&#x27;, &#x27;seconds&#x27;) == &#x27;beats&#x27;:
+		return float(pv(comp, &#x27;Glidebeats&#x27;, &#x27;1&#x27;)) * 60.0 / bpm(comp)
+	return pv(comp, &#x27;Glide&#x27;, 0.45)
+def step(comp, beats):
+	&quot;&quot;&quot;Nº de paso para Trigger Beat (−1 = no dispara por beats).&quot;&quot;&quot;
+	if pv(comp, &#x27;Trigger&#x27;, &#x27;manual&#x27;) != &#x27;beat&#x27;:
+		return -1
+	return int(beats // float(pv(comp, &#x27;Every&#x27;, &#x27;4&#x27;)))
+def on_step(comp, val, prev):
+	if val &lt; 0 or prev &lt; 0 or val == prev:
+		return
+	if random.random() &lt;= pv(comp, &#x27;Chance&#x27;, 1.0):
+		mutate(comp)
+
+# ---- build3: audio ----
+
+def am(comp):
+	return comp.op(&#x27;audiomod&#x27;).module
+def val(comp, name):
+	return am(comp).val(comp, name)
+def swell(comp):
+	&quot;&quot;&quot;Grosor × (1 + Swell × nivel de Swell Band); 1 con Audio Off (sin depender del tiempo).&quot;&quot;&quot;
+	if not comp.par.Audio.eval():
+		return 1.0
+	return 1.0 + max(val(comp, &#x27;Swell&#x27;), 0.0) * am(comp).band(comp, comp.par.Swellband.eval())
+def step(comp, beats):
+	&quot;&quot;&quot;Nº de paso a beats (−1 = no dispara por beats). Audio Hit sin golpes posibles vuelve a beats.&quot;&quot;&quot;
+	t = pv(comp, &#x27;Trigger&#x27;, &#x27;manual&#x27;)
+	if t == &#x27;manual&#x27; or (t == &#x27;hit&#x27; and am(comp).hits_live(comp)):
+		return -1
+	return int(beats // float(pv(comp, &#x27;Every&#x27;, &#x27;4&#x27;)))
+def on_hit_extra(comp):
+	&quot;&quot;&quot;Golpe de audio (lo llama audiomod.on_hit): cada Hit Every golpes, con Chance, una figura nueva.&quot;&quot;&quot;
+	if pv(comp, &#x27;Trigger&#x27;, &#x27;manual&#x27;) not in (&#x27;hit&#x27;, &#x27;both&#x27;) or not am(comp).hits_live(comp):
+		return
+	n = int(comp.fetch(&#x27;blob_hits&#x27;, 0, search=False)) + 1
+	comp.store(&#x27;blob_hits&#x27;, n)
+	if n % max(int(comp.par.Hitevery.eval()), 1) == 0 and random.random() &lt;= pv(comp, &#x27;Chance&#x27;, 1.0):
+		mutate(comp)
+
+
+# ---- audiomod: pv por val ----
+def pv(comp, name, default=None):
+	p = getattr(comp.par, name, None)
+	return default if p is None else val(comp, name)
+</pre></details><details class="fold src" id="src-parexec"><summary><code>parexec</code> <small>python · 24 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python"># parexec: Mutate → nueva figura (Glide desde lo que se ve); Resync → fase 0 del reloj.
+def onValueChange(par, prev):
+	return
+def onValuesChanged(changes):
+	return
+def onPulse(par):
+	comp = par.owner
+	if par.name == &#x27;Mutate&#x27;:
+		comp.op(&#x27;util&#x27;).module.mutate(comp)
+	elif par.name == &#x27;Resync&#x27;:
+		if comp.par.Sync.eval() == &#x27;timeline&#x27;:
+			comp.op(&#x27;libclock&#x27;).module.resync()
+		else:
+			comp.op(&#x27;beat_speed&#x27;).par.resetpulse.pulse()
+	return
+def onExpressionChange(par, val, prev):
+	return
+def onExportChange(par, val, prev):
+	return
+def onEnableChange(par, val, prev):
+	return
+def onModeChange(par, val, prev):
+	return
+</pre></details><details class="fold src" id="src-step_exec"><summary><code>step_exec</code> <small>python · 14 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python"># step_exec: cambio de paso (Trigger Beat) → util.on_step (Chance y mutate).
+def onOffToOn(channel, sampleIndex, val, prev):
+	return
+def whileOn(channel, sampleIndex, val, prev):
+	return
+def onOnToOff(channel, sampleIndex, val, prev):
+	return
+def whileOff(channel, sampleIndex, val, prev):
+	return
+def onValueChange(channel, sampleIndex, val, prev):
+	comp = me.parent()
+	comp.op(&#x27;util&#x27;).module.on_step(comp, int(val), int(prev))
+	return
+</pre></details><details class="fold src" id="src-look_shader"><summary><code>look_shader</code> <small>glsl · 40 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="glsl">// blobGEN: borde a resolución de salida desde el campo (lectura bilineal) y color premultiplicado.
+uniform vec4 uF;   // Color rgb, Opacity
+uniform vec4 uBg;  // Background rgb, alpha
+uniform vec4 uS;   // Edge Softness (px), alto de salida (px), -, -
+uniform vec4 uL;   // Fill (0 color, 1 in1, 2 in1 × color, 3 nada), Outline, Outline Width (px), Inlines
+uniform vec4 uLc;  // Line Color rgba
+uniform vec4 uI;   // Inline Spacing (px), Inline Width (px), -, -
+out vec4 fragColor;
+void main() {
+	float d = texture(sTD2DInputs[0], vUV.st).r;
+	float dp = d * max(uS.y, 1.0) * 0.5;                  // distancia al borde en px de la salida
+	float soft = max(uS.x, 1.0);
+	float cov = clamp(0.5 - dp / soft, 0.0, 1.0);
+	int fm = int(uL.x + 0.5);
+	vec4 fill = vec4(uF.rgb, 1.0);
+	if (fm == 1) fill = texture(sTD2DInputs[1], vUV.st);
+	else if (fm == 2) { vec4 t = texture(sTD2DInputs[1], vUV.st); fill = vec4(t.rgb * uF.rgb, t.a); }
+	else if (fm == 3) fill = vec4(0.0);
+	vec4 col = fill * (uF.a * cov);                       // premultiplicado
+	// contorno centrado en el borde y líneas interiores a Inline Spacing. Dentro, el campo no es una distancia exacta
+	// (donde se juntan tubos crece más despacio): la distancia a cada línea se divide por la pendiente local, así el
+	// ancho queda en px y no salen manchas donde el campo es casi plano
+	// fuera de las formas el campo salta donde termina la caja de una cadena: ahí la pendiente es enorme y no se dibuja
+	// nada (si no, salían rayas rectas); las líneas interiores, solo dentro
+	float g = max(length(vec2(dFdx(dp), dFdy(dp))), 0.15);
+	float ok = g &lt; 3.0 ? 1.0 : 0.0;
+	float ln = 0.0;
+	if (uL.y &gt; 0.5) ln = clamp((uL.z * 0.5 - abs(dp) / g) / soft + 0.5, 0.0, 1.0);
+	for (int i = 1; i &lt;= 8; i++) {
+		if (float(i) &gt; uL.w + 0.5) break;
+		ln = max(ln, clamp((uI.y * 0.5 - abs(dp + uI.x * float(i)) / g) / soft + 0.5, 0.0, 1.0));
+	}
+	ln *= ok * (dp &lt; uL.z ? 1.0 : 0.0);
+	float la = uLc.a * ln;
+	col = vec4(uLc.rgb * la, la) + col * (1.0 - la);
+	vec3 rgb = col.rgb + uBg.rgb * uBg.a * (1.0 - col.a);
+	float a = col.a + uBg.a * (1.0 - col.a);
+	fragColor = TDOutputSwizzle(vec4(rgb, a));
+}
+</pre></details><details class="fold src" id="src-skel_shader"><summary><code>skel_shader</code> <small>glsl · 145 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="glsl">// blobGEN: esqueleto actual. Entrada 0 = poses (texel (c, fila) = lado A en xy, lado B en zw).
+// Salida 47 x ROWS: columnas 0..45 = puntos de la curva (x, y, radio, nº de puntos de la cadena); columna 46 = caja
+// (min xy, max xy) de lo visible de la cadena (vacía: min &gt; max).
+uniform vec4 uA;   // Thickness, Thickness Var, Drop Ends, Spikes
+uniform vec4 uB;   // Bulge, Wobble, -, -
+uniform vec4 uC;   // Worms, Thorns per Worm, Thorn Chance, Drops
+uniform vec4 uD;   // Drop Size, Drop Tail, -, -
+uniform vec4 uT;   // reloj (s), bamboleo, ondulado, respiración (integrados)
+uniform vec4 uG;   // t0 de la mutación, Glide, Overshoot, -
+uniform vec4 uE;   // Swell (× grosor por el audio), -, -, -
+uniform vec4 uP;   // giro de las partes (rad, integrado, envuelto a 4 vueltas), Parts Variation, -, -
+#define K 16
+#define MW 12
+#define NS 3
+#define NT 6
+#define ND 8
+out vec4 fragColor;
+float gE;
+vec4 S(int c, int r) { return texelFetch(sTD2DInputs[0], ivec2(c, r), 0); }
+vec2 M(vec4 v) { return mix(v.xy, v.zw, gE); }
+float easeMix() {
+	float f = uG.y &lt;= 1e-3 ? 1.0 : clamp((uT.x - uG.x) / uG.y, 0.0, 1.0);
+	float c1 = uG.z * 2.0, u = f - 1.0;
+	return 1.0 + (c1 + 1.0) * u * u * u + c1 * u * u;
+}
+float endS(float u, float bulb) {
+	float pt = pow(clamp(u / 0.5, 0.0, 1.0), uA.w);
+	float q = (u - 0.07) / 0.09;
+	float bu = 1.0 + 0.45 * exp(-q * q);
+	return mix(pt, bu, bulb);
+}
+// giro de cada cadena alrededor de su centro: factor por cadena en múltiplos de 1/4 (el ángulo se envuelve a 4
+// vueltas: así no salta), Parts Variation 0 = todas igual, 1 = cada una a su velocidad y sentido
+float hashR(int r) {
+	uint h = uint(r) * 2654435761u + 40503u;
+	h ^= h &gt;&gt; 15u; h *= 2246822519u; h ^= h &gt;&gt; 13u;
+	return float(h) * (1.0 / 4294967295.0);
+}
+float partAng(int key) {
+	float f = floor(mix(1.0, 2.0 * hashR(key) - 1.0, clamp(uP.y, 0.0, 1.0)) * 4.0 + 0.5) / 4.0;
+	return uP.x * f;
+}
+vec2 rot(vec2 p, vec2 c, float a) {
+	vec2 d = p - c;
+	float cs = cos(a), sn = sin(a);
+	return c + vec2(cs * d.x - sn * d.y, sn * d.x + cs * d.y);
+}
+vec2 pivotW(int w) {
+	vec2 s = vec2(0.0);
+	for (int i = 0; i &lt; K; i++) s += M(S(i, w));
+	return s / float(K);
+}
+vec2 wob(int row, float i) {
+	float a = uB.y * 0.025;
+	return a * vec2(sin(uT.y * 1.2 + i * 0.5 + float(row) * 2.1), cos(uT.y * 1.0 + i * 0.45 + float(row) * 1.3));
+}
+float wormR(int w, float s) {
+	vec4 c16 = S(16, w), c17 = S(17, w), c18 = S(18, w);
+	float u = mix(c16.x, c16.z, gE);
+	float R = uA.x * uE.x * (1.0 + uA.y * (2.0 * u - 1.0));
+	vec2 pf = M(c18);
+	float b = max(1.0 + uB.x * sin(s * pf.y + pf.x + uT.w), 0.0);
+	float bA = mix(step(c17.x, uA.z), step(c17.z, uA.z), gE);
+	float bB = mix(step(c17.y, uA.z * 0.6), step(c17.w, uA.z * 0.6), gE);
+	return max(R, 0.0) * b * endS(s, bA) * endS(1.0 - s, bB);
+}
+// Puntos de control por cadena (gusano K, espina NT, gota NT a lo largo de la cola); la salida los une con una
+// curva Catmull-Rom con SUB puntos por tramo: los tramos rectos entre controles se veían como conos de lados rectos.
+#define SUB 3
+#define OUTW ((K - 1) * SUB + 1)
+int ctrlLen(int row) { return row &lt; MW ? K : NT; }
+int outLen(int row) { return (ctrlLen(row) - 1) * SUB + 1; }
+float dropR(int row) {
+	vec4 c16 = S(16, row);
+	return uD.x * uE.x * 0.06 * (0.6 + 0.8 * mix(c16.x, c16.z, gE));
+}
+vec2 ctrlPos(int row, int i) {
+	i = clamp(i, 0, ctrlLen(row) - 1);
+	bool spin = uP.x != 0.0;
+	if (row &lt; MW) {
+		vec2 q = M(S(i, row)) + wob(row, float(i));
+		return spin ? rot(q, pivotW(row), partAng(row)) : q;
+	}
+	if (row &lt; MW + MW * NS) {
+		int w = (row - MW) / NS;
+		float j = floor(M(S(19, row)).x + 0.5);
+		vec2 q = M(S(i, row)) + wob(w, j);
+		return spin ? rot(q, pivotW(w), partAng(w)) : q;          // la espina sigue a su gusano
+	}
+	vec2 c = M(S(0, row)) + 0.6 * wob(row, 0.0);
+	vec2 dir = M(S(1, row));
+	dir = dir / max(length(dir), 1e-5);
+	if (spin) dir = rot(dir, vec2(0.0), partAng(row));
+	return c + dir * dropR(row) * (1.0 + 2.5 * uD.y) * float(i) / float(NT - 1);
+}
+// radio a lo largo de la cadena (s = 0..1): analítico, así la curva lo toma exacto en cada punto
+float radAt(int row, float s) {
+	if (row &lt; MW) return (float(row) &lt; uC.x ? 1.0 : 0.0) * wormR(row, s);
+	if (row &lt; MW + MW * NS) {
+		int q = row - MW, w = q / NS, slot = q - w * NS;
+		float vis = (float(w) &lt; uC.x &amp;&amp; float(slot) &lt; uC.y) ? 1.0 : 0.0;
+		vec4 c16 = S(16, row);
+		float ch = mix(step(c16.x, uC.z), step(c16.z, uC.z), gE);
+		float j = floor(M(S(19, row)).x + 0.5);
+		return vis * ch * 0.7 * wormR(w, j / float(K - 1)) * pow(1.0 - s, uA.w);
+	}
+	int d = row - MW - MW * NS;
+	float vis = float(d) &lt; uC.w ? 1.0 : 0.0;
+	// lágrima: cuerpo redondo y cola que se curva hacia la punta
+	return vis * dropR(row) * pow(1.0 - s, 0.6 + 0.6 * uA.w) * (1.0 + 0.25 * sin(3.14159 * min(s * 2.0, 1.0)));
+}
+vec2 catmull(vec2 p0, vec2 p1, vec2 p2, vec2 p3, float t) {
+	float t2 = t * t, t3 = t2 * t;
+	return 0.5 * (2.0 * p1 + (p2 - p0) * t + (2.0 * p0 - 5.0 * p1 + 4.0 * p2 - p3) * t2 + (3.0 * p1 - p0 - 3.0 * p2 + p3) * t3);
+}
+vec4 outPoint(int row, int o) {
+	int len = outLen(row), L = ctrlLen(row);
+	if (o &gt;= len) return vec4(0.0, 0.0, 0.0, float(len));
+	int seg = o / SUB;
+	float t = float(o - seg * SUB) / float(SUB);
+	if (seg &gt;= L - 1) { seg = L - 2; t = 1.0; }
+	vec2 p = catmull(ctrlPos(row, seg - 1), ctrlPos(row, seg), ctrlPos(row, seg + 1), ctrlPos(row, seg + 2), t);
+	return vec4(p, radAt(row, (float(seg) + t) / float(L - 1)), float(len));
+}
+void main() {
+	ivec2 px = ivec2(gl_FragCoord.xy);
+	gE = easeMix();
+	if (px.x &lt; OUTW) {
+		fragColor = outPoint(px.y, px.x);
+		return;
+	}
+	// todos los puntos (también las puntas de radio 0, que cierran el último tramo); vacía si nada se ve
+	vec2 lo = vec2(1e9), hi = vec2(-1e9);
+	float vis = 0.0;
+	int len = outLen(px.y);
+	for (int i = 0; i &lt; OUTW; i++) {
+		if (i &gt;= len) break;
+		vec4 q = outPoint(px.y, i);
+		vis = max(vis, q.z);
+		lo = min(lo, q.xy - q.z);
+		hi = max(hi, q.xy + q.z);
+	}
+	fragColor = vis &gt; 1e-5 ? vec4(lo, hi) : vec4(1e9, 1e9, -1e9, -1e9);
+}
+</pre></details><details class="fold src" id="src-field_shader"><summary><code>field_shader</code> <small>glsl · 82 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="glsl">// blobGEN: distancia con signo a la unión suave de todas las cadenas (unidades: alto del lienzo = 2).
+// Entrada 0 = esqueleto (skel_glsl). Cada tramo es una cápsula de radio variable; la unión es el smooth min
+// polinómico con k = Melt. Las cadenas cuya caja (+ k) no toca el píxel se saltan.
+uniform vec4 uM;   // Melt, Warp, Warp Scale, ondulado (integrado)
+uniform vec4 uR;   // aspecto, -, -, -
+uniform vec4 uY;   // Symmetry (0 off, 1 X, 2 Y, 3 XY, 4 radial), lado X (-1 izq / +1 der), lado Y (+1 arriba), Segments
+uniform vec4 uZ;   // Center X (fracción del semiancho), Center Y, giro de la figura (rad), Seam Softness
+uniform vec4 uK;   // Source X, Source Y (fracción del semiancho), giro del origen (rad), -
+#define ROWS 56
+out vec4 fragColor;
+float h21(vec2 p) {
+	uvec2 q = uvec2(ivec2(floor(p)) + 32768);
+	uint h = q.x * 1597334677u ^ q.y * 3812015801u;
+	h = (h ^ (h &gt;&gt; 16u)) * 2246822519u;
+	h ^= h &gt;&gt; 13u;
+	return float(h) * (1.0 / 4294967295.0);
+}
+float vnoise(vec2 p) {
+	vec2 i = floor(p), f = fract(p);
+	f = f * f * (3.0 - 2.0 * f);
+	return mix(mix(h21(i), h21(i + vec2(1, 0)), f.x), mix(h21(i + vec2(0, 1)), h21(i + vec2(1, 1)), f.x), f.y);
+}
+vec4 T(int c, int r) { return texelFetch(sTD2DInputs[0], ivec2(c, r), 0); }
+// |x| suave: con Seam Softness lo que cruza el eje se une redondeado en vez de en pico
+float sabs(float x, float s) { return s &gt; 0.0 ? sqrt(x * x + s * s) - s : abs(x); }
+void main() {
+	vec2 p = (vUV.st * 2.0 - 1.0) * vec2(uR.x, 1.0);
+	// figura girada alrededor del centro (también sus ejes de simetría) y plegada: cada píxel lee el lado elegido
+	vec2 c = vec2(uZ.x * uR.x, uZ.y);
+	vec2 q = p - c;
+	if (uZ.z != 0.0) {
+		float cs = cos(-uZ.z), sn = sin(-uZ.z);
+		q = vec2(cs * q.x - sn * q.y, sn * q.x + cs * q.y);
+	}
+	int sym = int(uY.x + 0.5);
+	float ss = uZ.w * 0.1;
+	if (sym == 1 || sym == 3) q.x = (uY.y &lt; 0.0 ? -1.0 : 1.0) * sabs(q.x, ss);
+	if (sym == 2 || sym == 3) q.y = (uY.z &lt; 0.0 ? -1.0 : 1.0) * sabs(q.y, ss);
+	if (sym == 4) {
+		float n = max(floor(uY.w + 0.5), 1.0), seg = 6.2831853 / n;
+		float r = length(q), a = atan(q.y, q.x) - 1.5707963;          // la cuña de origen mira hacia arriba
+		float t = a - seg * floor((a + seg * 0.5) / seg);                // -seg/2 .. seg/2
+		t = -sabs(r * t, ss) / max(r, 1e-5);       // siempre en espejo: sin espejo quedaban cortes rectos
+		q = r * vec2(cos(t + 1.5707963), sin(t + 1.5707963));
+	}
+	// el origen (lo que se copia) se mueve y gira bajo los ejes: caleidoscopio que cambia
+	if (uK.z != 0.0) {
+		float cs = cos(-uK.z), sn = sin(-uK.z);
+		q = vec2(cs * q.x - sn * q.y, sn * q.x + cs * q.y);
+	}
+	p = c + q - vec2(uK.x * uR.x, uK.y);
+	if (uM.y &gt; 0.0) {
+		vec2 q = p * uM.z + vec2(uM.w * 0.31, -uM.w * 0.23);
+		p += uM.y * 2.0 * vec2(vnoise(q) - 0.5, vnoise(q + vec2(17.3, 41.7)) - 0.5);
+	}
+	float k = max(uM.x, 1e-4);
+	float d = 10.0;
+	for (int row = 0; row &lt; ROWS; row++) {
+		vec4 bb = T(46, row);
+		if (bb.x &gt; bb.z) continue;
+		if (p.x &lt; bb.x - k || p.x &gt; bb.z + k || p.y &lt; bb.y - k || p.y &gt; bb.w + k) continue;
+		// dentro de una cadena, unión exacta (un tubo); el smooth min solo entre cadenas: si se fundieran también
+		// los tramos de la misma cadena, la cadena engordaría fuera de su caja y al saltarla quedaría un corte
+		vec4 a = T(0, row);
+		int len = int(a.w + 0.5);
+		float dc = 10.0;
+		for (int i = 1; i &lt; 46; i++) {
+			if (i &gt;= len) break;
+			vec4 b = T(i, row);
+			if (a.z &gt; 1e-5 || b.z &gt; 1e-5) {
+				vec2 pa = p - a.xy, ba = b.xy - a.xy;
+				float h = clamp(dot(pa, ba) / max(dot(ba, ba), 1e-9), 0.0, 1.0);
+				dc = min(dc, length(pa - ba * h) - mix(a.z, b.z, h));
+			}
+			a = b;
+		}
+		float hh = max(k - abs(d - dc), 0.0) / k;
+		d = min(d, dc) - hh * hh * k * 0.25;
+	}
+	fragColor = vec4(d, 0.0, 0.0, 1.0);
+}
+</pre></details><details class="fold src" id="src-poses_callbacks"><summary><code>poses_callbacks</code> <small>python · 10 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python"># poses (Script TOP): lados A / B de todas las cadenas (solo cocina al cambiar un par que lee o al mutar).
+def onSetupParameters(scriptOp):
+	return
+def onPulse(par):
+	return
+def onCook(scriptOp):
+	comp = scriptOp.parent()
+	scriptOp.copyNumpyArray(comp.op(&#x27;util&#x27;).module.poses(comp))
+	return
+</pre></details></div>
+<div><p class="esn"><span data-l="ca" lang="ca">Aquesta part és en castellà.</span><span data-l="es" lang="es"></span><span data-l="en" lang="en">This part is in Spanish.</span></p>
+<details class="fold "><summary>Decisiones de diseño</summary><div class="in md"><ul><li><b>Esqueletos que guían un campo de distancia</b>, no partículas dibujadas: la figura es una sola superficie, así que Melt, el contorno, las líneas interiores, la simetría y el relleno funcionan igual con cualquier forma.</li><li><b>Unión exacta dentro de una cadena y suave entre cadenas.</b> Si también se fundieran los tramos de una misma cadena, el tubo engordaría fuera de su caja y, al saltarla, quedaría un corte recto.</li><li><b>Curvas Catmull-Rom</b> entre los puntos de control: con tramos rectos se veían conos de lados rectos.</li><li><b>La pose en Python, todo lo que se mueve en shaders.</b> Python solo construye la figura al mutar o al tocar un par de la pose (con caché); bamboleo, bultos, Glide, giros y simetría son uniforms.</li><li><b>Mutar desde lo que se ve</b>: a medio Glide la figura visible pasa a ser el lado A y no hay saltos. Mutate Amount &lt; 1 mezcla la figura nueva con la actual (cambios pequeños).</li><li><b>Compact</b> (el autor: &quot;formas más compactas, como el recurso&quot;): los gusanos nacen junto a un núcleo y un radio los hace volver hacia él. Con el giro fuerte todo se enrollaba en una patata sin brazos ni huecos: el giro es proporcional a lo que se pasan, y suave.</li><li><b>Simetría por plegado del espacio</b> en el campo: el píxel lee el lado elegido y la figura sigue siendo una. El radial va siempre en espejo: sin él quedaban cortes rectos en el borde de cada cuña. Seam Softness une redondeado lo que cruza el eje.</li><li><b>Source X / Y / Rotate / Spin</b> mueven lo que se copia bajo los ejes: con la masa en el centro, el radial sale como una mancha; con Source desplazado salen flores y anillos.</li><li><b>Campo a media resolución, borde a la de salida</b> (lectura bilineal): el campo es lo caro y el borde queda nítido.</li><li><b>Líneas interiores con el ancho en píxeles</b> aunque el campo no sea una distancia exacta (donde se juntan tubos crece más despacio): la distancia a cada línea se divide por la pendiente local.</li><li><b>Giros envueltos a 4 vueltas</b> con factores por parte en múltiplos de ¼: al envolver nada salta, y Parts Variation 0 = todas iguales.</li><li><b>Sale con Audio Off</b> y Output Project, como el resto de la librería.</li></ul></div></details>
+<details class="fold "><summary>Lo que falló y cómo se arregló</summary><div class="in md"><div class="table-wrap"><table><thead><tr><th>Síntoma</th><th>Causa</th><th>Solución</th></tr></thead><tbody><tr><td>Cortes rectos en el borde de algunas formas</td><td>El smooth min también entre tramos de la misma cadena: el tubo crecía fuera de su caja y la caja se saltaba</td><td>Unión exacta dentro de la cadena; smooth min solo entre cadenas (0 saltos en 15 estados)</td></tr><tr><td>Tramos rectos y puntas como conos (&quot;las formas eran mucho más redondeadas&quot;)</td><td>Segmentos rectos entre los 16 controles</td><td>Catmull-Rom con 3 puntos por tramo y el radio analítico en cada punto</td></tr><tr><td>Con Compact todo salía como una patata</td><td>Giro hacia el núcleo demasiado fuerte y radio pequeño</td><td>Radio Spread × (1,3 − 0,45 × Compact) y giro × 0,22 × Compact, proporcional a lo que se pasa</td></tr><tr><td>Frame de ~10 ms en cada mutación</td><td>Cada mutación recalculaba la pose en Python</td><td>Caché de poses por clave (Seed, nº, aspecto y pars de la pose): ~2,5 ms</td></tr><tr><td>Radial con cortes rectos</td><td>Copias giradas de una cuña sin espejo</td><td>Radial siempre en espejo</td></tr><tr><td>Radial: un hexágono sin gracia</td><td>La masa de la figura cae en el centro de la cuña</td><td>Source X / Y / Rotate / Spin</td></tr><tr><td>Líneas interiores emborronadas donde se juntan tubos</td><td>Ahí el campo crece despacio y las líneas engordan</td><td>Distancia a la línea / pendiente local (<code>dFdx</code>, <code>dFdy</code>)</td></tr><tr><td>Rayas rectas fuera de las formas con Outline</td><td>Fuera, el campo salta donde termina la caja de una cadena</td><td>Sin líneas donde la pendiente ≥ 3 y las interiores solo dentro</td></tr><tr><td>Un pico de CPU de 195–509 ms tras un build</td><td>Primer cook / compilación del shader, medido en un OP que no cocinaba ese frame</td><td>Medir solo los OPs cuyo <code>totalCooks</code> cambió (#487)</td></tr></tbody></table></div></div></details>
+<details class="fold "><summary>Cuánto cuesta</summary><div class="in md"><p>Medido a 1280 × 720 con Field Resolution Half.</p>
+<div class="table-wrap"><table><thead><tr><th>Qué</th><th>Medido</th></tr></thead><tbody><tr><td>Fase 1 (sin tempo)</td><td>GPU ~0,9 ms (field 0,73), peor caso 1,7–2 ms; CPU ~0,3 ms</td></tr><tr><td>Una mutación por beat</td><td>CPU ~0,4 ms, GPU ~0,4 ms</td></tr><tr><td>Frame de la mutación</td><td>~2,5 ms de CPU (sin caché, ~10)</td></tr><tr><td>Con audio y un slot LFO</td><td>CPU ~0,67 ms, GPU ~0,45 ms</td></tr><tr><td>Peor caso de la fase 4 (radial, contorno + 3 líneas, tres giros, mutación a beat)</td><td>GPU ~0,6 ms (field 0,39), CPU ~0,5 ms</td></tr></tbody></table></div>
+<p>Con los parámetros de la fase 4 a 0 la imagen es la de la fase 3 (diferencia 0). Field Resolution Quarter baja el coste del campo a la cuarta parte con un borde algo más blando; Full solo si las formas son muy finas.</p></div></details>
+</div>
+</div></section>
+<div class="pn"><a class="r-src" href="plexusGEN.html">← plexusGEN</a><a class="r-src" href="typeGEN.html">typeGEN →</a></div></div></div></div>
+<script type="application/json" id="mod-data">{"name":"blobGEN","ver":"1.0.0","pages":[{"page":"Shape","pars":[{"n":"Seed","l":"Seed","s":"Int","t":"Seed","d":0,"r":[0.0,999.0]},{"n":"Worms","l":"Worms","s":"Int","t":"Worms","d":6,"r":[0.0,12.0]},{"n":"Length","l":"Length","s":"Float","t":"Length","d":1.304,"r":[0.3,2.0]},{"n":"Curl","l":"Curl","s":"Float","t":"Curl","d":0.467,"r":[0.0,2.5]},{"n":"Spread","l":"Spread","s":"Float","t":"Spread","d":0.407,"r":[0.2,1.2]},{"n":"Thickness","l":"Thickness","s":"Float","t":"Thickness","d":0.041,"r":[0.0,0.3]},{"n":"Thickvar","l":"Thickness Var","s":"Float","t":"Thickvar","d":0.66,"r":[0.0,1.0]},{"n":"Dropends","l":"Drop Ends","s":"Float","t":"Dropends","d":0.591,"r":[0.0,1.0]},{"n":"Spikes","l":"Spikes","s":"Float","t":"Spikes","d":1.98,"r":[0.3,3.0]},{"n":"Bulge","l":"Bulge","s":"Float","t":"Bulge","d":0.37,"r":[0.0,1.0]},{"n":"Bulgespeed","l":"Bulge Speed","s":"Float","t":"Bulgespeed","d":1.51,"r":[0.0,4.0]},{"n":"Melt","l":"Melt","s":"Float","t":"Melt","d":0.121,"r":[0.0,0.5]},{"n":"Thorns","l":"Thorns per Worm","s":"Int","t":"Thorns","d":3,"r":[0.0,3.0]},{"n":"Thornchance","l":"Thorn Chance","s":"Float","t":"Thornchance","d":0.785,"r":[0.0,1.0]},{"n":"Thornlength","l":"Thorn Length","s":"Float","t":"Thornlength","d":1.261,"r":[0.2,2.5]},{"n":"Drops","l":"Drops","s":"Int","t":"Drops","d":7,"r":[0.0,8.0]},{"n":"Dropsize","l":"Drop Size","s":"Float","t":"Dropsize","d":0.72,"r":[0.0,3.0]},{"n":"Droptail","l":"Drop Tail","s":"Float","t":"Droptail","d":1.933,"r":[0.0,2.5]},{"n":"Compact","l":"Compact","s":"Float","t":"Compact","d":0.757,"r":[0.0,1.0]}]},{"page":"Motion","pars":[{"n":"Wobble","l":"Wobble","s":"Float","t":"Wobble","d":1.06,"r":[0.0,4.0]},{"n":"Wobblespeed","l":"Wobble Speed","s":"Float","t":"Wobblespeed","d":1.33,"r":[0.0,4.0]},{"n":"Warp","l":"Warp","s":"Float","t":"Warp","d":0.0,"r":[0.0,0.2]},{"n":"Warpscale","l":"Warp Scale","s":"Float","t":"Warpscale","d":0.2,"r":[0.2,8.0]},{"n":"Warpspeed","l":"Warp Speed","s":"Float","t":"Warpspeed","d":0.0,"r":[0.0,4.0]},{"n":"Rotate","l":"Rotate (deg)","s":"Float","t":"Rotate","d":0.0,"r":[-180.0,180.0]},{"n":"Spin","l":"Spin (deg / beat)","s":"Float","t":"Spin","d":0.0,"r":[-45.0,45.0]},{"n":"Partsspin","l":"Parts Spin (deg / beat)","s":"Float","t":"Partsspin","d":-18.9,"r":[-45.0,45.0]},{"n":"Partsvar","l":"Parts Variation","s":"Float","t":"Partsvar","d":0.231,"r":[0.0,1.0]}]},{"page":"Symmetry","pars":[{"n":"Symmetry","l":"Symmetry","s":"Menu","t":"Symmetry","d":"off","m":["Off","Mirror Left / Right","Mirror Top / Bottom","Mirror Both (4 Quarters)","Radial"],"mn":["off","x","y","xy","radial"]},{"n":"Sidex","l":"Copy Side X","s":"Menu","t":"Sidex","d":"right","m":["Left","Right"],"mn":["left","right"]},{"n":"Sidey","l":"Copy Side Y","s":"Menu","t":"Sidey","d":"top","m":["Top","Bottom"],"mn":["top","bottom"]},{"n":"Segments","l":"Segments (Radial)","s":"Int","t":"Segments","d":6,"r":[2.0,16.0]},{"n":"Centerx","l":"Center X","s":"Float","t":"Centerx","d":0.0,"r":[-1.0,1.0]},{"n":"Centery","l":"Center Y","s":"Float","t":"Centery","d":0.0,"r":[-1.0,1.0]},{"n":"Sourcex","l":"Source X","s":"Float","t":"Sourcex","d":0.0,"r":[-1.0,1.0]},{"n":"Sourcey","l":"Source Y","s":"Float","t":"Sourcey","d":0.0,"r":[-1.0,1.0]},{"n":"Sourcerotate","l":"Source Rotate (deg)","s":"Float","t":"Sourcerotate","d":0.0,"r":[-180.0,180.0]},{"n":"Sourcespin","l":"Source Spin (deg / beat)","s":"Float","t":"Sourcespin","d":0.0,"r":[-45.0,45.0]},{"n":"Seam","l":"Seam Softness","s":"Float","t":"Seam","d":0.0,"r":[0.0,1.0]}]},{"page":"Mutate","pars":[{"n":"Trigger","l":"Trigger","s":"Menu","t":"Trigger","d":"manual","m":["Manual (Mutate pulse)","Beat","Audio Hit","Beat + Audio Hit"],"mn":["manual","beat","hit","both"]},{"n":"Every","l":"Every","s":"Menu","t":"Every","d":"2","m":["1/4 Beat","1/2 Beat","1 Beat","2 Beats","4 Beats (1 Bar)","8 Beats","16 Beats","32 Beats"],"mn":["0.25","0.5","1","2","4","8","16","32"]},{"n":"Hitevery","l":"Every N Hits","s":"Int","t":"Hitevery","d":1,"r":[1.0,16.0]},{"n":"Chance","l":"Chance","s":"Float","t":"Chance","d":1.0,"r":[0.0,1.0]},{"n":"Mutate","l":"Mutate","s":"Pulse","t":"Mutate"},{"n":"Mutateamount","l":"Mutate Amount","s":"Float","t":"Mutateamount","d":1.0,"r":[0.0,1.0]},{"n":"Glideunit","l":"Glide Unit","s":"Menu","t":"Glideunit","d":"beats","m":["Beats","Seconds"],"mn":["beats","seconds"]},{"n":"Glidebeats","l":"Glide (beats)","s":"Menu","t":"Glidebeats","d":"1","m":["1/8 Beat","1/4 Beat","1/2 Beat","1 Beat","2 Beats","4 Beats"],"mn":["0.125","0.25","0.5","1","2","4"]},{"n":"Glide","l":"Glide (s)","s":"Float","t":"Glide","d":0.3,"r":[0.0,4.0]},{"n":"Overshoot","l":"Overshoot","s":"Float","t":"Overshoot","d":1.229,"r":[0.0,1.5]}]},{"page":"Tempo","pars":[{"n":"Sync","l":"Tempo Sync","s":"Menu","t":"Sync","d":"timeline","m":["Timeline Tempo","Manual BPM","Free (1 beat = 1 s)"],"mn":["timeline","manual","free"]},{"n":"Bpm","l":"Manual BPM","s":"Float","t":"Bpm","d":120.0,"r":[40.0,200.0]},{"n":"Resync","l":"Resync (Timeline: all modules)","s":"Pulse","t":"Resync"}]},{"page":"Audio","pars":[{"n":"Audio","l":"Enable","s":"Toggle","t":"Audio","d":false},{"n":"Audiosource","l":"Source","s":"Menu","t":"Audiosource","sec":1,"d":"input","m":["Input (in2)","audioCTRL (no cable)"],"mn":["input","ctrl"]},{"n":"Audioctrl","l":"audioCTRL (empty = first found)","s":"StrMenu","t":"Audioctrl","d":""},{"n":"Audioinput","l":"Input Type","s":"Menu","t":"Audioinput","d":"auto","m":["Auto","Level (0-1)","Raw Audio"],"mn":["auto","level","raw"]},{"n":"Audiochan","l":"Channel (empty = all / level)","s":"Str","t":"Audiochan","d":""},{"n":"Lowsplit","l":"Low / Mid Split (Hz)","s":"Float","t":"Lowsplit","sec":1,"d":200.0,"r":[40.0,1000.0]},{"n":"Highsplit","l":"Mid / High Split (Hz)","s":"Float","t":"Highsplit","d":2500.0,"r":[500.0,12000.0]},{"n":"Audiogain","l":"Gain (raw)","s":"Float","t":"Audiogain","d":2.0,"r":[0.0,20.0]},{"n":"Lowtrim","l":"Low Trim","s":"Float","t":"Lowtrim","sec":1,"d":1.0,"r":[0.0,4.0]},{"n":"Midtrim","l":"Mid Trim","s":"Float","t":"Midtrim","d":1.0,"r":[0.0,4.0]},{"n":"Hightrim","l":"High Trim","s":"Float","t":"Hightrim","d":1.0,"r":[0.0,4.0]},{"n":"Audiogate","l":"Gate","s":"Float","t":"Audiogate","d":0.02,"r":[0.0,0.5]},{"n":"Audiolag","l":"Smooth (s)","s":"Float","t":"Audiolag","d":0.08,"r":[0.0,1.0]},{"n":"Hitband","l":"Hit Band","s":"Menu","t":"Hitband","sec":1,"d":"low","m":["Low","Mid","High","Full"],"mn":["low","mid","high","full"]},{"n":"Hitlevel","l":"Hit Level","s":"Float","t":"Hitlevel","d":0.5,"r":[0.0,1.0]},{"n":"Swell","l":"Swell (thickness with level)","s":"Float","t":"Swell","sec":1,"d":0.5,"r":[0.0,2.0]},{"n":"Swellband","l":"Swell Band","s":"Menu","t":"Swellband","d":"low","m":["Low","Mid","High","Full"],"mn":["low","mid","high","full"]},{"n":"Levellow","l":"Level Low","s":"Float","t":"Levellow","ro":1,"sec":1,"e":1,"r":[0.0,1.0]},{"n":"Levelmid","l":"Level Mid","s":"Float","t":"Levelmid","ro":1,"e":1,"r":[0.0,1.0]},{"n":"Levelhigh","l":"Level High","s":"Float","t":"Levelhigh","ro":1,"e":1,"r":[0.0,1.0]},{"n":"Levelfull","l":"Level Full","s":"Float","t":"Levelfull","ro":1,"e":1,"r":[0.0,1.0]},{"n":"Hits","l":"Hits","s":"Int","t":"Hits","ro":1,"d":0,"r":[0.0,1.0]}]},{"page":"Modulate","pars":[{"n":"M1target","l":"Mod 1 Target","s":"Menu","t":"M1target","d":"thickness","m":["Shape · Thickness","Shape · Melt","Shape · Spikes","Shape · Bulge","Motion · Wobble","Motion · Warp","Audio · Swell","Shape · Thickness Var","Shape · Drop Ends","Shape · Bulge Speed","Shape · Thorn Chance","Shape · Drop Size","Shape · Drop Tail","Motion · Wobble Speed","Motion · Warp Scale","Motion · Warp Speed","Motion · Rotate (deg)","Motion · Spin (deg / beat)","Motion · Parts Spin (deg / beat)","Motion · Parts Variation","Mutate · Chance","Mutate · Mutate Amount","Mutate · Glide (s)","Mutate · Overshoot","Look · Opacity","Look · Outline Width (px)","Look · Inline Spacing (px)","Look · Inline Width (px)","Look · Background Alpha","Look · Edge Softness (px)","Symmetry · Center X","Symmetry · Center Y","Symmetry · Source X","Symmetry · Source Y","Symmetry · Source Rotate (deg)","Symmetry · Source Spin (deg / beat)","Symmetry · Seam Softness"],"mn":["thickness","melt","spikes","bulge","wobble","warp","swell","thickvar","dropends","bulgespeed","thornchance","dropsize","droptail","wobblespeed","warpscale","warpspeed","rotate","spin","partsspin","partsvar","chance","mutateamount","glide","overshoot","opacity","outlinewidth","inlinespacing","inlinewidth","bgalpha","softness","centerx","centery","sourcex","sourcey","sourcerotate","sourcespin","seam"]},{"n":"M1src","l":"Mod 1 Source","s":"Menu","t":"M1src","d":"off","m":["Off","Audio Low","Audio Mid","Audio High","Audio Full","Beat Pulse","Beat Random","LFO","Ramp"],"mn":["off","low","mid","high","full","pulse","random","lfo","ramp"]},{"n":"M1min","l":"Mod 1 Min","s":"Float","t":"M1min","d":0.0,"r":[0.0,0.3]},{"n":"M1max","l":"Mod 1 Max","s":"Float","t":"M1max","d":0.3,"r":[0.0,0.3]},{"n":"M1every","l":"Mod 1 Every (beats)","s":"Menu","t":"M1every","d":"1","m":["1/4","1/2","1","2","4","8","16","32"],"mn":["0.25","0.5","1","2","4","8","16","32"]},{"n":"M1steps","l":"Mod 1 Steps (0 = smooth)","s":"Int","t":"M1steps","d":0,"r":[0.0,16.0]},{"n":"M2target","l":"Mod 2 Target","s":"Menu","t":"M2target","sec":1,"d":"melt","m":["Shape · Thickness","Shape · Melt","Shape · Spikes","Shape · Bulge","Motion · Wobble","Motion · Warp","Audio · Swell","Shape · Thickness Var","Shape · Drop Ends","Shape · Bulge Speed","Shape · Thorn Chance","Shape · Drop Size","Shape · Drop Tail","Motion · Wobble Speed","Motion · Warp Scale","Motion · Warp Speed","Motion · Rotate (deg)","Motion · Spin (deg / beat)","Motion · Parts Spin (deg / beat)","Motion · Parts Variation","Mutate · Chance","Mutate · Mutate Amount","Mutate · Glide (s)","Mutate · Overshoot","Look · Opacity","Look · Outline Width (px)","Look · Inline Spacing (px)","Look · Inline Width (px)","Look · Background Alpha","Look · Edge Softness (px)","Symmetry · Center X","Symmetry · Center Y","Symmetry · Source X","Symmetry · Source Y","Symmetry · Source Rotate (deg)","Symmetry · Source Spin (deg / beat)","Symmetry · Seam Softness"],"mn":["thickness","melt","spikes","bulge","wobble","warp","swell","thickvar","dropends","bulgespeed","thornchance","dropsize","droptail","wobblespeed","warpscale","warpspeed","rotate","spin","partsspin","partsvar","chance","mutateamount","glide","overshoot","opacity","outlinewidth","inlinespacing","inlinewidth","bgalpha","softness","centerx","centery","sourcex","sourcey","sourcerotate","sourcespin","seam"]},{"n":"M2src","l":"Mod 2 Source","s":"Menu","t":"M2src","d":"off","m":["Off","Audio Low","Audio Mid","Audio High","Audio Full","Beat Pulse","Beat Random","LFO","Ramp"],"mn":["off","low","mid","high","full","pulse","random","lfo","ramp"]},{"n":"M2min","l":"Mod 2 Min","s":"Float","t":"M2min","d":0.0,"r":[0.0,0.5]},{"n":"M2max","l":"Mod 2 Max","s":"Float","t":"M2max","d":0.5,"r":[0.0,0.5]},{"n":"M2every","l":"Mod 2 Every (beats)","s":"Menu","t":"M2every","d":"1","m":["1/4","1/2","1","2","4","8","16","32"],"mn":["0.25","0.5","1","2","4","8","16","32"]},{"n":"M2steps","l":"Mod 2 Steps (0 = smooth)","s":"Int","t":"M2steps","d":0,"r":[0.0,16.0]},{"n":"M3target","l":"Mod 3 Target","s":"Menu","t":"M3target","sec":1,"d":"spikes","m":["Shape · Thickness","Shape · Melt","Shape · Spikes","Shape · Bulge","Motion · Wobble","Motion · Warp","Audio · Swell","Shape · Thickness Var","Shape · Drop Ends","Shape · Bulge Speed","Shape · Thorn Chance","Shape · Drop Size","Shape · Drop Tail","Motion · Wobble Speed","Motion · Warp Scale","Motion · Warp Speed","Motion · Rotate (deg)","Motion · Spin (deg / beat)","Motion · Parts Spin (deg / beat)","Motion · Parts Variation","Mutate · Chance","Mutate · Mutate Amount","Mutate · Glide (s)","Mutate · Overshoot","Look · Opacity","Look · Outline Width (px)","Look · Inline Spacing (px)","Look · Inline Width (px)","Look · Background Alpha","Look · Edge Softness (px)","Symmetry · Center X","Symmetry · Center Y","Symmetry · Source X","Symmetry · Source Y","Symmetry · Source Rotate (deg)","Symmetry · Source Spin (deg / beat)","Symmetry · Seam Softness"],"mn":["thickness","melt","spikes","bulge","wobble","warp","swell","thickvar","dropends","bulgespeed","thornchance","dropsize","droptail","wobblespeed","warpscale","warpspeed","rotate","spin","partsspin","partsvar","chance","mutateamount","glide","overshoot","opacity","outlinewidth","inlinespacing","inlinewidth","bgalpha","softness","centerx","centery","sourcex","sourcey","sourcerotate","sourcespin","seam"]},{"n":"M3src","l":"Mod 3 Source","s":"Menu","t":"M3src","d":"off","m":["Off","Audio Low","Audio Mid","Audio High","Audio Full","Beat Pulse","Beat Random","LFO","Ramp"],"mn":["off","low","mid","high","full","pulse","random","lfo","ramp"]},{"n":"M3min","l":"Mod 3 Min","s":"Float","t":"M3min","d":0.3,"r":[0.3,3.0]},{"n":"M3max","l":"Mod 3 Max","s":"Float","t":"M3max","d":3.0,"r":[0.3,3.0]},{"n":"M3every","l":"Mod 3 Every (beats)","s":"Menu","t":"M3every","d":"1","m":["1/4","1/2","1","2","4","8","16","32"],"mn":["0.25","0.5","1","2","4","8","16","32"]},{"n":"M3steps","l":"Mod 3 Steps (0 = smooth)","s":"Int","t":"M3steps","d":0,"r":[0.0,16.0]},{"n":"M4target","l":"Mod 4 Target","s":"Menu","t":"M4target","sec":1,"d":"bulge","m":["Shape · Thickness","Shape · Melt","Shape · Spikes","Shape · Bulge","Motion · Wobble","Motion · Warp","Audio · Swell","Shape · Thickness Var","Shape · Drop Ends","Shape · Bulge Speed","Shape · Thorn Chance","Shape · Drop Size","Shape · Drop Tail","Motion · Wobble Speed","Motion · Warp Scale","Motion · Warp Speed","Motion · Rotate (deg)","Motion · Spin (deg / beat)","Motion · Parts Spin (deg / beat)","Motion · Parts Variation","Mutate · Chance","Mutate · Mutate Amount","Mutate · Glide (s)","Mutate · Overshoot","Look · Opacity","Look · Outline Width (px)","Look · Inline Spacing (px)","Look · Inline Width (px)","Look · Background Alpha","Look · Edge Softness (px)","Symmetry · Center X","Symmetry · Center Y","Symmetry · Source X","Symmetry · Source Y","Symmetry · Source Rotate (deg)","Symmetry · Source Spin (deg / beat)","Symmetry · Seam Softness"],"mn":["thickness","melt","spikes","bulge","wobble","warp","swell","thickvar","dropends","bulgespeed","thornchance","dropsize","droptail","wobblespeed","warpscale","warpspeed","rotate","spin","partsspin","partsvar","chance","mutateamount","glide","overshoot","opacity","outlinewidth","inlinespacing","inlinewidth","bgalpha","softness","centerx","centery","sourcex","sourcey","sourcerotate","sourcespin","seam"]},{"n":"M4src","l":"Mod 4 Source","s":"Menu","t":"M4src","d":"off","m":["Off","Audio Low","Audio Mid","Audio High","Audio Full","Beat Pulse","Beat Random","LFO","Ramp"],"mn":["off","low","mid","high","full","pulse","random","lfo","ramp"]},{"n":"M4min","l":"Mod 4 Min","s":"Float","t":"M4min","d":0.0,"r":[0.0,1.0]},{"n":"M4max","l":"Mod 4 Max","s":"Float","t":"M4max","d":1.0,"r":[0.0,1.0]},{"n":"M4every","l":"Mod 4 Every (beats)","s":"Menu","t":"M4every","d":"1","m":["1/4","1/2","1","2","4","8","16","32"],"mn":["0.25","0.5","1","2","4","8","16","32"]},{"n":"M4steps","l":"Mod 4 Steps (0 = smooth)","s":"Int","t":"M4steps","d":0,"r":[0.0,16.0]},{"n":"M5target","l":"Mod 5 Target","s":"Menu","t":"M5target","sec":1,"d":"wobble","m":["Shape · Thickness","Shape · Melt","Shape · Spikes","Shape · Bulge","Motion · Wobble","Motion · Warp","Audio · Swell","Shape · Thickness Var","Shape · Drop Ends","Shape · Bulge Speed","Shape · Thorn Chance","Shape · Drop Size","Shape · Drop Tail","Motion · Wobble Speed","Motion · Warp Scale","Motion · Warp Speed","Motion · Rotate (deg)","Motion · Spin (deg / beat)","Motion · Parts Spin (deg / beat)","Motion · Parts Variation","Mutate · Chance","Mutate · Mutate Amount","Mutate · Glide (s)","Mutate · Overshoot","Look · Opacity","Look · Outline Width (px)","Look · Inline Spacing (px)","Look · Inline Width (px)","Look · Background Alpha","Look · Edge Softness (px)","Symmetry · Center X","Symmetry · Center Y","Symmetry · Source X","Symmetry · Source Y","Symmetry · Source Rotate (deg)","Symmetry · Source Spin (deg / beat)","Symmetry · Seam Softness"],"mn":["thickness","melt","spikes","bulge","wobble","warp","swell","thickvar","dropends","bulgespeed","thornchance","dropsize","droptail","wobblespeed","warpscale","warpspeed","rotate","spin","partsspin","partsvar","chance","mutateamount","glide","overshoot","opacity","outlinewidth","inlinespacing","inlinewidth","bgalpha","softness","centerx","centery","sourcex","sourcey","sourcerotate","sourcespin","seam"]},{"n":"M5src","l":"Mod 5 Source","s":"Menu","t":"M5src","d":"off","m":["Off","Audio Low","Audio Mid","Audio High","Audio Full","Beat Pulse","Beat Random","LFO","Ramp"],"mn":["off","low","mid","high","full","pulse","random","lfo","ramp"]},{"n":"M5min","l":"Mod 5 Min","s":"Float","t":"M5min","d":0.0,"r":[0.0,4.0]},{"n":"M5max","l":"Mod 5 Max","s":"Float","t":"M5max","d":4.0,"r":[0.0,4.0]},{"n":"M5every","l":"Mod 5 Every (beats)","s":"Menu","t":"M5every","d":"1","m":["1/4","1/2","1","2","4","8","16","32"],"mn":["0.25","0.5","1","2","4","8","16","32"]},{"n":"M5steps","l":"Mod 5 Steps (0 = smooth)","s":"Int","t":"M5steps","d":0,"r":[0.0,16.0]},{"n":"M6target","l":"Mod 6 Target","s":"Menu","t":"M6target","sec":1,"d":"warp","m":["Shape · Thickness","Shape · Melt","Shape · Spikes","Shape · Bulge","Motion · Wobble","Motion · Warp","Audio · Swell","Shape · Thickness Var","Shape · Drop Ends","Shape · Bulge Speed","Shape · Thorn Chance","Shape · Drop Size","Shape · Drop Tail","Motion · Wobble Speed","Motion · Warp Scale","Motion · Warp Speed","Motion · Rotate (deg)","Motion · Spin (deg / beat)","Motion · Parts Spin (deg / beat)","Motion · Parts Variation","Mutate · Chance","Mutate · Mutate Amount","Mutate · Glide (s)","Mutate · Overshoot","Look · Opacity","Look · Outline Width (px)","Look · Inline Spacing (px)","Look · Inline Width (px)","Look · Background Alpha","Look · Edge Softness (px)","Symmetry · Center X","Symmetry · Center Y","Symmetry · Source X","Symmetry · Source Y","Symmetry · Source Rotate (deg)","Symmetry · Source Spin (deg / beat)","Symmetry · Seam Softness"],"mn":["thickness","melt","spikes","bulge","wobble","warp","swell","thickvar","dropends","bulgespeed","thornchance","dropsize","droptail","wobblespeed","warpscale","warpspeed","rotate","spin","partsspin","partsvar","chance","mutateamount","glide","overshoot","opacity","outlinewidth","inlinespacing","inlinewidth","bgalpha","softness","centerx","centery","sourcex","sourcey","sourcerotate","sourcespin","seam"]},{"n":"M6src","l":"Mod 6 Source","s":"Menu","t":"M6src","d":"off","m":["Off","Audio Low","Audio Mid","Audio High","Audio Full","Beat Pulse","Beat Random","LFO","Ramp"],"mn":["off","low","mid","high","full","pulse","random","lfo","ramp"]},{"n":"M6min","l":"Mod 6 Min","s":"Float","t":"M6min","d":0.0,"r":[0.0,0.2]},{"n":"M6max","l":"Mod 6 Max","s":"Float","t":"M6max","d":0.2,"r":[0.0,0.2]},{"n":"M6every","l":"Mod 6 Every (beats)","s":"Menu","t":"M6every","d":"1","m":["1/4","1/2","1","2","4","8","16","32"],"mn":["0.25","0.5","1","2","4","8","16","32"]},{"n":"M6steps","l":"Mod 6 Steps (0 = smooth)","s":"Int","t":"M6steps","d":0,"r":[0.0,16.0]},{"n":"Modtrigger","l":"Pulse / Random Trigger","s":"Menu","t":"Modtrigger","sec":1,"d":"beat","m":["Beats","Audio Hit"],"mn":["beat","hit"]},{"n":"Moddecay","l":"Pulse Decay (of interval)","s":"Float","t":"Moddecay","d":1.0,"r":[0.05,1.0]},{"n":"Modglide","l":"Random Glide (of interval)","s":"Float","t":"Modglide","d":0.0,"r":[0.0,1.0]}]},{"page":"Look","pars":[{"n":"Colorr","l":"Color","s":"RGBA","t":"Color","d":0.83,"r":[0.0,1.0]},{"n":"Colorg","l":"Color","s":"RGBA","t":"Color","d":1.0,"r":[0.0,1.0]},{"n":"Colorb","l":"Color","s":"RGBA","t":"Color","d":0.0,"r":[0.0,1.0]},{"n":"Opacity","l":"Opacity","s":"Float","t":"Opacity","d":1.0,"r":[0.0,1.0]},{"n":"Fill","l":"Fill","s":"Menu","t":"Fill","d":"none","m":["Color","Input (in1)","Input × Color","None (lines only)"],"mn":["color","input","inputcolor","none"]},{"n":"Outline","l":"Outline","s":"Toggle","t":"Outline","d":false},{"n":"Outlinewidth","l":"Outline Width (px)","s":"Float","t":"Outlinewidth","d":0.5,"r":[0.5,20.0]},{"n":"Inlines","l":"Inlines","s":"Int","t":"Inlines","d":8,"r":[0.0,8.0]},{"n":"Inlinespacing","l":"Inline Spacing (px)","s":"Float","t":"Inlinespacing","d":3.2,"r":[2.0,60.0]},{"n":"Inlinewidth","l":"Inline Width (px)","s":"Float","t":"Inlinewidth","d":3.45,"r":[0.5,20.0]},{"n":"Linecolorr","l":"Line Color","s":"RGBA","t":"Linecolor","d":0.83,"r":[0.0,1.0]},{"n":"Linecolorg","l":"Line Color","s":"RGBA","t":"Linecolor","d":1.0,"r":[0.0,1.0]},{"n":"Linecolorb","l":"Line Color","s":"RGBA","t":"Linecolor","d":0.0,"r":[0.0,1.0]},{"n":"Linecolora","l":"Line Color","s":"RGBA","t":"Linecolor","d":1.0,"r":[0.0,1.0]},{"n":"Bgcolorr","l":"Background","s":"RGBA","t":"Bgcolor","d":0.0,"r":[0.0,1.0]},{"n":"Bgcolorg","l":"Background","s":"RGBA","t":"Bgcolor","d":0.0,"r":[0.0,1.0]},{"n":"Bgcolorb","l":"Background","s":"RGBA","t":"Bgcolor","d":0.0,"r":[0.0,1.0]},{"n":"Bgalpha","l":"Background Alpha","s":"Float","t":"Bgalpha","d":1.0,"r":[0.0,1.0]},{"n":"Softness","l":"Edge Softness (px)","s":"Float","t":"Softness","d":1.0,"r":[1.0,40.0]}]},{"page":"Output","pars":[{"n":"Outres","l":"Output Resolution","s":"Menu","t":"Outres","d":"project","m":["Project","Custom"],"mn":["project","custom"]},{"n":"Outsize1","l":"Custom Size","s":"Int","t":"Outsize","d":1920,"r":[16.0,3840.0]},{"n":"Outsize2","l":"Custom Size","s":"Int","t":"Outsize","d":1080,"r":[16.0,3840.0]},{"n":"Fieldres","l":"Field Resolution","s":"Menu","t":"Fieldres","d":"2","m":["Full","Half","Quarter"],"mn":["1","2","4"]}]},{"page":"About","pars":[{"n":"Version","l":"Version","s":"Str","t":"Version","ro":1,"d":"1.0.0"},{"n":"Module","l":"Module","s":"Str","t":"Module","ro":1,"d":"blobGEN · Módulo 59 · GEN"},{"n":"Docs","l":"Docs","s":"Str","t":"Docs","ro":1,"d":"docs/modulos/blobGEN_documentacion.md"},{"n":"Author","l":"Author","s":"Str","t":"Author","ro":1,"sec":1,"d":"l1vmet3s.av"},{"n":"License","l":"License","s":"Str","t":"License","ro":1,"d":"CC BY 4.0 · Creative Commons Attribution 4.0 International"},{"n":"Attribution","l":"Attribution","s":"Str","t":"Attribution","ro":1,"d":"blobGEN 1.0.0 by l1vmet3s.av, CC BY 4.0"},{"n":"Licenseurl","l":"License URL","s":"Str","t":"Licenseurl","ro":1,"d":"https://creativecommons.org/licenses/by/4.0/"}]}],"net":[{"n":"hit","ty":"constantCHOP","f":"CHOP","x":1750,"y":-900,"w":130,"h":90,"e":[["rate","me.time.rate"],["autoexportroot","parent()"]]},{"n":"in1","ty":"inTOP","f":"TOP","x":350,"y":300,"w":130,"h":90},{"n":"in2","ty":"inCHOP","f":"CHOP","x":1050,"y":-1250,"w":130,"h":90,"e":[["autoexportroot","parent()"]]},{"n":"out1","ty":"outTOP","f":"TOP","x":875,"y":0,"w":130,"h":90,"i":["null_out"]},{"n":"util","ty":"textDAT","f":"DAT","x":0,"y":300,"w":130,"h":90},{"n":"poses","ty":"scriptTOP","f":"TOP","x":0,"y":0,"w":130,"h":90,"rf":["poses_callbacks"]},{"n":"rates","ty":"constantCHOP","f":"CHOP","x":0,"y":-300,"w":130,"h":90,"e":[["const0value","1"],["rate","me.time.rate"],["autoexportroot","parent()"],["const1value","parent().par.Wobblespeed"],["const2value","parent().par.Warpspeed"],["const3value","parent().par.Bulgespeed"]]},{"n":"am_cfg","ty":"tableDAT","f":"DAT","x":1750,"y":-1050,"w":130,"h":90},{"n":"am_lag","ty":"lagCHOP","f":"CHOP","x":1225,"y":-1050,"w":130,"h":90,"i":["am_levels"],"e":[["lag1","parent().par.Audiolag"],["lag2","parent().par.Audiolag"],["autoexportroot","parent()"]]},{"n":"am_low","ty":"audiofilterCHOP","f":"CHOP","x":1575,"y":-1150,"w":130,"h":90,"i":["am_mono"],"e":[["cutofffrequency","parent().par.Lowsplit"],["autoexportroot","parent()"]]},{"n":"am_mid","ty":"audiofilterCHOP","f":"CHOP","x":1750,"y":-1250,"w":130,"h":90,"i":["am_midhp"],"e":[["cutofffrequency","parent().par.Highsplit"],["autoexportroot","parent()"]]},{"n":"am_rms","ty":"analyzeCHOP","f":"CHOP","x":2100,"y":-1250,"w":130,"h":90,"i":["am_merge"],"e":[["autoexportroot","parent()"]]},{"n":"mstate","ty":"constantCHOP","f":"CHOP","x":0,"y":-425,"w":130,"h":90,"e":[["rate","me.time.rate"],["autoexportroot","parent()"]]},{"n":"am_high","ty":"audiofilterCHOP","f":"CHOP","x":1575,"y":-1350,"w":130,"h":90,"i":["am_mono"],"e":[["cutofffrequency","parent().par.Highsplit"],["autoexportroot","parent()"]]},{"n":"am_mono","ty":"mathCHOP","f":"CHOP","x":1400,"y":-1250,"w":130,"h":90,"i":["am_select"],"e":[["autoexportroot","parent()"]]},{"n":"parexec","ty":"parameterexecuteDAT","f":"DAT","x":0,"y":-575,"w":130,"h":90,"e":[["fromop","parent()"]],"rf":[".."]},{"n":"am_hitin","ty":"constantCHOP","f":"CHOP","x":1050,"y":-900,"w":130,"h":90,"e":[["const0value","op('audiomod').module.hit_in(parent())"],["rate","me.time.rate"],["autoexportroot","parent()"]]},{"n":"am_level","ty":"nullCHOP","f":"CHOP","x":1400,"y":-1050,"w":130,"h":90,"i":["am_lag"],"e":[["autoexportroot","parent()"]]},{"n":"am_merge","ty":"mergeCHOP","f":"CHOP","x":1925,"y":-1250,"w":130,"h":90,"i":["am_low","am_mid","am_high","am_mono"],"e":[["autoexportroot","parent()"]]},{"n":"am_midhp","ty":"audiofilterCHOP","f":"CHOP","x":1575,"y":-1250,"w":130,"h":90,"i":["am_mono"],"e":[["cutofffrequency","parent().par.Lowsplit"],["autoexportroot","parent()"]]},{"n":"audiomod","ty":"textDAT","f":"DAT","x":1400,"y":-350,"w":130,"h":90},{"n":"beat_lib","ty":"constantCHOP","f":"CHOP","x":175,"y":-550,"w":130,"h":90,"e":[["const0value","op('libclock').module.held(parent(), True)"],["rate","me.time.rate"],["autoexportroot","parent()"]]},{"n":"beat_src","ty":"switchCHOP","f":"CHOP","x":350,"y":-700,"w":130,"h":90,"i":["beat_speed","beat_lib"],"e":[["index","1 if parent().par.Sync.eval() == 'timeline' else 0"],["autoexportroot","parent()"]]},{"n":"fill_src","ty":"switchTOP","f":"TOP","x":525,"y":300,"w":130,"h":90,"i":["fill_empty","in1"],"e":[["index","1 if parent().par.Fill.eval() in ('input', 'inputcolor') else 0"]]},{"n":"libclock","ty":"textDAT","f":"DAT","x":525,"y":-550,"w":130,"h":90},{"n":"mut_step","ty":"constantCHOP","f":"CHOP","x":700,"y":-700,"w":130,"h":90,"e":[["const0value","op('util').module.step(parent(), op('null_beats')['beats'].eval())"],["rate","me.time.rate"],["autoexportroot","parent()"]]},{"n":"null_out","ty":"nullTOP","f":"TOP","x":700,"y":0,"w":130,"h":90,"i":["look_glsl"]},{"n":"am_levels","ty":"constantCHOP","f":"CHOP","x":1050,"y":-1050,"w":130,"h":90,"e":[["const0value","op('audiomod').module.gated(parent(), 0)"],["rate","me.time.rate"],["autoexportroot","parent()"],["const1value","op('audiomod').module.gated(parent(), 1)"],["const2value","op('audiomod').module.gated(parent(), 2)"],["const3value","op('audiomod').module.gated(parent(), 3)"]]},{"n":"am_select","ty":"selectCHOP","f":"CHOP","x":1225,"y":-1250,"w":130,"h":90,"i":["in2"],"e":[["channames","parent().par.Audiochan.eval().strip() or '*'"],["autoexportroot","parent()"]]},{"n":"beat_rate","ty":"constantCHOP","f":"CHOP","x":0,"y":-700,"w":130,"h":90,"e":[["const0value","op('util').module.rate(parent())"],["rate","me.time.rate"],["autoexportroot","parent()"]]},{"n":"look_glsl","ty":"glslTOP","f":"TOP","x":525,"y":0,"w":130,"h":90,"i":["field_glsl","fill_src"],"e":[["vec0valuex","parent().par.Colorr"],["vec0valuey","parent().par.Colorg"],["vec0valuez","parent().par.Colorb"],["vec0valuew","parent().par.Opacity"],["resolutionw","op('util').module.canvas(parent())[0]"],["resolutionh","op('util').module.canvas(parent())[1]"],["vec1valuex","parent().par.Bgcolorr"],["vec1valuey","parent().par.Bgcolorg"],["vec1valuez","parent().par.Bgcolorb"],["vec1valuew","parent().par.Bgalpha"],["vec2valuex","parent().par.Softness"],["vec2valuey","op('util').module.canvas(parent())[1]"]],"rf":["look_shader"]},{"n":"null_step","ty":"nullCHOP","f":"CHOP","x":875,"y":-700,"w":130,"h":90,"i":["mut_step"],"e":[["autoexportroot","parent()"]]},{"n":"null_time","ty":"nullCHOP","f":"CHOP","x":350,"y":-300,"w":130,"h":90,"i":["speed_time"],"e":[["autoexportroot","parent()"]]},{"n":"skel_glsl","ty":"glslTOP","f":"TOP","x":175,"y":0,"w":130,"h":90,"i":["poses"],"e":[["vec0valuex","parent().par.Thickness"],["vec0valuey","parent().par.Thickvar"],["vec0valuez","parent().par.Dropends"],["vec0valuew","parent().par.Spikes"],["resolutionh","op('util').module.ROWS"],["vec1valuex","parent().par.Bulge"],["vec1valuey","parent().par.Wobble"],["vec2valuex","parent().par.Worms"],["vec2valuey","parent().par.Thorns"],["vec2valuez","parent().par.Thornchance"],["vec2valuew","parent().par.Drops"],["vec3valuex","parent().par.Dropsize"]],"rf":["skel_shader"]},{"n":"step_exec","ty":"chopexecuteDAT","f":"DAT","x":1050,"y":-700,"w":130,"h":90,"e":[["fromop","parent()"]],"rf":["null_step"]},{"n":"am_hitnull","ty":"nullCHOP","f":"CHOP","x":1400,"y":-900,"w":130,"h":90,"i":["am_hitlogic"],"e":[["cooktype","'always' if parent().par.Audio else 'selective'"],["autoexportroot","parent()"]]},{"n":"beat_speed","ty":"speedCHOP","f":"CHOP","x":175,"y":-700,"w":130,"h":90,"i":["beat_rate"],"e":[["autoexportroot","parent()"]]},{"n":"field_glsl","ty":"glslTOP","f":"TOP","x":350,"y":0,"w":130,"h":90,"i":["skel_glsl"],"e":[["vec0valuex","parent().par.Melt"],["vec0valuey","parent().par.Warp"],["vec0valuez","parent().par.Warpscale"],["vec0valuew","op('null_time')['warp']"],["resolutionw","op('util').module.field_size(parent(), 0)"],["resolutionh","op('util').module.field_size(parent(), 1)"],["vec1valuex","op('util').module.aspect(parent())"],["vec2valuex","['off', 'x', 'y', 'xy', 'radial'].index(parent().par.Symmetry.eval())"],["vec2valuey","-1 if parent().par.Sidex.eval() == 'left' else 1"],["vec2valuez","1 if parent().par.Sidey.eval() == 'top' else -1"],["vec2valuew","parent().par.Segments"],["vec3valuex","parent().par.Centerx"]],"rf":["field_shader"]},{"n":"fill_empty","ty":"constantTOP","f":"TOP","x":350,"y":450,"w":130,"h":90},{"n":"null_beats","ty":"nullCHOP","f":"CHOP","x":525,"y":-700,"w":130,"h":90,"i":["beat_src"],"e":[["autoexportroot","parent()"]]},{"n":"speed_time","ty":"speedCHOP","f":"CHOP","x":175,"y":-300,"w":130,"h":90,"i":["rates"],"e":[["autoexportroot","parent()"]]},{"n":"am_exec_hit","ty":"chopexecuteDAT","f":"DAT","x":1575,"y":-900,"w":130,"h":90,"e":[["fromop","parent()"]],"rf":["am_hitnull"]},{"n":"am_hitlogic","ty":"logicCHOP","f":"CHOP","x":1225,"y":-900,"w":130,"h":90,"i":["am_hitin"],"e":[["autoexportroot","parent()"]]},{"n":"look_shader","ty":"textDAT","f":"DAT","x":525,"y":150,"w":130,"h":90,"dk":"look_glsl"},{"n":"skel_shader","ty":"textDAT","f":"DAT","x":175,"y":150,"w":130,"h":90,"dk":"skel_glsl"},{"n":"field_shader","ty":"textDAT","f":"DAT","x":350,"y":150,"w":130,"h":90,"dk":"field_glsl"},{"n":"am_param_exec","ty":"parameterexecuteDAT","f":"DAT","x":1575,"y":-1050,"w":130,"h":90,"e":[["fromop","parent()"]],"rf":[".."]},{"n":"null_spin_parts","ty":"nullCHOP","f":"CHOP","x":350,"y":-975,"w":130,"h":90,"i":["spin_speed_parts"],"e":[["autoexportroot","parent()"]]},{"n":"null_spin_whole","ty":"nullCHOP","f":"CHOP","x":350,"y":-850,"w":130,"h":90,"i":["spin_speed_whole"],"e":[["autoexportroot","parent()"]]},{"n":"poses_callbacks","ty":"textDAT","f":"DAT","x":0,"y":150,"w":130,"h":90},{"n":"spin_rate_parts","ty":"constantCHOP","f":"CHOP","x":0,"y":-975,"w":130,"h":90,"e":[["const0value","parent().par.Partsspin * op('util').module.rate(parent())"],["rate","me.time.rate"],["autoexportroot","parent()"]]},{"n":"spin_rate_whole","ty":"constantCHOP","f":"CHOP","x":0,"y":-850,"w":130,"h":90,"e":[["const0value","parent().par.Spin * op('util').module.rate(parent())"],["rate","me.time.rate"],["autoexportroot","parent()"]]},{"n":"null_spin_source","ty":"nullCHOP","f":"CHOP","x":350,"y":-1100,"w":130,"h":90,"i":["spin_speed_source"],"e":[["autoexportroot","parent()"]]},{"n":"spin_rate_source","ty":"constantCHOP","f":"CHOP","x":0,"y":-1100,"w":130,"h":90,"e":[["const0value","parent().par.Sourcespin * op('util').module.rate(parent())"],["rate","me.time.rate"],["autoexportroot","parent()"]]},{"n":"spin_speed_parts","ty":"speedCHOP","f":"CHOP","x":175,"y":-975,"w":130,"h":90,"i":["spin_rate_parts"],"e":[["reset","parent().par.Partsspin == 0"],["autoexportroot","parent()"]]},{"n":"spin_speed_whole","ty":"speedCHOP","f":"CHOP","x":175,"y":-850,"w":130,"h":90,"i":["spin_rate_whole"],"e":[["reset","parent().par.Spin == 0"],["autoexportroot","parent()"]]},{"n":"spin_speed_source","ty":"speedCHOP","f":"CHOP","x":175,"y":-1100,"w":130,"h":90,"i":["spin_rate_source"],"e":[["reset","parent().par.Sourcespin == 0"],["autoexportroot","parent()"]]}],"notes":{"Seed":"Familia de figuras: cada mutación sale de Seed × 100003 + nº de mutación. Slider 0–999","Worms":"Gusanos visibles (de 12). Slider 0–12","Length":"Largo de los gusanos. Rehace la pose. Slider 0,3–2","Curl":"Cuánto se enroscan. Rehace la pose. Slider 0–2,5","Spread":"Zona que ocupan. Rehace la pose. Slider 0,2–1,2","Thickness":"Radio de los tubos (alto del lienzo = 2). Slider 0–0,3","Thickvar":"Diferencia de grosor entre gusanos. Slider 0–1","Dropends":"Fracción de extremos en gota (el resto, en punta). Slider 0–1","Spikes":"Afilado de las puntas (exponente). Slider 0,3–3","Bulge":"Bultos que recorren los tubos. Slider 0–1","Bulgespeed":"Velocidad de los bultos (integrada). Slider 0–4","Melt":"Cuánto se funden las formas entre sí (k del smooth min). Slider 0–0,5","Thorns":"Espinas por gusano. Slider 0–3","Thornchance":"Probabilidad de cada espina. Slider 0–1","Thornlength":"Largo de las espinas. Rehace la pose. Slider 0,2–2,5","Drops":"Gotas sueltas con cola (de 8). Slider 0–8","Dropsize":"Tamaño de las gotas. Slider 0–3","Droptail":"Largo de la cola de las gotas. Slider 0–2,5","Compact":"0 = repartidos; 1 = una masa con brazos que vuelven al núcleo. Rehace la pose. Slider 0–1","Wobble":"Bamboleo de los puntos. Slider 0–4","Wobblespeed":"Velocidad del bamboleo (integrada). Slider 0–4","Warp":"Ondulado de ruido del espacio. Slider 0–0,2","Warpscale":"Tamaño del ondulado. Slider 0,2–8","Warpspeed":"Velocidad del ondulado (integrada). Slider 0–4","Rotate":"Giro de la figura entera, con sus ejes de simetría. Slider -180–180","Spin":"Giro continuo a tempo. Slider -45–45","Partsspin":"Cada gusano gira alrededor de su centro (las espinas con él, las gotas sobre sí mismas). Slider -45–45","Partsvar":"0 = todas a la vez; 1 = cada una a su velocidad y sentido. Slider 0–1","Symmetry":"Plegado del espacio: la figura sigue siendo una. Off / Mirror Left / Right / Mirror Top / Bottom / Mirror Both (4 Quarters) / Radial","Sidex":"Qué mitad se copia. Left / Right","Sidey":"Qué mitad se copia. Top / Bottom","Segments":"Cuñas del radial (siempre en espejo). Slider 2–16","Centerx":"Dónde están los ejes (fracción del semiancho). Slider -1–1","Centery":"Dónde están los ejes (fracción del semialto). Slider -1–1","Sourcex":"Desplaza lo que se copia bajo los ejes. Slider -1–1","Sourcey":"Desplaza lo que se copia bajo los ejes (0,3–0,6 en radial: flores y anillos). Slider -1–1","Sourcerotate":"Gira lo que se copia. Slider -180–180","Sourcespin":"Giro continuo de lo que se copia: caleidoscopio que cambia. Slider -45–45","Seam":"Lo que cruza un eje se une redondeado (0 = en pico). Slider 0–1","Trigger":"Audio Hit sin audio posible vuelve a beats. Manual (Mutate pulse) / Beat / Audio Hit / Beat + Audio Hit","Every":"Cada cuántos beats (reloj del módulo). 1/4 Beat / 1/2 Beat / 1 Beat / 2 Beats / 4 Beats (1 Bar) / 8 Beats / 16 Beats / 32 Beats","Hitevery":"Cada cuántos golpes. Slider 1–16","Chance":"Probabilidad de mutar en cada paso o golpe. Slider 0–1","Mutate":"Figura nueva desde lo que se ve (mapeable a un pad)","Mutateamount":"&lt; 1: la figura nueva se mezcla con la actual. Slider 0–1","Glideunit":"Duración del paso en beats o en segundos. Beats / Seconds","Glide":"Slider 0–4","Overshoot":"Rebote al llegar (easeOutBack; 0 = sin rebote). Slider 0–1,5","Sync":"Timeline = reloj común (los golpes coinciden con los demás módulos). Timeline Tempo / Manual BPM / Free (1 beat = 1 s)","Bpm":"Slider 40–200","Resync":"Timeline: realinea todos los módulos","Audio":"Off: los slots de audio dejan el par tal cual; los modos de golpe vuelven a beats","Audiosource":"Input (in N) / audioCTRL (no cable)","Audioctrl":"Menú vivo: hermanos primero, después el resto del proyecto","Audioinput":"Auto (Raw si &gt; 1 kHz) / Level (0-1) / Raw Audio","Audiochan":"Con Level: canal del nivel; <code>band1..3<\/code> se usan si existen","Lowsplit":"Solo Raw","Highsplit":"Solo Raw","Audiogain":"Solo Raw; × compensación interna por banda (1 / 2,5 / 10 / 1)","Lowtrim":"Por banda, también con audioCTRL","Midtrim":"Por banda, también con audioCTRL","Hightrim":"Por banda, también con audioCTRL","Audiogate":"Por debajo, 0; encima se reescala a 0..1","Audiolag":"Lag de subida y bajada","Hitlevel":"Umbral del golpe (mínimo 0,12 s entre golpes)","Levellow":"Lectura","Levelmid":"Lectura","Levelhigh":"Lectura","Levelfull":"Lectura","Hits":"Nº de golpes","M1target":"Destinos del módulo; al cambiar, Min / Max al rango del par","M1src":"Off / Audio Low / Mid / High / Full / Beat Pulse / Beat Random / LFO / Ramp","M1min":"Sin tope (el par sí recorta si su clampMax lo hace)","M1max":"Sin tope (el par sí recorta si su clampMax lo hace)","M1every":"Cada cuántos beats (reloj del módulo). 1/4 Beat / 1/2 Beat / 1 Beat / 2 Beats / 4 Beats (1 Bar) / 8 Beats / 16 Beats / 32 Beats","M1steps":"Cuantiza la salida en N pasos","M2target":"Destinos del módulo; al cambiar, Min / Max al rango del par","M2src":"Off / Audio Low / Mid / High / Full / Beat Pulse / Beat Random / LFO / Ramp","M2min":"Sin tope (el par sí recorta si su clampMax lo hace)","M2max":"Sin tope (el par sí recorta si su clampMax lo hace)","M2every":"Cada cuántos beats (reloj del módulo). 1/4 Beat / 1/2 Beat / 1 Beat / 2 Beats / 4 Beats (1 Bar) / 8 Beats / 16 Beats / 32 Beats","M2steps":"Cuantiza la salida en N pasos","M3target":"Destinos del módulo; al cambiar, Min / Max al rango del par","M3src":"Off / Audio Low / Mid / High / Full / Beat Pulse / Beat Random / LFO / Ramp","M3min":"Sin tope (el par sí recorta si su clampMax lo hace)","M3max":"Sin tope (el par sí recorta si su clampMax lo hace)","M3every":"Cada cuántos beats (reloj del módulo). 1/4 Beat / 1/2 Beat / 1 Beat / 2 Beats / 4 Beats (1 Bar) / 8 Beats / 16 Beats / 32 Beats","M3steps":"Cuantiza la salida en N pasos","M4target":"Destinos del módulo; al cambiar, Min / Max al rango del par","M4src":"Off / Audio Low / Mid / High / Full / Beat Pulse / Beat Random / LFO / Ramp","M4min":"Sin tope (el par sí recorta si su clampMax lo hace)","M4max":"Sin tope (el par sí recorta si su clampMax lo hace)","M4every":"Cada cuántos beats (reloj del módulo). 1/4 Beat / 1/2 Beat / 1 Beat / 2 Beats / 4 Beats (1 Bar) / 8 Beats / 16 Beats / 32 Beats","M4steps":"Cuantiza la salida en N pasos","M5target":"Destinos del módulo; al cambiar, Min / Max al rango del par","M5src":"Off / Audio Low / Mid / High / Full / Beat Pulse / Beat Random / LFO / Ramp","M5min":"Sin tope (el par sí recorta si su clampMax lo hace)","M5max":"Sin tope (el par sí recorta si su clampMax lo hace)","M5every":"Cada cuántos beats (reloj del módulo). 1/4 Beat / 1/2 Beat / 1 Beat / 2 Beats / 4 Beats (1 Bar) / 8 Beats / 16 Beats / 32 Beats","M5steps":"Cuantiza la salida en N pasos","M6target":"Destinos del módulo; al cambiar, Min / Max al rango del par","M6src":"Off / Audio Low / Mid / High / Full / Beat Pulse / Beat Random / LFO / Ramp","M6min":"Sin tope (el par sí recorta si su clampMax lo hace)","M6max":"Sin tope (el par sí recorta si su clampMax lo hace)","M6every":"Cada cuántos beats (reloj del módulo). 1/4 Beat / 1/2 Beat / 1 Beat / 2 Beats / 4 Beats (1 Bar) / 8 Beats / 16 Beats / 32 Beats","M6steps":"Cuantiza la salida en N pasos","Modtrigger":"Beats / Audio Hit (sin golpes posibles, beats)","Moddecay":"Beat Pulse = (1 − fase / Decay)²","Modglide":"Fundido entre el valor anterior y el nuevo","Colorr":"Relleno con Fill Color / Input × Color","Colorg":"Relleno con Fill Color / Input × Color","Colorb":"Relleno con Fill Color / Input × Color","Opacity":"Slider 0–1","Fill":"Input: <code>in1<\/code> dentro de las formas. Color / Input (in1) / Input × Color / None (lines only)","Outline":"Contorno centrado en el borde","Outlinewidth":"Slider 0,5–20","Inlines":"Líneas interiores paralelas al borde. Slider 0–8","Inlinespacing":"Distancia entre líneas. Slider 2–60","Inlinewidth":"Slider 0,5–20","Linecolorr":"Contorno y líneas interiores","Linecolorg":"Contorno y líneas interiores","Linecolorb":"Contorno y líneas interiores","Linecolora":"Contorno y líneas interiores","Bgcolorr":"Lo que queda fuera de la imagen; alfa 0 = transparente","Bgcolorg":"Lo que queda fuera de la imagen; alfa 0 = transparente","Bgcolorb":"Lo que queda fuera de la imagen; alfa 0 = transparente","Bgalpha":"0 = transparente. Slider 0–1","Softness":"Ancho del antialias del borde. Slider 1–40","Outres":"Project = resolución de <code>/perform<\/code>. Project / Custom","Outsize1":"Con Canvas Custom","Outsize2":"Con Canvas Custom","Fieldres":"Resolución del campo de distancia (lo caro); el borde va siempre a la de salida. Full / Half / Quarter","Version":"Versión del módulo","Module":"Nombre original del módulo","Docs":"Solo lectura","Author":"Firma","License":"Puedes usarlo, cambiarlo y compartirlo citando a l1vmet3s.av","Attribution":"Texto para citar","Licenseurl":"La licencia entera"},"types":{"analyzeCHOP":["Resumeix molts valors en un: mitjana, màxim, potència.","Resume muchos valores en uno: media, máximo, potencia.","Sums up many values into one: average, maximum, power."],"audiofilterCHOP":["Deixa passar una part del so: greus, mitjos o aguts.","Deja pasar una parte del sonido: graves, medios o agudos.","Lets part of the sound through: lows, mids or highs."],"chopexecuteDAT":["Executa Python quan canvia un canal: el cop d'un beat, per exemple.","Ejecuta Python cuando cambia un canal: el golpe de un beat, por ejemplo.","Runs Python when a channel changes: a beat hit, for instance."],"constantCHOP":["Números fixos o calculats amb una expressió.","Números fijos o calculados con una expresión.","Fixed numbers, or numbers computed by an expression."],"constantTOP":["Un color pla, o una imatge buida d'un píxel que no costa res.","Un color plano, o una imagen vacía que no cuesta nada.","A flat colour, or an empty image that costs nothing."],"glslTOP":["Un shader: un petit programa que s'executa per a cada píxel a la GPU.","Un shader: un pequeño programa que se ejecuta para cada píxel en la GPU.","A shader: a small program run for every pixel on the GPU."],"inCHOP":["Entrada de números del mòdul.","Entrada de números del módulo.","The module's number input."],"inTOP":["Entrada d'imatge del mòdul.","Entrada de imagen del módulo.","The module's image input."],"lagCHOP":["Suavitza un senyal: atac i caiguda.","Suaviza una señal: ataque y caída.","Smooths a signal: attack and release."],"logicCHOP":["Converteix un valor en 0 o 1 segons un llindar.","Convierte un valor en 0 o 1 según un umbral.","Turns a value into 0 or 1 by a threshold."],"mathCHOP":["Opera amb canals: multiplica, suma, canvia de rang.","Opera con canales: multiplica, suma, cambia de rango.","Operates on channels: multiplies, adds, remaps."],"mergeCHOP":["Ajunta canals de diversos CHOP.","Junta canales de varios CHOP.","Joins channels from several CHOPs."],"nullCHOP":["No fa res: és el punt net d'on llegeixen els altres.","No hace nada: es el punto limpio de donde leen los demás.","Does nothing: it's the clean point others read from."],"nullTOP":["No fa res: el punt net d'on llegeixen els altres.","No hace nada: el punto limpio de donde leen los demás.","Does nothing: the clean point others read from."],"outTOP":["Sortida d'imatge del mòdul.","Salida de imagen del módulo.","The module's image output."],"parameterexecuteDAT":["Executa Python quan canvia un paràmetre del panell.","Ejecuta Python cuando cambia un parámetro del panel.","Runs Python when a panel parameter changes."],"scriptTOP":["Una imatge calculada amb numpy: gairebé sempre dades.","Una imagen calculada con numpy: casi siempre datos.","An image computed with numpy: nearly always data."],"selectCHOP":["Tria canals d'un altre CHOP.","Elige canales de otro CHOP.","Picks channels from another CHOP."],"speedCHOP":["Suma amb el temps: converteix velocitat en posició. Així es compten els beats.","Suma con el tiempo: convierte velocidad en posición. Así se cuentan los beats.","Adds up over time: turns speed into position. That's how beats are counted."],"switchCHOP":["Tria una de les entrades.","Elige una de las entradas.","Picks one of its inputs."],"switchTOP":["Tria una imatge. La que no es tria no es calcula.","Elige una imagen. La que no se elige no se calcula.","Picks an image. The one not picked isn't computed."],"tableDAT":["Una taula de files i columnes.","Una tabla de filas y columnas.","A table of rows and columns."],"textDAT":["Text: codi Python, un shader o una nota.","Texto: código Python, un shader o una nota.","Text: Python code, a shader or a note."]}}</script>
+</main>
+<div class="wrap"><footer><span>l1vmet3s.av · <a href="https://www.instagram.com/l1vmet3s.av">Instagram</a> · <a href="https://github.com/l1vmet3s/touchdesigner">GitHub</a></span><span class="cc"><b>CC BY 4.0</b> <span data-l="ca" lang="ca"><a href="https://creativecommons.org/licenses/by/4.0/deed.ca">Creative Commons Reconeixement 4.0</a></span><span data-l="es" lang="es"><a href="https://creativecommons.org/licenses/by/4.0/deed.es">Creative Commons Reconocimiento 4.0</a></span><span data-l="en" lang="en"><a href="https://creativecommons.org/licenses/by/4.0/deed.en">Creative Commons Attribution 4.0</a></span></span></footer></div>
+<script src="docs.js"></script>
+</body>
+</html>

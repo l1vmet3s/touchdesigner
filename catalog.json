@@ -175,6 +175,25 @@
    }
   },
   {
+   "name": "blobGEN",
+   "cat": "GEN",
+   "version": "1.0.0",
+   "file": "tox/GEN/blobGEN.tox",
+   "size": 59182,
+   "sha256": "789024c64b45f6c7e16fd34c462b25d727eae1f5269b89549ea38995f23f2e5f",
+   "what": {
+    "ca": "Formes líquides d'aire tribal dels 2000: tubs gruixuts que es fonen, puntes, gotes i espines, que muten a una altra figura a tempo o amb el cop de l'àudio.",
+    "es": "Formas líquidas de aire tribal de los 2000: tubos gordos que se funden, puntas, gotas y espinas, que mutan a otra figura a tempo o con el golpe del audio.",
+    "en": "Liquid shapes with a 2000s tribal feel: fat tubes that melt together, points, drops and thorns, morphing into a new figure in tempo or on the audio hit."
+   },
+   "date": "2026-12-07",
+   "news": {
+    "ca": "Mòdul nou. Formes líquides d'aire tribal que es fonen i muten a una altra figura a tempo, amb el cop de l'àudio o amb un botó; mirall i radial, contorn i línies interiors, i qualsevol imatge com a farciment.",
+    "es": "Módulo nuevo. Formas líquidas de aire tribal que se funden y mutan a otra figura a tempo, con el golpe del audio o con un botón; espejo y radial, contorno y líneas interiores, y cualquier imagen como relleno.",
+    "en": "New module. Tribal-style liquid shapes that melt together and morph into a new figure in tempo, on the audio hit or at the press of a button; mirror and radial symmetry, outline and inner lines, and any image as the fill."
+   }
+  },
+  {
    "name": "typeGEN",
    "cat": "GEN",
    "version": "1.2.1",
