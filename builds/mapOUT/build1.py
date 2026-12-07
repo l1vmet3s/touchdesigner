@@ -5,21 +5,26 @@
 #   in1 … in4 (default = empty) ─┐
 #   card_in … card_in4 ──────────┴→ src_sw … src_sw4 (la que no usa ningún slice no cocina) ─┐
 #   mesh (Script TOP: 49 × 49 vértices homogéneos por slice) ──┼→ map_mat (GLSL MAT) → map_geo (malla × n) → map_render ─┐
-#   look (Script TOP: opacidad efectiva y elegido, por slice) ─┤
-#   shape (Script TOP: color, fusión y contornos por slice) ───┘                                             card_out ──┴→ out_sw → over_sw → null_out → out1
+#   look (Script TOP: opacidad efectiva, elegido y pantalla) ──┤        (uno por pantalla: map_mat2 … map_render4)   │
+#   shape (Script TOP: color, fusión y contornos por slice) ───┘                                     card_out ── empty ┴→ out_sw → over_sw → null_out → out1
 #   over (rejilla y cruz del ratón) entra por over_sw solo si hacen falta; cursor = posición del ratón (la escribe la ventana)
+#   screens (Constant: tamaño, On y color de proyector de cada pantalla; lo escribe util al cambiar)
 #
 # La forma de cada slice vive en su propio bloque de la lista (SliceKgeo, JSON en fracciones): viaja con el .tox, con copiar /
 # pegar y con libraryCTRL. La página Selected enseña en píxeles el slice elegido y escribe en él.
 # Fracciones con el origen ARRIBA a la izquierda (x a la derecha, y hacia abajo), como en Resolume.
+# 1.1: hasta 4 pantallas (lista Screens); cada slice dibuja en la suya (sc en la forma) y cada pantalla sale por su out1 … out4.
+# La página Output enseña la pantalla elegida (Edit Screen) y escribe en ella (SCREENkdata, JSON).
 
 comp = me.parent()
-VERSION = '1.0.0'
+VERSION = '1.1.0'
 MAXS = 64                                        # slices como mucho
 GRID = 49                                        # vértices por lado de la malla (48 tramos: exacto con 2, 3, 4, 6, 8, 12 y 16 divisiones)
 MAXD = 16                                        # divisiones por lado como mucho
 NIN = 4                                          # entradas
+NSC = 4                                          # pantallas (salidas)
 TEXW = 1024                                      # ancho de la textura de vértices (la licencia no comercial no pasa de 1280)
+SFX = lambda k: '' if k == 0 else str(k + 1)     # sufijo de los operadores de la pantalla k (map_render, map_render2 …)
 
 
 def setpar(o, name, val):
@@ -168,8 +173,41 @@ for k in range(comp.seq.Slice.numBlocks):
 	g('solo').default = False
 	g('geo').default = ''
 
+pg = page('Screens')
+SCDEF = {'r': 'project', 'z': [1920, 1080], 'p': [1.0] * 6, 'e': [2.2, 2.0, 0.5], 'b': [0.0] * 3}
+if getattr(comp.seq, 'Screen', None) is None:
+	import json as _json
+	pg.appendSequence('Screen', label='Screen')
+	pg.appendStr('Name', label='Name')
+	pg.appendToggle('On', label='On')
+	pg.appendStr('Data', label='Settings (data)')
+	comp.seq.Screen.blockSize = 3
+	comp.par.Screen0name = 'Screen 1'
+	comp.par.Screen0on = True
+	d0 = dict(SCDEF)                             # sobre una 1.0: lo que tenia la pagina Output pasa a la pantalla 1
+	gv = lambda n, v: getattr(comp.par, n).eval() if getattr(comp.par, n, None) is not None else v
+	d0['r'] = gv('Outres', 'project')
+	d0['z'] = [int(gv('Outsize1', 1920)), int(gv('Outsize2', 1080))]
+	d0['p'] = [float(gv(n, 1.0)) for n in ('Projbright', 'Projcontrast', 'Projgamma', 'Projred', 'Projgreen', 'Projblue')]
+	d0['e'] = [float(gv(n, v)) for n, v in (('Edgegamma', 2.2), ('Edgepower', 2.0), ('Edgelum', 0.5))]
+	d0['b'] = [float(gv(n, 0.0)) for n in ('Blackr', 'Blackg', 'Blackb')]
+	comp.par.Screen0data = '' if d0 == SCDEF else _json.dumps(d0, separators=(',', ':'))
+for k in range(comp.seq.Screen.numBlocks):
+	for f, v in (('name', ''), ('on', True), ('data', '')):
+		getattr(comp.par, 'Screen%d%s' % (k, f)).default = v
+SCN = [str(k) for k in range(NSC)]
+SCL = ['Screen %d' % (k + 1) for k in range(NSC)]
+
 pg = page('Selected')
 menu(pg, 'Source', 'Source', ['in%d' % (k + 1) for k in range(NIN)], ['Input %d' % (k + 1) for k in range(NIN)], 'in1').enableExpr = UNLOCKED
+p = getattr(comp.par, 'Outscreen', None)
+if p is None:
+	p = pg.appendMenu('Outscreen', label='Screen')[0]
+	p.menuNames, p.menuLabels = SCN, SCL
+	p.default = p.val = '0'
+p.label = 'Screen'
+p.default = '0'
+p.enableExpr = UNLOCKED
 for n, l, d, lo, hi in (('Inx', 'Input X', 640, 0, 1280), ('Iny', 'Input Y', 360, 0, 720),
 						('Inw', 'Input Width', 1280, 0, 1280), ('Inh', 'Input Height', 720, 0, 720),
 						('Inrot', 'Input Rotate', 0, -180, 180)):
@@ -210,7 +248,14 @@ for n, l in (('l', 'Left'), ('r', 'Right'), ('t', 'Top'), ('b', 'Bottom')):
 	num(pg, 'Float', 'Blend' + n, 'Blend %s (input px)' % l, 0, 0, 640, 0, section=n == 'l').enableExpr = UNLOCKED
 
 pg = page('Output')
-menu(pg, 'Outres', 'Output Resolution', ['project', 'custom'], ['Project', 'Custom'], 'project')
+p = getattr(comp.par, 'Editscreen', None)
+if p is None:
+	p = pg.appendMenu('Editscreen', label='Edit Screen')[0]
+	p.menuNames, p.menuLabels = SCN, SCL
+	p.default = p.val = '0'
+p.label = 'Edit Screen'
+p.default = '0'
+menu(pg, 'Outres', 'Output Resolution', ['project', 'custom'], ['Project', 'Custom'], 'project', section=True)
 if getattr(comp.par, 'Outsize1', None) is None:
 	pg.appendInt('Outsize', label='Custom Size', size=2)
 	comp.par.Outsize1, comp.par.Outsize2 = 1920, 1080
@@ -231,6 +276,9 @@ if getattr(comp.par, 'Blackr', None) is None:
 	for p in pg.appendRGB('Black', label='Black Level'):
 		p.default = p.val = 0
 		p.normMax = 0.2
+comp.par.Backgroundr.label = 'Background (all screens)'
+comp.par.Backgroundr.startSection = True
+pg.sort('Editscreen', 'Outres', 'Outsize', *[n for n in dict.fromkeys(q.tupletName for q in pg.pars) if n not in ('Editscreen', 'Outres', 'Outsize', 'Background')], 'Background')
 
 pg = page('View')
 menu(pg, 'Grid', 'Grid', ['off', 'window', 'all'], ['Off', 'Window', 'Window + Projection'], 'off')
@@ -264,8 +312,8 @@ for n, l, v in (('Version', 'Version', VERSION), ('Module', 'Module', 'mapOUT ·
 	p.default = p.val = v
 	p.readOnly = True
 have = [q.name for q in comp.customPages]
-comp.sortCustomPages(*[n for n in ('Map', 'Slices', 'Selected', 'Color', 'Output', 'View', 'Setup', 'About') if n in have])
-print('build1: parámetros OK (%d slices)' % comp.seq.Slice.numBlocks)
+comp.sortCustomPages(*[n for n in ('Map', 'Slices', 'Selected', 'Color', 'Screens', 'Output', 'View', 'Setup', 'About') if n in have])
+print('build1: parámetros OK (%d slices, %d pantallas)' % (comp.seq.Slice.numBlocks, comp.seq.Screen.numBlocks))
 
 # ---------------------------------------------------------------------------
 # 2. Lógica (util). Sin comillas triples simples ni barras invertidas dentro.
@@ -281,23 +329,33 @@ UTIL = '''# mapOUT util — fase 1: slices, perspectiva, página Selected. Por f
 #   k = 1: mascara = negro con la forma de o (inv: negro por fuera), en su sitio de la lista: tapa lo que tiene debajo.
 #   c = color [brillo, contraste, gamma, r, g, b] (1 = igual), key = 1: el alfa en blanco, bg = 1: negro opaco detras.
 #   e = fusion con otro proyector [izquierda, derecha, arriba, abajo] en px de la ENTRADA: el mismo numero en los dos proyectores.
+#   sc = pantalla en la que dibuja (0 = Screen 1, la que hay si falta). Las fracciones de q son de SU pantalla.
+# Pantalla (JSON en ScreenKdata): r = project / custom, z = [ancho, alto], p = color del proyector [brillo, contraste, gamma, r, g, b],
+#   e = curva de la fusion [gamma, potencia, luminancia], b = nivel de negro [r, g, b]. Vacio = los valores por defecto.
 import json
 import os
 import numpy as np
 
 MAXS = <MAXS>
-GRID, MAXD, TEXW, NIN = <GRID>, <MAXD>, <TEXW>, <NIN>
+GRID, MAXD, TEXW, NIN, NSC = <GRID>, <MAXD>, <TEXW>, <NIN>, <NSC>
 FIELDS = ('name', 'on', 'opacity', 'solo', 'geo')
 FULLQ = [[0.0, 0.0], [1.0, 0.0], [1.0, 1.0], [0.0, 1.0]]
 CORNERS = ('Tl', 'Tr', 'Br', 'Bl')
-SEL = ('Source', 'Inx', 'Iny', 'Inw', 'Inh', 'Inrot', 'Flipx', 'Flipy', 'Boxx', 'Boxy', 'Boxw', 'Boxh',
+SEL = ('Source', 'Outscreen', 'Inx', 'Iny', 'Inw', 'Inh', 'Inrot', 'Flipx', 'Flipy', 'Boxx', 'Boxy', 'Boxw', 'Boxh',
 	   'Tlx', 'Tly', 'Trx', 'Try', 'Brx', 'Bry', 'Blx', 'Bly', 'Warpmode', 'Warpcols', 'Warprows', 'Cutinvert', 'Soft')
 CPARS = ('Cbright', 'Ccontrast', 'Cgamma', 'Cred', 'Cgreen', 'Cblue')
 BPARS = ('Blendl', 'Blendr', 'Blendt', 'Blendb')
 COLOR = CPARS + BPARS + ('Iskey', 'Blackbg')
 SEL = SEL + COLOR
 PROJ = ('Projbright', 'Projcontrast', 'Projgamma', 'Projred', 'Projgreen', 'Projblue')
-SETUP_OUT = PROJ + ('Edgegamma', 'Edgepower', 'Edgelum', 'Blackr', 'Blackg', 'Blackb', 'Backgroundr', 'Backgroundg', 'Backgroundb', 'Backgrounda')
+EDGE = ('Edgegamma', 'Edgepower', 'Edgelum')
+BLACK = ('Blackr', 'Blackg', 'Blackb')
+BG = ('Backgroundr', 'Backgroundg', 'Backgroundb', 'Backgrounda')
+SETUP_OUT = PROJ + EDGE + BLACK + BG             # la pagina Output de la 1.0 (al cargar una sala vieja: pantalla 1)
+OUTP = ('Outres', 'Outsize1', 'Outsize2') + PROJ + EDGE + BLACK     # los de la pantalla elegida (Edit Screen)
+SCDEF = {'r': 'project', 'z': [1920, 1080], 'p': [1.0] * 6, 'e': [2.2, 2.0, 0.5], 'b': [0.0] * 3}
+SFX = lambda k: '' if k == 0 else str(k + 1)     # sufijo de los operadores de la pantalla k
+SCF = ('w', 'h', 'on', 'bright', 'contrast', 'gamma', 'red', 'green', 'blue', 'egam', 'epow', 'elum', 'blackr', 'blackg', 'blackb')
 WMODES = ('linear', 'bezier')
 STATE = {}
 SHAPES = {'Shapenone': [p + [0] for p in FULLQ], 'Shapetri': [[0.5, 0, 0], [1, 1, 0], [0, 1, 0]],
@@ -318,10 +376,129 @@ def project_size():
 	return 1280, 720
 
 
-def size(comp):
-	if comp.par.Outres.eval() == 'custom':
-		return int(comp.par.Outsize1.eval()), int(comp.par.Outsize2.eval())
-	return project_size()
+def size(comp, k=None):
+	"""Tamaño de la pantalla k (por defecto, la del slice elegido)."""
+	d = screen_data(comp, sel_screen(comp) if k is None else k)
+	return (int(d['z'][0]), int(d['z'][1])) if d['r'] == 'custom' else project_size()
+
+
+def sizes(comp):
+	return tuple(size(comp, k) for k in range(NSC))
+
+
+# ---- pantallas
+def nscreens(comp):
+	return min(comp.seq.Screen.numBlocks, NSC)
+
+
+def scp(comp, k, f):
+	return getattr(comp.par, 'Screen%d%s' % (k, f))
+
+
+def screen_data(comp, k):
+	"""Ajustes de la pantalla k (una que no existe, los de por defecto). En cache por texto: se lee muchas veces."""
+	txt = scp(comp, k, 'data').eval() if k < nscreens(comp) else ''
+	c = state(comp).setdefault('scd', {})
+	d = c.get(txt)
+	if d is None:
+		d = json.loads(json.dumps(SCDEF))
+		if txt:
+			try:
+				d.update(json.loads(txt))
+			except Exception as e:
+				print('mapOUT: ajustes de pantalla ilegibles:', e)
+		c[txt] = d
+	return d
+
+
+def screen_on(comp, k):
+	return k < nscreens(comp) and bool(scp(comp, k, 'on').eval())
+
+
+def screen_name(comp, k):
+	return (scp(comp, k, 'name').eval() if k < nscreens(comp) else '') or 'Screen %d' % (k + 1)
+
+
+def sc_of(txt):
+	"""Pantalla de un slice desde su texto (sin leer el JSON)."""
+	return next((j for j in range(1, NSC) if '"sc":%d' % j in txt), 0)
+
+
+def sel_screen(comp):
+	return sc_of(bp(comp, sel(comp), 'geo').eval())
+
+
+def screen_dump(d):
+	d = {k: v for k, v in d.items() if v != SCDEF.get(k)}
+	return json.dumps(d, separators=(',', ':')) if d else ''
+
+
+def screen_values(comp, k):
+	d = screen_data(comp, k)
+	v = {'Outres': d['r'], 'Outsize1': int(d['z'][0]), 'Outsize2': int(d['z'][1])}
+	v.update(zip(PROJ, d['p']))
+	v.update(zip(EDGE, d['e']))
+	v.update(zip(BLACK, d['b']))
+	return v
+
+
+def edit_screen_k(comp):
+	return min(max(int(comp.par.Editscreen.eval() or 0), 0), NSC - 1)
+
+
+def load_screen(comp):
+	"""Pagina Output = pantalla elegida. Solo escribe lo que cambia."""
+	k = edit_screen_k(comp)
+	state(comp)['scr_shown'] = (k, scp(comp, k, 'data').eval() if k < nscreens(comp) else None)
+	for n, v in screen_values(comp, k).items():
+		p = getattr(comp.par, n)
+		if not same(v, p.eval()):
+			p.val = v if isinstance(v, str) else (int(v) if n.startswith('Outsize') else round(v, 4))
+
+
+def edit_screen(comp, names):
+	"""Pars de Output tocados por el usuario -> ajustes de la pantalla elegida."""
+	k = edit_screen_k(comp)
+	if k >= nscreens(comp) or state(comp).get('scr_shown') != (k, scp(comp, k, 'data').eval()):
+		return load_screen(comp)
+	d = json.loads(json.dumps(screen_data(comp, k)))
+	now = screen_values(comp, k)
+	v = {n: getattr(comp.par, n).eval() for n in names if n in OUTP}
+	v = {n: x for n, x in v.items() if not same(now[n], x)}
+	if not v:
+		return
+	if 'Outres' in v:
+		d['r'] = v['Outres']
+	for j, n in enumerate(('Outsize1', 'Outsize2')):
+		if n in v:
+			d['z'][j] = max(int(v[n]), 1)
+	for f, ns in (('p', PROJ), ('e', EDGE), ('b', BLACK)):
+		for j, n in enumerate(ns):
+			if n in v:
+				d[f][j] = float(v[n])
+	put(scp(comp, k, 'data'), screen_dump(d))
+	sync(comp)
+
+
+def write_screens(comp):
+	"""Lo que leen los renders y los materiales, en el Constant screens (solo lo que cambia)."""
+	c, i = comp.op('screens'), 0
+	for k in range(NSC):
+		d, on = screen_data(comp, k), screen_on(comp, k)
+		w, h = size(comp, k)
+		for v in [w, h, 1 if on else 0] + list(d['p']) + list(d['e']) + list(d['b']):
+			put(getattr(c.par, 'const%dvalue' % i), v)
+			i += 1
+
+
+def screen_menus(comp):
+	"""Las etiquetas de Edit Screen y de Screen (Selected) = los nombres de las pantallas. Siempre 4 opciones (si no, un valor que falta
+	caeria a la primera y moveria el slice)."""
+	n = nscreens(comp)
+	labels = [screen_name(comp, k) if k < n else 'Screen %d (not added)' % (k + 1) for k in range(NSC)]
+	for p in (comp.par.Editscreen, comp.par.Outscreen):
+		if list(p.menuLabels) != labels:
+			p.menuNames, p.menuLabels = [str(k) for k in range(NSC)], labels
 
 
 def connected(comp):
@@ -359,8 +536,10 @@ def src_size(comp, g=None):
 
 
 def state_sizes(comp):
-	st = comp.op('state')
-	return int(st['slices'].eval()), [(st['in%dw' % (j + 1)].eval(), st['in%dh' % (j + 1)].eval()) for j in range(NIN)], (st['outw'].eval(), st['outh'].eval())
+	"""Nº de slices, tamaño de cada entrada y de cada pantalla (de los CHOPs: leerlos crea la dependencia)."""
+	st, sc = comp.op('state'), comp.op('screens')
+	return (int(st['slices'].eval()), [(st['in%dw' % (j + 1)].eval(), st['in%dh' % (j + 1)].eval()) for j in range(NIN)],
+			[(sc['w%d' % (k + 1)].eval(), sc['h%d' % (k + 1)].eval()) for k in range(NSC)])
 
 
 # ---- la forma de un slice
@@ -720,12 +899,13 @@ def blends(g, inz):
 def shape(comp):
 	"""Textura de datos por slice: 4 texeles en orden de dibujo (donde empieza su contorno, cuantos grupos, borde suave / alto, 1 mascara +
 	2 invertido; brillo, contraste, gamma, 1 key + 2 fondo negro; ganancias r g b; fusion de los 4 lados) y detras los contornos: grupos de 9: la caja de 8 lados seguidos y los 8 lados (a, b), en fracciones de la salida. El shader se salta los grupos lejanos."""
-	n, ins, outz = state_sizes(comp)
+	n, ins, outs = state_sizes(comp)
 	s = state(comp)
 	cache, new = s.get('shape', {}), {}
 	head, segs, at = np.zeros((4 * max(n, 1), 4)), [], 4 * max(n, 1)
 	for j in range(n):
 		txt = bp(comp, n - 1 - j, 'geo').eval()
+		outz = outs[sc_of(txt)]
 		key = (txt, tuple(ins), outz)
 		m = cache.get(key)
 		if m is None:
@@ -768,7 +948,7 @@ def input_uv(g, u, v, inw, inh):
 
 def mesh(comp):
 	"""Textura de vertices, seguidos: por slice, todos sus X Y W y despues todas sus uv (entrada + slice). El slice 1 va el ultimo (encima)."""
-	n, ins, outz = state_sizes(comp)
+	n, ins, outs = state_sizes(comp)
 	s = state(comp)
 	cache = s.get('mesh', {})
 	K = GRID * GRID
@@ -777,6 +957,7 @@ def mesh(comp):
 	new = {}
 	for j in range(n):
 		txt = bp(comp, n - 1 - j, 'geo').eval()
+		outz = outs[sc_of(txt)]
 		key = (txt, tuple(ins), outz)
 		m = cache.get(key)
 		if m is None:
@@ -814,15 +995,18 @@ def is_mask(comp, k):
 
 
 def look(comp):
-	"""Un texel por slice en orden de dibujo: opacidad efectiva (On, Solo, Opacity) y 1 si es el elegido."""
+	"""Un texel por slice en orden de dibujo: opacidad efectiva (On, Solo, Opacity), 1 si es el elegido y su pantalla. El Solo vale por
+	pantalla: un slice en Solo no apaga los de las demas."""
 	n = int(comp.op('state')['slices'].eval())
 	out = np.zeros((1, max(n, 1), 4), dtype=np.float32)
-	mask = [is_mask(comp, k) for k in range(n)]      # una mascara tapa tambien con un Solo puesto
+	txt = [bp(comp, k, 'geo').eval() for k in range(n)]
+	mask = ['"k":1' in t for t in txt]               # una mascara tapa tambien con un Solo puesto
+	scr = [sc_of(t) for t in txt]
 	solo = [bool(bp(comp, k, 'solo').eval()) and not mask[k] for k in range(n)]
-	anysolo, pick = any(solo), int(comp.par.Select.eval()) - 1
+	anysolo, pick = {scr[k] for k in range(n) if solo[k]}, int(comp.par.Select.eval()) - 1
 	for k in range(n):
-		on = bool(bp(comp, k, 'on').eval()) and (solo[k] or mask[k] or not anysolo)
-		out[0, n - 1 - k] = (float(bp(comp, k, 'opacity').eval()) if on else 0.0, 1.0 if k == pick else 0.0, 0.0, 0.0)
+		on = bool(bp(comp, k, 'on').eval()) and (solo[k] or mask[k] or scr[k] not in anysolo)
+		out[0, n - 1 - k] = (float(bp(comp, k, 'opacity').eval()) if on else 0.0, 1.0 if k == pick else 0.0, float(scr[k]), 0.0)
 	return out
 
 
@@ -847,6 +1031,7 @@ def values(comp, g):
 	d.update(zip(CPARS, g.get('c') or [1.0] * 6))
 	d.update(zip(BPARS, g.get('e') or [0.0] * 4))
 	d['Source'] = 'in%d' % (g.get('n', 0) + 1)
+	d['Outscreen'] = str(g.get('sc', 0))
 	d['Iskey'], d['Blackbg'] = bool(g.get('key')), bool(g.get('bg'))
 	return d
 
@@ -929,6 +1114,11 @@ def edit_selected(comp, names):
 		g['n'] = int(v['Source'][2:]) - 1
 		if not g['n']:
 			g.pop('n')
+	if 'Outscreen' in v:                             # otra pantalla: las fracciones se quedan (mismo sitio relativo)
+		g['sc'] = min(max(int(v['Outscreen']), 0), NSC - 1)
+		if not g['sc']:
+			g.pop('sc')
+		put(comp.par.Editscreen, str(g.get('sc', 0)))
 	for n, f in (('Iskey', 'key'), ('Blackbg', 'bg')):
 		if n in v:
 			g[f] = int(v[n])
@@ -993,14 +1183,15 @@ def act(comp, name):
 		return status(comp, 'No more than %d slices' % MAXS)
 	ui.undo.startBlock('mapOUT ' + name)
 	try:
+		sc = {'sc': g['sc']} if g.get('sc') else {}  # lo nuevo, en la pantalla del elegido
 		if name == 'Add':
-			rs.insert(0, blank(new_name(rs), dump({'q': [[0.25, 0.25], [0.75, 0.25], [0.75, 0.75], [0.25, 0.75]]})))
+			rs.insert(0, blank(new_name(rs), dump(dict({'q': [[0.25, 0.25], [0.75, 0.25], [0.75, 0.75], [0.25, 0.75]]}, **sc))))
 			write_rows(comp, rs, 0)
 		elif name == 'Addmask':
 			ow, oh = size(comp)
 			a, b = 0.25 * min(ow, oh) / ow, 0.25 * min(ow, oh) / oh
 			q = [[0.5 + (x - 0.5) * 2 * a, 0.5 + (y - 0.5) * 2 * b] for x, y in FULLQ]
-			rs.insert(0, blank(new_name(rs, 'Mask'), dump({'k': 1, 'q': q})))
+			rs.insert(0, blank(new_name(rs, 'Mask'), dump(dict({'k': 1, 'q': q}, **sc))))
 			write_rows(comp, rs, 0)
 		elif name == 'Duplicate':
 			g['q'] = [[p[0] + 0.02, p[1] + 0.02] for p in g['q']]
@@ -1008,7 +1199,7 @@ def act(comp, name):
 			write_rows(comp, rs, k)
 		elif name == 'Delete':
 			rs.pop(k)
-			rs = rs or [blank('Slice 1')]
+			rs = rs or [blank('Slice 1', dump(sc) if sc else '')]
 			write_rows(comp, rs, min(k, len(rs) - 1))
 		elif name in ('Up', 'Down'):
 			j = k + (-1 if name == 'Up' else 1)
@@ -1066,8 +1257,9 @@ def setup_save(comp):
 	if not name or name == 'pick':
 		return put(comp.par.Setupstate, 'Write a Name first')
 	edit_selected(comp, SEL)
-	data = {'module': 'mapOUT', 'version': comp.par.Version.eval(), 'made_for': list(size(comp)), 'slices': rows(comp),
-			'output': {n: getattr(comp.par, n).eval() for n in SETUP_OUT}}
+	data = {'module': 'mapOUT', 'version': comp.par.Version.eval(), 'made_for': list(size(comp, 0)), 'slices': rows(comp),
+			'screens': [{f: scp(comp, k, f).eval() for f in ('name', 'on', 'data')} for k in range(nscreens(comp))],
+			'output': {n: getattr(comp.par, n).eval() for n in BG}}
 	d = setup_dir(comp)
 	try:
 		os.makedirs(d, exist_ok=True)
@@ -1095,15 +1287,37 @@ def setup_load(comp, name):
 				json.loads(r['geo'])
 			rs.append({'name': str(r['name']), 'on': bool(r['on']), 'opacity': float(r['opacity']), 'solo': bool(r['solo']), 'geo': str(r['geo'])})
 		out = {n: float(v) for n, v in data.get('output', {}).items() if n in SETUP_OUT}
-		made = tuple(data.get('made_for') or size(comp))
+		made = tuple(data.get('made_for') or size(comp, 0))
+		scs = []
+		if 'screens' in data:
+			for r in data['screens'][:NSC]:
+				d = json.loads(r['data']) if r['data'] else {}
+				scs.append({'name': str(r['name']), 'on': bool(r['on']), 'data': d})
+		else:                                            # sala de la 1.0: lo del proyector va a la pantalla 1
+			d = {'p': [out.get(n, 1.0) for n in PROJ], 'e': [out.get(n, v) for n, v in zip(EDGE, SCDEF['e'])], 'b': [out.get(n, 0.0) for n in BLACK]}
+			scs.append({'name': 'Screen 1', 'on': True, 'data': d})
+		scs = scs or [{'name': 'Screen 1', 'on': True, 'data': {}}]
 	except Exception as e:
 		return put(comp.par.Setupstate, 'Load failed: %s' % e)
 	commit(comp)
+	have = nscreens(comp)
+	comp.seq.Screen.numBlocks = len(scs)
+	for k, r in enumerate(scs):                      # la resolucion de una pantalla que ya habia no cambia (como en la 1.0)
+		d = dict(SCDEF, **r['data'])
+		if k < have:
+			cur = screen_data(comp, k)
+			d['r'], d['z'] = cur['r'], cur['z']
+		put(scp(comp, k, 'name'), r['name'])
+		put(scp(comp, k, 'on'), r['on'])
+		put(scp(comp, k, 'data'), screen_dump(d))
 	write_rows(comp, rs, 0)
 	for n, v in out.items():
-		put(getattr(comp.par, n), v)
+		if n in BG:
+			put(getattr(comp.par, n), v)
 	commit(comp)
-	put(comp.par.Setupstate, 'Loaded ' + name + ('' if made == tuple(size(comp)) else ' (made for %d x %d)' % made))
+	put(comp.par.Editscreen, str(sel_screen(comp)))
+	load_screen(comp)
+	put(comp.par.Setupstate, 'Loaded ' + name + ('' if made == tuple(size(comp, 0)) else ' (made for %d x %d)' % made))
 
 
 def commit(comp):
@@ -1123,11 +1337,16 @@ def status(comp, msg=None):
 			msg += ', %d off' % hid
 		if any(r['solo'] for r in rs):
 			msg += ' · SOLO'
-		w, h = size(comp)
-		msg += ' · %d x %d' % (w, h)
-		t = comp.op('null_out')
-		if 0 < t.width < w:
-			msg += ' (the license gives %d x %d)' % (t.width, t.height)
+		ns = nscreens(comp)
+		for k in range(ns):
+			w, h = size(comp, k)
+			msg += (' · ' if ns == 1 else ' · S%d ' % (k + 1)) + ('%d x %d' % (w, h) if screen_on(comp, k) else 'off')
+			t = comp.op('null_out' + SFX(k))
+			if screen_on(comp, k) and 0 < t.width < w:
+				msg += ' (the license gives %d x %d)' % (t.width, t.height)
+		lost = sum(1 for r in rs if sc_of(r['geo']) >= ns)
+		if lost:
+			msg += ' · %d on a screen that is not added' % lost
 		lost = [j + 1 for j, (c, u_) in enumerate(zip(connected(comp), used(comp))) if u_ and not c]
 		if lost:
 			msg += ' · no input' + ('' if lost == [1] else ' ' + ', '.join(str(j) for j in lost))
@@ -1137,13 +1356,21 @@ def status(comp, msg=None):
 def sync(comp):
 	"""Nº de slices y tamaños -> state (lo leen mesh, look y el render) y panel."""
 	s, st = state(comp), comp.op('state')
-	s['n'], s['in'], s['out'], s['con'] = count(comp), in_sizes(comp), size(comp), connected(comp)
-	s['used'] = used(comp)
-	for j, v in enumerate((min(s['n'], MAXS),) + tuple(s['out']) + tuple(a for z in s['in'] for a in z)):
+	if comp.seq.Screen.numBlocks > NSC:
+		comp.seq.Screen.numBlocks = NSC
+	for k in range(comp.seq.Screen.numBlocks):       # un bloque nuevo del '+' de la lista sale sin nombre
+		if not scp(comp, k, 'name').eval().strip():
+			put(scp(comp, k, 'name'), 'Screen %d' % (k + 1))
+	s['n'], s['in'], s['out'], s['con'] = count(comp), in_sizes(comp), sizes(comp), connected(comp)
+	s['used'], s['nsc'] = used(comp), comp.seq.Screen.numBlocks
+	for j, v in enumerate((min(s['n'], MAXS),) + tuple(a for z in s['in'] for a in z)):
 		put(getattr(st.par, 'const%dvalue' % j), v)
+	write_screens(comp)
+	screen_menus(comp)
 	if int(comp.par.Select.eval()) > s['n']:
 		comp.par.Select = s['n']
 	load_selected(comp)
+	load_screen(comp)
 	status(comp)
 	if 'setups' not in s:
 		s['setups'] = True
@@ -1161,12 +1388,20 @@ def on_changed(comp, names):
 	if 'Select' in names or k in names:
 		if int(comp.par.Select.eval()) > count(comp):
 			comp.par.Select = count(comp)
+		if 'Select' in names:                        # la pagina Output sigue a la pantalla del elegido
+			put(comp.par.Editscreen, str(sel_screen(comp)))
 		load_selected(comp)
 	else:
 		mine = [n for n in names if n in SEL]
 		if mine:
 			edit_selected(comp, mine)
-	if any(n.startswith('Out') for n in names) or (any(n.endswith('geo') for n in names) and used(comp) != state(comp).get('used')):
+	ke = edit_screen_k(comp)
+	if 'Editscreen' in names or 'Screen%ddata' % ke in names:
+		load_screen(comp)
+	elif any(n in OUTP for n in names):
+		edit_screen(comp, names)
+	if (any(n.startswith('Screen') or n == 'Outscreen' for n in names) or
+			(any(n.endswith('geo') for n in names) and used(comp) != state(comp).get('used'))):
 		sync(comp)
 	elif any(n.startswith('Slice') and not n.endswith('geo') for n in names):
 		status(comp)
@@ -1180,6 +1415,7 @@ def on_pulse(comp, name):
 	elif name == 'Resetproj':
 		for n in PROJ:
 			put(getattr(comp.par, n), 1.0)
+		edit_screen(comp, PROJ)
 	else:
 		act(comp, name)
 
@@ -1188,16 +1424,16 @@ def tick(comp):
 	"""Cada frame: si han cambiado los bloques con + / -. Cada 30: tamaños y cable (sin pedir la imagen si nadie la mira)."""
 	s = state(comp)
 	s['frame'] += 1
-	if count(comp) != s.get('n'):
+	if count(comp) != s.get('n') or comp.seq.Screen.numBlocks != s.get('nsc'):
 		return sync(comp)
 	if s['frame'] >= 30:
 		s['frame'] = 0
 		t = comp.op('map_render').totalCooks
-		moved = connected(comp) != s.get('con') or size(comp) != s.get('out')
+		moved = connected(comp) != s.get('con') or sizes(comp) != s.get('out')
 		if moved or (t != s.get('cooks') and in_sizes(comp) != s.get('in')):
 			sync(comp)
 		s['cooks'] = t
-'''.replace('<MAXS>', str(MAXS)).replace('<GRID>', str(GRID)).replace('<MAXD>', str(MAXD)).replace('<TEXW>', str(TEXW)).replace('<NIN>', str(NIN))
+'''.replace('<MAXS>', str(MAXS)).replace('<GRID>', str(GRID)).replace('<MAXD>', str(MAXD)).replace('<TEXW>', str(TEXW)).replace('<NIN>', str(NIN)).replace('<NSC>', str(NSC))
 util = text_dat('util', -400, 400, UTIL)
 
 PEXEC = '''def onValuesChanged(changes):
@@ -1268,12 +1504,20 @@ for n in ('start', 'create', 'framestart', 'active'):
 # 3. Datos → texturas
 # ---------------------------------------------------------------------------
 st = make(constantCHOP, 'state', -400, 150)
-CHS = [('slices', comp.seq.Slice.numBlocks), ('outw', 1280), ('outh', 720)] + [('in%d%s' % (k + 1, a), v) for k in range(NIN) for a, v in (('w', 1280), ('h', 720))]
+CHS = [('slices', comp.seq.Slice.numBlocks)] + [('in%d%s' % (k + 1, a), v) for k in range(NIN) for a, v in (('w', 1280), ('h', 720))]
 st.seq.const.numBlocks = len(CHS)
 for j, (n, v) in enumerate(CHS):
 	setpar(st, 'const%dname' % j, n)
-	if not getattr(st.par, 'const%dvalue' % j).eval():
+	if not getattr(st.par, 'const%dvalue' % j).eval() or n.startswith('in'):
 		setpar(st, 'const%dvalue' % j, v)
+
+sc_ = make(constantCHOP, 'screens', -600, 150)
+SCH = [(f + str(k + 1), v) for k in range(NSC) for f, v in zip(('w', 'h', 'on', 'bright', 'contrast', 'gamma', 'red', 'green', 'blue', 'egam', 'epow',
+																 'elum', 'blackr', 'blackg', 'blackb'), (1280, 720, 0, 1, 1, 1, 1, 1, 1, 2.2, 2, 0.5, 0, 0, 0))]
+sc_.seq.const.numBlocks = len(SCH)
+for j, (n, v) in enumerate(SCH):
+	setpar(sc_, 'const%dname' % j, n)
+	setpar(sc_, 'const%dvalue' % j, v)
 
 for name, x in (('mesh', -200), ('look', 0), ('shape', 175)):
 	y = 280 if name == 'shape' else 150
@@ -1310,6 +1554,7 @@ flat out vec4 vGain;       // ganancias r g b y entrada
 flat out vec4 vBlend;      // fusion izquierda, derecha, arriba, abajo (fraccion del slice)
 noperspective out vec2 vOut;   // punto de la salida, 0..1
 uniform sampler2D sShape;
+uniform vec4 uScr;         // x = pantalla de este material: los slices de las demas no se dibujan
 const int SIDE = <GRID>;
 const int TEXW = <TEXW>;
 void main() {
@@ -1328,7 +1573,7 @@ void main() {
 	vTex = t.xy;
 	vCell = t.zw;
 	gl_Position = vec4(2.0 * h.x - h.z, h.z - 2.0 * h.y, 0.5 * h.z, h.z);
-	if (vLook.x <= 0.0) gl_Position = vec4(2.0, 2.0, 0.5, 1.0);
+	if (vLook.x <= 0.0 || abs(vLook.z - uScr.x) > 0.5) gl_Position = vec4(2.0, 2.0, 0.5, 1.0);
 }
 '''.replace('<GRID>', str(GRID)).replace('<TEXW>', str(TEXW))
 PIX = '''// map_mat (pixel): la imagen (premultiplicada) con su opacidad; encima, guias del slice en px de la salida.
@@ -1515,7 +1760,6 @@ def card(name, x, y, ew, eh):
 	return c_
 
 
-card('card_out', -400, -300, "mod('util').size(parent())[0]", "mod('util').size(parent())[1]")
 SRC = []
 for k in range(NIN):
 	n = '' if k == 0 else str(k + 1)
@@ -1530,79 +1774,90 @@ for k in range(NIN):
 	setexpr(s_, 'index', "mod('util').route(parent(), %d)" % k)
 	SRC.append('src_sw' + n)
 
-m = make(glslMAT, 'map_mat', 350, 150)
-for n, v in (('vdat', 'map_vertex'), ('pdat', 'map_pixel'), ('blending', True), ('srcblend', 'one'), ('destblend', 'omsa'),
-			 ('depthtest', False), ('depthwriting', False), ('cullface', 'neither')):
-	setpar(m, n, v)
-undock(m, ('map_vertex', 'map_pixel'))
-m.seq.sampler.numBlocks = 3 + NIN
-for j, (n, t, f, a) in enumerate((('sSrc', 'src_sw', 'mipmaplinear', '8x'), ('sMesh', 'mesh', 'nearest', 'off'),
-								  ('sLook', 'look', 'nearest', 'off'), ('sShape', 'shape', 'nearest', 'off')) +
-								 tuple(('sSrc%d' % (k + 1), SRC[k], 'mipmaplinear', '8x') for k in range(1, NIN))):
-	for k, v in (('name', n), ('top', t), ('filter', f), ('anisotropy', a), ('extendu', 'hold'), ('extendv', 'hold')):
-		setpar(m, 'sampler%d%s' % (j, k), v)
-VECS = (('uMode', 'Guides Identify'), ('uTone', 'Projbright Projcontrast Projgamma'), ('uGain', 'Projred Projgreen Projblue'),
-		('uEdge', 'Edgepower Edgelum Edgegamma'), ('uBlack', 'Blackr Blackg Blackb'))
-m.seq.vec.numBlocks = len(VECS)
-for j, (n, ps) in enumerate(VECS):
-	setpar(m, 'vec%dname' % j, n)
-	for a, q in zip('xyz', ps.split()):
-		setexpr(m, 'vec%dvalue%s' % (j, a), 'parent().par.' + q)
-
-geo = make(geometryCOMP, 'map_geo', 175, 150)
-for o in list(geo.children):
-	if o.name != 'grid':
-		o.destroy()
-gr = geo.op('grid') or geo.create(gridSOP, 'grid')
-for n, v in (('rows', GRID), ('cols', GRID), ('sizex', 1), ('sizey', 1), ('tx', 0.5), ('ty', 0.5)):
-	setpar(gr, n, v)
-gr.render = gr.display = True
-setpar(geo, 'material', 'map_mat')
-setpar(geo, 'instancing', True)
-setpar(geo, 'instancecountmode', 'manual')
-setexpr(geo, 'numinstances', "op('state')['slices']")
-make(cameraCOMP, 'map_cam', 175, 0)
-
-r = make(renderTOP, 'map_render', 350, 0)
-for n, v in (('camera', 'map_cam'), ('geometry', 'map_geo'), ('lights', ''), ('antialias', 'aa8'), ('outputresolution', 'custom')):
-	setpar(r, n, v)
-setexpr(r, 'resolutionw', "mod('util').size(parent())[0]")
-setexpr(r, 'resolutionh', "mod('util').size(parent())[1]")
-for ch in 'rgb':
-	setexpr(r, 'bgcolor' + ch, 'parent().par.Background%s * parent().par.Backgrounda' % ch)
-setexpr(r, 'bgcolora', 'parent().par.Backgrounda')
-
-os_ = make(switchTOP, 'out_sw', 525, 0)
-connect(os_, 0, r)
-connect(os_, 1, comp.op('card_out'))
-setexpr(os_, 'index', "1 if parent().par.Testcard.eval() == 'output' else 0")
 cur = make(constantCHOP, 'cursor', 525, -450)
-cur.seq.const.numBlocks = 3
-for j, n in enumerate(('x', 'y', 'on')):
+cur.seq.const.numBlocks = 4
+for j, n in enumerate(('x', 'y', 'on', 'scr')):              # scr = pantalla que enseña la ventana (la cruz solo sale en esa)
 	setpar(cur, 'const%dname' % j, n)
+make(cameraCOMP, 'map_cam', 175, 0)
 text_dat('over_pixel', 700, -300, OVER, 'glsl')
-ov = make(glslTOP, 'over', 700, -150)
-setpar(ov, 'pixeldat', 'over_pixel')
-setpar(ov, 'computedat', '')
-undock(ov, ('over_pixel',))
-connect(ov, 0, os_)
-for j, (n, es) in enumerate((('uGrid', ("parent().par.Griddiv if parent().par.Grid == 'all' else 0", 'parent().par.Gridwidth')), ('uCur', ("op('cursor')['x']", "op('cursor')['y']", "op('cursor')['on']", 'parent().par.Cursorwidth')),
-							 ('uCol', tuple('parent().par.Cursorcolor' + a for a in 'rgb')), ('uGcol', tuple('parent().par.Gridcolor' + a for a in 'rgba')))):
-	ov.seq.vec.numBlocks = max(ov.seq.vec.numBlocks, j + 1)
-	setpar(ov, 'vec%dname' % j, n)
-	for a, e_ in zip('xyzw', es):
-		setexpr(ov, 'vec%dvalue%s' % (j, a), e_)
-osw = make(switchTOP, 'over_sw', 875, 0)
-connect(osw, 0, os_)
-connect(osw, 1, ov)
-setexpr(osw, 'index', "1 if parent().par.Grid == 'all' or op('cursor')['on'] else 0")
-nu = make(nullTOP, 'null_out', 1050, 0)
-if nu.inputConnectors[0].connections and nu.inputConnectors[0].connections[0].owner != osw:
-	nu.inputConnectors[0].disconnect()
-connect(nu, 0, osw)
-o1 = make(outTOP, 'out1', 1225, 0)
-setpar(o1, 'label', 'Mapped image')
-connect(o1, 0, nu)
+VECS = (('uMode', ('parent().par.Guides', 'parent().par.Identify')), ('uTone', ('bright', 'contrast', 'gamma')), ('uGain', ('red', 'green', 'blue')),
+		('uEdge', ('epow', 'elum', 'egam')), ('uBlack', ('blackr', 'blackg', 'blackb')), ('uScr', None))
+for k in range(NSC):                             # una cadena por pantalla; la que no existe o esta apagada no cocina (out_sw -> empty)
+	s_, dx = SFX(k), 1600 * k
+	S = "op('screens')['%%s%d']" % (k + 1)
+	if k == 0:
+		card('card_out', -400, -300, S % 'w', S % 'h')
+	else:
+		card('card_out' + s_, 175 + dx, -150, S % 'w', S % 'h')
+	m = make(glslMAT, 'map_mat' + s_, 350 + dx, 150)
+	for n, v in (('vdat', 'map_vertex'), ('pdat', 'map_pixel'), ('blending', True), ('srcblend', 'one'), ('destblend', 'omsa'),
+				 ('depthtest', False), ('depthwriting', False), ('cullface', 'neither')):
+		setpar(m, n, v)
+	undock(m, ('map_vertex', 'map_pixel'))
+	m.seq.sampler.numBlocks = 3 + NIN
+	for j, (n, t, f, a) in enumerate((('sSrc', 'src_sw', 'mipmaplinear', '8x'), ('sMesh', 'mesh', 'nearest', 'off'),
+									  ('sLook', 'look', 'nearest', 'off'), ('sShape', 'shape', 'nearest', 'off')) +
+									 tuple(('sSrc%d' % (i + 1), SRC[i], 'mipmaplinear', '8x') for i in range(1, NIN))):
+		for a_, v in (('name', n), ('top', t), ('filter', f), ('anisotropy', a), ('extendu', 'hold'), ('extendv', 'hold')):
+			setpar(m, 'sampler%d%s' % (j, a_), v)
+	m.seq.vec.numBlocks = len(VECS)
+	for j, (n, es) in enumerate(VECS):
+		setpar(m, 'vec%dname' % j, n)
+		if es is None:
+			setpar(m, 'vec%dvaluex' % j, k)
+			continue
+		for a, e_ in zip('xyz', es):
+			setexpr(m, 'vec%dvalue%s' % (j, a), e_ if e_.startswith('parent') else S % e_)
+
+	geo = make(geometryCOMP, 'map_geo' + s_, 175 + dx, 150)
+	for o in list(geo.children):
+		if o.name != 'grid':
+			o.destroy()
+	gr = geo.op('grid') or geo.create(gridSOP, 'grid')
+	for n, v in (('rows', GRID), ('cols', GRID), ('sizex', 1), ('sizey', 1), ('tx', 0.5), ('ty', 0.5)):
+		setpar(gr, n, v)
+	gr.render = gr.display = True
+	setpar(geo, 'material', 'map_mat' + s_)
+	setpar(geo, 'instancing', True)
+	setpar(geo, 'instancecountmode', 'manual')
+	setexpr(geo, 'numinstances', "op('state')['slices']")
+
+	r = make(renderTOP, 'map_render' + s_, 350 + dx, 0)
+	for n, v in (('camera', 'map_cam'), ('geometry', 'map_geo' + s_), ('lights', ''), ('antialias', 'aa8'), ('outputresolution', 'custom')):
+		setpar(r, n, v)
+	setexpr(r, 'resolutionw', S % 'w')
+	setexpr(r, 'resolutionh', S % 'h')
+	for ch in 'rgb':
+		setexpr(r, 'bgcolor' + ch, 'parent().par.Background%s * parent().par.Backgrounda' % ch)
+	setexpr(r, 'bgcolora', 'parent().par.Backgrounda')
+
+	os_ = make(switchTOP, 'out_sw' + s_, 525 + dx, 0)
+	connect(os_, 0, r)
+	connect(os_, 1, comp.op('card_out' + s_))
+	connect(os_, 2, emp)
+	setexpr(os_, 'index', "(1 if parent().par.Testcard.eval() == 'output' else 0) if %s else 2" % (S % 'on'))
+	ov = make(glslTOP, 'over' + s_, 700 + dx, -150)
+	setpar(ov, 'pixeldat', 'over_pixel')
+	setpar(ov, 'computedat', '')
+	undock(ov, ('over_pixel',))
+	connect(ov, 0, os_)
+	CUR = "op('cursor')['on'] and int(op('cursor')['scr']) == %d" % k
+	for j, (n, es) in enumerate((('uGrid', ("parent().par.Griddiv if parent().par.Grid == 'all' else 0", 'parent().par.Gridwidth')),
+								 ('uCur', ("op('cursor')['x']", "op('cursor')['y']", "1 if %s else 0" % CUR, 'parent().par.Cursorwidth')),
+								 ('uCol', tuple('parent().par.Cursorcolor' + a for a in 'rgb')), ('uGcol', tuple('parent().par.Gridcolor' + a for a in 'rgba')))):
+		ov.seq.vec.numBlocks = max(ov.seq.vec.numBlocks, j + 1)
+		setpar(ov, 'vec%dname' % j, n)
+		for a, e_ in zip('xyzw', es):
+			setexpr(ov, 'vec%dvalue%s' % (j, a), e_)
+	osw = make(switchTOP, 'over_sw' + s_, 875 + dx, 0)
+	connect(osw, 0, os_)
+	connect(osw, 1, ov)
+	setexpr(osw, 'index', "1 if %s and (parent().par.Grid == 'all' or (%s)) else 0" % (S % 'on', CUR))
+	nu = make(nullTOP, 'null_out' + s_, 1050 + dx, 0)
+	connect(nu, 0, osw)
+	o1 = make(outTOP, 'out%d' % (k + 1), 1225 + dx, 0)
+	setpar(o1, 'label', 'Screen %d' % (k + 1))
+	connect(o1, 0, nu)
 
 if comp.par.opviewer.mode == ParMode.CONSTANT:
 	comp.par.opviewer = './null_out'

@@ -8,7 +8,7 @@
 #   canvas_exec / side_exec (Panel Execute) y keys (Keyboard In) → util. Cerrada, no cocina ni calcula nada.
 
 comp = me.parent()
-VERSION = '1.0.0'
+VERSION = '1.1.0'
 
 
 def setpar(o, name, val):
@@ -86,7 +86,7 @@ if getattr(comp.par, 'Selopacity', None) is None:
 	p.default = p.val = 1
 	p.min, p.max, p.clampMin, p.clampMax, p.normMin, p.normMax = 0, 1, True, True, 0, 1
 page('Map').sort('Openeditor', *dict.fromkeys(p.tupletName for p in page('Map').pars if p.name != 'Openeditor'))
-TOP = ('Selname', 'Source', 'Selopacity', 'Soft', 'Cutinvert')
+TOP = ('Selname', 'Source', 'Outscreen', 'Selopacity', 'Soft', 'Cutinvert')
 page('Selected').sort(*TOP, *[p.name for p in page('Selected').pars if p.name not in TOP])
 comp.par.Testcard.startSection = True
 comp.par.Inx.startSection = True
@@ -105,6 +105,7 @@ import math
 
 SW, PW, TH = 232, 420, 34                              # anchos de la lista y de los parametros
 FLU, WHITE, GREY, CYAN = (0.863, 1.0, 0.18), (0.96, 0.96, 0.94), (0.45, 0.45, 0.42), (0.18, 0.95, 1.0)
+MAG = (1.0, 0.36, 0.96)                          # slices de otras pantallas en OUTPUT
 HANDLES = [(-1, -1), (0, -1), (1, -1), (1, 0), (1, 1), (0, 1), (-1, 1), (-1, 0)]
 ARROWS = {'left': (-1, 0), 'right': (1, 0), 'up': (0, -1), 'down': (0, 1)}
 VKEYS = {'left': 0x25, 'up': 0x26, 'right': 0x27, 'down': 0x28, 'space': 0x20}
@@ -135,15 +136,57 @@ def space(comp, tab):
 	return size(comp) if tab == 'out' else src_size(comp)
 
 
+def all_view(comp):
+	"""OUTPUT con todas las pantallas una al lado de otra."""
+	e = ed(comp)
+	return bool(e.get('all')) and e['tab'] == 'out' and nscreens(comp) > 1
+
+
+def layout(comp):
+	"""ALL: x de cada pantalla, sus tamaños y el del conjunto (px; arriba alineadas, con un hueco entre ellas)."""
+	zs = [size(comp, k) for k in range(nscreens(comp))]
+	gap = round(max(z[0] for z in zs) * 0.04)
+	xs, x = [], 0
+	for z in zs:
+		xs.append(x)
+		x += z[0] + gap
+	return xs, zs, (x - gap, max(z[1] for z in zs))
+
+
+def off(comp, k=None):
+	"""Donde empieza en la vista la pantalla k (la del elegido): solo en ALL."""
+	if not all_view(comp):
+		return 0, 0
+	xs = layout(comp)[0]
+	return xs[min(sel_screen(comp) if k is None else k, len(xs) - 1)], 0
+
+
+def vspace(comp):
+	"""Tamaño de lo que enseña el lienzo."""
+	return layout(comp)[2] if all_view(comp) else space(comp, ed(comp)['tab'])
+
+
+_SC = []                                             # pantalla que manda en size() mientras se dibuja o se busca en otra
+_size_b2 = size
+
+
+def size(comp, k=None):
+	return _size_b2(comp, _SC[-1] if k is None and _SC else k)
+
+
 def vkey(comp):
 	"""Cada entrada guarda su propio zoom."""
 	t = ed(comp)['tab']
-	return (t, get_geo(comp, sel(comp)).get('n', 0)) if t == 'in' else t
+	if all_view(comp):
+		return (t, 'all')
+	return (t, get_geo(comp, sel(comp)).get('n', 0)) if t == 'in' else (t, sel_screen(comp))
 
 
 def hidden(comp, g, tab):
-	"""En Input solo se ven los slices de la misma entrada que el elegido."""
-	return tab == 'in' and bool(g.get('k') or g.get('n', 0) != get_geo(comp, sel(comp)).get('n', 0))
+	"""En Input solo se ven los slices de la misma entrada que el elegido; en Output, los de su pantalla."""
+	if tab == 'out':
+		return g.get('sc', 0) != sel_screen(comp)
+	return bool(g.get('k') or g.get('n', 0) != get_geo(comp, sel(comp)).get('n', 0))
 
 
 def mates(comp):
@@ -158,24 +201,30 @@ def view(comp):
 	t = vkey(comp)
 	v = e['view'].get(t)
 	if v is None:
-		(W, H), (w, h) = space(comp, e['tab']), cv(comp)
+		(W, H), (w, h) = vspace(comp), cv(comp)
 		v = e['view'][t] = [W / 2, H / 2, max(min((w - 70) / W, (h - 110) / H), 0.01)]
 	return v
 
 
 def to_view(comp, p):
-	(cx, cy, z), (w, h) = view(comp), cv(comp)
-	return (p[0] - cx) * z + w / 2, (p[1] - cy) * z + h / 2
+	(cx, cy, z), (w, h), (ox, oy) = view(comp), cv(comp), off(comp)
+	return (p[0] + ox - cx) * z + w / 2, (p[1] + oy - cy) * z + h / 2
 
 
-def to_space(comp, x, y):
+def to_strip(comp, x, y):
 	(cx, cy, z), (w, h) = view(comp), cv(comp)
 	return (x - w / 2) / z + cx, (y - h / 2) / z + cy
 
 
+def to_space(comp, x, y):
+	"""Px de la pantalla del elegido (en ALL, quitando donde empieza)."""
+	(px, py), (ox, oy) = to_strip(comp, x, y), off(comp)
+	return px - ox, py - oy
+
+
 def zoom_at(comp, x, y, f):
 	v, (w, h) = view(comp), cv(comp)
-	p = to_space(comp, x, y)
+	p = to_strip(comp, x, y)
 	v[2] = min(max(v[2] * f, 0.02), 40.0)
 	v[0], v[1] = p[0] - (x - w / 2) / v[2], p[1] - (y - h / 2) / v[2]
 
@@ -256,6 +305,19 @@ def slice_at(comp, p):
 		g = get_geo(comp, k)
 		if not hidden(comp, g, tab) and inside(p, edge(comp, g, tab)):
 			return k
+	if all_view(comp):                               # en ALL, el de otra pantalla que haya debajo
+		(ox, oy), ns = off(comp), nscreens(comp)
+		for k in range(count(comp)):
+			g = get_geo(comp, k)
+			j = g.get('sc', 0)
+			if hidden(comp, g, tab) and j < ns:
+				o = off(comp, j)
+				_SC.append(j)
+				try:
+					if inside((p[0] + ox - o[0], p[1] + oy - o[1]), edge(comp, g, tab)):
+						return k
+				finally:
+					_SC.pop()
 	return None
 
 
@@ -442,7 +504,7 @@ def press(comp, btn, x, y):
 				e['picks'] = {k}
 		else:
 			pick(comp, j, sh)
-			d.update(kind='body', k=sel(comp), fresh=True, alt=al)
+			d.update(kind='body', k=sel(comp), fresh=True, alt=al, p=to_space(comp, x, y))   # en ALL puede ser de otra pantalla
 	if lock and d['kind'] in ('body', 'rect'):
 		d['kind'] = 'locked'
 	e['drag'] = d if d['kind'] else None
@@ -642,13 +704,32 @@ def nudge(comp, dx, dy):
 	draw(comp)
 
 
-def key(comp, name, on, sh, ct):
+def keep_time(comp):
+	"""Las flechas y el espacio tambien son atajos de TouchDesigner (un frame adelante / atras, pausa) y paraban el timeline:
+	se deja como estaba antes de pulsar, ahora y un frame despues (no se sabe quien recibe la tecla antes)."""
+	if 'play' in ed(comp):
+		restore_time(comp)
+		run("args[0].valid and args[0].op('util').module.restore_time(args[0])", comp, delayRef=op.TDResources, delayFrames=1)
+
+
+def restore_time(comp):
+	e, t = ed(comp), comp.time
+	if e['play']:
+		if not t.play:
+			t.play = True
+	elif t.frame != e['frame']:
+		t.frame = e['frame']
+
+
+def key(comp, name, on, sh, ct, al=False):
 	e = ed(comp)
 	if name in ARROWS or name == 'space':
+		if on:
+			keep_time(comp)
 		if not on:
 			e['held'].pop(name, None)
 			return
-		e['held'][name] = [0, 10.0 if sh else (0.1 if ct else 1.0)]
+		e['held'][name] = [0, 10.0 if al else (0.1 if ct else 1.0)]
 		if name in ARROWS:
 			s = e['held'][name][1]
 			nudge(comp, ARROWS[name][0] * s, ARROWS[name][1] * s)
@@ -844,6 +925,24 @@ def tool(comp, a, arg=None):
 		return step(comp, -1 if a == 'undo' else 1)
 	elif a == 'Source':
 		edit_par(comp, a, arg)
+	elif a == 'screen':
+		e['all'] = False
+		go_screen(comp, arg)
+	elif a == 'all':
+		if nscreens(comp) > 1:
+			e['all'], e['tab'], e['pts'], e['drag'] = True, 'out', set(), None
+	elif a == 'others':
+		e['others'] = not e.get('others', True)
+	elif a == 'addscreen':
+		if not comp.par.Lock.eval() and nscreens(comp) < NSC:
+			k = nscreens(comp)
+			comp.seq.Screen.numBlocks = k + 1
+			put(scp(comp, k, 'name'), 'Screen %d' % (k + 1))
+			put(scp(comp, k, 'on'), True)
+			put(scp(comp, k, 'data'), '')
+			sync(comp)
+			e['all'] = False
+			go_screen(comp, k)
 	elif a == 'Grid':
 		m = comp.par.Grid.menuNames
 		comp.par.Grid = m[(comp.par.Grid.menuIndex + 1) % len(m)]
@@ -862,6 +961,28 @@ def tool(comp, a, arg=None):
 		act(comp, a)
 	e['dirty'] = True
 	draw(comp)
+
+
+def go_screen(comp, k):
+	"""Pantalla k en la ventana: elige su primer slice; si no tiene, le pone uno a pantalla completa (un paso de deshacer)."""
+	e = ed(comp)
+	e['tab'], e['pts'], e['drag'] = 'out', set(), None
+	ks = [i for i in range(count(comp)) if sc_of(bp(comp, i, 'geo').eval()) == k]
+	if ks:
+		pick(comp, ks[0], None)
+	elif not comp.par.Lock.eval():
+		edit_selected(comp, SEL)
+		rs = rows(comp)
+		rs.insert(0, blank(new_name(rs), dump({'sc': k}) if k else ''))
+		ui.undo.startBlock('mapOUT Add Slice')
+		try:
+			write_rows(comp, rs, 0)
+		finally:
+			ui.undo.endBlock()
+		e['picks'] = {0}
+		commit(comp)
+	put(comp.par.Editscreen, str(k))
+	load_screen(comp)
 
 
 def edit_par(comp, name, v):
@@ -940,9 +1061,26 @@ def side_draw(comp):
 	x0, w = 10, SW - 21
 	h2 = (w - 6) / 2
 	y = 10
-	button('INPUT', x0, y, h2, 32, 'in', on=e['tab'] == 'in')
-	button('OUTPUT', x0 + h2 + 6, y, h2, 32, 'out', on=e['tab'] == 'out')
+	h3 = (w - 12) / 3 if 'chase_side' in globals() else h2       # con la pestaña CHASE (build5), tres
+	button('INPUT', x0, y, h3, 32, 'in', on=e['tab'] == 'in' and not e.get('chase'))
+	button('OUTPUT', x0 + h3 + 6, y, h3, 32, 'out', on=e['tab'] == 'out' and not e.get('chase'))
+	if h3 != h2:
+		button('CHASE', x0 + 2 * (h3 + 6), y, h3, 32, 'chase', on=bool(e.get('chase')))
 	y += 38
+	ns, sc0 = nscreens(comp), sel_screen(comp)
+	ALL = all_view(comp)
+	b4 = (w - (NSC + 1) * 4) / (NSC + 2)
+	button('All', x0, y, b4, 24, 'all', on=ALL, dim=ns < 2)                       # todas a la vez
+	for i in range(NSC):                             # pantallas: la del elegido encendida; + añade una
+		xi = x0 + (i + 1) * (b4 + 4)
+		if i < ns:
+			button('S%d' % (i + 1), xi, y, b4, 24, 'screen', i, on=i == sc0 and not ALL, dim=not screen_on(comp, i))
+		elif i == ns:
+			button('+', xi, y, b4, 24, 'addscreen', dim=lock)
+	y += 30
+	if ns > 1:
+		button('Other screens', x0, y, w, 24, 'others', on=e.get('others', True) and not ALL, dim=e['tab'] != 'out' or ALL)
+		y += 30
 	md, msk = mode_of(comp), is_mask(comp, sel(comp))
 	for i, (t, a) in enumerate((('Points', 'points'), ('Transform', 'transform'), ('Warp', 'warp'), ('Shape', 'shape'))):
 		button(t, x0 + (i % 2) * (h2 + 6), y + (i // 2) * 32, h2, 26, a, on=md == a, dim=(e['tab'] == 'in' and i in (0, 2)) or (msk and i == 2))
@@ -1000,12 +1138,17 @@ def side_draw(comp):
 		rect(x0 + 5, y + 4, 24, 19, (0.04, 0.04, 0.04), FLU if on else GREY)
 		label('On' if on else '—', x0 + 5, y + 4, 19, 24)
 		hits.append((x0, y, x0 + 32, y + 27, 'on', k))
+		gk = get_geo(comp, k)
+		tag = 'S%d ' % (gk.get('sc', 0) + 1) if ns > 1 else ''
 		if is_mask(comp, k):
-			label('mask', x0 + w - 44, y, 27)
+			tag += 'mask'
+			label(tag, x0 + w - 8 - tw(comp, tag), y, 27)
 			y += 30
 			continue
 		if any(s_['used'][1:]):                          # con varias entradas, cual enseña cada uno
-			label('in %d' % (get_geo(comp, k).get('n', 0) + 1), x0 + w - 60, y, 27)
+			tag += 'in %d' % (gk.get('n', 0) + 1)
+		if tag:
+			label(tag.strip(), x0 + w - 36 - tw(comp, tag.strip()), y, 27)
 		rect(x0 + w - 29, y + 4, 24, 19, CYAN if solo else (0.04, 0.04, 0.04), (0.02, 0.02, 0.02) if solo else GREY)
 		label('S', x0 + w - 29, y + 4, 19, 24)
 		hits.append((x0 + w - 32, y, x0 + w, y + 27, 'solo', k))
@@ -1044,7 +1187,11 @@ def canvas_draw(comp):
 	e, items, txt = ed(comp), [], []
 	tab, (W, H), (w, h) = e['tab'], space(comp, e['tab']), cv(comp)
 	vx, vy, z = view(comp)
-	V = lambda p: ((p[0] - vx) * z + w / 2, (p[1] - vy) * z + h / 2)
+	ALL, (ox, oy) = all_view(comp), off(comp)
+
+	def V(p, o=None):
+		o = o or (ox, oy)
+		return (p[0] + o[0] - vx) * z + w / 2, (p[1] + o[1] - vy) * z + h / 2
 
 	def line(a, b, col, al=1.0, t=1.0):
 		items.append((a + b, col + (al,), (0.0, t, 0.0, 0.0)))
@@ -1054,9 +1201,11 @@ def canvas_draw(comp):
 		items.append(((x - 5, y - 10, x + m + 5, y + 10), col + (al,), (3.0, 0.0, 0.0, 0.0)))
 		txt.append((round(x), round(h - y - 5), t))
 
-	a, b, c, d = V((0, 0)), V((W, 0)), V((W, H)), V((0, H))
-	for p, q in ((a, b), (b, c), (c, d), (d, a)):
-		line(p, q, GREY, 0.9)
+	frames = [(j, (x_, 0), z_) for j, (x_, z_) in enumerate(zip(*layout(comp)[:2]))] if ALL else [(None, (ox, oy), (W, H))]
+	for j, o, (W_, H_) in frames:                    # el marco de cada pantalla (en ALL, con su nombre)
+		a, b, c, d = V((0, 0), o), V((W_, 0), o), V((W_, H_), o), V((0, H_), o)
+		for p, q in ((a, b), (b, c), (c, d), (d, a)):
+			line(p, q, FLU if j == sel_screen(comp) else GREY, 0.9 if j == sel_screen(comp) else 0.7)
 	k0, ps = sel(comp), picks(comp)
 	g0 = get_geo(comp, k0)
 	w0 = get_w(g0)
@@ -1065,15 +1214,31 @@ def canvas_draw(comp):
 	if e.get('dims') != dims:                        # otra malla: los puntos elegidos ya no son esos
 		e['dims'], e['pts'] = dims, set()
 	order = [k for k in range(count(comp) - 1, -1, -1) if k != k0] + [k0]
+	sc0, ns = sel_screen(comp), nscreens(comp)
+	if tab == 'out':                                 # los de otras pantallas, debajo
+		order.sort(key=lambda k: get_geo(comp, k).get('sc', 0) == sc0)
 	names = []
 	for k in order:
 		g = get_geo(comp, k)
+		other = False
 		if hidden(comp, g, tab):
-			continue
-		o = [V(p) for p in edge(comp, g, tab)]
+			if not (tab == 'out' and (ALL or e.get('others', True)) and g.get('sc', 0) < ns):
+				continue
+			other = True                             # de otra pantalla: solo su borde, en magenta (no se coge)
+		if other and ALL:                            # en su pantalla, en su sitio
+			j = g.get('sc', 0)
+			_SC.append(j)
+			try:
+				o = [V(p, off(comp, j)) for p in edge(comp, g, tab)]
+			finally:
+				_SC.pop()
+		else:
+			o = [V(p) for p in edge(comp, g, tab)]
 		on = bool(bp(comp, k, 'on').eval())
 		col, al, t = (FLU, 1.0, 2.0) if k == k0 else ((FLU, 0.7, 1.0) if k in ps else ((CYAN if g.get('k') else WHITE) if on else GREY, 0.8 if on else 0.5, 1.0))
-		if g.get('o') and not g.get('k'):                    # el slice entero, flojo, detras de su recorte
+		if other:
+			col, al, t = MAG, 0.75 if on else 0.35, 1.0
+		if g.get('o') and not g.get('k') and not other:                    # el slice entero, flojo, detras de su recorte
 			b_ = [V(p) for p in border(comp, g, tab)]
 			for i in range(len(b_)):
 				line(b_[i], b_[(i + 1) % len(b_)], FLU if k == k0 else WHITE, 0.4 if k == k0 else 0.2)
@@ -1087,7 +1252,7 @@ def canvas_draw(comp):
 		for i in range(len(o)):
 			line(o[i], o[(i + 1) % len(o)], col, al, t)
 		x, y, bw, bh = box(o)
-		nm = bp(comp, k, 'name').eval() or 'Slice'
+		nm = ('S%d · ' % (g.get('sc', 0) + 1) if other and not ALL else '') + (bp(comp, k, 'name').eval() or 'Slice')
 		if not (k == k0 and dims) and bw > tw(comp, nm) + 20 and bh > 40 and -50 < x < w + 50 and -50 < y < h + 50:
 			names.append((nm, x - tw(comp, nm) / 2, y))
 	for j, b in enumerate(blends(g0, src_size(comp)) if g0.get('e') and not g0.get('k') else ()):      # donde acaba la fusion
@@ -1145,13 +1310,20 @@ def canvas_draw(comp):
 	elif md == 'shape':
 		hint = 'Drag a point · Small dots: drag to add one · Delete: remove · C: curved or corner · Drag an empty area: select'
 	elif dims:
-		hint = 'Drag a point · Drag an empty area: select points · Ctrl+A: all · Arrows: move them' + (' · Blue handles: bend the curve' if w0['m'] else '')
+		hint = 'Drag a point · Drag an empty area: select points · Ctrl+A: all · Arrows: move them (Alt x10, Ctrl x0.1)' + (' · Blue handles: bend the curve' if w0['m'] else '')
 	elif tab == 'out' and e['mode'] == 'points':
 		n = len(e['pts'])
-		hint = 'Drag a corner or the slice · Shift-click: more corners · Arrows: %s' % ('move the corner%s' % ('' if n == 1 else 's') if n else 'move the slice')
+		hint = 'Drag a corner or the slice · Shift-click: more corners · Arrows: %s (Alt x10, Ctrl x0.1)' % ('move the corner%s' % ('' if n == 1 else 's') if n else 'move the slice')
 	else:
 		hint = 'Drag, resize or rotate · Shift: straight / keep ratio · Alt: from the center, or copy · Ctrl: no snap'
-	text('%s   %d x %d   %d%%' % ('INPUT' if tab == 'in' else 'OUTPUT', W, H, round(view(comp)[2] * 100)), 14, 20)
+	where = 'INPUT %d' % (g0.get('n', 0) + 1) if tab == 'in' else 'OUTPUT · ' + ('ALL SCREENS · ' if ALL else '') + screen_name(comp, sel_screen(comp)).upper()
+	text('%s   %d x %d   %d%%' % (where, W, H, round(view(comp)[2] * 100)), 14, 20)
+	if ALL:                                          # nombre de cada pantalla encima de su marco
+		for j, o, (W_, H_) in frames:
+			x_, y_ = V((0, 0), o)
+			nm = 'S%d · %s' % (j + 1, screen_name(comp, j))
+			if y_ > 40:
+				text(nm, x_, y_ - 16)
 	text(hint, 14, h - 18)
 	table(comp.op('canvas_spec'), txt, comp.op('ed_state')['k'].eval())
 	s = state(comp)
@@ -1167,12 +1339,24 @@ def draw(comp):
 	if not e['open']:
 		return
 	e['dirty'] = False
-	st, v, (W, H) = comp.op('ed_state'), view(comp), space(comp, e['tab'])
+	st, v, (W, H) = comp.op('ed_state'), view(comp), vspace(comp)
+	ALL = all_view(comp)
+	if ALL:                                          # la imagen de ALL: cada pantalla en su rect (uv, y hacia arriba), max. 1280 px
+		xs, zs, _ = layout(comp)
+		r = comp.op('ed_allr').par
+		for j in range(NSC):
+			x0, x1, y0 = (xs[j] / W, (xs[j] + zs[j][0]) / W, 1 - zs[j][1] / H) if j < len(xs) else (0.0, 0.0, 1.0)
+			for i, x in enumerate((x0, y0, x1, 1.0)):
+				put(getattr(r, 'const%dvalue' % (j * 4 + i)), x)
+		k_ = min(1280 / W, 1280 / H, 1.0)
+		setc(st, 'aw', max(int(W * k_), 1))
+		setc(st, 'ah', max(int(H * k_), 1))
+	setc(st, 'all', 1 if ALL else 0)
 	s = state(comp)
 	s['items'], s['boxes'] = canvas_draw(comp), side_draw(comp)
 	for n, x in (('cx', v[0]), ('cy', v[1]), ('z', v[2]), ('w', W), ('h', H), ('out', 1 if e['tab'] == 'out' else 0),
-				 ('items', s['nitems']), ('boxes', s['boxes'].shape[1]), ('tick', (st['tick'].eval() + 1) % 1000000), ('src', get_geo(comp, sel(comp)).get('n', 0)),
-				 ('grid', comp.par.Griddiv.eval() if comp.par.Grid.eval() == 'window' or (comp.par.Grid.eval() == 'all' and e['tab'] == 'in') else 0)):
+				 ('items', s['nitems']), ('boxes', s['boxes'].shape[1]), ('tick', (st['tick'].eval() + 1) % 1000000), ('src', get_geo(comp, sel(comp)).get('n', 0)), ('scr', sel_screen(comp)),
+				 ('grid', 0 if ALL else comp.par.Griddiv.eval() if comp.par.Grid.eval() == 'window' or (comp.par.Grid.eval() == 'all' and e['tab'] == 'in') else 0)):
 		setc(st, n, x)
 
 
@@ -1236,6 +1420,7 @@ def point(comp):
 				on = 1
 				put(st.const0value, x / W)
 				put(st.const1value, y / H)
+				put(st.const3value, sel_screen(comp))
 	put(st.const2value, on)
 
 
@@ -1285,6 +1470,8 @@ def ed_tick(comp):
 			w.val = 0
 	if fit_panels(comp):
 		e['dirty'] = True
+	if not e['held']:                                # como estaba el timeline antes de pulsar una flecha o el espacio
+		e['play'], e['frame'] = comp.time.play, comp.time.frame
 	for n in list(e['held']):
 		if not down(n):
 			e['held'].pop(n)
@@ -1293,6 +1480,8 @@ def ed_tick(comp):
 		t[0] += 1
 		if n in ARROWS and t[0] > 20 and t[0] % 2 == 0:
 			nudge(comp, ARROWS[n][0] * t[1], ARROWS[n][1] * t[1])
+	if e['held'] and 'play' in e:                    # la repeticion de la tecla vuelve a llegar a TD
+		restore_time(comp)
 	if e['dirty']:
 		draw(comp)
 
@@ -1333,8 +1522,8 @@ def sync(comp):
 	_sync_b1(comp)
 	state(comp)['mark'] = 0
 	e = ed(comp)
-	if state(comp).get('spaces') != (state(comp)['in'], size(comp)):
-		state(comp)['spaces'] = (state(comp)['in'], size(comp))
+	if state(comp).get('spaces') != (state(comp)['in'], sizes(comp)):
+		state(comp)['spaces'] = (state(comp)['in'], sizes(comp))
 		e['view'] = {}
 	e['dirty'] = True
 
@@ -1376,7 +1565,7 @@ ex.text = ex.text.replace("module.sync(me.parent())", "module.on_start(me.parent
 # 3. Estado y datos
 # ---------------------------------------------------------------------------
 X, Y = -400, -700
-CH = (('tick', 0), ('cw', 868), ('ch', 820), ('cx', 640), ('cy', 360), ('z', 0.6), ('w', 1280), ('h', 720), ('out', 1), ('items', 1), ('boxes', 1), ('k', 1), ('src', 0), ('grid', 0))
+CH = (('tick', 0), ('cw', 868), ('ch', 820), ('cx', 640), ('cy', 360), ('z', 0.6), ('w', 1280), ('h', 720), ('out', 1), ('items', 1), ('boxes', 1), ('k', 1), ('src', 0), ('grid', 0), ('scr', 0), ('all', 0), ('aw', 1280), ('ah', 720))
 st = make(constantCHOP, 'ed_state', X, Y)
 have = [getattr(st.par, 'const%dname' % k).eval() for k in range(st.seq.const.numBlocks)]
 if have != [c[0] for c in CH]:
@@ -1486,7 +1675,59 @@ connect(src, 0, comp.op('src_sw'))
 connect(src, 1, comp.op('null_out'))
 for k in (2, 3, 4):
 	connect(src, k, comp.op('src_sw%d' % k))
-setexpr(src, 'index', "1 if op('ed_state')['out'] else (0, 2, 3, 4)[int(op('ed_state')['src'])]")
+for k in (2, 3, 4):                                  # 5 … 7: la salida de las pantallas 2 … 4
+	connect(src, k + 3, comp.op('null_out%d' % k))
+NSC = 4
+ar = make(constantCHOP, 'ed_allr', X + 175, Y - 750)            # ALL: rect de cada pantalla en la imagen (x0 y0 x1 y1, uv)
+if ar.seq.const.numBlocks != 4 * NSC:
+	ar.seq.const.numBlocks = 4 * NSC
+	for j in range(NSC):
+		for i, a in enumerate('abcd'):
+			setpar(ar, 'const%dname' % (j * 4 + i), '%s%d' % (a, j))
+			setpar(ar, 'const%dvalue' % (j * 4 + i), 0)
+ALLPIX = '''// ALL: las pantallas una al lado de otra, cada una en su rect (uv); fuera, el gris del lienzo.
+uniform vec4 uR0;
+uniform vec4 uR1;
+uniform vec4 uR2;
+uniform vec4 uR3;
+out vec4 fragColor;
+vec4 at(int i, vec4 r, vec2 uv) {
+	vec2 q = (uv - r.xy) / max(r.zw - r.xy, vec2(1e-6));
+	if (i == 0) return texture(sTD2DInputs[0], q);
+	if (i == 1) return texture(sTD2DInputs[1], q);
+	if (i == 2) return texture(sTD2DInputs[2], q);
+	return texture(sTD2DInputs[3], q);
+}
+void main() {
+	vec2 uv = vUV.st;
+	vec4 c = vec4(0.075, 0.075, 0.07, 1.0);
+	vec4 R[4] = vec4[4](uR0, uR1, uR2, uR3);
+	for (int i = 0; i < 4; i++) {
+		vec4 r = R[i];
+		if (r.z > r.x && uv.x >= r.x && uv.x < r.z && uv.y >= r.y && uv.y <= r.w)
+			c = vec4(at(i, r, uv).rgb, 1.0);
+	}
+	fragColor = TDOutputSwizzle(c);
+}
+'''
+text_dat('ed_all_pixel', X + 350, Y - 870, ALLPIX, 'glsl')
+ga = make(glslmultiTOP, 'ed_all', X + 350, Y - 750)
+for k in range(NSC):
+	connect(ga, k, comp.op('null_out' + ('' if k == 0 else str(k + 1))))
+setpar(ga, 'pixeldat', 'ed_all_pixel')
+setpar(ga, 'outputresolution', 'custom')
+setexpr(ga, 'resolutionw', "int(op('ed_state')['aw'])")
+setexpr(ga, 'resolutionh', "int(op('ed_state')['ah'])")
+setpar(ga, 'format', 'rgba8fixed')
+setpar(ga, 'inputfiltertype', 'mipmap')
+undock(ga, ('ed_all_pixel',))
+ga.seq.vec.numBlocks = NSC
+for j in range(NSC):
+	setpar(ga, 'vec%dname' % j, 'uR%d' % j)
+	for i, a in enumerate('xyzw'):
+		setexpr(ga, 'vec%dvalue%s' % (j, a), "op('ed_allr')['%s%d']" % ('abcd'[i], j))
+connect(src, 8, ga)
+setexpr(src, 'index', "8 if op('ed_state')['out'] and op('ed_state')['all'] else (1, 5, 6, 7)[int(op('ed_state')['scr'])] if op('ed_state')['out'] else (0, 2, 3, 4)[int(op('ed_state')['src'])]")
 
 
 def text_top(name, spec, x, y):
@@ -1695,14 +1936,14 @@ for name, target, code, vals, hold, x in (('tabs_exec', 'editor/tabs/tab_*', TAB
 
 cb = text_dat('keys_callbacks', X + 1400, Y - 30, '''# keys (Keyboard In): solo con el lienzo de la ventana activo
 def onKey(dat, key, character, alt, lAlt, rAlt, ctrl, lCtrl, rCtrl, shift, lShift, rShift, state, *rest):
-	op('util').module.key(me.parent(), key, bool(state), bool(shift), bool(ctrl))
+	op('util').module.key(me.parent(), key, bool(state), bool(shift), bool(ctrl), bool(alt))
 	return
 
 def onShortcut(dat, shortcutName, *rest):
 	return
 ''')
 kb = make(keyboardinDAT, 'keys', X + 1400, Y - 150)
-for n, v in (('callbacks', 'keys_callbacks'), ('keys', 'left right up down space esc delete backspace a z y d i o p t w h c m s f g x'), ('shortcuts', ''),
+for n, v in (('callbacks', 'keys_callbacks'), ('keys', 'left right up down space esc delete backspace a z y d i o p t w h c m s f g x k n'), ('shortcuts', ''),
 			 ('panels', 'editor/canvas'), ('perform', False), ('maxlines', 2), ('clamp', True), ('active', True)):
 	setpar(kb, n, v)
 undock(kb, ('keys_callbacks',))

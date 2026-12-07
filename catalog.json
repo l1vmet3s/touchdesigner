@@ -1160,20 +1160,31 @@
   {
    "name": "mapOUT",
    "cat": "OUT",
-   "version": "1.0.0",
+   "version": "1.1.0",
    "file": "tox/OUT/mapOUT.tox",
-   "size": 83542,
-   "sha256": "7974b4ba6e9c55c28a88eab2df61fe2ba62ab0fa6351201a4aae444b04f0ca41",
+   "size": 150918,
+   "sha256": "b395d50f1e9dbb64b61790e025a357fb5d852d15ac7fadaea8c4a75d01ddd8bc",
    "what": {
-    "ca": "Mapping de projecció: col·loca la imatge sobre façanes, caixes o columnes arrossegant les cantonades, amb corbes, màscares i fusió entre projectors.",
-    "es": "Mapping de proyección: coloca la imagen sobre fachadas, cajas o columnas arrastrando las esquinas, con curvas, máscaras y fusión entre proyectores.",
-    "en": "Projection mapping: fit the image onto façades, boxes or columns by dragging corners, with curves, masks and blending between projectors."
+    "ca": "Mapping de projecció: col·loca la imatge sobre façanes, caixes o columnes arrossegant les cantonades, amb corbes, màscares i fusió entre projectors, fins a quatre pantalles i trossos que s'encenen a tempo.",
+    "es": "Mapping de proyección: coloca la imagen sobre fachadas, cajas o columnas arrastrando las esquinas, con curvas, máscaras y fusión entre proyectores, hasta cuatro pantallas y trozos que se encienden a tempo.",
+    "en": "Projection mapping: fit the image onto façades, boxes or columns by dragging corners, with curves, masks and blending between projectors, up to four screens and pieces that light up in tempo."
    },
-   "date": "2026-12-04",
+   "date": "2026-12-07",
    "news": {
-    "ca": "Mòdul nou. Mapping de projecció amb finestra pròpia: trossos d'imatge amb les quatre cantonades en perspectiva, corbes, retalls, màscares, color i fusió entre projectors. Cada sala es desa en un fitxer.",
-    "es": "Módulo nuevo. Mapping de proyección con ventana propia: trozos de imagen con las cuatro esquinas en perspectiva, curvas, recortes, máscaras, color y fusión entre proyectores. Cada sala se guarda en un archivo.",
-    "en": "New module. Projection mapping with its own window: pieces of image with four-corner perspective, curves, cut-outs, masks, colour and blending between projectors. Each venue is saved to a file."
+    "ca": "Fins a quatre pantalles en un sol mòdul, cadascuna amb la seva sortida, i la vista All per veure-les juntes a la finestra. I Chase: els trossos s'encenen per passos a tempo, amb el cop de l'àudio o a mà (per columnes, files, des del centre, a l'atzar o amb passos propis), amb fosa i ecos; a la pestanya CHASE fas cada pas clicant els trossos.",
+    "es": "Hasta cuatro pantallas en un solo módulo, cada una con su salida, y la vista All para verlas juntas en la ventana. Y Chase: los trozos se encienden por pasos a tempo, con el golpe del audio o a mano (por columnas, filas, desde el centro, al azar o con pasos propios), con fundido y ecos; en la pestaña CHASE haces cada paso pinchando los trozos.",
+    "en": "Up to four screens in one module, each with its own output, and the All view to see them together in the window. And Chase: the pieces light up step by step in tempo, on the audio hit or by hand (by columns, rows, from the centre, at random or with your own steps), with fades and echoes; in the CHASE tab you build each step by clicking the pieces."
+   },
+   "note": {
+    "ca": "Les fletxes amb Alt mouen 10 px (abans era amb Shift). El que tenies a la pàgina `Output` passa a la pantalla 1: revisa-ho després d'actualitzar.",
+    "es": "Las flechas con Alt mueven 10 px (antes era con Shift). Lo que tenías en la página `Output` pasa a la pantalla 1: revísalo después de actualizar.",
+    "en": "Arrows with Alt now move 10 px (it used to be Shift). What you had on the `Output` page moves to screen 1: check it after updating."
+   },
+   "care": {
+    "before": "1.1.0",
+    "ca": "La pàgina `Output` ara és la de cada pantalla: comprova que la resolució, el color del projector i la fusió de la pantalla 1 són els que tenies.",
+    "es": "La página `Output` ahora es la de cada pantalla: comprueba que la resolución, el color del proyector y la fusión de la pantalla 1 son los que tenías.",
+    "en": "The `Output` page now belongs to each screen: check that screen 1's resolution, projector colour and blending are the ones you had."
    }
   },
   {
