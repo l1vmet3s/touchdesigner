@@ -459,28 +459,33 @@
   {
    "name": "city3D",
    "cat": "3D",
-   "version": "1.1.1",
+   "version": "1.2.0",
    "file": "tox/3D/city3D.tox",
-   "size": 187118,
-   "sha256": "b8fc9cc67642eb9b81ef6da8a6cd2c293ed0d4fd2cebef8794d6a56ced9eb32d",
+   "size": 211446,
+   "sha256": "088c223f45477b44c262f431bcad178e0ba9ea1c4f0941f8f2c6a4ef56667cee",
    "what": {
-    "ca": "Una ciutat que es genera sola, en isomètrica, com a skyline o en perspectiva: torres rectes i corbes, parcs i avingudes, finestres que s'encenen i edificis que creixen amb el ritme.",
-    "es": "Una ciudad que se genera sola, en isométrica, como skyline o en perspectiva: torres rectas y curvas, parques y avenidas, ventanas que se encienden y edificios que crecen con el ritmo.",
-    "en": "A self-generating city in isometric, skyline or perspective view: straight and curved towers, parks and avenues, windows that light up and buildings that grow to the rhythm."
+    "ca": "Una ciutat que es genera sola, en isomètrica, com a skyline o en perspectiva: torres rectes i corbes amb parets de maó o de pedra i escales d'incendis, parcs i avingudes, finestres que s'encenen i edificis que creixen amb el ritme.",
+    "es": "Una ciudad que se genera sola, en isométrica, como skyline o en perspectiva: torres rectas y curvas con paredes de ladrillo o de piedra y escaleras de incendios, parques y avenidas, ventanas que se encienden y edificios que crecen con el ritmo.",
+    "en": "A self-generating city in isometric, skyline or perspective view: straight and curved towers with brick or stone walls and fire escapes, parks and avenues, windows that light up and buildings that grow to the rhythm."
    },
-   "date": "2026-12-03",
+   "date": "2026-12-08",
    "news": {
-    "ca": "Els mòduls que escolten el so gasten menys quan no hi ha cap audioCTRL al projecte, el troben sols quan n'afegeixes un i ja no dibuixen línies entre ells a la xarxa.",
-    "es": "Los módulos que escuchan el sonido gastan menos cuando no hay ningún audioCTRL en el proyecto, lo encuentran solos cuando añades uno y ya no dibujan líneas entre ellos en la red.",
-    "en": "Modules that listen to sound use less when there is no audioCTRL in the project, find it on their own once you add one, and no longer draw lines between each other in the network."
+    "ca": "Va molt més fluida (la meitat de CPU i menys GPU amb la mateixa imatge). Pàgina nova `Walls`: parets llises, de maó, de pedra, de plaques, de lames o de gresite, i escales d'incendis en zigzag a les façanes. De nit amb `Drift`, les finestres enceses ja no salten. Les avingudes diagonals ja no hi són.",
+    "es": "Va mucho más fluida (la mitad de CPU y menos GPU con la misma imagen). Página nueva `Walls`: paredes lisas, de ladrillo, de piedra, de placas, de lamas o de gresite, y escaleras de incendios en zigzag en las fachadas. De noche con `Drift`, las ventanas encendidas ya no saltan. Las avenidas diagonales ya no están.",
+    "en": "Runs much smoother (half the CPU and less GPU with the same image). New `Walls` page: smooth, brick, stone, panel, siding or tile walls, and zigzag fire escapes on the façades. At night with `Drift`, lit windows no longer jump around. Diagonal avenues are gone."
    },
    "note": {
-    "ca": "Tots surten amb l'àudio apagat. Canvia'ls tots alhora al projecte: la millora es nota quan no en queda cap d'antic.",
-    "es": "Todos salen con el audio apagado. Cámbialos todos a la vez en el proyecto: la mejora se nota cuando no queda ninguno antiguo.",
-    "en": "They all ship with audio off. Replace them all at once in your project: the gain shows when no old one is left."
+    "ca": "Una ciutat amb avingudes diagonals surt sense. Amb libraryCTRL, `Walls` entra llisa i sense escales; el `.tox` nou en porta.",
+    "es": "Una ciudad con avenidas diagonales sale sin ellas. Con libraryCTRL, `Walls` entra lisa y sin escaleras; el `.tox` nuevo las trae.",
+    "en": "A city with diagonal avenues comes out without them. With libraryCTRL, `Walls` comes in smooth and without fire escapes; the new `.tox` has them on."
+   },
+   "care": {
+    "before": "1.2.0",
+    "ca": "Les avingudes diagonals ja no hi són: una ciutat que en tenia surt sense, i els mapatges de midiCTRL a `Diagonal Avenues`, `Diagonal Angle` i `Diagonal Width` deixen de funcionar.",
+    "es": "Las avenidas diagonales ya no están: una ciudad que las tenía sale sin ellas, y los mapeos de midiCTRL a `Diagonal Avenues`, `Diagonal Angle` y `Diagonal Width` dejan de funcionar.",
+    "en": "Diagonal avenues are gone: a city that had them comes out without them, and midiCTRL mappings to `Diagonal Avenues`, `Diagonal Angle` and `Diagonal Width` stop working."
    },
    "neutral": {
-    "Diagonals": 0,
     "Wround": 0,
     "Woval": 0,
     "Wrounded": 0,
@@ -494,7 +499,14 @@
     "Wwdiamond": 0,
     "Parkchance": 0,
     "Plazachance": 0,
-    "Wwrect": 1
+    "Wwrect": 1,
+    "Wallsmooth": 1,
+    "Wallbrick": 0,
+    "Wallstone": 0,
+    "Wallpanel": 0,
+    "Wallsiding": 0,
+    "Walltile": 0,
+    "Fireescape": 0
    }
   },
   {

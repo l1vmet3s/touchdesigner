@@ -1,5 +1,5 @@
 # city3D — build6: preparación para exportar
-# Ejecutar DENTRO del COMP al final (build1 → build5 → build7 → build10 → build6). Idempotente.
+# Ejecutar DENTRO del COMP al final (build1 → build5 → build7 → build10 → build11 → build12 → build6). Idempotente.
 #
 #   - borra DATs acoplados sin uso; coloca los build* y comprueba solapes
 #   - default = valor actual (salvo pulsos, solo lectura y expresiones) + defaults fijos
@@ -7,7 +7,7 @@
 # Exportar desde una COPIA de la instancia del autor (sus valores pasan a default), sin entradas.
 
 comp = me.parent()
-VERSION = '1.1.1'
+VERSION = '1.2.0'
 
 OP_STYLES = ('OP', 'TOP', 'CHOP', 'SOP', 'DAT', 'COMP', 'MAT', 'POP', 'Object', 'PanelCOMP')
 refs = set()
@@ -33,10 +33,15 @@ for i, n in enumerate(('build1', 'build2', 'build3', 'build4', 'build5', 'build7
 	b = comp.op(n)
 	if b is not None:
 		b.nodeX, b.nodeY = -1300 + i * 175, 1350
+for i, n in enumerate(('build11', 'build12')):              # 1.2: una fila encima
+	b = comp.op(n)
+	if b is not None:
+		b.nodeX, b.nodeY = -1300 + i * 175, 1500
 
-# 1.1: lo que añaden las fases 6-9, en filas propias debajo de la red
-NEW = ('shape_', 'curve_', 'park_', 'diag_', 'blk_')
-low = min(o.nodeY for o in comp.children if not o.name.startswith(NEW))
+# 1.1: lo que añaden las fases 6-9, en filas propias debajo de la red (1.2: y los uniforms y pasadas de la fase 10)
+NEW = ('shape_', 'curve_', 'park_', 'diag_', 'blk_', ('ustat', 'udyn', 'ucam', 'uni_'), ('vbox_', 'ring_'))
+FLAT = tuple(x for pre in NEW for x in ((pre,) if isinstance(pre, str) else pre))
+low = min(o.nodeY for o in comp.children if not o.name.startswith(FLAT))
 for r, pre in enumerate(NEW):
 	for i, o in enumerate(sorted((o for o in comp.children if o.dock is None and o.name.startswith(pre)), key=lambda o: o.name)):
 		o.nodeX, o.nodeY = -1300 + i * 200, low - 250 - r * 200
@@ -60,7 +65,7 @@ for name, label, val in (('Version', 'Version', VERSION),
 	p = pg.appendStr(name, label=label)[0]
 	p.default = p.val = val
 	p.readOnly = True
-order = ['City', 'Buildings', 'Facades', 'Roofs', 'Parks', 'Streets', 'Look', 'Colors', 'Night', 'Motion', 'Drift', 'Map', 'Shadows',
+order = ['City', 'Buildings', 'Facades', 'Walls', 'Roofs', 'Parks', 'Streets', 'Look', 'Colors', 'Night', 'Motion', 'Drift', 'Map', 'Shadows',
 	'Camera', 'Time', 'Audio', 'Modulate', 'Output', 'About']
 try:
 	comp.sortCustomPages(*[n for n in order if n in [pg.name for pg in comp.customPages]])
@@ -69,8 +74,7 @@ except Exception as e:
 
 # defaults fijos (requisito): en frío sin audio; Project como el resto de generadores. Band Heights sigue al audio:
 # con Audio Off las bandas valen 0 y la ciudad cargaría plana (como #442), así que va a 0.
-# Diagonal Angle a 0 en la instancia del autor (con 0 diagonales): al activarlas saldrían rectas.
-FIXED = {'Audio': False, 'Outres': 'project', 'Bandheights': 0.0, 'Diagonalangle': 35.0}
+FIXED = {'Audio': False, 'Outres': 'project', 'Bandheights': 0.0}
 for name, v in FIXED.items():
 	p = getattr(comp.par, name)
 	p.mode = ParMode.CONSTANT
