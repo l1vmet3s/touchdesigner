@@ -194,6 +194,30 @@
    }
   },
   {
+   "name": "metroGEN",
+   "cat": "GEN",
+   "version": "1.0.0",
+   "file": "tox/GEN/metroGEN.tox",
+   "size": 200886,
+   "sha256": "12b5a2280590df4b8a0dacbb6056422790147e3134be2f184090b32a7882b1a1",
+   "what": {
+    "ca": "Plànols de metro que es dibuixen sols: línies de colors, estacions, noms i trens que hi circulen. Xarxes inventades o ciutats reals (Barcelona, París, Londres, Nova York, Berlín, Madrid) i, amb internet, qualsevol altra.",
+    "es": "Planos de metro que se dibujan solos: líneas de colores, estaciones, nombres y trenes que circulan. Redes inventadas o ciudades reales (Barcelona, París, Londres, Nueva York, Berlín, Madrid) y, con internet, cualquier otra.",
+    "en": "Metro maps that draw themselves: coloured lines, stations, names and trains running on them. Invented networks or real cities (Barcelona, Paris, London, New York, Berlin, Madrid) and, online, any other."
+   },
+   "date": "2026-12-09",
+   "news": {
+    "ca": "Mòdul nou. Plànols de metro que es dibuixen a tempo, amb trens que paren a les estacions, noms de parada i de línia i una càmera que salta d'un lloc a un altre o segueix un tren. Xarxes inventades, sis ciutats a dins del mòdul i, amb internet, qualsevol altra ciutat d'OpenStreetMap.",
+    "es": "Módulo nuevo. Planos de metro que se dibujan a tempo, con trenes que paran en las estaciones, nombres de parada y de línea y una cámara que salta de un sitio a otro o sigue a un tren. Redes inventadas, seis ciudades dentro del módulo y, con internet, cualquier otra ciudad de OpenStreetMap.",
+    "en": "New module. Metro maps that draw themselves in tempo, with trains that stop at the stations, station and line names, and a camera that jumps between places or follows a train. Invented networks, six cities built in and, online, any other city from OpenStreetMap."
+   },
+   "note": {
+    "ca": "Les dades de les ciutats són d'OpenStreetMap (© OpenStreetMap contributors, llicència ODbL). Les ciutats que busquis es guarden a Documents\\l1vmet3s_av\\metroGEN, no dins del projecte.",
+    "es": "Los datos de las ciudades son de OpenStreetMap (© OpenStreetMap contributors, licencia ODbL). Las ciudades que busques se guardan en Documentos\\l1vmet3s_av\\metroGEN, no dentro del proyecto.",
+    "en": "City data comes from OpenStreetMap (© OpenStreetMap contributors, ODbL licence). Cities you search for are saved in Documents\\l1vmet3s_av\\metroGEN, not inside the project."
+   }
+  },
+  {
    "name": "typeGEN",
    "cat": "GEN",
    "version": "1.2.1",
