@@ -534,6 +534,25 @@
    }
   },
   {
+   "name": "building3D",
+   "cat": "3D",
+   "version": "1.0.0",
+   "file": "tox/3D/building3D.tox",
+   "size": 186702,
+   "sha256": "fc32d8a98e1c3af04e71224cb63b708e04e15d16afa755f3bb524ff5bf38766c",
+   "what": {
+    "ca": "Un sol edifici que es genera sol, amb detall de maqueta: volums rectes i corbs, balcons, lames, cúpules, voltes i agulles, escales d'incendis i de cargol, ascensors de vidre i una parcel·la. Es construeix a tempo planta a planta mentre la càmera hi gira al voltant.",
+    "es": "Un solo edificio que se genera solo, con detalle de maqueta: volúmenes rectos y curvos, balcones, lamas, cúpulas, bóvedas y agujas, escaleras de incendios y de caracol, ascensores de cristal y una parcela. Se construye a tempo planta a planta mientras la cámara gira a su alrededor.",
+    "en": "A single self-generating building with scale-model detail: straight and curved volumes, balconies, fins, domes, vaults and spires, fire escapes and spiral stairs, glass lifts and a ground plot. It builds itself floor by floor in tempo while the camera circles around it."
+   },
+   "date": "2026-12-11",
+   "news": {
+    "ca": "Mòdul nou. Un edifici procedural en 3D amb detall de maqueta (balcons, lames, cobertes de set tipus, escales per fora, ascensors de vidre i una parcel·la) que es construeix a tempo o amb el cop de l'àudio de cinc maneres, amb càmera que gira, puja o en recorre els racons, estil de línia, de colors o de nit amb finestres enceses i ombres.",
+    "es": "Módulo nuevo. Un edificio procedural en 3D con detalle de maqueta (balcones, lamas, cubiertas de siete tipos, escaleras por fuera, ascensores de cristal y una parcela) que se construye a tempo o con el golpe del audio de cinco maneras, con cámara que gira, sube o recorre sus rincones, estilo de línea, de colores o de noche con ventanas encendidas y sombras.",
+    "en": "New module. A procedural 3D building with scale-model detail (balconies, fins, seven roof types, outside stairs, glass lifts and a ground plot) that builds itself in tempo or on the audio hit in five ways, with a camera that orbits, rises or tours its corners, and line, colour or night styles with lit windows and shadows."
+   }
+  },
+  {
    "name": "HueRotateFX",
    "cat": "FX",
    "version": "1.0.0",
