@@ -995,14 +995,25 @@
   {
    "name": "audioCTRL",
    "cat": "CTRL",
-   "version": "2.1.0",
+   "version": "2.2.0",
    "file": "tox/CTRL/audioCTRL.tox",
-   "size": 18470,
-   "sha256": "e00afef7e67231167a7637ca51ea07aefc9df766efb7c66cd3b120cc2e521919",
+   "size": 23974,
+   "sha256": "8ee2d6b11ff92f32e441c0587acdb6c30f8519ea848ccfe2ce1a921311d94bdd",
    "what": {
     "ca": "Converteix l'àudio en senyals nets de 0 a 1: tres bandes dibuixades sobre l'espectre, cop de bombo i nivell general.",
     "es": "Convierte el audio en señales limpias de 0 a 1: tres bandas dibujadas sobre el espectro, golpe de bombo y nivel general.",
     "en": "Turns audio into clean 0–1 signals: three bands drawn on the spectrum, a kick hit and the overall level."
+   },
+   "date": "2026-12-14",
+   "news": {
+    "ca": "Cada banda es pot suavitzar en mode `Adaptive`: quieta quan només tremola i ràpida als cops. També `Hold` (manté el pic abans de baixar), `Floor` (treu el soroll de fons) i `Curve` (aixeca el que és fluix sense pujar tant el `Gain`). El camp `Device` ara mostra el nom real del dispositiu.",
+    "es": "Cada banda se puede suavizar en modo `Adaptive`: quieta cuando solo tiembla y rápida en los golpes. También `Hold` (mantiene el pico antes de bajar), `Floor` (quita el ruido de fondo) y `Curve` (levanta lo flojo sin subir tanto el `Gain`). El campo `Device` ahora muestra el nombre real del dispositivo.",
+    "en": "Each band can be smoothed in `Adaptive` mode: steady when it only jitters and fast on the hits. Also `Hold` (keeps the peak before falling), `Floor` (removes the background noise) and `Curve` (lifts quiet parts without pushing `Gain` so far). The `Device` field now shows the device's real name."
+   },
+   "note": {
+    "ca": "En actualitzar sona igual: les bandes entren en mode Lag i el dispositiu triat es manté. El `Gain` de la banda 2 surt a 10 en el mòdul nou (abans 41).",
+    "es": "Al actualizar suena igual: las bandas entran en modo Lag y el dispositivo elegido se mantiene. El `Gain` de la banda 2 sale a 10 en el módulo nuevo (antes 41).",
+    "en": "Updating sounds the same: bands come in Lag mode and the chosen device is kept. Band 2 `Gain` ships at 10 in a fresh module (was 41)."
    }
   },
   {

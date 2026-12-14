@@ -134,7 +134,7 @@ for k, rel in enumerate((0.08, 0.59, 0.64), 1):
 	num(pg, 'f', 'Release%d' % k, 'Band %d Release (s)' % k, rel, 0, 2, (True, False))
 
 pg = comp.appendCustomPage('Output')
-for k, g in enumerate((6.0, 41.0, 29.0), 1):
+for k, g in enumerate((6.0, 10.0, 29.0), 1):           # B2 10 (2.2; antes 41: la banda media salía siempre alta)
 	p = num(pg, 'f', 'B%dgain' % k, 'Band %d Gain' % k, g, 0, 200)
 	if k > 1:
 		p.startSection = True
@@ -195,6 +195,27 @@ def use_input(comp, in_chans):
 
 def src_index(comp, in_chans):
 	return 0 if use_input(comp, in_chans) else 1
+
+# Device: el par del COMP guarda el NOMBRE legible del dispositivo (lo que se ve en el menú);
+# audioIn recibe el identificador interno de Windows de esta máquina. Así el campo se lee bien
+# y el valor sigue valiendo en otro ordenador (el id cambia; el nombre, no).
+class _Menu:
+	def __init__(self, names, labels):
+		self.menuNames = names
+		self.menuLabels = labels
+
+def device_menu(comp):
+	labels = list(comp.op('audioIn').par.device.menuLabels)
+	return _Menu(labels, labels)
+
+def device_id(comp, value):
+	p = comp.op('audioIn').par.device
+	names, labels = list(p.menuNames), list(p.menuLabels)
+	if value in labels:
+		return names[labels.index(value)]
+	if value in names:          # valor guardado por 2.1.0 (id interno)
+		return value
+	return 'default'            # dispositivo que no está en esta máquina
 '''
 u = make(textDAT, 'util', 0, 350)
 setpar(u, 'language', 'python')
@@ -396,7 +417,7 @@ for name in ('out1', 'out2', 'out3', 'script1_callbacks', 'script1_callbacks1', 
 P = 'parent().par.'
 i1 = make(inCHOP, 'in1', 0, 0)
 ad = make(audiodeviceinCHOP, 'audioIn', 0, -150)
-setexpr(ad, 'device', P + 'Device.eval()')
+setexpr(ad, 'device', "mod('util').device_id(parent(), parent().par.Device.eval())")
 setexpr(ad, 'active', "not mod('util').use_input(parent(), op('in1').numChans)")   # libera el dispositivo
 src = make(switchCHOP, 'src', 175, -75)
 connect(src, 0, i1)
@@ -578,7 +599,12 @@ pe.text = PANEL
 
 # Menú Device = el del Audio Device In (dispositivos de esta máquina). Se pone ahora: si se
 # evalúa antes de crear audioIn deja un error de script registrado y run() lanza al final.
-comp.par.Device.menuSource = "me.op('audioIn').par.device"   # en un par del COMP, `me` = el COMP
+# Menú con las etiquetas legibles (names = labels); el par guarda el nombre que se ve.
+comp.par.Device.menuSource = "me.op('util').module.device_menu(me)"   # en un par del COMP, `me` = el COMP
+_dv = comp.par.Device.eval()
+_dn = list(ad.par.device.menuNames)
+if _dv in _dn:                                           # valor de la 2.1.0 (id interno) → su etiqueta
+	comp.par.Device.val = list(ad.par.device.menuLabels)[_dn.index(_dv)]
 comp.par.opviewer = './panel'
 comp.showCustomOnly = True
 print('build1: hecho')

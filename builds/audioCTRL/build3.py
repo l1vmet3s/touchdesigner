@@ -1,5 +1,5 @@
 # audioCTRL — build3: preparación para exportar
-# Ejecutar DENTRO del COMP al final (build1 → build2 → build3). Idempotente.
+# Ejecutar DENTRO del COMP al final (build1 → build2 → build4 → build3). Idempotente.
 #
 #   - borra DATs acoplados sin uso; coloca los build* y comprueba solapes
 #   - todos los custom pars a su default (los defaults son los valores con los que el autor usaba
@@ -8,7 +8,7 @@
 # Exportar desde una COPIA sin entradas.
 
 comp = me.parent()
-VERSION = '2.1.0'
+VERSION = '2.2.0'
 
 OP_STYLES = ('OP', 'TOP', 'CHOP', 'SOP', 'DAT', 'COMP', 'MAT', 'POP', 'Object', 'PanelCOMP')
 refs = set()
@@ -27,7 +27,7 @@ for o in list(comp.findChildren(depth=None)):
 		print('build3: borro', o.path)
 		o.destroy()
 
-for i, n in enumerate(('build1', 'build2', 'build3')):
+for i, n in enumerate(('build1', 'build2', 'build3', 'build4')):
 	b = comp.op(n)
 	if b is not None:
 		b.nodeX, b.nodeY = 175 + i * 175, 350
