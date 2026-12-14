@@ -1,0 +1,2223 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>floraGEN · l1vmet3s.av</title>
+<meta name="description" content="Botanical-illustration plants that grow: stems, leaves in twelve shapes, six kinds of flowers, roots, runners, unfurling ferns and moss, drawn in ink or in colour. A single plant or a garden that grows in tempo, sways in the wind and can be turned around.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Redaction+35:ital,wght@0,400;0,700;1,400&family=Datatype:wdth,wght@50..100,100..900&display=swap">
+<link rel="stylesheet" href="docs.css">
+<link rel="alternate" type="application/rss+xml" title="l1vmet3s.av" href="feed-en.xml">
+</head>
+<body>
+<div class="top"><div class="wrap"><a class="brand" href="index.html">l1vmet3s<span>.av</span></a><nav><a href="index.html" aria-current="page"><span data-l="ca" lang="ca">Mòduls</span><span data-l="es" lang="es">Módulos</span><span data-l="en" lang="en">Modules</span></a><a href="news.html"><span data-l="ca" lang="ca">Novetats</span><span data-l="es" lang="es">Novedades</span><span data-l="en" lang="en">News</span></a><a href="start.html"><span data-l="ca" lang="ca">Començar</span><span data-l="es" lang="es">Empezar</span><span data-l="en" lang="en">Start</span></a><a href="concepts.html"><span data-l="ca" lang="ca">Idees</span><span data-l="es" lang="es">Ideas</span><span data-l="en" lang="en">Ideas</span></a><a href="method.html"><span data-l="ca" lang="ca">Taller</span><span data-l="es" lang="es">Taller</span><span data-l="en" lang="en">Workshop</span></a><a href="contact.html"><span data-l="ca" lang="ca">Contacte</span><span data-l="es" lang="es">Contacto</span><span data-l="en" lang="en">Contact</span></a></nav>
+<div class="langs" role="group" aria-label="Idioma"><button data-lang="ca">CA</button><button data-lang="es">ES</button><button data-lang="en">EN</button></div></div></div>
+<main>
+<div class="r-src"><header class="wrap mh"><div class="crumb"><a href="index.html"><span data-l="ca" lang="ca">Mòduls</span><span data-l="es" lang="es">Módulos</span><span data-l="en" lang="en">Modules</span></a><span>/</span><a href="index.html?fam=GEN#moduls">GEN</a></div>
+<h1>flora<i>GEN</i></h1><p class="lead"><span data-l="ca" lang="ca">Plantes d&#x27;il·lustració botànica que creixen: tiges, fulles de dotze formes, flors de sis tipus, arrels, estolons, falgueres que es desenrotllen i molsa, dibuixades a tinta o en color. Una planta o un jardí que creix a tempo, es mou amb el vent i es pot girar.</span><span data-l="es" lang="es">Plantas de ilustración botánica que crecen: tallos, hojas de doce formas, flores de seis tipos, raíces, estolones, helechos que se desenrollan y musgo, dibujados a tinta o en color. Una planta o un jardín que crece a tempo, se mueve con el viento y se puede girar.</span><span data-l="en" lang="en">Botanical-illustration plants that grow: stems, leaves in twelve shapes, six kinds of flowers, roots, runners, unfurling ferns and moss, drawn in ink or in colour. A single plant or a garden that grows in tempo, sways in the wind and can be turned around.</span></p>
+<div class="facts"><span>v<b>1.0.0</b></span><span><b>187</b> <span data-l="ca" lang="ca">controls</span><span data-l="es" lang="es">controles</span><span data-l="en" lang="en">controls</span></span><span><b>61</b> <span data-l="ca" lang="ca">operadors</span><span data-l="es" lang="es">operadores</span><span data-l="en" lang="en">operators</span></span><span><b>2155</b> <span data-l="ca" lang="ca">línies de codi</span><span data-l="es" lang="es">líneas de código</span><span data-l="en" lang="en">lines of code</span></span><span><b>169</b> KB</span></div><div class="getbar"><a class="btn primary" href="../tox/GEN/floraGEN.tox" download><span data-l="ca" lang="ca">Baixa</span><span data-l="es" lang="es">Descargar</span><span data-l="en" lang="en">Download</span> floraGEN.tox</a><a class="btn" href="news.html#floraGEN-1.0.0"><span data-l="ca" lang="ca">Què hi ha de nou</span><span data-l="es" lang="es">Qué hay de nuevo</span><span data-l="en" lang="en">What's new</span></a><a class="btn" href="https://github.com/l1vmet3s/touchdesigner/issues/new?template=bug.yml&amp;title=floraGEN:+&amp;module=floraGEN&amp;version=1.0.0"><span data-l="ca" lang="ca">Alguna cosa falla?</span><span data-l="es" lang="es">¿Algo falla?</span><span data-l="en" lang="en">Something wrong?</span></a></div></header>
+<div class="wrap mbody"><aside class="rail"><ol><li><a href="#look"><span data-l="ca" lang="ca">Mirar</span><span data-l="es" lang="es">Mirar</span><span data-l="en" lang="en">Look</span></a></li><li><a href="#use"><span data-l="ca" lang="ca">Usar</span><span data-l="es" lang="es">Usar</span><span data-l="en" lang="en">Use</span></a></li><li><a href="#pars"><span data-l="ca" lang="ca">Paràmetres</span><span data-l="es" lang="es">Parámetros</span><span data-l="en" lang="en">Parameters</span></a></li><li><a href="#understand"><span data-l="ca" lang="ca">Entendre</span><span data-l="es" lang="es">Entender</span><span data-l="en" lang="en">Understand</span></a></li><li><a href="#inside"><span data-l="ca" lang="ca">Per dins</span><span data-l="es" lang="es">Por dentro</span><span data-l="en" lang="en">Inside</span></a></li><li><a href="#workshop"><span data-l="ca" lang="ca">Taller</span><span data-l="es" lang="es">Taller</span><span data-l="en" lang="en">Workshop</span></a></li></ol></aside><div>
+<section id="look" aria-label="Look">
+<div class="mimg"><img src="img/floraGEN.webp" width="1120" height="630" alt="floraGEN"></div>
+<div class="ports"><ul><li><b>in1</b><span class="fm">CHOP</span><em>audio</em></li></ul><div class="bx">floraGEN</div><ul class="o"><li><b>out1</b><span class="fm">TOP</span></li></ul></div></section>
+<section id="use"><div class="sec-head"><h2><span data-l="ca" lang="ca">Usar</span><span data-l="es" lang="es">Usar</span><span data-l="en" lang="en">Use</span></h2></div><div class="stackv">
+<div class="try"><b><span data-l="ca" lang="ca">Prova això</span><span data-l="es" lang="es">Prueba esto</span><span data-l="en" lang="en">Try this</span></b><p><span data-l="ca" lang="ca">Posa <code>Trigger</code> en Loop i <code>Camera Mode</code> en Follow Growth: la càmera puja amb la planta. Després prova Flower Tour.</span><span data-l="es" lang="es">Pon <code>Trigger</code> en Loop y <code>Camera Mode</code> en Follow Growth: la cámara sube con la planta. Después prueba Flower Tour.</span><span data-l="en" lang="en">Set <code>Trigger</code> to Loop and <code>Camera Mode</code> to Follow Growth: the camera rises with the plant. Then try Flower Tour.</span></p></div>
+<p class="esn"><span data-l="ca" lang="ca">Aquesta part és en castellà.</span><span data-l="es" lang="es"></span><span data-l="en" lang="en">This part is in Spanish.</span></p>
+<div class="md" lang="es"><ol><li>Arrastrar <code>tox/GEN/floraGEN.tox</code> y mirar <code>out1</code> (fondo transparente: ponerlo sobre un fondo o un Over).</li><li><b>Plant / Leaves / Flowers</b>: Seed (otra planta), tallos, hojas (forma, disposición, tamaño) y flores (tipo, pétalos, centro, capullos).</li><li><b>Ground / Roots / Extras</b>: suelo, raíces, estolones, báculos y musgo.</li><li><b>Garden</b>: Layout (Row, Grid, Scatter, Ring) y Plants para un jardín; Grow Order para el orden en que crecen.</li><li><b>Style / Color</b>: Line (tinta) o Fill; Load Palette, Petal / Leaf Variation, rellenos y patrones.</li><li><b>Grow / Motion</b>: Trigger Manual (el fader Grow), Loop a beats o Audio Hit; Out (Reverse, Wither, Fade, Cut); Reroll Each Cycle para cambiar de planta en cada vuelta; Sway, Gust, Bloom Pulse.</li><li><b>Camera</b>: Manual, Follow Growth, Focus Flower o Flower Tour.</li><li><b>Audio</b>: Source audioCTRL (sin cable) o <code>in1</code> desde <a href="setupCTRL.html"><code>setupCTRL</code></a> (<code>out1</code>) o un nivel de <a href="audioCTRL.html"><code>audioCTRL</code></a>; Modulate para Grow, Sway, Zoom, Line Width…</li><li>Mapear con midiCTRL lo que se toque en directo: Grow, Seed, Flowertype, Cameramode, Sway, Petalvariation.</li></ol>
+<p>El <code>.tox</code> sale con los valores del autor (2 tallos de trébol de 4 hojas con pompones, jardín Grid de 3, estilo Line en negro, cámara Flower Tour, Rebuild Instant) y <b>Audio Off</b> y Output Project. Con Audio Off el Tour va a beats. Para jardines grandes, Rebuild <b>Smooth</b>.</p>
+<p><b>Export</b> (mantenedores):</p>
+<ol start="10"><li>Copia de la instancia validada en <code>test_box</code>, sin entradas.</li><li><b>build9</b>: borra DATs acoplados sin uso, coloca los build* y separa los nodos que se solapan, defaults = valores + FIXED (Audio Off, Output Project), página About, solo páginas propias, storage, golpes, ciclos de Grow, relojes, cámara y caché de la geometría a cero, <code>geo_poll</code> apagado; comprueba rutas absolutas.</li><li>Guardar en <code>tox/GEN/</code> con el nombre <a href="floraGEN.html"><code>floraGEN</code></a> y firmar (<code>tools/sign_tox.py</code>, <code>tools/check_sign.py</code>).</li><li>Cargar en frío: valores = defaults, sin rutas, sin errores ni avisos, imagen correcta.</li><li>Probarlo en un proyecto nuevo.</li></ol>
+<p><b>Límites</b>: hasta 16 plantas por módulo; los jardines grandes tardan ~1 s en recalcularse (Smooth: sin tirones, pero la planta nueva llega con ese retraso); el proceso aparte necesita el <code>python.exe</code> de TouchDesigner (está siempre en <code>app.binFolder</code>; si no, calcula en el frame); las flores de la cámara son las abiertas, de izquierda a derecha.</p></div>
+<h3><span data-l="ca" lang="ca">Va bé amb</span><span data-l="es" lang="es">Va bien con</span><span data-l="en" lang="en">Goes well with</span></h3><div class="mate"><a class="r-ctrl" href="audioCTRL.html">audioCTRL</a><a class="r-ctrl" href="midiCTRL.html">midiCTRL</a><a class="r-ctrl" href="setupCTRL.html">setupCTRL</a></div>
+</div></section>
+<section id="pars"><div class="sec-head"><h2><span data-l="ca" lang="ca">Paràmetres</span><span data-l="es" lang="es">Parámetros</span><span data-l="en" lang="en">Parameters</span></h2></div><p class="hint" style="margin-bottom:16px"><span data-l="ca" lang="ca">El panell real del mòdul amb els seus valors per defecte. Prem una fila per saber què fa; les notes són en castellà.</span><span data-l="es" lang="es">El panel real del módulo con sus valores por defecto. Pulsa una fila para saber qué hace.</span><span data-l="en" lang="en">The module's real panel with its default values. Press a row to see what it does; notes are in Spanish.</span></p><div class="pp" id="panel"></div></section>
+<section id="understand"><div class="sec-head"><h2><span data-l="ca" lang="ca">Entendre</span><span data-l="es" lang="es">Entender</span><span data-l="en" lang="en">Understand</span></h2></div><div class="stackv"><p class="big"><span data-l="ca" lang="ca">Cada fulla i cada pètal és una peça plana dibuixada, col·locada en 3D: en girar la planta es veuen de cantell, com retalls de paper. La planta es calcula només quan en canvies la forma, i els jardins grans en un procés a part perquè la imatge no s&#x27;aturi; créixer, el vent i la càmera ho fa la GPU.</span><span data-l="es" lang="es">Cada hoja y cada pétalo es una pieza plana dibujada, colocada en 3D: al girar la planta se ven de canto, como recortes de papel. La planta se calcula solo cuando cambias su forma, y los jardines grandes en un proceso aparte para que la imagen no se pare; crecer, el viento y la cámara lo hace la GPU.</span><span data-l="en" lang="en">Every leaf and petal is a flat drawn piece placed in 3D: turn the plant and you see them edge-on, like paper cut-outs. The plant is computed only when you change its shape, and large gardens in a separate process so the image never stalls; growing, wind and camera are done by the GPU.</span></p>
+<h3><span data-l="ca" lang="ca">Les idees que hi ha a sota</span><span data-l="es" lang="es">Las ideas que hay debajo</span><span data-l="en" lang="en">The ideas underneath</span></h3><div class="mate"><a href="concepts.html#rellotge"><span data-l="ca" lang="ca">Un sol rellotge</span><span data-l="es" lang="es">Un solo reloj</span><span data-l="en" lang="en">One clock</span></a><a href="concepts.html#modular"><span data-l="ca" lang="ca">El so mou un control</span><span data-l="es" lang="es">El sonido mueve un control</span><span data-l="en" lang="en">Sound moves a control</span></a><a href="concepts.html#alfa"><span data-l="ca" lang="ca">Vores netes</span><span data-l="es" lang="es">Bordes limpios</span><span data-l="en" lang="en">Clean edges</span></a><a href="concepts.html#textures"><span data-l="ca" lang="ca">Imatges com a dades</span><span data-l="es" lang="es">Imágenes como datos</span><span data-l="en" lang="en">Images as data</span></a><a href="concepts.html#distancia"><span data-l="ca" lang="ca">Dibuixar amb distàncies</span><span data-l="es" lang="es">Dibujar con distancias</span><span data-l="en" lang="en">Drawing with distances</span></a><a href="concepts.html#atzar"><span data-l="ca" lang="ca">Atzar repetible</span><span data-l="es" lang="es">Azar repetible</span><span data-l="en" lang="en">Repeatable randomness</span></a></div>
+</div></section>
+<section id="inside"><div class="sec-head"><h2><span data-l="ca" lang="ca">Per dins</span><span data-l="es" lang="es">Por dentro</span><span data-l="en" lang="en">Inside</span></h2></div><div class="netbar" id="netbar"></div><div class="inside"><div class="net" id="net"></div><aside class="info" id="netinfo" aria-live="polite"></aside></div>
+<div style="margin-top:24px"><p class="esn"><span data-l="ca" lang="ca">Aquesta part és en castellà.</span><span data-l="es" lang="es"></span><span data-l="en" lang="en">This part is in Spanish.</span></p>
+<details class="fold "><summary>El recorrido de la señal <small>esquema en texto</small></summary><div class="in md"><pre class="code">GEOMETRÍA geo_script (Text DAT: tallos, hojas, flores, raíces, estolones, báculos, musgo, jardín → textura)
+          geo_data (Script TOP rgba32f 1024 × N) ── geo_info (Table: caps, cards, filas, caja de la planta)
+          geo_poll (Execute: encendido solo mientras se calcula una planta en el proceso aparte)
+CÁPSULAS  caps_depth (+ caps_depth_mat: solo profundidad) · caps_geo + caps_mat (tallos, filamentos, cuentas, raíces,
+          línea de suelo: cápsulas en px; el contorno no se dibuja dentro de los tramos vecinos)
+FORMAS    cards_depth (+ cards_depth_mat) · cards_geo + cards_mat (hojas, pétalos, centros, escamas, suelo de plano:
+          un quad por pieza con su forma implícita, contorno de ancho exacto, nervios, rayado, rellenos y patrones)
+CÁMARA    cam_calc (+ cam_calc_script: marco de Follow / Focus / Tour suavizado) → cam1 (+ cam_target)
+RENDER    render1 (caps_depth cards_depth caps_geo cards_geo; fondo transparente) → null_out → out1
+TIEMPO    beat_rate → beat_speed ┐
+          beat_lib (libclock) ───┴→ beat_src → null_beats
+          spin_rate → spin_speed → null_spin (giro de Spin integrado)
+          anim (+ anim_script: grow, wither, fade, sway, phase, gust, bloom, height, cycle) · cycle_exec (vuelta del Grow)
+          grow_state (nº de vuelta: Reroll) · grow_hit (beat del golpe que empezó el ciclo, nº) · hit_state (beat del último golpe)
+AUDIO     in1 → am_* (núcleo audiomod) · hit
+PANEL     palette_exec (Load Palette) · grow_exec (Grow: Resync, Trigger)
+
+util · audiomod · libclock · build1 … build9</pre>
+<p><b>Modelo de la geometría</b> (lo que escribe <code>geo_script.pack</code> en <code>geo_data</code>, 1024 texels por fila; <code>rc</code> / <code>rk</code> = filas de cápsulas / formas):</p>
+<div class="table-wrap"><table><thead><tr><th>Filas</th><th>Contenido</th></tr></thead><tbody><tr><td><code>[0, rc)</code></td><td>Cápsula: A = xyz + radio en A</td></tr><tr><td><code>[rc, 2rc)</code></td><td>B = xyz + radio en B</td></tr><tr><td><code>[2rc, 3rc)</code></td><td>nacimiento en A, en B, material, tipo + 4 × enlaces (0 tramo, 1 punto que crece de radio, 2 línea de suelo)</td></tr><tr><td><code>3rc + [0, rk)</code></td><td>Forma: O (base) + nº de forma</td></tr><tr><td><code>3rc + [rk, 2rk)</code></td><td>U (a lo largo) + clase (0 hoja, 1 pétalo, 2 centro / escama, 3 suelo)</td></tr><tr><td><code>3rc + [2rk, 3rk)</code></td><td>V (a lo ancho) + semilla</td></tr><tr><td><code>3rc + [3rk, 4rk)</code></td><td>nacimiento, fin de crecimiento, muesca, flor (1 + 0,4 × su azar; 0 = fuera de una flor)</td></tr><tr><td><code>3rc + [4rk, 5rk)</code></td><td>normal de su flor (los pétalos nacen apuntando a ella)</td></tr></tbody></table></div>
+<p>Materiales de las cápsulas: 0 tallo, 1 pétalo (1–1,4 = el de su flor con Petal Variation), 2 centro, 3 suelo, 4 raíz. Nacimientos de 0 a 1: el crecimiento (Grow) los compara con el tiempo en los vertex shaders.</p></div></details>
+<details class="fold "><summary>Operador a operador <small>configuración clave</small></summary><div class="in md"><div class="table-wrap"><table><thead><tr><th>Operador</th><th>Configuración clave</th></tr></thead><tbody><tr><td><code>geo_script</code> / <code>geo_data</code></td><td>Script TOP rgba32f, <code>nearest</code>. <code>onCook</code> lee los pars de la planta con <code>.eval()</code> (<code>params</code>: crea la dependencia, solo cocina al cambiar uno) y escribe la textura con <code>copyNumpyArray</code>. <b>Rebuild Smooth</b>: lo que tardó más de 40 ms (o cualquier jardín) se calcula en un <b>proceso aparte</b> con el <code>python.exe</code> de TouchDesigner (<code>app.binFolder</code>, <code>-I</code>, sin ventana): recibe los pars en JSON y el propio texto de <code>geo_script</code> por stdin y devuelve una cabecera JSON (tamaños, caja, flores, puntos del crecimiento) + la textura en bruto. Un hilo solo espera al proceso. Mientras, sigue a la vista lo anterior. Caché de 3 por la clave de los pars y precálculo de la vuelta siguiente con Reroll Each Cycle. Estado en un dict del módulo por ruta del COMP (<code>sys._floragen_geo</code>). Si el proceso falla: aviso y cálculo en el frame</td></tr><tr><td><code>geo_poll</code></td><td>Execute onFrameStart, <code>active</code> solo mientras hay trabajo: aplica el resultado (caché + <code>geo_data.cook(force=True)</code>, que solo copia)</td></tr><tr><td><code>caps_geo</code> / <code>caps_mat</code></td><td>Cápsulas instanciadas (una por instancia) desde <code>geo_data</code>: ancho en px (radio mínimo = medio ancho de línea), contorno sin costuras con los tramos vecinos, color por material (filamentos y cuentas con el de su flor), crecimiento por nacimiento, viento, marchitarse</td></tr><tr><td><code>cards_geo</code> / <code>cards_mat</code></td><td>Un quad por forma: ancho según la posición a lo largo (función implícita por forma: oval, lanza, redonda, corazón, hoja de hierba, trébol, monstera con cortes y agujeros, lobulada, palmeada, helecho; pétalos), contorno de ancho exacto dividiendo por el gradiente, nervios y rayado; rellenos (Gradient, Shaded, Stipple, Watercolor) y patrones; despliegue al crecer y pétalos que se abren desde la normal de su flor</td></tr><tr><td><code>*_depth</code> / <code>*_depth_mat</code></td><td>Pasada previa solo de profundidad (donde el centro del píxel está dentro); la de color, LEQUAL sin escribir profundidad y desplazada 0,0005·w hacia la cámara: relleno transparente que oculta lo de detrás sin cortes en las juntas</td></tr><tr><td><code>cam_calc</code></td><td>Script CHOP (<code>util.cam_calc</code>): marco objetivo del modo (cx, cy, cz, radio, medio alto, giro hacia la flor) suavizado con Camera Smooth. En Manual no lee el tiempo: 0 cooks</td></tr><tr><td><code>cam1</code> / <code>cam_target</code></td><td>Posición, objetivo, ancho y near / far desde <code>util.cam()</code>: encuadre de un cilindro alrededor de la planta (girar no cambia el tamaño) o el marco de <code>cam_calc</code></td></tr><tr><td><code>render1</code></td><td>Fondo transparente (<code>bgcolora</code> 0), antialias por par; geometrías en orden profundidad → color</td></tr><tr><td><code>anim</code></td><td>Script CHOP (<code>util.anim</code>): crecimiento de este frame (Manual / Loop / Audio Hit, Step, Hold, Out), viento, rachas y Bloom Pulse. Solo lee el reloj si algo se mueve</td></tr><tr><td><code>cycle_exec</code></td><td>CHOP Execute sobre la vuelta del Grow: Reroll Each Cycle escribe el nº de vuelta en <code>grow_state</code> (otra semilla)</td></tr><tr><td><code>beat_*</code>, <code>null_beats</code>, <code>spin_*</code></td><td>Reloj común con Timeline (<code>beat_lib</code> = <code>libclock.held</code>) o Manual; <code>clock_on</code> lo apaga si nada va a tempo (cuenta Loop, Sway, Gust, Bloom, Modulate con fuentes de tiempo y Flower Tour a beats). Spin integrado</td></tr><tr><td><code>palette_exec</code></td><td>Parameter Execute: Load Palette escribe los colores y vuelve a «Load…» (#319)</td></tr><tr><td><code>grow_exec</code></td><td>Parameter Execute: Resync y cambios de Trigger</td></tr><tr><td><code>audiomod</code>, <code>am_*</code>, <code>hit</code></td><td>Núcleo de audio común; <code>util.on_hit_extra</code> guarda el beat del golpe (<code>hit_state</code>) y empieza un ciclo de Grow cada Every N Hits (<code>grow_hit</code>)</td></tr><tr><td>COMP</td><td><code>opviewer = ./null_out</code>; solo páginas propias</td></tr></tbody></table></div></div></details>
+</div>
+</section>
+<section id="workshop"><div class="sec-head"><h2><span data-l="ca" lang="ca">Taller</span><span data-l="es" lang="es">Taller</span><span data-l="en" lang="en">Workshop</span></h2></div><div class="stackv">
+<h3><span data-l="ca" lang="ca">El codi</span><span data-l="es" lang="es">El código</span><span data-l="en" lang="en">The code</span></h3><div><details class="fold src" id="src-util"><summary><code>util</code> <small>python · 573 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python">import numpy as np
+# util: cámara con encuadre automático, resoluciones y datos de la planta para los uniforms.
+import math
+
+
+def project_size():
+	win = op(&#x27;/perform&#x27;)
+	c = win.par.winop.eval() if win is not None else None
+	if c is not None and hasattr(c.par, &#x27;w&#x27;):
+		return int(c.par.w.eval()), int(c.par.h.eval())
+	return 1280, 720
+
+
+def out_size(comp):
+	if comp.par.Outres.eval() == &#x27;custom&#x27;:
+		return int(comp.par.Outsize1.eval()), int(comp.par.Outsize2.eval())
+	return project_size()
+
+
+def info(comp, key, default=0.0):
+	# la geometría primero: si no, la cámara se evalúa con la caja de la planta anterior (un frame tarde)
+	g = comp.op(&#x27;geo_data&#x27;)
+	if g is not None:
+		g.cook()
+	t = comp.op(&#x27;geo_info&#x27;)
+	try:
+		return float(t[key, 1].val)
+	except Exception:
+		return default
+
+
+def cam(comp):
+	&quot;&quot;&quot;(posición, objetivo, orthowidth, near, far, orto).&quot;&quot;&quot;
+	p = comp.par
+	a, e = math.radians(val(comp, &#x27;Azimuth&#x27;)), math.radians(val(comp, &#x27;Elevation&#x27;))
+	d = (math.sin(a) * math.cos(e), math.sin(e), math.cos(a) * math.cos(e))
+	r = (math.cos(a), 0.0, -math.sin(a))
+	u = (d[1] * r[2] - d[2] * r[1], d[2] * r[0] - d[0] * r[2], d[0] * r[1] - d[1] * r[0])
+	cx, cz, rad = info(comp, &#x27;cx&#x27;), info(comp, &#x27;cz&#x27;), max(0.05, info(comp, &#x27;rad&#x27;, 0.5))
+	y0, y1 = info(comp, &#x27;ymin&#x27;), info(comp, &#x27;ymax&#x27;, 1.0)
+	c = (cx, (y0 + y1) * 0.5, cz)
+	hx = rad
+	hy = (y1 - y0) * 0.5 * math.cos(e) + rad * abs(math.sin(e))
+	w, h = out_size(comp)
+	asp = w / max(1.0, h)
+	zoom = max(0.05, val(comp, &#x27;Zoom&#x27;))
+	margin = 1.12
+	R = math.sqrt(rad * rad + ((y1 - y0) * 0.5) ** 2) + 0.01
+	if p.Projection.eval() == &#x27;ortho&#x27;:
+		ow = 2.0 * max(hx, hy * asp) * margin / zoom
+		oh = ow / asp
+		t = [c[i] + r[i] * val(comp, &#x27;Panx&#x27;) * ow * 0.5 + u[i] * val(comp, &#x27;Pany&#x27;) * oh * 0.5 for i in range(3)]
+		dist = 4.0 * R
+		return [t[i] + d[i] * dist for i in range(3)], t, ow, max(0.01, dist - 2.5 * R), dist + 2.5 * R, True
+	th = math.tan(math.radians(val(comp, &#x27;Fov&#x27;)) * 0.5)
+	tv = th / asp
+	dist = max(hx / th, hy / tv) * margin / zoom + rad * 0.5
+	t = [c[i] + r[i] * val(comp, &#x27;Panx&#x27;) * dist * th + u[i] * val(comp, &#x27;Pany&#x27;) * dist * tv for i in range(3)]
+	return [t[i] + d[i] * dist for i in range(3)], t, 2.0 * dist * th, max(0.01, dist - 2.5 * R), dist + 2.5 * R, False
+
+
+def cam_pos(comp, i):
+	return cam(comp)[0][i]
+
+
+def cam_target(comp, i):
+	return cam(comp)[1][i]
+
+
+def cam_val(comp, k):
+	return cam(comp)[k]
+
+
+def px_world(comp):
+	&quot;&quot;&quot;Tamaño de un píxel en el mundo: absoluto en orto, por unidad de distancia en perspectiva.&quot;&quot;&quot;
+	w, h = out_size(comp)
+	_, _, ow, _, _, ortho = cam(comp)
+	if ortho:
+		return ow / max(1, w)
+	return 2.0 * math.tan(math.radians(val(comp, &#x27;Fov&#x27;)) * 0.5) / max(1, w)
+
+
+# ---- fase 2: crecimiento y movimiento ----
+def tempo_bps(comp):
+	if comp.par.Sync.eval() == &#x27;manual&#x27;:
+		return max(float(comp.par.Bpm.eval()), 1.0) / 60.0
+	t = op(&#x27;/local/time&#x27;)
+	try:
+		return float(t.par.tempo.eval()) / 60.0
+	except Exception:
+		return 2.0
+
+
+def grow_loop(comp):
+	return comp.par.Growtrigger.eval() == &#x27;loop&#x27;
+
+
+def clock_on(comp):
+	&quot;&quot;&quot;¿Hace falta el reloj de beats? Si no, anim no lee el tiempo y no se recalcula cada frame.&quot;&quot;&quot;
+	p = comp.par
+	return grow_loop(comp) or val(comp, &#x27;Sway&#x27;) &gt; 0 or val(comp, &#x27;Gust&#x27;) &gt; 0 or val(comp, &#x27;Bloompulse&#x27;) &gt; 0
+
+
+def spin_rate(comp):
+	&quot;&quot;&quot;Grados por segundo del giro integrado de la cámara; 0 = vuelve al Azimuth.&quot;&quot;&quot;
+	return float(val(comp, &#x27;Spin&#x27;)) * tempo_bps(comp)
+
+
+def chan(comp, name, default=0.0):
+	n = comp.op(name)
+	try:
+		return float(n[0].eval()) if n is not None and n.numChans else default
+	except Exception:
+		return default
+
+
+def grow_value(comp, beats):
+	&quot;&quot;&quot;(crecimiento 0..1, marchitado 0..1, opacidad 0..1, nº de ciclo).&quot;&quot;&quot;
+	p = comp.par
+	if not grow_loop(comp):
+		return min(max(float(val(comp, &#x27;Grow&#x27;)), 0.0), 1.0), 0.0, 1.0, 0
+	G = float(p.Growtime.eval())
+	H = float(p.Growhold.eval())
+	out = p.Growout.eval()
+	O = 0.0 if out == &#x27;cut&#x27; else float(p.Outtime.eval())
+	L = max(G + H + O, 0.25)
+	ph = beats - math.floor(beats / L) * L
+	cyc = int(math.floor(beats / L))
+	g, w, fade = 1.0, 0.0, 1.0
+	if ph &lt; G:
+		S = float(p.Growstep.eval())
+		if S &gt; 0:
+			k = math.floor(ph / S)
+			f = ph / S - k
+			e = min(f / 0.35, 1.0)
+			e = 1.0 - (1.0 - e) ** 3
+			g = (k + e) * S / G
+		else:
+			g = ph / G
+	elif ph &gt;= G + H:
+		o = (ph - G - H) / max(O, 1e-6)
+		if out == &#x27;reverse&#x27;:
+			g = 1.0 - o
+		elif out == &#x27;wither&#x27;:
+			w = o
+		elif out == &#x27;fade&#x27;:
+			fade = 1.0 - o
+	return min(max(g, 0.0), 1.0), min(max(w, 0.0), 1.0), min(max(fade, 0.0), 1.0), cyc
+
+
+def pulse(beats, every, power):
+	f = beats / max(every, 1e-3)
+	return (1.0 - (f - math.floor(f))) ** power
+
+
+def anim(comp):
+	&quot;&quot;&quot;Crecimiento, viento y pulsos de este frame (lo lee el Script CHOP anim).&quot;&quot;&quot;
+	p = comp.par
+	on = clock_on(comp)
+	beats = chan(comp, &#x27;null_beats&#x27;) if on else 0.0
+	g, w, fade, cyc = grow_value(comp, beats)
+	H = max(info(comp, &#x27;ymax&#x27;, 1.0), 0.05)
+	sway = float(val(comp, &#x27;Sway&#x27;)) * 0.06 * H
+	phase = 2.0 * math.pi * beats / max(float(p.Swayperiod.eval()), 0.25) if sway &gt; 0 else 0.0
+	gust = float(val(comp, &#x27;Gust&#x27;)) * pulse(beats, float(p.Gustevery.eval()), 2.0) if val(comp, &#x27;Gust&#x27;) &gt; 0 else 0.0
+	bloom = float(val(comp, &#x27;Bloompulse&#x27;)) * pulse(beats, float(p.Bloomevery.eval()), 3.0) if val(comp, &#x27;Bloompulse&#x27;) &gt; 0 else 0.0
+	return {&#x27;grow&#x27;: g, &#x27;wither&#x27;: w, &#x27;fade&#x27;: fade, &#x27;sway&#x27;: sway, &#x27;phase&#x27;: phase % (2.0 * math.pi * 64.0),
+			&#x27;gust&#x27;: gust, &#x27;bloom&#x27;: bloom, &#x27;height&#x27;: H,
+			&#x27;cycle&#x27;: float(cyc) if (grow_loop(comp) and p.Reroll.eval()) else 0.0}
+
+
+_cam1 = cam
+
+
+def cam(comp):
+	&quot;&quot;&quot;El de la fase 1 con el giro de Spin sumado al Azimuth (solo lee el giro con Spin: si no, cocinaría cada frame).&quot;&quot;&quot;
+	if float(val(comp, &#x27;Spin&#x27;)) == 0.0:
+		return _cam1(comp)
+	sp = comp.op(&#x27;null_spin&#x27;)
+	extra = 0.0
+	try:
+		extra = float(sp[0].eval()) if sp is not None and sp.numChans else 0.0
+	except Exception:
+		extra = 0.0
+	if extra == 0.0:
+		return _cam1(comp)
+	return cam_az(comp, float(val(comp, &#x27;Azimuth&#x27;)) + extra)
+
+
+def cam_az(comp, az_deg):
+	p = comp.par
+	a, e = math.radians(az_deg), math.radians(val(comp, &#x27;Elevation&#x27;))
+	d = (math.sin(a) * math.cos(e), math.sin(e), math.cos(a) * math.cos(e))
+	r = (math.cos(a), 0.0, -math.sin(a))
+	u = (d[1] * r[2] - d[2] * r[1], d[2] * r[0] - d[0] * r[2], d[0] * r[1] - d[1] * r[0])
+	cx, cz, rad = info(comp, &#x27;cx&#x27;), info(comp, &#x27;cz&#x27;), max(0.05, info(comp, &#x27;rad&#x27;, 0.5))
+	y0, y1 = info(comp, &#x27;ymin&#x27;), info(comp, &#x27;ymax&#x27;, 1.0)
+	c = (cx, (y0 + y1) * 0.5, cz)
+	hx = rad
+	hy = (y1 - y0) * 0.5 * math.cos(e) + rad * abs(math.sin(e))
+	w, h = out_size(comp)
+	asp = w / max(1.0, h)
+	zoom = max(0.05, val(comp, &#x27;Zoom&#x27;))
+	margin = 1.12
+	R = math.sqrt(rad * rad + ((y1 - y0) * 0.5) ** 2) + 0.01
+	if p.Projection.eval() == &#x27;ortho&#x27;:
+		ow = 2.0 * max(hx, hy * asp) * margin / zoom
+		oh = ow / asp
+		t = [c[i] + r[i] * val(comp, &#x27;Panx&#x27;) * ow * 0.5 + u[i] * val(comp, &#x27;Pany&#x27;) * oh * 0.5 for i in range(3)]
+		dist = 4.0 * R
+		return [t[i] + d[i] * dist for i in range(3)], t, ow, max(0.01, dist - 2.5 * R), dist + 2.5 * R, True
+	th = math.tan(math.radians(val(comp, &#x27;Fov&#x27;)) * 0.5)
+	tv = th / asp
+	dist = max(hx / th, hy / tv) * margin / zoom + rad * 0.5
+	t = [c[i] + r[i] * val(comp, &#x27;Panx&#x27;) * dist * th + u[i] * val(comp, &#x27;Pany&#x27;) * dist * tv for i in range(3)]
+	return [t[i] + d[i] * dist for i in range(3)], t, 2.0 * dist * th, max(0.01, dist - 2.5 * R), dist + 2.5 * R, False
+
+
+# ---- fase 6: audio ----
+_anim2 = anim
+_grow_value2 = grow_value
+_clock_on2 = clock_on
+
+
+def val(comp, name):
+	&quot;&quot;&quot;Valor del par con Modulate (audiomod); sin él, el par.&quot;&quot;&quot;
+	a = comp.op(&#x27;audiomod&#x27;)
+	if a is None:
+		return comp.par[name].eval()
+	return a.module.val(comp, name)
+
+
+def hits_live(comp):
+	a = comp.op(&#x27;audiomod&#x27;)
+	return a is not None and a.module.hits_live(comp)
+
+
+def trig(comp, name):
+	&quot;&quot;&quot;Beat / Audio Hit / los dos; sin audio, a beat.&quot;&quot;&quot;
+	m = val(comp, name)
+	if m in (&#x27;hit&#x27;, &#x27;both&#x27;) and not hits_live(comp):
+		return &#x27;beat&#x27;
+	return m
+
+
+def mod_clock(comp):
+	&quot;&quot;&quot;¿Algún slot de Modulate con una fuente de tiempo? (#524)&quot;&quot;&quot;
+	p = comp.par
+	for i in range(1, 7):
+		q = getattr(p, &#x27;M%dsrc&#x27; % i, None)
+		if q is not None and q.eval() in (&#x27;pulse&#x27;, &#x27;random&#x27;, &#x27;lfo&#x27;, &#x27;ramp&#x27;):
+			return True
+	return False
+
+
+def grow_loop(comp):
+	return comp.par.Growtrigger.eval() in (&#x27;loop&#x27;, &#x27;hit&#x27;)
+
+
+def clock_on(comp):
+	return _clock_on2(comp) or mod_clock(comp)
+
+
+def hit_beats(comp):
+	&quot;&quot;&quot;Beat del último golpe (o muy atrás).&quot;&quot;&quot;
+	t = comp.op(&#x27;hit_state&#x27;)
+	try:
+		return float(t[0, 0].val)
+	except Exception:
+		return -1e9
+
+
+def grow_value(comp, beats):
+	&quot;&quot;&quot;Audio Hit: cada N golpes empieza un ciclo (crece, se queda, sale) desde el beat del golpe; sin audio, Loop.&quot;&quot;&quot;
+	p = comp.par
+	if p.Growtrigger.eval() != &#x27;hit&#x27; or not hits_live(comp):
+		return _grow_value2(comp, beats)
+	t = comp.op(&#x27;grow_hit&#x27;)
+	try:
+		st, cyc = float(t[0, 0].val), int(float(t[0, 1].val))
+	except Exception:
+		return 0.0, 0.0, 1.0, 0
+	G = float(p.Growtime.eval())
+	H = float(p.Growhold.eval())
+	out = p.Growout.eval()
+	O = 0.0 if out == &#x27;cut&#x27; else float(p.Outtime.eval())
+	ph = beats - st
+	if st &lt; -1e8 or ph &lt; 0.0 or ph &gt;= G + H + O:
+		return 0.0, 0.0, 1.0, cyc                          # esperando el golpe: no se ve
+	g, w, fade = 1.0, 0.0, 1.0
+	if ph &lt; G:
+		g = ph / G
+	elif ph &gt;= G + H:
+		o = (ph - G - H) / max(O, 1e-6)
+		if out == &#x27;reverse&#x27;:
+			g = 1.0 - o
+		elif out == &#x27;wither&#x27;:
+			w = o
+		elif out == &#x27;fade&#x27;:
+			fade = 1.0 - o
+	return min(max(g, 0.0), 1.0), min(max(w, 0.0), 1.0), min(max(fade, 0.0), 1.0), cyc
+
+
+def on_hit_extra(comp):
+	&quot;&quot;&quot;Golpe de audio (lo llama audiomod): apunta su beat (Gust / Bloom) y, con Trigger Audio Hit, empieza un ciclo
+	cada Every N Hits contados con la planta quieta.&quot;&quot;&quot;
+	p = comp.par
+	now = chan(comp, &#x27;null_beats&#x27;)
+	comp.op(&#x27;hit_state&#x27;).replaceRow(0, [&#x27;%.6f&#x27; % now])
+	if p.Growtrigger.eval() != &#x27;hit&#x27;:
+		return
+	t = comp.op(&#x27;grow_hit&#x27;)
+	try:
+		st, cyc = float(t[0, 0].val), int(float(t[0, 1].val))
+	except Exception:
+		st, cyc = -1e9, 0
+	O = 0.0 if p.Growout.eval() == &#x27;cut&#x27; else float(p.Outtime.eval())
+	run_ = float(p.Growtime.eval()) + float(p.Growhold.eval()) + O
+	if 0.0 &lt;= now - st &lt; run_:
+		return                                              # con un ciclo en marcha, los golpes no cuentan
+	s = comp.op(&#x27;audiomod&#x27;).module.state(comp)
+	n = s.get(&#x27;grow_hits&#x27;, 0) + 1
+	s[&#x27;grow_hits&#x27;] = n
+	if n &lt; max(int(p.Growhits.eval()), 1):
+		return
+	s[&#x27;grow_hits&#x27;] = 0
+	t.replaceRow(0, [&#x27;%.6f&#x27; % now, str(cyc + 1)])
+
+
+def hit_pulse(beats, last, length, power):
+	&quot;&quot;&quot;Pulso que cae desde el último golpe en Length beats.&quot;&quot;&quot;
+	d = beats - last
+	if d &lt; 0.0 or d &gt;= length:
+		return 0.0
+	return (1.0 - d / max(length, 1e-3)) ** power
+
+
+def anim(comp):
+	&quot;&quot;&quot;Lo de la fase 2 con Gust / Bloom a beat, con el golpe o los dos.&quot;&quot;&quot;
+	d = _anim2(comp)
+	p = comp.par
+	gm, bm = trig(comp, &#x27;Gusttrigger&#x27;), trig(comp, &#x27;Bloomtrigger&#x27;)
+	if gm == &#x27;beat&#x27; and bm == &#x27;beat&#x27;:
+		return d
+	beats = chan(comp, &#x27;null_beats&#x27;)
+	last = hit_beats(comp)
+	ga, ba = float(val(comp, &#x27;Gust&#x27;)), float(val(comp, &#x27;Bloompulse&#x27;))
+	if ga &gt; 0 and gm != &#x27;beat&#x27;:
+		h = ga * hit_pulse(beats, last, float(p.Gustevery.eval()), 2.0)
+		d[&#x27;gust&#x27;] = h if gm == &#x27;hit&#x27; else max(d[&#x27;gust&#x27;], h)
+	if ba &gt; 0 and bm != &#x27;beat&#x27;:
+		h = ba * hit_pulse(beats, last, float(p.Bloomevery.eval()), 3.0)
+		d[&#x27;bloom&#x27;] = h if bm == &#x27;hit&#x27; else max(d[&#x27;bloom&#x27;], h)
+	return d
+
+
+# ---- fase 8: cámara ----
+_CAM = {}
+
+
+def full_frame(comp):
+	&quot;&quot;&quot;La planta entera (como hasta ahora): centro, radio horizontal y medio alto.&quot;&quot;&quot;
+	cx, cz, rad = info(comp, &#x27;cx&#x27;), info(comp, &#x27;cz&#x27;), max(0.05, info(comp, &#x27;rad&#x27;, 0.5))
+	y0, y1 = info(comp, &#x27;ymin&#x27;), info(comp, &#x27;ymax&#x27;, 1.0)
+	return (cx, (y0 + y1) * 0.5, cz, rad, (y1 - y0) * 0.5)
+
+
+def cam_frame(comp, az_deg, el_deg, fr, full, own=False):
+	&quot;&quot;&quot;Cámara que encuadra el marco fr; near / far con la planta entera dentro (para los primeros planos).
+	own: el marco ya trae su zoom (Flower Zoom): Zoom y Pan no actúan.&quot;&quot;&quot;
+	p = comp.par
+	px, py = (0.0, 0.0) if own else (val(comp, &#x27;Panx&#x27;), val(comp, &#x27;Pany&#x27;))
+	a, e = math.radians(az_deg), math.radians(el_deg)
+	d = (math.sin(a) * math.cos(e), math.sin(e), math.cos(a) * math.cos(e))
+	r = (math.cos(a), 0.0, -math.sin(a))
+	u = (d[1] * r[2] - d[2] * r[1], d[2] * r[0] - d[0] * r[2], d[0] * r[1] - d[1] * r[0])
+	c = (fr[0], fr[1], fr[2])
+	rad, hh = max(fr[3], 1e-4), max(fr[4], 1e-4)
+	hx = rad
+	hy = hh * math.cos(e) + rad * abs(math.sin(e))
+	w, h = out_size(comp)
+	asp = w / max(1.0, h)
+	zoom = 1.0 if own else max(0.05, val(comp, &#x27;Zoom&#x27;))
+	margin = 1.12
+	R = math.sqrt(rad * rad + hh * hh) + 0.01
+	Rf = math.sqrt(full[3] * full[3] + full[4] * full[4]) + 0.01
+	off = math.sqrt(sum((c[i] - full[i]) ** 2 for i in range(3)))
+	span = 2.5 * max(R, Rf) + off
+	if p.Projection.eval() == &#x27;ortho&#x27;:
+		ow = 2.0 * max(hx, hy * asp) * margin / zoom
+		oh = ow / asp
+		t = [c[i] + r[i] * px * ow * 0.5 + u[i] * py * oh * 0.5 for i in range(3)]
+		dist = 4.0 * max(R, Rf) + off
+		return [t[i] + d[i] * dist for i in range(3)], t, ow, max(0.01, dist - span), dist + span, True
+	th = math.tan(math.radians(val(comp, &#x27;Fov&#x27;)) * 0.5)
+	tv = th / asp
+	dist = max(hx / th, hy / tv) * margin / zoom + rad * 0.5
+	t = [c[i] + r[i] * px * dist * th + u[i] * py * dist * tv for i in range(3)]
+	return ([t[i] + d[i] * dist for i in range(3)], t, 2.0 * dist * th, max(min(0.01, dist * 0.2), dist - span),
+			dist + span, False)
+
+
+_clock_on3 = clock_on
+
+
+def clock_on(comp):
+	&quot;&quot;&quot;El reloj a tempo también con Flower Tour a beats (si no, se queda quieto).&quot;&quot;&quot;
+	p = comp.par
+	return _clock_on3(comp) or (p.Cameramode.eval() == &#x27;tour&#x27; and p.Tourtrigger.eval() != &#x27;hit&#x27;)
+
+
+def cam_auto(comp):
+	return comp.par.Cameramode.eval() != &#x27;manual&#x27;
+
+
+def cam(comp):
+	&quot;&quot;&quot;(posición, objetivo, orthowidth, near, far, orto): Manual como siempre; los demás, el marco de cam_calc.&quot;&quot;&quot;
+	p = comp.par
+	az, el = float(val(comp, &#x27;Azimuth&#x27;)), float(val(comp, &#x27;Elevation&#x27;))
+	if float(val(comp, &#x27;Spin&#x27;)) != 0.0:
+		az += chan(comp, &#x27;null_spin&#x27;)
+	full = full_frame(comp)
+	fr = full
+	own = False
+	if cam_auto(comp):
+		cc = comp.op(&#x27;cam_calc&#x27;)
+		try:
+			v = [float(cc[k].eval()) for k in (&#x27;cx&#x27;, &#x27;cy&#x27;, &#x27;cz&#x27;, &#x27;rad&#x27;, &#x27;hh&#x27;, &#x27;daz&#x27;, &#x27;del&#x27;)]
+			if v[3] &gt; 0.0:
+				fr = tuple(v[:5])
+				az += v[5]
+				el = min(max(el + v[6], -60.0), 85.0)
+		except Exception:
+			fr = full
+			own = False
+	return cam_frame(comp, az, el, fr, full, own)
+
+
+def _geo(comp):
+	g = comp.op(&#x27;geo_script&#x27;)
+	try:
+		return g.module.current(comp)
+	except Exception:
+		return None
+
+
+def _box(a):
+	&quot;&quot;&quot;Marco de unos puntos (x, y, z, b): centro, radio horizontal, medio alto.&quot;&quot;&quot;
+	x0, x1 = float(a[:, 0].min()), float(a[:, 0].max())
+	z0, z1 = float(a[:, 2].min()), float(a[:, 2].max())
+	y0, y1 = float(a[:, 1].min()), float(a[:, 1].max())
+	cx, cz = (x0 + x1) * 0.5, (z0 + z1) * 0.5
+	rad = float(np.max(np.hypot(a[:, 0] - cx, a[:, 2] - cz)))
+	return [cx, (y0 + y1) * 0.5, cz, rad, (y1 - y0) * 0.5]
+
+
+def _flowers(res, g):
+	&quot;&quot;&quot;Flores ya abiertas (nacimiento por debajo del crecimiento), de izquierda a derecha.&quot;&quot;&quot;
+	poi = res.get(&#x27;poi&#x27;) or [] if res else []
+	return [f for f in poi if f[7] &lt; g - 0.02]
+
+
+def tour_step(comp):
+	&quot;&quot;&quot;Nº de paso del Tour: beats / Every, golpes o los dos (sin audio, a beats).&quot;&quot;&quot;
+	p = comp.par
+	m = p.Tourtrigger.eval()
+	a = comp.op(&#x27;audiomod&#x27;)
+	live = a is not None and a.module.hits_live(comp)
+	if m in (&#x27;hit&#x27;, &#x27;both&#x27;) and not live:
+		m = &#x27;beat&#x27;
+	n = 0
+	if m in (&#x27;beat&#x27;, &#x27;both&#x27;):
+		n += int(math.floor(chan(comp, &#x27;null_beats&#x27;) / max(float(p.Tourevery.eval()), 1.0)))
+	if m in (&#x27;hit&#x27;, &#x27;both&#x27;):
+		try:
+			n += int(a.module.hit_count(comp))
+		except Exception:
+			pass
+	return n
+
+
+def _tour_pick(comp, st, step, n):
+	&quot;&quot;&quot;Flor del paso: Sequential = paso mod n; Random = otra distinta de la anterior.&quot;&quot;&quot;
+	if comp.par.Tourorder.eval() == &#x27;sequential&#x27;:
+		return step % n
+	if st.get(&#x27;tour_step&#x27;) == step and st.get(&#x27;tour_n&#x27;) == n:
+		return st[&#x27;tour_k&#x27;]
+	prev = st.get(&#x27;tour_k&#x27;, -1)
+	h = ((step * 2654435761 + int(comp.par.Seed.eval()) * 97) % 1000003) / 1000003.0
+	k = int(h * n) if prev &lt; 0 or prev &gt;= n or n &lt; 2 else (prev + 1 + int(h * (n - 1))) % n
+	st.update({&#x27;tour_step&#x27;: step, &#x27;tour_n&#x27;: n, &#x27;tour_k&#x27;: k})
+	return k
+
+
+def cam_goal(comp, st):
+	&quot;&quot;&quot;Marco objetivo (cx, cy, cz, rad, hh) y giro hacia la flor (daz, del) del modo actual.&quot;&quot;&quot;
+	p = comp.par
+	mode = p.Cameramode.eval()
+	full = list(full_frame(comp))
+	res = _geo(comp)
+	try:
+		g = float(comp.op(&#x27;anim&#x27;)[&#x27;grow&#x27;].eval())
+	except Exception:
+		g = 1.0
+	H = max(full[4] * 2.0, 1e-3)
+	if mode == &#x27;follow&#x27; or (mode in (&#x27;focus&#x27;, &#x27;tour&#x27;) and not _flowers(res, g)):
+		fp = np.asarray(res.get(&#x27;fpts&#x27;) or [], dtype=np.float64).reshape(-1, 4) if res else np.zeros((0, 4))
+		if len(fp) &lt; 2:
+			return full, 0.0, 0.0
+		b = fp[:, 3]
+		hi = int(np.searchsorted(b, g, side=&#x27;right&#x27;))
+		W = float(val(comp, &#x27;Followwindow&#x27;)) if mode == &#x27;follow&#x27; else 1.0
+		lo = int(np.searchsorted(b, g - W, side=&#x27;left&#x27;)) if W &lt; 0.999 else 0
+		if hi - lo &lt; 2:                                         # aún no hay nada: la base de lo primero que nace
+			lo, hi = 0, min(len(fp), max(2, hi))
+		fr = _box(fp[lo:hi])
+		mn = float(p.Followmin.eval()) * H * 0.5
+		fr[3], fr[4] = max(fr[3], mn), max(fr[4], mn)
+		return fr, 0.0, 0.0
+	fl = _flowers(res, g)
+	if mode == &#x27;focus&#x27;:
+		k = (max(int(p.Focusindex.eval()), 1) - 1) % len(fl)
+	else:
+		k = _tour_pick(comp, st, tour_step(comp), len(fl))
+	f = fl[k]
+	# Flower Zoom manda en las flores: el Zoom general (el de la planta entera) se compensa
+	s = 0.7 * f[6] * max(float(val(comp, &#x27;Zoom&#x27;)), 0.05) / max(float(val(comp, &#x27;Flowerzoom&#x27;)), 0.05)
+	fr = [f[0], f[1], f[2], s, s]
+	w = float(val(comp, &#x27;Faceflower&#x27;))
+	daz = dele = 0.0
+	if w &gt; 0.0:
+		ax = f[3:6]
+		af = math.degrees(math.atan2(ax[0], ax[2]))
+		ef = math.degrees(math.asin(min(max(ax[1], -1.0), 1.0)))
+		az0, el0 = float(val(comp, &#x27;Azimuth&#x27;)), float(val(comp, &#x27;Elevation&#x27;))
+		daz = ((af - az0 + 180.0) % 360.0 - 180.0) * w
+		dele = (min(max(ef, -20.0), 75.0) - el0) * w
+	return fr, daz, dele
+
+
+def cam_calc(scriptOp):
+	&quot;&quot;&quot;Script CHOP cam_calc: marco objetivo suavizado (Camera Smooth). Solo lee el tiempo fuera de Manual.&quot;&quot;&quot;
+	comp = scriptOp.parent()
+	scriptOp.clear()
+	scriptOp.isTimeSlice = False
+	scriptOp.numSamples = 1
+	keys = (&#x27;cx&#x27;, &#x27;cy&#x27;, &#x27;cz&#x27;, &#x27;rad&#x27;, &#x27;hh&#x27;, &#x27;daz&#x27;, &#x27;del&#x27;)
+	if not cam_auto(comp):
+		for k in keys:
+			scriptOp.appendChan(k)[0] = 0.0
+		_CAM.pop(comp.path, None)
+		return
+	st = _CAM.setdefault(comp.path, {})
+	fr, daz, dele = cam_goal(comp, st)
+	goal = list(fr) + [daz, dele]
+	fnow = absTime.frame
+	T = float(comp.par.Camsmooth.eval())
+	cur = st.get(&#x27;cur&#x27;)
+	if cur is None or T &lt;= 0.0:
+		cur = goal
+	else:
+		dt = max(fnow - st.get(&#x27;f&#x27;, fnow), 0) / max(project.cookRate, 1.0)
+		k = 1.0 - math.exp(-dt / max(T / 3.0, 1e-3))          # ~95 % en Camera Smooth segundos
+		# radio y alto en escala logarítmica (acercarse y alejarse a la misma velocidad)
+		nxt = [cur[i] + (goal[i] - cur[i]) * k for i in range(7)]
+		for i in (3, 4):
+			nxt[i] = math.exp(math.log(max(cur[i], 1e-5)) + (math.log(max(goal[i], 1e-5)) - math.log(max(cur[i], 1e-5))) * k)
+		cur = nxt
+	st[&#x27;cur&#x27;], st[&#x27;f&#x27;] = cur, fnow
+	for k_, v in zip(keys, cur):
+		scriptOp.appendChan(k_)[0] = v
+	return
+</pre></details><details class="fold src" id="src-geo_poll"><summary><code>geo_poll</code> <small>python · 5 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python"># geo_poll: solo encendido mientras la planta se calcula en segundo plano (geo_script lo enciende y lo apaga)
+def onFrameStart(frame):
+	op(&#x27;geo_script&#x27;).module.poll(me.parent())
+	return
+</pre></details><details class="fold src" id="src-grow_exec"><summary><code>grow_exec</code> <small>python · 29 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python"># grow_exec: Resync del reloj (Timeline: común a la librería; Manual: el propio)
+def onPulse(par):
+	if par.name == &#x27;Resync&#x27;:
+		if parent().par.Sync.eval() == &#x27;timeline&#x27;:
+			op(&#x27;libclock&#x27;).module.resync()
+		else:
+			op(&#x27;beat_speed&#x27;).par.resetpulse.pulse()
+	return
+
+
+def onValueChange(par, prev):
+	return
+
+
+def onExpressionChange(par, val, prev):
+	return
+
+
+def onExportChange(par, val, prev):
+	return
+
+
+def onEnableChange(par, val, prev):
+	return
+
+
+def onModeChange(par, val, prev):
+	return
+</pre></details><details class="fold src" id="src-caps_pixel"><summary><code>caps_pixel</code> <small>glsl · 50 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="glsl">// caps_mat (pixel): relleno + contorno a tinta en px; pasada 0 = solo profundidad (donde el centro del píxel está dentro)
+uniform vec4 uGrow;
+uniform vec4 uLine;
+uniform vec4 uInk;
+uniform vec4 uStemFill;   // relleno premultiplicado (papel en Line, color del tallo en Fill)
+uniform vec4 uPetalFill;  // material 1 (filamentos, cabezas, cuentas)
+uniform vec4 uCenterFill; // material 2 (anteras)
+uniform vec4 uMatInk;     // línea del material 1 (tinta en Line, pétalo oscurecido en Fill)
+uniform vec4 uRootFill;   // material 4 (raíces)
+uniform vec4 uPetal2C;   // rgb = Petal Color 2, w = Petal Variation (0 en Line)
+float CapHash(float n) { return fract(sin(n * 12.9898 + 4.1414) * 43758.5453); }
+noperspective in vec2 vPx;
+flat in vec4 vSeg;
+flat in vec2 vRad;
+flat in vec4 vPrev;
+flat in vec4 vNext;
+flat in vec4 vNR;
+flat in vec4 vInfo;
+layout(location = 0) out vec4 oFragColor;
+float CapD(vec2 p, vec2 a, vec2 b, float ra, float rb)
+{
+	vec2 ba = b - a;
+	float h = clamp(dot(p - a, ba) / max(dot(ba, ba), 1e-6), 0.0, 1.0);
+	return length(p - a - ba * h) - mix(ra, rb, h);
+}
+void main()
+{
+	TDCheckDiscard();
+	float d = CapD(vPx, vSeg.xy, vSeg.zw, vRad.x, vRad.y);
+	if (uGrow.y &lt; 0.5)
+	{
+		if (d &gt; 0.0 || uGrow.w &lt; 0.999) discard;
+		oFragColor = vec4(0.0);
+		return;
+	}
+	float cov = clamp(0.5 - d, 0.0, 1.0);
+	if (cov &lt; 0.002) discard;
+	float lw = uLine.x;
+	float ink = clamp(d + lw + 0.5, 0.0, 1.0);
+	if (vNR.x &gt; 0.0) ink *= clamp(CapD(vPx, vPrev.xy, vPrev.zw, vNR.x, vNR.y) + lw + 0.5, 0.0, 1.0);
+	if (vNR.z &gt; 0.0) ink *= clamp(CapD(vPx, vNext.xy, vNext.zw, vNR.z, vNR.w) + lw + 0.5, 0.0, 1.0);
+	if (vInfo.y &gt; 1.5) ink = 1.0;
+	bool m1 = vInfo.x &gt; 0.5 &amp;&amp; vInfo.x &lt; 1.5, m2 = vInfo.x &gt; 1.5 &amp;&amp; vInfo.x &lt; 2.5, m4 = vInfo.x &gt; 3.5;
+	float gk = (m1 &amp;&amp; vInfo.x &gt; 1.0001) ? uPetal2C.w * CapHash((vInfo.x - 1.0) / 0.4 * 91.7 + 3.1) : 0.0;
+	vec4 ic = m1 ? mix(uMatInk, vec4(uPetal2C.rgb * 0.55, 1.0), gk) : vec4(uInk.rgb * uInk.a, uInk.a);
+	vec4 fc = m1 ? mix(uPetalFill, vec4(uPetal2C.rgb, 1.0), gk) : (m2 ? uCenterFill : (m4 ? uRootFill : uStemFill));
+	vec4 c = mix(fc, ic, ink) * cov * uGrow.w;
+	oFragColor = TDOutputSwizzle(c);
+}
+</pre></details><details class="fold src" id="src-cycle_exec"><summary><code>cycle_exec</code> <small>python · 24 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python"># cycle_exec: Reroll Each Cycle → nº de ciclo en grow_state (geo_data se recalcula una vez por ciclo)
+def onValueChange(channel, sampleIndex, val, prev):
+	t = op(&#x27;grow_state&#x27;)
+	v = str(int(round(val)))
+	if t[0, 0].val != v:
+		t[0, 0] = v
+	return
+
+
+def onOffToOn(channel, sampleIndex, val, prev):
+	return
+
+
+def whileOn(channel, sampleIndex, val, prev):
+	return
+
+
+def onOnToOff(channel, sampleIndex, val, prev):
+	return
+
+
+def whileOff(channel, sampleIndex, val, prev):
+	return
+</pre></details><details class="fold src" id="src-geo_script"><summary><code>geo_script</code> <small>python · 948 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python"># geo_script: la planta como piezas planas colocadas en 3D → textura geo_data (rgba32f, 1024 texels por fila).
+# Solo cocina al cambiar un par de las páginas Plant / Leaves / Flowers / Ground (los lee con .eval() en el cook).
+#
+# Cápsulas (tallos, pecíolos, línea de suelo): 3 texels cada una, en bloques de Rc filas
+#   T0 = A.xyz, radio A · T1 = B.xyz, radio B · T2 = nacimiento A, nacimiento B, material, tipo + 4 × enlaces (1 = hay tramo anterior, 2 = siguiente)
+#   tipo 0 = tramo de tallo; 2 = línea de suelo (A = centro, B.x = medio largo; se dibuja a lo ancho de la cámara)
+# Formas planas (hojas, pétalos, centros): 4 texels cada una, en bloques de Rk filas a partir de 3·Rc
+#   T0 = origen.xyz, forma · T1 = eje U.xyz (largo), clase · T2 = eje V.xyz (medio ancho), semilla
+#   T3 = nacimiento inicio, nacimiento fin, muesca, 0 · T4 = normal de su flor (pétalos: hacia dónde se abren), 0
+# Formas: 0 oval, 1 lanceolada, 2 redonda (ancha arriba), 3 corazón (redonda + muesca), 4 brizna, 6 disco
+# Formas nuevas (fase 3): 7 monstera, 8 lobulada, 9 rectángulo (suelo)
+# Clases: 0 hoja, 1 pétalo, 2 centro, 3 suelo
+import math
+import numpy as np
+
+W = 1024
+UP = np.array([0.0, 1.0, 0.0])
+FRONT = np.array([0.0, 0.0, 1.0])
+GOLDEN = math.radians(137.507764)
+LEAF_SHAPES = {&#x27;oval&#x27;: (0, 0.3), &#x27;lance&#x27;: (1, 0.14), &#x27;round&#x27;: (2, 0.42), &#x27;heart&#x27;: (3, 0.5), &#x27;blade&#x27;: (4, 0.05),
+			   &#x27;clover3&#x27;: (3, 0.5), &#x27;clover4&#x27;: (3, 0.5), &#x27;monstera&#x27;: (7, 0.45), &#x27;lobed&#x27;: (8, 0.42)}
+LEAF_MIX = (&#x27;oval&#x27;, &#x27;lance&#x27;, &#x27;round&#x27;, &#x27;heart&#x27;, &#x27;monstera&#x27;, &#x27;lobed&#x27;, &#x27;palmate&#x27;, &#x27;fern&#x27;)
+PETAL_SHAPES = {&#x27;oval&#x27;: (0, 0.34), &#x27;round&#x27;: (2, 0.46), &#x27;pointed&#x27;: (1, 0.24), &#x27;heart&#x27;: (3, 0.5)}
+M_STEM, M_PETAL, M_CENTER, M_GROUND, M_ROOT = 0.0, 1.0, 2.0, 3.0, 4.0
+FLOWER_TYPES = (&#x27;simple&#x27;, &#x27;daisy&#x27;, &#x27;pompom&#x27;, &#x27;thistle&#x27;, &#x27;globe&#x27;, &#x27;bell&#x27;)
+
+
+def onSetupParameters(scriptOp):
+	return
+
+
+def onPulse(par):
+	return
+
+
+def rows(n):
+	return max(1, -(-n // W))
+
+
+def nrm(v):
+	v = np.asarray(v, dtype=float)
+	n = math.sqrt(v[0] * v[0] + v[1] * v[1] + v[2] * v[2])
+	return v / n if n &gt; 1e-12 else np.array([0.0, 1.0, 0.0])
+
+
+def cross(a, b):
+	&quot;&quot;&quot;Producto vectorial de dos vectores de 3 (np.cross es ~20 veces más lento con vectores sueltos).&quot;&quot;&quot;
+	return np.array([a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]])
+
+
+def perp_basis(t):
+	ref = np.array([1.0, 0.0, 0.0]) if abs(t[0]) &lt; 0.9 else np.array([0.0, 0.0, 1.0])
+	n = nrm(ref - np.dot(ref, t) * t)
+	return n, cross(t, n)
+
+
+def spin(t, ang, az):
+	n, b = perp_basis(t)
+	return nrm(math.cos(ang) * t + math.sin(ang) * (math.cos(az) * n + math.sin(az) * b))
+
+
+class Flora:
+	def __init__(self, p, rng):
+		self.p, self.rng = p, rng
+		self.H = p[&#x27;height&#x27;]
+		self.caps = []      # (A, rA, B, rB, bA, bB, mat, kind, links)
+		self.cards = []     # (O, U, V, shape, cls, seed, notch, b0, b1, fn, grupo)
+		self.grp = 0.0      # flor en curso (fase 7): 1 + 0,4 × su azar; 0 = fuera de una flor
+		self.nfl = 0
+		self.poi = []       # flores para la cámara (fase 8): (centro, eje, tamaño, nacimiento)
+
+	# -----------------------------------------------------------------------
+	def walk(self, p0, d0, L, n, curve, grav=0.0, floor=True):
+		&quot;&quot;&quot;Camino suave: el ruido cambia la curvatura poco a poco (curvas largas, no zigzag).&quot;&quot;&quot;
+		rng = self.rng
+		step = L / n
+		d = nrm(d0)
+		bend = np.zeros(3)
+		pts = [np.asarray(p0, dtype=float)]
+		for k in range(n):
+			bend = bend * 0.75 + rng.normal(size=3) * curve * 0.09
+			d = nrm(d + bend - UP * grav * 0.04)
+			if floor and pts[-1][1] + d[1] * step &lt; 0.0 and d[1] &lt; 0:
+				d = nrm(d * np.array([1.0, 0.0, 1.0]) + UP * 0.05)
+			pts.append(pts[-1] + d * step)
+		return np.array(pts)
+
+	def stem(self, P, r0, r1, b0, bscale, mat=M_STEM):
+		seg = np.linalg.norm(np.diff(P, axis=0), axis=1)
+		D = np.concatenate([[0.0], np.cumsum(seg)])
+		R = r0 + (r1 - r0) * D / max(D[-1], 1e-9)
+		B = b0 + D * bscale
+		n = len(P) - 1
+		for k in range(n):
+			link = (1 if k &gt; 0 else 0) + (2 if k &lt; n - 1 else 0)
+			self.caps.append((P[k], R[k], P[k + 1], R[k + 1], B[k], B[k + 1], mat, 0.0, link))
+		return D, B
+
+	@staticmethod
+	def at(P, D, B, u):
+		d = u * D[-1]
+		k = int(np.clip(np.searchsorted(D, d) - 1, 0, len(D) - 2))
+		f = (d - D[k]) / max(D[k + 1] - D[k], 1e-9)
+		return P[k] + f * (P[k + 1] - P[k]), nrm(P[k + 1] - P[k]), B[k] + f * (B[k + 1] - B[k])
+
+	def card(self, O, axis, normal, L, Wh, shape, cls, b0, b1, notch=0.0, fn=None):
+		a = nrm(axis)
+		v = cross(normal, a)
+		if float(np.dot(v, v)) &lt; 1e-12:
+			v = perp_basis(a)[0]
+		v = nrm(v)
+		self.cards.append((np.asarray(O, float), a * L, v * Wh, float(shape), float(cls), float(self.rng.uniform()),
+						   float(notch), b0, b1, np.zeros(3) if fn is None else np.asarray(fn, float), self.grp))
+
+	def facing(self, axis, amount, jitter=0.0):
+		&quot;&quot;&quot;Normal de una pieza plana: de mirar arriba (0) a mirar al frente (1), perpendicular a su eje.&quot;&quot;&quot;
+		up = UP - np.dot(UP, axis) * axis
+		fr = FRONT - np.dot(FRONT, axis) * axis
+		up = nrm(up) if np.linalg.norm(up) &gt; 1e-3 else nrm(fr)
+		fr = nrm(fr) if np.linalg.norm(fr) &gt; 1e-3 else up
+		n = nrm(up * (1 - amount) + fr * amount + jitter * self.rng.normal(size=3))
+		n = nrm(n - np.dot(n, axis) * axis)
+		return n
+
+	# -----------------------------------------------------------------------
+	def leaf(self, O, axis, size, b0):
+		&quot;&quot;&quot;Hoja simple o compuesta (trébol) con su base en O.&quot;&quot;&quot;
+		p, rng = self.p, self.rng
+		shape = p[&#x27;leaf_shape&#x27;]
+		if shape == &#x27;mixed&#x27;:
+			shape = LEAF_MIX[int(rng.integers(len(LEAF_MIX)))]
+		if shape == &#x27;palmate&#x27;:
+			# palmeada: 5–7 folíolos en abanico desde la punta del pecíolo
+			n = 5 + int(rng.integers(3))
+			ax = nrm(axis - UP * p[&#x27;leaf_droop&#x27;] * 0.5)
+			nv = self.facing(ax, p[&#x27;leaf_face&#x27;], 0.1)
+			side = nrm(cross(nv, ax))
+			for k in range(n):
+				u = k / (n - 1) - 0.5
+				a = u * math.radians(160)
+				d = nrm(math.cos(a) * ax + math.sin(a) * side - UP * p[&#x27;leaf_droop&#x27;] * 0.3 * abs(u))
+				self.card(O, d, nv, size * 0.85 * (1 - 0.45 * abs(u) * 2), size * 0.85 * 0.24, 1, 0,
+						  b0 + 0.03 * abs(u), b0 + 0.12)
+			return
+		if shape == &#x27;fern&#x27;:
+			# helecho: raquis con pares de folíolos que menguan hacia la punta
+			ax = nrm(axis - UP * p[&#x27;leaf_droop&#x27;] * 0.4)
+			Pr = self.walk(O, ax, size * 1.4, 10, p[&#x27;curve&#x27;] * 0.4, grav=p[&#x27;leaf_droop&#x27;] * 2)
+			D, B = self.stem(Pr, self.rs * 0.45, self.rs * 0.2, b0, self.bscale)
+			nv0 = self.facing(ax, p[&#x27;leaf_face&#x27;], 0.1)
+			npair = 8
+			for k in range(npair):
+				u = 0.06 + 0.9 * k / npair
+				q, t, b = self.at(Pr, D, B, u)
+				side = nrm(cross(nv0, t))
+				ln = size * 0.45 * (1 - u * 0.7)
+				for sg in (-1, 1):
+					d = nrm(t * 0.5 + side * sg)
+					nv = nrm(nv0 - np.dot(nv0, d) * d)
+					self.card(q, d, nv, ln, ln * 0.3, 1, 0, b, b + 0.06)
+			return
+		sid, asp = LEAF_SHAPES[shape]
+		if shape == &#x27;monstera&#x27;:
+			size *= 1.1
+		L = size * (2.5 if shape == &#x27;blade&#x27; else 1.0)
+		if shape in (&#x27;clover3&#x27;, &#x27;clover4&#x27;):
+			n = 3 if shape == &#x27;clover3&#x27; else 4
+			nrmv = self.facing(UP, p[&#x27;leaf_face&#x27;], 0.15)        # el plano del trébol mira al frente
+			base = perp_basis(nrmv)[0]
+			a0 = rng.uniform(0, 2 * math.pi)
+			for k in range(n):
+				a = a0 + k * 2 * math.pi / n
+				d = math.cos(a) * base + math.sin(a) * cross(nrmv, base)
+				d = nrm(d - nrmv * p[&#x27;leaf_droop&#x27;] * 0.6)
+				self.card(O, d, nrmv, L * 0.55, L * 0.55 * asp, sid, 0, b0, b0 + 0.12, notch=0.55)
+			return
+		ax = nrm(axis - UP * p[&#x27;leaf_droop&#x27;] * 0.7)
+		self.card(O, ax, self.facing(ax, p[&#x27;leaf_face&#x27;], 0.1), L, L * asp, sid, 0, b0, b0 + 0.12)
+
+	def seg(self, A, rA, B, rB, bA, bB, mat, kind=0.0):
+		&quot;&quot;&quot;Tramo suelto (filamento, estambre) o punto (kind 1: A = B, crece de radio 0).&quot;&quot;&quot;
+		if self.grp and mat == M_PETAL:
+			mat = self.grp                                     # filamentos y cuentas siguen el color de su flor
+		self.caps.append((np.asarray(A, float), rA, np.asarray(B, float), rB, bA, bB, mat, kind, 0))
+
+	def group(self):
+		&quot;&quot;&quot;Azar de una flor (sin gastar sorteos del rng: con Petal Variation 0 nada cambia).&quot;&quot;&quot;
+		self.nfl += 1
+		g = (self.nfl * 0.6180339887 + (int(self.p[&#x27;seed&#x27;]) % 9973) * 0.0137) % 1.0
+		self.grp = 1.0 + 0.4 * (0.02 + 0.96 * g)
+
+	def flower(self, O, tangent, b0):
+		self.group()
+		n0, m0 = len(self.cards), len(self.caps)
+		try:
+			self.flower_(O, tangent, b0)
+		finally:
+			self.grp = 0.0
+		# para la cámara: la caja de lo que dibujó la flor (pétalos, filamentos, cuentas), su eje y su tamaño
+		fns = [c[9] for c in self.cards[n0:] if float(np.dot(c[9], c[9])) &gt; 0.5]
+		ax = nrm(fns[0]) if fns else nrm(tangent)
+		pts = [c[0] for c in self.caps[m0:]] + [c[2] for c in self.caps[m0:]]
+		for c in self.cards[n0:]:
+			pts += [c[0], c[0] + c[1], c[0] + c[2], c[0] - c[2], c[0] + c[1] + c[2], c[0] + c[1] - c[2]]
+		L = self.p[&#x27;petal_size&#x27;] * self.H * 0.12             # lo que ocupa en pantalla una flor de pétalos
+		C = np.asarray(O, float) + ax * L * 0.3
+		if pts:                                              # filamentos y cuentas pueden llegar más lejos
+			a = np.array(pts, float)
+			lo, hi = a.min(0), a.max(0)
+			C, L = (lo + hi) * 0.5, max(L, float(np.max(hi - lo)) * 0.5)
+		self.poi.append((C, ax, max(L, self.H * 0.01), float(b0)))
+
+	def ring(self, O, fn, n, L, asp, sid, cup_deg, b0, b1, notch=0.0, cls=1, a0=None, opens=True, lift=1):
+		&quot;&quot;&quot;Corona de n piezas alrededor de fn; cup = cuánto se cierran hacia fn (0 = plana, 90 = tubo).&quot;&quot;&quot;
+		rng = self.rng
+		base = perp_basis(fn)[0]
+		cup = math.radians(cup_deg)
+		eps = L * 0.004
+		a0 = rng.uniform(0, 2 * math.pi) if a0 is None else a0
+		for k in range(n):
+			a = a0 + k * 2 * math.pi / n
+			radial = math.cos(a) * base + math.sin(a) * cross(fn, base)
+			ax = nrm(math.cos(cup) * radial + math.sin(cup) * fn)
+			pn = nrm(cross(cross(ax, fn), ax)) if abs(cup_deg) &gt; 0.5 else fn
+			if np.dot(pn, fn) &lt; 0:
+				pn = -pn
+			self.card(O + fn * eps * (k % 2 + lift), ax, pn, L, L * asp, sid, cls, b0 + 0.04 * k / n, b1,
+					  notch=notch, fn=fn if opens else None)
+
+	def sphere_dirs(self, fn, n, z1=1.0, z0=-1.0):
+		&quot;&quot;&quot;n direcciones repartidas (Fibonacci) en la franja z0..z1 de una esfera con el polo en fn.&quot;&quot;&quot;
+		e1 = perp_basis(fn)[0]
+		e2 = cross(fn, e1)
+		out = []
+		for k in range(n):
+			z = z1 - (z1 - z0) * (k + 0.5) / n
+			r = math.sqrt(max(0.0, 1 - z * z))
+			a = k * GOLDEN
+			out.append((nrm(z * fn + r * (math.cos(a) * e1 + math.sin(a) * e2)), z))
+		return out
+
+	def center(self, O, fn, L, rc, b0, style=None):
+		&quot;&quot;&quot;Centro: disco punteado, de anillos o liso, o estambres (filamento + antera).&quot;&quot;&quot;
+		p, rng = self.p, self.rng
+		style = style or p[&#x27;center_style&#x27;]
+		if rc &lt;= 0:
+			return
+		eps = L * 0.004
+		base = perp_basis(fn)[0]
+		code = {&#x27;dots&#x27;: 0, &#x27;rings&#x27;: 1, &#x27;plain&#x27;: 2, &#x27;stamens&#x27;: 2}[style]
+		r = rc * (0.45 if style == &#x27;stamens&#x27; else 1.0)
+		self.card(O + fn * eps * 4 + fn * L * 0.02 - base * r, base, fn, r * 2, r, 6, 2, b0 + 0.08, b0 + 0.22, notch=code)
+		if style == &#x27;stamens&#x27;:
+			n = 8 + int(p[&#x27;petals&#x27;])
+			for (d, z) in self.sphere_dirs(fn, n, 0.85, 0.35):
+				ln = L * (0.48 + 0.14 * rng.uniform())
+				A = O + fn * L * 0.02
+				B = A + d * ln
+				bb = b0 + 0.12 + 0.08 * rng.uniform()
+				self.seg(A, self.rs * 0.22, B, self.rs * 0.18, bb, bb + 0.1, M_PETAL)
+				self.seg(B, L * 0.055, B, L * 0.055, bb + 0.1, bb + 0.16, M_CENTER, 1.0)
+
+	def flower_(self, O, tangent, b0):
+		p, rng = self.p, self.rng
+		ftype = p[&#x27;flower_type&#x27;]
+		if ftype == &#x27;mixed&#x27;:
+			ftype = FLOWER_TYPES[int(rng.integers(len(FLOWER_TYPES)))]
+		n = int(p[&#x27;petals&#x27;])
+		sid, asp = PETAL_SHAPES[p[&#x27;petal_shape&#x27;]]
+		notch = 0.5 if p[&#x27;petal_shape&#x27;] == &#x27;heart&#x27; else 0.0
+		L = p[&#x27;petal_size&#x27;] * self.H * 0.12
+		if ftype == &#x27;simple&#x27;:
+			fn = nrm(tangent * (1 - p[&#x27;flower_face&#x27;]) + FRONT * p[&#x27;flower_face&#x27;] + rng.normal(size=3) * p[&#x27;face_jitter&#x27;] * 0.5)
+			self.ring(O, fn, n, L, asp, sid, p[&#x27;cup&#x27;] * 75.0, b0, b0 + 0.3, notch)
+			self.center(O, fn, L, L * p[&#x27;center_size&#x27;] * 0.4, b0)
+			return
+		face = p[&#x27;flower_face&#x27;] * 0.6
+		fn = nrm(tangent * (1 - face) + FRONT * face + rng.normal(size=3) * p[&#x27;face_jitter&#x27;] * 0.4)
+		if ftype == &#x27;daisy&#x27;:
+			m = int(min(34, max(13, n * 3)))
+			a0 = rng.uniform(0, 6.3)
+			self.ring(O, fn, m, L * 1.1, 0.12, 1, p[&#x27;cup&#x27;] * 40.0, b0, b0 + 0.3, a0=a0, lift=3)
+			self.ring(O, fn, m, L * 0.85, 0.13, 1, p[&#x27;cup&#x27;] * 40.0 + 12.0, b0 + 0.02, b0 + 0.3, a0=a0 + math.pi / m)
+			self.center(O + fn * L * 0.03, fn, L, L * max(p[&#x27;center_size&#x27;], 0.15) * 0.55, b0)
+		elif ftype == &#x27;pompom&#x27;:
+			R = L * 0.6
+			C = O + fn * R * 0.55
+			N = int(min(72, 26 + n * 5))
+			e1 = perp_basis(fn)[0]
+			for k, (d, z) in enumerate(self.sphere_dirs(fn, N, 1.0, -0.45)):
+				t = fn - d * z
+				t = -nrm(t) if np.linalg.norm(t) &gt; 1e-3 else e1
+				ax = nrm(d * 0.75 + t * 0.65)
+				east = cross(d, t)
+				pn = nrm(cross(ax, east))
+				if np.dot(pn, d) &lt; 0:
+					pn = -pn
+				bb = b0 + 0.25 * k / N
+				self.card(C + d * R * 0.35 + d * L * 0.002 * (k % 3), ax, pn, L * 0.42, L * 0.42 * 0.55, 2, 1,
+						  bb, bb + 0.14, fn=fn)
+		elif ftype == &#x27;thistle&#x27;:
+			self.ring(O, fn, 11, L * 0.55, 0.16, 1, 68.0, b0, b0 + 0.18, cls=0, opens=False)
+			N = int(min(64, 22 + n * 4))
+			S0 = O + fn * L * 0.3
+			for k, (d, z) in enumerate(self.sphere_dirs(fn, N, 1.0, math.cos(math.radians(62)))):
+				ln = L * (0.7 + 0.35 * rng.uniform())
+				A = S0 + d * L * 0.08
+				B = A + d * ln
+				bb = b0 + 0.06 + 0.16 * k / N
+				self.seg(A, self.rs * 0.25, B, self.rs * 0.2, bb, bb + 0.1, M_PETAL)
+				self.seg(B, L * 0.05, B, L * 0.05, bb + 0.1, bb + 0.16, M_PETAL, 1.0)
+		elif ftype == &#x27;globe&#x27;:
+			R = L * 0.55
+			C = O + fn * R * 1.05
+			self.ring(O + fn * R * 0.3, fn, 9, L * 1.05, 0.14, 1, -15.0, b0, b0 + 0.2, cls=0, opens=False)
+			N = int(min(110, 46 + n * 6))
+			for k, (d, z) in enumerate(self.sphere_dirs(fn, N, 1.0, -0.7)):
+				bb = b0 + 0.05 + 0.2 * (1 - z) / 1.7
+				self.seg(C + d * R, R * 0.17, C + d * R, R * 0.17, bb, bb + 0.08, M_PETAL, 1.0)
+		elif ftype == &#x27;bell&#x27;:
+			side = nrm(cross(UP, FRONT) * rng.choice([-1, 1]) + FRONT * 0.4)
+			pts = []
+			lp = L * 1.2
+			for k in range(8):
+				t = k / 7
+				pts.append(O + tangent * lp * 0.7 * math.sin(t * 1.6) + side * lp * 0.8 * t - UP * lp * 0.45 * t * t)
+			pts = np.array(pts)
+			D, B = self.stem(pts, self.rs * 0.55, self.rs * 0.45, b0, self.bscale)
+			O2 = pts[-1]
+			fn = nrm(-UP + side * 0.35 + rng.normal(size=3) * p[&#x27;face_jitter&#x27;] * 0.2)
+			bb = B[-1]
+			self.ring(O2, fn, max(n, 5), L * 1.05, asp * 1.25, sid, 78.0, bb, bb + 0.3, notch)
+			self.seg(O2, self.rs * 0.25, O2 + fn * L * 1.15, self.rs * 0.2, bb + 0.15, bb + 0.25, M_PETAL)
+			self.seg(O2 + fn * L * 1.15, L * 0.05, O2 + fn * L * 1.15, L * 0.05, bb + 0.25, bb + 0.3, M_CENTER, 1.0)
+
+	def bud(self, O, axis, size, b0):
+		&quot;&quot;&quot;Capullo cerrado: sépalos verdes y pétalos en punta apretados.&quot;&quot;&quot;
+		self.group()
+		self.ring(O, axis, 3, size * 0.75, 0.3, 1, 55.0, b0, b0 + 0.1, cls=0, opens=False)
+		self.ring(O, axis, 4, size, 0.36, 1, 84.0, b0 + 0.03, b0 + 0.14, opens=False)
+		self.grp = 0.0
+
+	# -----------------------------------------------------------------------
+	def build(self):
+		p, rng, H = self.p, self.rng, self.H
+		ns = int(p[&#x27;stems&#x27;])
+		rs = H * 0.006 * p[&#x27;stem_width&#x27;]
+		bscale = 0.7 / H
+		self.rs, self.bscale = rs, bscale
+		self.root_b0 = []
+		bases = []
+		stems = []
+		for i in range(max(ns, 1)):
+			x = (rng.uniform(-1, 1) if i else 0.0) * H * 0.18 * p[&#x27;spread&#x27;]
+			z = (rng.uniform(-1, 1) if i else 0.0) * H * 0.06 * p[&#x27;spread&#x27;]
+			bases.append(np.array([x, 0.0, z]))
+		cx = float(np.mean([b[0] for b in bases]))
+		order = rng.permutation(ns)                    # Stagger: los tallos empiezan a crecer desfasados
+		for i in range(ns):
+			h = H * (1.0 if i == 0 else rng.uniform(0.5, 0.95))
+			lean = math.radians(p[&#x27;lean&#x27;] * rng.uniform(-1, 1) + (bases[i][0] - cx) / max(H, 1e-6) * 40 * p[&#x27;spread&#x27;])
+			d0 = nrm(np.array([math.sin(lean), math.cos(lean), rng.uniform(-0.1, 0.1)]))
+			P = self.walk(bases[i], d0, h, 20, p[&#x27;curve&#x27;])
+			D, B = self.stem(P, rs, rs * 0.55, p[&#x27;stagger&#x27;] * 0.45 * order[i] / max(ns - 1, 1), bscale)
+			stems.append((P, D, B))
+			self.root_b0.append(B[0])
+			arr = p[&#x27;arrangement&#x27;]
+			if p[&#x27;leaves_on&#x27;] and arr in (&#x27;alternate&#x27;, &#x27;opposite&#x27;):
+				c = int(p[&#x27;leaf_count&#x27;])
+				az = rng.uniform(0, 6.3)
+				for k in range(c):
+					u = 0.15 + 0.62 * (k + 0.5) / max(c, 1)
+					q, t, b = self.at(P, D, B, u)
+					size = p[&#x27;leaf_size&#x27;] * H * 0.2 * (1.1 - 0.5 * u) * (1 + p[&#x27;leaf_var&#x27;] * rng.uniform(-0.5, 0.5))
+					sides = (0.0, math.pi) if arr == &#x27;opposite&#x27; else (az + k * math.pi,)
+					for s in sides:
+						a = s + (az if arr == &#x27;opposite&#x27; else 0.0)
+						ax = spin(t, math.radians(p[&#x27;leaf_angle&#x27;]), a)
+						if p[&#x27;petiole&#x27;] &gt; 0.01:
+							pl = size * p[&#x27;petiole&#x27;] * 0.6
+							Pp = self.walk(q, ax, pl, 6, p[&#x27;curve&#x27;] * 0.5)
+							self.stem(Pp, rs * 0.6, rs * 0.45, b, bscale)
+							q2, ax2 = Pp[-1], nrm(Pp[-1] - Pp[-2])
+						else:
+							q2, ax2 = q, ax
+						self.leaf(q2, ax2, size, b + 0.02)
+			if p[&#x27;flowers_on&#x27;] and (i == 0 or rng.uniform() &lt; p[&#x27;flower_chance&#x27;]):
+				self.flower(P[-1], nrm(P[-1] - P[-2]), B[-1])
+			elif p[&#x27;leaves_on&#x27;] and arr != &#x27;basal&#x27;:
+				# tallo sin flor: termina en una hoja pequeña
+				self.leaf(P[-1], nrm(P[-1] - P[-2]), p[&#x27;leaf_size&#x27;] * H * 0.11, B[-1])
+		if p[&#x27;leaves_on&#x27;] and p[&#x27;arrangement&#x27;] == &#x27;basal&#x27;:
+			c = int(p[&#x27;leaf_count&#x27;])
+			for k in range(c):
+				a = k * GOLDEN + rng.uniform(-0.3, 0.3)
+				el = math.radians(90 - p[&#x27;leaf_angle&#x27;] * rng.uniform(0.6, 1.2))
+				ax = nrm(np.array([math.cos(a) * math.cos(el), math.sin(el), math.sin(a) * math.cos(el)]))
+				base = bases[k % len(bases)] + np.array([math.cos(a), 0, math.sin(a)]) * H * 0.01
+				size = p[&#x27;leaf_size&#x27;] * H * 0.2 * (1 + p[&#x27;leaf_var&#x27;] * rng.uniform(-0.5, 0.5))
+				pl = H * p[&#x27;petiole&#x27;] * rng.uniform(0.45, 1.0)
+				b = 0.04 * k / max(c, 1)
+				if pl &gt; H * 0.01:
+					Pp = self.walk(base, ax, pl, 14, p[&#x27;curve&#x27;])
+					self.stem(Pp, rs * 0.7, rs * 0.5, b, bscale)
+					self.leaf(Pp[-1], nrm(Pp[-1] - Pp[-2]), size, b + pl * bscale)
+				else:
+					self.leaf(base, ax, size, b)
+		# capullos (al final: con Buds 0 los sorteos de lo demás no cambian)
+		for k in range(int(p[&#x27;buds&#x27;])):
+			P, D, B = stems[int(rng.integers(len(stems)))]
+			q, t, b = self.at(P, D, B, rng.uniform(0.5, 0.9))
+			ax = spin(t, math.radians(35), rng.uniform(0, 6.3))
+			Pp = self.walk(q, ax, H * 0.07, 5, p[&#x27;curve&#x27;] * 0.5)
+			D2, B2 = self.stem(Pp, rs * 0.45, rs * 0.35, b, bscale)
+			self.bud(Pp[-1], nrm(Pp[-1] - Pp[-2]), H * 0.035 * p[&#x27;petal_size&#x27;], B2[-1])
+		# raíces (al final: con Roots Off los sorteos de lo demás no cambian)
+		if p[&#x27;roots_on&#x27;]:
+			for i in range(ns):
+				for k in range(int(p[&#x27;root_count&#x27;])):
+					a = rng.uniform(0, 2 * math.pi)
+					sp = p[&#x27;root_spread&#x27;] * rng.uniform(0.3, 1.0)
+					d0 = nrm(np.array([math.cos(a) * sp, -1.0, math.sin(a) * sp * 0.5]))
+					L = H * p[&#x27;root_depth&#x27;] * rng.uniform(0.55, 1.0) * (1.0 if k == 0 else 0.8)
+					P = self.walk(bases[i], d0, L, 16, p[&#x27;curve&#x27;] * 0.8 + 0.35, grav=0.6, floor=False)
+					rr = rs * 0.85 * p[&#x27;root_width&#x27;]
+					b0 = self.root_b0[i]
+					D, B = self.stem(P, rr, rr * 0.18, b0, bscale, M_ROOT)
+					for j in range(int(round(p[&#x27;root_branches&#x27;] * 6))):
+						q, t, b = self.at(P, D, B, rng.uniform(0.15, 0.85))
+						u = D[-1] / max(L, 1e-6)
+						ax = nrm(spin(t, math.radians(rng.uniform(35, 75)), rng.uniform(0, 6.3)) - UP * 0.2)
+						Lb = L * rng.uniform(0.2, 0.45)
+						Pb = self.walk(q, ax, Lb, 8, p[&#x27;curve&#x27;] * 0.8 + 0.5, grav=0.8, floor=False)
+						rb = rr * 0.18 + (rr - rr * 0.18) * (1 - rng.uniform(0.15, 0.85)) * 0.45
+						self.stem(Pb, rb, rb * 0.25, b, bscale, M_ROOT)
+		# estolones (fase 4): corren por el suelo en arcos y echan una plantita y raicillas en cada nudo
+		czm = float(np.mean([b_[2] for b_ in bases]))
+		for k in range(int(p[&#x27;runners&#x27;])):
+			i = k % ns
+			a = rng.uniform(0, 2 * math.pi)
+			dirh = nrm(np.array([math.cos(a), 0.0, math.sin(a) * 0.6]))
+			side = nrm(cross(UP, dirh))
+			Lr = H * 0.45 * p[&#x27;runner_length&#x27;] * rng.uniform(0.7, 1.1)
+			nodes = 2 + int(p[&#x27;runner_length&#x27;] * 1.5)
+			nseg = nodes * 6
+			ph = rng.uniform(0, 6.3)
+			pts = []
+			for j in range(nseg + 1):
+				u = j / nseg
+				y = abs(math.sin(math.pi * u * nodes)) * H * 0.035 + rs
+				pts.append(bases[i] + dirh * Lr * u + side * math.sin(u * 3.0 + ph) * Lr * 0.08 + UP * y)
+			pts = np.array(pts)
+			D, B = self.stem(pts, rs * 0.55, rs * 0.4, self.root_b0[i] + 0.25, bscale)
+			for j in range(1, nodes + 1):
+				q, bq = pts[j * 6], B[j * 6]
+				if p[&#x27;plantlets&#x27;]:
+					for m in range(2 + int(rng.integers(2))):
+						ax = spin(UP, math.radians(rng.uniform(25, 55)), rng.uniform(0, 6.3))
+						lsz = p[&#x27;leaf_size&#x27;] * H * 0.09 * (0.6 + 0.4 * j / nodes)
+						pl = lsz * p[&#x27;petiole&#x27;] * 1.5
+						if pl &gt; H * 0.005:
+							Pp = self.walk(q, ax, pl, 4, p[&#x27;curve&#x27;] * 0.4)
+							self.stem(Pp, rs * 0.35, rs * 0.3, bq, bscale)
+							self.leaf(Pp[-1], nrm(Pp[-1] - Pp[-2]), lsz, bq + pl * bscale)
+						else:
+							self.leaf(q, ax, lsz, bq)
+				for m in range(3):
+					d0 = nrm(np.array([rng.uniform(-0.6, 0.6), -1.0, rng.uniform(-0.6, 0.6)]))
+					Pr = self.walk(q, d0, H * 0.05 * rng.uniform(0.6, 1.2), 5, 0.6, grav=0.5, floor=False)
+					self.stem(Pr, rs * 0.3, rs * 0.08, bq, bscale, M_ROOT)
+		# cayados (fase 4): frondes jóvenes de helecho que terminan enrolladas en espiral
+		for k in range(int(p[&#x27;fiddleheads&#x27;])):
+			i = k % ns
+			a = rng.uniform(0, 2 * math.pi)
+			hor = np.array([math.cos(a), 0.0, math.sin(a) * 0.5])
+			hf = H * p[&#x27;fiddle_height&#x27;] * rng.uniform(0.6, 1.0)
+			base = bases[i] + hor * H * 0.03
+			P = self.walk(base, nrm(UP + hor * 0.35), hf, 14, p[&#x27;curve&#x27;] * 0.5)
+			d = nrm(P[-1] - P[-2])
+			n_ = hor - d * np.dot(hor, d)
+			n_ = nrm(n_) if float(np.dot(n_, n_)) &gt; 1e-6 else perp_basis(d)[0]
+			r0 = hf * 0.16
+			turns = 0.6 + 1.4 * p[&#x27;curl&#x27;]
+			Cc = P[-1] + n_ * r0
+			sp = []
+			M = 40
+			for j in range(1, M + 1):
+				th = turns * 2 * math.pi * j / M
+				r = r0 * math.exp(-0.22 * th)
+				sp.append(Cc - n_ * r * math.cos(th) + d * r * math.sin(th))
+			allP = np.vstack([P, np.array(sp)])
+			rr = rs * 0.75
+			D, B = self.stem(allP, rr, rr * 0.3, self.root_b0[i] + 0.05, bscale)
+			for j in range(len(P) + 1, len(allP) - 2, 3):
+				q = allP[j]
+				t = nrm(allP[j + 1] - allP[j - 1])
+				out = nrm(q - Cc)
+				pn = nrm(cross(t, out))
+				ln = rr * 3.2 * (1.0 - 0.55 * (j - len(P)) / M)
+				for sg in (-1, 1):
+					ax = nrm(out * 0.8 + pn * sg * 0.6)
+					nn = t - ax * np.dot(t, ax)
+					self.card(q, ax, nrm(nn) if float(np.dot(nn, nn)) &gt; 1e-8 else pn, ln, ln * 0.45, 2, 0, B[j], B[j] + 0.04)
+		# musgo (fase 4): cojines de tallitos cortos y apretados con la punta en un punto (como un punteado), y esporofitos
+		nm = int(p[&#x27;moss&#x27;] * 60)
+		Rm = H * 0.35 * p[&#x27;moss_radius&#x27;]
+		for k in range(nm):
+			r = Rm * rng.uniform() ** 0.7
+			a = rng.uniform(0, 2 * math.pi)
+			O = np.array([cx + r * math.cos(a), 0.0, czm + r * math.sin(a) * 0.8])
+			hc = H * 0.05 * rng.uniform(0.6, 1.3) * (1.0 - 0.5 * r / max(Rm, 1e-6))
+			b = rng.uniform(0.0, 0.35)
+			for j in range(9):
+				# hojitas redondas en una cúpula: de cara a la cámara, las de arriba más tarde
+				dj = nrm(UP * rng.uniform(0.3, 1.0) + np.array([rng.normal(), 0.0, rng.normal()]) * 0.6)
+				q_ = O + dj * hc * 0.55
+				sz = hc * rng.uniform(0.55, 0.85)
+				ax = nrm(dj + UP * 0.6)
+				self.card(q_ - ax * sz * 0.4, ax, self.facing(ax, 1.0, 0.2), sz, sz * 0.5, 2, 0, b + 0.02 * j, b + 0.02 * j + 0.08)
+			if rng.uniform() &lt; p[&#x27;sporophytes&#x27;] * 0.5:
+				top = O + nrm(UP + rng.normal(size=3) * 0.12) * H * 0.08 * rng.uniform(0.6, 1.2)
+				self.seg(O + UP * hc * 0.5, rs * 0.1, top, rs * 0.08, b + 0.1, b + 0.2, M_STEM)
+				self.seg(top, H * 0.005, top, H * 0.005, b + 0.2, b + 0.25, M_CENTER, 1.0)
+		return self.finish()
+
+	def finish(self):
+		&quot;&quot;&quot;Caja de encuadre, suelo y nacimientos a 0..1 (también sobre un jardín ya juntado).&quot;&quot;&quot;
+		p, H, rs = self.p, self.H, self.rs
+		# caja (cilindro alrededor del eje vertical: girar no cambia el encuadre)
+		pts = [c[0] for c in self.caps] + [c[2] for c in self.caps]
+		for c in self.cards:
+			O, U, V = c[0], c[1], c[2]
+			pts += [O, O + U, O + V, O - V, O + U + V, O + U - V]
+		pts = np.array(pts) if pts else np.zeros((1, 3))
+		cx = float((pts[:, 0].min() + pts[:, 0].max()) * 0.5)
+		cz = float((pts[:, 2].min() + pts[:, 2].max()) * 0.5)
+		rad = float(np.max(np.hypot(pts[:, 0] - cx, pts[:, 2] - cz))) + H * 0.01
+		ymin, ymax = float(pts[:, 1].min()), float(pts[:, 1].max())
+		if p[&#x27;ground&#x27;] in (&#x27;rectangle&#x27;, &#x27;circle&#x27;):
+			# suelo de plano: no tapa lo de debajo (las raíces se ven a través) ni crece ni se marchita
+			hl = max(rad, H * 0.15) * p[&#x27;ground_width&#x27;]
+			X = np.array([1.0, 0.0, 0.0])
+			C = np.array([cx, -rs * 0.5, cz])
+			if p[&#x27;ground&#x27;] == &#x27;circle&#x27;:
+				self.card(C - X * hl, X, UP, 2 * hl, hl, 6, 3, -1.0, -0.5)
+				rad = max(rad, hl)
+			else:
+				hd = hl * p[&#x27;ground_depth&#x27;]
+				self.card(C - X * hl, X, UP, 2 * hl, hd, 9, 3, -1.0, -0.5)
+				rad = max(rad, math.hypot(hl, hd))
+			ymin = min(ymin, -rs)
+		if p[&#x27;ground&#x27;] == &#x27;line&#x27;:
+			hl = max(rad, H * 0.15) * p[&#x27;ground_width&#x27;]
+			self.caps.append((np.array([cx, 0.0, cz]), rs * 0.35, np.array([hl, 0.0, 0.0]), rs * 0.35, 0.0, 0.0, M_GROUND, 2.0, 0))
+			rad = max(rad, hl)
+			ymin = min(ymin, -rs)
+		# nacimientos a 0..1
+		bmax = max([c[5] for c in self.caps if c[7] != 2.0] + [c[8] for c in self.cards] + [1e-6])
+		self.caps = [(a, ra, b, rb, ba / bmax, bb / bmax, m, k, l) for (a, ra, b, rb, ba, bb, m, k, l) in self.caps]
+		self.cards = [c[:7] + (c[7] / bmax, min(1.0, c[8] / bmax)) + tuple(c[9:]) for c in self.cards]
+		self.poi = [(O, ax, L, b / bmax) for (O, ax, L, b) in self.poi]
+		return {&#x27;cx&#x27;: cx, &#x27;cz&#x27;: cz, &#x27;rad&#x27;: rad, &#x27;ymin&#x27;: ymin, &#x27;ymax&#x27;: ymax}
+
+
+def build(p):
+	n = max(1, int(p.get(&#x27;plants&#x27;, 1)))
+	if p.get(&#x27;layout&#x27;, &#x27;single&#x27;) == &#x27;single&#x27; or n == 1:
+		f = Flora(p, np.random.default_rng(int(p[&#x27;seed&#x27;]) * 7919 + 17))
+		box = f.build()
+		return f, box
+	return garden(p, n)
+
+
+def garden(p, n):
+	&quot;&quot;&quot;Varias plantas (fase 5): cada una con su semilla, altura, giro y retraso al crecer; suelo y caja comunes.&quot;&quot;&quot;
+	rng = np.random.default_rng(int(p[&#x27;seed&#x27;]) * 104729 + 3)
+	H = p[&#x27;height&#x27;]
+	S = H * 0.45 * p[&#x27;spacing&#x27;]
+	var = p[&#x27;plant_var&#x27;]
+	lay = p[&#x27;layout&#x27;]
+	pos = []
+	if lay == &#x27;row&#x27;:
+		pos = [((k - (n - 1) * 0.5) * S, 0.0) for k in range(n)]
+	elif lay == &#x27;grid&#x27;:
+		cols = int(math.ceil(math.sqrt(n)))
+		rows_ = int(math.ceil(n / cols))
+		pos = [((k % cols - (cols - 1) * 0.5) * S, ((k // cols) - (rows_ - 1) * 0.5) * S) for k in range(n)]
+	elif lay == &#x27;ring&#x27;:
+		R = max(S * n / (2 * math.pi), S * 0.6)
+		pos = [(R * math.sin(2 * math.pi * k / n), R * math.cos(2 * math.pi * k / n)) for k in range(n)]
+	else:
+		# scatter: al azar en un disco, sin que dos plantas caigan encima (relaja la distancia si no caben)
+		R = S * math.sqrt(n) * 0.62
+		dmin = S * 0.75
+		while len(pos) &lt; n:
+			for _ in range(60):
+				r, a = R * math.sqrt(rng.uniform()), rng.uniform(0, 2 * math.pi)
+				q = (r * math.cos(a), r * math.sin(a))
+				if all((q[0] - o[0]) ** 2 + (q[1] - o[1]) ** 2 &gt; dmin * dmin for o in pos):
+					pos.append(q)
+					break
+			else:
+				dmin *= 0.85
+	jit = S * 0.25 * var
+	pos = [(x + rng.uniform(-1, 1) * jit, z + rng.uniform(-1, 1) * jit * 0.6) for (x, z) in pos]
+	# orden de crecimiento
+	go = p[&#x27;grow_order&#x27;]
+	if go == &#x27;left&#x27;:
+		key = [x for (x, z) in pos]
+	elif go == &#x27;center&#x27;:
+		key = [math.hypot(x, z) for (x, z) in pos]
+	elif go == &#x27;random&#x27;:
+		key = list(rng.permutation(n))
+	else:
+		key = [0.0] * n
+	rk = np.argsort(np.argsort(key, kind=&#x27;stable&#x27;), kind=&#x27;stable&#x27;)
+	stg = p[&#x27;garden_stagger&#x27;] if go != &#x27;together&#x27; else 0.0
+	span = 1.0 - stg * 0.6
+	caps, cards, poi = [], [], []
+	for k in range(n):
+		q = dict(p)
+		q[&#x27;seed&#x27;] = int(p[&#x27;seed&#x27;]) + 1013 * k
+		q[&#x27;ground&#x27;] = &#x27;none&#x27;
+		hs = 1.0 if k == 0 else 1.0 + var * rng.uniform(-0.45, 0.25)
+		q[&#x27;height&#x27;] = H * hs
+		if k and var &gt; 0:
+			q[&#x27;stems&#x27;] = max(1, int(round(p[&#x27;stems&#x27;] * (1.0 + var * rng.uniform(-0.6, 0.3)))))
+			q[&#x27;lean&#x27;] = p[&#x27;lean&#x27;] * (1.0 + var * rng.uniform(-0.5, 0.5))
+		f = Flora(q, np.random.default_rng(int(q[&#x27;seed&#x27;]) * 7919 + 17))
+		f.build()
+		yaw = rng.uniform(0, 2 * math.pi) * p[&#x27;plant_turn&#x27;]
+		c_, s_ = math.cos(yaw), math.sin(yaw)
+		Rm = np.array([[c_, 0.0, s_], [0.0, 1.0, 0.0], [-s_, 0.0, c_]])
+		off = np.array([pos[k][0], 0.0, pos[k][1]])
+		d0 = stg * 0.6 * (rk[k] / max(n - 1, 1))
+		tb = lambda b: b if b &lt; 0 else d0 + b * span
+		for (A, ra, B, rb, ba, bb, m, kd, l) in f.caps:
+			caps.append((Rm @ A + off, ra, Rm @ B + off, rb, tb(ba), tb(bb), m, kd, l))
+		for c in f.cards:
+			cards.append((Rm @ c[0] + off, Rm @ c[1], Rm @ c[2]) + tuple(c[3:7]) + (tb(c[7]), tb(c[8]), Rm @ c[9]) + tuple(c[10:]))
+		for (O, ax, L, b) in f.poi:
+			poi.append((Rm @ O + off, Rm @ ax, L, tb(b)))
+	g = Flora(p, rng)
+	g.rs = H * 0.006 * p[&#x27;stem_width&#x27;]
+	g.caps, g.cards, g.poi = caps, cards, poi
+	box = g.finish()
+	return g, box
+
+
+def pack(f):
+	nc, nk = len(f.caps), len(f.cards)
+	rc, rk = rows(nc), rows(nk)
+	img = np.zeros((3 * rc + 5 * rk, W, 4), dtype=np.float32)
+
+	def put(row0, arr, nrows):
+		flat = np.zeros((nrows * W, 4), dtype=np.float32)
+		if len(arr):
+			flat[:len(arr)] = np.asarray(arr, dtype=np.float32)
+		img[row0:row0 + nrows] = flat.reshape(nrows, W, 4)
+	put(0, [list(c[0]) + [c[1]] for c in f.caps], rc)
+	put(rc, [list(c[2]) + [c[3]] for c in f.caps], rc)
+	put(2 * rc, [[c[4], c[5], c[6], c[7] + 4 * c[8]] for c in f.caps], rc)
+	o = 3 * rc
+	put(o, [list(c[0]) + [c[3]] for c in f.cards], rk)
+	put(o + rk, [list(c[1]) + [c[4]] for c in f.cards], rk)
+	put(o + 2 * rk, [list(c[2]) + [c[5]] for c in f.cards], rk)
+	put(o + 3 * rk, [[c[7], c[8], c[6], c[10] if len(c) &gt; 10 else 0.0] for c in f.cards], rk)
+	put(o + 4 * rk, [list(c[9]) + [0.0] for c in f.cards], rk)
+	return img, nc, nk, rc, rk
+
+
+def opt(c, name, default):
+	&quot;&quot;&quot;Par de una fase posterior (si aún no existe, su valor neutro).&quot;&quot;&quot;
+	q = getattr(c, name, None)
+	return float(q.eval()) if q is not None else default
+
+
+def optm(c, name, default):
+	q = getattr(c, name, None)
+	return str(q.eval()) if q is not None else default
+
+
+def params(comp):
+	c = comp.par
+	# Reroll Each Cycle (fase 2): el nº de ciclo en grow_state cambia la semilla (leerlo crea la dependencia)
+	cyc = 0
+	gs = comp.op(&#x27;grow_state&#x27;)
+	if gs is not None:
+		try:
+			cyc = int(gs[0, 0].val)
+		except Exception:
+			cyc = 0
+	stg = getattr(c, &#x27;Stagger&#x27;, None)
+	return {&#x27;seed&#x27;: int(c.Seed.eval()) + 101 * cyc, &#x27;stagger&#x27;: float(stg.eval()) if stg is not None else 0.0, &#x27;stems&#x27;: int(c.Stems.eval()), &#x27;height&#x27;: float(c.Height.eval()),
+			&#x27;spread&#x27;: float(c.Spread.eval()), &#x27;curve&#x27;: float(c.Curve.eval()), &#x27;lean&#x27;: float(c.Lean.eval()),
+			&#x27;stem_width&#x27;: float(c.Stemwidth.eval()),
+			&#x27;leaves_on&#x27;: bool(c.Leaves.eval()), &#x27;arrangement&#x27;: c.Arrangement.eval(), &#x27;leaf_count&#x27;: int(c.Leafcount.eval()),
+			&#x27;leaf_shape&#x27;: c.Leafshape.eval(), &#x27;leaf_size&#x27;: float(c.Leafsize.eval()), &#x27;leaf_var&#x27;: float(c.Leafvariation.eval()),
+			&#x27;petiole&#x27;: float(c.Petiole.eval()), &#x27;leaf_angle&#x27;: float(c.Leafangle.eval()), &#x27;leaf_droop&#x27;: float(c.Leafdroop.eval()),
+			&#x27;leaf_face&#x27;: float(c.Leaffacing.eval()),
+			&#x27;flowers_on&#x27;: bool(c.Flowers.eval()), &#x27;flower_chance&#x27;: float(c.Flowerchance.eval()), &#x27;petals&#x27;: int(c.Petals.eval()),
+			&#x27;petal_shape&#x27;: c.Petalshape.eval(), &#x27;petal_size&#x27;: float(c.Petalsize.eval()), &#x27;cup&#x27;: float(c.Cup.eval()),
+			&#x27;flower_face&#x27;: float(c.Flowerfacing.eval()), &#x27;face_jitter&#x27;: float(c.Facingjitter.eval()),
+			&#x27;center_size&#x27;: float(c.Centersize.eval()),
+			&#x27;flower_type&#x27;: str(c.Flowertype.eval()) if getattr(c, &#x27;Flowertype&#x27;, None) is not None else &#x27;simple&#x27;,
+			&#x27;center_style&#x27;: str(c.Centerstyle.eval()) if getattr(c, &#x27;Centerstyle&#x27;, None) is not None else &#x27;dots&#x27;,
+			&#x27;buds&#x27;: int(c.Buds.eval()) if getattr(c, &#x27;Buds&#x27;, None) is not None else 0,
+			&#x27;ground&#x27;: c.Ground.eval(), &#x27;ground_width&#x27;: float(c.Groundwidth.eval()),
+			&#x27;ground_depth&#x27;: opt(c, &#x27;Grounddepth&#x27;, 0.6),
+			&#x27;roots_on&#x27;: bool(opt(c, &#x27;Roots&#x27;, 0)), &#x27;root_count&#x27;: opt(c, &#x27;Rootcount&#x27;, 3),
+			&#x27;root_depth&#x27;: opt(c, &#x27;Rootdepth&#x27;, 0.5), &#x27;root_spread&#x27;: opt(c, &#x27;Rootspread&#x27;, 1.0),
+			&#x27;root_branches&#x27;: opt(c, &#x27;Rootbranches&#x27;, 0.5), &#x27;root_width&#x27;: opt(c, &#x27;Rootwidth&#x27;, 1.0),
+			&#x27;runners&#x27;: int(opt(c, &#x27;Runners&#x27;, 0)), &#x27;runner_length&#x27;: opt(c, &#x27;Runnerlength&#x27;, 1.0),
+			&#x27;plantlets&#x27;: bool(opt(c, &#x27;Plantlets&#x27;, 1)), &#x27;fiddleheads&#x27;: int(opt(c, &#x27;Fiddleheads&#x27;, 0)),
+			&#x27;fiddle_height&#x27;: opt(c, &#x27;Fiddleheight&#x27;, 0.6), &#x27;curl&#x27;: opt(c, &#x27;Curl&#x27;, 0.7),
+			&#x27;moss&#x27;: opt(c, &#x27;Moss&#x27;, 0.0), &#x27;moss_radius&#x27;: opt(c, &#x27;Mossradius&#x27;, 1.0), &#x27;sporophytes&#x27;: opt(c, &#x27;Sporophytes&#x27;, 0.3),
+			&#x27;layout&#x27;: optm(c, &#x27;Layout&#x27;, &#x27;single&#x27;), &#x27;plants&#x27;: int(opt(c, &#x27;Plants&#x27;, 1)), &#x27;spacing&#x27;: opt(c, &#x27;Spacing&#x27;, 1.0),
+			&#x27;plant_var&#x27;: opt(c, &#x27;Plantvariation&#x27;, 0.5), &#x27;plant_turn&#x27;: opt(c, &#x27;Plantturn&#x27;, 1.0),
+			&#x27;grow_order&#x27;: optm(c, &#x27;Groworder&#x27;, &#x27;together&#x27;), &#x27;garden_stagger&#x27;: opt(c, &#x27;Gardenstagger&#x27;, 0.4)}
+
+
+# ---------------------------------------------------------------------------
+# Recálculo sin tirones (fase 7). La planta se calcula en Python puro (~1 s con un jardín de 16): en un hilo compite
+# con TouchDesigner por el intérprete (medido: el cálculo 6,4 s y TD a ~110 ms por frame), así que va a un PROCESO
+# aparte con el python.exe de TouchDesigner. Un hilo solo espera su respuesta (sin el intérprete) y geo_poll (Execute,
+# encendido solo mientras hay trabajo) aplica el resultado; mientras, se sigue viendo la planta anterior.
+# Lo pequeño (planta suelta que tardó &lt; 40 ms) se calcula en el frame. Reroll Each Cycle: la planta de la vuelta
+# siguiente se precalcula. Rebuild Instant = siempre en el frame. Estado en sys (no en el storage del COMP).
+# ---------------------------------------------------------------------------
+import json
+import os
+import random
+import subprocess
+import sys
+import threading
+import time
+
+CACHE_N = 3
+SMALL_MS = 40.0
+NL = chr(10)
+_ST = sys.__dict__.setdefault(&#x27;_floragen_geo&#x27;, {})
+_VER = &#x27;%08x:&#x27; % random.getrandbits(32)
+# el proceso: lee los pars (JSON) y este mismo código, calcula y devuelve cabecera JSON + la textura en bruto
+WORKER = NL.join([
+	&#x27;import sys, json, time&#x27;,
+	&#x27;data = sys.stdin.buffer.read()&#x27;,
+	&#x27;head, code = data.split(bytes([10]), 1)&#x27;,
+	&#x27;p = json.loads(head)&#x27;,
+	&#x27;ns = {&quot;__name__&quot;: &quot;floragen_worker&quot;}&#x27;,
+	&#x27;exec(compile(code.decode(&quot;utf-8&quot;), &quot;geo_script&quot;, &quot;exec&quot;), ns)&#x27;,
+	&#x27;t0 = time.perf_counter()&#x27;,
+	&#x27;r = ns[&quot;compute&quot;](p)&#x27;,
+	&#x27;ms = (time.perf_counter() - t0) * 1000.0&#x27;,
+	&#x27;img = r[&quot;img&quot;]&#x27;,
+	&#x27;h = {&quot;nc&quot;: r[&quot;nc&quot;], &quot;nk&quot;: r[&quot;nk&quot;], &quot;rc&quot;: r[&quot;rc&quot;], &quot;rk&quot;: r[&quot;rk&quot;], &quot;box&quot;: {k: float(v) for k, v in r[&quot;box&quot;].items()},&#x27;,
+	&#x27;     &quot;shape&quot;: list(img.shape), &quot;ms&quot;: ms, &quot;poi&quot;: r[&quot;poi&quot;], &quot;fpts&quot;: r[&quot;fpts&quot;]}&#x27;,
+	&#x27;out = sys.stdout.buffer&#x27;,
+	&#x27;out.write(json.dumps(h).encode(&quot;utf-8&quot;) + bytes([10]))&#x27;,
+	&#x27;out.write(img.astype(&quot;float32&quot;).tobytes())&#x27;,
+	&#x27;out.flush()&#x27;, &#x27;&#x27;])
+
+
+def camdata(f):
+	&quot;&quot;&quot;Para la cámara (fase 8): flores (x, y, z, eje x, y, z, tamaño, nacimiento) de izquierda a derecha y una muestra de
+	≤ 3000 puntos (x, y, z, nacimiento) ordenada por nacimiento (sin el suelo).&quot;&quot;&quot;
+	poi = sorted([[float(v) for v in O] + [float(v) for v in ax] + [float(L), float(b)] for (O, ax, L, b) in f.poi],
+				 key=lambda q: q[0])
+	pts = []
+	for (A, ra, B, rb, ba, bb, m, k, l) in f.caps:
+		if k != 2.0 and m != M_GROUND:
+			pts.append((A[0], A[1], A[2], ba))
+			pts.append((B[0], B[1], B[2], bb))
+	for c in f.cards:
+		if c[4] != 3.0:
+			O, U = c[0], c[1]
+			pts.append((O[0], O[1], O[2], c[7]))
+			pts.append((O[0] + U[0], O[1] + U[1], O[2] + U[2], c[8]))
+	a = np.asarray(pts, dtype=np.float64).reshape(-1, 4)
+	if len(a) &gt; 3000:
+		a = a[np.random.default_rng(1).choice(len(a), 3000, replace=False)]
+	a = a[np.argsort(a[:, 3], kind=&#x27;stable&#x27;)]
+	return poi, [[float(v) for v in r] for r in a]
+
+
+def compute(p):
+	f, box = build(p)
+	img, nc, nk, rc, rk = pack(f)
+	poi, fpts = camdata(f)
+	return {&#x27;img&#x27;: img, &#x27;nc&#x27;: nc, &#x27;nk&#x27;: nk, &#x27;rc&#x27;: rc, &#x27;rk&#x27;: rk, &#x27;box&#x27;: box, &#x27;poi&#x27;: poi, &#x27;fpts&#x27;: fpts}
+
+
+def current(comp):
+	&quot;&quot;&quot;Lo que se ve ahora (la cámara lee de aquí flores y puntos).&quot;&quot;&quot;
+	st = _state(comp)
+	return _get(st, st[&#x27;last&#x27;]) if st[&#x27;last&#x27;] is not None else None
+
+
+def _state(comp):
+	st = _ST.setdefault(comp.path, {&#x27;cache&#x27;: [], &#x27;job&#x27;: None, &#x27;queue&#x27;: [], &#x27;last&#x27;: None})
+	st.setdefault(&#x27;ms&#x27;, 0.0)
+	return st
+
+
+def _get(st, key):
+	for k, r in st[&#x27;cache&#x27;]:
+		if k == key:
+			return r
+	return None
+
+
+def _put(st, key, res, keep=None):
+	&quot;&quot;&quot;Caché de CACHE_N resultados; nunca se descarta el que está en pantalla (keep).&quot;&quot;&quot;
+	c = [(k, r) for k, r in st[&#x27;cache&#x27;] if k != key] + [(key, res)]
+	while len(c) &gt; CACHE_N:
+		j = next((n for n, (k, _) in enumerate(c) if k != keep and k != key), 0)
+		c.pop(j)
+	st[&#x27;cache&#x27;] = c
+
+
+def _exe():
+	try:
+		e = os.path.join(app.binFolder, &#x27;python.exe&#x27;)
+	except Exception:
+		return None
+	return e if os.path.isfile(e) else None
+
+
+def _run(job):
+	&quot;&quot;&quot;En un hilo: lanza el proceso y espera (sin el intérprete de TD mientras espera).&quot;&quot;&quot;
+	try:
+		pr = subprocess.Popen([job[&#x27;exe&#x27;], &#x27;-I&#x27;, &#x27;-c&#x27;, WORKER], stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+							  stderr=subprocess.PIPE, creationflags=getattr(subprocess, &#x27;CREATE_NO_WINDOW&#x27;, 0))
+		out, err = pr.communicate(job[&#x27;payload&#x27;])
+		i = out.index(10) if out else -1
+		if pr.returncode != 0 or i &lt; 0:
+			raise RuntimeError(err.decode(&#x27;utf-8&#x27;, &#x27;replace&#x27;).strip()[-300:] or &#x27;sin respuesta&#x27;)
+		h = json.loads(out[:i].decode(&#x27;utf-8&#x27;))
+		img = np.frombuffer(out[i + 1:], dtype=np.float32).reshape(h[&#x27;shape&#x27;]).copy()
+		job[&#x27;res&#x27;] = {&#x27;img&#x27;: img, &#x27;nc&#x27;: h[&#x27;nc&#x27;], &#x27;nk&#x27;: h[&#x27;nk&#x27;], &#x27;rc&#x27;: h[&#x27;rc&#x27;], &#x27;rk&#x27;: h[&#x27;rk&#x27;], &#x27;box&#x27;: h[&#x27;box&#x27;],
+					  &#x27;poi&#x27;: h[&#x27;poi&#x27;], &#x27;fpts&#x27;: h[&#x27;fpts&#x27;]}
+		job[&#x27;ms&#x27;] = h[&#x27;ms&#x27;]
+	except Exception as e:
+		job[&#x27;err&#x27;] = repr(e)
+	job[&#x27;done&#x27;] = True
+
+
+def _start(comp, st):
+	while st[&#x27;job&#x27;] is None and st[&#x27;queue&#x27;]:
+		key, p = st[&#x27;queue&#x27;].pop(0)
+		if _get(st, key) is not None:
+			continue
+		code = comp.op(&#x27;geo_script&#x27;).text.encode(&#x27;utf-8&#x27;)
+		job = {&#x27;key&#x27;: key, &#x27;done&#x27;: False, &#x27;exe&#x27;: _exe(), &#x27;t0&#x27;: time.perf_counter(),
+			   &#x27;payload&#x27;: json.dumps(p).encode(&#x27;utf-8&#x27;) + bytes([10]) + code}
+		st[&#x27;job&#x27;] = job
+		threading.Thread(target=_run, args=(job,), daemon=True).start()
+		pl = comp.op(&#x27;geo_poll&#x27;)
+		if pl is not None and not pl.par.active.eval():
+			pl.par.active = True
+
+
+def _request(comp, st, key, p, front):
+	if _get(st, key) is not None or (st[&#x27;job&#x27;] is not None and st[&#x27;job&#x27;][&#x27;key&#x27;] == key):
+		return
+	st[&#x27;queue&#x27;] = [(k, q) for k, q in st[&#x27;queue&#x27;] if k != key]
+	if front:
+		st[&#x27;queue&#x27;].insert(0, (key, p))
+	else:
+		st[&#x27;queue&#x27;].append((key, p))
+	_start(comp, st)
+
+
+def poll(comp):
+	&quot;&quot;&quot;geo_poll, al inicio de cada frame mientras hay trabajo: aplica lo terminado y se apaga al acabar.&quot;&quot;&quot;
+	st = _state(comp)
+	job = st[&#x27;job&#x27;]
+	if job is not None and job[&#x27;done&#x27;]:
+		st[&#x27;job&#x27;] = None
+		if &#x27;res&#x27; in job:
+			st[&#x27;ms&#x27;] = job.get(&#x27;ms&#x27;, st[&#x27;ms&#x27;])
+			_put(st, job[&#x27;key&#x27;], job[&#x27;res&#x27;], st[&#x27;last&#x27;])
+			comp.op(&#x27;geo_data&#x27;).cook(force=True)
+		else:
+			print(&#x27;geo_data: AVISO, el cálculo aparte falló (%s); Rebuild Instant lo hace en el frame&#x27; % job.get(&#x27;err&#x27;))
+			st[&#x27;fail&#x27;] = True
+		_start(comp, st)
+	if st[&#x27;job&#x27;] is None and not st[&#x27;queue&#x27;]:
+		pl = comp.op(&#x27;geo_poll&#x27;)
+		if pl is not None:
+			pl.par.active = False
+
+
+def next_params(comp, p):
+	&quot;&quot;&quot;Reroll Each Cycle (Loop o Audio Hit): los pars de la vuelta siguiente (params() suma 101 a la semilla por vuelta).&quot;&quot;&quot;
+	c = comp.par
+	g = getattr(c, &#x27;Growtrigger&#x27;, None)
+	r = getattr(c, &#x27;Reroll&#x27;, None)
+	if g is not None and r is not None and g.eval() in (&#x27;loop&#x27;, &#x27;hit&#x27;) and r.eval():
+		q = dict(p)
+		q[&#x27;seed&#x27;] = p[&#x27;seed&#x27;] + 101
+		return q
+	return None
+
+
+def heavy(st, p):
+	&quot;&quot;&quot;¿Va aparte? Jardines siempre; una planta suelta si la última tardó más de SMALL_MS.&quot;&quot;&quot;
+	return (p.get(&#x27;layout&#x27;, &#x27;single&#x27;) != &#x27;single&#x27; and int(p.get(&#x27;plants&#x27;, 1)) &gt; 1) or st[&#x27;ms&#x27;] &gt; SMALL_MS
+
+
+def apply(scriptOp, comp, res):
+	scriptOp.copyNumpyArray(res[&#x27;img&#x27;])
+	box = res[&#x27;box&#x27;]
+	new = [[&#x27;caps&#x27;, str(res[&#x27;nc&#x27;])], [&#x27;cards&#x27;, str(res[&#x27;nk&#x27;])], [&#x27;rc&#x27;, str(res[&#x27;rc&#x27;])], [&#x27;rk&#x27;, str(res[&#x27;rk&#x27;])]]
+	new += [[k, &#x27;%.5f&#x27; % box[k]] for k in (&#x27;cx&#x27;, &#x27;cz&#x27;, &#x27;rad&#x27;, &#x27;ymin&#x27;, &#x27;ymax&#x27;)]
+	st = _state(comp)
+	if st.get(&#x27;info_rows&#x27;) != new:
+		t = comp.op(&#x27;geo_info&#x27;)
+		t.clear()                                              # sin leer sus celdas: evita un bucle de cocinado
+		t.appendRows(new)
+		st[&#x27;info_rows&#x27;] = new
+
+
+def onCook(scriptOp):
+	comp = scriptOp.parent()
+	p = params(comp)
+	key = _VER + repr(p)
+	st = _state(comp)
+	rb = getattr(comp.par, &#x27;Rebuildmode&#x27;, None)
+	smooth = (rb is not None and rb.eval() == &#x27;smooth&#x27; and comp.op(&#x27;geo_poll&#x27;) is not None
+			  and not st.get(&#x27;fail&#x27;) and _exe() is not None)        # builds 1–6 o sin python.exe: en el frame
+	res = _get(st, key)
+	old = _get(st, st[&#x27;last&#x27;]) if st[&#x27;last&#x27;] is not None else None
+	if res is None and (not smooth or old is None or not heavy(st, p)):
+		t0 = time.perf_counter()
+		res = compute(p)                                       # Instant, lo pequeño o la primera vez (carga en frío)
+		st[&#x27;ms&#x27;] = (time.perf_counter() - t0) * 1000.0
+		_put(st, key, res, st[&#x27;last&#x27;])
+	if res is not None:
+		apply(scriptOp, comp, res)
+		st[&#x27;last&#x27;] = key
+	else:
+		scriptOp.copyNumpyArray(old[&#x27;img&#x27;])                    # sigue la anterior hasta que llegue la nueva
+		_request(comp, st, key, p, True)
+	nq = next_params(comp, p)
+	if nq is not None and smooth and heavy(st, p):
+		_request(comp, st, _VER + repr(nq), nq, False)
+	return
+</pre></details><details class="fold src" id="src-anim_script"><summary><code>anim_script</code> <small>python · 18 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python"># anim: crecimiento, viento y pulsos de este frame (util.anim). Solo se recalcula cada frame si lee el reloj.
+def onSetupParameters(scriptOp):
+	return
+
+
+def onPulse(par):
+	return
+
+
+def onCook(scriptOp):
+	vals = op(&#x27;util&#x27;).module.anim(scriptOp.parent())
+	scriptOp.clear()
+	scriptOp.isTimeSlice = False
+	scriptOp.numSamples = 1
+	for k, v in vals.items():
+		scriptOp.appendChan(k)[0] = v
+	return
+</pre></details><details class="fold src" id="src-caps_vertex"><summary><code>caps_vertex</code> <small>glsl · 101 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="glsl">// caps_mat (vertex): una instancia = un tramo de tallo (cápsula de radio variable) dibujado en px de pantalla.
+// Lleva también los tramos vecinos de su cadena: el contorno no se dibuja dentro de ellos (curvas sin costuras).
+// Crece cortando el tramo por su nacimiento; al marchitarse (segunda mitad) el tallo se recoge.
+uniform sampler2D sGeo;
+uniform vec4 uGeo;      // x = nº de cápsulas, y = Rc, z = nº de piezas, w = Rk
+uniform vec4 uGrow;     // x = crecimiento 0..1, y = pasada (0 profundidad, 1 color), z = marchitado 0..1, w = opacidad
+uniform vec4 uLine;     // x = ancho de línea (px), y = orto, z = px en el mundo, w = ancho del detalle (px)
+uniform vec4 uRes;
+uniform vec4 uMotion;   // x = viento (mundo), y = fase, z = racha, w = alto de la planta
+uniform vec4 uBloom;    // x = pulso de los pétalos
+vec4 FetchK(int i, int row0) { return texelFetch(sGeo, ivec2(i % 1024, row0 + i / 1024), 0); }
+// viento: se dobla más arriba; ola a lo alto y racha en el golpe
+vec3 Sway(vec3 p)
+{
+	float H = max(uMotion.w, 1e-4);
+	float h = clamp(p.y / H, 0.0, 1.5);
+	float s = sin(uMotion.y + p.y / H * 2.2 + p.x / H * 3.0) + uMotion.z * 1.6;
+	return p + vec3(1.0, 0.0, 0.35) * uMotion.x * h * h * s;
+}
+noperspective out vec2 vPx;
+flat out vec4 vSeg;     // a.xy, b.xy (px)
+flat out vec2 vRad;     // ra, rb (px)
+flat out vec4 vPrev;
+flat out vec4 vNext;
+flat out vec4 vNR;      // radios del anterior y del siguiente (0 = no hay)
+flat out vec4 vInfo;    // x = material, y = tipo
+mat4 C;
+mat4 Pm;
+bool Cap(int j, out vec2 a, out vec2 b, out float ra, out float rb, out vec4 ca, out vec4 cb, out vec4 D)
+{
+	int Rc = int(uGeo.y + 0.5);
+	vec4 A = FetchK(j, 0);
+	vec4 B = FetchK(j, Rc);
+	D = FetchK(j, 2 * Rc);
+	int kind = int(mod(D.w, 4.0) + 0.5);
+	// filamentos y puntos (material 1 y 2) se recogen ya al empezar a marchitarse; el tallo, en la segunda mitad
+	bool part = D.z &gt; 0.5 &amp;&amp; D.z &lt; 2.5;
+	float g = uGrow.x * (1.0 - (part ? clamp(uGrow.z / 0.6, 0.0, 1.0) : clamp((uGrow.z - 0.55) / 0.45, 0.0, 1.0)));
+	if (kind == 2)
+	{
+		vec3 right = vec3(C[0][0], C[1][0], C[2][0]);
+		vec3 c0 = A.xyz;
+		A.xyz = c0 - right * B.x;
+		B.xyz = c0 + right * B.x;
+	}
+	else
+	{
+		if (g &lt;= D.x) return false;
+		float f = clamp((g - D.x) / max(D.y - D.x, 1e-5), 0.0, 1.0);
+		B = mix(A, B, f);
+		if (kind == 1) { A.w *= f; B.w = A.w; }   // punto: crece de radio
+		A.xyz = Sway(A.xyz);
+		B.xyz = Sway(B.xyz);
+	}
+	vec4 va = C * vec4(A.xyz, 1.0), vb = C * vec4(B.xyz, 1.0);
+	ca = Pm * va;
+	cb = Pm * vb;
+	a = (ca.xy / ca.w * 0.5 + 0.5) * uRes.xy;
+	b = (cb.xy / cb.w * 0.5 + 0.5) * uRes.xy;
+	bool ortho = uLine.y &gt; 0.5;
+	float minr = uLine.x * 0.5 + 0.3;
+	ra = max(A.w / (uLine.z * (ortho ? 1.0 : max(-va.z, 0.01))), minr);
+	rb = max(B.w / (uLine.z * (ortho ? 1.0 : max(-vb.z, 0.01))), minr);
+	return true;
+}
+void main()
+{
+	C = uTDMats[TDCameraIndex()].cam;
+	Pm = uTDMats[TDCameraIndex()].proj;
+	int i = TDInstanceID();
+	vec2 a, b; float ra, rb; vec4 ca, cb, D;
+	bool ok = i &lt; int(uGeo.x + 0.5) &amp;&amp; Cap(i, a, b, ra, rb, ca, cb, D);
+	if (!ok)
+	{
+		gl_Position = vec4(2.0, 2.0, 2.0, 1.0);
+		return;
+	}
+	int links = int(D.w / 4.0 + 0.01);
+	vPrev = vec4(0.0); vNext = vec4(0.0); vNR = vec4(0.0);
+	vec2 a2, b2; float r1, r2; vec4 c1, c2, D2;
+	if ((links &amp; 1) != 0 &amp;&amp; Cap(i - 1, a2, b2, r1, r2, c1, c2, D2)) { vPrev = vec4(a2, b2); vNR.xy = vec2(r1, r2); }
+	if ((links &amp; 2) != 0 &amp;&amp; Cap(i + 1, a2, b2, r1, r2, c1, c2, D2)) { vNext = vec4(a2, b2); vNR.zw = vec2(r1, r2); }
+	vSeg = vec4(a, b);
+	vRad = vec2(ra, rb);
+	vInfo = vec4(D.z, mod(D.w, 4.0), 0.0, 0.0);
+	vec3 P0 = TDPos();
+	float s = P0.x &gt; 0.0 ? 1.0 : 0.0;
+	float side = P0.y &gt; 0.0 ? 1.0 : -1.0;
+	vec2 dir = b - a;
+	dir = dot(dir, dir) &gt; 1e-6 ? normalize(dir) : vec2(1.0, 0.0);
+	float R = max(ra, rb) + uLine.x + 2.0;
+	vec2 base = s &gt; 0.5 ? b : a;
+	vec4 c0 = s &gt; 0.5 ? cb : ca;
+	vec2 off = dir * (s * 2.0 - 1.0) * R + vec2(-dir.y, dir.x) * side * R;
+	vPx = base + off;
+	c0.xy += off / (uRes.xy * 0.5) * c0.w;
+	// pasada de color un poco hacia la cámara: pasa la prueba contra su propia profundidad y la de sus vecinos
+	if (uGrow.y &gt; 0.5) c0.z -= 0.0005 * c0.w;
+	gl_Position = c0;
+}
+</pre></details><details class="fold src" id="src-cards_pixel"><summary><code>cards_pixel</code> <small>glsl · 253 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="glsl">// cards_mat (pixel): forma por función implícita (ancho según la posición a lo largo), contorno a tinta de ancho
+// exacto en px (el gradiente da la escala; de canto la pieza se ve como una línea), nervios, rayado y punteado
+uniform vec4 uGrow;
+uniform vec4 uLine;     // x = ancho de línea, w = ancho del detalle
+uniform vec4 uDetail;   // x = detalle de hojas (0 none, 1 midrib, 2 veins, 3 hatch), y = de pétalos (0 none, 1 hatch, 2 veins), z = estilo (0 Line, 1 Fill)
+uniform vec4 uInk;
+uniform vec4 uPaper;
+uniform vec4 uLeaf;
+uniform vec4 uPetal;
+uniform vec4 uCenter;
+uniform vec4 uGround;   // suelo (Fill): rgb, alfa
+in vec2 vST;
+flat in vec4 vShape;
+flat in float vAsp;
+flat in float vFade;
+uniform vec4 uFill;     // x relleno (0 Flat, 1 Gradient, 2 Shaded, 3 Stipple, 4 Watercolor), y cantidad, z variación de pétalo, w de hoja
+uniform vec4 uPetal2;
+uniform vec4 uPattern;  // x patrón de pétalo (0 none, 1 spots, 2 stripes, 3 edge, 4 eye), y de hoja (0 none, 1 variegated, 2 spotted, 3 midrib), z cantidad
+uniform vec4 uPatCol;
+flat in float vGroup;
+layout(location = 0) out vec4 oFragColor;
+float Hash(float n) { return fract(sin(n * 12.9898 + 4.1414) * 43758.5453); }
+float VNoise(vec2 p)
+{
+	vec2 i = floor(p), f = fract(p);
+	f = f * f * (3.0 - 2.0 * f);
+	float a = Hash(i.x * 57.0 + i.y * 113.0), b = Hash(i.x * 57.0 + 57.0 + i.y * 113.0);
+	float c = Hash(i.x * 57.0 + i.y * 113.0 + 113.0), d = Hash(i.x * 57.0 + 57.0 + i.y * 113.0 + 113.0);
+	return mix(mix(a, b, f.x), mix(c, d, f.x), f.y);
+}
+// puntos repartidos en una rejilla: cobertura (0..1) de un punto de radio r (en celdas) si la celda sale con probabilidad pr
+float Dots(vec2 g, float r, float pr, float sd)
+{
+	vec2 cl = floor(g);
+	vec2 fr = fract(g) - 0.5 - (vec2(Hash(cl.x * 13.0 + cl.y + sd), Hash(cl.y * 7.0 + cl.x * 3.0 + sd)) - 0.5) * (1.0 - 2.0 * r);
+	float px = max(max(length(vec2(dFdx(g.x), dFdy(g.x))), length(vec2(dFdx(g.y), dFdy(g.y)))), 1e-6);
+	return clamp(0.5 - (length(fr) - r) / px, 0.0, 1.0) * step(Hash(cl.x * 31.0 + cl.y * 17.0 + sd * 3.0), pr);
+}
+float MonN(float seed) { return 5.0 + floor(seed * 3.0); }
+float SdEllipse(vec2 p, vec2 r) { float k0 = length(p / r), k1 = length(p / (r * r)); return k0 * (k0 - 1.0) / max(k1, 1e-6); }
+// segmentos de la monstera: líneas q = entero suben hacia la punta al alejarse del nervio (como los nervios laterales)
+float MonQ(float s, float t, float seed)
+{
+	float at = abs(t);
+	return (s - 0.15 * at - 0.4 * at * at) * MonN(seed) + 0.07 * sin(at * 6.0 + seed * 20.0) + (t &gt; 0.0 ? 0.0 : 0.37);
+}
+float Width(int sh, float s)
+{
+	float x = clamp(s, 0.0, 1.0);
+	if (sh == 0) return pow(sin(3.14159 * x), 0.75);
+	if (sh == 1) return pow(sin(3.14159 * pow(x, 0.65)), 1.1);
+	if (sh == 2 || sh == 3) return pow(sin(3.14159 * pow(x, 1.6)), 0.6);
+	if (sh == 7) return sqrt(max(0.0, 1.0 - pow((s - 0.4) / 0.6, 2.0))) * (1.0 - 0.3 * clamp((s - 0.55) / 0.45, 0.0, 1.0));
+	if (sh == 8) return pow(sin(3.14159 * x), 0.75) * (0.55 + 0.45 * abs(cos(x * 3.14159 * 3.5)));
+	if (sh == 4) return pow(1.0 - x, 0.7) * clamp(x * 12.0, 0.0, 1.0) * 0.9 + 0.1 * (1.0 - x);
+	return 1.0;
+}
+void main()
+{
+	TDCheckDiscard();
+	float s = vST.x, t = vST.y;
+	int sh = int(vShape.x + 0.5), cls = int(vShape.y + 0.5);
+	float asp = vAsp;
+	float w = Width(sh, s);
+	float f, fb = 0.0;
+	if (sh == 6)
+		f = length(vec2((s - 0.5) * 2.0, t)) - 1.0;
+	else
+	{
+		f = abs(t) - w;
+		f = max(f, max(sh == 7 ? -s - 0.3 : -s, s - 1.0) * asp);
+		if (vShape.w &gt; 0.0)
+			f = max(f, vShape.w * 0.42 - length(vec2((s - 1.0) * asp, t)));
+		if (sh == 7)
+		{
+			// monstera v2: seno estrecho en la base; cortes por los bordes de cada segmento (siguen los nervios,
+			// empiezan a media hoja con punta redonda y se abren hacia el borde); agujeros alargados en fila junto al nervio
+			fb = f;
+			float at = abs(t);
+			f = max(f, max((0.03 - s) * asp * 0.22 - at, 0.02 - length(vec2((s - 0.03) * asp, t))));
+			float N = MonN(vShape.z);
+			float q = MonQ(s, t, vShape.z);
+			float sd = (t &gt; 0.0 ? 17.0 : 41.0) + vShape.z * 50.0;
+			float sc = asp * 0.8 / N;
+			float kc = floor(q + 0.5), k = floor(q);
+			float r0 = 0.36 + 0.2 * Hash(kc + sd);
+			if (kc / N &gt; -0.2 &amp;&amp; kc / N &lt; 0.86 &amp;&amp; Hash(kc * 1.7 + sd) &gt; 0.1)
+				f = max(f, 0.015 + 0.12 * max(at - r0, 0.0) - length(vec2(abs(q - kc) * sc, max(r0 - at, 0.0))));
+			float r0k = 0.36 + 0.2 * Hash(k + sd);
+			float ah = r0k * (0.45 + 0.15 * Hash(k + sd * 3.0)), ha = 0.1 + 0.05 * Hash(k * 5.0 + sd), hb = 0.045;
+			if ((k + 0.5) / N &gt; 0.04 &amp;&amp; (k + 0.5) / N &lt; 0.8 &amp;&amp; Hash(k * 2.3 + sd) &gt; 0.45)
+				f = max(f, -SdEllipse(vec2((q - k - 0.5) * sc, at - ah), vec2(hb, ha)));
+		}
+	}
+	// derivadas fuera de ramas que dependen del píxel
+	float gf = max(length(vec2(dFdx(f), dFdy(f))), 1e-6);
+	float gb = max(length(vec2(dFdx(fb), dFdy(fb))), 1e-6);
+	if (sh == 7) gf = gb;
+	float gt = max(length(vec2(dFdx(t), dFdy(t))), 1e-6);
+	float dpx = f / gf;
+	if (uGrow.y &lt; 0.5)
+	{
+		if (dpx &gt; 0.0 || vFade &lt; 0.999 || uGrow.w &lt; 0.999 || cls == 3) discard;   // el suelo no tapa (raíces)
+		oFragColor = vec4(0.0);
+		return;
+	}
+	float cov = clamp(0.5 - dpx, 0.0, 1.0);
+	if (cov &lt; 0.002) discard;
+	float lw = uLine.x, dw = uLine.w;
+	float ink = clamp(dpx + lw + 0.5, 0.0, 1.0);
+	float det = 0.0;
+	float inside = clamp(-dpx - lw, 0.0, 1.0);
+	int ld = int(uDetail.x + 0.5), pd = int(uDetail.y + 0.5);
+	float seed = vShape.z;
+	if (cls == 0 &amp;&amp; ld &gt;= 1)
+	{
+		det = max(det, clamp(dw * 0.5 + 0.5 - abs(t) / gt, 0.0, 1.0) * step(s, 0.93));
+		if (ld &gt;= 2)
+		{
+			float n = 5.0 + floor(seed * 4.0);
+			float q = sh == 7 ? MonQ(s, t, seed) + 0.5 : (s - abs(t) * 0.28) * n;   // monstera: un nervio por segmento
+			float gq = max(length(vec2(dFdx(q), dFdy(q))), 1e-6);
+			float lim = ld == 3 ? 0.55 : 0.85;
+			float lv = clamp(dw * 0.5 + 0.5 - abs(fract(q + 0.5) - 0.5) / gq, 0.0, 1.0);
+			lv *= step(abs(t), w * lim) * step(0.04, s) * step(s, 0.92);
+			if (ld == 3)
+			{
+				float q2 = sh == 7 ? (MonQ(s, t, seed) + 0.5) * 4.0 : (s - abs(t) * 0.5) * n * 5.0;
+				float gq2 = max(length(vec2(dFdx(q2), dFdy(q2))), 1e-6);
+				float hv = clamp(dw * 0.4 + 0.5 - abs(fract(q2 + 0.5) - 0.5) / gq2, 0.0, 1.0);
+				lv = max(lv, hv * step(abs(t), w * (0.25 + 0.2 * Hash(floor(q2) + seed * 97.0))));
+			}
+			det = max(det, lv);
+		}
+	}
+	else if (cls == 1 &amp;&amp; pd &gt;= 1)
+	{
+		float m = t / (s + 0.06) * (pd == 1 ? 5.0 : 2.2) + seed * 7.0;
+		float gm = max(length(vec2(dFdx(m), dFdy(m))), 1e-6);
+		float lv = clamp(dw * 0.5 + 0.5 - abs(fract(m + 0.5) - 0.5) / gm, 0.0, 1.0);
+		float len = pd == 1 ? 0.22 + 0.33 * Hash(floor(m) + seed * 31.0) : 0.8;
+		det = lv * step(s, len) * step(pd == 1 ? 0.1 + 0.06 * Hash(floor(m) + seed * 53.0) : 0.04, s);
+	}
+	else if (cls == 2 &amp;&amp; vShape.w &gt; 1.5)
+	{
+		det = 0.0;   // Plain
+	}
+	else if (cls == 2 &amp;&amp; vShape.w &gt; 0.5)
+	{
+		// Rings: anillos concéntricos
+		float rr = length(vec2((s - 0.5) * 2.0, t)) * 4.0;
+		float dr = abs(fract(rr + 0.5) - 0.5) / 4.0;
+		det = clamp(dw * 0.5 + 0.5 - dr / gt, 0.0, 1.0) * step(rr, 3.6) * step(0.5, rr);
+	}
+	else if (cls == 2)
+	{
+		vec2 q = vec2((s - 0.5) * 2.0, t);
+		float best = 1e3;
+		for (int k = 0; k &lt; 34; k++)
+		{
+			float rr = sqrt((float(k) + 0.5) / 34.0) * 0.8;
+			float aa = float(k) * 2.39996;
+			best = min(best, length(q - rr * vec2(cos(aa), sin(aa))));
+		}
+		det = clamp(0.5 - (best - 0.08) / gt, 0.0, 1.0);
+	}
+	if (cls == 3 &amp;&amp; uDetail.w &gt; 0.5)
+	{
+		if (uDetail.w &lt; 1.5)
+		{
+			// Hatch: rayas cortas de tierra
+			float q = t * 14.0;
+			float gq = max(length(vec2(dFdx(q), dFdy(q))), 1e-6);
+			det = clamp(dw * 0.5 + 0.5 - abs(fract(q + 0.5) - 0.5) / gq, 0.0, 1.0)
+				* step(0.45, Hash(floor(q) * 7.0 + floor(s * asp * 2.0 + Hash(floor(q)) * 3.0)))
+				* clamp((0.33 - gq) / 0.1, 0.0, 1.0);   // de canto, sin rayado apelmazado
+		}
+		else
+		{
+			// Stipple: puntos repartidos
+			vec2 g2 = vec2(s * asp, t) * 9.0;
+			vec2 cl = floor(g2);
+			vec2 fr = fract(g2) - 0.5 - (vec2(Hash(cl.x * 13.0 + cl.y), Hash(cl.y * 7.0 + cl.x * 3.0)) - 0.5) * 0.6;
+			float gg = max(length(vec2(dFdx(g2.x), dFdy(g2.x))), 1e-6);
+			float gy = max(length(vec2(dFdx(g2.y), dFdy(g2.y))), 1e-6);
+			det = clamp(0.5 - (length(fr) - 0.07) / max(gg, gy), 0.0, 1.0) * step(0.45, Hash(cl.x * 31.0 + cl.y * 17.0))
+				* clamp((0.3 - max(gg, gy)) / 0.1, 0.0, 1.0);
+		}
+	}
+	// Stipple: puntos de tinta más densos en la base y hacia el borde (hojas y pétalos)
+	if (int(uFill.x + 0.5) == 3 &amp;&amp; (cls == 0 || cls == 1) &amp;&amp; sh != 6)
+	{
+		float dens = uFill.y * (1.0 - smoothstep(0.0, 0.9, s)) * (0.35 + 0.65 * clamp(abs(t) / max(w, 1e-3), 0.0, 1.0));
+		vec2 g2 = vec2(s * asp, t) * 4.5;
+		float px2 = max(length(vec2(dFdx(g2.x), dFdy(g2.x))), length(vec2(dFdx(g2.y), dFdy(g2.y))));
+		det = max(det, Dots(g2, 0.17, min(1.0, dens * 1.3), seed * 77.0) * clamp((0.3 - px2) / 0.1, 0.0, 1.0));
+	}
+	det *= inside;
+	float lines = max(ink, det);
+	vec4 fill = uPaper;
+	if (uDetail.z &gt; 0.5)
+	{
+		vec3 base = cls == 0 ? uLeaf.rgb : (cls == 1 ? uPetal.rgb : (cls == 3 ? uGround.rgb : uCenter.rgb));
+		// variación: cada flor entre el pétalo y el pétalo 2; cada hoja algo más clara u oscura
+		if (cls == 1) base = mix(base, uPetal2.rgb, uFill.z * Hash(vGroup * 91.7 + 3.1));
+		if (cls == 0) base *= 1.0 + uFill.w * (Hash(seed * 57.3 + 1.7) - 0.5) * 0.7;
+		// patrones (coordenadas de la pieza: s a lo largo, t de través en medios anchos; f &lt; 0 dentro)
+		float pa = uPattern.z;
+		int pp = int(uPattern.x + 0.5), lp = int(uPattern.y + 0.5);
+		if (cls == 1 &amp;&amp; pp &gt; 0 &amp;&amp; sh != 6)
+		{
+			float m = 0.0;
+			if (pp == 1) m = Dots(vec2(s * asp, t) * 3.0, 0.26, 0.6, seed * 19.0) * (1.0 - smoothstep(0.35, 0.6, s));
+			else if (pp == 2)
+			{
+				float mm = t / (s + 0.08) * 2.6 + seed * 5.0;
+				float gm = max(length(vec2(dFdx(mm), dFdy(mm))), 1e-6);
+				m = clamp((0.16 - abs(fract(mm + 0.5) - 0.5)) / gm + 0.5, 0.0, 1.0) * (1.0 - smoothstep(0.55, 0.9, s));
+			}
+			else if (pp == 3) m = smoothstep(-0.32, -0.2, f);
+			else m = 1.0 - smoothstep(0.38, 0.5, s + 0.12 * abs(t));
+			base = mix(base, uPatCol.rgb, m * pa);
+		}
+		if (cls == 0 &amp;&amp; lp &gt; 0 &amp;&amp; sh != 6)
+		{
+			vec3 pale = mix(base, vec3(0.98, 0.97, 0.84), 0.9);
+			float m = 0.0;
+			if (lp == 1) m = smoothstep(-0.5, -0.36, f + 0.06 * sin(s * 31.0 + seed * 9.0));
+			else if (lp == 2) m = Dots(vec2(s * asp, t) * 2.2, 0.28, 0.5, seed * 23.0) * step(abs(t), w * 0.85);
+			else m = 1.0 - smoothstep(0.1, 0.18, abs(t) / max(w, 0.05));
+			base = mix(base, pale, m * pa);
+		}
+		// relleno
+		int fm = int(uFill.x + 0.5);
+		float fa = uFill.y;
+		float gs = sh == 6 ? clamp(1.0 - length(vec2((s - 0.5) * 2.0, t)), 0.0, 1.0) : clamp(s, 0.0, 1.0);
+		if (fm == 1) base *= mix(1.0 - 0.5 * fa, 1.0 + 0.15 * fa, smoothstep(0.0, 1.0, gs));
+		else if (fm == 2) base *= t &lt; 0.0 ? 1.0 - 0.38 * fa : 1.0 + 0.06 * fa;
+		else if (fm == 4)
+		{
+			float nz = VNoise(vec2(s * asp, t) * 1.3 + seed * 31.0) * 0.6 + VNoise(vec2(s * asp, t) * 3.1 + seed * 7.0) * 0.4;
+			base = mix(base, vec3(1.0), 0.22 * fa) * (1.0 + 0.3 * fa * (nz - 0.5));
+			base *= 1.0 - 0.3 * fa * exp(min(dpx + lw, 0.0) / 4.0);   // pigmento acumulado junto al borde
+		}
+		base = clamp(base, 0.0, 1.0);
+		if (!gl_FrontFacing) base *= 0.85;
+		fill = cls == 3 ? vec4(base * uGround.a, uGround.a) : vec4(base, 1.0);
+	}
+	vec4 ic = vec4(uInk.rgb * uInk.a, uInk.a);
+	vec4 c = mix(fill, ic, lines) * cov * vFade * uGrow.w;
+	oFragColor = TDOutputSwizzle(c);
+}
+</pre></details><details class="fold src" id="src-cards_vertex"><summary><code>cards_vertex</code> <small>glsl · 80 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="glsl">// cards_mat (vertex): una instancia = una pieza plana (hoja, pétalo, centro) colocada en 3D.
+// Crece desde su base: las hojas se alargan y después se despliegan a lo ancho; los pétalos nacen cerrados hacia el
+// eje de su flor (capullo) y se abren; al marchitarse se doblan hacia abajo, caen y se apagan (cada una a su tiempo).
+uniform sampler2D sGeo;
+uniform vec4 uGeo;      // x = nº de cápsulas, y = Rc, z = nº de piezas, w = Rk
+uniform vec4 uGrow;     // x = crecimiento 0..1, y = pasada (0 profundidad, 1 color), z = marchitado 0..1, w = opacidad
+uniform vec4 uLine;     // x = ancho de línea (px), y = orto, z = px en el mundo, w = ancho del detalle (px)
+uniform vec4 uRes;
+uniform vec4 uMotion;   // x = viento (mundo), y = fase, z = racha, w = alto de la planta
+uniform vec4 uBloom;    // x = pulso de los pétalos
+vec4 FetchK(int i, int row0) { return texelFetch(sGeo, ivec2(i % 1024, row0 + i / 1024), 0); }
+// viento: se dobla más arriba; ola a lo alto y racha en el golpe
+vec3 Sway(vec3 p)
+{
+	float H = max(uMotion.w, 1e-4);
+	float h = clamp(p.y / H, 0.0, 1.5);
+	float s = sin(uMotion.y + p.y / H * 2.2 + p.x / H * 3.0) + uMotion.z * 1.6;
+	return p + vec3(1.0, 0.0, 0.35) * uMotion.x * h * h * s;
+}
+out vec2 vST;           // s = a lo largo (0 base, 1 punta), t = de través (-1..1 = medio ancho)
+flat out vec4 vShape;   // forma, clase, semilla, muesca
+flat out float vAsp;    // largo / medio ancho
+flat out float vFade;
+flat out float vGroup;  // azar común a los pétalos de una flor (su eje), o el de la pieza
+void main()
+{
+	int i = TDInstanceID();
+	int o = 3 * int(uGeo.y + 0.5), Rk = int(uGeo.w + 0.5);
+	vec4 T0 = FetchK(i, o), T1 = FetchK(i, o + Rk), T2 = FetchK(i, o + 2 * Rk), T3 = FetchK(i, o + 3 * Rk);
+	vec3 fn = FetchK(i, o + 4 * Rk).xyz;
+	float lp = clamp((uGrow.x - T3.x) / max(T3.y - T3.x, 1e-5), 0.0, 1.0);
+	int cls = int(T1.w + 0.5);
+	float seed = T2.w;
+	float wc = cls == 3 ? 0.0 : clamp((uGrow.z - 0.45 * seed) * 2.2, 0.0, 1.0);   // el suelo no se marchita
+	if (i &gt;= int(uGeo.z + 0.5) || lp &lt;= 0.0 || wc &gt;= 1.0)
+	{
+		gl_Position = vec4(2.0, 2.0, 2.0, 1.0);
+		return;
+	}
+	float Ul = length(T1.xyz), Vl = length(T2.xyz);
+	vec3 Un = T1.xyz / max(Ul, 1e-6), Vn = T2.xyz / max(Vl, 1e-6);
+	float su, sv;
+	if (cls == 0)
+	{
+		su = smoothstep(0.0, 0.65, lp);
+		sv = smoothstep(0.2, 1.0, lp);
+	}
+	else if (cls == 1)
+	{
+		su = sv = clamp(lp * 2.0, 0.0, 1.0) * (1.0 + 0.18 * uBloom.x);
+		float open = smoothstep(0.4, 1.0, lp) * (1.0 - 0.35 * uBloom.x);
+		if (dot(fn, fn) &gt; 0.5)
+			Un = normalize(mix(fn * 0.92 + Un * 0.08, Un, open));
+	}
+	else
+	{
+		su = sv = cls == 3 ? 1.0 : lp * (1.0 + 0.12 * uBloom.x);
+	}
+	vec3 O = T0.xyz;
+	if (wc &gt; 0.0)
+	{
+		Un = normalize(mix(Un, vec3(0.0, -1.0, 0.0), wc * 0.75));
+		O.y = max(O.y - wc * wc * uMotion.w * 0.35, min(O.y, Ul * su * 0.85));   // cae y se posa en el suelo
+		O.x += wc * wc * uMotion.w * 0.08 * (seed - 0.5);
+	}
+	vec3 Uax = Un * Ul * su, Vax = Vn * Vl * sv;
+	vec3 P0 = TDPos();
+	float s = mix(abs(T0.w - 7.0) &lt; 0.5 ? -0.3 : -0.08, 1.08, P0.x + 0.5);   // monstera: lóbulos bajo el pecíolo
+	float t = P0.y * 2.0 * 1.15;
+	vec3 wp = Sway(O + Uax * s + Vax * t);
+	vST = vec2(s, t);
+	vShape = vec4(T0.w, T1.w, seed, T3.z);
+	vAsp = Ul * max(su, 1e-3) / max(Vl * max(sv, 1e-3), 1e-6);
+	vFade = 1.0 - wc;
+	// fase 7: el número de la flor (T3.w = 1 + 0,4 × azar), común con sus filamentos y cuentas
+	vGroup = T3.w &gt; 0.5 ? (T3.w - 1.0) / 0.4 : dot(fn, fn) &gt; 0.5 ? fract(sin(dot(fn, vec3(12.9898, 78.233, 37.719))) * 43758.5453) : seed;
+	gl_Position = uTDMats[TDCameraIndex()].proj * (uTDMats[TDCameraIndex()].cam * vec4(wp, 1.0));
+	if (uGrow.y &gt; 0.5) gl_Position.z -= 0.0005 * gl_Position.w;
+}
+</pre></details><details class="fold src" id="src-palette_exec"><summary><code>palette_exec</code> <small>python · 61 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python"># palette_exec: Load Palette escribe los colores del panel y vuelve a «Load…» (se puede lanzar desde un pad).
+# ink, stem, leaf, petal, petal 2, center, root, ground, paper (Line), pattern
+PALETTES = {
+	&#x27;botanical&#x27;:  [(0.13, 0.55, 0.24), (0.36, 0.58, 0.3), (0.45, 0.7, 0.35), (0.96, 0.62, 0.78), (0.98, 0.85, 0.4),
+				   (0.98, 0.8, 0.25), (0.78, 0.68, 0.52), (0.62, 0.52, 0.36), (0.93, 0.93, 0.91), (0.45, 0.1, 0.35)],
+	&#x27;meadow&#x27;:     [(0.08, 0.16, 0.1), (0.4, 0.58, 0.3), (0.42, 0.66, 0.32), (0.97, 0.96, 0.9), (0.99, 0.84, 0.28),
+				   (0.96, 0.72, 0.16), (0.76, 0.66, 0.5), (0.55, 0.47, 0.32), (0.95, 0.95, 0.9), (0.55, 0.25, 0.55)],
+	&#x27;wildflower&#x27;: [(0.1, 0.1, 0.12), (0.36, 0.5, 0.32), (0.36, 0.56, 0.36), (0.5, 0.38, 0.88), (0.97, 0.38, 0.3),
+				   (0.99, 0.82, 0.2), (0.72, 0.62, 0.48), (0.5, 0.42, 0.3), (0.95, 0.94, 0.9), (0.2, 0.12, 0.35)],
+	&#x27;autumn&#x27;:     [(0.24, 0.12, 0.06), (0.5, 0.36, 0.2), (0.8, 0.46, 0.15), (0.86, 0.26, 0.14), (0.96, 0.7, 0.2),
+				   (0.36, 0.2, 0.1), (0.7, 0.55, 0.4), (0.45, 0.31, 0.2), (0.95, 0.9, 0.82), (0.35, 0.12, 0.06)],
+	&#x27;pastel&#x27;:     [(0.36, 0.32, 0.42), (0.6, 0.76, 0.6), (0.7, 0.86, 0.7), (1.0, 0.78, 0.86), (0.78, 0.8, 1.0),
+				   (1.0, 0.92, 0.6), (0.86, 0.8, 0.72), (0.86, 0.8, 0.7), (0.97, 0.96, 0.94), (0.9, 0.55, 0.7)],
+	&#x27;ink&#x27;:        [(0.05, 0.05, 0.05), (0.97, 0.97, 0.94), (0.97, 0.97, 0.94), (0.97, 0.97, 0.94), (0.88, 0.88, 0.85),
+				   (0.97, 0.97, 0.94), (0.97, 0.97, 0.94), (0.9, 0.9, 0.87), (0.97, 0.97, 0.94), (0.05, 0.05, 0.05)],
+	&#x27;blueprint&#x27;:  [(0.92, 0.95, 1.0), (0.1, 0.25, 0.6), (0.12, 0.3, 0.68), (0.18, 0.38, 0.78), (0.3, 0.5, 0.9),
+				   (0.25, 0.45, 0.85), (0.14, 0.3, 0.66), (0.08, 0.2, 0.5), (0.1, 0.25, 0.6), (0.92, 0.95, 1.0)],
+	&#x27;neon&#x27;:       [(0.86, 1.0, 0.18), (0.04, 0.04, 0.04), (0.05, 0.05, 0.05), (1.0, 0.36, 0.96), (0.18, 0.95, 1.0),
+				   (0.86, 1.0, 0.18), (0.06, 0.06, 0.06), (0.03, 0.03, 0.03), (0.02, 0.02, 0.02), (0.86, 1.0, 0.18)],
+}
+PARS = [&#x27;Inkcolor&#x27;, &#x27;Stemcolor&#x27;, &#x27;Leafcolor&#x27;, &#x27;Petalcolor&#x27;, &#x27;Petalcolor2&#x27;, &#x27;Centercolor&#x27;, &#x27;Rootcolor&#x27;, &#x27;Groundcolor&#x27;,
+		&#x27;Papercolor&#x27;, &#x27;Patterncolor&#x27;]
+
+
+def apply(comp, name):
+	cols = PALETTES.get(name)
+	if cols is None:
+		return
+	for pn, c in zip(PARS, cols):
+		for ch, v in zip(&#x27;rgb&#x27;, c):
+			q = getattr(comp.par, pn + ch, None)
+			if q is not None:
+				q.val = v
+
+
+def onValueChange(par, prev):
+	if par.name == &#x27;Loadpalette&#x27; and par.eval() != &#x27;pick&#x27;:
+		apply(par.owner, par.eval())
+		par.val = &#x27;pick&#x27;
+	return
+
+
+def onPulse(par):
+	return
+
+
+def onExpressionChange(par, val, prev):
+	return
+
+
+def onExportChange(par, val, prev):
+	return
+
+
+def onEnableChange(par, val, prev):
+	return
+
+
+def onModeChange(par, val, prev):
+	return
+</pre></details><details class="fold src" id="src-cam_calc_script"><summary><code>cam_calc_script</code> <small>python · 13 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python"># cam_calc: marco de la cámara automática (util.cam_calc). Fuera de Manual cocina cada frame (lee el tiempo).
+def onSetupParameters(scriptOp):
+	return
+
+
+def onPulse(par):
+	return
+
+
+def onCook(scriptOp):
+	op(&#x27;util&#x27;).module.cam_calc(scriptOp)
+	return
+</pre></details></div>
+<div><p class="esn"><span data-l="ca" lang="ca">Aquesta part és en castellà.</span><span data-l="es" lang="es"></span><span data-l="en" lang="en">This part is in Spanish.</span></p>
+<details class="fold "><summary>Decisiones de diseño</summary><div class="in md"><ul><li><b>Piezas planas dibujadas en 3D, sin luces</b> (el autor quería ilustración botánica y poder girar la planta): tallos, filamentos y raíces son cápsulas con ancho en px; hojas y pétalos, quads con una forma implícita y contorno de ancho exacto. Al girar se ven de canto, como recortes. Ocultación por una pasada previa de profundidad (#1 de las notas de la fase 1): el relleno puede ser transparente y aun así tapar.</li><li><b>Encuadre de un cilindro alrededor de la planta</b>: girar (Azimuth, Spin) no cambia el tamaño en pantalla.</li><li><b>Crecer sin recalcular</b>: cada pieza lleva su nacimiento (0–1) y los vertex shaders cortan los tallos, alargan y despliegan las hojas y abren los pétalos desde la normal de su flor. Wither dobla, deja caer y apaga cada pieza a su tiempo.</li><li><b>Lo nuevo sorteado al final o solo con su opción</b>: con raíces, estolones, báculos, musgo o capullos apagados la planta es la de la fase anterior (diferencia 0 comprobada en cada fase); en el jardín, la planta 0 usa la semilla de siempre.</li><li><b>Monstera dibujada primero en numpy</b> (réplica del shader) y probada a dos tamaños (el autor: «se ven bastante falsas»): proporción 0,45, seno en V, cortes del borde por segmento y agujeros junto al nervio.</li><li><b>Jardín como plantas sueltas juntadas</b>: cada una su <code>Flora</code> con su semilla, sin suelo, girada y desplazada (Row, Grid, Scatter, Ring); suelo, caja y nacimientos se hacen sobre el conjunto (Grow Order, Stagger).</li><li><b>Color por flor sin gastar sorteos</b> (Petal Variation): número propio de cada flor (razón áurea × nº de flor + semilla) en sus pétalos y también en sus filamentos y cuentas; con 0, la imagen no cambia.</li><li><b>Recálculo en un proceso aparte, no en un hilo</b> (#629): el cálculo es Python puro y en un hilo compartía el intérprete con TD (el jardín de 16 pasaba de 0,97 a 6,4 s y TD de ~26 a ~110 ms por frame todo ese rato). Con el <code>python.exe</code> de TD y el propio <code>geo_script</code> como programa, el resultado es idéntico (diferencia 0) y TD ni se entera. Lo pequeño se sigue calculando en el frame (arrancar el proceso cuesta más).</li><li><b>Cámara desde datos de la geometría</b> (#630): el proceso devuelve también las flores (centro, eje, tamaño, nacimiento) y una muestra de puntos ordenada por nacimiento; Follow Growth es la caja de los puntos ya nacidos, Focus / Tour encuadran una flor abierta. Deslizamiento exponencial con el tamaño en escala log (acercarse y alejarse a la misma velocidad).</li><li><b>Modulate solo sobre lo que no rehace la planta</b> (#514). <b>Sale con Audio Off</b> y Output Project.</li></ul></div></details>
+<details class="fold "><summary>Lo que falló y cómo se arregló</summary><div class="in md"><div class="table-wrap"><table><thead><tr><th>Síntoma</th><th>Causa</th><th>Solución</th></tr></thead><tbody><tr><td>Cortes en las juntas de los tallos con la ocultación</td><td>La pasada de color con LEQUAL perdía contra su propia profundidad</td><td>Color sin escribir profundidad y desplazado 0,0005·w hacia la cámara</td></tr><tr><td>La cámara y los MATs cocinaban cada frame con Spin 0</td><td>La cámara leía el giro integrado siempre</td><td>Solo lee <code>null_spin</code> con Spin ≠ 0</td></tr><tr><td>Las cuentas no terminaban de crecer a Grow 1</td><td>Los nacimientos se normalizaban sin contar los puntos</td><td>Normalizar con cápsulas, puntos y formas</td></tr><tr><td>Monstera «bastante falsa» (el autor)</td><td>Demasiado redonda, cortes desde el centro, sin seno</td><td>Rediseñada en numpy: 0,45, seno en V, un corte y un agujero por segmento; los saltos de distancia con el ancho del contorno liso (si no, flecos)</td></tr><tr><td>Recalcular un jardín: tirón de ~0,9 s con cada cambio y con Reroll</td><td>Cálculo en el frame</td><td>Proceso aparte con caché y precálculo: peor frame 37 ms (reposo 30) con Seed cambiando; 51 ms con Reroll cada 2 s</td></tr><tr><td>Con un hilo, TD a ~110 ms por frame durante 6 s</td><td>El cálculo en Python puro compite por el intérprete (<code>setswitchinterval</code> no lo arregla)</td><td>Proceso aparte (#629)</td></tr><tr><td><code>SyntaxError: unmatched &#x27;)&#x27;</code> al ejecutar un build</td><td>El comentario de cabecera citaba el marcador <code>__GEO_SCRIPT__</code> y <code>assemble.py</code> lo sustituía también ahí</td><td>El marcador solo una vez en cada <code>_src</code></td></tr><tr><td>Petal Variation no cambiaba Globe, Thistle ni los estambres</td><td>Las cápsulas no sabían de qué flor eran</td><td>Material = 1 + 0,4 × azar de la flor, el mismo número que sus pétalos</td></tr><tr><td>Flower Tour no avanzaba</td><td><code>clock_on</code> apagaba el reloj a tempo (nada más iba a beats)</td><td>El Tour a beats también lo enciende</td></tr><tr><td>Primeros planos demasiado cerca</td><td>El Zoom del autor (2,6) era para la planta entera y se multiplicaba</td><td>En Focus / Tour, Flower Zoom manda y el Zoom general se compensa</td></tr><tr><td>Un cardo encuadrado fuera de su centro</td><td>El centro salía del pie de la flor</td><td>Centro = caja de lo que dibujó la flor; tamaño = el mayor de la estimación y la caja</td></tr><tr><td>Comparación de imágenes con diferencia enorme en la copia de prueba</td><td>Se capturó antes de que la copia aplicara los ajustes</td><td>Capturar unos frames después del cambio (#121, #200)</td></tr></tbody></table></div></div></details>
+<details class="fold "><summary>Cuánto cuesta</summary><div class="in md"><p>Medido a 1280 × 720 (CPU de TouchDesigner, con el proyecto del autor abierto: reposo ~26 ms por frame).</p>
+<div class="table-wrap"><table><thead><tr><th>Qué</th><th>Medido</th></tr></thead><tbody><tr><td>Planta sola girando (fase 1)</td><td>CPU ~1,6 ms, GPU ~0,14 ms</td></tr><tr><td>Todo moviéndose (crecimiento, viento, Spin)</td><td>CPU ~1,6 ms, GPU ~0,16 ms</td></tr><tr><td>Todo encendido, 5 tallos Mixed con raíces, estolones, báculos y musgo</td><td>CPU ~1,8 ms, GPU ~0,15 ms</td></tr><tr><td>Jardín de 16 con todo (17 137 cápsulas, 7 459 formas)</td><td>CPU ~2–2,8 ms; GPU ~0,4 ms Flat, ~1,5 ms de media con Watercolor + patrones</td></tr><tr><td>Recalcular una planta / el jardín de 16</td><td>8–90 ms / ~0,97 s; con Rebuild Smooth, en el proceso aparte (aplicarlo, 1–4 ms)</td></tr><tr><td>Cambiar la Seed del jardín de 16 con Rebuild Smooth</td><td>Peor frame 37 ms (reposo 30), mediana igual; la planta nueva llega en ~1,3 s</td></tr><tr><td>Reroll Each Cycle cada 2 s con el jardín de 16</td><td>Peor frame 51 ms (antes ~1 s en cada vuelta)</td></tr><tr><td>Audio (anim + red de audiomod)</td><td>~0,45 ms</td></tr><tr><td>Cámara Follow / Focus / Tour</td><td>~1,1 ms (<code>cam_calc</code>); Manual 0</td></tr><tr><td>Todo quieto</td><td><code>geo_data</code> no cocina; con el Grow y la cámara quietos tampoco <code>anim</code> ni <code>cam_calc</code></td></tr></tbody></table></div></div></details>
+</div>
+</div></section>
+<div class="pn"><a class="r-src" href="videoinGEN.html">← videoinGEN</a><a class="r-src" href="shape3D.html">shape3D →</a></div></div></div></div>
+<script type="application/json" id="mod-data">{"name":"floraGEN","ver":"1.0.0","pages":[{"page":"Plant","pars":[{"n":"Seed","l":"Seed","s":"Int","t":"Seed","d":318,"r":[0.0,999.0]},{"n":"Stems","l":"Stems","s":"Int","t":"Stems","d":2,"r":[1.0,12.0]},{"n":"Height","l":"Height","s":"Float","t":"Height","d":0.2,"r":[0.2,3.0]},{"n":"Spread","l":"Spread","s":"Float","t":"Spread","d":0.0,"r":[0.0,3.0]},{"n":"Curve","l":"Curve","s":"Float","t":"Curve","d":0.623,"r":[0.0,2.0]},{"n":"Lean","l":"Lean (deg)","s":"Float","t":"Lean","d":60.0,"r":[0.0,60.0]},{"n":"Stemwidth","l":"Stem Width","s":"Float","t":"Stemwidth","d":0.96,"r":[0.2,4.0]},{"n":"Rebuildmode","l":"Rebuild","s":"Menu","t":"Rebuildmode","d":"instant","m":["Smooth (background)","Instant"],"mn":["smooth","instant"]}]},{"page":"Leaves","pars":[{"n":"Leaves","l":"Leaves","s":"Toggle","t":"Leaves","d":true},{"n":"Arrangement","l":"Arrangement","s":"Menu","t":"Arrangement","d":"basal","m":["Alternate","Opposite","Basal"],"mn":["alternate","opposite","basal"]},{"n":"Leafcount","l":"Leaf Count","s":"Int","t":"Leafcount","d":8,"r":[1.0,24.0]},{"n":"Leafshape","l":"Shape","s":"Menu","t":"Leafshape","d":"clover4","m":["Oval","Lance","Round","Heart","Blade","Clover 3","Clover 4","Monstera","Lobed","Palmate","Fern","Mixed"],"mn":["oval","lance","round","heart","blade","clover3","clover4","monstera","lobed","palmate","fern","mixed"]},{"n":"Leafsize","l":"Size","s":"Float","t":"Leafsize","d":0.771,"r":[0.2,3.0]},{"n":"Leafvariation","l":"Size Variation","s":"Float","t":"Leafvariation","d":1.0,"r":[0.0,1.0]},{"n":"Petiole","l":"Petiole","s":"Float","t":"Petiole","d":0.641,"r":[0.0,1.5]},{"n":"Leafangle","l":"Angle (deg)","s":"Float","t":"Leafangle","d":21.3,"r":[5.0,120.0]},{"n":"Leafdroop","l":"Droop","s":"Float","t":"Leafdroop","d":0.557,"r":[0.0,1.5]},{"n":"Leaffacing","l":"Facing","s":"Float","t":"Leaffacing","d":0.957,"r":[0.0,1.0]},{"n":"Leafdetail","l":"Detail","s":"Menu","t":"Leafdetail","d":"veins","m":["None","Midrib","Veins","Hatch"],"mn":["none","midrib","veins","hatch"]}]},{"page":"Flowers","pars":[{"n":"Flowers","l":"Flowers","s":"Toggle","t":"Flowers","d":true},{"n":"Flowertype","l":"Type","s":"Menu","t":"Flowertype","d":"pompom","m":["Simple","Daisy","Pompom","Thistle","Globe","Bell","Mixed"],"mn":["simple","daisy","pompom","thistle","globe","bell","mixed"]},{"n":"Flowerchance","l":"Chance","s":"Float","t":"Flowerchance","d":1.0,"r":[0.0,1.0]},{"n":"Petals","l":"Petals","s":"Int","t":"Petals","d":3,"r":[3.0,24.0]},{"n":"Petalshape","l":"Petal Shape","s":"Menu","t":"Petalshape","d":"oval","m":["Oval","Round","Pointed","Notched"],"mn":["oval","round","pointed","heart"]},{"n":"Petalsize","l":"Petal Size","s":"Float","t":"Petalsize","d":1.247,"r":[0.2,3.0]},{"n":"Cup","l":"Cup","s":"Float","t":"Cup","d":0.053,"r":[0.0,1.0]},{"n":"Flowerfacing","l":"Facing","s":"Float","t":"Flowerfacing","d":0.764,"r":[0.0,1.0]},{"n":"Facingjitter","l":"Facing Jitter","s":"Float","t":"Facingjitter","d":0.0,"r":[0.0,1.0]},{"n":"Centersize","l":"Center Size","s":"Float","t":"Centersize","d":0.696,"r":[0.0,1.5]},{"n":"Centerstyle","l":"Center","s":"Menu","t":"Centerstyle","d":"dots","m":["Dots","Rings","Plain","Stamens"],"mn":["dots","rings","plain","stamens"]},{"n":"Petaldetail","l":"Detail","s":"Menu","t":"Petaldetail","d":"hatch","m":["None","Hatch","Veins"],"mn":["none","hatch","veins"]},{"n":"Buds","l":"Buds","s":"Int","t":"Buds","d":6,"r":[0.0,8.0]}]},{"page":"Ground","pars":[{"n":"Ground","l":"Ground","s":"Menu","t":"Ground","d":"none","m":["None","Line","Rectangle","Circle"],"mn":["none","line","rectangle","circle"]},{"n":"Groundwidth","l":"Width","s":"Float","t":"Groundwidth","d":0.48,"r":[0.2,3.0]},{"n":"Grounddepth","l":"Depth (Rectangle)","s":"Float","t":"Grounddepth","d":0.6,"r":[0.1,1.5]},{"n":"Grounddetail","l":"Detail","s":"Menu","t":"Grounddetail","d":"none","m":["None","Hatch","Stipple"],"mn":["none","hatch","stipple"]},{"n":"Groundcolorr","l":"Ground Color (Fill)","s":"RGBA","t":"Groundcolor","d":0.62,"r":[0.0,1.0]},{"n":"Groundcolorg","l":"Ground Color (Fill)","s":"RGBA","t":"Groundcolor","d":0.52,"r":[0.0,1.0]},{"n":"Groundcolorb","l":"Ground Color (Fill)","s":"RGBA","t":"Groundcolor","d":0.36,"r":[0.0,1.0]},{"n":"Groundcolora","l":"Ground Color (Fill)","s":"RGBA","t":"Groundcolor","d":1.0,"r":[0.0,1.0]}]},{"page":"Roots","pars":[{"n":"Roots","l":"Roots","s":"Toggle","t":"Roots","d":false},{"n":"Rootcount","l":"Roots per Stem","s":"Int","t":"Rootcount","d":4,"r":[1.0,8.0]},{"n":"Rootdepth","l":"Depth","s":"Float","t":"Rootdepth","d":0.798,"r":[0.05,1.5]},{"n":"Rootspread","l":"Spread","s":"Float","t":"Rootspread","d":0.91,"r":[0.0,2.0]},{"n":"Rootbranches","l":"Branches","s":"Float","t":"Rootbranches","d":0.76,"r":[0.0,1.0]},{"n":"Rootwidth","l":"Width","s":"Float","t":"Rootwidth","d":1.76,"r":[0.2,3.0]},{"n":"Rootcolorr","l":"Root Color (Fill)","s":"RGBA","t":"Rootcolor","d":0.78,"r":[0.0,1.0]},{"n":"Rootcolorg","l":"Root Color (Fill)","s":"RGBA","t":"Rootcolor","d":0.68,"r":[0.0,1.0]},{"n":"Rootcolorb","l":"Root Color (Fill)","s":"RGBA","t":"Rootcolor","d":0.52,"r":[0.0,1.0]}]},{"page":"Extras","pars":[{"n":"Runners","l":"Runners","s":"Int","t":"Runners","d":8,"r":[0.0,8.0]},{"n":"Runnerlength","l":"Runner Length","s":"Float","t":"Runnerlength","d":0.3,"r":[0.3,2.5]},{"n":"Plantlets","l":"Plantlets","s":"Toggle","t":"Plantlets","d":true},{"n":"Fiddleheads","l":"Fiddleheads","s":"Int","t":"Fiddleheads","d":7,"r":[0.0,8.0]},{"n":"Fiddleheight","l":"Fiddle Height","s":"Float","t":"Fiddleheight","d":0.1,"r":[0.1,1.2]},{"n":"Curl","l":"Curl","s":"Float","t":"Curl","d":0.0,"r":[0.0,1.0]},{"n":"Moss","l":"Moss","s":"Float","t":"Moss","d":0.0,"r":[0.0,1.0]},{"n":"Mossradius","l":"Moss Radius","s":"Float","t":"Mossradius","d":0.78,"r":[0.2,2.5]},{"n":"Sporophytes","l":"Sporophytes","s":"Float","t":"Sporophytes","d":0.282,"r":[0.0,1.0]}]},{"page":"Garden","pars":[{"n":"Layout","l":"Layout","s":"Menu","t":"Layout","d":"grid","m":["Single","Row","Grid","Scatter","Ring"],"mn":["single","row","grid","scatter","ring"]},{"n":"Plants","l":"Plants","s":"Int","t":"Plants","d":3,"r":[1.0,16.0]},{"n":"Spacing","l":"Spacing","s":"Float","t":"Spacing","d":0.56,"r":[0.2,3.0]},{"n":"Plantvariation","l":"Variation","s":"Float","t":"Plantvariation","d":0.746,"r":[0.0,1.0]},{"n":"Plantturn","l":"Turn","s":"Float","t":"Plantturn","d":1.0,"r":[0.0,1.0]},{"n":"Groworder","l":"Grow Order","s":"Menu","t":"Groworder","d":"random","m":["Together","Random","Left to Right","From Center"],"mn":["together","random","left","center"]},{"n":"Gardenstagger","l":"Stagger","s":"Float","t":"Gardenstagger","d":1.0,"r":[0.0,1.0]}]},{"page":"Style","pars":[{"n":"Style","l":"Style","s":"Menu","t":"Style","d":"line","m":["Line","Fill"],"mn":["line","fill"]},{"n":"Inkcolorr","l":"Ink Color","s":"RGBA","t":"Inkcolor","d":0.0,"r":[0.0,1.0]},{"n":"Inkcolorg","l":"Ink Color","s":"RGBA","t":"Inkcolor","d":0.0,"r":[0.0,1.0]},{"n":"Inkcolorb","l":"Ink Color","s":"RGBA","t":"Inkcolor","d":0.0,"r":[0.0,1.0]},{"n":"Inkcolora","l":"Ink Color","s":"RGBA","t":"Inkcolor","d":1.0,"r":[0.0,1.0]},{"n":"Linewidth","l":"Line Width (px)","s":"Float","t":"Linewidth","d":2.69,"r":[0.5,6.0]},{"n":"Detailwidth","l":"Detail Width","s":"Float","t":"Detailwidth","d":0.793,"r":[0.2,1.5]},{"n":"Papercolorr","l":"Paper (inside, Line)","s":"RGBA","t":"Papercolor","d":0.93,"r":[0.0,1.0]},{"n":"Papercolorg","l":"Paper (inside, Line)","s":"RGBA","t":"Papercolor","d":0.93,"r":[0.0,1.0]},{"n":"Papercolorb","l":"Paper (inside, Line)","s":"RGBA","t":"Papercolor","d":0.91,"r":[0.0,1.0]},{"n":"Papercolora","l":"Paper (inside, Line)","s":"RGBA","t":"Papercolor","d":1.0,"r":[0.0,1.0]},{"n":"Stemcolorr","l":"Stem Color","s":"RGBA","t":"Stemcolor","d":0.36,"r":[0.0,1.0]},{"n":"Stemcolorg","l":"Stem Color","s":"RGBA","t":"Stemcolor","d":0.58,"r":[0.0,1.0]},{"n":"Stemcolorb","l":"Stem Color","s":"RGBA","t":"Stemcolor","d":0.3,"r":[0.0,1.0]},{"n":"Leafcolorr","l":"Leaf Color","s":"RGBA","t":"Leafcolor","d":0.45,"r":[0.0,1.0]},{"n":"Leafcolorg","l":"Leaf Color","s":"RGBA","t":"Leafcolor","d":0.7,"r":[0.0,1.0]},{"n":"Leafcolorb","l":"Leaf Color","s":"RGBA","t":"Leafcolor","d":0.35,"r":[0.0,1.0]},{"n":"Petalcolorr","l":"Petal Color","s":"RGBA","t":"Petalcolor","d":0.96,"r":[0.0,1.0]},{"n":"Petalcolorg","l":"Petal Color","s":"RGBA","t":"Petalcolor","d":0.62,"r":[0.0,1.0]},{"n":"Petalcolorb","l":"Petal Color","s":"RGBA","t":"Petalcolor","d":0.78,"r":[0.0,1.0]},{"n":"Centercolorr","l":"Center Color","s":"RGBA","t":"Centercolor","d":0.98,"r":[0.0,1.0]},{"n":"Centercolorg","l":"Center Color","s":"RGBA","t":"Centercolor","d":0.8,"r":[0.0,1.0]},{"n":"Centercolorb","l":"Center Color","s":"RGBA","t":"Centercolor","d":0.25,"r":[0.0,1.0]}]},{"page":"Color","pars":[{"n":"Loadpalette","l":"Load Palette","s":"Menu","t":"Loadpalette","d":"pick","m":["Load…","Botanical","Meadow","Wildflower","Autumn","Pastel","Ink","Blueprint","Neon"],"mn":["pick","botanical","meadow","wildflower","autumn","pastel","ink","blueprint","neon"]},{"n":"Petalcolor2r","l":"Petal Color 2","s":"RGBA","t":"Petalcolor2","d":0.98,"r":[0.0,1.0]},{"n":"Petalcolor2g","l":"Petal Color 2","s":"RGBA","t":"Petalcolor2","d":0.85,"r":[0.0,1.0]},{"n":"Petalcolor2b","l":"Petal Color 2","s":"RGBA","t":"Petalcolor2","d":0.4,"r":[0.0,1.0]},{"n":"Petalvariation","l":"Petal Variation","s":"Float","t":"Petalvariation","d":0.736,"r":[0.0,1.0]},{"n":"Leaftint","l":"Leaf Variation","s":"Float","t":"Leaftint","d":0.429,"r":[0.0,1.0]},{"n":"Fill","l":"Fill","s":"Menu","t":"Fill","d":"flat","m":["Flat","Gradient","Shaded","Stipple","Watercolor"],"mn":["flat","gradient","shaded","stipple","watercolor"]},{"n":"Fillamount","l":"Fill Amount","s":"Float","t":"Fillamount","d":1.0,"r":[0.0,1.0]},{"n":"Petalpattern","l":"Petal Pattern","s":"Menu","t":"Petalpattern","d":"eye","m":["None","Spots","Stripes","Edge","Eye"],"mn":["none","spots","stripes","edge","eye"]},{"n":"Leafpattern","l":"Leaf Pattern","s":"Menu","t":"Leafpattern","d":"variegated","m":["None","Variegated","Spotted","Midrib"],"mn":["none","variegated","spotted","midrib"]},{"n":"Patterncolorr","l":"Pattern Color","s":"RGBA","t":"Patterncolor","d":0.45,"r":[0.0,1.0]},{"n":"Patterncolorg","l":"Pattern Color","s":"RGBA","t":"Patterncolor","d":0.1,"r":[0.0,1.0]},{"n":"Patterncolorb","l":"Pattern Color","s":"RGBA","t":"Patterncolor","d":0.35,"r":[0.0,1.0]},{"n":"Patternamount","l":"Pattern Amount","s":"Float","t":"Patternamount","d":0.382,"r":[0.0,1.0]}]},{"page":"Camera","pars":[{"n":"Cameramode","l":"Camera Mode","s":"Menu","t":"Cameramode","d":"tour","m":["Manual","Follow Growth","Focus Flower","Flower Tour"],"mn":["manual","follow","focus","tour"]},{"n":"Camsmooth","l":"Camera Smooth (s)","s":"Float","t":"Camsmooth","d":1.42,"r":[0.0,4.0]},{"n":"Followwindow","l":"Follow Window","s":"Float","t":"Followwindow","d":1.0,"r":[0.05,1.0]},{"n":"Followmin","l":"Follow Min Size","s":"Float","t":"Followmin","d":0.535,"r":[0.05,1.0]},{"n":"Focusindex","l":"Focus Index","s":"Int","t":"Focusindex","d":1,"r":[1.0,32.0]},{"n":"Flowerzoom","l":"Flower Zoom","s":"Float","t":"Flowerzoom","d":0.49,"r":[0.3,4.0]},{"n":"Faceflower","l":"Face Flower","s":"Float","t":"Faceflower","d":0.546,"r":[0.0,1.0]},{"n":"Tourevery","l":"Tour Every (beats)","s":"Menu","t":"Tourevery","d":"1","m":["1","2","4","8","16","32"],"mn":["1","2","4","8","16","32"]},{"n":"Tourtrigger","l":"Tour On","s":"Menu","t":"Tourtrigger","d":"hit","m":["Beat","Audio Hit","Beat + Audio Hit"],"mn":["beat","hit","both"]},{"n":"Tourorder","l":"Tour Order","s":"Menu","t":"Tourorder","d":"random","m":["Random","Sequential"],"mn":["random","sequential"]},{"n":"Projection","l":"Projection","s":"Menu","t":"Projection","d":"ortho","m":["Orthographic","Perspective"],"mn":["ortho","persp"]},{"n":"Azimuth","l":"Azimuth","s":"Float","t":"Azimuth","d":90.7,"r":[-180.0,180.0]},{"n":"Elevation","l":"Elevation","s":"Float","t":"Elevation","d":-0.6,"r":[-30.0,85.0]},{"n":"Fov","l":"FOV (Perspective)","s":"Float","t":"Fov","d":10.0,"r":[10.0,100.0]},{"n":"Zoom","l":"Zoom","s":"Float","t":"Zoom","d":0.76,"r":[0.2,5.0]},{"n":"Panx","l":"Pan X","s":"Float","t":"Panx","d":0.0,"r":[-1.0,1.0]},{"n":"Pany","l":"Pan Y","s":"Float","t":"Pany","d":0.006,"r":[-1.0,1.0]},{"n":"Spin","l":"Spin (° per beat)","s":"Float","t":"Spin","d":0.0,"r":[-20.0,20.0]}]},{"page":"Grow","pars":[{"n":"Growtrigger","l":"Trigger","s":"Menu","t":"Growtrigger","d":"manual","m":["Manual (Grow)","Loop (Beats)","Audio Hit"],"mn":["manual","loop","hit"]},{"n":"Growhits","l":"Every N Hits","s":"Menu","t":"Growhits","d":"1","m":["1","2","4","8","16"],"mn":["1","2","4","8","16"]},{"n":"Grow","l":"Grow","s":"Float","t":"Grow","d":1.0,"r":[0.0,1.0]},{"n":"Growtime","l":"Grow Time (beats)","s":"Menu","t":"Growtime","d":"2","m":["1","2","4","8","16","32","64"],"mn":["1","2","4","8","16","32","64"]},{"n":"Growstep","l":"Step (beats)","s":"Menu","t":"Growstep","d":"0","m":["Smooth","1/4","1/2","1","2","4"],"mn":["0","0.25","0.5","1","2","4"]},{"n":"Growhold","l":"Hold (beats)","s":"Menu","t":"Growhold","d":"0","m":["0","1","2","4","8","16","32"],"mn":["0","1","2","4","8","16","32"]},{"n":"Growout","l":"Out","s":"Menu","t":"Growout","d":"reverse","m":["Reverse","Wither","Fade","Cut"],"mn":["reverse","wither","fade","cut"]},{"n":"Outtime","l":"Out Time (beats)","s":"Menu","t":"Outtime","d":"2","m":["1","2","4","8","16","32"],"mn":["1","2","4","8","16","32"]},{"n":"Reroll","l":"Reroll Each Cycle","s":"Toggle","t":"Reroll","d":false},{"n":"Stagger","l":"Stagger","s":"Float","t":"Stagger","d":0.084,"r":[0.0,1.0]}]},{"page":"Motion","pars":[{"n":"Sway","l":"Sway","s":"Float","t":"Sway","d":0.0,"r":[0.0,2.0]},{"n":"Swayperiod","l":"Sway Period (beats)","s":"Menu","t":"Swayperiod","d":"2","m":["2","4","8","16","32"],"mn":["2","4","8","16","32"]},{"n":"Gust","l":"Gust","s":"Float","t":"Gust","d":0.0,"r":[0.0,2.0]},{"n":"Gusttrigger","l":"Gust On","s":"Menu","t":"Gusttrigger","d":"beat","m":["Beat","Audio Hit","Beat + Audio Hit"],"mn":["beat","hit","both"]},{"n":"Gustevery","l":"Gust Every / Length (beats)","s":"Menu","t":"Gustevery","d":"0.5","m":["1/2","1","2","4","8","16"],"mn":["0.5","1","2","4","8","16"]},{"n":"Bloompulse","l":"Bloom Pulse","s":"Float","t":"Bloompulse","d":0.0,"r":[0.0,1.0]},{"n":"Bloomtrigger","l":"Bloom On","s":"Menu","t":"Bloomtrigger","d":"hit","m":["Beat","Audio Hit","Beat + Audio Hit"],"mn":["beat","hit","both"]},{"n":"Bloomevery","l":"Bloom Every / Length (beats)","s":"Menu","t":"Bloomevery","d":"1","m":["1/2","1","2","4","8","16"],"mn":["0.5","1","2","4","8","16"]},{"n":"Sync","l":"Sync","s":"Menu","t":"Sync","d":"timeline","m":["Timeline","Manual"],"mn":["timeline","manual"]},{"n":"Bpm","l":"BPM (Manual)","s":"Float","t":"Bpm","d":120.0,"r":[40.0,240.0]},{"n":"Resync","l":"Resync","s":"Pulse","t":"Resync"}]},{"page":"Audio","pars":[{"n":"Audio","l":"Enable","s":"Toggle","t":"Audio","d":false},{"n":"Audiosource","l":"Source","s":"Menu","t":"Audiosource","sec":1,"d":"ctrl","m":["Input (in1)","audioCTRL (no cable)"],"mn":["input","ctrl"]},{"n":"Audioctrl","l":"audioCTRL (empty = first found)","s":"StrMenu","t":"Audioctrl","d":"","m":["audioCTRL"],"mn":["audioCTRL"]},{"n":"Audioinput","l":"Input Type","s":"Menu","t":"Audioinput","d":"auto","m":["Auto","Level (0-1)","Raw Audio"],"mn":["auto","level","raw"]},{"n":"Audiochan","l":"Channel (empty = all / level)","s":"Str","t":"Audiochan","d":""},{"n":"Lowsplit","l":"Low / Mid Split (Hz)","s":"Float","t":"Lowsplit","sec":1,"d":200.0,"r":[40.0,1000.0]},{"n":"Highsplit","l":"Mid / High Split (Hz)","s":"Float","t":"Highsplit","d":2500.0,"r":[500.0,12000.0]},{"n":"Audiogain","l":"Gain (raw)","s":"Float","t":"Audiogain","d":2.0,"r":[0.0,20.0]},{"n":"Lowtrim","l":"Low Trim","s":"Float","t":"Lowtrim","sec":1,"d":1.0,"r":[0.0,4.0]},{"n":"Midtrim","l":"Mid Trim","s":"Float","t":"Midtrim","d":1.0,"r":[0.0,4.0]},{"n":"Hightrim","l":"High Trim","s":"Float","t":"Hightrim","d":1.0,"r":[0.0,4.0]},{"n":"Audiogate","l":"Gate","s":"Float","t":"Audiogate","d":0.02,"r":[0.0,0.5]},{"n":"Audiolag","l":"Smooth (s)","s":"Float","t":"Audiolag","d":0.0,"r":[0.0,1.0]},{"n":"Hitband","l":"Hit Band","s":"Menu","t":"Hitband","sec":1,"d":"low","m":["Low","Mid","High","Full"],"mn":["low","mid","high","full"]},{"n":"Hitlevel","l":"Hit Level","s":"Float","t":"Hitlevel","d":0.5,"r":[0.0,1.0]},{"n":"Levellow","l":"Level Low","s":"Float","t":"Levellow","ro":1,"sec":1,"e":1,"r":[0.0,1.0]},{"n":"Levelmid","l":"Level Mid","s":"Float","t":"Levelmid","ro":1,"e":1,"r":[0.0,1.0]},{"n":"Levelhigh","l":"Level High","s":"Float","t":"Levelhigh","ro":1,"e":1,"r":[0.0,1.0]},{"n":"Levelfull","l":"Level Full","s":"Float","t":"Levelfull","ro":1,"e":1,"r":[0.0,1.0]},{"n":"Hits","l":"Hits","s":"Int","t":"Hits","ro":1,"d":0,"r":[0.0,1.0]}]},{"page":"Modulate","pars":[{"n":"M1target","l":"Mod 1 Target","s":"Menu","t":"M1target","d":"grow","m":["Grow · Grow (Manual)","Motion · Sway","Motion · Gust","Motion · Bloom Pulse","Camera · Zoom","Camera · Azimuth","Camera · Elevation","Camera · Pan X","Camera · Pan Y","Camera · FOV","Camera · Spin","Style · Line Width","Style · Detail Width","Color · Fill Amount","Color · Petal Variation","Color · Leaf Variation","Color · Pattern Amount","Camera · Flower Zoom","Camera · Follow Window","Camera · Face Flower"],"mn":["grow","sway","gust","bloompulse","zoom","azimuth","elevation","panx","pany","fov","spin","linewidth","detailwidth","fillamount","petalvariation","leaftint","patternamount","flowerzoom","followwindow","faceflower"]},{"n":"M1src","l":"Mod 1 Source","s":"Menu","t":"M1src","d":"off","m":["Off","Audio Low","Audio Mid","Audio High","Audio Full","Beat Pulse","Beat Random","LFO","Ramp"],"mn":["off","low","mid","high","full","pulse","random","lfo","ramp"]},{"n":"M1min","l":"Mod 1 Min","s":"Float","t":"M1min","d":0.0,"r":[0.0,1.0]},{"n":"M1max","l":"Mod 1 Max","s":"Float","t":"M1max","d":1.0,"r":[0.0,1.0]},{"n":"M1every","l":"Mod 1 Every (beats)","s":"Menu","t":"M1every","d":"1","m":["1/4","1/2","1","2","4","8","16","32"],"mn":["0.25","0.5","1","2","4","8","16","32"]},{"n":"M1steps","l":"Mod 1 Steps (0 = smooth)","s":"Int","t":"M1steps","d":15,"r":[0.0,16.0]},{"n":"M2target","l":"Mod 2 Target","s":"Menu","t":"M2target","sec":1,"d":"gust","m":["Grow · Grow (Manual)","Motion · Sway","Motion · Gust","Motion · Bloom Pulse","Camera · Zoom","Camera · Azimuth","Camera · Elevation","Camera · Pan X","Camera · Pan Y","Camera · FOV","Camera · Spin","Style · Line Width","Style · Detail Width","Color · Fill Amount","Color · Petal Variation","Color · Leaf Variation","Color · Pattern Amount","Camera · Flower Zoom","Camera · Follow Window","Camera · Face Flower"],"mn":["grow","sway","gust","bloompulse","zoom","azimuth","elevation","panx","pany","fov","spin","linewidth","detailwidth","fillamount","petalvariation","leaftint","patternamount","flowerzoom","followwindow","faceflower"]},{"n":"M2src","l":"Mod 2 Source","s":"Menu","t":"M2src","d":"off","m":["Off","Audio Low","Audio Mid","Audio High","Audio Full","Beat Pulse","Beat Random","LFO","Ramp"],"mn":["off","low","mid","high","full","pulse","random","lfo","ramp"]},{"n":"M2min","l":"Mod 2 Min","s":"Float","t":"M2min","d":0.0,"r":[0.0,2.0]},{"n":"M2max","l":"Mod 2 Max","s":"Float","t":"M2max","d":2.0,"r":[0.0,2.0]},{"n":"M2every","l":"Mod 2 Every (beats)","s":"Menu","t":"M2every","d":"1","m":["1/4","1/2","1","2","4","8","16","32"],"mn":["0.25","0.5","1","2","4","8","16","32"]},{"n":"M2steps","l":"Mod 2 Steps (0 = smooth)","s":"Int","t":"M2steps","d":0,"r":[0.0,16.0]},{"n":"M3target","l":"Mod 3 Target","s":"Menu","t":"M3target","sec":1,"d":"zoom","m":["Grow · Grow (Manual)","Motion · Sway","Motion · Gust","Motion · Bloom Pulse","Camera · Zoom","Camera · Azimuth","Camera · Elevation","Camera · Pan X","Camera · Pan Y","Camera · FOV","Camera · Spin","Style · Line Width","Style · Detail Width","Color · Fill Amount","Color · Petal Variation","Color · Leaf Variation","Color · Pattern Amount","Camera · Flower Zoom","Camera · Follow Window","Camera · Face Flower"],"mn":["grow","sway","gust","bloompulse","zoom","azimuth","elevation","panx","pany","fov","spin","linewidth","detailwidth","fillamount","petalvariation","leaftint","patternamount","flowerzoom","followwindow","faceflower"]},{"n":"M3src","l":"Mod 3 Source","s":"Menu","t":"M3src","d":"off","m":["Off","Audio Low","Audio Mid","Audio High","Audio Full","Beat Pulse","Beat Random","LFO","Ramp"],"mn":["off","low","mid","high","full","pulse","random","lfo","ramp"]},{"n":"M3min","l":"Mod 3 Min","s":"Float","t":"M3min","d":0.2,"r":[0.2,5.0]},{"n":"M3max","l":"Mod 3 Max","s":"Float","t":"M3max","d":5.0,"r":[0.2,5.0]},{"n":"M3every","l":"Mod 3 Every (beats)","s":"Menu","t":"M3every","d":"1","m":["1/4","1/2","1","2","4","8","16","32"],"mn":["0.25","0.5","1","2","4","8","16","32"]},{"n":"M3steps","l":"Mod 3 Steps (0 = smooth)","s":"Int","t":"M3steps","d":0,"r":[0.0,16.0]},{"n":"M4target","l":"Mod 4 Target","s":"Menu","t":"M4target","sec":1,"d":"sway","m":["Grow · Grow (Manual)","Motion · Sway","Motion · Gust","Motion · Bloom Pulse","Camera · Zoom","Camera · Azimuth","Camera · Elevation","Camera · Pan X","Camera · Pan Y","Camera · FOV","Camera · Spin","Style · Line Width","Style · Detail Width","Color · Fill Amount","Color · Petal Variation","Color · Leaf Variation","Color · Pattern Amount","Camera · Flower Zoom","Camera · Follow Window","Camera · Face Flower"],"mn":["grow","sway","gust","bloompulse","zoom","azimuth","elevation","panx","pany","fov","spin","linewidth","detailwidth","fillamount","petalvariation","leaftint","patternamount","flowerzoom","followwindow","faceflower"]},{"n":"M4src","l":"Mod 4 Source","s":"Menu","t":"M4src","d":"off","m":["Off","Audio Low","Audio Mid","Audio High","Audio Full","Beat Pulse","Beat Random","LFO","Ramp"],"mn":["off","low","mid","high","full","pulse","random","lfo","ramp"]},{"n":"M4min","l":"Mod 4 Min","s":"Float","t":"M4min","d":0.0,"r":[0.0,2.0]},{"n":"M4max","l":"Mod 4 Max","s":"Float","t":"M4max","d":2.0,"r":[0.0,2.0]},{"n":"M4every","l":"Mod 4 Every (beats)","s":"Menu","t":"M4every","d":"1","m":["1/4","1/2","1","2","4","8","16","32"],"mn":["0.25","0.5","1","2","4","8","16","32"]},{"n":"M4steps","l":"Mod 4 Steps (0 = smooth)","s":"Int","t":"M4steps","d":0,"r":[0.0,16.0]},{"n":"M5target","l":"Mod 5 Target","s":"Menu","t":"M5target","sec":1,"d":"linewidth","m":["Grow · Grow (Manual)","Motion · Sway","Motion · Gust","Motion · Bloom Pulse","Camera · Zoom","Camera · Azimuth","Camera · Elevation","Camera · Pan X","Camera · Pan Y","Camera · FOV","Camera · Spin","Style · Line Width","Style · Detail Width","Color · Fill Amount","Color · Petal Variation","Color · Leaf Variation","Color · Pattern Amount","Camera · Flower Zoom","Camera · Follow Window","Camera · Face Flower"],"mn":["grow","sway","gust","bloompulse","zoom","azimuth","elevation","panx","pany","fov","spin","linewidth","detailwidth","fillamount","petalvariation","leaftint","patternamount","flowerzoom","followwindow","faceflower"]},{"n":"M5src","l":"Mod 5 Source","s":"Menu","t":"M5src","d":"off","m":["Off","Audio Low","Audio Mid","Audio High","Audio Full","Beat Pulse","Beat Random","LFO","Ramp"],"mn":["off","low","mid","high","full","pulse","random","lfo","ramp"]},{"n":"M5min","l":"Mod 5 Min","s":"Float","t":"M5min","d":0.5,"r":[0.5,6.0]},{"n":"M5max","l":"Mod 5 Max","s":"Float","t":"M5max","d":6.0,"r":[0.5,6.0]},{"n":"M5every","l":"Mod 5 Every (beats)","s":"Menu","t":"M5every","d":"1","m":["1/4","1/2","1","2","4","8","16","32"],"mn":["0.25","0.5","1","2","4","8","16","32"]},{"n":"M5steps","l":"Mod 5 Steps (0 = smooth)","s":"Int","t":"M5steps","d":0,"r":[0.0,16.0]},{"n":"M6target","l":"Mod 6 Target","s":"Menu","t":"M6target","sec":1,"d":"azimuth","m":["Grow · Grow (Manual)","Motion · Sway","Motion · Gust","Motion · Bloom Pulse","Camera · Zoom","Camera · Azimuth","Camera · Elevation","Camera · Pan X","Camera · Pan Y","Camera · FOV","Camera · Spin","Style · Line Width","Style · Detail Width","Color · Fill Amount","Color · Petal Variation","Color · Leaf Variation","Color · Pattern Amount","Camera · Flower Zoom","Camera · Follow Window","Camera · Face Flower"],"mn":["grow","sway","gust","bloompulse","zoom","azimuth","elevation","panx","pany","fov","spin","linewidth","detailwidth","fillamount","petalvariation","leaftint","patternamount","flowerzoom","followwindow","faceflower"]},{"n":"M6src","l":"Mod 6 Source","s":"Menu","t":"M6src","d":"off","m":["Off","Audio Low","Audio Mid","Audio High","Audio Full","Beat Pulse","Beat Random","LFO","Ramp"],"mn":["off","low","mid","high","full","pulse","random","lfo","ramp"]},{"n":"M6min","l":"Mod 6 Min","s":"Float","t":"M6min","d":-180.0,"r":[-180.0,180.0]},{"n":"M6max","l":"Mod 6 Max","s":"Float","t":"M6max","d":180.0,"r":[-180.0,180.0]},{"n":"M6every","l":"Mod 6 Every (beats)","s":"Menu","t":"M6every","d":"1","m":["1/4","1/2","1","2","4","8","16","32"],"mn":["0.25","0.5","1","2","4","8","16","32"]},{"n":"M6steps","l":"Mod 6 Steps (0 = smooth)","s":"Int","t":"M6steps","d":0,"r":[0.0,16.0]},{"n":"Modtrigger","l":"Pulse / Random Trigger","s":"Menu","t":"Modtrigger","sec":1,"d":"beat","m":["Beats","Audio Hit"],"mn":["beat","hit"]},{"n":"Moddecay","l":"Pulse Decay (of interval)","s":"Float","t":"Moddecay","d":1.0,"r":[0.05,1.0]},{"n":"Modglide","l":"Random Glide (of interval)","s":"Float","t":"Modglide","d":0.0,"r":[0.0,1.0]}]},{"page":"Output","pars":[{"n":"Outres","l":"Resolution","s":"Menu","t":"Outres","d":"project","m":["Project","Custom"],"mn":["project","custom"]},{"n":"Outsize1","l":"Custom Size","s":"Int","t":"Outsize","d":1280,"r":[16.0,3840.0]},{"n":"Outsize2","l":"Custom Size","s":"Int","t":"Outsize","d":720,"r":[16.0,3840.0]},{"n":"Antialias","l":"Antialias","s":"Int","t":"Antialias","d":4,"r":[1.0,8.0]}]},{"page":"About","pars":[{"n":"Version","l":"Version","s":"Str","t":"Version","ro":1,"d":"1.0.0"},{"n":"Module","l":"Module","s":"Str","t":"Module","ro":1,"d":"floraGEN · Módulo 62 · GEN"},{"n":"Docs","l":"Docs","s":"Str","t":"Docs","ro":1,"d":"docs/modulos/floraGEN_documentacion.md"},{"n":"Author","l":"Author","s":"Str","t":"Author","ro":1,"sec":1,"d":"l1vmet3s.av"},{"n":"License","l":"License","s":"Str","t":"License","ro":1,"d":"CC BY 4.0 · Creative Commons Attribution 4.0 International"},{"n":"Attribution","l":"Attribution","s":"Str","t":"Attribution","ro":1,"d":"floraGEN 1.0.0 by l1vmet3s.av, CC BY 4.0"},{"n":"Licenseurl","l":"License URL","s":"Str","t":"Licenseurl","ro":1,"d":"https://creativecommons.org/licenses/by/4.0/"}]}],"net":[{"n":"hit","ty":"constantCHOP","f":"CHOP","x":-600,"y":-950,"w":130,"h":90,"e":[["rate","me.time.rate"],["autoexportroot","parent()"]]},{"n":"in1","ty":"inCHOP","f":"CHOP","x":-1300,"y":-1300,"w":130,"h":90,"e":[["autoexportroot","parent()"]]},{"n":"anim","ty":"scriptCHOP","f":"CHOP","x":-250,"y":-300,"w":130,"h":90,"e":[["autoexportroot","parent()"]],"rf":["anim_script"]},{"n":"cam1","ty":"cameraCOMP","f":"COMP","x":975,"y":0,"w":160,"h":130,"e":[["tx","op('util').module.cam_pos(parent(), 0)"],["ty","op('util').module.cam_pos(parent(), 1)"],["tz","op('util').module.cam_pos(parent(), 2)"],["projection","'ortho' if op('util').module.cam_val(parent(), 5) else 'perspective'"],["orthowidth","op('util').module.cam_val(parent(), 2)"],["fov","parent().par.Fov"],["near","op('util').module.cam_val(parent(), 3)"],["far","op('util').module.cam_val(parent(), 4)"]],"rf":["cam_target","./out1"],"ch":1},{"n":"out1","ty":"outTOP","f":"TOP","x":1500,"y":0,"w":130,"h":90,"i":["null_out"]},{"n":"util","ty":"textDAT","f":"DAT","x":-775,"y":600,"w":130,"h":90},{"n":"am_cfg","ty":"tableDAT","f":"DAT","x":-600,"y":-1100,"w":130,"h":90},{"n":"am_lag","ty":"lagCHOP","f":"CHOP","x":-1125,"y":-1100,"w":130,"h":90,"i":["am_levels"],"e":[["lag1","parent().par.Audiolag"],["lag2","parent().par.Audiolag"],["autoexportroot","parent()"]]},{"n":"am_low","ty":"audiofilterCHOP","f":"CHOP","x":-775,"y":-1200,"w":130,"h":90,"i":["am_mono"],"e":[["cutofffrequency","parent().par.Lowsplit"],["autoexportroot","parent()"]]},{"n":"am_mid","ty":"audiofilterCHOP","f":"CHOP","x":-600,"y":-1300,"w":130,"h":90,"i":["am_midhp"],"e":[["cutofffrequency","parent().par.Highsplit"],["autoexportroot","parent()"]]},{"n":"am_rms","ty":"analyzeCHOP","f":"CHOP","x":-250,"y":-1300,"w":130,"h":90,"i":["am_merge"],"e":[["autoexportroot","parent()"]]},{"n":"am_high","ty":"audiofilterCHOP","f":"CHOP","x":-775,"y":-1400,"w":130,"h":90,"i":["am_mono"],"e":[["cutofffrequency","parent().par.Highsplit"],["autoexportroot","parent()"]]},{"n":"am_mono","ty":"mathCHOP","f":"CHOP","x":-950,"y":-1300,"w":130,"h":90,"i":["am_select"],"e":[["autoexportroot","parent()"]]},{"n":"render1","ty":"renderTOP","f":"TOP","x":1150,"y":0,"w":130,"h":90,"e":[["antialias","{1: 'aa1', 2: 'aa2', 4: 'aa4', 8: 'aa8'}.get(min((1, 2, 4, 8), key=lambda v: abs(v - parent().par.Antialias.eval())), 'aa4')"],["resolutionw","op('util').module.out_size(parent())[0]"],["resolutionh","op('util').module.out_size(parent())[1]"]],"rf":["cam1","caps_depth","cards_depth","caps_geo","cards_geo"]},{"n":"am_hitin","ty":"constantCHOP","f":"CHOP","x":-1300,"y":-950,"w":130,"h":90,"e":[["const0value","op('audiomod').module.hit_in(parent())"],["rate","me.time.rate"],["autoexportroot","parent()"]]},{"n":"am_level","ty":"nullCHOP","f":"CHOP","x":-950,"y":-1100,"w":130,"h":90,"i":["am_lag"],"e":[["autoexportroot","parent()"]]},{"n":"am_merge","ty":"mergeCHOP","f":"CHOP","x":-425,"y":-1300,"w":130,"h":90,"i":["am_low","am_mid","am_high","am_mono"],"e":[["autoexportroot","parent()"]]},{"n":"am_midhp","ty":"audiofilterCHOP","f":"CHOP","x":-775,"y":-1300,"w":130,"h":90,"i":["am_mono"],"e":[["cutofffrequency","parent().par.Lowsplit"],["autoexportroot","parent()"]]},{"n":"audiomod","ty":"textDAT","f":"DAT","x":-1300,"y":-800,"w":130,"h":90},{"n":"beat_lib","ty":"constantCHOP","f":"CHOP","x":-775,"y":-425,"w":130,"h":90,"e":[["const0value","op('libclock').module.held(parent(), op('util').module.clock_on(parent()))"],["rate","me.time.rate"],["autoexportroot","parent()"]]},{"n":"beat_src","ty":"switchCHOP","f":"CHOP","x":-600,"y":-300,"w":130,"h":90,"i":["beat_speed","beat_lib"],"e":[["index","1 if parent().par.Sync.eval() == 'timeline' else 0"],["autoexportroot","parent()"]]},{"n":"cam_calc","ty":"scriptCHOP","f":"CHOP","x":800,"y":300,"w":130,"h":90,"e":[["autoexportroot","parent()"]],"rf":["cam_calc_script"]},{"n":"caps_geo","ty":"geometryCOMP","f":"COMP","x":-250,"y":0,"w":160,"h":130,"e":[["numinstances","max(1, int(op('util').module.info(parent(), \"caps\")))"]],"rf":["caps_mat","./out1"],"ch":1},{"n":"caps_mat","ty":"glslMAT","f":"MAT","x":-250,"y":600,"w":130,"h":90,"e":[["vec0valuex","int(op('util').module.info(parent(), \"caps\"))"],["vec0valuey","op('util').module.info(parent(), \"rc\")"],["vec0valuez","op('util').module.info(parent(), \"cards\")"],["vec0valuew","op('util').module.info(parent(), \"rk\")"],["skelrootpath","parent()"],["vec1valuex","op('anim')['grow']"],["vec1valuey","1"],["vec1valuez","op('anim')['wither']"],["vec1valuew","op('anim')['fade']"],["vec2valuex","parent().par.Linewidth"],["vec2valuey","float(op('util').module.cam_val(parent(), 5))"],["vec2valuez","op('util').module.px_world(parent())"]],"rf":["caps_vertex","caps_pixel","geo_data"]},{"n":"geo_data","ty":"scriptTOP","f":"TOP","x":-425,"y":300,"w":130,"h":90,"rf":["geo_script"]},{"n":"geo_info","ty":"tableDAT","f":"DAT","x":-600,"y":300,"w":130,"h":90},{"n":"geo_poll","ty":"executeDAT","f":"DAT","x":-425,"y":-75,"w":130,"h":90,"e":[["fromop","parent()"]]},{"n":"grow_hit","ty":"tableDAT","f":"DAT","x":-600,"y":25,"w":130,"h":90},{"n":"libclock","ty":"textDAT","f":"DAT","x":-950,"y":600,"w":130,"h":90},{"n":"null_out","ty":"nullTOP","f":"TOP","x":1325,"y":0,"w":130,"h":90,"i":["render1"]},{"n":"am_levels","ty":"constantCHOP","f":"CHOP","x":-1300,"y":-1100,"w":130,"h":90,"e":[["const0value","op('audiomod').module.gated(parent(), 0)"],["rate","me.time.rate"],["autoexportroot","parent()"],["const1value","op('audiomod').module.gated(parent(), 1)"],["const2value","op('audiomod').module.gated(parent(), 2)"],["const3value","op('audiomod').module.gated(parent(), 3)"]]},{"n":"am_select","ty":"selectCHOP","f":"CHOP","x":-1125,"y":-1300,"w":130,"h":90,"i":["in1"],"e":[["channames","parent().par.Audiochan.eval().strip() or '*'"],["autoexportroot","parent()"]]},{"n":"beat_rate","ty":"constantCHOP","f":"CHOP","x":-950,"y":-300,"w":130,"h":90,"e":[["const0value","op('util').module.tempo_bps(parent()) if op('util').module.clock_on(parent()) else 0.0"],["rate","me.time.rate"],["autoexportroot","parent()"]]},{"n":"cards_geo","ty":"geometryCOMP","f":"COMP","x":450,"y":0,"w":160,"h":130,"e":[["numinstances","max(1, int(op('util').module.info(parent(), \"cards\")))"]],"rf":["cards_mat","./out1"],"ch":1},{"n":"cards_mat","ty":"glslMAT","f":"MAT","x":450,"y":600,"w":130,"h":90,"e":[["vec0valuex","int(op('util').module.info(parent(), \"caps\"))"],["vec0valuey","op('util').module.info(parent(), \"rc\")"],["vec0valuez","op('util').module.info(parent(), \"cards\")"],["vec0valuew","op('util').module.info(parent(), \"rk\")"],["skelrootpath","parent()"],["vec1valuex","op('anim')['grow']"],["vec1valuey","1"],["vec1valuez","op('anim')['wither']"],["vec1valuew","op('anim')['fade']"],["vec2valuex","parent().par.Linewidth"],["vec2valuey","float(op('util').module.cam_val(parent(), 5))"],["vec2valuez","op('util').module.px_world(parent())"]],"rf":["cards_vertex","cards_pixel","geo_data"]},{"n":"grow_exec","ty":"parameterexecuteDAT","f":"DAT","x":-950,"y":750,"w":130,"h":90,"e":[["fromop","parent()"]],"rf":[".."]},{"n":"hit_state","ty":"tableDAT","f":"DAT","x":-425,"y":25,"w":130,"h":90},{"n":"null_spin","ty":"nullCHOP","f":"CHOP","x":-600,"y":-550,"w":130,"h":90,"i":["spin_speed"],"e":[["autoexportroot","parent()"]]},{"n":"spin_rate","ty":"constantCHOP","f":"CHOP","x":-950,"y":-550,"w":130,"h":90,"e":[["const0value","op('util').module.spin_rate(parent())"],["rate","me.time.rate"],["autoexportroot","parent()"]]},{"n":"am_hitnull","ty":"nullCHOP","f":"CHOP","x":-950,"y":-950,"w":130,"h":90,"i":["am_hitlogic"],"e":[["cooktype","'always' if parent().par.Audio else 'selective'"],["autoexportroot","parent()"]]},{"n":"beat_speed","ty":"speedCHOP","f":"CHOP","x":-775,"y":-300,"w":130,"h":90,"i":["beat_rate"],"e":[["autoexportroot","parent()"]]},{"n":"cam_target","ty":"nullCOMP","f":"COMP","x":975,"y":150,"w":160,"h":130,"e":[["tx","op('util').module.cam_target(parent(), 0)"],["ty","op('util').module.cam_target(parent(), 1)"],["tz","op('util').module.cam_target(parent(), 2)"]],"rf":["./out1"],"ch":1},{"n":"caps_depth","ty":"geometryCOMP","f":"COMP","x":-75,"y":0,"w":160,"h":130,"e":[["numinstances","max(1, int(op('util').module.info(parent(), \"caps\")))"]],"rf":["caps_depth_mat","./out1"],"ch":1},{"n":"caps_pixel","ty":"textDAT","f":"DAT","x":-75,"y":750,"w":130,"h":90},{"n":"cycle_exec","ty":"chopexecuteDAT","f":"DAT","x":-250,"y":-425,"w":130,"h":90,"e":[["fromop","parent()"]],"rf":["anim"]},{"n":"geo_script","ty":"textDAT","f":"DAT","x":-775,"y":300,"w":130,"h":90},{"n":"grow_state","ty":"tableDAT","f":"DAT","x":-600,"y":150,"w":130,"h":90},{"n":"null_beats","ty":"nullCHOP","f":"CHOP","x":-425,"y":-300,"w":130,"h":90,"i":["beat_src"],"e":[["autoexportroot","parent()"]]},{"n":"spin_speed","ty":"speedCHOP","f":"CHOP","x":-775,"y":-550,"w":130,"h":90,"i":["spin_rate"],"e":[["reset","op('spin_rate')[0] == 0"],["autoexportroot","parent()"]]},{"n":"am_exec_hit","ty":"chopexecuteDAT","f":"DAT","x":-775,"y":-950,"w":130,"h":90,"e":[["fromop","parent()"]],"rf":["am_hitnull"]},{"n":"am_hitlogic","ty":"logicCHOP","f":"CHOP","x":-1125,"y":-950,"w":130,"h":90,"i":["am_hitin"],"e":[["autoexportroot","parent()"]]},{"n":"anim_script","ty":"textDAT","f":"DAT","x":-425,"y":-425,"w":130,"h":90},{"n":"caps_vertex","ty":"textDAT","f":"DAT","x":-250,"y":750,"w":130,"h":90},{"n":"cards_depth","ty":"geometryCOMP","f":"COMP","x":625,"y":0,"w":160,"h":130,"e":[["numinstances","max(1, int(op('util').module.info(parent(), \"cards\")))"]],"rf":["cards_depth_mat","./out1"],"ch":1},{"n":"cards_pixel","ty":"textDAT","f":"DAT","x":625,"y":750,"w":130,"h":90},{"n":"cards_vertex","ty":"textDAT","f":"DAT","x":450,"y":750,"w":130,"h":90},{"n":"palette_exec","ty":"parameterexecuteDAT","f":"DAT","x":-950,"y":450,"w":130,"h":90,"e":[["fromop","parent()"]],"rf":[".."]},{"n":"am_param_exec","ty":"parameterexecuteDAT","f":"DAT","x":-775,"y":-1100,"w":130,"h":90,"e":[["fromop","parent()"]],"rf":[".."]},{"n":"caps_depth_mat","ty":"glslMAT","f":"MAT","x":-75,"y":600,"w":130,"h":90,"e":[["vec0valuex","int(op('util').module.info(parent(), \"caps\"))"],["vec0valuey","op('util').module.info(parent(), \"rc\")"],["vec0valuez","op('util').module.info(parent(), \"cards\")"],["vec0valuew","op('util').module.info(parent(), \"rk\")"],["skelrootpath","parent()"],["vec1valuex","op('anim')['grow']"],["vec1valuey","0"],["vec1valuez","op('anim')['wither']"],["vec1valuew","op('anim')['fade']"],["vec2valuex","parent().par.Linewidth"],["vec2valuey","float(op('util').module.cam_val(parent(), 5))"],["vec2valuez","op('util').module.px_world(parent())"]],"rf":["caps_vertex","caps_pixel","geo_data"]},{"n":"cam_calc_script","ty":"textDAT","f":"DAT","x":625,"y":300,"w":130,"h":90},{"n":"cards_depth_mat","ty":"glslMAT","f":"MAT","x":625,"y":600,"w":130,"h":90,"e":[["vec0valuex","int(op('util').module.info(parent(), \"caps\"))"],["vec0valuey","op('util').module.info(parent(), \"rc\")"],["vec0valuez","op('util').module.info(parent(), \"cards\")"],["vec0valuew","op('util').module.info(parent(), \"rk\")"],["skelrootpath","parent()"],["vec1valuex","op('anim')['grow']"],["vec1valuey","0"],["vec1valuez","op('anim')['wither']"],["vec1valuew","op('anim')['fade']"],["vec2valuex","parent().par.Linewidth"],["vec2valuey","float(op('util').module.cam_val(parent(), 5))"],["vec2valuez","op('util').module.px_world(parent())"]],"rf":["cards_vertex","cards_pixel","geo_data"]}],"notes":{"Seed":"Otra planta con los mismos ajustes. Slider 0–999","Stems":"Tallos que salen de la base. Slider 1–12","Height":"Alto de la planta (encuadre automático: cambia la proporción, no el tamaño en pantalla). Slider 0,2–3","Spread":"Separación de los tallos en la base. Slider 0–3","Curve":"Cuánto se curvan los tallos. Slider 0–2","Lean":"Inclinación máxima de los tallos. Slider 0–60","Stemwidth":"Grosor de los tallos (los finos son una línea). Slider 0,2–4","Rebuildmode":"Smooth: una planta o un jardín nuevos se calculan en un proceso aparte mientras sigue a la vista lo anterior (las plantas pequeñas, en el frame); Instant: en el mismo frame (tirón de hasta ~1 s con jardines grandes). Smooth (background) / Instant","Leaves":"Hojas sí / no","Arrangement":"Alternate (alternas por el tallo), Opposite (en pares), Basal (en roseta en la base). Alternate / Opposite / Basal","Leafcount":"Hojas por tallo. Slider 1–24","Leafshape":"Forma de la hoja; Mixed sortea por hoja. Oval / Lance / Round / Heart / Blade / Clover 3 / Clover 4 / Monstera / Lobed / Palmate / Fern / Mixed","Leafsize":"Tamaño. Slider 0,2–3","Leafvariation":"Variación de tamaño entre hojas. Slider 0–1","Petiole":"Largo del pecíolo. Slider 0–1,5","Leafangle":"Ángulo con el tallo. Slider 5–120","Leafdroop":"Cuánto cuelgan. Slider 0–1,5","Leaffacing":"1 = de cara a la cámara (como una lámina), 0 = orientación natural. Slider 0–1","Leafdetail":"Dibujo interior: nervio central, nervios o rayado. None / Midrib / Veins / Hatch","Flowers":"Flores sí / no","Flowertype":"Simple, Daisy (dos coronas), Pompom (escamas en esfera), Thistle (filamentos con cabeza), Globe (cuentas), Bell (campana colgante); Mixed sortea por flor. Simple / Daisy / Pompom / Thistle / Globe / Bell / Mixed","Flowerchance":"Fracción de tallos con flor. Slider 0–1","Petals":"Pétalos (Simple, Daisy). Slider 3–24","Petalshape":"Forma del pétalo. Oval / Round / Pointed / Notched","Petalsize":"Tamaño de la flor. Slider 0,2–3","Cup":"Cuánto se cierran los pétalos (copa). Slider 0–1","Flowerfacing":"1 = de cara a la cámara. Slider 0–1","Facingjitter":"Variación de la orientación entre flores. Slider 0–1","Centersize":"Tamaño del centro. Slider 0–1,5","Centerstyle":"Centro: disco punteado, anillos, liso o estambres. Dots / Rings / Plain / Stamens","Petaldetail":"Dibujo interior del pétalo. None / Hatch / Veins","Buds":"Capullos cerrados en tallitos laterales. Slider 0–8","Ground":"Suelo: línea, rectángulo o círculo en el plano (las raíces se ven a través). None / Line / Rectangle / Circle","Groundwidth":"Ancho × el de la planta. Slider 0,2–3","Grounddepth":"Fondo del rectángulo. Slider 0,1–1,5","Grounddetail":"Rayado o punteado del suelo de plano. None / Hatch / Stipple","Groundcolorr":"Color del suelo (con Style Fill)","Groundcolorg":"Color del suelo (con Style Fill)","Groundcolorb":"Color del suelo (con Style Fill)","Groundcolora":"Color del suelo (con Style Fill)","Roots":"Raíces bajo el suelo","Rootcount":"Raíces por tallo. Slider 1–8","Rootdepth":"Profundidad. Slider 0,05–1,5","Rootspread":"Apertura. Slider 0–2","Rootbranches":"Ramificación. Slider 0–1","Rootwidth":"Grosor. Slider 0,2–3","Rootcolorr":"Color (con Style Fill)","Rootcolorg":"Color (con Style Fill)","Rootcolorb":"Color (con Style Fill)","Runners":"Estolones por el suelo. Slider 0–8","Runnerlength":"Largo de los estolones. Slider 0,3–2,5","Plantlets":"Hojas y raicillas en los nudos de los estolones","Fiddleheads":"Báculos de helecho (fronde que termina en espiral). Slider 0–8","Fiddleheight":"Alto de los báculos. Slider 0,1–1,2","Curl":"Vueltas de la espiral. Slider 0–1","Moss":"Cojines de musgo alrededor de la base. Slider 0–1","Mossradius":"Radio del musgo. Slider 0,2–2,5","Sporophytes":"Esporofitos del musgo (tallito + cápsula). Slider 0–1","Layout":"Una planta o un jardín: Row (fila), Grid, Scatter (al azar con distancia mínima), Ring. Single / Row / Grid / Scatter / Ring","Plants":"Plantas del jardín. Slider 1–16","Spacing":"Separación entre plantas. Slider 0,2–3","Plantvariation":"Cuánto cambian alto, tallos e inclinación de una planta a otra. Slider 0–1","Plantturn":"Giro al azar de cada planta. Slider 0–1","Groworder":"En qué orden crecen las plantas del jardín. Together / Random / Left to Right / From Center","Gardenstagger":"Cuánto se escalonan (0 = todas a la vez). Slider 0–1","Style":"Line (tinta sobre papel) o Fill (piezas de color con contorno). Line / Fill","Inkcolorr":"Color de la tinta","Inkcolorg":"Color de la tinta","Inkcolorb":"Color de la tinta","Inkcolora":"Color de la tinta","Linewidth":"Grosor del contorno. Slider 0,5–6","Detailwidth":"Grosor de nervios y rayado × Line Width. Slider 0,2–1,5","Papercolorr":"Interior de las piezas con Line (alfa 0 = solo líneas)","Papercolorg":"Interior de las piezas con Line (alfa 0 = solo líneas)","Papercolorb":"Interior de las piezas con Line (alfa 0 = solo líneas)","Papercolora":"Interior de las piezas con Line (alfa 0 = solo líneas)","Stemcolorr":"Con Fill","Stemcolorg":"Con Fill","Stemcolorb":"Con Fill","Leafcolorr":"Con Fill","Leafcolorg":"Con Fill","Leafcolorb":"Con Fill","Petalcolorr":"Con Fill","Petalcolorg":"Con Fill","Petalcolorb":"Con Fill","Centercolorr":"Con Fill","Centercolorg":"Con Fill","Centercolorb":"Con Fill","Loadpalette":"Carga una paleta (colores de Style y Color) y vuelve a «Load…»; se siguen editando","Petalcolor2r":"Segundo color de pétalo","Petalcolor2g":"Segundo color de pétalo","Petalcolor2b":"Segundo color de pétalo","Petalvariation":"Cada flor (con sus filamentos y cuentas) entre Petal Color y Petal Color 2. Slider 0–1","Leaftint":"Variación de valor entre hojas (±35 %). Slider 0–1","Fill":"Relleno de las piezas (Stipple también con Line). Flat / Gradient / Shaded / Stipple / Watercolor","Fillamount":"Intensidad del relleno. Slider 0–1","Petalpattern":"Dibujo sobre los pétalos. None / Spots / Stripes / Edge / Eye","Leafpattern":"Dibujo sobre las hojas. None / Variegated / Spotted / Midrib","Patterncolorr":"Color de los patrones","Patterncolorg":"Color de los patrones","Patterncolorb":"Color de los patrones","Patternamount":"Intensidad de los patrones. Slider 0–1","Cameramode":"Manual (la planta entera), Follow Growth (sigue lo que crece), Focus Flower (primer plano de una flor), Flower Tour (de flor en flor). Manual / Follow Growth / Focus Flower / Flower Tour","Camsmooth":"Lo que tarda en deslizarse a un encuadre nuevo (0 = salto). Slider 0–4","Followwindow":"Follow Growth: 1 = todo lo crecido; menos = solo lo último (la cámara sube con la punta). Slider 0,05–1","Followmin":"Follow Growth: lo más cerca que llega (× alto de la planta). Slider 0,05–1","Focusindex":"Focus Flower: qué flor, de izquierda a derecha (vuelve a empezar si hay menos). Slider 1–32","Flowerzoom":"Lo cerca que se ve la flor (en Focus y Tour sustituye a Zoom). Slider 0,3–4","Faceflower":"Gira la cámara hacia donde mira la flor. Slider 0–1","Tourevery":"Flower Tour: cada cuántos beats. 1 / 2 / 4 / 8 / 16 / 32","Tourtrigger":"Flower Tour: a beat, con el golpe del audio o los dos (sin audio, a beat). Beat / Audio Hit / Beat + Audio Hit","Tourorder":"Random (sin repetir la anterior) o Sequential. Random / Sequential","Projection":"Ortográfica o perspectiva. Orthographic / Perspective","Azimuth":"Giro alrededor de la planta (el encuadre no cambia al girar). Slider -180–180","Elevation":"Altura de la cámara. Slider -30–85","Fov":"Apertura en perspectiva. Slider 10–100","Zoom":"Acercar (Manual y Follow). Slider 0,2–5","Panx":"Desplazar en el cuadro. Slider -1–1","Pany":"Desplazar en el cuadro. Slider -1–1","Spin":"Giro continuo a tempo. Slider -20–20","Growtrigger":"Manual (el fader Grow), Loop (crece, se queda y sale a beats) o Audio Hit (cada N golpes, un ciclo; sin audio, Loop). Manual (Grow) / Loop (Beats) / Audio Hit","Growhits":"Audio Hit: cada cuántos golpes. 1 / 2 / 4 / 8 / 16","Grow":"0 = nada, 1 = entera (Manual). Slider 0–1","Growtime":"Lo que tarda en crecer. 1 / 2 / 4 / 8 / 16 / 32 / 64","Growstep":"Crecer a saltos de beat (Smooth = continuo). Smooth / 1/4 / 1/2 / 1 / 2 / 4","Growhold":"Lo que se queda entera. 0 / 1 / 2 / 4 / 8 / 16 / 32","Growout":"Al terminar: Reverse (decrece), Wither (se marchita y cae), Fade o Cut. Reverse / Wither / Fade / Cut","Outtime":"Lo que dura la salida. 1 / 2 / 4 / 8 / 16 / 32","Reroll":"Otra planta (Seed + 101) en cada ciclo, ya calculada durante el anterior","Stagger":"Escalonado entre tallos y piezas. Slider 0–1","Sway":"Vaivén por el viento (más arriba, más se mueve). Slider 0–2","Swayperiod":"Periodo del vaivén. 2 / 4 / 8 / 16 / 32","Gust":"Racha de viento en el golpe. Slider 0–2","Gusttrigger":"Racha a beat, con el golpe o los dos. Beat / Audio Hit / Beat + Audio Hit","Gustevery":"Cada cuántos beats (con golpe: lo que dura). 1/2 / 1 / 2 / 4 / 8 / 16","Bloompulse":"Las flores se abren y se cierran en el golpe. Slider 0–1","Bloomtrigger":"A beat, con el golpe o los dos. Beat / Audio Hit / Beat + Audio Hit","Bloomevery":"Cada cuántos beats (con golpe: lo que dura). 1/2 / 1 / 2 / 4 / 8 / 16","Sync":"Timeline (reloj común de la librería) o Manual. Timeline / Manual","Bpm":"Tempo con Sync Manual. Slider 40–240","Resync":"Vuelve a alinear el reloj","Audio":"Off: los slots de audio dejan el par tal cual; los modos de golpe vuelven a beats","Audiosource":"Input (in N) / audioCTRL (no cable)","Audioctrl":"Menú vivo: hermanos primero, después el resto del proyecto","Audioinput":"Auto (Raw si &gt; 1 kHz) / Level (0-1) / Raw Audio","Audiochan":"Con Level: canal del nivel; <code>band1..3<\/code> se usan si existen","Lowsplit":"Solo Raw","Highsplit":"Solo Raw","Audiogain":"Solo Raw; × compensación interna por banda (1 / 2,5 / 10 / 1)","Lowtrim":"Por banda, también con audioCTRL","Midtrim":"Por banda, también con audioCTRL","Hightrim":"Por banda, también con audioCTRL","Audiogate":"Por debajo, 0; encima se reescala a 0..1","Audiolag":"Lag de subida y bajada","Hitlevel":"Umbral del golpe (mínimo 0,12 s entre golpes)","Levellow":"Lectura","Levelmid":"Lectura","Levelhigh":"Lectura","Levelfull":"Lectura","Hits":"Nº de golpes","M1target":"Destinos del módulo; al cambiar, Min / Max al rango del par","M1src":"Off / Audio Low / Mid / High / Full / Beat Pulse / Beat Random / LFO / Ramp","M1min":"Sin tope (el par sí recorta si su clampMax lo hace)","M1max":"Sin tope (el par sí recorta si su clampMax lo hace)","M1every":"1/4 … 32; solo Pulse / Random / LFO / Ramp","M1steps":"Cuantiza la salida en N pasos","M2target":"Destinos del módulo; al cambiar, Min / Max al rango del par","M2src":"Off / Audio Low / Mid / High / Full / Beat Pulse / Beat Random / LFO / Ramp","M2min":"Sin tope (el par sí recorta si su clampMax lo hace)","M2max":"Sin tope (el par sí recorta si su clampMax lo hace)","M2every":"1/4 … 32; solo Pulse / Random / LFO / Ramp","M2steps":"Cuantiza la salida en N pasos","M3target":"Destinos del módulo; al cambiar, Min / Max al rango del par","M3src":"Off / Audio Low / Mid / High / Full / Beat Pulse / Beat Random / LFO / Ramp","M3min":"Sin tope (el par sí recorta si su clampMax lo hace)","M3max":"Sin tope (el par sí recorta si su clampMax lo hace)","M3every":"1/4 … 32; solo Pulse / Random / LFO / Ramp","M3steps":"Cuantiza la salida en N pasos","M4target":"Destinos del módulo; al cambiar, Min / Max al rango del par","M4src":"Off / Audio Low / Mid / High / Full / Beat Pulse / Beat Random / LFO / Ramp","M4min":"Sin tope (el par sí recorta si su clampMax lo hace)","M4max":"Sin tope (el par sí recorta si su clampMax lo hace)","M4every":"1/4 … 32; solo Pulse / Random / LFO / Ramp","M4steps":"Cuantiza la salida en N pasos","M5target":"Destinos del módulo; al cambiar, Min / Max al rango del par","M5src":"Off / Audio Low / Mid / High / Full / Beat Pulse / Beat Random / LFO / Ramp","M5min":"Sin tope (el par sí recorta si su clampMax lo hace)","M5max":"Sin tope (el par sí recorta si su clampMax lo hace)","M5every":"1/4 … 32; solo Pulse / Random / LFO / Ramp","M5steps":"Cuantiza la salida en N pasos","M6target":"Destinos del módulo; al cambiar, Min / Max al rango del par","M6src":"Off / Audio Low / Mid / High / Full / Beat Pulse / Beat Random / LFO / Ramp","M6min":"Sin tope (el par sí recorta si su clampMax lo hace)","M6max":"Sin tope (el par sí recorta si su clampMax lo hace)","M6every":"1/4 … 32; solo Pulse / Random / LFO / Ramp","M6steps":"Cuantiza la salida en N pasos","Modtrigger":"Beats / Audio Hit (sin golpes posibles, beats)","Moddecay":"Beat Pulse = (1 − fase / Decay)²","Modglide":"Fundido entre el valor anterior y el nuevo","Outres":"Project (la del proyecto) o Custom. Project / Custom","Outsize1":"Con Custom (máximo 1280 por lado con la licencia no comercial). Slider 16–3840","Outsize2":"Con Custom (máximo 1280 por lado con la licencia no comercial). Slider 16–3840","Antialias":"Muestras del render. Slider 1–8","Version":"Versión del módulo","Module":"Nombre original del módulo","Docs":"Solo lectura","Author":"Firma","License":"Puedes usarlo, cambiarlo y compartirlo citando a l1vmet3s.av","Attribution":"Texto para citar","Licenseurl":"La licencia entera"},"types":{"analyzeCHOP":["Resumeix molts valors en un: mitjana, màxim, potència.","Resume muchos valores en uno: media, máximo, potencia.","Sums up many values into one: average, maximum, power."],"audiofilterCHOP":["Deixa passar una part del so: greus, mitjos o aguts.","Deja pasar una parte del sonido: graves, medios o agudos.","Lets part of the sound through: lows, mids or highs."],"cameraCOMP":["La càmera.","La cámara.","The camera."],"chopexecuteDAT":["Executa Python quan canvia un canal: el cop d'un beat, per exemple.","Ejecuta Python cuando cambia un canal: el golpe de un beat, por ejemplo.","Runs Python when a channel changes: a beat hit, for instance."],"constantCHOP":["Números fixos o calculats amb una expressió.","Números fijos o calculados con una expresión.","Fixed numbers, or numbers computed by an expression."],"executeDAT":["Executa Python al començament o al final de cada frame, o en carregar.","Ejecuta Python al principio o al final de cada frame, o al cargar.","Runs Python at the start or end of each frame, or on load."],"geometryCOMP":["La geometria que es dibuixa, sovint moltes còpies d'una mateixa peça.","La geometría que se dibuja, a menudo muchas copias de una misma pieza.","The geometry being drawn, often many copies of one piece."],"glslMAT":["Un material amb codi propi: decideix on cau cada vèrtex i de quin color és.","Un material con código propio: decide dónde cae cada vértice y de qué color es.","A material with its own code: decides where each vertex lands and its colour."],"inCHOP":["Entrada de números del mòdul.","Entrada de números del módulo.","The module's number input."],"lagCHOP":["Suavitza un senyal: atac i caiguda.","Suaviza una señal: ataque y caída.","Smooths a signal: attack and release."],"logicCHOP":["Converteix un valor en 0 o 1 segons un llindar.","Convierte un valor en 0 o 1 según un umbral.","Turns a value into 0 or 1 by a threshold."],"mathCHOP":["Opera amb canals: multiplica, suma, canvia de rang.","Opera con canales: multiplica, suma, cambia de rango.","Operates on channels: multiplies, adds, remaps."],"mergeCHOP":["Ajunta canals de diversos CHOP.","Junta canales de varios CHOP.","Joins channels from several CHOPs."],"nullCHOP":["No fa res: és el punt net d'on llegeixen els altres.","No hace nada: es el punto limpio de donde leen los demás.","Does nothing: it's the clean point others read from."],"nullCOMP":["Un punt a l'espai; fa girar la càmera al voltant del centre.","Un punto en el espacio; hace girar la cámara alrededor del centro.","A point in space; it swings the camera around the centre."],"nullTOP":["No fa res: el punt net d'on llegeixen els altres.","No hace nada: el punto limpio de donde leen los demás.","Does nothing: the clean point others read from."],"outTOP":["Sortida d'imatge del mòdul.","Salida de imagen del módulo.","The module's image output."],"parameterexecuteDAT":["Executa Python quan canvia un paràmetre del panell.","Ejecuta Python cuando cambia un parámetro del panel.","Runs Python when a panel parameter changes."],"renderTOP":["Dibuixa la geometria vista per la càmera.","Dibuja la geometría vista por la cámara.","Draws the geometry as seen by the camera."],"scriptCHOP":["Canals calculats amb Python i numpy.","Canales calculados con Python y numpy.","Channels computed with Python and numpy."],"scriptTOP":["Una imatge calculada amb numpy: gairebé sempre dades.","Una imagen calculada con numpy: casi siempre datos.","An image computed with numpy: nearly always data."],"selectCHOP":["Tria canals d'un altre CHOP.","Elige canales de otro CHOP.","Picks channels from another CHOP."],"speedCHOP":["Suma amb el temps: converteix velocitat en posició. Així es compten els beats.","Suma con el tiempo: convierte velocidad en posición. Así se cuentan los beats.","Adds up over time: turns speed into position. That's how beats are counted."],"switchCHOP":["Tria una de les entrades.","Elige una de las entradas.","Picks one of its inputs."],"tableDAT":["Una taula de files i columnes.","Una tabla de filas y columnas.","A table of rows and columns."],"textDAT":["Text: codi Python, un shader o una nota.","Texto: código Python, un shader o una nota.","Text: Python code, a shader or a note."]}}</script>
+</main>
+<div class="wrap"><footer><span>l1vmet3s.av · <a href="https://www.instagram.com/l1vmet3s.av">Instagram</a> · <a href="https://github.com/l1vmet3s/touchdesigner">GitHub</a></span><span class="cc"><b>CC BY 4.0</b> <span data-l="ca" lang="ca"><a href="https://creativecommons.org/licenses/by/4.0/deed.ca">Creative Commons Reconeixement 4.0</a></span><span data-l="es" lang="es"><a href="https://creativecommons.org/licenses/by/4.0/deed.es">Creative Commons Reconocimiento 4.0</a></span><span data-l="en" lang="en"><a href="https://creativecommons.org/licenses/by/4.0/deed.en">Creative Commons Attribution 4.0</a></span></span></footer></div>
+<script src="docs.js"></script>
+</body>
+</html>

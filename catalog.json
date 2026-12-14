@@ -397,6 +397,25 @@
    }
   },
   {
+   "name": "floraGEN",
+   "cat": "GEN",
+   "version": "1.0.0",
+   "file": "tox/GEN/floraGEN.tox",
+   "size": 173262,
+   "sha256": "b7b51880178744ffad741badabbdad93845b5ca89a5b7163110d13ab223a8bfe",
+   "what": {
+    "ca": "Plantes d'il·lustració botànica que creixen: tiges, fulles de dotze formes, flors de sis tipus, arrels, estolons, falgueres que es desenrotllen i molsa, dibuixades a tinta o en color. Una planta o un jardí que creix a tempo, es mou amb el vent i es pot girar.",
+    "es": "Plantas de ilustración botánica que crecen: tallos, hojas de doce formas, flores de seis tipos, raíces, estolones, helechos que se desenrollan y musgo, dibujados a tinta o en color. Una planta o un jardín que crece a tempo, se mueve con el viento y se puede girar.",
+    "en": "Botanical-illustration plants that grow: stems, leaves in twelve shapes, six kinds of flowers, roots, runners, unfurling ferns and moss, drawn in ink or in colour. A single plant or a garden that grows in tempo, sways in the wind and can be turned around."
+   },
+   "date": "2026-12-14",
+   "news": {
+    "ca": "Mòdul nou. Plantes d'il·lustració botànica (tiges, fulles de dotze formes, flors de sis tipus, arrels, estolons, falgueres i molsa) o un jardí sencer que creixen a tempo o amb el cop de l'àudio, es mouen amb el vent i es marceixen, dibuixades a tinta o en color, amb una càmera que segueix el creixement o va de flor en flor.",
+    "es": "Módulo nuevo. Plantas de ilustración botánica (tallos, hojas de doce formas, flores de seis tipos, raíces, estolones, helechos y musgo) o un jardín entero que crecen a tempo o con el golpe del audio, se mueven con el viento y se marchitan, dibujadas a tinta o en color, con una cámara que sigue el crecimiento o va de flor en flor.",
+    "en": "New module. Botanical-illustration plants (stems, leaves in twelve shapes, six kinds of flowers, roots, runners, ferns and moss) or a whole garden that grow in tempo or on the audio hit, sway in the wind and wither, drawn in ink or in colour, with a camera that follows the growth or goes from flower to flower."
+   }
+  },
+  {
    "name": "shape3D",
    "cat": "3D",
    "version": "1.2.1",
