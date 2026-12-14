@@ -416,6 +416,25 @@
    }
   },
   {
+   "name": "shapeGEN",
+   "cat": "GEN",
+   "version": "1.0.0",
+   "file": "tox/GEN/shapeGEN.tox",
+   "size": 67198,
+   "sha256": "edadf55552cf3285837a822f024508ff3b63c153cbb824b8104e4485e15f9e41",
+   "what": {
+    "ca": "Figures geomètriques en 2D, trenta en total, amb farcit, traç, ecos concèntrics i còpies en corona o en fila. Giren, bateguen, es mouen i canvien de forma a tempo o amb el cop de l'àudio, sobre fons transparent.",
+    "es": "Figuras geométricas en 2D, treinta en total, con relleno, trazo, ecos concéntricos y copias en corona o en fila. Giran, laten, se mueven y cambian de forma a tempo o con el golpe del audio, sobre fondo transparente.",
+    "en": "Thirty 2D geometric shapes with fill, stroke, concentric echoes and copies in a ring or a row. They spin, pulse, move and change shape in tempo or on the audio hit, over a transparent background."
+   },
+   "date": "2026-12-14",
+   "news": {
+    "ca": "Mòdul nou. Trenta figures geomètriques en 2D amb farcit, traç de guions, ecos i còpies, que giren, bateguen, es mouen i canvien de forma a tempo o amb el cop de l'àudio, sobre fons transparent.",
+    "es": "Módulo nuevo. Treinta figuras geométricas en 2D con relleno, trazo de guiones, ecos y copias, que giran, laten, se mueven y cambian de forma a tempo o con el golpe del audio, sobre fondo transparente.",
+    "en": "New module. Thirty 2D geometric shapes with fill, dashed stroke, echoes and copies, that spin, pulse, move and change shape in tempo or on the audio hit, over a transparent background."
+   }
+  },
+  {
    "name": "shape3D",
    "cat": "3D",
    "version": "1.2.1",
