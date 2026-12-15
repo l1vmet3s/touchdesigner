@@ -1,0 +1,1876 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>stickerGEN · l1vmet3s.av</title>
+<meta name="description" content="Sticker maker: shape, palette, up to six texts in eight layouts, your own graphics, border, die-cut margin, shadow and gloss, &quot;stuck&quot; all over the screen with overlap. They refresh, pulse and move in tempo or with audio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Redaction+35:ital,wght@0,400;0,700;1,400&family=Datatype:wdth,wght@50..100,100..900&display=swap">
+<link rel="stylesheet" href="docs.css">
+<link rel="alternate" type="application/rss+xml" title="l1vmet3s.av" href="feed-en.xml">
+</head>
+<body>
+<div class="top"><div class="wrap"><a class="brand" href="index.html">l1vmet3s<span>.av</span></a><nav><a href="index.html" aria-current="page"><span data-l="ca" lang="ca">Mòduls</span><span data-l="es" lang="es">Módulos</span><span data-l="en" lang="en">Modules</span></a><a href="news.html"><span data-l="ca" lang="ca">Novetats</span><span data-l="es" lang="es">Novedades</span><span data-l="en" lang="en">News</span></a><a href="start.html"><span data-l="ca" lang="ca">Començar</span><span data-l="es" lang="es">Empezar</span><span data-l="en" lang="en">Start</span></a><a href="concepts.html"><span data-l="ca" lang="ca">Idees</span><span data-l="es" lang="es">Ideas</span><span data-l="en" lang="en">Ideas</span></a><a href="method.html"><span data-l="ca" lang="ca">Taller</span><span data-l="es" lang="es">Taller</span><span data-l="en" lang="en">Workshop</span></a><a href="contact.html"><span data-l="ca" lang="ca">Contacte</span><span data-l="es" lang="es">Contacto</span><span data-l="en" lang="en">Contact</span></a></nav>
+<div class="langs" role="group" aria-label="Idioma"><button data-lang="ca">CA</button><button data-lang="es">ES</button><button data-lang="en">EN</button></div></div></div>
+<main>
+<div class="r-src"><header class="wrap mh"><div class="crumb"><a href="index.html"><span data-l="ca" lang="ca">Mòduls</span><span data-l="es" lang="es">Módulos</span><span data-l="en" lang="en">Modules</span></a><span>/</span><a href="index.html?fam=GEN#moduls">GEN</a></div>
+<h1>sticker<i>GEN</i></h1><p class="lead"><span data-l="ca" lang="ca">Creador d&#x27;adhesius: forma, paleta, fins a sis textos en vuit disposicions, gràfics propis, vora, tall troquelat, ombra i brillantor, «enganxats» per tota la pantalla amb solapament. Es renoven, bateguen i es mouen a tempo o amb l&#x27;àudio.</span><span data-l="es" lang="es">Creador de pegatinas: forma, paleta, hasta seis textos en ocho disposiciones, gráficos propios, borde, corte troquelado, sombra y brillo, «pegadas» por toda la pantalla con solape. Se renuevan, laten y se mueven a tempo o con el audio.</span><span data-l="en" lang="en">Sticker maker: shape, palette, up to six texts in eight layouts, your own graphics, border, die-cut margin, shadow and gloss, &quot;stuck&quot; all over the screen with overlap. They refresh, pulse and move in tempo or with audio.</span></p>
+<div class="facts"><span>v<b>1.0.0</b></span><span><b>215</b> <span data-l="ca" lang="ca">controls</span><span data-l="es" lang="es">controles</span><span data-l="en" lang="en">controls</span></span><span><b>88</b> <span data-l="ca" lang="ca">operadors</span><span data-l="es" lang="es">operadores</span><span data-l="en" lang="en">operators</span></span><span><b>1810</b> <span data-l="ca" lang="ca">línies de codi</span><span data-l="es" lang="es">líneas de código</span><span data-l="en" lang="en">lines of code</span></span><span><b>123</b> KB</span></div><div class="getbar"><a class="btn primary" href="../tox/GEN/stickerGEN.tox" download><span data-l="ca" lang="ca">Baixa</span><span data-l="es" lang="es">Descargar</span><span data-l="en" lang="en">Download</span> stickerGEN.tox</a><a class="btn" href="news.html#stickerGEN-1.0.0"><span data-l="ca" lang="ca">Què hi ha de nou</span><span data-l="es" lang="es">Qué hay de nuevo</span><span data-l="en" lang="en">What's new</span></a><a class="btn" href="https://github.com/l1vmet3s/touchdesigner/issues/new?template=bug.yml&amp;title=stickerGEN:+&amp;module=stickerGEN&amp;version=1.0.0"><span data-l="ca" lang="ca">Alguna cosa falla?</span><span data-l="es" lang="es">¿Algo falla?</span><span data-l="en" lang="en">Something wrong?</span></a></div></header>
+<div class="wrap mbody"><aside class="rail"><ol><li><a href="#look"><span data-l="ca" lang="ca">Mirar</span><span data-l="es" lang="es">Mirar</span><span data-l="en" lang="en">Look</span></a></li><li><a href="#use"><span data-l="ca" lang="ca">Usar</span><span data-l="es" lang="es">Usar</span><span data-l="en" lang="en">Use</span></a></li><li><a href="#pars"><span data-l="ca" lang="ca">Paràmetres</span><span data-l="es" lang="es">Parámetros</span><span data-l="en" lang="en">Parameters</span></a></li><li><a href="#understand"><span data-l="ca" lang="ca">Entendre</span><span data-l="es" lang="es">Entender</span><span data-l="en" lang="en">Understand</span></a></li><li><a href="#inside"><span data-l="ca" lang="ca">Per dins</span><span data-l="es" lang="es">Por dentro</span><span data-l="en" lang="en">Inside</span></a></li><li><a href="#workshop"><span data-l="ca" lang="ca">Taller</span><span data-l="es" lang="es">Taller</span><span data-l="en" lang="en">Workshop</span></a></li></ol></aside><div>
+<section id="look" aria-label="Look">
+<div class="mimg"><img src="img/stickerGEN.webp" width="1120" height="630" alt="stickerGEN"></div>
+<div class="ports"><ul><li><b>in2</b><span class="fm">CHOP</span><em>audio</em></li></ul><div class="bx">stickerGEN</div><ul class="o"><li><b>out1</b><span class="fm">TOP</span><em>sticker</em></li><li><b>out2</b><span class="fm">CHOP</span><em>state</em></li></ul></div></section>
+<section id="use"><div class="sec-head"><h2><span data-l="ca" lang="ca">Usar</span><span data-l="es" lang="es">Usar</span><span data-l="en" lang="en">Use</span></h2></div><div class="stackv">
+<div class="try"><b><span data-l="ca" lang="ca">Prova això</span><span data-l="es" lang="es">Prueba esto</span><span data-l="en" lang="en">Try this</span></b><p><span data-l="ca" lang="ca">Escriu <code>Text 1</code> amb una barra, per exemple «HOT | DROPS», posa <code>&quot;|&quot; Does</code> en Two Arcs i <code>Layout Chance: Arch</code> a 1; després baixa <code>Coverage</code> a 0.5, activa <code>Cut Margin</code> i prem <code>Restart Paint</code> amb <code>Auto Paint</code> en Once.</span><span data-l="es" lang="es">Escribe <code>Text 1</code> con una barra, por ejemplo «HOT | DROPS», pon <code>&quot;|&quot; Does</code> en Two Arcs y <code>Layout Chance: Arch</code> en 1; después baja <code>Coverage</code> a 0.5, activa <code>Cut Margin</code> y pulsa <code>Restart Paint</code> con <code>Auto Paint</code> en Once.</span><span data-l="en" lang="en">Type <code>Text 1</code> with a bar, for example &quot;HOT | DROPS&quot;, set <code>&quot;|&quot; Does</code> to Two Arcs and <code>Layout Chance: Arch</code> to 1; then lower <code>Coverage</code> to 0.5, turn on <code>Cut Margin</code> and press <code>Restart Paint</code> with <code>Auto Paint</code> on Once.</span></p></div>
+<p class="esn"><span data-l="ca" lang="ca">Aquesta part és en castellà.</span><span data-l="es" lang="es"></span><span data-l="en" lang="en">This part is in Spanish.</span></p>
+<div class="md" lang="es"><ol><li>Arrastrar <code>tox/GEN/stickerGEN.tox</code>. No necesita entradas; <code>in2</code> es el audio opcional (desde <a href="setupCTRL.html"><code>setupCTRL</code></a> <code>out1</code> o un nivel de <a href="audioCTRL.html"><code>audioCTRL</code></a>) o Source audioCTRL.</li><li><b>Shapes / Palette</b>: qué formas y qué colores (Load set, Randomize Shapes, Prev / Next). <b>Text</b>: hasta 6 frases (<code>|</code> = salto o dos arcos según Pipe Mode), disposiciones por Chance, fuente. <b>Graphics</b>: iconos internos y/o una carpeta de PNG / WebP / JPG (Folder; ruta relativa al proyecto o absoluta).</li><li><b>Paint</b>: Mode (Random / Grid / Pack / From Center / Pile), Count, Seed, Coverage + Slap, Auto Paint Once / Loop.</li><li><b>Finish</b>: Cut Margin, Shadow, Gloss, Wiggle.</li><li><b>Tempo</b>: Animate, Sync, Change On (Beat / Audio Hit) + Change (New Stickers / Repaint / Shuffle Places) y Pulse.</li><li><b>Audio / Modulate</b>: cualquier número del panel (Coverage, Pulse Size, Gloss, Wiggle…; los parámetros que recomponen no se modulan).</li><li>Mapear con midiCTRL: Reroll, Palette Next / Prev, Coverage, Restart Paint, Resync.</li></ol>
+<p>El <code>.tox</code> sale con los valores del autor (167 pegatinas de 6 colores, 6 textos con «|», Cut Margin y Border Inset, Coverage 0,24 con pop, Change On Beat con Shuffle Places y Pulse a beat), <b>Audio Off</b> y Output Project. <b>Con Animate Off al cargar, nada se mueve:</b> para que Change y Pulse corran, activar Animate. Con Audio Off el módulo no lee ninguna entrada.</p>
+<p><b>Export</b> (mantenedores): copia llamada <a href="stickerGEN.html"><code>stickerGEN</code></a> de la instancia del autor sin entradas → build1 … build7 → <b>build8</b> → vaciar <code>storage</code> y guardar en <code>tox/GEN/</code> (una sola llamada) → firmar (<code>tools/sign_tox.py</code>) → cargar en frío y comprobar (valores = defaults, sin errores, <code>.eval()</code> de todos los pares, compilación del MAT, render) → probar en un proyecto nuevo.</p>
+<p><b>Límites</b>: hasta 512 pegatinas; hasta 6 textos de una frase (cada uno ajustado a una celda de 640 × 320, 1280 × 128 o 640 × 80 con licencia no comercial); Two Arcs solo en formas donde cabe un arco (círculos, óvalos, ráfagas…); el resto cae en salto de línea; hasta 17 gráficos de carpeta; los gráficos se reducen a 256 px por casilla; Shuffle Places baraja posiciones, no recompone; el audio real con música no se ha probado.</p></div>
+<h3><span data-l="ca" lang="ca">Va bé amb</span><span data-l="es" lang="es">Va bien con</span><span data-l="en" lang="en">Goes well with</span></h3><div class="mate"><a class="r-ctrl" href="audioCTRL.html">audioCTRL</a><a class="r-ctrl" href="setupCTRL.html">setupCTRL</a><a class="r-src" href="typeGEN.html">typeGEN</a><a class="r-src" href="type3D.html">type3D</a><a class="r-ctrl" href="midiCTRL.html">midiCTRL</a></div>
+</div></section>
+<section id="pars"><div class="sec-head"><h2><span data-l="ca" lang="ca">Paràmetres</span><span data-l="es" lang="es">Parámetros</span><span data-l="en" lang="en">Parameters</span></h2></div><p class="hint" style="margin-bottom:16px"><span data-l="ca" lang="ca">El panell real del mòdul amb els seus valors per defecte. Prem una fila per saber què fa; les notes són en castellà.</span><span data-l="es" lang="es">El panel real del módulo con sus valores por defecto. Pulsa una fila para saber qué hace.</span><span data-l="en" lang="en">The module's real panel with its default values. Press a row to see what it does; notes are in Spanish.</span></p><div class="pp" id="panel"></div></section>
+<section id="understand"><div class="sec-head"><h2><span data-l="ca" lang="ca">Entendre</span><span data-l="es" lang="es">Entender</span><span data-l="en" lang="en">Understand</span></h2></div><div class="stackv"><p class="big"><span data-l="ca" lang="ca">Cada adhesiu és una instància d&#x27;un sol quad i un únic shader dibuixa la forma, la vora, el text i el gràfic; per això cinc-cents adhesius costen quasi com cinquanta. El Python només decideix què porta cadascun quan canvies un paràmetre; el pintat, el tempo i el batec són només escala i gir.</span><span data-l="es" lang="es">Cada pegatina es una instancia de un solo quad y un único shader dibuja la forma, el borde, el texto y el gráfico; por eso quinientas pegatinas cuestan casi como cincuenta. El Python solo decide qué lleva cada una cuando cambias un parámetro; el pintado, el tempo y el latido son solo escala y giro.</span><span data-l="en" lang="en">Every sticker is one instance of a single quad and one shader draws the shape, border, text and graphic, so five hundred stickers cost about the same as fifty. Python only decides what each one carries when you change a parameter; painting, tempo and pulse are just scale and rotation.</span></p>
+<h3><span data-l="ca" lang="ca">Les idees que hi ha a sota</span><span data-l="es" lang="es">Las ideas que hay debajo</span><span data-l="en" lang="en">The ideas underneath</span></h3><div class="mate"><a href="concepts.html#rellotge"><span data-l="ca" lang="ca">Un sol rellotge</span><span data-l="es" lang="es">Un solo reloj</span><span data-l="en" lang="en">One clock</span></a><a href="concepts.html#modular"><span data-l="ca" lang="ca">El so mou un control</span><span data-l="es" lang="es">El sonido mueve un control</span><span data-l="en" lang="en">Sound moves a control</span></a><a href="concepts.html#alfa"><span data-l="ca" lang="ca">Vores netes</span><span data-l="es" lang="es">Bordes limpios</span><span data-l="en" lang="en">Clean edges</span></a><a href="concepts.html#textures"><span data-l="ca" lang="ca">Imatges com a dades</span><span data-l="es" lang="es">Imágenes como datos</span><span data-l="en" lang="en">Images as data</span></a><a href="concepts.html#distancia"><span data-l="ca" lang="ca">Dibuixar amb distàncies</span><span data-l="es" lang="es">Dibujar con distancias</span><span data-l="en" lang="en">Drawing with distances</span></a><a href="concepts.html#memoria"><span data-l="ca" lang="ca">Recordar o no</span><span data-l="es" lang="es">Recordar o no</span><span data-l="en" lang="en">To remember or not</span></a></div>
+</div></section>
+<section id="inside"><div class="sec-head"><h2><span data-l="ca" lang="ca">Per dins</span><span data-l="es" lang="es">Por dentro</span><span data-l="en" lang="en">Inside</span></h2></div><div class="netbar" id="netbar"></div><div class="inside"><div class="net" id="net"></div><aside class="info" id="netinfo" aria-live="polite"></aside></div>
+<div style="margin-top:24px"><p class="esn"><span data-l="ca" lang="ca">Aquesta part és en castellà.</span><span data-l="es" lang="es"></span><span data-l="en" lang="en">This part is in Spanish.</span></p>
+<details class="fold "><summary>El recorrido de la señal <small>esquema en texto</small></summary><div class="in md"><pre class="code">COMPOSICIÓN   util.compose (numpy, solo al cambiar un par o el lienzo): forma, borde, color, tinta, texto, gráfico y disposición
+              de cada pegatina → BASE[comp.path]  ┐
+PINTADO       util.publish (Coverage, Slap, Order, Wiggle, Pulse, Shuffle) → DATA[comp.path]  ┘
+              sticker_chop (Script CHOP, 1 muestra por pegatina, 16 canales en 4 bloques) → null_stickers
+TEXTOS        6 × (text_k M · stext_k S · ltext_k L · htext_a_k / htext_b_k mitades de «|»)  (Text TOPs)
+              → glsl_textatlas (M, 1280 × 960) · glsl_stackatlas (S) · glsl_lineatlas (L + mitades, 1280 × 1248)
+              textdata (Script CHOP, 39 muestras) → uTD[39] del MAT: tamaños de texto, paleta, ancho del borde
+GRÁFICOS      gfx_atlas (Script TOP 1280 × 1280, 5 × 5 casillas de 256: 8 iconos + hasta 17 imágenes) → null_gfx
+RENDER        sticker_geo (Geometry COMP instanciado por null_stickers) + sticker_mat (GLSL MAT: sticker_vertex / sticker_pixel)
+              cam (ortográfica, 1 px = 1 unidad) → render (antialias 4×) → cache_out (Cache TOP, congelado en reposo) → null_out → out1
+RELOJ         beat_rate → beat_speed (Speed CHOP) ┐ beat_lib (libclock) ┴→ beat_src (Switch) → null_beats
+AUDIO         in2 → am_* (núcleo audiomod) · hit · out2 = state (stickers, withtext, withgfx)
+LÓGICA        util · param_exec (Parameter Execute) · exec_frame (Execute DAT: init / tick) · audiomod · libclock
+
+util · libclock · audiomod · build1 … build8</pre>
+<p>Cada pegatina es una <b>muestra</b> del CHOP y una instancia: <code>cx, cy, sw, sh</code> (posición y tamaño en px) | <code>rot, shp, edg, nt</code> (giro, forma, borde de dientes, nº de dientes) | <code>fr, fg, fb, fa</code> (color de relleno y código de borde) | <code>ir, ig, ib, tc</code> (tinta y código de contenido).</p></div></details>
+<details class="fold "><summary>Operador a operador <small>configuración clave</small></summary><div class="in md"><div class="table-wrap"><table><thead><tr><th>Operador</th><th>Tipo</th><th>Configuración / qué hace</th></tr></thead><tbody><tr><td><code>util</code></td><td>Text DAT (módulo)</td><td>Todo el cálculo: <code>compose</code>, <code>publish</code>, <code>tick</code>, texto (<code>prep_text</code>, <code>prep_line</code>, <code>prep_stack</code>, <code>measure</code>, <code>text_bank</code>), gráficos, paletas, tempo (eventos, Pulse, Shuffle), Wiggle. Ver §5</td></tr><tr><td><code>param_exec</code></td><td>Parameter Execute DAT</td><td>Sobre <code>*</code> del COMP. Cambios «pesados» (forma, texto, tamaño…) → <code>compose</code>; «ligeros» (Coverage, Slap, Wiggle, Pulse…) → <code>publish</code>; uniformes (corte, sombra, brillo) → solo despierta el Render; Tempo y Audio → <code>wake</code></td></tr><tr><td><code>exec_frame</code></td><td>Execute DAT</td><td><code>onStart</code> / <code>onCreate</code> → <code>util.init</code>; <code>onFrameStart</code> → <code>util.tick</code> (Auto Paint, Wiggle, eventos a beat o golpe, congelar el Render)</td></tr><tr><td><code>sticker_chop</code></td><td>Script CHOP</td><td><code>onCook</code> → <code>util.fill</code>: una muestra por pegatina, 16 canales, sin Time Slice</td></tr><tr><td><code>null_stickers</code></td><td>Null CHOP</td><td>Lo instancia <code>sticker_geo</code> (<code>instanceop</code>, <code>instancefirstrow = names</code>)</td></tr><tr><td><code>sticker_geo</code></td><td>Geometry COMP</td><td>Un Rectangle SOP 1 × 1, instanciado por <code>null_stickers</code> (translate / rotate / scale por canal)</td></tr><tr><td><code>sticker_mat</code></td><td>GLSL MAT</td><td>Vertex <code>sticker_vertex</code>, pixel <code>sticker_pixel</code>; blending <code>one / omsa</code> (premultiplicado); sampler <code>sText</code> (M), <code>sStack</code> (S), <code>sLine</code> (L), <code>sGfx</code>; vectores <code>uRes</code>, <code>uEdge</code>, <code>uFit</code>, <code>uArch</code>, <code>uGfx</code>, <code>uFin</code>, <code>uFin2</code>, <code>uCut</code>; array <code>uTD[39]</code> desde <code>textdata</code></td></tr><tr><td><code>text_0…5</code>, <code>stext_0…5</code>, <code>ltext_0…5</code></td><td>Text TOP</td><td>Tres versiones de cada texto: M (varias líneas, 640 × 320), S (una palabra por línea) y L (una línea, 1280 × 128); fuente y estilo por expresión desde <code>Font</code> / <code>Typeface</code></td></tr><tr><td><code>htext_a_0…5</code>, <code>htext_b_0…5</code></td><td>Text TOP</td><td>Mitades de un texto con «|» (antes / después), 640 × 80, para el modo Two Arcs</td></tr><tr><td><code>glsl_textatlas</code>, <code>glsl_stackatlas</code>, <code>glsl_lineatlas</code></td><td>GLSL Multi TOP</td><td>Juntan los 6 textos (y las 12 mitades) de cada versión en un atlas con un solo sampler</td></tr><tr><td><code>metrics_t</code></td><td>Text TOP</td><td>Solo para medir (<code>evalTextSize</code>) a 200 px; su <code>linespacing</code> sigue al panel para que el tamaño medido coincida con el dibujado</td></tr><tr><td><code>gfx_atlas</code></td><td>Script TOP</td><td>Atlas de 25 casillas: iconos internos blancos (se tiñen con la tinta) + imágenes de la carpeta, premultiplicadas</td></tr><tr><td><code>textdata</code></td><td>Script CHOP</td><td>39 muestras (4 canales): tamaños de tinta y fuente de cada texto en sus tres versiones y mitades, paleta, ancho del borde</td></tr><tr><td><code>render</code></td><td>Render TOP</td><td>Cámara <code>cam</code> ortográfica, fondo = Background, antialias 4×</td></tr><tr><td><code>cache_out</code></td><td>Cache TOP</td><td>1 frame; activo solo mientras algo cambia o se mueve (checklist #469)</td></tr><tr><td><code>beat_rate</code>, <code>beat_speed</code>, <code>beat_lib</code>, <code>beat_src</code>, <code>null_beats</code>, <code>libclock</code></td><td>CHOPs / DAT</td><td>Reloj a tempo: Timeline (reloj común) o Manual / Free (Speed CHOP); <code>null_beats</code> en Cook Always</td></tr><tr><td><code>in2</code>, <code>am_*</code>, <code>audiomod</code>, <code>hit</code></td><td>CHOPs / DAT</td><td>Audio común: 4 bandas, Hit Band, Modulate de 6 slots</td></tr><tr><td><code>out1</code>, <code>out2</code></td><td>Out TOP / Out CHOP</td><td>Imagen premultiplicada con alfa; <code>out2</code> = <code>stickers</code>, <code>withtext</code>, <code>withgfx</code></td></tr></tbody></table></div>
+<h3>Código de una pegatina</h3>
+<ul><li><code>tc</code> (canal de contenido) = <code>(fila de texto + 1) + 8 × disposición + 64 × estilo + 128 × (fila 2 + 1) + 1024 × (casilla de gráfico + 1) + 32768 × split + variación decimal</code>. El shader lo descompone con operaciones de bits. <code>fila 2</code> es el segundo texto de la pareja Arch + Arc Bottom; <code>split</code> marca «|» como dos arcos.</li><li><code>fa</code> (relleno + código de borde) = <code>estilo (0–4) + 8 × color (0 tinta, 1 blanco, 2 propio, 3+ paleta) + 256 × lleva margen de corte</code>.</li><li>Disposiciones: 0 Straight, 1 Arch, 2 Ring, 3 Wave, 4 Arc Bottom, 5 Diagonal, 6 Stacked, 7 Vertical. Cada pegatina con texto sortea la suya con los pesos de la página Text, solo entre las que caben en su forma.</li></ul></div></details>
+</div>
+</section>
+<section id="workshop"><div class="sec-head"><h2><span data-l="ca" lang="ca">Taller</span><span data-l="es" lang="es">Taller</span><span data-l="en" lang="en">Workshop</span></h2></div><div class="stackv">
+<h3><span data-l="ca" lang="ca">El codi</span><span data-l="es" lang="es">El código</span><span data-l="en" lang="en">The code</span></h3><div><details class="fold src" id="src-util"><summary><code>util</code> <small>python · 1111 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python"># util de stickerGEN: pegatinas (forma, borde, color, tinta, texto) → instancias.
+# DATA[comp.path] = arrays por pegatina que lee sticker_chop (Script CHOP) al forzar su cook tras compose.
+import math
+
+import numpy as np
+
+SHAPES = [&#x27;ellipse&#x27;, &#x27;circle&#x27;, &#x27;rrect&#x27;, &#x27;pill&#x27;, &#x27;ticket&#x27;, &#x27;stamp&#x27;, &#x27;half&#x27;, &#x27;tri&#x27;, &#x27;diamond&#x27;, &#x27;heart&#x27;, &#x27;bubble&#x27;, &#x27;arrow&#x27;, &#x27;burst&#x27;, &#x27;cross&#x27;, &#x27;ribbon&#x27;, &#x27;blob&#x27;]
+UNIT = (&#x27;circle&#x27;, &#x27;cross&#x27;, &#x27;burst&#x27;, &#x27;heart&#x27;)                       # aspecto 1
+EDGEABLE = (&#x27;ellipse&#x27;, &#x27;circle&#x27;, &#x27;rrect&#x27;, &#x27;pill&#x27;, &#x27;ticket&#x27;, &#x27;half&#x27;, &#x27;diamond&#x27;)
+SET_LIST = {
+    &#x27;all&#x27;: SHAPES,
+    &#x27;badges&#x27;: [&#x27;ellipse&#x27;, &#x27;circle&#x27;, &#x27;rrect&#x27;, &#x27;pill&#x27;, &#x27;stamp&#x27;, &#x27;burst&#x27;],
+    &#x27;tickets&#x27;: [&#x27;ticket&#x27;, &#x27;stamp&#x27;, &#x27;rrect&#x27;, &#x27;half&#x27;, &#x27;ribbon&#x27;],
+    &#x27;speech&#x27;: [&#x27;bubble&#x27;, &#x27;blob&#x27;, &#x27;ellipse&#x27;, &#x27;pill&#x27;, &#x27;heart&#x27;, &#x27;arrow&#x27;],
+    &#x27;burst&#x27;: [&#x27;burst&#x27;, &#x27;ellipse&#x27;, &#x27;cross&#x27;],
+    &#x27;geometric&#x27;: [&#x27;circle&#x27;, &#x27;rrect&#x27;, &#x27;tri&#x27;, &#x27;diamond&#x27;, &#x27;cross&#x27;, &#x27;half&#x27;],
+}
+PALETTES = {
+    &#x27;somehow&#x27;: [&#x27;ff4113&#x27;, &#x27;7ccaff&#x27;, &#x27;fde8e6&#x27;, &#x27;5e00a0&#x27;, &#x27;ff85e0&#x27;],
+    &#x27;amnesty&#x27;: [&#x27;ffe600&#x27;, &#x27;e8182b&#x27;, &#x27;22a58f&#x27;, &#x27;f08a1c&#x27;, &#x27;a98fd0&#x27;, &#x27;2fa84f&#x27;, &#x27;1fa8e0&#x27;, &#x27;f4ecd0&#x27;],
+    &#x27;bakery&#x27;: [&#x27;ff4b26&#x27;, &#x27;18a65a&#x27;, &#x27;f3ecc4&#x27;, &#x27;ffe83a&#x27;, &#x27;b87440&#x27;, &#x27;ff8fa6&#x27;, &#x27;ffffff&#x27;],
+    &#x27;market&#x27;: [&#x27;93d38e&#x27;, &#x27;e1f5a0&#x27;, &#x27;5a32f0&#x27;, &#x27;ff4f2a&#x27;, &#x27;c13cf2&#x27;, &#x27;8a8a1f&#x27;, &#x27;f0ff3a&#x27;, &#x27;a8d0d6&#x27;],
+    &#x27;neon&#x27;: [&#x27;f2ff3a&#x27;, &#x27;ff3df0&#x27;, &#x27;2effff&#x27;, &#x27;ff9a2e&#x27;, &#x27;8a2eff&#x27;],
+    &#x27;purpose&#x27;: [&#x27;ff2d6f&#x27;, &#x27;ff7a1a&#x27;, &#x27;7be0d4&#x27;, &#x27;f4ee3a&#x27;, &#x27;9fe86a&#x27;],
+    &#x27;trawelt&#x27;: [&#x27;9b7fd0&#x27;, &#x27;6bc54a&#x27;, &#x27;4d88ff&#x27;, &#x27;e6b320&#x27;, &#x27;cdb87a&#x27;, &#x27;e0861a&#x27;, &#x27;2fa04f&#x27;],
+    &#x27;disco&#x27;: [&#x27;7ccc5a&#x27;, &#x27;8b6fe0&#x27;, &#x27;f08aa8&#x27;, &#x27;f4b820&#x27;, &#x27;6bb5e8&#x27;, &#x27;b8742e&#x27;],
+}
+CHANS = [[&#x27;cx&#x27;, &#x27;cy&#x27;, &#x27;sw&#x27;, &#x27;sh&#x27;], [&#x27;rot&#x27;, &#x27;shp&#x27;, &#x27;edg&#x27;, &#x27;nt&#x27;], [&#x27;fr&#x27;, &#x27;fg&#x27;, &#x27;fb&#x27;, &#x27;fa&#x27;], [&#x27;ir&#x27;, &#x27;ig&#x27;, &#x27;ib&#x27;, &#x27;tc&#x27;]]
+TBOX = {&#x27;ellipse&#x27;: (0.72, 0.72), &#x27;circle&#x27;: (0.74, 0.74), &#x27;rrect&#x27;: (0.92, 0.92), &#x27;pill&#x27;: (0.84, 0.84),
+        &#x27;ticket&#x27;: (0.80, 0.92), &#x27;stamp&#x27;: (0.84, 0.84), &#x27;half&#x27;: (0.72, 0.56), &#x27;tri&#x27;: (0.56, 0.46),
+        &#x27;diamond&#x27;: (0.52, 0.52), &#x27;heart&#x27;: (0.62, 0.52), &#x27;bubble&#x27;: (0.74, 0.60), &#x27;arrow&#x27;: (0.78, 0.42),
+        &#x27;burst&#x27;: (0.62, 0.62), &#x27;cross&#x27;: (0.92, 0.34), &#x27;ribbon&#x27;: (0.74, 0.88), &#x27;blob&#x27;: (0.80, 0.74)}   # = TextBox del shader
+DATA = {}                # comp.path → dict de arrays
+MEAS = {}                  # (fuente, estilo, texto) → (ancho, alto) a MSIZE px
+MSIZE = 200.0
+CELLW, CELLH = 640, 320    # celda de cada texto en el atlas (2 columnas x 3 filas = 1280 x 960)
+NL = chr(10)
+
+
+def pv(comp, name, default):
+    p = getattr(comp.par, name, None)
+    if p is None:
+        return default
+    if name in MODN:
+        a = comp.op(&#x27;audiomod&#x27;)
+        if a is not None:
+            return a.module.val(comp, name)
+    return p.eval()
+
+
+def set_ro(comp, name, val):
+    p = getattr(comp.par, name, None)
+    if p is None or p.eval() == val:
+        return
+    p.readOnly = False
+    p.val = val
+    p.readOnly = True
+
+
+def canvas(comp):
+    if pv(comp, &#x27;Outres&#x27;, &#x27;project&#x27;) == &#x27;custom&#x27;:
+        return max(16, int(comp.par.Outsize1.eval())), max(16, int(comp.par.Outsize2.eval()))
+    win = op(&#x27;/perform&#x27;)
+    c = win.par.winop.eval() if win is not None else None
+    if c is not None and hasattr(c.par, &#x27;w&#x27;):
+        return max(16, int(c.par.w.eval())), max(16, int(c.par.h.eval()))
+    return 1280, 720
+
+
+def hex_rgb(h):
+    return [int(h[i:i + 2], 16) / 255.0 for i in (0, 2, 4)]
+
+
+def load_palette(comp, name):
+    cols = PALETTES.get(name)
+    if not cols:
+        return
+    for k in range(8):
+        r, g, b = hex_rgb(cols[k % len(cols)])
+        comp.par[&#x27;Color%dr&#x27; % (k + 1)] = r
+        comp.par[&#x27;Color%dg&#x27; % (k + 1)] = g
+        comp.par[&#x27;Color%db&#x27; % (k + 1)] = b
+    comp.par.Ncolors = len(cols)
+    comp.store(&#x27;st_pal&#x27;, name)
+
+
+def step_palette(comp, d):
+    names = list(PALETTES)
+    cur = comp.fetch(&#x27;st_pal&#x27;, names[0], search=False)
+    i = (names.index(cur) + d) % len(names) if cur in names else 0
+    load_palette(comp, names[i])
+
+
+def load_shapes(comp, key):
+    on = SET_LIST.get(key)
+    if on is None:
+        return
+    for s in SHAPES:
+        comp.par[&#x27;Sh&#x27; + s] = s in on
+
+
+def randomize_shapes(comp):
+    r = np.random.default_rng()
+    k = int(r.integers(2, 7))
+    pick = set(r.choice(SHAPES, size=k, replace=False))
+    for s in SHAPES:
+        comp.par[&#x27;Sh&#x27; + s] = s in pick
+
+
+# --- textos -----------------------------------------------------------------
+import os
+
+LAYOUTS = [&#x27;straight&#x27;, &#x27;arch&#x27;, &#x27;ring&#x27;, &#x27;wave&#x27;, &#x27;bottom&#x27;, &#x27;diag&#x27;, &#x27;stack&#x27;, &#x27;vert&#x27;]
+LAYPAR = [&#x27;Lay&#x27; + n for n in LAYOUTS]
+LAYDEF = [1.0, 0.5, 0.5, 0.35, 0.3, 0.35, 0.35, 0.2]
+STYLES = [&#x27;solid&#x27;, &#x27;outline&#x27;, &#x27;mixed&#x27;]
+CURVEOK = (&#x27;ellipse&#x27;, &#x27;circle&#x27;, &#x27;rrect&#x27;, &#x27;pill&#x27;, &#x27;ticket&#x27;, &#x27;stamp&#x27;, &#x27;burst&#x27;, &#x27;blob&#x27;)       # Arch / Ring / Arc Bottom
+WAVEOK = (&#x27;ellipse&#x27;, &#x27;rrect&#x27;, &#x27;pill&#x27;, &#x27;ticket&#x27;, &#x27;stamp&#x27;, &#x27;ribbon&#x27;, &#x27;blob&#x27;, &#x27;bubble&#x27;, &#x27;arrow&#x27;, &#x27;half&#x27;)
+VERTOK = (&#x27;rrect&#x27;, &#x27;pill&#x27;, &#x27;ticket&#x27;, &#x27;ribbon&#x27;, &#x27;ellipse&#x27;, &#x27;stamp&#x27;, &#x27;blob&#x27;)
+DIAGOK = (&#x27;ellipse&#x27;, &#x27;circle&#x27;, &#x27;rrect&#x27;, &#x27;pill&#x27;, &#x27;ticket&#x27;, &#x27;stamp&#x27;, &#x27;burst&#x27;, &#x27;blob&#x27;, &#x27;bubble&#x27;, &#x27;heart&#x27;, &#x27;diamond&#x27;, &#x27;half&#x27;, &#x27;ribbon&#x27;)
+STACKOK = (&#x27;ellipse&#x27;, &#x27;circle&#x27;, &#x27;rrect&#x27;, &#x27;pill&#x27;, &#x27;ticket&#x27;, &#x27;stamp&#x27;, &#x27;half&#x27;, &#x27;diamond&#x27;, &#x27;heart&#x27;, &#x27;bubble&#x27;, &#x27;burst&#x27;, &#x27;blob&#x27;, &#x27;tri&#x27;)
+COMPAT = {0: None, 1: CURVEOK, 2: CURVEOK, 3: WAVEOK, 4: CURVEOK, 5: DIAGOK, 6: STACKOK, 7: VERTOK}
+VAR_OF = [0, 2, 2, 2, 2, 0, 1, 2]          # versión del texto por disposición: 0 = M (varias líneas), 1 = S (palabra por línea), 2 = L (una línea)
+LCW, LCH = 1280, 128                       # celda de la versión L
+NB = 8                                     # iconos internos = casillas 0-7 del atlas de gráficos
+GCELL, GBOX, GCOLS = 256, 240, 5           # casilla, caja del dibujo y casillas por lado
+NSLOT = GCOLS * GCOLS
+GEXT = (&#x27;.png&#x27;, &#x27;.webp&#x27;, &#x27;.jpg&#x27;, &#x27;.jpeg&#x27;, &#x27;.bmp&#x27;)
+GFX = {}                                   # comp.path → {&#x27;sig&#x27;, &#x27;atlas&#x27;, &#x27;names&#x27;, &#x27;ver&#x27;, &#x27;info&#x27;}
+ICONS = []                                 # iconos internos (alfa), se dibujan una vez
+TDARR = {}                                 # comp.path → array (27, 4) para uTD
+
+
+def wrap(s, nl):
+    &quot;&quot;&quot;Reparte las palabras en nl líneas de largo parecido.&quot;&quot;&quot;
+    words = s.split()
+    if nl &lt;= 1 or len(words) &lt;= 1:
+        return s
+    nl = min(nl, len(words))
+    target = len(s) / float(nl)
+    lines, cur = [], &#x27;&#x27;
+    for i, w in enumerate(words):
+        left = len(words) - i
+        need = nl - len(lines) - 1
+        if cur and (len(cur) + 1 + len(w) &gt; target * 1.12 or left &lt;= need) and len(lines) &lt; nl - 1:
+            lines.append(cur)
+            cur = w
+        else:
+            cur = (cur + &#x27; &#x27; + w) if cur else w
+    lines.append(cur)
+    return NL.join(lines)
+
+
+def apply_case(comp, s):
+    cs = pv(comp, &#x27;Case&#x27;, &#x27;upper&#x27;)
+    return s.upper() if cs == &#x27;upper&#x27; else s.lower() if cs == &#x27;lower&#x27; else s
+
+
+def prep_text(comp, s):
+    &quot;&quot;&quot;M: varias líneas (con | = salto de línea, o repartido solo).&quot;&quot;&quot;
+    s = apply_case(comp, (s or &#x27;&#x27;).strip())
+    if not s:
+        return &#x27;&#x27;
+    if &#x27;|&#x27; in s:
+        return NL.join(x.strip() for x in s.split(&#x27;|&#x27;))
+    if pv(comp, &#x27;Autowrap&#x27;, True):
+        n = len(s)
+        s = wrap(s, 1 if n &lt;= 10 else 2 if n &lt;= 22 else 3)
+    return s
+
+
+def prep_line(comp, s):
+    &quot;&quot;&quot;L: una sola línea.&quot;&quot;&quot;
+    s = apply_case(comp, (s or &#x27;&#x27;).replace(&#x27;|&#x27;, &#x27; &#x27;).replace(NL, &#x27; &#x27;))
+    return &#x27; &#x27;.join(s.split())
+
+
+def prep_stack(comp, s):
+    &quot;&quot;&quot;S: una palabra por línea.&quot;&quot;&quot;
+    s = prep_line(comp, s)
+    return NL.join(s.split(&#x27; &#x27;)) if s else &#x27;&#x27;
+
+
+def row_style(comp, k):
+    v = pv(comp, &#x27;Text%dstyle&#x27; % (k + 1), &#x27;solid&#x27;)
+    return STYLES.index(v) if v in STYLES else 0
+
+
+def measure(comp, s):
+    ls = round(float(pv(comp, &#x27;Linespacing&#x27;, 0.0)), 4)
+    fk = (str(pv(comp, &#x27;Font&#x27;, &#x27;&#x27;)), str(pv(comp, &#x27;Typeface&#x27;, &#x27;&#x27;)), s, ls)
+    r = MEAS.get(fk)
+    if r is None:
+        if len(MEAS) &gt; 5000:
+            MEAS.clear()
+        mt = comp.op(&#x27;metrics_t&#x27;)
+        mt.par.linespacing = ls * 200.0
+        sz = mt.evalTextSize(s)
+        r = MEAS[fk] = (float(sz[0]), float(sz[1]))
+    return r
+
+
+CH_STATE = [&#x27;stickers&#x27;, &#x27;withtext&#x27;, &#x27;withgfx&#x27;]
+
+
+def set_state(comp, nm, v):
+    st = comp.op(&#x27;state&#x27;)
+    if st is None or nm not in CH_STATE:
+        return
+    p = getattr(st.par, &#x27;const%dvalue&#x27; % CH_STATE.index(nm), None)
+    if p is not None and p.eval() != v:
+        p.val = v
+
+
+def text_bank(comp):
+    &quot;&quot;&quot;Pone los 18 Text TOPs (M, S, L de cada texto) a su tamaño de ajuste.
+    Devuelve {&#x27;M&#x27;: [...], &#x27;S&#x27;: [...], &#x27;L&#x27;: [...], &#x27;data&#x27;: array (18, 4)}; cada lista, (ancho, alto de tinta en px de celda) o None.&quot;&quot;&quot;
+    out = {&#x27;M&#x27;: [], &#x27;S&#x27;: [], &#x27;L&#x27;: [], &#x27;H&#x27;: []}
+    data = np.zeros((30, 4), np.float32)
+    for k in range(6):
+        on = pv(comp, &#x27;Text%don&#x27; % (k + 1), False)
+        raw = pv(comp, &#x27;Text%d&#x27; % (k + 1), &#x27;&#x27;)
+        txt = {&#x27;M&#x27;: prep_text(comp, raw) if on else &#x27;&#x27;, &#x27;S&#x27;: prep_stack(comp, raw) if on else &#x27;&#x27;,
+               &#x27;L&#x27;: prep_line(comp, raw) if on else &#x27;&#x27;}
+        for vi, key in enumerate((&#x27;M&#x27;, &#x27;S&#x27;, &#x27;L&#x27;)):
+            t = comp.op({&#x27;M&#x27;: &#x27;text_%d&#x27;, &#x27;S&#x27;: &#x27;stext_%d&#x27;, &#x27;L&#x27;: &#x27;ltext_%d&#x27;}[key] % k)
+            s = txt[key]
+            if t.par.text.eval() != s:
+                t.par.text = s
+            if not s:
+                out[key].append(None)
+                continue
+            w200, h200 = measure(comp, s)
+            if key == &#x27;L&#x27;:
+                f = min(0.94 * LCW / max(w200, 1.0), 0.76 * LCH / max(h200, 1.0)) * MSIZE
+            else:
+                f = min(0.90 * CELLW / max(w200, 1.0), 0.90 * CELLH / max(h200, 1.0)) * MSIZE
+                f = min(f, 0.45 * CELLH)
+            t.par.fontsizex = f
+            t.par.linespacing = float(pv(comp, &#x27;Linespacing&#x27;, 0.0)) * f if key != &#x27;L&#x27; else 0.0
+            wh = (w200 * f / MSIZE, h200 * f / MSIZE)
+            out[key].append(wh)
+            data[vi * 6 + k] = (wh[0], wh[1], f, 0.0)
+    for k in range(6):                                                  # mitades de &quot;|&quot; (Two Arcs)
+        on = pv(comp, &#x27;Text%don&#x27; % (k + 1), False)
+        raw = str(pv(comp, &#x27;Text%d&#x27; % (k + 1), &#x27;&#x27;) or &#x27;&#x27;)
+        sa = sb = &#x27;&#x27;
+        if on and &#x27;|&#x27; in raw:
+            parts = raw.split(&#x27;|&#x27;)
+            sa, sb = prep_line(comp, parts[0]), prep_line(comp, &#x27; &#x27;.join(parts[1:]))
+            if not (sa and sb):
+                sa = sb = &#x27;&#x27;
+        res = []
+        for j, s in enumerate((sa, sb)):
+            t = comp.op(&#x27;htext_%s_%d&#x27; % (&#x27;ab&#x27;[j], k))
+            if t is None:
+                res.append(None)
+                continue
+            if t.par.text.eval() != s:
+                t.par.text = s
+            if not s:
+                res.append(None)
+                continue
+            w200, h200 = measure(comp, s)
+            f = min(0.94 * HCW / max(w200, 1.0), 0.76 * HCH / max(h200, 1.0)) * MSIZE
+            t.par.fontsizex = f
+            wh = (w200 * f / MSIZE, h200 * f / MSIZE)
+            res.append(wh)
+            data[18 + j * 6 + k] = (wh[0], wh[1], f, 0.0)
+        out[&#x27;H&#x27;].append((res[0], res[1]) if (res[0] and res[1]) else None)
+    out[&#x27;data&#x27;] = data
+    return out
+
+
+# --- gráficos ----------------------------------------------------------------
+def _grid(n=GBOX):
+    c = (np.arange(n, dtype=np.float32) + 0.5) / n * 2.0 - 1.0
+    x, y = np.meshgrid(c, -c)
+    return x, y
+
+
+def _sd_box(x, y, hx, hy):
+    dx, dy = np.abs(x) - hx, np.abs(y) - hy
+    return np.hypot(np.maximum(dx, 0.0), np.maximum(dy, 0.0)) + np.minimum(np.maximum(dx, dy), 0.0)
+
+
+def _sd_star(x, y, r, n, m):
+    an, en = math.pi / n, math.pi / m
+    acs, ecs = (math.cos(an), math.sin(an)), (math.cos(en), math.sin(en))
+    bn = np.mod(np.arctan2(x, y), 2.0 * an) - an
+    L = np.hypot(x, y)
+    px = L * np.cos(bn) - r * acs[0]
+    py = np.abs(L * np.sin(bn)) - r * acs[1]
+    t = np.clip(-(px * ecs[0] + py * ecs[1]), 0.0, r * acs[1] / ecs[1])
+    px, py = px + ecs[0] * t, py + ecs[1] * t
+    return np.hypot(px, py) * np.sign(px)
+
+
+def _sd_poly(x, y, pts):
+    n = len(pts)
+    d = (x - pts[0][0]) ** 2 + (y - pts[0][1]) ** 2
+    s = np.ones_like(x)
+    j = n - 1
+    for i in range(n):
+        ex, ey = pts[j][0] - pts[i][0], pts[j][1] - pts[i][1]
+        wx, wy = x - pts[i][0], y - pts[i][1]
+        t = np.clip((wx * ex + wy * ey) / (ex * ex + ey * ey), 0.0, 1.0)
+        bx, by = wx - ex * t, wy - ey * t
+        d = np.minimum(d, bx * bx + by * by)
+        c1, c2, c3 = y &gt;= pts[i][1], y &lt; pts[j][1], ex * wy &gt; ey * wx
+        s = np.where((c1 &amp; c2 &amp; c3) | (~c1 &amp; ~c2 &amp; ~c3), -s, s)
+        j = i
+    return s * np.sqrt(d)
+
+
+def builtin_icons():
+    &quot;&quot;&quot;8 iconos de un solo color (alfa 240 x 240): estrella, flor, sol, cara, rayo, espiral, asterisco, destello.&quot;&quot;&quot;
+    if ICONS:
+        return ICONS
+    x, y = _grid()
+    L = np.hypot(x, y)
+    ds = []
+    ds.append(_sd_star(x, y, 0.84, 5, 3.3) - 0.07)                                   # 0 estrella
+    pet = [np.hypot(x - 0.52 * math.cos(a), y - 0.52 * math.sin(a)) - 0.34 for a in np.arange(6) * math.pi / 3.0]
+    ds.append(np.maximum(np.minimum.reduce(pet), -(L - 0.17)))                       # 1 flor
+    ang = np.arctan2(y, x)
+    f = np.mod(ang + math.pi / 12.0, math.pi / 6.0) - math.pi / 12.0
+    ray = _sd_box(L * np.cos(f) - 0.74, L * np.sin(f), 0.17, 0.06) - 0.03
+    ds.append(np.minimum(L - 0.44, ray))                                             # 2 sol
+    eyes = np.minimum(np.hypot(x - 0.33, y - 0.28), np.hypot(x + 0.33, y - 0.28)) - 0.11
+    mouth = np.maximum(np.abs(np.hypot(x, y - 0.12) - 0.52) - 0.075, y - 0.02)
+    ds.append(np.maximum(L - 0.92, -np.minimum(eyes, mouth)))                        # 3 cara
+    bolt = [(0.25, 0.95), (-0.5, -0.08), (-0.06, -0.08), (-0.3, -0.95), (0.5, 0.14), (0.07, 0.14)]
+    ds.append(_sd_poly(x, y, bolt) - 0.03)                                           # 4 rayo
+    th = np.arctan2(y, x)
+    a = 0.9 / (6.0 * math.pi)
+    sp = np.minimum.reduce([np.abs(L - a * (th + math.pi + 2.0 * math.pi * n)) for n in range(3)]) - 0.07
+    ds.append(np.maximum(sp, L - 0.97))                                              # 5 espiral
+    ast = []
+    for k in range(3):
+        c, s_ = math.cos(k * math.pi / 3.0), math.sin(k * math.pi / 3.0)
+        ast.append(_sd_box(x * c + y * s_, -x * s_ + y * c, 0.78, 0.0) - 0.1)
+    ds.append(np.minimum.reduce(ast))                                                # 6 asterisco
+    ds.append(_sd_star(x, y, 0.93, 4, 2.35))                                         # 7 destello
+    for d in ds:
+        ICONS.append(np.clip(0.5 - d * (GBOX / 2.0), 0.0, 1.0).astype(np.float32))
+    return ICONS
+
+
+def load_png(path, trim):
+    &quot;&quot;&quot;Imagen → float32 premultiplicada que cabe en GBOX x GBOX, o None.&quot;&quot;&quot;
+    import cv2
+    try:
+        im = cv2.imdecode(np.fromfile(path, np.uint8), cv2.IMREAD_UNCHANGED)
+    except Exception as e:
+        print(&#x27;stickerGEN: AVISO, no pude leer&#x27;, path, e)
+        return None
+    if im is None:
+        return None
+    if im.dtype != np.uint8:
+        im = (im.astype(np.float32) / (65535.0 if im.dtype == np.uint16 else 1.0) * 255.0).clip(0, 255).astype(np.uint8)
+    if im.ndim == 2:
+        im = cv2.cvtColor(im, cv2.COLOR_GRAY2RGBA)
+    elif im.shape[2] == 3:
+        im = cv2.cvtColor(im, cv2.COLOR_BGR2RGBA)
+    else:
+        im = cv2.cvtColor(im, cv2.COLOR_BGRA2RGBA)
+    if trim:
+        ys, xs = np.where(im[..., 3] &gt; 8)
+        if len(ys):
+            im = im[ys.min():ys.max() + 1, xs.min():xs.max() + 1]
+    h, w = im.shape[:2]
+    s = GBOX / float(max(h, w))
+    nw, nh = max(1, int(round(w * s))), max(1, int(round(h * s)))
+    f = im.astype(np.float32) / 255.0
+    f[..., :3] *= f[..., 3:4]
+    return cv2.resize(f, (nw, nh), interpolation=cv2.INTER_AREA if s &lt; 1.0 else cv2.INTER_CUBIC).clip(0.0, 1.0)
+
+
+def put_cell(atlas, slot, rgba):
+    h, w = rgba.shape[:2]
+    cx = (slot % GCOLS) * GCELL + GCELL // 2
+    cy = (slot // GCOLS) * GCELL + GCELL // 2
+    y0, x0 = cy - h // 2, cx - w // 2
+    atlas[y0:y0 + h, x0:x0 + w] = np.clip(rgba * 255.0 + 0.5, 0, 255).astype(np.uint8)
+
+
+def gfx_listing(comp):
+    fd = str(pv(comp, &#x27;Gfxfolder&#x27;, &#x27;&#x27;) or &#x27;&#x27;).strip()
+    if not fd:
+        return fd, [], &#x27;no folder&#x27;
+    full = fd if os.path.isabs(fd) else os.path.join(project.folder, fd)
+    if not os.path.isdir(full):
+        return full, [], &#x27;folder not found&#x27;
+    names = sorted(f for f in os.listdir(full) if f.lower().endswith(GEXT))
+    return full, names[:NSLOT - NB], &#x27;&#x27;
+
+
+def gfx_load(comp):
+    &quot;&quot;&quot;Atlas de gráficos en memoria (se rehace solo si cambia la carpeta, sus archivos o Trim).&quot;&quot;&quot;
+    full, names, note = gfx_listing(comp)
+    trim = bool(pv(comp, &#x27;Gfxtrim&#x27;, True))
+    sig = [full, trim]
+    for nm in names:
+        try:
+            st = os.stat(os.path.join(full, nm))
+            sig.append((nm, st.st_mtime, st.st_size))
+        except OSError:
+            sig.append((nm, 0, 0))
+    sig = tuple(sig)
+    g = GFX.get(comp.path)
+    if g is not None and g[&#x27;sig&#x27;] == sig:
+        return g
+    atlas = np.zeros((GCELL * GCOLS, GCELL * GCOLS, 4), np.uint8)
+    for i, a in enumerate(builtin_icons()):
+        put_cell(atlas, i, np.dstack([a, a, a, a]))
+    loaded = []
+    for nm in names:
+        img = load_png(os.path.join(full, nm), trim)
+        if img is None:
+            print(&#x27;stickerGEN: AVISO, no pude cargar&#x27;, nm)
+            continue
+        put_cell(atlas, NB + len(loaded), img)
+        loaded.append(nm)
+    info = &#x27;%d built-in + %d from folder&#x27; % (NB, len(loaded))
+    if note and str(pv(comp, &#x27;Gfxsource&#x27;, &#x27;builtin&#x27;)) != &#x27;builtin&#x27;:
+        info += &#x27; (%s)&#x27; % note
+    g = {&#x27;sig&#x27;: sig, &#x27;atlas&#x27;: np.ascontiguousarray(atlas[::-1]), &#x27;names&#x27;: loaded, &#x27;info&#x27;: info,
+         &#x27;ver&#x27;: (g[&#x27;ver&#x27;] + 1) if g else 1}
+    GFX[comp.path] = g
+    return g
+
+
+def gfx_slots(comp):
+    g = gfx_load(comp)
+    src = str(pv(comp, &#x27;Gfxsource&#x27;, &#x27;builtin&#x27;))
+    out = []
+    if src in (&#x27;builtin&#x27;, &#x27;both&#x27;):
+        out += list(range(NB))
+    if src in (&#x27;folder&#x27;, &#x27;both&#x27;):
+        out += list(range(NB, NB + len(g[&#x27;names&#x27;])))
+    return out
+
+
+def fill_gfx(scriptOp):
+    &quot;&quot;&quot;onCook de gfx_atlas.&quot;&quot;&quot;
+    g = gfx_load(scriptOp.parent())
+    scriptOp.copyNumpyArray(g[&#x27;atlas&#x27;])
+
+
+def fill_textdata(scriptOp):
+    &quot;&quot;&quot;onCook de textdata: 27 muestras (uTD).&quot;&quot;&quot;
+    a = TDARR.get(scriptOp.parent().path)
+    if a is None:
+        a = np.zeros((39, 4), np.float32)
+    scriptOp.clear()
+    scriptOp.isTimeSlice = False
+    scriptOp.numSamples = len(a)
+    for i, nm in enumerate((&#x27;a&#x27;, &#x27;b&#x27;, &#x27;c&#x27;, &#x27;d&#x27;)):
+        scriptOp.appendChan(nm).copyNumpyArray(np.ascontiguousarray(a[:, i], np.float32))
+
+
+def gfx_refresh(comp):
+    GFX.pop(comp.path, None)
+    a = comp.op(&#x27;gfx_atlas&#x27;)
+    if a is not None:
+        a.cook(force=True)
+    compose(comp)
+
+
+# --- pintado ----------------------------------------------------------------
+BASE = {}          # comp.path → {&#x27;cols&#x27;, &#x27;size&#x27;, &#x27;seq&#x27;, &#x27;keep&#x27;, &#x27;n&#x27;, &#x27;sgn&#x27;, &#x27;info&#x27;} (antes de Coverage / Slap / orden)
+
+
+def _bbox(w, h, rot):
+    c, s = np.abs(np.cos(rot)), np.abs(np.sin(rot))
+    return w * c + h * s, w * s + h * c
+
+
+def place(comp, W, H, cx, cy, w, h, rot, size):
+    &quot;&quot;&quot;Coloca las pegatinas según Mode. Devuelve cx, cy, w, h, size, seq (orden de colocación), keep, info.&quot;&quot;&quot;
+    n = len(cx)
+    seq = np.arange(n)
+    keep = np.ones(n, bool)
+    mode = str(pv(comp, &#x27;Mode&#x27;, &#x27;random&#x27;))
+    if mode == &#x27;random&#x27; or n == 0:
+        return cx, cy, w, h, size, seq, keep, &#x27;&#x27;
+    r2 = np.random.default_rng(int(pv(comp, &#x27;Seed&#x27;, 1)) * 104729 + 7)
+    ov = float(pv(comp, &#x27;Overlap&#x27;, 0.1))
+    jit = float(pv(comp, &#x27;Layoutjitter&#x27;, 0.2))
+    short = float(min(W, H))
+    bw, bh = _bbox(w, h, rot)
+    info = &#x27;&#x27;
+    if mode == &#x27;grid&#x27;:
+        cols = max(1, int(round(math.sqrt(n * W / H))))
+        rows = int(math.ceil(n / float(cols)))
+        cw, chh = W / float(cols), H / float(rows)
+        k = np.arange(n)
+        row, col = k // cols, k % cols
+        inrow = np.minimum(cols, n - row * cols)
+        xs = (col + 0.5) * cw + (cols - inrow) * cw * 0.5
+        ys = H - (row + 0.5) * chh
+        f = np.clip(1.0 + float(pv(comp, &#x27;Gridvary&#x27;, 0.5)) * (size / max(size.mean(), 1e-6) - 1.0), 0.5, 1.7)
+        s = (1.0 + ov) * np.minimum(cw / bw, chh / bh) * f
+        cx = xs + (r2.random(n) - 0.5) * cw * jit
+        cy = ys + (r2.random(n) - 0.5) * chh * jit
+        w, h, size = w * s, h * s, size * s
+    elif mode == &#x27;pack&#x27;:
+        r = 0.5 * np.sqrt(bw * bh) * 1.0
+        ordr = np.argsort(-(bw * bh), kind=&#x27;stable&#x27;)
+        px, py, pr = np.zeros(n), np.zeros(n), np.zeros(n)
+        sc = np.ones(n)
+        keep = np.zeros(n, bool)
+        seq = np.full(n, n - 1)
+        cxo, cyo = np.zeros(n), np.zeros(n)
+        m = 0
+        K = 128
+        for i in ordr:
+            ri = float(r[i])
+            for attempt in range(7):
+                lo_x, hi_x = min(ri * 0.6, W / 2.0), max(W - ri * 0.6, W / 2.0)
+                lo_y, hi_y = min(ri * 0.6, H / 2.0), max(H - ri * 0.6, H / 2.0)
+                ux, uy = r2.uniform(lo_x, hi_x, K), r2.uniform(lo_y, hi_y, K)
+                if m == 0:
+                    j, ok = 0, True
+                else:
+                    d = np.hypot(ux[:, None] - px[None, :m], uy[:, None] - py[None, :m])
+                    marg = (d - (ri + pr[None, :m]) * (1.0 - ov)).min(axis=1)
+                    j = int(marg.argmax())
+                    ok = marg[j] &gt;= 0.0
+                if ok:
+                    px[m], py[m], pr[m] = ux[j], uy[j], ri
+                    cxo[i], cyo[i] = ux[j], uy[j]
+                    sc[i] = ri / float(r[i])
+                    keep[i] = True
+                    seq[i] = m
+                    m += 1
+                    break
+                ri *= 0.85
+        cx, cy = np.where(keep, cxo, cx), np.where(keep, cyo, cy)
+        w, h, size = w * sc, h * sc, size * sc
+        info = &#x27; · %d placed&#x27; % int(keep.sum())
+    elif mode == &#x27;center&#x27;:
+        k = np.arange(n)
+        rf = np.sqrt((k + 0.5) / float(n))
+        ang = k * 2.39996323 + (r2.random(n) - 0.5) * jit
+        ext = float(np.clip(0.96 * (1.0 - ov * 0.6), 0.2, 1.3))
+        cx = W / 2.0 + rf * np.cos(ang) * W / 2.0 * ext + (r2.random(n) - 0.5) * jit * short * 0.08
+        cy = H / 2.0 + rf * np.sin(ang) * H / 2.0 * ext + (r2.random(n) - 0.5) * jit * short * 0.08
+        s = np.clip(1.0 + float(pv(comp, &#x27;Centersize&#x27;, 0.4)) * (1.0 - 2.0 * rf) * 0.8, 0.3, 2.2)
+        w, h, size = w * s, h * s, size * s
+    elif mode == &#x27;pile&#x27;:
+        sp = float(pv(comp, &#x27;Pilespread&#x27;, 0.18)) * short
+        x0 = W * (0.5 + 0.5 * float(pv(comp, &#x27;Pilex&#x27;, 0.0)))
+        y0 = H * (0.5 + 0.5 * float(pv(comp, &#x27;Piley&#x27;, 0.0)))
+        cx = np.clip(x0 + r2.normal(size=n) * sp, 0.02 * W, 0.98 * W)
+        cy = np.clip(y0 + r2.normal(size=n) * sp, 0.02 * H, 0.98 * H)
+        dist = np.hypot(cx - x0, cy - y0)
+        seq = np.argsort(np.argsort(-dist, kind=&#x27;stable&#x27;), kind=&#x27;stable&#x27;)       # lo de fuera primero, el centro encima
+    return cx, cy, w, h, size, seq, keep, info
+
+
+def _rank(comp, B):
+    cols, n, keep = B[&#x27;cols&#x27;], B[&#x27;n&#x27;], B[&#x27;keep&#x27;]
+    W, H = canvas(comp)
+    m = str(pv(comp, &#x27;Coverageorder&#x27;, &#x27;placed&#x27;))
+    cx, cy, sz = cols[&#x27;cx&#x27;], cols[&#x27;cy&#x27;], B[&#x27;size&#x27;]
+    if m == &#x27;center&#x27;:
+        key = np.hypot(cx - W / 2.0, cy - H / 2.0)
+    elif m == &#x27;edges&#x27;:
+        key = -np.hypot(cx - W / 2.0, cy - H / 2.0)
+    elif m == &#x27;left&#x27;:
+        key = cx
+    elif m == &#x27;right&#x27;:
+        key = -cx
+    elif m == &#x27;top&#x27;:
+        key = -cy
+    elif m == &#x27;bottom&#x27;:
+        key = cy
+    elif m == &#x27;large&#x27;:
+        key = -sz
+    elif m == &#x27;small&#x27;:
+        key = sz
+    elif m == &#x27;random&#x27;:
+        key = np.random.default_rng(int(pv(comp, &#x27;Seed&#x27;, 1)) * 31 + 5).random(n)
+    else:
+        key = B[&#x27;seq&#x27;].astype(np.float64)
+    key = np.where(keep, key, np.inf)
+    idx = np.argsort(key, kind=&#x27;stable&#x27;)
+    rank = np.empty(n)
+    rank[idx] = np.arange(n)
+    return rank / float(max(1, int(keep.sum())))
+
+
+def _apm(comp):
+    m = str(pv(comp, &#x27;Autopaint&#x27;, &#x27;off&#x27;))
+    if m == &#x27;off&#x27; and comp.fetch(&#x27;sg_rp&#x27;, 0, search=False):
+        return &#x27;once&#x27;
+    return m
+
+
+def auto_eff(comp):
+    am = _apm(comp)
+    if am == &#x27;off&#x27;:
+        return 1.0
+    now = absTime.seconds
+    t0 = comp.fetch(&#x27;sg_t0&#x27;, None, search=False)
+    if t0 is None or t0 &gt; now:
+        t0 = now
+        comp.store(&#x27;sg_t0&#x27;, t0)
+    dur = max(0.2, float(pv(comp, &#x27;Paintseconds&#x27;, 6.0)))
+    el = now - t0
+    if am == &#x27;once&#x27;:
+        return min(1.0, el / dur)
+    ph = el % (dur + max(0.0, float(pv(comp, &#x27;Painthold&#x27;, 1.5))))
+    return min(1.0, ph / dur)
+
+
+def paint_running(comp):
+    if wiggle_on(comp):
+        return True
+    am = _apm(comp)
+    if am == &#x27;off&#x27;:
+        return False
+    return True if am == &#x27;loop&#x27; else auto_eff(comp) &lt; 1.0
+
+
+def paint_tick(comp):
+    if comp.path not in BASE:
+        return
+    if wiggle_on(comp):
+        comp.store(&#x27;sg_wig&#x27;, 1)
+        publish(comp)
+        return
+    if comp.fetch(&#x27;sg_wig&#x27;, 0, search=False):
+        comp.store(&#x27;sg_wig&#x27;, 0)
+        publish(comp)
+    if _apm(comp) == &#x27;off&#x27;:
+        if comp.fetch(&#x27;sg_auto&#x27;, 0, search=False):
+            comp.store(&#x27;sg_auto&#x27;, 0)
+            publish(comp)
+        return
+    e = auto_eff(comp)
+    comp.store(&#x27;sg_auto&#x27;, 1)
+    if comp.fetch(&#x27;sg_e&#x27;, -1.0, search=False) != e:
+        comp.store(&#x27;sg_e&#x27;, e)
+        publish(comp)
+
+
+def paint_restart(comp):
+    comp.store(&#x27;sg_t0&#x27;, absTime.seconds)
+    comp.store(&#x27;sg_e&#x27;, -1.0)
+    publish(comp)
+
+
+def publish(comp, cook=True):
+    &quot;&quot;&quot;Coverage + Slap + orden de dibujo sobre lo colocado → DATA (lo que lee sticker_chop).&quot;&quot;&quot;
+    B = BASE.get(comp.path)
+    if B is None:
+        return
+    n, cols = B[&#x27;n&#x27;], B[&#x27;cols&#x27;]
+    eff = min(1.0, max(0.0, float(pv(comp, &#x27;Coverage&#x27;, 1.0)))) * auto_eff(comp)
+    win = max(0.005, float(pv(comp, &#x27;Slapwindow&#x27;, 0.08)))
+    rank = _rank(comp, B)
+    t = np.clip((eff * (1.0 + win) - rank) / win, 0.0, 1.0)
+    t = np.where(B[&#x27;keep&#x27;], t, 0.0)
+    if str(pv(comp, &#x27;Slapstyle&#x27;, &#x27;pop&#x27;)) == &#x27;slap&#x27;:
+        sc = np.where(t &gt; 1e-3, 1.0 + (float(pv(comp, &#x27;Slapsize&#x27;, 1.8)) - 1.0) * (1.0 - t) ** 3, 0.0)
+    else:
+        c1 = 1.70158 * float(pv(comp, &#x27;Slapovershoot&#x27;, 0.1)) / 0.1
+        u = t - 1.0
+        sc = np.where(t &gt; 0.0, np.maximum(1.0 + (c1 + 1.0) * u ** 3 + c1 * u ** 2, 0.0), 0.0)
+    sc = np.maximum(sc, 1e-3)
+    spin = np.radians(float(pv(comp, &#x27;Slapspin&#x27;, 25.0))) * (1.0 - t) ** 2 * B[&#x27;sgn&#x27;] * (t &gt; 0.0)
+    od = str(pv(comp, &#x27;Order&#x27;, &#x27;placed&#x27;))
+    shuf = int(comp.fetch(&#x27;sg_shuf&#x27;, 0, search=False) or 0)
+    if shuf &gt; 0:
+        order = np.random.default_rng(int(pv(comp, &#x27;Seed&#x27;, 1)) * 17 + 3 + shuf * 977).permutation(n)
+    elif od == &#x27;smallontop&#x27;:
+        order = np.argsort(-B[&#x27;size&#x27;], kind=&#x27;stable&#x27;)
+    elif od == &#x27;largeontop&#x27;:
+        order = np.argsort(B[&#x27;size&#x27;], kind=&#x27;stable&#x27;)
+    elif od == &#x27;random&#x27; and str(pv(comp, &#x27;Mode&#x27;, &#x27;random&#x27;)) != &#x27;random&#x27;:
+        order = np.random.default_rng(int(pv(comp, &#x27;Seed&#x27;, 1)) * 17 + 3).permutation(n)
+    else:
+        order = np.argsort(B[&#x27;seq&#x27;], kind=&#x27;stable&#x27;)
+    out = dict(cols)
+    if shuf &gt; 0:
+        pm = np.random.default_rng(int(pv(comp, &#x27;Seed&#x27;, 1)) * 19 + 5 + shuf * 389).permutation(n)
+        out[&#x27;cx&#x27;], out[&#x27;cy&#x27;] = cols[&#x27;cx&#x27;][pm], cols[&#x27;cy&#x27;][pm]
+    wr, ws = wiggle_terms(comp, B)
+    out[&#x27;sw&#x27;] = cols[&#x27;sw&#x27;] * sc * ws
+    out[&#x27;sh&#x27;] = cols[&#x27;sh&#x27;] * sc * ws
+    out[&#x27;rot&#x27;] = cols[&#x27;rot&#x27;] + spin + wr
+    DATA[comp.path] = {k: np.ascontiguousarray(v[order], np.float32) for k, v in out.items()}
+    if cook:
+        sc_ = comp.op(&#x27;sticker_chop&#x27;)
+        if sc_ is not None:
+            sc_.cook(force=True)
+        wake(comp)
+# --- fin pintado ---
+
+
+# --- acabado ----------------------------------------------------------------
+def wiggle_on(comp):
+    return float(pv(comp, &#x27;Wiggleamount&#x27;, 0.0)) &gt; 0.0 or float(pv(comp, &#x27;Wigglescale&#x27;, 0.0)) &gt; 0.0 or live_on(comp)
+
+
+def wiggle_terms(comp, B):
+    &quot;&quot;&quot;(giro extra en rad, factor de escala) por pegatina; fase propia, a Wiggle Speed Hz.&quot;&quot;&quot;
+    n = B[&#x27;n&#x27;]
+    if not wiggle_on(comp):
+        return 0.0, 1.0
+    ph = B.get(&#x27;ph&#x27;)
+    if ph is None or ph.shape != (4, n):
+        rr = np.random.default_rng(int(pv(comp, &#x27;Seed&#x27;, 1)) * 53 + 11)
+        ph = B[&#x27;ph&#x27;] = rr.random((4, n))
+    t = absTime.seconds * float(pv(comp, &#x27;Wigglespeed&#x27;, 0.6))
+    rot = np.radians(float(pv(comp, &#x27;Wiggleamount&#x27;, 0.0))) * np.sin(2.0 * np.pi * (t + ph[0]))
+    sc = 1.0 + float(pv(comp, &#x27;Wigglescale&#x27;, 0.0)) * np.sin(2.0 * np.pi * (t * 1.37 + ph[1]))
+    pr, ps = pulse_terms(comp, B, ph)
+    return rot + pr, sc * ps
+# --- fin acabado ---
+
+
+# --- tempo ------------------------------------------------------------------
+MODN = (&#x27;Coverage&#x27;, &#x27;Gloss&#x27;, &#x27;Shadowopacity&#x27;, &#x27;Shadowdist&#x27;, &#x27;Wiggleamount&#x27;, &#x27;Wigglescale&#x27;, &#x27;Pulsesize&#x27;, &#x27;Pulsespin&#x27;)
+
+
+def am(comp):
+    return comp.op(&#x27;audiomod&#x27;).module
+
+
+def rate(comp):
+    if not pv(comp, &#x27;Animate&#x27;, True):
+        return 0.0
+    m = pv(comp, &#x27;Sync&#x27;, &#x27;timeline&#x27;)
+    if m == &#x27;manual&#x27;:
+        return max(float(pv(comp, &#x27;Bpm&#x27;, 124.0)), 1.0) / 60.0
+    if m == &#x27;free&#x27;:
+        return 1.0
+    try:
+        return float(op(&#x27;/local/time&#x27;).par.tempo.eval()) / 60.0
+    except Exception:
+        return 2.0
+
+
+def bps(comp):
+    return rate(comp)
+
+
+def beats(comp):
+    n = comp.op(&#x27;null_beats&#x27;)
+    return float(n[0].eval()) if n is not None and n.numChans else 0.0
+
+
+def val(comp, name):
+    return comp.op(&#x27;audiomod&#x27;).module.val(comp, name)
+
+
+def event(comp, every, hit):
+    &quot;&quot;&quot;(nº de disparo, fase 0..1 en intervalos de Every). Con golpe: el nº de golpe y el tiempo desde él; sin audio, beats.&quot;&quot;&quot;
+    ev = max(float(every), 0.0625)
+    if hit and am(comp).hits_live(comp):
+        since = am(comp).hit_age(comp) * rate(comp)
+        return am(comp).hit_count(comp), min(max(since / ev, 0.0), 1.0)
+    b = beats(comp) / ev
+    k = math.floor(b)
+    return int(k), b - k
+
+
+def live_on(comp):
+    &quot;&quot;&quot;¿Algo se mueve solo? Pulse o un slot de Modulate sobre alguno de los destinos.&quot;&quot;&quot;
+    if str(pv(comp, &#x27;Pulseon&#x27;, &#x27;off&#x27;)) != &#x27;off&#x27;:
+        return True
+    a = comp.op(&#x27;audiomod&#x27;)
+    if a is not None:
+        for n in MODN:
+            if a.module.mod_slot(comp, n):
+                return True
+    return False
+
+
+def pulse_terms(comp, B, ph):
+    mode = str(pv(comp, &#x27;Pulseon&#x27;, &#x27;off&#x27;))
+    if mode == &#x27;off&#x27;:
+        return 0.0, 1.0
+    k, f = event(comp, pv(comp, &#x27;Pulseevery&#x27;, 1.0), mode == &#x27;hit&#x27;)
+    d = max(float(pv(comp, &#x27;Pulsedecay&#x27;, 0.35)), 0.05)
+    p = f - float(pv(comp, &#x27;Pulsestagger&#x27;, 0.0)) * 0.5 * ph[2]
+    env = np.where(p &lt; 0.0, 0.0, np.maximum(0.0, 1.0 - p / d) ** 2)
+    sgn = np.where(ph[3] &lt; 0.5, -1.0, 1.0)
+    rot = np.radians(float(pv(comp, &#x27;Pulsespin&#x27;, 0.0))) * env * sgn
+    sc = 1.0 + float(pv(comp, &#x27;Pulsesize&#x27;, 0.15)) * env
+    return rot, sc
+
+
+def trig_idx(comp):
+    mode = str(pv(comp, &#x27;Rerollon&#x27;, &#x27;off&#x27;))
+    ev = max(float(pv(comp, &#x27;Rerollevery&#x27;, 4.0)), 0.0625)
+    nh = max(int(pv(comp, &#x27;Rerollhits&#x27;, 1)), 1)
+    bi = hi = 0
+    if mode in (&#x27;beat&#x27;, &#x27;both&#x27;):
+        bi = math.floor(beats(comp) / ev)
+    if mode in (&#x27;hit&#x27;, &#x27;both&#x27;):
+        if am(comp).hits_live(comp):
+            hi = am(comp).hit_count(comp) // nh
+        else:
+            bi = math.floor(beats(comp) / ev)
+    return (mode, int(bi), int(hi))
+
+
+def fire(comp):
+    what = str(pv(comp, &#x27;Rerollwhat&#x27;, &#x27;reroll&#x27;))
+    if what in (&#x27;reroll&#x27;, &#x27;both&#x27;):
+        comp.store(&#x27;sg_shuf&#x27;, 0)
+        comp.par.Seed = int(comp.par.Seed.eval()) + 1
+    if what == &#x27;shuffle&#x27;:
+        comp.store(&#x27;sg_shuf&#x27;, int(comp.fetch(&#x27;sg_shuf&#x27;, 0, search=False) or 0) + 1)
+        publish(comp)
+    if what == &#x27;repaint&#x27;:
+        comp.store(&#x27;sg_rp&#x27;, 1)
+        paint_restart(comp)
+    if what == &#x27;both&#x27;:
+        comp.store(&#x27;sg_rp&#x27;, 1)
+        run(&quot;op(args[0]).op(&#x27;util&#x27;).module.paint_restart(op(args[0]))&quot;, comp.path, delayFrames=2)
+
+
+def events_tick(comp):
+    if str(pv(comp, &#x27;Rerollon&#x27;, &#x27;off&#x27;)) == &#x27;off&#x27;:
+        if comp.fetch(&#x27;sg_ev&#x27;, None, search=False) is not None:
+            comp.unstore(&#x27;sg_ev&#x27;)
+        return
+    idx = trig_idx(comp)
+    last = comp.fetch(&#x27;sg_ev&#x27;, None, search=False)
+    comp.store(&#x27;sg_ev&#x27;, idx)
+    if last is None or last[0] != idx[0] or idx == last:
+        return
+    fire(comp)
+# --- fin tempo ---
+
+
+# --- mitades ----------------------------------------------------------------
+HCW, HCH = 640, 80                             # celda de cada mitad (Two Arcs)
+# --- fin mitades ---
+
+
+# --- pegatinas --------------------------------------------------------------
+def perimeter(a, b):
+    h = 3.0 * (a + b) - np.sqrt((3.0 * a + b) * (a + 3.0 * b))
+    return math.pi * h
+
+
+def compose(comp):
+    W, H = canvas(comp)
+    short = float(min(W, H))
+    n = int(pv(comp, &#x27;Count&#x27;, 40))
+    rng = np.random.default_rng(int(pv(comp, &#x27;Seed&#x27;, 1)) * 7919 + 13)
+    shapes = [s for s in SHAPES if pv(comp, &#x27;Sh&#x27; + s, True)] or [&#x27;circle&#x27;]
+    bank = text_bank(comp)
+    rows = [k for k in range(6) if bank[&#x27;M&#x27;][k] is not None]
+    slots = gfx_slots(comp)
+    # sorteos (mismo orden que la 0.1.0 y la 0.2.0; los nuevos, al final)
+    sidx = rng.integers(0, len(shapes), n)
+    smin, smax = float(pv(comp, &#x27;Sizemin&#x27;, 0.12)), float(pv(comp, &#x27;Sizemax&#x27;, 0.28))
+    size = rng.uniform(min(smin, smax), max(smin, smax), n) * short
+    amin, amax = float(pv(comp, &#x27;Aspectmin&#x27;, 0.7)), float(pv(comp, &#x27;Aspectmax&#x27;, 1.5))
+    asp = np.exp(rng.uniform(math.log(max(min(amin, amax), 0.05)), math.log(max(amin, amax)), n))
+    has_text = (rng.random(n) &lt; float(pv(comp, &#x27;Textchance&#x27;, 0.8))) if rows else np.zeros(n, bool)
+    trow = np.full(n, -1, int)
+    if rows:
+        trow[has_text] = np.array(rows)[rng.integers(0, len(rows), int(has_text.sum()))]
+    jit = rng.uniform(0.9, 1.25, n)
+    mg = float(pv(comp, &#x27;Margin&#x27;, 0.02)) * short
+    cx = rng.uniform(mg, max(W - mg, mg + 1.0), n)
+    cy = rng.uniform(mg, max(H - mg, mg + 1.0), n)
+    rmax = float(pv(comp, &#x27;Rotmax&#x27;, 25.0))
+    rot = rng.uniform(-rmax, rmax, n)
+    ech = rng.random(n) &lt; float(pv(comp, &#x27;Edgechance&#x27;, 1.0))
+    nc = int(pv(comp, &#x27;Ncolors&#x27;, 5))
+    ci = rng.integers(0, nc, n)
+    if nc &gt; 1:
+        for i in range(1, n):
+            if ci[i] == ci[i - 1]:
+                ci[i] = (ci[i] + 1 + int(rng.integers(0, nc - 1))) % nc
+    var = rng.random(n) * 0.99
+    sr = rng.random(n)                                   # 0.2.0
+    gr = rng.random(n)
+    gj = rng.integers(0, 1 &lt;&lt; 20, n)
+    alt = rng.integers(0, 1 &lt;&lt; 20, n)
+    lr = rng.random(n)                                   # 0.3.0: disposición, pareja Arch + Arc Bottom, borde
+    pr = rng.random(n)
+    pj = rng.integers(0, 1 &lt;&lt; 20, n)
+    br = rng.random(n)
+    bs = rng.integers(0, 1 &lt;&lt; 20, n)
+    bk = rng.integers(0, 1 &lt;&lt; 20, n)
+    names = [shapes[i] for i in sidx]
+    shp = np.array([SHAPES.index(s) for s in names], dtype=np.float32)
+    # disposición de cada pegatina con texto: sorteo con los pesos entre las que caben en su forma
+    wts = [max(0.0, float(pv(comp, LAYPAR[l], LAYDEF[l]))) for l in range(8)]
+    pair = float(pv(comp, &#x27;Pairchance&#x27;, 0.4))
+    lay = np.zeros(n, int)
+    row2 = np.full(n, -1, int)
+    for i in range(n):
+        if trow[i] &lt; 0:
+            continue
+        cand = [l for l in range(8) if wts[l] &gt; 0.0 and (COMPAT[l] is None or names[i] in COMPAT[l])]
+        tot = sum(wts[l] for l in cand)
+        pick = 0
+        if tot &gt; 0.0:
+            u, acc = lr[i] * tot, 0.0
+            pick = cand[-1]
+            for l in cand:
+                acc += wts[l]
+                if u &lt; acc:
+                    pick = l
+                    break
+        lay[i] = pick
+        if pick == 1 and pr[i] &lt; pair:
+            row2[i] = rows[int(pj[i]) % len(rows)]
+    split = np.zeros(n, bool)                                          # &quot;|&quot; como dos arcos (0.6.1)
+    pm = str(pv(comp, &#x27;Pipemode&#x27;, &#x27;lines&#x27;))
+    if pm != &#x27;lines&#x27;:
+        sr2 = np.random.default_rng(int(pv(comp, &#x27;Seed&#x27;, 1)) * 71 + 3).random(n)
+        pc = 1.0 if pm == &#x27;arcs&#x27; else float(pv(comp, &#x27;Pipearcchance&#x27;, 0.5))
+        for i in range(n):
+            k = trow[i]
+            if k &gt;= 0 and bank[&#x27;H&#x27;][k] is not None and sr2[i] &lt; pc and (COMPAT[1] is None or names[i] in COMPAT[1]):
+                split[i] = True
+                lay[i] = 1
+                row2[i] = -1
+    # gráfico: no con Wave / Diagonal / Stacked / Vertical; en Straight solo donde cabe una caja alta
+    has_g = (gr &lt; float(pv(comp, &#x27;Gfxchance&#x27;, 0.0))) &amp; (len(slots) &gt; 0)
+    gsel = np.array([slots[int(j) % len(slots)] for j in gj], int) if slots else np.zeros(n, int)
+    for i in range(n):
+        nm = names[i]
+        wf, hf = TBOX.get(nm, (0.9, 0.9))
+        if has_g[i] and trow[i] &gt;= 0:
+            if lay[i] in (3, 5, 6, 7) or (lay[i] == 0 and (hf &lt; 0.48 or wf &lt; 0.5)):
+                has_g[i] = False
+        if nm in UNIT:
+            asp[i] = 1.0
+        elif trow[i] &gt;= 0:
+            k = trow[i]
+            if lay[i] in (1, 2, 4):
+                asp[i] = 1.0
+            elif lay[i] == 3:                                           # ondeando: apaisada
+                wk, hk = bank[&#x27;L&#x27;][k]
+                asp[i] = min(max((wk / hk) / 2.2 * (hf / wf) * jit[i], 1.2), 3.2)
+            elif lay[i] == 7:                                           # vertical: alta
+                wk, hk = bank[&#x27;L&#x27;][k]
+                asp[i] = min(max(2.0 * hk / wk * (hf / wf) * jit[i], 0.33), 0.75)
+            elif lay[i] == 6:
+                wk, hk = bank[&#x27;S&#x27;][k]
+                asp[i] = min(max(0.75 * (hf / wf) * (wk / max(hk, 1.0)) * jit[i], 0.55), 1.5)
+            elif lay[i] == 5:
+                wk, hk = bank[&#x27;M&#x27;][k]
+                asp[i] = min(max(0.5 * (hf / wf) * (wk / max(hk, 1.0)) * jit[i], 0.9), 1.6)
+            elif has_g[i]:
+                asp[i] = min(max(asp[i], 0.85), 1.25)
+            else:                                                       # el texto manda en el aspecto
+                wk, hk = bank[&#x27;M&#x27;][k]
+                asp[i] = min(max(0.75 * (hf / wf) * (wk / max(hk, 1.0)) * jit[i], 1.0), 3.4)
+    w = size * np.sqrt(asp)
+    h = size / np.sqrt(asp)
+    snap = float(pv(comp, &#x27;Rotsnap&#x27;, 0.0))
+    if snap &gt; 0.0:
+        rot = np.round(rot / snap) * snap
+    rot = np.radians(rot)
+    cx, cy, w, h, size, seq, keep, pinfo = place(comp, W, H, cx, cy, w, h, rot, size)
+    # borde de la forma (dientes)
+    etype = [&#x27;none&#x27;, &#x27;zigzag&#x27;, &#x27;scallop&#x27;, &#x27;wavy&#x27;].index(pv(comp, &#x27;Edge&#x27;, &#x27;none&#x27;))
+    edg = np.zeros(n, np.float32)
+    per = perimeter(w / 2.0, h / 2.0)
+    tooth = np.maximum(float(pv(comp, &#x27;Edgesize&#x27;, 0.14)) * np.minimum(w, h), 4.0)
+    nt = np.clip(np.round(per / tooth), 6, 120).astype(np.float32)
+    for i in range(n):
+        if etype and ech[i] and names[i] in EDGEABLE:
+            edg[i] = etype
+    # color
+    pal = np.array([[pv(comp, &#x27;Color%dr&#x27; % k, 0.5), pv(comp, &#x27;Color%dg&#x27; % k, 0.5), pv(comp, &#x27;Color%db&#x27; % k, 0.5)]
+                    for k in range(1, nc + 1)], np.float32)
+    fill = pal[ci]
+    im = pv(comp, &#x27;Inkmode&#x27;, &#x27;auto&#x27;)
+    if im == &#x27;black&#x27;:
+        ink = np.tile(np.array([0.04, 0.04, 0.04], np.float32), (n, 1))
+    elif im == &#x27;white&#x27;:
+        ink = np.tile(np.array([0.97, 0.97, 0.94], np.float32), (n, 1))
+    elif im == &#x27;custom&#x27;:
+        ink = np.tile(np.array([pv(comp, &#x27;Inkcolorr&#x27;, 0.04), pv(comp, &#x27;Inkcolorg&#x27;, 0.04), pv(comp, &#x27;Inkcolorb&#x27;, 0.04)], np.float32), (n, 1))
+    else:
+        lum = fill @ np.array([0.2126, 0.7152, 0.0722], np.float32)
+        ink = np.where((lum &gt; 0.45)[:, None], np.array([0.04, 0.04, 0.04], np.float32), np.array([0.97, 0.97, 0.94], np.float32))
+    # borde de la pegatina: estilo + 8 x color
+    bmode = str(pv(comp, &#x27;Border&#x27;, &#x27;none&#x27;))
+    bcode = np.zeros(n, int)
+    if bmode != &#x27;none&#x27;:
+        on = br &lt; float(pv(comp, &#x27;Borderchance&#x27;, 0.7))
+        if bmode == &#x27;mixed&#x27;:
+            bst = 1 + (bs % 4)
+        else:
+            bst = np.full(n, [&#x27;solid&#x27;, &#x27;inset&#x27;, &#x27;double&#x27;, &#x27;dashed&#x27;].index(bmode) + 1)
+        cmode = str(pv(comp, &#x27;Bordercolor&#x27;, &#x27;ink&#x27;))
+        if cmode == &#x27;palette&#x27; and nc &gt; 1:
+            bcl = 3 + (ci + 1 + (bk % (nc - 1))) % nc
+        elif cmode == &#x27;palette&#x27;:
+            bcl = np.zeros(n, int)
+        else:
+            bcl = np.full(n, {&#x27;ink&#x27;: 0, &#x27;white&#x27;: 1, &#x27;custom&#x27;: 2}.get(cmode, 0))
+        bcode = np.where(on, bst + 8 * bcl, 0)
+    cutm = np.zeros(n, int)
+    if float(pv(comp, &#x27;Cutmargin&#x27;, 0.0)) &gt; 0.0:
+        cutm = (np.random.default_rng(int(pv(comp, &#x27;Seed&#x27;, 1)) * 61 + 9).random(n) &lt; float(pv(comp, &#x27;Cutchance&#x27;, 1.0))).astype(int)
+    bcode = bcode + 256 * cutm
+    # código de contenido: fila + 8 x disposición + 64 x estilo + 128 x (fila 2 + 1) + 1024 x (casilla + 1) + variación
+    och = float(pv(comp, &#x27;Outlinechance&#x27;, 0.5))
+    sty = np.zeros(n, int)
+    for i in range(n):
+        if trow[i] &gt;= 0:
+            sv = row_style(comp, trow[i])
+            sty[i] = 1 if (sv == 1 or (sv == 2 and sr[i] &lt; och)) else 0
+    gcode = np.where(has_g, gsel + 1, 0)
+    code = (trow + 1) + (lay &lt;&lt; 3) + (sty &lt;&lt; 6) + ((row2 + 1) &lt;&lt; 7) + (gcode &lt;&lt; 10) + (split.astype(int) &lt;&lt; 15)
+    tc = code.astype(np.float64) + var
+    # orden de dibujo
+    cols = {&#x27;cx&#x27;: cx, &#x27;cy&#x27;: cy, &#x27;sw&#x27;: w, &#x27;sh&#x27;: h, &#x27;rot&#x27;: rot, &#x27;shp&#x27;: shp, &#x27;edg&#x27;: edg, &#x27;nt&#x27;: nt,
+            &#x27;fr&#x27;: fill[:, 0], &#x27;fg&#x27;: fill[:, 1], &#x27;fb&#x27;: fill[:, 2], &#x27;fa&#x27;: bcode,
+            &#x27;ir&#x27;: ink[:, 0], &#x27;ig&#x27;: ink[:, 1], &#x27;ib&#x27;: ink[:, 2], &#x27;tc&#x27;: tc}
+    BASE[comp.path] = {&#x27;cols&#x27;: cols, &#x27;size&#x27;: size, &#x27;seq&#x27;: seq, &#x27;keep&#x27;: keep, &#x27;n&#x27;: n, &#x27;info&#x27;: pinfo,
+                       &#x27;sgn&#x27;: np.where(np.random.default_rng(int(pv(comp, &#x27;Seed&#x27;, 1)) * 7 + 1).random(n) &lt; 0.5, -1.0, 1.0)}
+    publish(comp, False)
+    # uTD: textos (18), paleta (8), borde (1)
+    td = np.zeros((39, 4), np.float32)
+    td[:18] = bank[&#x27;data&#x27;][:18]
+    td[27:39] = bank[&#x27;data&#x27;][18:30]
+    for j in range(8):
+        td[18 + j, :3] = (pv(comp, &#x27;Color%dr&#x27; % (j + 1), 0.5), pv(comp, &#x27;Color%dg&#x27; % (j + 1), 0.5), pv(comp, &#x27;Color%db&#x27; % (j + 1), 0.5))
+    td[26] = (float(pv(comp, &#x27;Borderwidth&#x27;, 0.05)), pv(comp, &#x27;Bordercustomr&#x27;, 1.0), pv(comp, &#x27;Bordercustomg&#x27;, 1.0), pv(comp, &#x27;Bordercustomb&#x27;, 1.0))
+    TDARR[comp.path] = td
+    nt_, ng_, nb_ = int((trow &gt;= 0).sum()), int(has_g.sum()), int(((bcode % 256) &gt; 0).sum())
+    set_state(comp, &#x27;stickers&#x27;, n)
+    set_state(comp, &#x27;withtext&#x27;, nt_)
+    set_state(comp, &#x27;withgfx&#x27;, ng_)
+    tdc = comp.op(&#x27;textdata&#x27;)
+    if tdc is not None:
+        tdc.cook(force=True)
+    sc = comp.op(&#x27;sticker_chop&#x27;)
+    if sc is not None:
+        sc.cook(force=True)
+    set_ro(comp, &#x27;Status&#x27;, &#x27;%d stickers · %d text · %d graphic · %d border · %d shapes&#x27; % (n, nt_, ng_, nb_, len(shapes)) + pinfo)
+    set_ro(comp, &#x27;Gfxinfo&#x27;, GFX[comp.path][&#x27;info&#x27;])
+    comp.store(&#x27;sg_key&#x27;, watch_key(comp))
+    wake(comp)
+
+
+def fill(scriptOp):
+    &quot;&quot;&quot;onCook de sticker_chop: una muestra por pegatina.&quot;&quot;&quot;
+    comp = scriptOp.parent()
+    a = DATA.get(comp.path)
+    scriptOp.clear()
+    scriptOp.isTimeSlice = False
+    if a is None:
+        scriptOp.numSamples = 1
+        for blk in CHANS:
+            for ch in blk:
+                scriptOp.appendChan(ch)
+        return
+    scriptOp.numSamples = len(a[&#x27;cx&#x27;])
+    for blk in CHANS:
+        for ch in blk:
+            scriptOp.appendChan(ch).copyNumpyArray(a[ch])
+
+
+def moving(comp):
+    return paint_running(comp)
+
+
+def wake(comp, frames=4):
+    &quot;&quot;&quot;Render en vivo unos frames (los uniforms del GLSL MAT se evalúan una vez por frame) y luego congelado.&quot;&quot;&quot;
+    c = comp.op(&#x27;cache_out&#x27;)
+    if c is not None and not c.par.active.eval():
+        c.par.active = True
+    cur = comp.fetch(&#x27;sg_live&#x27;, None, search=False)
+    comp.store(&#x27;sg_live&#x27;, max(cur or 0, absTime.frame + frames))
+
+
+def watch_key(comp):
+    return (canvas(comp),)
+
+
+def tick(comp):
+    events_tick(comp)
+    paint_tick(comp)
+    if comp.fetch(&#x27;sg_key&#x27;, None, search=False) != watch_key(comp) or comp.path not in DATA:
+        compose(comp)
+    live = comp.fetch(&#x27;sg_live&#x27;, None, search=False)
+    c = comp.op(&#x27;cache_out&#x27;)
+    if moving(comp):
+        if c is not None and not c.par.active.eval():
+            c.par.active = True
+    elif live is not None and absTime.frame &gt;= live and c is not None:
+        if c.par.active.eval():
+            c.cook(force=True)
+            c.par.active = False
+        comp.unstore(&#x27;sg_live&#x27;)
+
+
+def init(comp):
+    MEAS.clear()
+    compose(comp)
+</pre></details><details class="fold src" id="src-gfx_cb"><summary><code>gfx_cb</code> <small>python · 10 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python">def onSetupParameters(scriptOp):
+    return
+
+def onPulse(par):
+    return
+
+def onCook(scriptOp):
+    op(&#x27;util&#x27;).module.fill_gfx(scriptOp)
+    return
+</pre></details><details class="fold src" id="src-exec_frame"><summary><code>exec_frame</code> <small>python · 30 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python">def onStart():
+    op(&#x27;util&#x27;).module.init(parent())
+    return
+
+def onCreate():
+    op(&#x27;util&#x27;).module.init(parent())
+    return
+
+def onExit():
+    return
+
+def onFrameStart(frame):
+    op(&#x27;util&#x27;).module.tick(parent())
+    return
+
+def onFrameEnd(frame):
+    return
+
+def onPlayStateChange(state):
+    return
+
+def onDeviceChange():
+    return
+
+def onProjectPreSave():
+    return
+
+def onProjectPostSave():
+    return
+</pre></details><details class="fold src" id="src-param_exec"><summary><code>param_exec</code> <small>python · 79 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python">import re
+UNI = (&#x27;Cutcolorr&#x27;, &#x27;Cutcolorg&#x27;, &#x27;Cutcolorb&#x27;, &#x27;Shadowopacity&#x27;, &#x27;Shadowdist&#x27;, &#x27;Shadowblur&#x27;, &#x27;Shadowangle&#x27;, &#x27;Gloss&#x27;)
+LIGHT = (&#x27;Coverage&#x27;, &#x27;Coverageorder&#x27;, &#x27;Slapstyle&#x27;, &#x27;Slapovershoot&#x27;, &#x27;Slapsize&#x27;, &#x27;Slapwindow&#x27;,
+         &#x27;Slapspin&#x27;, &#x27;Autopaint&#x27;, &#x27;Paintseconds&#x27;, &#x27;Painthold&#x27;, &#x27;Order&#x27;,
+         &#x27;Wiggleamount&#x27;, &#x27;Wigglescale&#x27;, &#x27;Wigglespeed&#x27;,
+         &#x27;Pulseon&#x27;, &#x27;Pulseevery&#x27;, &#x27;Pulsesize&#x27;, &#x27;Pulsespin&#x27;, &#x27;Pulsedecay&#x27;, &#x27;Pulsestagger&#x27;)
+SKIP = (&#x27;Status&#x27;, &#x27;Version&#x27;, &#x27;Module&#x27;, &#x27;Docs&#x27;)
+IGN = (&#x27;Animate&#x27;, &#x27;Sync&#x27;, &#x27;Bpm&#x27;, &#x27;Rerollon&#x27;, &#x27;Rerollwhat&#x27;, &#x27;Rerollevery&#x27;, &#x27;Rerollhits&#x27;)
+MODRX = re.compile(r&#x27;^(M[0-9].*|Audio.*|Modtrigger|Lowsplit|Highsplit|Lowtrim|Midtrim|Hightrim|Hit.*)$&#x27;)
+
+def onValueChange(par, prev):
+    if par.name in SKIP or par.readOnly:
+        return
+    u = op(&#x27;util&#x27;).module
+    c = parent()
+    if par.name == &#x27;Palette&#x27;:
+        if par.eval() != &#x27;pick&#x27;:
+            u.load_palette(c, par.eval())
+            par.val = &#x27;pick&#x27;
+        return
+    if par.name == &#x27;Shapeset&#x27;:
+        if par.eval() != &#x27;pick&#x27;:
+            u.load_shapes(c, par.eval())
+            par.val = &#x27;pick&#x27;
+        return
+    if par.name in IGN or MODRX.match(par.name):
+        u.wake(c)
+        return
+    if par.name in UNI:
+        u.wake(c)
+        return
+    if par.name in LIGHT:
+        if par.name == &#x27;Autopaint&#x27;:
+            c.store(&#x27;sg_rp&#x27;, 0)
+            u.paint_restart(c)
+        elif par.name == &#x27;Order&#x27;:
+            c.store(&#x27;sg_shuf&#x27;, 0)
+            u.publish(c)
+        else:
+            u.publish(c)
+        return
+    u.compose(c)
+    return
+
+def onPulse(par):
+    u = op(&#x27;util&#x27;).module
+    c = parent()
+    if par.name == &#x27;Reroll&#x27;:
+        c.par.Seed = c.par.Seed.eval() + 1
+    elif par.name == &#x27;Palprev&#x27;:
+        u.step_palette(c, -1)
+    elif par.name == &#x27;Palnext&#x27;:
+        u.step_palette(c, 1)
+    elif par.name == &#x27;Gfxrefresh&#x27;:
+        u.gfx_refresh(c)
+    elif par.name == &#x27;Shrand&#x27;:
+        u.randomize_shapes(c)
+    elif par.name == &#x27;Paintrestart&#x27;:
+        c.store(&#x27;sg_rp&#x27;, 0)
+        u.paint_restart(c)
+    elif par.name == &#x27;Resync&#x27;:
+        if c.par.Sync.eval() == &#x27;timeline&#x27;:
+            op(&#x27;libclock&#x27;).module.resync()
+        else:
+            op(&#x27;beat_speed&#x27;).par.resetpulse.pulse()
+    return
+
+def onValuesChanged(changes):
+    return
+
+def onExpressionChange(par, val, prev):
+    return
+
+def onExportChange(par, val, prev):
+    return
+
+def onEnableChange(par, val, prev):
+    return
+</pre></details><details class="fold src" id="src-sticker_cb"><summary><code>sticker_cb</code> <small>python · 10 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python">def onSetupParameters(scriptOp):
+    return
+
+def onPulse(par):
+    return
+
+def onCook(scriptOp):
+    op(&#x27;util&#x27;).module.fill(scriptOp)
+    return
+</pre></details><details class="fold src" id="src-textdata_cb"><summary><code>textdata_cb</code> <small>python · 10 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python">def onSetupParameters(scriptOp):
+    return
+
+def onPulse(par):
+    return
+
+def onCook(scriptOp):
+    op(&#x27;util&#x27;).module.fill_textdata(scriptOp)
+    return
+</pre></details><details class="fold src" id="src-sticker_pixel"><summary><code>sticker_pixel</code> <small>glsl · 458 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="glsl">// sticker_mat: forma por distancia (px) + modificador de borde + texto del atlas; salida premultiplicada.
+uniform sampler2D sText;
+uniform vec4 uEdge;      // x = profundidad del borde (x diente), y = profundidad del Burst (0..1)
+uniform vec4 uFit;       // x = ancho del texto (x pegatina), y = alto
+// &lt;b5u&gt;
+uniform vec4 uFin;       // x = margen de corte (px), y = distancia de la sombra (px), z = desenfoque (px), w = opacidad
+uniform vec4 uFin2;      // x = ángulo de la sombra (rad), y = brillo
+uniform vec4 uCut;       // color del corte
+// &lt;/b5u&gt;
+// &lt;b3u&gt;
+uniform sampler2D sGfx;    // atlas de gráficos 1280 x 1280 (5 x 5 casillas de 256), premultiplicado
+uniform sampler2D sStack;  // textos S (palabra por línea), 2 x 3 celdas de 640 x 320
+uniform sampler2D sLine;   // textos L (una línea), 6 celdas de 1280 x 128 apiladas
+uniform vec4 uTD[39];      // [versión * 6 + fila] = (ancho, alto de tinta, tamaño de fuente en px de celda, 0), versión 0 = M, 1 = S, 2 = L;
+                           // 18..25 = paleta; 26 = (ancho del borde x lado corto, color propio RGB)
+uniform vec4 uArch;        // x = abertura máxima del Arch (rad)
+uniform vec4 uGfx;         // x = tamaño del gráfico (x caja), y = teñir los cargados, z = nº de iconos internos, w = grosor del contorno (x fuente)
+// &lt;/b3u&gt;
+
+in Vertex {
+    vec2 loc;
+    flat vec2 hs;
+    flat vec4 shp;       // forma, borde, dientes, código de texto
+    flat vec4 fill;
+    flat vec4 ink;
+    flat float rot;
+} iVert;
+
+out vec4 oFragColor;
+
+const float PI = 3.14159265;
+
+float dot2(vec2 v) { return dot(v, v); }
+float ndot(vec2 a, vec2 b) { return a.x * b.x - a.y * b.y; }
+
+float sdBox(vec2 p, vec2 b)
+{
+    vec2 d = abs(p) - b;
+    return length(max(d, 0.0)) + min(max(d.x, d.y), 0.0);
+}
+
+float sdRBox(vec2 p, vec2 b, float r)
+{
+    r = min(r, min(b.x, b.y));
+    return sdBox(p, b - r) - r;
+}
+
+float sdEll(vec2 p, vec2 ab)
+{
+    float k0 = length(p / ab);
+    float k1 = length(p / (ab * ab));
+    return k0 * (k0 - 1.0) / max(k1, 1e-5);
+}
+
+float sdTri(vec2 p, vec2 p0, vec2 p1, vec2 p2)
+{
+    vec2 e0 = p1 - p0, e1 = p2 - p1, e2 = p0 - p2;
+    vec2 v0 = p - p0, v1 = p - p1, v2 = p - p2;
+    vec2 pq0 = v0 - e0 * clamp(dot(v0, e0) / dot(e0, e0), 0.0, 1.0);
+    vec2 pq1 = v1 - e1 * clamp(dot(v1, e1) / dot(e1, e1), 0.0, 1.0);
+    vec2 pq2 = v2 - e2 * clamp(dot(v2, e2) / dot(e2, e2), 0.0, 1.0);
+    float s = sign(e0.x * e2.y - e0.y * e2.x);
+    vec2 d = min(min(vec2(dot(pq0, pq0), s * (v0.x * e0.y - v0.y * e0.x)),
+                     vec2(dot(pq1, pq1), s * (v1.x * e1.y - v1.y * e1.x))),
+                 vec2(dot(pq2, pq2), s * (v2.x * e2.y - v2.y * e2.x)));
+    return -sqrt(d.x) * sign(d.y);
+}
+
+float sdRhombus(vec2 p, vec2 b)
+{
+    p = abs(p);
+    float h = clamp(ndot(b - 2.0 * p, b) / dot(b, b), -1.0, 1.0);
+    float d = length(p - 0.5 * b * vec2(1.0 - h, 1.0 + h));
+    return d * sign(p.x * b.y + p.y * b.x - b.x * b.y);
+}
+
+float sdHeart(vec2 p)
+{
+    p.x = abs(p.x);
+    if (p.y + p.x &gt; 1.0)
+        return sqrt(dot2(p - vec2(0.25, 0.75))) - sqrt(2.0) / 4.0;
+    return sqrt(min(dot2(p - vec2(0.0, 1.0)), dot2(p - 0.5 * max(p.x + p.y, 0.0)))) * sign(p.x - p.y);
+}
+
+float sdStar(vec2 p, float r, int n, float m)
+{
+    float an = PI / float(n);
+    float en = PI / m;
+    vec2 acs = vec2(cos(an), sin(an));
+    vec2 ecs = vec2(cos(en), sin(en));
+    float bn = mod(atan(p.x, p.y), 2.0 * an) - an;
+    p = length(p) * vec2(cos(bn), abs(sin(bn)));
+    p -= r * acs;
+    p += ecs * clamp(-dot(p, ecs), 0.0, r * acs.y / ecs.y);
+    return length(p) * sign(p.x);
+}
+
+// forma id → distancia con signo en px (negativa dentro), caja de medios lados hs
+float Shape(int id, vec2 p, vec2 hs, float nt, float v)
+{
+    float mn = min(hs.x, hs.y);
+    if (id == 0) return sdEll(p, hs);
+    if (id == 1) return length(p) - mn;
+    if (id == 2) return sdRBox(p, hs, 0.22 * mn);
+    if (id == 3) return sdRBox(p, hs, mn);
+    if (id == 4) {                                             // ticket: muescas a los lados
+        float d = sdRBox(p, hs, 0.10 * mn);
+        float rn = 0.22 * mn;
+        return max(d, -(length(vec2(abs(p.x) - hs.x, p.y)) - rn));
+    }
+    if (id == 5) {                                             // sello: agujeros en el perímetro
+        float s = max(4.0 * (hs.x + hs.y) / max(nt, 6.0), 4.0);
+        float r = 0.30 * s;
+        vec2 q = abs(p);
+        float kx = clamp(floor(q.x / s + 0.5), 0.0, max(floor(hs.x / s - 0.2), 0.0));
+        float ky = clamp(floor(q.y / s + 0.5), 0.0, max(floor(hs.y / s - 0.2), 0.0));
+        float h1 = length(vec2(q.x - kx * s, q.y - hs.y));
+        float h2 = length(vec2(q.x - hs.x, q.y - ky * s));
+        return max(sdBox(p, hs), -(min(h1, h2) - r));
+    }
+    if (id == 6) {                                             // medio círculo / arco
+        float dE = sdEll(p - vec2(0.0, -hs.y), vec2(hs.x, 2.0 * hs.y));
+        return max(dE, -(p.y + hs.y));
+    }
+    if (id == 7) {                                             // triángulo con la punta abajo, redondeado
+        float r = 0.10 * mn;
+        vec2 a = vec2(-hs.x + 1.6 * r, hs.y - 1.2 * r);
+        vec2 b = vec2(hs.x - 1.6 * r, hs.y - 1.2 * r);
+        vec2 c = vec2(0.0, -hs.y + 2.0 * r);
+        return sdTri(p, a, b, c) - r;
+    }
+    if (id == 8) {
+        float r = 0.06 * mn;
+        return sdRhombus(p, hs - vec2(1.5 * r)) - r;
+    }
+    if (id == 9) {                                             // corazón normalizado a la caja
+        vec2 q = vec2(p.x / hs.x * 0.604, (p.y + hs.y) / (2.0 * hs.y) * 1.104);
+        return sdHeart(q) * min(hs.x / 0.604, hs.y / 1.104);
+    }
+    if (id == 10) {                                            // bocadillo: óvalo + cola
+        float f = v &lt; 0.5 ? -1.0 : 1.0;
+        vec2 q = vec2(p.x * f, p.y);
+        float body = sdEll(q - vec2(0.0, 0.22 * hs.y), vec2(hs.x, 0.78 * hs.y));
+        float tail = sdTri(q, vec2(0.10 * hs.x, -0.35 * hs.y), vec2(0.62 * hs.x, -0.25 * hs.y), vec2(0.58 * hs.x, -hs.y));
+        return min(body, tail);
+    }
+    if (id == 11) {                                            // flecha hacia la derecha
+        float body = sdRBox(p - vec2(-0.25 * hs.x, 0.0), vec2(0.75 * hs.x, 0.42 * hs.y), 0.08 * mn);
+        float head = sdTri(p, vec2(0.30 * hs.x, hs.y), vec2(hs.x, 0.0), vec2(0.30 * hs.x, -hs.y));
+        return min(body, head);
+    }
+    if (id == 12) {                                            // estallido
+        int n = int(clamp(nt * 0.5, 8.0, 24.0));
+        float m = mix(float(n), 2.4, uEdge.y);
+        return sdStar(p / hs, 0.96, n, m) * mn;
+    }
+    if (id == 13) {                                            // cruz
+        float r = 0.08 * mn;
+        return min(sdRBox(p, vec2(hs.x, 0.34 * hs.y), r), sdRBox(p, vec2(0.34 * hs.x, hs.y), r));
+    }
+    if (id == 14) {                                            // cinta con la cola en V
+        float d = sdRBox(p, hs, 0.06 * mn);
+        float dn = sdTri(p, vec2(0.62 * hs.x, 0.0), vec2(hs.x + 0.6 * hs.y, 1.3 * hs.y), vec2(hs.x + 0.6 * hs.y, -1.3 * hs.y));
+        return max(d, -dn);
+    }
+    // 15: mancha
+    float ang = atan(p.y / hs.y, p.x / hs.x);
+    float r = 1.0 + 0.10 * sin(3.0 * ang + v * 40.0) + 0.07 * sin(5.0 * ang + v * 17.0 + 1.3) + 0.05 * sin(2.0 * ang + v * 9.0);
+    return (length(p / hs) - r) * mn;
+}
+
+// longitud de arco de la elipse de semiejes ab desde t = 0 hasta t (Simpson, 4 tramos)
+float ArcSpeed(float t, vec2 ab)
+{
+    return sqrt(ab.x * ab.x * sin(t) * sin(t) + ab.y * ab.y * cos(t) * cos(t));
+}
+
+float ArcS(float t, vec2 ab)
+{
+    float h = t / 4.0;
+    float s = ArcSpeed(0.0, ab) + 4.0 * ArcSpeed(h, ab) + 2.0 * ArcSpeed(2.0 * h, ab)
+            + 4.0 * ArcSpeed(3.0 * h, ab) + ArcSpeed(t, ab);
+    return s * h / 3.0;
+}
+
+// caja útil para el texto por forma: (desplazamiento x, y en medios lados, ancho y alto relativos a la caja)
+vec4 TextBox(int id)
+{
+    if (id == 0) return vec4(0.0, 0.0, 0.72, 0.72);
+    if (id == 1) return vec4(0.0, 0.0, 0.74, 0.74);
+    if (id == 2) return vec4(0.0, 0.0, 0.92, 0.92);
+    if (id == 3) return vec4(0.0, 0.0, 0.84, 0.84);
+    if (id == 4) return vec4(0.0, 0.0, 0.80, 0.92);
+    if (id == 5) return vec4(0.0, 0.0, 0.84, 0.84);
+    if (id == 6) return vec4(0.0, -0.28, 0.72, 0.56);
+    if (id == 7) return vec4(0.0, 0.28, 0.56, 0.46);
+    if (id == 8) return vec4(0.0, 0.0, 0.52, 0.52);
+    if (id == 9) return vec4(0.0, 0.12, 0.62, 0.52);
+    if (id == 10) return vec4(0.0, 0.22, 0.74, 0.60);
+    if (id == 11) return vec4(-0.28, 0.0, 0.78, 0.42);
+    if (id == 12) return vec4(0.0, 0.0, 0.62, 0.62);
+    if (id == 13) return vec4(0.0, 0.0, 0.92, 0.34);
+    if (id == 14) return vec4(-0.12, 0.0, 0.74, 0.88);
+    return vec4(0.0, 0.0, 0.80, 0.74);
+}
+
+// &lt;b3h&gt;
+// radio exterior del Ring / Arch (x lado corto) por forma
+float RingOuter(int id)
+{
+    if (id == 0) return 0.84;
+    if (id == 1) return 0.86;
+    if (id == 2) return 0.90;
+    if (id == 3) return 0.84;
+    if (id == 4) return 0.74;
+    if (id == 5) return 0.76;
+    if (id == 12) return 0.60;
+    if (id == 15) return 0.72;
+    return 0.74;
+}
+
+vec2 CellC(int var, int k)
+{
+    if (var == 2) return vec2(640.0, 1248.0 - (float(k) * 128.0 + 64.0));
+    if (var &gt;= 3) return vec2(var == 3 ? 320.0 : 960.0, 480.0 - (float(k) * 80.0 + 40.0));
+    return vec2(float(k % 2) * 640.0 + 320.0, 960.0 - (float(k / 2) * 320.0 + 160.0));
+}
+
+// alfa del texto k (versión var) en la coordenada qc (px de celda desde su centro, y arriba)
+float CellA(int var, int k, vec2 qc, float lod)
+{
+    vec2 cc = CellC(var, k);
+    if (var &gt;= 3) {
+        if (abs(qc.x) &gt; 318.0 || abs(qc.y) &gt; 38.0) return 0.0;
+        return textureLod(sLine, (cc + qc) / vec2(1280.0, 1248.0), lod).a;
+    }
+    if (var == 2) {
+        if (abs(qc.x) &gt; 638.0 || abs(qc.y) &gt; 62.0) return 0.0;
+        return textureLod(sLine, (cc + qc) / vec2(1280.0, 1248.0), lod).a;
+    }
+    if (abs(qc.x) &gt; 318.0 || abs(qc.y) &gt; 158.0) return 0.0;
+    vec2 uv = (cc + qc) / vec2(1280.0, 960.0);
+    if (var == 1) return textureLod(sStack, uv, lod).a;
+    return textureLod(sText, uv, lod).a;
+}
+
+float DrawText(int var, int k, vec2 qc, float lod, int sty, float fs)
+{
+    float a0 = CellA(var, k, qc, lod);
+    if (sty == 1) {                                                      // contorno: borde interior del trazo
+        float rc = max(uGfx.w * fs, 1.2);
+        float mi = a0;
+        for (int i = 0; i &lt; 8; i++) {
+            float t = float(i) * 0.785398;
+            mi = min(mi, CellA(var, k, qc + rc * vec2(cos(t), sin(t)), lod));
+        }
+        a0 -= mi;
+    }
+    return a0;
+}
+// &lt;/b3h&gt;
+void main()
+{
+    TDCheckDiscard();
+    vec2 p = iVert.loc;
+    vec2 hs = iVert.hs;
+    int id = int(iVert.shp.x + 0.5);
+    float edge = iVert.shp.y;
+    float nt = iVert.shp.z;
+    float code = iVert.shp.w;
+    float v = fract(code);
+    int ci = int(floor(code));
+    int krow = (ci &amp; 7) - 1;               // fila de texto (-1 = sin texto)
+    int lay = (ci &gt;&gt; 3) &amp; 7;               // 0 Straight, 1 Arch, 2 Ring, 3 Wave, 4 Arc Bottom, 5 Diagonal, 6 Stacked, 7 Vertical
+    int sty = (ci &gt;&gt; 6) &amp; 1;               // 1 = contorno
+    int krow2 = ((ci &gt;&gt; 7) &amp; 7) - 1;       // segundo texto (Arc Bottom bajo un Arch)
+    int gi = ((ci &gt;&gt; 10) &amp; 31) - 1;
+    bool split = ((ci &gt;&gt; 15) &amp; 1) == 1;      // &quot;|&quot; como dos arcos: mitad A arriba, mitad B abajo               // casilla del gráfico (-1 = sin gráfico)
+    int bcode = int(iVert.fill.a + 0.5);   // borde: estilo + 8 x color + 256 x corte
+    bool cutOn = ((bcode &gt;&gt; 8) &amp; 1) == 1;
+    float rcs = cos(iVert.rot);
+    float rsn = sin(iVert.rot);
+    float d = Shape(id, p, hs, nt, v);
+    if (edge &gt; 0.5 &amp;&amp; id != 12 &amp;&amp; id != 15) {
+        float tt = atan(p.y / hs.y, p.x / hs.x);                         // ángulo paramétrico de la elipse de la caja
+        float per = 2.0 * ArcS(PI, hs);
+        float x = nt * ArcS(tt, hs) / per + v * 7.0;                     // dientes repartidos por longitud de arco
+        float tooth = per / max(nt, 1.0);
+        float depth = uEdge.x * tooth;
+        float w;
+        if (edge &lt; 1.5) w = abs(fract(x) * 2.0 - 1.0);                  // zigzag: punta en 0
+        else if (edge &lt; 2.5) w = 1.0 - abs(sin(PI * x));                // scallop: bultos redondos
+        else w = 0.5 - 0.5 * cos(2.0 * PI * x);                         // wavy
+        d += depth * w;
+    }
+    float g = max(length(vec2(dFdx(d), dFdy(d))), 0.5);
+    float kf = clamp(min(hs.x, hs.y) / 10.0, 0.0, 1.0);          // margen y sombra crecen con la pegatina
+    float mcut = cutOn ? uFin.x * kf : 0.0;
+    float a = clamp(0.5 - (d - mcut) / g, 0.0, 1.0);
+    float bodyA = mcut &gt; 0.0 ? clamp(0.5 - d / g, 0.0, 1.0) : a;
+    float sa = 0.0;
+    if (uFin.w * kf &gt; 0.002) {
+        vec2 so = kf * uFin.y * vec2(cos(uFin2.x), sin(uFin2.x));
+        vec2 sl = vec2(rcs * so.x + rsn * so.y, -rsn * so.x + rcs * so.y);
+        float ds = Shape(id, p - sl, hs, nt, v) - mcut;
+        sa = uFin.w * kf * (1.0 - smoothstep(-uFin.z, uFin.z, ds));
+    }
+    if (a &lt;= 0.002 &amp;&amp; sa &lt;= 0.002) discard;
+    float mn = min(hs.x, hs.y);
+    vec3 col = iVert.fill.rgb;
+
+    // borde de la pegatina (sigue la forma y el modificador de borde)
+    int bst = bcode &amp; 7;
+    if (bst &gt; 0) {
+        int bcl = (bcode &gt;&gt; 3) &amp; 31;
+        float bw = max(uTD[26].x * mn, 1.5);
+        float e = -d;
+        float bc = 0.0;
+        if (bst == 1) {
+            bc = clamp(0.5 + (bw - e) / g, 0.0, 1.0);
+        } else if (bst == 2) {
+            bc = clamp(0.5 - (abs(e - 1.3 * bw) - 0.28 * bw) / g, 0.0, 1.0);
+        } else if (bst == 3) {
+            float b1 = clamp(0.5 + (0.45 * bw - e) / g, 0.0, 1.0);
+            float b2 = clamp(0.5 - (abs(e - 1.15 * bw) - 0.225 * bw) / g, 0.0, 1.0);
+            bc = max(b1, b2);
+        } else {
+            float tt2 = atan(p.y / hs.y, p.x / hs.x);
+            float per2 = 2.0 * ArcS(PI, hs);
+            float nd = 2.0 * max(floor(per2 / (6.8 * bw)), 3.0);
+            float dash = step(fract(nd * ArcS(tt2, hs) / per2), 0.6);
+            bc = clamp(0.5 - (abs(e - 1.3 * bw) - 0.28 * bw) / g, 0.0, 1.0) * dash;
+        }
+        vec3 bcol = bcl == 0 ? iVert.ink.rgb : bcl == 1 ? vec3(0.97, 0.97, 0.94) : bcl == 2 ? uTD[26].yzw : uTD[18 + min(bcl - 3, 7)].xyz;
+        col = mix(col, bcol, bc);
+    }
+
+    // disposición del texto y del gráfico
+    vec4 tb = TextBox(id);
+    vec2 tcen = tb.xy * hs;
+    vec2 tdim = vec2(tb.z * hs.x * 2.0, tb.w * hs.y * 2.0);
+    bool hasT = krow &gt;= 0;
+    bool hasG = gi &gt;= 0;
+    vec2 gC = tcen;
+    float gS = min(tdim.x, tdim.y) * uGfx.x;
+    float tcov = 0.0;
+    if (hasT) {
+        int tvar = lay == 6 ? 1 : (lay == 0 || lay == 5) ? 0 : 2;
+        vec4 td = uTD[tvar * 6 + krow];
+        if (split) {
+            tvar = 3;
+            td = uTD[27 + krow];
+        }
+        vec2 wh = td.xy;
+        float fs = td.z;
+        float sc = 1.0;
+        vec2 qc = vec2(1.0e4);
+        float bul = 0.0;
+        if (lay == 1 || lay == 2 || lay == 4) {
+            float outer = RingOuter(id) * mn;
+            float R;
+            if (lay == 2) {                                              // anillo: da la vuelta entera, repetido con puntos
+                float U = wh.x + wh.y;
+                float nch = wh.x / (0.55 * wh.y);
+                float nrep = clamp(floor(24.0 / (nch + 3.0) + 0.5), 1.0, 4.0);
+                float Lt = nrep * U;
+                R = outer / (1.0 + PI * wh.y / Lt);
+                sc = 2.0 * PI * R / Lt;
+                float xm = mod(atan(p.x, p.y) * R / sc + 0.5 * Lt, U) - 0.5 * U;
+                qc = vec2(xm, (length(p) - R) / sc);
+                bul = clamp(0.5 - (length(vec2(0.5 * U - abs(xm), qc.y)) - 0.11 * wh.y) * sc, 0.0, 1.0);
+                gC = vec2(0.0);
+                gS = 1.30 * (R - 0.5 * wh.y * sc) * uGfx.x;
+            } else {                                                     // arco arriba (1) o abajo (4), con la abertura acotada
+                float hl = 0.30 * mn;
+                R = outer - 0.5 * hl;
+                sc = hl / wh.y;
+                float phi = wh.x * sc / R;
+                if (phi &gt; uArch.x) sc *= uArch.x / phi;
+                if (lay == 1) qc = vec2(atan(p.x, p.y) * R / sc, (length(p) - R) / sc);
+                else qc = vec2(atan(p.x, -p.y) * R / sc, (R - length(p)) / sc);
+                if (krow2 &gt;= 0 || split) {
+                    gC = vec2(0.0);
+                    gS = 1.30 * (R - 0.5 * wh.y * sc) * uGfx.x;
+                } else {
+                    gC = vec2(0.0, (lay == 1 ? -0.10 : 0.10) * mn);
+                    gS = 0.80 * mn * uGfx.x;
+                }
+            }
+        } else if (lay == 3) {                                           // bandera al viento
+            sc = min(0.95 * tdim.x / wh.x, 0.95 * tdim.y / (2.6 * wh.y));
+            vec2 q0 = (p - tcen) / sc;
+            float u = q0.x / wh.x + 0.5;
+            float amp = 0.95 * wh.y * (0.3 + 0.7 * clamp(u, 0.0, 1.0));
+            qc = vec2(q0.x, q0.y - amp * sin(6.2832 * (1.15 * u + v)));
+        } else if (lay == 7) {                                           // vertical, de abajo arriba
+            sc = min(0.92 * tdim.y / wh.x, 0.80 * tdim.x / wh.y);
+            vec2 q0 = p - tcen;
+            qc = vec2(q0.y, -q0.x) / sc;
+        } else if (lay == 5) {                                           // diagonal
+            float th = (v &lt; 0.5 ? -1.0 : 1.0) * (0.30 + 0.30 * fract(v * 7.0));
+            float c_ = cos(th);
+            float s_ = sin(th);
+            sc = min(uFit.x * tdim.x / (wh.x * abs(c_) + wh.y * abs(s_)), uFit.x * tdim.y / (wh.x * abs(s_) + wh.y * abs(c_)));
+            vec2 q0 = p - tcen;
+            qc = vec2(c_ * q0.x + s_ * q0.y, -s_ * q0.x + c_ * q0.y) / sc;
+        } else {                                                         // recto (0) y apilado (6)
+            vec2 tC = tcen;
+            vec2 tD = tdim;
+            if (hasG &amp;&amp; lay == 0) {                                      // gráfico arriba, texto debajo
+                float E = tdim.y;
+                gC = tcen + vec2(0.0, 0.21 * E);
+                gS = min(0.58 * E, tdim.x) * uGfx.x;
+                tC = tcen + vec2(0.0, -0.31 * E);
+                tD = vec2(tdim.x, 0.38 * E);
+            }
+            sc = min(uFit.x * tD.x / max(wh.x, 1.0), uFit.y * tD.y / max(wh.y, 1.0));
+            qc = (p - tC) / sc;
+        }
+        float lod = max(log2(1.0 / max(sc, 1.0e-3)), 0.0);
+        tcov = DrawText(tvar, krow, qc, lod, sty, fs);
+        tcov = max(tcov, bul);
+        if (lay == 1 &amp;&amp; (krow2 &gt;= 0 || split)) {                         // segundo texto: Arc Bottom bajo el Arch
+            vec4 td2 = split ? uTD[33 + krow] : uTD[12 + krow2];
+            float outer2 = RingOuter(id) * mn;
+            float hl2 = 0.30 * mn;
+            float R2 = outer2 - 0.5 * hl2;
+            float sc2 = hl2 / td2.y;
+            float phi2 = td2.x * sc2 / R2;
+            if (phi2 &gt; uArch.x) sc2 *= uArch.x / phi2;
+            vec2 qc2 = vec2(atan(p.x, -p.y) * R2 / sc2, (R2 - length(p)) / sc2);
+            tcov = max(tcov, DrawText(split ? 4 : 2, split ? krow : krow2, qc2, max(log2(1.0 / max(sc2, 1.0e-3)), 0.0), sty, td2.z));
+        }
+    }
+    if (hasG) {
+        vec2 gcell = vec2(float(gi % 5) * 256.0 + 128.0, 1280.0 - (float(gi / 5) * 256.0 + 128.0));
+        float gsz = max(gS, 1.0);
+        vec2 qg = (p - gC) / gsz * 240.0;
+        vec4 gs = vec4(0.0);
+        if (abs(qg.x) &lt;= 120.0 &amp;&amp; abs(qg.y) &lt;= 120.0)
+            gs = textureLod(sGfx, (gcell + qg) / 1280.0, max(log2(240.0 / gsz), 0.0));
+        bool tint = gi &lt; int(uGfx.z + 0.5) || uGfx.y &gt; 0.5;
+        if (tint) col = mix(col, iVert.ink.rgb, gs.a);
+        else col = gs.rgb + col * (1.0 - gs.a);
+    }
+    col = mix(col, iVert.ink.rgb, tcov);
+    if (uFin2.y &gt; 0.0) {                                                // destello diagonal fijo en pantalla
+        vec2 qs = vec2(rcs * p.x - rsn * p.y, rsn * p.x + rcs * p.y) / max(mn, 1.0);
+        float sd = dot(qs, vec2(0.7071, -0.7071));
+        float t1 = (sd + 0.30) / 0.10;
+        float t2 = (sd + 0.62) / 0.035;
+        float gl = 0.55 * exp(-t1 * t1) + 0.30 * exp(-t2 * t2);
+        col = mix(col, vec3(1.0), clamp(uFin2.y * gl * bodyA, 0.0, 0.8));
+    }
+    if (mcut &gt; 0.0) col = mix(uCut.rgb, col, bodyA);                    // margen de corte por fuera de la forma
+    oFragColor = TDOutputSwizzle(vec4(col * a, a + sa * (1.0 - a)));
+}
+</pre></details><details class="fold src" id="src-sticker_vertex"><summary><code>sticker_vertex</code> <small>glsl · 36 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="glsl">// sticker_mat: un rectángulo 1 x 1 por pegatina, ampliado a la caja + margen, colocado en px y girado.
+// Custom attrib 0 = (cx, cy, ancho, alto en px), 1 = (giro, forma, borde, nº de dientes), 2 = relleno RGBA,
+// 3 = (tinta RGB, código de texto = (fila + 1) + variación).
+uniform vec4 uRes;       // xy = lienzo (px)
+uniform vec4 uFin;       // x = margen de corte (px), y = distancia de la sombra, z = desenfoque, w = opacidad       // xy = lienzo (px)
+
+out Vertex {
+    vec2 loc;
+    flat vec2 hs;
+    flat vec4 shp;
+    flat vec4 fill;
+    flat vec4 ink;
+    flat float rot;
+} oVert;
+
+void main()
+{
+    vec3 p = TDPos();
+    vec4 a0 = TDInstanceCustomAttrib0();
+    vec4 a1 = TDInstanceCustomAttrib1();
+    vec4 a2 = TDInstanceCustomAttrib2();
+    vec4 a3 = TDInstanceCustomAttrib3();
+    vec2 ext = a0.zw * 1.3 + 12.0 + 2.0 * (uFin.x + uFin.y + uFin.z);
+    vec2 loc = p.xy * ext;
+    float c = cos(a1.x);
+    float s = sin(a1.x);
+    vec2 pos = a0.xy + vec2(c * loc.x - s * loc.y, s * loc.x + c * loc.y);
+    oVert.loc = loc;
+    oVert.hs = a0.zw * 0.5;
+    oVert.shp = vec4(a1.yzw, a3.w);
+    oVert.fill = a2;
+    oVert.ink = a3;
+    oVert.rot = a1.x;
+    gl_Position = vec4(pos / uRes.xy * 2.0 - 1.0, 0.0, 1.0);
+}
+</pre></details><details class="fold src" id="src-glsl_lineatlas_pixel"><summary><code>glsl_lineatlas_pixel</code> <small>glsl · 25 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="glsl">// atlas de una linea: 6 textos de 1280 x 128 arriba + 6 filas de 1280 x 80 abajo (mitad A | mitad B, 640 x 80 cada una).
+out vec4 fragColor;
+
+vec4 Pick(int i, ivec2 lp)
+{
+    vec4 c = vec4(0.0);
+    for (int j = 0; j &lt; 18; j++) {
+        if (j == i) c = texelFetch(sTD2DInputs[j], lp, 0);
+    }
+    return c;
+}
+
+void main()
+{
+    ivec2 px = ivec2(gl_FragCoord.xy);
+    vec4 c;
+    if (px.y &gt;= 480) {
+        int yy = px.y - 480;
+        c = Pick(5 - yy / 128, ivec2(px.x, yy % 128));
+    } else {
+        c = Pick(6 + 2 * (5 - px.y / 80) + px.x / 640, ivec2(px.x % 640, px.y % 80));
+    }
+    fragColor = TDOutputSwizzle(c);
+}
+</pre></details><details class="fold src" id="src-glsl_textatlas_pixel"><summary><code>glsl_textatlas_pixel</code> <small>glsl · 21 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="glsl">// glsl_textatlas: 6 textos de 640 x 320 en una rejilla de 2 columnas x 3 filas (1280 x 960). Celda k: col = k % 2,
+// fila desde arriba = k / 2.
+out vec4 fragColor;
+
+void main()
+{
+    ivec2 px = ivec2(gl_FragCoord.xy);
+    int col = px.x / 640;
+    int rowTop = 2 - px.y / 320;
+    int k = rowTop * 2 + col;
+    ivec2 lp = ivec2(px.x % 640, px.y % 320);
+    vec4 c = vec4(0.0);
+    if (k == 0) c = texelFetch(sTD2DInputs[0], lp, 0);
+    else if (k == 1) c = texelFetch(sTD2DInputs[1], lp, 0);
+    else if (k == 2) c = texelFetch(sTD2DInputs[2], lp, 0);
+    else if (k == 3) c = texelFetch(sTD2DInputs[3], lp, 0);
+    else if (k == 4) c = texelFetch(sTD2DInputs[4], lp, 0);
+    else if (k == 5) c = texelFetch(sTD2DInputs[5], lp, 0);
+    fragColor = TDOutputSwizzle(c);
+}
+</pre></details><details class="fold src" id="src-glsl_stackatlas_pixel"><summary><code>glsl_stackatlas_pixel</code> <small>glsl · 20 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="glsl">// atlas: 6 textos de 640 x 320 en 2 columnas x 3 filas (1280 x 960). Celda k: col = k % 2, fila desde arriba = k / 2.
+out vec4 fragColor;
+
+void main()
+{
+    ivec2 px = ivec2(gl_FragCoord.xy);
+    int col = px.x / 640;
+    int rowTop = 2 - px.y / 320;
+    int k = rowTop * 2 + col;
+    ivec2 lp = ivec2(px.x % 640, px.y % 320);
+    vec4 c = vec4(0.0);
+    if (k == 0) c = texelFetch(sTD2DInputs[0], lp, 0);
+    else if (k == 1) c = texelFetch(sTD2DInputs[1], lp, 0);
+    else if (k == 2) c = texelFetch(sTD2DInputs[2], lp, 0);
+    else if (k == 3) c = texelFetch(sTD2DInputs[3], lp, 0);
+    else if (k == 4) c = texelFetch(sTD2DInputs[4], lp, 0);
+    else if (k == 5) c = texelFetch(sTD2DInputs[5], lp, 0);
+    fragColor = TDOutputSwizzle(c);
+}
+</pre></details></div>
+<div><p class="esn"><span data-l="ca" lang="ca">Aquesta part és en castellà.</span><span data-l="es" lang="es"></span><span data-l="en" lang="en">This part is in Spanish.</span></p>
+<details class="fold "><summary>Decisiones de diseño</summary><div class="in md"><ul><li><b>Una instancia por pegatina y un solo pixel shader</b>: forma por distancia con signo (SDF) en px, modificador de borde (Zigzag / Scallop / Wavy), borde propio, texto, gráfico, corte y sombra en el mismo shader. Cantidad de pegatinas = cantidad de quads; el coste real es el relleno de los solapes.</li><li><b>Composición en numpy, solo al cambiar un par</b>: <code>compose</code> decide todo con un único generador de azar por Seed y escribe una tabla; Coverage, Slap, Order, Wiggle, Pulse y Shuffle solo recalculan escala, giro y orden (<code>publish</code>, ~0,4 ms con 167 pegatinas).</li><li><b>Tres versiones de cada texto (M, S, L)</b> en tres atlas: varias líneas para Straight / Diagonal, una palabra por línea para Stacked y una línea para arco, anillo, bandera, sonrisa y vertical. Cada texto se ajusta a su celda y su tamaño de tinta viaja en <code>uTD</code>.</li><li><b>Disposición por sorteo con pesos</b>, no una por texto: cada pegatina con texto elige entre las que caben en su forma (los arcos solo en formas redondeadas). Con un peso a 0, esa disposición no sale.</li><li><b>Arch + Arc Bottom en pareja</b>: el 40 % de los arcos de arriba llevan otro texto en el arco de abajo (Pair Chance).</li><li><b>«|» en el texto</b> (Pipe Mode): salto de línea (Line Break, como siempre), <b>Two Arcs</b> (lo de antes arriba y lo de después abajo, cada mitad en su celda de 640 × 80 del atlas de línea) o Mixed (por sorteo, Pipe Arc Chance). Con Line Break y Line Spacing 0 la imagen es idéntica a la 0.6.0.</li><li><b>Line Spacing</b> en múltiplos del tamaño de letra (−0,4 … 1) en Straight, Diagonal y Stacked; el <code>metrics_t</code> lo recibe para medir bien.</li><li><b>Coverage con Slap</b>: las pegatinas entran en el orden de Coverage Order (azar, colocación, por tamaño, de/hacia el centro…) con Pop o Slap (llegan grandes y giradas y se pegan). <b>Margen de corte y sombra escalan con el tamaño de la pegatina</b> (se desvanecen por debajo de ~20 px): las ocultas o a medio entrar no dejan un punto blanco.</li><li><b>Cut Margin como adhesivo troquelado</b>: anillo de ancho en px por fuera de la forma (<code>uFin.x</code>), con su color; la sombra cae sobre lo de debajo con blur, y el brillo es un destello diagonal fijo en pantalla (no gira con la pegatina).</li><li><b>Reloj y audio comunes</b> (libclock y audiomod): Reroll y Pulse a beat o con el golpe; con Sync Timeline todos los módulos a tempo coinciden.</li><li><b>Render congelado</b>: un Cache TOP de 1 frame se activa solo mientras hay cambio, Auto Paint, Wiggle, Pulse o audio, y hace <code>cook(force=True)</code> antes de apagarse (checklist #469).</li><li><b>Neutralidad</b>: cada fase nueva mantuvo la imagen anterior con sus opciones a default (diferencia 0 en los 16 canales).</li></ul></div></details>
+<details class="fold "><summary>Lo que falló y cómo se arregló</summary><div class="in md"><div class="table-wrap"><table><thead><tr><th>Síntoma</th><th>Causa</th><th>Solución</th></tr></thead><tbody><tr><td>Wiggle no se aplicaba, sin error</td><td>El parche de <code>build5</code> comprobaba <code>&#x27;wiggle_terms(comp, B)&#x27;</code>, que ya existía en otra línea: no parcheaba</td><td>La comprobación es del punto concreto (<code>&#x27;wr, ws = wiggle_terms&#x27;</code>) y el build avisa si no encuentra el punto</td></tr><tr><td>Wiggle regeneraba los números de fase en cada frame</td><td><code>len(ph) != n</code> con un array de forma (2, n)</td><td><code>ph.shape != (4, n)</code> (las filas 0–1 se mantienen idénticas)</td></tr><tr><td>Con Coverage &lt; 100 % y Cut Margin salían puntos blancos</td><td>Las pegatinas ocultas se escalan a ~0 pero el margen de corte y la sombra eran px fijos: cada una dibujaba un anillo</td><td><code>kf = clamp(min(hs.x, hs.y) / 10, 0, 1)</code>: margen, distancia y opacidad de la sombra × <code>kf</code></td></tr><tr><td>Re-ejecutar build3 deshacía el resto</td><td>build3 rehace el <code>util</code> desde <code># --- textos</code> y el pixel shader desde <code>void main()</code></td><td>Orden fijo build3 → build4 → build5 → build6 → build7 (cada uno avisa si no encuentra su punto de parche)</td></tr><tr><td><code>pow</code> de base negativa en GLSL da un valor sin definir</td><td>Comportamiento de la GPU</td><td>Siempre <code>pow(max(x, 0.0), p)</code></td></tr><tr><td>El Render leído con <code>numpyArray</code> salía vacío</td><td>Cache TOP congelado y nadie lo miraba</td><td>En pruebas: <code>cache_out.par.active = True</code> + <code>cook(force=True)</code> y <code>numpyArray(delayed=False)</code></td></tr><tr><td>Un cambio de parámetro no se veía al leer en la misma llamada</td><td>Los pars y los uniforms del MAT se evalúan al frame siguiente</td><td>Cambiar en una llamada y leer en otra</td></tr><tr><td>Un slot de Modulate sobre un uniforme del MAT no actuaba</td><td>La expresión de un uniforme no pasaba por <code>val()</code></td><td>audiomod <code>route</code> reescribe las expresiones de los pars que lleva un slot (<code>parent().par.X</code> ↔ <code>val(parent(), &#x27;X&#x27;)</code>)</td></tr><tr><td><code>beat_lib</code> pisaba a <code>am_high</code> en la red</td><td>Posiciones por defecto</td><td>Reposicionados (build6, comprobado con <code>list_operators</code>)</td></tr><tr><td>Un export guardaba <code>storage</code> con estado vivo (<code>sg_ev</code>, <code>sg_live</code>)</td><td>El módulo sigue cocinando entre <code>build8</code> y el guardado</td><td>Vaciar el <code>storage</code> en la misma llamada que guarda</td></tr></tbody></table></div></div></details>
+<details class="fold "><summary>Cuánto cuesta</summary><div class="in md"><p>Medido a 1280 × 720 (licencia no comercial), 167 pegatinas con 6 textos y 97 gráficos:</p>
+<div class="table-wrap"><table><thead><tr><th>Caso</th><th>Coste</th></tr></thead><tbody><tr><td>Render + lectura de la imagen</td><td>6,6 ms</td></tr><tr><td><code>publish</code> (Coverage / Wiggle / Pulse)</td><td>0,43 ms</td></tr><tr><td><code>compose</code> (todo desde cero)</td><td>7,4 ms</td></tr><tr><td>512 pegatinas con Pulse + Modulate LFO + Wiggle (publish + render + lectura)</td><td>≈ 9,9 ms</td></tr><tr><td><code>events_tick</code> (Reroll / Pulse a beat)</td><td>0,003 ms</td></tr><tr><td>Reposo (nada cambia)</td><td>0 cooks del Render (Cache TOP congelado)</td></tr></tbody></table></div>
+<p>New Stickers (recomponer todo) con Mode Pack y 512 pegatinas: ≈ 220 ms en el frame del cambio. Reroll con Shuffle Places no recompone (solo baraja posiciones en <code>publish</code>).</p></div></details>
+</div>
+</div></section>
+<div class="pn"><a class="r-src" href="shapeGEN.html">← shapeGEN</a><a class="r-src" href="readGEN.html">readGEN →</a></div></div></div></div>
+<script type="application/json" id="mod-data">{"name":"stickerGEN","ver":"1.0.0","pages":[{"page":"Shapes","pars":[{"n":"Shapeset","l":"Shape Set","s":"Menu","t":"Shapeset","d":"pick","m":["Load set…","All","Badges","Tickets","Speech","Burst","Geometric"],"mn":["pick","all","badges","tickets","speech","burst","geometric"]},{"n":"Shrand","l":"Randomize Shapes","s":"Pulse","t":"Shrand"},{"n":"Shellipse","l":"Oval","s":"Toggle","t":"Shellipse","sec":1,"d":true},{"n":"Shcircle","l":"Circle","s":"Toggle","t":"Shcircle","d":true},{"n":"Shrrect","l":"Rounded Rect","s":"Toggle","t":"Shrrect","d":true},{"n":"Shpill","l":"Pill","s":"Toggle","t":"Shpill","d":true},{"n":"Shticket","l":"Ticket","s":"Toggle","t":"Shticket","d":true},{"n":"Shstamp","l":"Stamp","s":"Toggle","t":"Shstamp","d":true},{"n":"Shhalf","l":"Half Circle","s":"Toggle","t":"Shhalf","d":true},{"n":"Shtri","l":"Triangle","s":"Toggle","t":"Shtri","d":true},{"n":"Shdiamond","l":"Diamond","s":"Toggle","t":"Shdiamond","d":true},{"n":"Shheart","l":"Heart","s":"Toggle","t":"Shheart","d":true},{"n":"Shbubble","l":"Speech Bubble","s":"Toggle","t":"Shbubble","d":true},{"n":"Sharrow","l":"Arrow","s":"Toggle","t":"Sharrow","d":false},{"n":"Shburst","l":"Burst","s":"Toggle","t":"Shburst","d":true},{"n":"Shcross","l":"Cross","s":"Toggle","t":"Shcross","d":true},{"n":"Shribbon","l":"Ribbon","s":"Toggle","t":"Shribbon","d":true},{"n":"Shblob","l":"Blob","s":"Toggle","t":"Shblob","d":true},{"n":"Edge","l":"Edge","s":"Menu","t":"Edge","sec":1,"d":"none","m":["None","Zigzag","Scallop","Wavy"],"mn":["none","zigzag","scallop","wavy"]},{"n":"Edgesize","l":"Edge Tooth Size (× short side)","s":"Float","t":"Edgesize","d":0.123,"r":[0.05,0.8]},{"n":"Edgedepth","l":"Edge Depth (× tooth)","s":"Float","t":"Edgedepth","d":0.551,"r":[0.0,1.0]},{"n":"Edgechance","l":"Edge Chance","s":"Float","t":"Edgechance","d":0.485,"r":[0.0,1.0]},{"n":"Burstdepth","l":"Burst Depth","s":"Float","t":"Burstdepth","d":0.735,"r":[0.0,1.0]},{"n":"Border","l":"Border","s":"Menu","t":"Border","sec":1,"d":"inset","m":["None","Solid","Inset Line","Double","Dashed","Mixed"],"mn":["none","solid","inset","double","dashed","mixed"]},{"n":"Borderchance","l":"Border Chance","s":"Float","t":"Borderchance","d":0.862,"r":[0.0,1.0]},{"n":"Borderwidth","l":"Border Width (× short side)","s":"Float","t":"Borderwidth","d":0.022,"r":[0.01,0.2]},{"n":"Bordercolor","l":"Border Color","s":"Menu","t":"Bordercolor","d":"ink","m":["Ink","White","Custom","Palette (other color)"],"mn":["ink","white","custom","palette"]},{"n":"Bordercustomr","l":"Custom Border Color","s":"RGBA","t":"Bordercustom","d":0.0,"r":[0.0,1.0]},{"n":"Bordercustomg","l":"Custom Border Color","s":"RGBA","t":"Bordercustom","d":0.0,"r":[0.0,1.0]},{"n":"Bordercustomb","l":"Custom Border Color","s":"RGBA","t":"Bordercustom","d":0.0,"r":[0.0,1.0]}]},{"page":"Palette","pars":[{"n":"Palette","l":"Palette","s":"Menu","t":"Palette","d":"pick","m":["Load palette…","Somehow","Amnesty","Bakery","Market","Neon","Purpose","Trawelt","Disco"],"mn":["pick","somehow","amnesty","bakery","market","neon","purpose","trawelt","disco"]},{"n":"Palprev","l":"Prev","s":"Pulse","t":"Palprev"},{"n":"Palnext","l":"Next","s":"Pulse","t":"Palnext"},{"n":"Ncolors","l":"Colors Used","s":"Int","t":"Ncolors","d":6,"r":[1.0,8.0]},{"n":"Color1r","l":"Color 1","s":"RGBA","t":"Color1","d":0.4863,"r":[0.0,1.0]},{"n":"Color1g","l":"Color 1","s":"RGBA","t":"Color1","d":0.8,"r":[0.0,1.0]},{"n":"Color1b","l":"Color 1","s":"RGBA","t":"Color1","d":0.3529,"r":[0.0,1.0]},{"n":"Color2r","l":"Color 2","s":"RGBA","t":"Color2","d":0.5451,"r":[0.0,1.0]},{"n":"Color2g","l":"Color 2","s":"RGBA","t":"Color2","d":0.4353,"r":[0.0,1.0]},{"n":"Color2b","l":"Color 2","s":"RGBA","t":"Color2","d":0.8784,"r":[0.0,1.0]},{"n":"Color3r","l":"Color 3","s":"RGBA","t":"Color3","d":0.9412,"r":[0.0,1.0]},{"n":"Color3g","l":"Color 3","s":"RGBA","t":"Color3","d":0.5412,"r":[0.0,1.0]},{"n":"Color3b","l":"Color 3","s":"RGBA","t":"Color3","d":0.6588,"r":[0.0,1.0]},{"n":"Color4r","l":"Color 4","s":"RGBA","t":"Color4","d":0.9569,"r":[0.0,1.0]},{"n":"Color4g","l":"Color 4","s":"RGBA","t":"Color4","d":0.7216,"r":[0.0,1.0]},{"n":"Color4b","l":"Color 4","s":"RGBA","t":"Color4","d":0.1255,"r":[0.0,1.0]},{"n":"Color5r","l":"Color 5","s":"RGBA","t":"Color5","d":0.4196,"r":[0.0,1.0]},{"n":"Color5g","l":"Color 5","s":"RGBA","t":"Color5","d":0.7098,"r":[0.0,1.0]},{"n":"Color5b","l":"Color 5","s":"RGBA","t":"Color5","d":0.9098,"r":[0.0,1.0]},{"n":"Color6r","l":"Color 6","s":"RGBA","t":"Color6","d":0.7216,"r":[0.0,1.0]},{"n":"Color6g","l":"Color 6","s":"RGBA","t":"Color6","d":0.4549,"r":[0.0,1.0]},{"n":"Color6b","l":"Color 6","s":"RGBA","t":"Color6","d":0.1804,"r":[0.0,1.0]},{"n":"Color7r","l":"Color 7","s":"RGBA","t":"Color7","d":0.4863,"r":[0.0,1.0]},{"n":"Color7g","l":"Color 7","s":"RGBA","t":"Color7","d":0.8,"r":[0.0,1.0]},{"n":"Color7b","l":"Color 7","s":"RGBA","t":"Color7","d":0.3529,"r":[0.0,1.0]},{"n":"Color8r","l":"Color 8","s":"RGBA","t":"Color8","d":0.5451,"r":[0.0,1.0]},{"n":"Color8g","l":"Color 8","s":"RGBA","t":"Color8","d":0.4353,"r":[0.0,1.0]},{"n":"Color8b","l":"Color 8","s":"RGBA","t":"Color8","d":0.8784,"r":[0.0,1.0]},{"n":"Inkmode","l":"Ink","s":"Menu","t":"Inkmode","sec":1,"d":"auto","m":["Auto (contrast)","Black","White","Custom"],"mn":["auto","black","white","custom"]},{"n":"Inkcolorr","l":"Ink Color","s":"RGBA","t":"Inkcolor","d":0.04,"r":[0.0,1.0]},{"n":"Inkcolorg","l":"Ink Color","s":"RGBA","t":"Inkcolor","d":0.04,"r":[0.0,1.0]},{"n":"Inkcolorb","l":"Ink Color","s":"RGBA","t":"Inkcolor","d":0.04,"r":[0.0,1.0]}]},{"page":"Text","pars":[{"n":"Text1","l":"Text 1 (| = break / two arcs)","s":"Str","t":"Text1","d":"L1VMET3S"},{"n":"Text1on","l":"Text 1 On","s":"Toggle","t":"Text1on","d":true},{"n":"Text1style","l":"Text 1 Style","s":"Menu","t":"Text1style","d":"mixed","m":["Solid","Outline","Mixed"],"mn":["solid","outline","mixed"]},{"n":"Text2","l":"Text 2 (| = break / two arcs)","s":"Str","t":"Text2","d":"MAKE GRAPHICS|DANCE"},{"n":"Text2on","l":"Text 2 On","s":"Toggle","t":"Text2on","d":true},{"n":"Text2style","l":"Text 2 Style","s":"Menu","t":"Text2style","d":"mixed","m":["Solid","Outline","Mixed"],"mn":["solid","outline","mixed"]},{"n":"Text3","l":"Text 3 (| = break / two arcs)","s":"Str","t":"Text3","d":"DANCE RAVE REPEAT"},{"n":"Text3on","l":"Text 3 On","s":"Toggle","t":"Text3on","d":true},{"n":"Text3style","l":"Text 3 Style","s":"Menu","t":"Text3style","d":"mixed","m":["Solid","Outline","Mixed"],"mn":["solid","outline","mixed"]},{"n":"Text4","l":"Text 4 (| = break / two arcs)","s":"Str","t":"Text4","d":"LLUMETES"},{"n":"Text4on","l":"Text 4 On","s":"Toggle","t":"Text4on","d":true},{"n":"Text4style","l":"Text 4 Style","s":"Menu","t":"Text4style","d":"mixed","m":["Solid","Outline","Mixed"],"mn":["solid","outline","mixed"]},{"n":"Text5","l":"Text 5 (| = break / two arcs)","s":"Str","t":"Text5","d":"LIGHTS | VS BEATS"},{"n":"Text5on","l":"Text 5 On","s":"Toggle","t":"Text5on","d":true},{"n":"Text5style","l":"Text 5 Style","s":"Menu","t":"Text5style","d":"mixed","m":["Solid","Outline","Mixed"],"mn":["solid","outline","mixed"]},{"n":"Text6","l":"Text 6 (| = break / two arcs)","s":"Str","t":"Text6","d":"HOT | DROPS"},{"n":"Text6on","l":"Text 6 On","s":"Toggle","t":"Text6on","d":true},{"n":"Text6style","l":"Text 6 Style","s":"Menu","t":"Text6style","d":"mixed","m":["Solid","Outline","Mixed"],"mn":["solid","outline","mixed"]},{"n":"Pipemode","l":"\"|\" Does","s":"Menu","t":"Pipemode","d":"mixed","m":["Line Break","Two Arcs (top + bottom)","Mixed (by chance)"],"mn":["lines","arcs","mixed"]},{"n":"Pipearcchance","l":"Pipe Arc Chance","s":"Float","t":"Pipearcchance","d":0.5,"r":[0.0,1.0]},{"n":"Linespacing","l":"Line Spacing (x font size)","s":"Float","t":"Linespacing","d":-0.4,"r":[-0.4,1.0]},{"n":"Textchance","l":"Text Chance","s":"Float","t":"Textchance","sec":1,"d":1.0,"r":[0.0,1.0]},{"n":"Laystraight","l":"Layout Chance: Straight","s":"Float","t":"Laystraight","sec":1,"d":0.741,"r":[0.0,1.0]},{"n":"Layarch","l":"Layout Chance: Arch","s":"Float","t":"Layarch","d":0.659,"r":[0.0,1.0]},{"n":"Layring","l":"Layout Chance: Ring","s":"Float","t":"Layring","d":0.5,"r":[0.0,1.0]},{"n":"Laywave","l":"Layout Chance: Wave (Flag)","s":"Float","t":"Laywave","d":0.479,"r":[0.0,1.0]},{"n":"Laybottom","l":"Layout Chance: Arc Bottom","s":"Float","t":"Laybottom","d":0.507,"r":[0.0,1.0]},{"n":"Laydiag","l":"Layout Chance: Diagonal","s":"Float","t":"Laydiag","d":0.355,"r":[0.0,1.0]},{"n":"Laystack","l":"Layout Chance: Stacked","s":"Float","t":"Laystack","d":0.386,"r":[0.0,1.0]},{"n":"Layvert","l":"Layout Chance: Vertical","s":"Float","t":"Layvert","d":0.0,"r":[0.0,1.0]},{"n":"Pairchance","l":"Arch + Arc Bottom Pair Chance","s":"Float","t":"Pairchance","d":1.0,"r":[0.0,1.0]},{"n":"Outlinechance","l":"Mixed Style: Outline Chance","s":"Float","t":"Outlinechance","sec":1,"d":0.259,"r":[0.0,1.0]},{"n":"Outlinewidth","l":"Outline Width (× font size)","s":"Float","t":"Outlinewidth","d":0.0613,"r":[0.01,0.15]},{"n":"Archspan","l":"Arch Max Span (°)","s":"Float","t":"Archspan","d":150.0,"r":[40.0,240.0]},{"n":"Autowrap","l":"Auto Wrap Long Texts","s":"Toggle","t":"Autowrap","d":true},{"n":"Case","l":"Case","s":"Menu","t":"Case","d":"upper","m":["UPPERCASE","As Typed","lowercase"],"mn":["upper","astyped","lower"]},{"n":"Font","l":"Font","s":"StrMenu","t":"Font","d":"OT Neue Montreal Squeezed"},{"n":"Typeface","l":"Style","s":"StrMenu","t":"Typeface","d":"Bold","m":["Condensed","Regular","Regular","Condensed","Condensed Medium","Condensed Medium","Condensed Light","Condensed Light","Italic","Italic","Bold","Bold","Condensed Thin","Condensed Thin","Bold Italic","Bold Italic","Condensed Thin Italic","Condensed Thin Italic","UltraCondensed Ultra","UltraCondensed Ultra","UltraCondensed Ultra","UltraCondensed Ultra","UltraCondensed Ultra Italic","UltraCondensed Ultra Italic"],"mn":["Condensed","Regular","Regular","Condensed","Condensed Medium","Condensed Medium","Condensed Light","Condensed Light","Italic","Italic","Bold","Bold","Condensed Thin","Condensed Thin","Bold Italic","Bold Italic","Condensed Thin Italic","Condensed Thin Italic","UltraCondensed Ultra","UltraCondensed Ultra","UltraCondensed Ultra","UltraCondensed Ultra","UltraCondensed Ultra Italic","UltraCondensed Ultra Italic"]},{"n":"Textwidth","l":"Text Width (× sticker)","s":"Float","t":"Textwidth","d":1.0,"r":[0.2,1.0]},{"n":"Textheight","l":"Text Height (× sticker)","s":"Float","t":"Textheight","d":0.917,"r":[0.1,1.0]}]},{"page":"Graphics","pars":[{"n":"Gfxsource","l":"Graphics","s":"Menu","t":"Gfxsource","d":"builtin","m":["Built-in Icons","Folder","Both"],"mn":["builtin","folder","both"]},{"n":"Gfxfolder","l":"Folder (PNG / WebP / JPG)","s":"Folder","t":"Gfxfolder","d":"electric"},{"n":"Gfxrefresh","l":"Reload Folder","s":"Pulse","t":"Gfxrefresh"},{"n":"Gfxinfo","l":"Loaded","s":"Str","t":"Gfxinfo","ro":1,"d":"8 built-in + 6 from folder"},{"n":"Gfxchance","l":"Graphic Chance","s":"Float","t":"Gfxchance","sec":1,"d":1.0,"r":[0.0,1.0]},{"n":"Gfxsize","l":"Graphic Size (× box)","s":"Float","t":"Gfxsize","d":1.176,"r":[0.2,1.4]},{"n":"Gfxtrim","l":"Trim Empty Margins","s":"Toggle","t":"Gfxtrim","d":false},{"n":"Gfxtint","l":"Tint Loaded Graphics with Ink","s":"Toggle","t":"Gfxtint","d":true}]},{"page":"Paint","pars":[{"n":"Mode","l":"Mode","s":"Menu","t":"Mode","d":"random","m":["Random","Grid","Pack (Fill Gaps)","From Center","Pile"],"mn":["random","grid","pack","center","pile"]},{"n":"Count","l":"Count","s":"Int","t":"Count","d":167,"r":[1.0,512.0]},{"n":"Seed","l":"Seed","s":"Int","t":"Seed","d":742,"r":[0.0,9999.0]},{"n":"Reroll","l":"Reroll","s":"Pulse","t":"Reroll"},{"n":"Sizemin","l":"Size Min (× short side)","s":"Float","t":"Sizemin","sec":1,"d":0.147,"r":[0.02,0.8]},{"n":"Sizemax","l":"Size Max (× short side)","s":"Float","t":"Sizemax","d":0.262,"r":[0.02,0.8]},{"n":"Aspectmin","l":"Aspect Min (w / h)","s":"Float","t":"Aspectmin","d":0.7,"r":[0.3,3.0]},{"n":"Aspectmax","l":"Aspect Max (w / h)","s":"Float","t":"Aspectmax","d":1.36,"r":[0.3,3.0]},{"n":"Rotmax","l":"Rotation Range (± °)","s":"Float","t":"Rotmax","sec":1,"d":62.0,"r":[0.0,180.0]},{"n":"Rotsnap","l":"Rotation Snap (°, 0 = free)","s":"Float","t":"Rotsnap","d":0.0,"r":[0.0,90.0]},{"n":"Margin","l":"Margin (× short side, − = spill)","s":"Float","t":"Margin","d":0.158,"r":[-0.3,0.5]},{"n":"Order","l":"Order","s":"Menu","t":"Order","d":"placed","m":["As Placed (last on top)","Random","Small on Top","Large on Top"],"mn":["placed","random","smallontop","largeontop"]},{"n":"Overlap","l":"Overlap (Grid / Pack / Center)","s":"Float","t":"Overlap","sec":1,"d":0.653,"r":[-0.4,0.8]},{"n":"Layoutjitter","l":"Jitter (Grid / Center)","s":"Float","t":"Layoutjitter","d":0.0,"r":[0.0,1.0]},{"n":"Gridvary","l":"Size Variation (Grid)","s":"Float","t":"Gridvary","d":0.011,"r":[0.0,1.0]},{"n":"Centersize","l":"Size Falloff (From Center)","s":"Float","t":"Centersize","d":0.58,"r":[-1.0,1.0]},{"n":"Pilex","l":"Pile Center X","s":"Float","t":"Pilex","d":0.0,"r":[-1.0,1.0]},{"n":"Piley","l":"Pile Center Y","s":"Float","t":"Piley","d":0.0,"r":[-1.0,1.0]},{"n":"Pilespread","l":"Pile Spread","s":"Float","t":"Pilespread","d":0.228,"r":[0.02,0.6]},{"n":"Coverage","l":"Coverage","s":"Float","t":"Coverage","sec":1,"d":0.242,"r":[0.0,1.0]},{"n":"Coverageorder","l":"Coverage Order","s":"Menu","t":"Coverageorder","d":"random","m":["As Placed","From Center","From Edges","Left to Right","Right to Left","Top to Bottom","Bottom to Top","Random","Large First","Small First"],"mn":["placed","center","edges","left","right","top","bottom","random","large","small"]},{"n":"Slapstyle","l":"Slap Style","s":"Menu","t":"Slapstyle","d":"pop","m":["Pop (grows with overshoot)","Slap (lands from big)"],"mn":["pop","slap"]},{"n":"Slapovershoot","l":"Pop Overshoot","s":"Float","t":"Slapovershoot","d":0.1,"r":[0.0,0.6]},{"n":"Slapsize","l":"Slap Start Size","s":"Float","t":"Slapsize","d":1.8,"r":[1.1,3.0]},{"n":"Slapwindow","l":"Slap Window","s":"Float","t":"Slapwindow","d":0.08,"r":[0.01,0.5]},{"n":"Slapspin","l":"Slap Spin (deg)","s":"Float","t":"Slapspin","d":27.2,"r":[0.0,90.0]},{"n":"Autopaint","l":"Auto Paint","s":"Menu","t":"Autopaint","sec":1,"d":"off","m":["Off","Once","Loop"],"mn":["off","once","loop"]},{"n":"Paintseconds","l":"Paint Seconds","s":"Float","t":"Paintseconds","d":6.0,"r":[0.5,60.0]},{"n":"Painthold","l":"Hold Seconds (Loop)","s":"Float","t":"Painthold","d":1.5,"r":[0.0,30.0]},{"n":"Paintrestart","l":"Restart Paint","s":"Pulse","t":"Paintrestart"},{"n":"Status","l":"Status","s":"Str","t":"Status","ro":1,"sec":1,"d":"167 stickers · 167 text · 97 graphic · 147 border · 15 shapes"}]},{"page":"Finish","pars":[{"n":"Cutmargin","l":"Cut Margin (x short side)","s":"Float","t":"Cutmargin","sec":1,"d":0.0043,"r":[0.0,0.05]},{"n":"Cutchance","l":"Cut Chance","s":"Float","t":"Cutchance","d":0.225,"r":[0.0,1.0]},{"n":"Cutcolorr","l":"Cut Color","s":"RGBA","t":"Cutcolor","d":0.97,"r":[0.0,1.0]},{"n":"Cutcolorg","l":"Cut Color","s":"RGBA","t":"Cutcolor","d":0.97,"r":[0.0,1.0]},{"n":"Cutcolorb","l":"Cut Color","s":"RGBA","t":"Cutcolor","d":0.94,"r":[0.0,1.0]},{"n":"Shadowopacity","l":"Shadow Opacity","s":"Float","t":"Shadowopacity","sec":1,"d":0.0,"r":[0.0,1.0]},{"n":"Shadowdist","l":"Shadow Distance (x short side)","s":"Float","t":"Shadowdist","d":0.01,"r":[0.0,0.05]},{"n":"Shadowblur","l":"Shadow Blur (x short side)","s":"Float","t":"Shadowblur","d":0.0066,"r":[0.0,0.05]},{"n":"Shadowangle","l":"Shadow Angle (deg)","s":"Float","t":"Shadowangle","d":315.0,"r":[0.0,360.0]},{"n":"Gloss","l":"Gloss","s":"Float","t":"Gloss","sec":1,"d":0.0,"r":[0.0,1.0]},{"n":"Wiggleamount","l":"Wiggle Rotation (deg)","s":"Float","t":"Wiggleamount","sec":1,"d":0.0,"r":[0.0,15.0]},{"n":"Wigglescale","l":"Wiggle Scale","s":"Float","t":"Wigglescale","d":0.0,"r":[0.0,0.2]},{"n":"Wigglespeed","l":"Wiggle Speed (Hz)","s":"Float","t":"Wigglespeed","d":0.6,"r":[0.05,4.0]}]},{"page":"Tempo","pars":[{"n":"Animate","l":"Animate (clock)","s":"Toggle","t":"Animate","sec":1,"d":false},{"n":"Sync","l":"Sync","s":"Menu","t":"Sync","d":"timeline","m":["Timeline Tempo","Manual BPM","Free (seconds)"],"mn":["timeline","manual","free"]},{"n":"Bpm","l":"Manual BPM","s":"Float","t":"Bpm","d":124.0,"r":[40.0,200.0]},{"n":"Resync","l":"Resync","s":"Pulse","t":"Resync"},{"n":"Rerollon","l":"Change On","s":"Menu","t":"Rerollon","sec":1,"d":"beat","m":["Off","Beat","Audio Hit","Beat + Audio Hit"],"mn":["off","beat","hit","both"]},{"n":"Rerollwhat","l":"Change","s":"Menu","t":"Rerollwhat","d":"shuffle","m":["New Stickers","Repaint","Shuffle Places","New Stickers + Repaint"],"mn":["reroll","repaint","shuffle","both"]},{"n":"Rerollevery","l":"Every (beats)","s":"Menu","t":"Rerollevery","d":"1","m":["1/4","1/2","1","2","4","8","16","32"],"mn":["0.25","0.5","1","2","4","8","16","32"]},{"n":"Rerollhits","l":"Every N Hits","s":"Int","t":"Rerollhits","d":1,"r":[1.0,16.0]},{"n":"Pulseon","l":"Pulse On","s":"Menu","t":"Pulseon","sec":1,"d":"beat","m":["Off","Beat","Audio Hit"],"mn":["off","beat","hit"]},{"n":"Pulseevery","l":"Pulse Every (beats)","s":"Menu","t":"Pulseevery","d":"1","m":["1/4","1/2","1","2","4","8","16","32"],"mn":["0.25","0.5","1","2","4","8","16","32"]},{"n":"Pulsesize","l":"Pulse Size","s":"Float","t":"Pulsesize","d":0.0,"r":[0.0,1.0]},{"n":"Pulsespin","l":"Pulse Spin (deg)","s":"Float","t":"Pulsespin","d":6.0,"r":[0.0,45.0]},{"n":"Pulsedecay","l":"Pulse Decay","s":"Float","t":"Pulsedecay","d":0.35,"r":[0.05,1.0]},{"n":"Pulsestagger","l":"Pulse Stagger","s":"Float","t":"Pulsestagger","d":0.4,"r":[0.0,1.0]}]},{"page":"Audio","pars":[{"n":"Audio","l":"Enable","s":"Toggle","t":"Audio","d":false},{"n":"Audiosource","l":"Source","s":"Menu","t":"Audiosource","sec":1,"d":"input","m":["Input (in2)","audioCTRL (no cable)"],"mn":["input","ctrl"]},{"n":"Audioctrl","l":"audioCTRL (empty = first found)","s":"StrMenu","t":"Audioctrl","d":""},{"n":"Audioinput","l":"Input Type","s":"Menu","t":"Audioinput","d":"auto","m":["Auto","Level (0-1)","Raw Audio"],"mn":["auto","level","raw"]},{"n":"Audiochan","l":"Channel (empty = all / level)","s":"Str","t":"Audiochan","d":""},{"n":"Lowsplit","l":"Low / Mid Split (Hz)","s":"Float","t":"Lowsplit","sec":1,"d":200.0,"r":[40.0,1000.0]},{"n":"Highsplit","l":"Mid / High Split (Hz)","s":"Float","t":"Highsplit","d":2500.0,"r":[500.0,12000.0]},{"n":"Audiogain","l":"Gain (raw)","s":"Float","t":"Audiogain","d":2.0,"r":[0.0,20.0]},{"n":"Lowtrim","l":"Low Trim","s":"Float","t":"Lowtrim","sec":1,"d":1.0,"r":[0.0,4.0]},{"n":"Midtrim","l":"Mid Trim","s":"Float","t":"Midtrim","d":1.0,"r":[0.0,4.0]},{"n":"Hightrim","l":"High Trim","s":"Float","t":"Hightrim","d":1.0,"r":[0.0,4.0]},{"n":"Audiogate","l":"Gate","s":"Float","t":"Audiogate","d":0.02,"r":[0.0,0.5]},{"n":"Audiolag","l":"Smooth (s)","s":"Float","t":"Audiolag","d":0.08,"r":[0.0,1.0]},{"n":"Hitband","l":"Hit Band","s":"Menu","t":"Hitband","sec":1,"d":"low","m":["Low","Mid","High","Full"],"mn":["low","mid","high","full"]},{"n":"Hitlevel","l":"Hit Level","s":"Float","t":"Hitlevel","d":0.5,"r":[0.0,1.0]},{"n":"Levellow","l":"Level Low","s":"Float","t":"Levellow","ro":1,"sec":1,"e":1,"r":[0.0,1.0]},{"n":"Levelmid","l":"Level Mid","s":"Float","t":"Levelmid","ro":1,"e":1,"r":[0.0,1.0]},{"n":"Levelhigh","l":"Level High","s":"Float","t":"Levelhigh","ro":1,"e":1,"r":[0.0,1.0]},{"n":"Levelfull","l":"Level Full","s":"Float","t":"Levelfull","ro":1,"e":1,"r":[0.0,1.0]},{"n":"Hits","l":"Hits","s":"Int","t":"Hits","ro":1,"d":0,"r":[0.0,1.0]}]},{"page":"Modulate","pars":[{"n":"M1target","l":"Mod 1 Target","s":"Menu","t":"M1target","d":"pulsesize","m":["Tempo · Pulse Size","Finish · Gloss","Finish · Shadow Opacity","Finish · Shadow Distance","Finish · Wiggle Rotation","Finish · Wiggle Scale","Paint · Coverage","Tempo · Pulse Spin"],"mn":["pulsesize","gloss","shadowopacity","shadowdist","wiggleamount","wigglescale","coverage","pulsespin"]},{"n":"M1src","l":"Mod 1 Source","s":"Menu","t":"M1src","d":"off","m":["Off","Audio Low","Audio Mid","Audio High","Audio Full","Beat Pulse","Beat Random","LFO","Ramp"],"mn":["off","low","mid","high","full","pulse","random","lfo","ramp"]},{"n":"M1min","l":"Mod 1 Min","s":"Float","t":"M1min","d":0.0,"r":[0.0,1.0]},{"n":"M1max","l":"Mod 1 Max","s":"Float","t":"M1max","d":1.0,"r":[0.0,1.0]},{"n":"M1every","l":"Mod 1 Every (beats)","s":"Menu","t":"M1every","d":"1","m":["1/4","1/2","1","2","4","8","16","32"],"mn":["0.25","0.5","1","2","4","8","16","32"]},{"n":"M1steps","l":"Mod 1 Steps (0 = smooth)","s":"Int","t":"M1steps","d":0,"r":[0.0,16.0]},{"n":"M2target","l":"Mod 2 Target","s":"Menu","t":"M2target","sec":1,"d":"gloss","m":["Tempo · Pulse Size","Finish · Gloss","Finish · Shadow Opacity","Finish · Shadow Distance","Finish · Wiggle Rotation","Finish · Wiggle Scale","Paint · Coverage","Tempo · Pulse Spin"],"mn":["pulsesize","gloss","shadowopacity","shadowdist","wiggleamount","wigglescale","coverage","pulsespin"]},{"n":"M2src","l":"Mod 2 Source","s":"Menu","t":"M2src","d":"off","m":["Off","Audio Low","Audio Mid","Audio High","Audio Full","Beat Pulse","Beat Random","LFO","Ramp"],"mn":["off","low","mid","high","full","pulse","random","lfo","ramp"]},{"n":"M2min","l":"Mod 2 Min","s":"Float","t":"M2min","d":0.0,"r":[0.0,1.0]},{"n":"M2max","l":"Mod 2 Max","s":"Float","t":"M2max","d":1.0,"r":[0.0,1.0]},{"n":"M2every","l":"Mod 2 Every (beats)","s":"Menu","t":"M2every","d":"1","m":["1/4","1/2","1","2","4","8","16","32"],"mn":["0.25","0.5","1","2","4","8","16","32"]},{"n":"M2steps","l":"Mod 2 Steps (0 = smooth)","s":"Int","t":"M2steps","d":0,"r":[0.0,16.0]},{"n":"M3target","l":"Mod 3 Target","s":"Menu","t":"M3target","sec":1,"d":"shadowopacity","m":["Tempo · Pulse Size","Finish · Gloss","Finish · Shadow Opacity","Finish · Shadow Distance","Finish · Wiggle Rotation","Finish · Wiggle Scale","Paint · Coverage","Tempo · Pulse Spin"],"mn":["pulsesize","gloss","shadowopacity","shadowdist","wiggleamount","wigglescale","coverage","pulsespin"]},{"n":"M3src","l":"Mod 3 Source","s":"Menu","t":"M3src","d":"off","m":["Off","Audio Low","Audio Mid","Audio High","Audio Full","Beat Pulse","Beat Random","LFO","Ramp"],"mn":["off","low","mid","high","full","pulse","random","lfo","ramp"]},{"n":"M3min","l":"Mod 3 Min","s":"Float","t":"M3min","d":0.0,"r":[0.0,1.0]},{"n":"M3max","l":"Mod 3 Max","s":"Float","t":"M3max","d":1.0,"r":[0.0,1.0]},{"n":"M3every","l":"Mod 3 Every (beats)","s":"Menu","t":"M3every","d":"1","m":["1/4","1/2","1","2","4","8","16","32"],"mn":["0.25","0.5","1","2","4","8","16","32"]},{"n":"M3steps","l":"Mod 3 Steps (0 = smooth)","s":"Int","t":"M3steps","d":0,"r":[0.0,16.0]},{"n":"M4target","l":"Mod 4 Target","s":"Menu","t":"M4target","sec":1,"d":"wiggleamount","m":["Tempo · Pulse Size","Finish · Gloss","Finish · Shadow Opacity","Finish · Shadow Distance","Finish · Wiggle Rotation","Finish · Wiggle Scale","Paint · Coverage","Tempo · Pulse Spin"],"mn":["pulsesize","gloss","shadowopacity","shadowdist","wiggleamount","wigglescale","coverage","pulsespin"]},{"n":"M4src","l":"Mod 4 Source","s":"Menu","t":"M4src","d":"off","m":["Off","Audio Low","Audio Mid","Audio High","Audio Full","Beat Pulse","Beat Random","LFO","Ramp"],"mn":["off","low","mid","high","full","pulse","random","lfo","ramp"]},{"n":"M4min","l":"Mod 4 Min","s":"Float","t":"M4min","d":0.0,"r":[0.0,15.0]},{"n":"M4max","l":"Mod 4 Max","s":"Float","t":"M4max","d":15.0,"r":[0.0,15.0]},{"n":"M4every","l":"Mod 4 Every (beats)","s":"Menu","t":"M4every","d":"1","m":["1/4","1/2","1","2","4","8","16","32"],"mn":["0.25","0.5","1","2","4","8","16","32"]},{"n":"M4steps","l":"Mod 4 Steps (0 = smooth)","s":"Int","t":"M4steps","d":0,"r":[0.0,16.0]},{"n":"M5target","l":"Mod 5 Target","s":"Menu","t":"M5target","sec":1,"d":"coverage","m":["Tempo · Pulse Size","Finish · Gloss","Finish · Shadow Opacity","Finish · Shadow Distance","Finish · Wiggle Rotation","Finish · Wiggle Scale","Paint · Coverage","Tempo · Pulse Spin"],"mn":["pulsesize","gloss","shadowopacity","shadowdist","wiggleamount","wigglescale","coverage","pulsespin"]},{"n":"M5src","l":"Mod 5 Source","s":"Menu","t":"M5src","d":"off","m":["Off","Audio Low","Audio Mid","Audio High","Audio Full","Beat Pulse","Beat Random","LFO","Ramp"],"mn":["off","low","mid","high","full","pulse","random","lfo","ramp"]},{"n":"M5min","l":"Mod 5 Min","s":"Float","t":"M5min","d":0.0,"r":[0.0,1.0]},{"n":"M5max","l":"Mod 5 Max","s":"Float","t":"M5max","d":1.0,"r":[0.0,1.0]},{"n":"M5every","l":"Mod 5 Every (beats)","s":"Menu","t":"M5every","d":"1","m":["1/4","1/2","1","2","4","8","16","32"],"mn":["0.25","0.5","1","2","4","8","16","32"]},{"n":"M5steps","l":"Mod 5 Steps (0 = smooth)","s":"Int","t":"M5steps","d":0,"r":[0.0,16.0]},{"n":"M6target","l":"Mod 6 Target","s":"Menu","t":"M6target","sec":1,"d":"wigglescale","m":["Tempo · Pulse Size","Finish · Gloss","Finish · Shadow Opacity","Finish · Shadow Distance","Finish · Wiggle Rotation","Finish · Wiggle Scale","Paint · Coverage","Tempo · Pulse Spin"],"mn":["pulsesize","gloss","shadowopacity","shadowdist","wiggleamount","wigglescale","coverage","pulsespin"]},{"n":"M6src","l":"Mod 6 Source","s":"Menu","t":"M6src","d":"off","m":["Off","Audio Low","Audio Mid","Audio High","Audio Full","Beat Pulse","Beat Random","LFO","Ramp"],"mn":["off","low","mid","high","full","pulse","random","lfo","ramp"]},{"n":"M6min","l":"Mod 6 Min","s":"Float","t":"M6min","d":0.0,"r":[0.0,0.2]},{"n":"M6max","l":"Mod 6 Max","s":"Float","t":"M6max","d":0.2,"r":[0.0,0.2]},{"n":"M6every","l":"Mod 6 Every (beats)","s":"Menu","t":"M6every","d":"1","m":["1/4","1/2","1","2","4","8","16","32"],"mn":["0.25","0.5","1","2","4","8","16","32"]},{"n":"M6steps","l":"Mod 6 Steps (0 = smooth)","s":"Int","t":"M6steps","d":0,"r":[0.0,16.0]},{"n":"Modtrigger","l":"Pulse / Random Trigger","s":"Menu","t":"Modtrigger","sec":1,"d":"beat","m":["Beats","Audio Hit"],"mn":["beat","hit"]},{"n":"Moddecay","l":"Pulse Decay (of interval)","s":"Float","t":"Moddecay","d":1.0,"r":[0.05,1.0]},{"n":"Modglide","l":"Random Glide (of interval)","s":"Float","t":"Modglide","d":0.0,"r":[0.0,1.0]}]},{"page":"Output","pars":[{"n":"Outres","l":"Output Resolution","s":"Menu","t":"Outres","d":"project","m":["Project","Custom"],"mn":["project","custom"]},{"n":"Outsize1","l":"Custom Size","s":"Int","t":"Outsize","d":1280,"r":[16.0,1920.0]},{"n":"Outsize2","l":"Custom Size","s":"Int","t":"Outsize","d":720,"r":[16.0,1920.0]},{"n":"Backgroundr","l":"Background (alpha 0 = transparent)","s":"RGBA","t":"Background","sec":1,"d":0.0,"r":[0.0,1.0]},{"n":"Backgroundg","l":"Background (alpha 0 = transparent)","s":"RGBA","t":"Background","sec":1,"d":0.0,"r":[0.0,1.0]},{"n":"Backgroundb","l":"Background (alpha 0 = transparent)","s":"RGBA","t":"Background","sec":1,"d":0.0,"r":[0.0,1.0]},{"n":"Backgrounda","l":"Background (alpha 0 = transparent)","s":"RGBA","t":"Background","sec":1,"d":0.0,"r":[0.0,1.0]}]},{"page":"About","pars":[{"n":"Version","l":"Version","s":"Str","t":"Version","ro":1,"d":"1.0.0"},{"n":"Module","l":"Module","s":"Str","t":"Module","ro":1,"d":"stickerGEN · Módulo 66 · GEN"},{"n":"Docs","l":"Docs","s":"Str","t":"Docs","ro":1,"d":"docs/modulos/stickerGEN_documentacion.md"},{"n":"Author","l":"Author","s":"Str","t":"Author","ro":1,"sec":1,"d":"l1vmet3s.av"},{"n":"License","l":"License","s":"Str","t":"License","ro":1,"d":"CC BY 4.0 · Creative Commons Attribution 4.0 International"},{"n":"Attribution","l":"Attribution","s":"Str","t":"Attribution","ro":1,"d":"stickerGEN 1.0.0 by l1vmet3s.av, CC BY 4.0"},{"n":"Licenseurl","l":"License URL","s":"Str","t":"Licenseurl","ro":1,"d":"https://creativecommons.org/licenses/by/4.0/"}]}],"net":[{"n":"cam","ty":"cameraCOMP","f":"COMP","x":700,"y":150,"w":160,"h":130,"rf":["./out1"],"ch":1},{"n":"hit","ty":"constantCHOP","f":"CHOP","x":700,"y":1350,"w":130,"h":90,"e":[["rate","me.time.rate"],["autoexportroot","parent()"]]},{"n":"in2","ty":"inCHOP","f":"CHOP","x":0,"y":1000,"w":130,"h":90,"e":[["autoexportroot","parent()"]]},{"n":"out1","ty":"outTOP","f":"TOP","x":1400,"y":300,"w":130,"h":90,"i":["null_out"]},{"n":"out2","ty":"outCHOP","f":"CHOP","x":1100,"y":-100,"w":130,"h":90,"i":["state"],"e":[["autoexportroot","parent()"]]},{"n":"util","ty":"textDAT","f":"DAT","x":0,"y":600,"w":130,"h":90},{"n":"state","ty":"constantCHOP","f":"CHOP","x":925,"y":-100,"w":130,"h":90,"e":[["rate","me.time.rate"],["autoexportroot","parent()"]]},{"n":"am_cfg","ty":"tableDAT","f":"DAT","x":700,"y":1200,"w":130,"h":90},{"n":"am_lag","ty":"lagCHOP","f":"CHOP","x":175,"y":1200,"w":130,"h":90,"i":["am_levels"],"e":[["lag1","parent().par.Audiolag"],["lag2","parent().par.Audiolag"],["autoexportroot","parent()"]]},{"n":"am_low","ty":"audiofilterCHOP","f":"CHOP","x":525,"y":1100,"w":130,"h":90,"i":["am_mono"],"e":[["cutofffrequency","parent().par.Lowsplit"],["autoexportroot","parent()"]]},{"n":"am_mid","ty":"audiofilterCHOP","f":"CHOP","x":700,"y":1000,"w":130,"h":90,"i":["am_midhp"],"e":[["cutofffrequency","parent().par.Highsplit"],["autoexportroot","parent()"]]},{"n":"am_rms","ty":"analyzeCHOP","f":"CHOP","x":1050,"y":1000,"w":130,"h":90,"i":["am_merge"],"e":[["autoexportroot","parent()"]]},{"n":"gfx_cb","ty":"textDAT","f":"DAT","x":1275,"y":50,"w":130,"h":90},{"n":"render","ty":"renderTOP","f":"TOP","x":875,"y":300,"w":130,"h":90,"e":[["bgcolorr","parent().par.Backgroundr * parent().par.Backgrounda"],["bgcolorg","parent().par.Backgroundg * parent().par.Backgrounda"],["bgcolorb","parent().par.Backgroundb * parent().par.Backgrounda"],["bgcolora","parent().par.Backgrounda"],["resolutionw","op('util').module.canvas(parent())[0]"],["resolutionh","op('util').module.canvas(parent())[1]"]],"rf":["cam","sticker_geo"]},{"n":"text_0","ty":"textTOP","f":"TOP","x":175,"y":300,"w":130,"h":90,"e":[["font","parent().par.Font"],["typeface","parent().par.Typeface"]]},{"n":"text_1","ty":"textTOP","f":"TOP","x":175,"y":175,"w":130,"h":90,"e":[["font","parent().par.Font"],["typeface","parent().par.Typeface"]]},{"n":"text_2","ty":"textTOP","f":"TOP","x":175,"y":50,"w":130,"h":90,"e":[["font","parent().par.Font"],["typeface","parent().par.Typeface"]]},{"n":"text_3","ty":"textTOP","f":"TOP","x":175,"y":-75,"w":130,"h":90,"e":[["font","parent().par.Font"],["typeface","parent().par.Typeface"]]},{"n":"text_4","ty":"textTOP","f":"TOP","x":175,"y":-200,"w":130,"h":90,"e":[["font","parent().par.Font"],["typeface","parent().par.Typeface"]]},{"n":"text_5","ty":"textTOP","f":"TOP","x":175,"y":-325,"w":130,"h":90,"e":[["font","parent().par.Font"],["typeface","parent().par.Typeface"]]},{"n":"am_high","ty":"audiofilterCHOP","f":"CHOP","x":525,"y":900,"w":130,"h":90,"i":["am_mono"],"e":[["cutofffrequency","parent().par.Highsplit"],["autoexportroot","parent()"]]},{"n":"am_mono","ty":"mathCHOP","f":"CHOP","x":350,"y":1000,"w":130,"h":90,"i":["am_select"],"e":[["autoexportroot","parent()"]]},{"n":"ltext_0","ty":"textTOP","f":"TOP","x":-375,"y":300,"w":130,"h":90,"e":[["font","parent().par.Font"],["typeface","parent().par.Typeface"]]},{"n":"ltext_1","ty":"textTOP","f":"TOP","x":-375,"y":175,"w":130,"h":90,"e":[["font","parent().par.Font"],["typeface","parent().par.Typeface"]]},{"n":"ltext_2","ty":"textTOP","f":"TOP","x":-375,"y":50,"w":130,"h":90,"e":[["font","parent().par.Font"],["typeface","parent().par.Typeface"]]},{"n":"ltext_3","ty":"textTOP","f":"TOP","x":-375,"y":-75,"w":130,"h":90,"e":[["font","parent().par.Font"],["typeface","parent().par.Typeface"]]},{"n":"ltext_4","ty":"textTOP","f":"TOP","x":-375,"y":-200,"w":130,"h":90,"e":[["font","parent().par.Font"],["typeface","parent().par.Typeface"]]},{"n":"ltext_5","ty":"textTOP","f":"TOP","x":-375,"y":-325,"w":130,"h":90,"e":[["font","parent().par.Font"],["typeface","parent().par.Typeface"]]},{"n":"stext_0","ty":"textTOP","f":"TOP","x":-200,"y":300,"w":130,"h":90,"e":[["font","parent().par.Font"],["typeface","parent().par.Typeface"]]},{"n":"stext_1","ty":"textTOP","f":"TOP","x":-200,"y":175,"w":130,"h":90,"e":[["font","parent().par.Font"],["typeface","parent().par.Typeface"]]},{"n":"stext_2","ty":"textTOP","f":"TOP","x":-200,"y":50,"w":130,"h":90,"e":[["font","parent().par.Font"],["typeface","parent().par.Typeface"]]},{"n":"stext_3","ty":"textTOP","f":"TOP","x":-200,"y":-75,"w":130,"h":90,"e":[["font","parent().par.Font"],["typeface","parent().par.Typeface"]]},{"n":"stext_4","ty":"textTOP","f":"TOP","x":-200,"y":-200,"w":130,"h":90,"e":[["font","parent().par.Font"],["typeface","parent().par.Typeface"]]},{"n":"stext_5","ty":"textTOP","f":"TOP","x":-200,"y":-325,"w":130,"h":90,"e":[["font","parent().par.Font"],["typeface","parent().par.Typeface"]]},{"n":"am_hitin","ty":"constantCHOP","f":"CHOP","x":0,"y":1350,"w":130,"h":90,"e":[["const0value","op('audiomod').module.hit_in(parent())"],["rate","me.time.rate"],["autoexportroot","parent()"]]},{"n":"am_level","ty":"nullCHOP","f":"CHOP","x":350,"y":1200,"w":130,"h":90,"i":["am_lag"],"e":[["autoexportroot","parent()"]]},{"n":"am_merge","ty":"mergeCHOP","f":"CHOP","x":875,"y":1000,"w":130,"h":90,"i":["am_low","am_mid","am_high","am_mono"],"e":[["autoexportroot","parent()"]]},{"n":"am_midhp","ty":"audiofilterCHOP","f":"CHOP","x":525,"y":1000,"w":130,"h":90,"i":["am_mono"],"e":[["cutofffrequency","parent().par.Lowsplit"],["autoexportroot","parent()"]]},{"n":"audiomod","ty":"textDAT","f":"DAT","x":1225,"y":750,"w":130,"h":90},{"n":"beat_lib","ty":"constantCHOP","f":"CHOP","x":350,"y":875,"w":130,"h":90,"e":[["const0value","op('libclock').module.held(parent(), op('beat_rate')[0].eval() > 0)"],["rate","me.time.rate"],["autoexportroot","parent()"]]},{"n":"beat_src","ty":"switchCHOP","f":"CHOP","x":700,"y":750,"w":130,"h":90,"i":["beat_speed","beat_lib"],"e":[["index","1 if parent().par.Sync.eval() == 'timeline' else 0"],["autoexportroot","parent()"]]},{"n":"libclock","ty":"textDAT","f":"DAT","x":175,"y":875,"w":130,"h":90},{"n":"null_gfx","ty":"nullTOP","f":"TOP","x":1450,"y":-100,"w":130,"h":90,"i":["gfx_atlas"]},{"n":"null_out","ty":"nullTOP","f":"TOP","x":1225,"y":300,"w":130,"h":90,"i":["cache_out"]},{"n":"textdata","ty":"scriptCHOP","f":"CHOP","x":1625,"y":150,"w":130,"h":90,"e":[["autoexportroot","parent()"]],"rf":["textdata_cb"]},{"n":"am_levels","ty":"constantCHOP","f":"CHOP","x":0,"y":1200,"w":130,"h":90,"e":[["const0value","op('audiomod').module.gated(parent(), 0)"],["rate","me.time.rate"],["autoexportroot","parent()"],["const1value","op('audiomod').module.gated(parent(), 1)"],["const2value","op('audiomod').module.gated(parent(), 2)"],["const3value","op('audiomod').module.gated(parent(), 3)"]]},{"n":"am_select","ty":"selectCHOP","f":"CHOP","x":175,"y":1000,"w":130,"h":90,"i":["in2"],"e":[["channames","parent().par.Audiochan.eval().strip() or '*'"],["autoexportroot","parent()"]]},{"n":"beat_rate","ty":"constantCHOP","f":"CHOP","x":350,"y":750,"w":130,"h":90,"e":[["const0value","op('util').module.rate(parent())"],["rate","me.time.rate"],["autoexportroot","parent()"]]},{"n":"cache_out","ty":"cacheTOP","f":"TOP","x":1050,"y":300,"w":130,"h":90,"i":["render"]},{"n":"gfx_atlas","ty":"scriptTOP","f":"TOP","x":1275,"y":-100,"w":130,"h":90,"rf":["gfx_cb"]},{"n":"htext_a_0","ty":"textTOP","f":"TOP","x":-550,"y":300,"w":130,"h":90,"e":[["font","parent().par.Font"],["typeface","parent().par.Typeface"]]},{"n":"htext_a_1","ty":"textTOP","f":"TOP","x":-550,"y":175,"w":130,"h":90,"e":[["font","parent().par.Font"],["typeface","parent().par.Typeface"]]},{"n":"htext_a_2","ty":"textTOP","f":"TOP","x":-550,"y":50,"w":130,"h":90,"e":[["font","parent().par.Font"],["typeface","parent().par.Typeface"]]},{"n":"htext_a_3","ty":"textTOP","f":"TOP","x":-550,"y":-75,"w":130,"h":90,"e":[["font","parent().par.Font"],["typeface","parent().par.Typeface"]]},{"n":"htext_a_4","ty":"textTOP","f":"TOP","x":-550,"y":-200,"w":130,"h":90,"e":[["font","parent().par.Font"],["typeface","parent().par.Typeface"]]},{"n":"htext_a_5","ty":"textTOP","f":"TOP","x":-550,"y":-325,"w":130,"h":90,"e":[["font","parent().par.Font"],["typeface","parent().par.Typeface"]]},{"n":"htext_b_0","ty":"textTOP","f":"TOP","x":-725,"y":300,"w":130,"h":90,"e":[["font","parent().par.Font"],["typeface","parent().par.Typeface"]]},{"n":"htext_b_1","ty":"textTOP","f":"TOP","x":-725,"y":175,"w":130,"h":90,"e":[["font","parent().par.Font"],["typeface","parent().par.Typeface"]]},{"n":"htext_b_2","ty":"textTOP","f":"TOP","x":-725,"y":50,"w":130,"h":90,"e":[["font","parent().par.Font"],["typeface","parent().par.Typeface"]]},{"n":"htext_b_3","ty":"textTOP","f":"TOP","x":-725,"y":-75,"w":130,"h":90,"e":[["font","parent().par.Font"],["typeface","parent().par.Typeface"]]},{"n":"htext_b_4","ty":"textTOP","f":"TOP","x":-725,"y":-200,"w":130,"h":90,"e":[["font","parent().par.Font"],["typeface","parent().par.Typeface"]]},{"n":"htext_b_5","ty":"textTOP","f":"TOP","x":-725,"y":-325,"w":130,"h":90,"e":[["font","parent().par.Font"],["typeface","parent().par.Typeface"]]},{"n":"metrics_t","ty":"textTOP","f":"TOP","x":0,"y":150,"w":130,"h":90,"e":[["font","parent().par.Font"],["typeface","parent().par.Typeface"]]},{"n":"null_line","ty":"nullTOP","f":"TOP","x":-625,"y":-500,"w":130,"h":90,"i":["glsl_lineatlas"]},{"n":"null_text","ty":"nullTOP","f":"TOP","x":750,"y":-100,"w":130,"h":90,"i":["glsl_textatlas"]},{"n":"am_hitnull","ty":"nullCHOP","f":"CHOP","x":350,"y":1350,"w":130,"h":90,"i":["am_hitlogic"],"e":[["cooktype","'always' if parent().par.Audio else 'selective'"],["autoexportroot","parent()"]]},{"n":"beat_speed","ty":"speedCHOP","f":"CHOP","x":525,"y":750,"w":130,"h":90,"i":["beat_rate"],"e":[["autoexportroot","parent()"]]},{"n":"exec_frame","ty":"executeDAT","f":"DAT","x":525,"y":600,"w":130,"h":90,"e":[["fromop","parent()"]]},{"n":"null_beats","ty":"nullCHOP","f":"CHOP","x":875,"y":750,"w":130,"h":90,"i":["beat_src"],"e":[["autoexportroot","parent()"]]},{"n":"null_stack","ty":"nullTOP","f":"TOP","x":-25,"y":-500,"w":130,"h":90,"i":["glsl_stackatlas"]},{"n":"param_exec","ty":"parameterexecuteDAT","f":"DAT","x":350,"y":600,"w":130,"h":90,"e":[["fromop","parent()"]],"rf":[".."]},{"n":"sticker_cb","ty":"textDAT","f":"DAT","x":350,"y":450,"w":130,"h":90},{"n":"am_exec_hit","ty":"chopexecuteDAT","f":"DAT","x":525,"y":1350,"w":130,"h":90,"e":[["fromop","parent()"]],"rf":["am_hitnull"]},{"n":"am_hitlogic","ty":"logicCHOP","f":"CHOP","x":175,"y":1350,"w":130,"h":90,"i":["am_hitin"],"e":[["autoexportroot","parent()"]]},{"n":"sticker_geo","ty":"geometryCOMP","f":"COMP","x":700,"y":300,"w":160,"h":130,"rf":["null_stickers","sticker_mat","./out1"],"ch":1},{"n":"sticker_mat","ty":"glslMAT","f":"MAT","x":700,"y":450,"w":130,"h":90,"e":[["vec0valuex","op('util').module.canvas(parent())[0]"],["vec0valuey","op('util').module.canvas(parent())[1]"],["skelrootpath","parent()"],["vec1valuex","parent().par.Edgedepth"],["vec1valuey","parent().par.Burstdepth"],["vec2valuex","parent().par.Textwidth"],["vec2valuey","parent().par.Textheight"],["vec3valuex","parent().par.Archspan * 0.0174533"],["vec4valuex","parent().par.Gfxsize"],["vec4valuey","float(parent().par.Gfxtint)"],["vec4valuew","parent().par.Outlinewidth"],["vec5valuex","min(op('util').module.canvas(parent())) * parent().par.Cutmargin"]],"rf":["sticker_vertex","sticker_pixel","null_text","textdata","null_gfx","null_stack","null_line"]},{"n":"textdata_cb","ty":"textDAT","f":"DAT","x":1625,"y":300,"w":130,"h":90},{"n":"sticker_chop","ty":"scriptCHOP","f":"CHOP","x":350,"y":300,"w":130,"h":90,"e":[["autoexportroot","parent()"]],"rf":["sticker_cb"]},{"n":"am_param_exec","ty":"parameterexecuteDAT","f":"DAT","x":525,"y":1200,"w":130,"h":90,"e":[["fromop","parent()"]],"rf":[".."]},{"n":"null_stickers","ty":"nullCHOP","f":"CHOP","x":525,"y":300,"w":130,"h":90,"i":["sticker_chop"],"e":[["autoexportroot","parent()"]]},{"n":"sticker_pixel","ty":"textDAT","f":"DAT","x":875,"y":600,"w":130,"h":90,"dk":"sticker_mat"},{"n":"glsl_lineatlas","ty":"glslmultiTOP","f":"TOP","x":-800,"y":-500,"w":130,"h":90,"i":["ltext_0","ltext_1","ltext_2","ltext_3","ltext_4","ltext_5","htext_a_0","htext_b_0","htext_a_1","htext_b_1","htext_a_2","htext_b_2","htext_a_3","htext_b_3","htext_a_4","htext_b_4","htext_a_5","htext_b_5"],"rf":["glsl_lineatlas_pixel"]},{"n":"glsl_textatlas","ty":"glslmultiTOP","f":"TOP","x":500,"y":-100,"w":130,"h":90,"i":["text_0","text_1","text_2","text_3","text_4","text_5"],"rf":["glsl_textatlas_pixel"]},{"n":"sticker_vertex","ty":"textDAT","f":"DAT","x":700,"y":600,"w":130,"h":90,"dk":"sticker_mat"},{"n":"glsl_stackatlas","ty":"glslmultiTOP","f":"TOP","x":-200,"y":-500,"w":130,"h":90,"i":["stext_0","stext_1","stext_2","stext_3","stext_4","stext_5"],"rf":["glsl_stackatlas_pixel"]},{"n":"glsl_lineatlas_pixel","ty":"textDAT","f":"DAT","x":-975,"y":-650,"w":130,"h":90,"dk":"glsl_lineatlas"},{"n":"glsl_textatlas_pixel","ty":"textDAT","f":"DAT","x":325,"y":-250,"w":130,"h":90,"dk":"glsl_textatlas"},{"n":"glsl_stackatlas_pixel","ty":"textDAT","f":"DAT","x":-375,"y":-650,"w":130,"h":90,"dk":"glsl_stackatlas"}],"notes":{"Shapeset":"Opciones: pick, all, badges, tickets, speech, burst, geometric. Carga un grupo de formas (All, Badges, Tickets, Speech, Burst, Geometric) y vuelve a «Load set…»","Shrand":"Enciende un subconjunto al azar de las 15 formas","Shellipse":"Óvalo de contorno alrededor del destacado","Shpill":"Pastilla sólida debajo del texto","Edge":"Opciones: none, zigzag, scallop, wavy. Dientes en el contorno de las formas que lo admiten","Edgesize":"Rango 0.05–0.8.","Edgedepth":"Rango 0–1.","Edgechance":"Rango 0–1.","Burstdepth":"Rango 0–1.","Border":"Opciones: none, solid, inset, double, dashed, mixed. Línea en el interior de la pegatina; Mixed = una de las cuatro por pegatina","Borderchance":"Rango 0–1.","Borderwidth":"Rango 0.01–0.2.","Bordercolor":"Opciones: ink, white, custom, palette. Ink = la tinta de cada pegatina; Palette = otro color de la paleta","Palette":"Opciones: pick, somehow, amnesty, bakery, market, neon, purpose, trawelt, disco. Paletas de fábrica; carga los 8 colores y vuelve a «Load…»","Palprev":"Prev vuelve al anterior y Sequential / Ping-Pong siguen desde ahí","Palnext":"Prev vuelve al anterior y Sequential / Ping-Pong siguen desde ahí","Ncolors":"Rango 1–8. Cuántos de los 8 colores se usan; dos pegatinas seguidas no repiten color","Color1r":"Lit: Color 3 = brillo y borde","Color1g":"Lit: Color 3 = brillo y borde","Color1b":"Lit: Color 3 = brillo y borde","Color2r":"Lit: Color 3 = brillo y borde","Color2g":"Lit: Color 3 = brillo y borde","Color2b":"Lit: Color 3 = brillo y borde","Color3r":"Lit: Color 3 = brillo y borde","Color3g":"Lit: Color 3 = brillo y borde","Color3b":"Lit: Color 3 = brillo y borde","Color4r":"Podio y planta baja","Color4g":"Podio y planta baja","Color4b":"Podio y planta baja","Color5r":"Vidrio","Color5g":"Vidrio","Color5b":"Vidrio","Color6r":"Balcones, lamas y bandas","Color6g":"Balcones, lamas y bandas","Color6b":"Balcones, lamas y bandas","Color7r":"Cubiertas","Color7g":"Cubiertas","Color7b":"Cubiertas","Color8r":"Detalles (objetos de azotea, escaleras, antena)","Color8g":"Detalles (objetos de azotea, escaleras, antena)","Color8b":"Detalles (objetos de azotea, escaleras, antena)","Inkmode":"Opciones: auto, black, white, custom. Auto = negro o blanco según la luminancia del relleno","Inkcolorr":"Color de la tinta","Inkcolorg":"Color de la tinta","Inkcolorb":"Color de la tinta","Text1":"<code>|<\/code> divide en segmentos","Text1style":"Opciones: solid, outline, mixed.","Text2":"<code>|<\/code> divide en segmentos","Text2style":"Opciones: solid, outline, mixed.","Text3":"<code>|<\/code> divide en segmentos","Text3style":"Opciones: solid, outline, mixed.","Text4style":"Opciones: solid, outline, mixed.","Text5style":"Opciones: solid, outline, mixed.","Text6style":"Opciones: solid, outline, mixed.","Pipemode":"Opciones: lines, arcs, mixed. Qué hace «|» en un texto: salto de línea, dos arcos (antes arriba, después abajo) o por sorteo","Pipearcchance":"Rango 0–1. Solo con Mixed","Linespacing":"Rango -0.4–1. Interlineado de los textos de varias líneas, en múltiplos del tamaño de letra","Textchance":"Rango 0–1. Cuántas pegatinas llevan texto","Laystraight":"Rango 0–1.","Layarch":"Rango 0–1.","Layring":"Rango 0–1.","Laywave":"Rango 0–1.","Laybottom":"Rango 0–1.","Laydiag":"Rango 0–1.","Laystack":"Rango 0–1.","Layvert":"Rango 0–1.","Pairchance":"Rango 0–1. De los Arch, cuántos llevan otro texto en el arco de abajo","Outlinechance":"Rango 0–1.","Outlinewidth":"Rango 0.01–0.15.","Archspan":"Rango 40–240. Abertura máxima de un arco, en grados","Autowrap":"Reparte en 1–3 líneas según el largo (si no hay «|»)","Case":"Opciones: upper, astyped, lower.","Font":"429 opciones.","Typeface":"24 opciones.","Textwidth":"Rango 0.2–1.","Textheight":"Rango 0.1–1.","Gfxsource":"Opciones: builtin, folder, both. Iconos internos (8), carpeta o los dos","Gfxfolder":"Ruta absoluta o relativa al proyecto; hasta 17 imágenes","Gfxinfo":"Solo lectura: nombre del texto cargado","Gfxchance":"Rango 0–1.","Gfxsize":"Rango 0.2–1.4.","Gfxtint":"Pinta los gráficos de la carpeta con la tinta (los iconos internos siempre se tiñen)","Mode":"Opciones: random, grid, pack, center, pile. Random / Grid (celdas) / Pack (llena huecos) / From Center (espiral) / Pile (montón)","Count":"Rango 1–512.","Seed":"Rango 0–9999. Un reroll o un New Stickers a beat la incrementa","Reroll":"Seed + 1","Sizemin":"Rango 0.02–0.8.","Sizemax":"Rango 0.02–0.8.","Aspectmin":"Rango 0.3–3.","Aspectmax":"Rango 0.3–3.","Rotmax":"Rango 0–180.","Rotsnap":"Rango 0–90.","Margin":"Rango -0.3–0.5.","Order":"Opciones: placed, random, smallontop, largeontop.","Overlap":"Rango -0.4–0.8. Positivo = se pisan; negativo = separadas","Layoutjitter":"Rango 0–1.","Gridvary":"Rango 0–1.","Centersize":"Rango -1–1.","Pilex":"Rango -1–1.","Piley":"Rango -1–1.","Pilespread":"Rango 0.02–0.6.","Coverage":"Rango 0–1. Cuántas se ven (1 = todas); entran en el orden de Coverage Order","Coverageorder":"Opciones: placed, center, edges, left, right, top, bottom, random, large, small. Placed, Random, de / hacia el centro, barridos…","Slapstyle":"Opciones: pop, slap. Pop (crece con rebote) o Slap (llega grande y girada y se pega)","Slapovershoot":"Rango 0–0.6.","Slapsize":"Rango 1.1–3.","Slapwindow":"Rango 0.01–0.5.","Slapspin":"Rango 0–90.","Autopaint":"Opciones: off, once, loop. Coverage sube sola: Once o Loop","Paintseconds":"Rango 0.5–60.","Painthold":"Rango 0–30.","Paintrestart":"Vuelve a empezar el pintado","Status":"Pegatinas, con texto, con gráfico, con borde, formas","Cutmargin":"Rango 0–0.05. Margen troquelado por fuera de la forma; se desvanece en pegatinas pequeñas","Cutchance":"Rango 0–1. Cuántas lo llevan","Shadowopacity":"Rango 0–1. Sombra sobre lo de debajo","Shadowdist":"Rango 0–0.05.","Shadowblur":"Rango 0–0.05.","Shadowangle":"Rango 0–360.","Gloss":"Rango 0–1. Destello diagonal fijo en pantalla","Wiggleamount":"Rango 0–15. Temblor continuo de giro por pegatina","Wigglescale":"Rango 0–0.2.","Wigglespeed":"Rango 0.05–4.","Animate":"Enciende el reloj de tempo (Change, Pulse, Modulate a beat)","Sync":"Opciones: timeline, manual, free. Timeline = reloj común de la librería","Bpm":"Rango 40–200.","Resync":"Realinea el reloj (Timeline = global)","Rerollon":"Opciones: off, beat, hit, both. Cuándo cambia: a beat, con el golpe del audio o los dos","Rerollwhat":"Opciones: reroll, repaint, shuffle, both. New Stickers (Seed + 1) / Repaint (vuelve a pintar) / Shuffle Places (baraja posiciones) / los dos","Rerollevery":"Opciones: 0.25, 0.5, 1, 2, 4, 8, 16, 32. En beats","Rerollhits":"Rango 1–16. Cada cuántos golpes","Pulseon":"Opciones: off, beat, hit. Las pegatinas crecen y giran un poco en cada disparo","Pulseevery":"Opciones: 0.25, 0.5, 1, 2, 4, 8, 16, 32.","Pulsesize":"Rango 0–1.","Pulsespin":"Rango 0–45.","Pulsedecay":"Rango 0.05–1.","Pulsestagger":"Rango 0–1. 0 = todas a la vez; 1 = repartidas","Audio":"Off: los slots de audio dejan el par tal cual; los modos de golpe vuelven a beats","Audiosource":"Input (in N) / audioCTRL (no cable)","Audioctrl":"Menú vivo: hermanos primero, después el resto del proyecto","Audioinput":"Auto (Raw si &gt; 1 kHz) / Level (0-1) / Raw Audio","Audiochan":"Con Level: canal del nivel; <code>band1..3<\/code> se usan si existen","Lowsplit":"Solo Raw","Highsplit":"Solo Raw","Audiogain":"Solo Raw; × compensación interna por banda (1 / 2,5 / 10 / 1)","Lowtrim":"Por banda, también con audioCTRL","Midtrim":"Por banda, también con audioCTRL","Hightrim":"Por banda, también con audioCTRL","Audiogate":"Por debajo, 0; encima se reescala a 0..1","Audiolag":"Lag de subida y bajada","Hitlevel":"Umbral del golpe (mínimo 0,12 s entre golpes)","Levellow":"Rango 0–1.","Levelmid":"Rango 0–1.","Levelhigh":"Rango 0–1.","Levelfull":"Rango 0–1.","Hits":"Nº de golpes","M1target":"Destinos del módulo; al cambiar, Min / Max al rango del par","M1src":"Off / Audio Low / Mid / High / Full / Beat Pulse / Beat Random / LFO / Ramp","M1min":"Sin tope (el par sí recorta si su clampMax lo hace)","M1max":"Sin tope (el par sí recorta si su clampMax lo hace)","M1every":"1/4 … 32; solo Pulse / Random / LFO / Ramp","M1steps":"Cuantiza la salida en N pasos","M2target":"Destinos del módulo; al cambiar, Min / Max al rango del par","M2src":"Off / Audio Low / Mid / High / Full / Beat Pulse / Beat Random / LFO / Ramp","M2min":"Sin tope (el par sí recorta si su clampMax lo hace)","M2max":"Sin tope (el par sí recorta si su clampMax lo hace)","M2every":"1/4 … 32; solo Pulse / Random / LFO / Ramp","M2steps":"Cuantiza la salida en N pasos","M3target":"Destinos del módulo; al cambiar, Min / Max al rango del par","M3src":"Off / Audio Low / Mid / High / Full / Beat Pulse / Beat Random / LFO / Ramp","M3min":"Sin tope (el par sí recorta si su clampMax lo hace)","M3max":"Sin tope (el par sí recorta si su clampMax lo hace)","M3every":"1/4 … 32; solo Pulse / Random / LFO / Ramp","M3steps":"Cuantiza la salida en N pasos","M4target":"Destinos del módulo; al cambiar, Min / Max al rango del par","M4src":"Off / Audio Low / Mid / High / Full / Beat Pulse / Beat Random / LFO / Ramp","M4min":"Sin tope (el par sí recorta si su clampMax lo hace)","M4max":"Sin tope (el par sí recorta si su clampMax lo hace)","M4every":"1/4 … 32; solo Pulse / Random / LFO / Ramp","M4steps":"Cuantiza la salida en N pasos","M5target":"Destinos del módulo; al cambiar, Min / Max al rango del par","M5src":"Off / Audio Low / Mid / High / Full / Beat Pulse / Beat Random / LFO / Ramp","M5min":"Sin tope (el par sí recorta si su clampMax lo hace)","M5max":"Sin tope (el par sí recorta si su clampMax lo hace)","M5every":"1/4 … 32; solo Pulse / Random / LFO / Ramp","M5steps":"Cuantiza la salida en N pasos","M6target":"Destinos del módulo; al cambiar, Min / Max al rango del par","M6src":"Off / Audio Low / Mid / High / Full / Beat Pulse / Beat Random / LFO / Ramp","M6min":"Sin tope (el par sí recorta si su clampMax lo hace)","M6max":"Sin tope (el par sí recorta si su clampMax lo hace)","M6every":"1/4 … 32; solo Pulse / Random / LFO / Ramp","M6steps":"Cuantiza la salida en N pasos","Modtrigger":"Beats / Audio Hit (sin golpes posibles, beats)","Moddecay":"Beat Pulse = (1 − fase / Decay)²","Modglide":"Fundido entre el valor anterior y el nuevo","Outres":"Opciones: project, custom. Project = la resolución del proyecto (setupCTRL)","Outsize1":"Rango 16–1920.","Outsize2":"Rango 16–1920.","Backgroundr":"Alfa 0 = transparente","Backgroundg":"Alfa 0 = transparente","Backgroundb":"Alfa 0 = transparente","Backgrounda":"Alfa 0 = transparente","Version":"Versión del módulo","Module":"Nombre original del módulo","Docs":"Solo lectura","Author":"Firma","License":"Puedes usarlo, cambiarlo y compartirlo citando a l1vmet3s.av","Attribution":"Texto para citar","Licenseurl":"La licencia entera"},"types":{"analyzeCHOP":["Resumeix molts valors en un: mitjana, màxim, potència.","Resume muchos valores en uno: media, máximo, potencia.","Sums up many values into one: average, maximum, power."],"audiofilterCHOP":["Deixa passar una part del so: greus, mitjos o aguts.","Deja pasar una parte del sonido: graves, medios o agudos.","Lets part of the sound through: lows, mids or highs."],"cacheTOP":["Guarda els últims frames.","Guarda los últimos frames.","Keeps the last frames."],"cameraCOMP":["La càmera.","La cámara.","The camera."],"chopexecuteDAT":["Executa Python quan canvia un canal: el cop d'un beat, per exemple.","Ejecuta Python cuando cambia un canal: el golpe de un beat, por ejemplo.","Runs Python when a channel changes: a beat hit, for instance."],"constantCHOP":["Números fixos o calculats amb una expressió.","Números fijos o calculados con una expresión.","Fixed numbers, or numbers computed by an expression."],"executeDAT":["Executa Python al començament o al final de cada frame, o en carregar.","Ejecuta Python al principio o al final de cada frame, o al cargar.","Runs Python at the start or end of each frame, or on load."],"geometryCOMP":["La geometria que es dibuixa, sovint moltes còpies d'una mateixa peça.","La geometría que se dibuja, a menudo muchas copias de una misma pieza.","The geometry being drawn, often many copies of one piece."],"glslMAT":["Un material amb codi propi: decideix on cau cada vèrtex i de quin color és.","Un material con código propio: decide dónde cae cada vértice y de qué color es.","A material with its own code: decides where each vertex lands and its colour."],"glslmultiTOP":["Un shader amb moltes entrades o diverses sortides.","Un shader con muchas entradas o varias salidas.","A shader with many inputs or several outputs."],"inCHOP":["Entrada de números del mòdul.","Entrada de números del módulo.","The module's number input."],"lagCHOP":["Suavitza un senyal: atac i caiguda.","Suaviza una señal: ataque y caída.","Smooths a signal: attack and release."],"logicCHOP":["Converteix un valor en 0 o 1 segons un llindar.","Convierte un valor en 0 o 1 según un umbral.","Turns a value into 0 or 1 by a threshold."],"mathCHOP":["Opera amb canals: multiplica, suma, canvia de rang.","Opera con canales: multiplica, suma, cambia de rango.","Operates on channels: multiplies, adds, remaps."],"mergeCHOP":["Ajunta canals de diversos CHOP.","Junta canales de varios CHOP.","Joins channels from several CHOPs."],"nullCHOP":["No fa res: és el punt net d'on llegeixen els altres.","No hace nada: es el punto limpio de donde leen los demás.","Does nothing: it's the clean point others read from."],"nullTOP":["No fa res: el punt net d'on llegeixen els altres.","No hace nada: el punto limpio de donde leen los demás.","Does nothing: the clean point others read from."],"outCHOP":["Sortida de números del mòdul.","Salida de números del módulo.","The module's number output."],"outTOP":["Sortida d'imatge del mòdul.","Salida de imagen del módulo.","The module's image output."],"parameterexecuteDAT":["Executa Python quan canvia un paràmetre del panell.","Ejecuta Python cuando cambia un parámetro del panel.","Runs Python when a panel parameter changes."],"renderTOP":["Dibuixa la geometria vista per la càmera.","Dibuja la geometría vista por la cámara.","Draws the geometry as seen by the camera."],"scriptCHOP":["Canals calculats amb Python i numpy.","Canales calculados con Python y numpy.","Channels computed with Python and numpy."],"scriptTOP":["Una imatge calculada amb numpy: gairebé sempre dades.","Una imagen calculada con numpy: casi siempre datos.","An image computed with numpy: nearly always data."],"selectCHOP":["Tria canals d'un altre CHOP.","Elige canales de otro CHOP.","Picks channels from another CHOP."],"speedCHOP":["Suma amb el temps: converteix velocitat en posició. Així es compten els beats.","Suma con el tiempo: convierte velocidad en posición. Así se cuentan los beats.","Adds up over time: turns speed into position. That's how beats are counted."],"switchCHOP":["Tria una de les entrades.","Elige una de las entradas.","Picks one of its inputs."],"tableDAT":["Una taula de files i columnes.","Una tabla de filas y columnas.","A table of rows and columns."],"textDAT":["Text: codi Python, un shader o una nota.","Texto: código Python, un shader o una nota.","Text: Python code, a shader or a note."],"textTOP":["Dibuixa text com a imatge.","Dibuja texto como imagen.","Draws text as an image."]}}</script>
+</main>
+<div class="wrap"><footer><span>l1vmet3s.av · <a href="https://www.instagram.com/l1vmet3s.av">Instagram</a> · <a href="https://github.com/l1vmet3s/touchdesigner">GitHub</a></span><span class="cc"><b>CC BY 4.0</b> <span data-l="ca" lang="ca"><a href="https://creativecommons.org/licenses/by/4.0/deed.ca">Creative Commons Reconeixement 4.0</a></span><span data-l="es" lang="es"><a href="https://creativecommons.org/licenses/by/4.0/deed.es">Creative Commons Reconocimiento 4.0</a></span><span data-l="en" lang="en"><a href="https://creativecommons.org/licenses/by/4.0/deed.en">Creative Commons Attribution 4.0</a></span></span></footer></div>
+<script src="docs.js"></script>
+</body>
+</html>

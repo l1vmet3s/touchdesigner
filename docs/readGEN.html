@@ -1,0 +1,1555 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>readGEN · l1vmet3s.av</title>
+<meta name="description" content="Long text you read: laid out in a frame of 1 to 4 columns (justified if you like), with words or phrases highlighted in colour, pill, underline or oval, and a camera that travels from highlight to highlight with text that stays sharp up to ×8. It enters and leaves by letter, word, line or sentence, in tempo or with audio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Redaction+35:ital,wght@0,400;0,700;1,400&family=Datatype:wdth,wght@50..100,100..900&display=swap">
+<link rel="stylesheet" href="docs.css">
+<link rel="alternate" type="application/rss+xml" title="l1vmet3s.av" href="feed-en.xml">
+</head>
+<body>
+<div class="top"><div class="wrap"><a class="brand" href="index.html">l1vmet3s<span>.av</span></a><nav><a href="index.html" aria-current="page"><span data-l="ca" lang="ca">Mòduls</span><span data-l="es" lang="es">Módulos</span><span data-l="en" lang="en">Modules</span></a><a href="news.html"><span data-l="ca" lang="ca">Novetats</span><span data-l="es" lang="es">Novedades</span><span data-l="en" lang="en">News</span></a><a href="start.html"><span data-l="ca" lang="ca">Començar</span><span data-l="es" lang="es">Empezar</span><span data-l="en" lang="en">Start</span></a><a href="concepts.html"><span data-l="ca" lang="ca">Idees</span><span data-l="es" lang="es">Ideas</span><span data-l="en" lang="en">Ideas</span></a><a href="method.html"><span data-l="ca" lang="ca">Taller</span><span data-l="es" lang="es">Taller</span><span data-l="en" lang="en">Workshop</span></a><a href="contact.html"><span data-l="ca" lang="ca">Contacte</span><span data-l="es" lang="es">Contacto</span><span data-l="en" lang="en">Contact</span></a></nav>
+<div class="langs" role="group" aria-label="Idioma"><button data-lang="ca">CA</button><button data-lang="es">ES</button><button data-lang="en">EN</button></div></div></div>
+<main>
+<div class="r-src"><header class="wrap mh"><div class="crumb"><a href="index.html"><span data-l="ca" lang="ca">Mòduls</span><span data-l="es" lang="es">Módulos</span><span data-l="en" lang="en">Modules</span></a><span>/</span><a href="index.html?fam=GEN#moduls">GEN</a></div>
+<h1>read<i>GEN</i></h1><p class="lead"><span data-l="ca" lang="ca">Text llarg que es llegeix: es maqueta en un marc d&#x27;1 a 4 columnes (justificat si vols), destaca paraules o frases amb color, pastilla, subratllat o oval, i una càmera viatja de destacat en destacat amb el text nítid fins a ×8. Entra i surt per lletra, paraula, línia o frase, a tempo o amb l&#x27;àudio.</span><span data-l="es" lang="es">Texto largo que se lee: se maqueta en un marco de 1 a 4 columnas (justificado si quieres), destaca palabras o frases con color, pastilla, subrayado u óvalo, y una cámara viaja de destacado en destacado con el texto nítido hasta ×8. Entra y sale por letra, palabra, línea o frase, a tempo o con el audio.</span><span data-l="en" lang="en">Long text you read: laid out in a frame of 1 to 4 columns (justified if you like), with words or phrases highlighted in colour, pill, underline or oval, and a camera that travels from highlight to highlight with text that stays sharp up to ×8. It enters and leaves by letter, word, line or sentence, in tempo or with audio.</span></p>
+<div class="facts"><span>v<b>1.0.0</b></span><span><b>109</b> <span data-l="ca" lang="ca">controls</span><span data-l="es" lang="es">controles</span><span data-l="en" lang="en">controls</span></span><span><b>62</b> <span data-l="ca" lang="ca">operadors</span><span data-l="es" lang="es">operadores</span><span data-l="en" lang="en">operators</span></span><span><b>1493</b> <span data-l="ca" lang="ca">línies de codi</span><span data-l="es" lang="es">líneas de código</span><span data-l="en" lang="en">lines of code</span></span><span><b>129</b> KB</span></div><div class="getbar"><a class="btn primary" href="../tox/GEN/readGEN.tox" download><span data-l="ca" lang="ca">Baixa</span><span data-l="es" lang="es">Descargar</span><span data-l="en" lang="en">Download</span> readGEN.tox</a><a class="btn" href="news.html#readGEN-1.0.0"><span data-l="ca" lang="ca">Què hi ha de nou</span><span data-l="es" lang="es">Qué hay de nuevo</span><span data-l="en" lang="en">What's new</span></a><a class="btn" href="https://github.com/l1vmet3s/touchdesigner/issues/new?template=bug.yml&amp;title=readGEN:+&amp;module=readGEN&amp;version=1.0.0"><span data-l="ca" lang="ca">Alguna cosa falla?</span><span data-l="es" lang="es">¿Algo falla?</span><span data-l="en" lang="en">Something wrong?</span></a></div></header>
+<div class="wrap mbody"><aside class="rail"><ol><li><a href="#look"><span data-l="ca" lang="ca">Mirar</span><span data-l="es" lang="es">Mirar</span><span data-l="en" lang="en">Look</span></a></li><li><a href="#use"><span data-l="ca" lang="ca">Usar</span><span data-l="es" lang="es">Usar</span><span data-l="en" lang="en">Use</span></a></li><li><a href="#pars"><span data-l="ca" lang="ca">Paràmetres</span><span data-l="es" lang="es">Parámetros</span><span data-l="en" lang="en">Parameters</span></a></li><li><a href="#understand"><span data-l="ca" lang="ca">Entendre</span><span data-l="es" lang="es">Entender</span><span data-l="en" lang="en">Understand</span></a></li><li><a href="#inside"><span data-l="ca" lang="ca">Per dins</span><span data-l="es" lang="es">Por dentro</span><span data-l="en" lang="en">Inside</span></a></li><li><a href="#workshop"><span data-l="ca" lang="ca">Taller</span><span data-l="es" lang="es">Taller</span><span data-l="en" lang="en">Workshop</span></a></li></ol></aside><div>
+<section id="look" aria-label="Look">
+<div class="mimg"><img src="img/readGEN.webp" width="1120" height="630" alt="readGEN"></div>
+<div class="ports"><ul><li><b>in1</b><span class="fm">CHOP</span><em>audio</em></li></ul><div class="bx">readGEN</div><ul class="o"><li><b>out1</b><span class="fm">TOP</span><em>read</em></li><li><b>out2</b><span class="fm">CHOP</span><em>state</em></li></ul></div></section>
+<section id="use"><div class="sec-head"><h2><span data-l="ca" lang="ca">Usar</span><span data-l="es" lang="es">Usar</span><span data-l="en" lang="en">Use</span></h2></div><div class="stackv">
+<div class="try"><b><span data-l="ca" lang="ca">Prova això</span><span data-l="es" lang="es">Prueba esto</span><span data-l="en" lang="en">Try this</span></b><p><span data-l="ca" lang="ca">Escriu <code>Terms</code> com «nit | arriben | la», posa <code>Cammode</code> en Tour i prem <code>Next</code>; després activa <code>Auto Next on Beat</code> amb <code>Every</code> a 2 i <code>Hlpill</code> encesa. Prova <code>Align</code> Justify amb <code>Columns</code> 2.</span><span data-l="es" lang="es">Escribe <code>Terms</code> como «nit | arriben | la», pon <code>Cammode</code> en Tour y pulsa <code>Next</code>; después activa <code>Auto Next on Beat</code> con <code>Every</code> en 2 y <code>Hlpill</code> encendida. Prueba <code>Align</code> Justify con <code>Columns</code> 2.</span><span data-l="en" lang="en">Type <code>Terms</code> as &quot;nit | arriben | la&quot;, set <code>Cammode</code> to Tour and press <code>Next</code>; then turn on <code>Auto Next on Beat</code> with <code>Every</code> at 2 and <code>Hlpill</code> on. Try <code>Align</code> Justify with <code>Columns</code> 2.</span></p></div>
+<p class="esn"><span data-l="ca" lang="ca">Aquesta part és en castellà.</span><span data-l="es" lang="es"></span><span data-l="en" lang="en">This part is in Spanish.</span></p>
+<div class="md" lang="es"><ol><li>Arrastrar <code>tox/GEN/readGEN.tox</code>. No necesita entradas; <code>in1</code> es el audio opcional (desde <a href="setupCTRL.html"><code>setupCTRL</code></a> <code>out1</code> o un nivel de <a href="audioCTRL.html"><code>audioCTRL</code></a>) o Source audioCTRL.</li><li><b>Text</b>: escribir o pegar el texto (o un Text DAT en <code>Textdat</code>), Max Chars. <b>Layout / Style</b>: marco, columnas, alineación, fuente.</li><li><b>Highlight</b>: <code>Terms</code> separados por <code>|</code> (el orden es el de la cámara) y cómo se destacan (Color, Font, Size, Underline, Pill, Oval).</li><li><b>Camera</b>: Cammode Tour y Next / Previous / Overview; Auto Next on Beat o con el golpe; Min / Max Zoom y Padding.</li><li><b>Animate / Trigger</b>: efectos In / Out por letra, palabra, línea o frase; Play In / Out / Toggle, Beat cada N o Audio Hit.</li><li><b>textbankCTRL</b>: Target = <a href="readGEN.html"><code>readGEN</code></a>; cada Load escribe <code>Text</code>. Su Auto sigue el reloj de readGEN (<code>lg_beats</code>).</li><li>Mapear con midiCTRL: Camnext, Camprev, Camreset, Playin, Playout, Toggle.</li></ol>
+<p>El <code>.tox</code> sale con los valores del autor (un párrafo en catalán con cuatro destacados en pastilla), <b>Audio Off</b>, Cámara Manual, Arial Bold y Output Project. <b>Con la cámara en Manual no se mueve:</b> para el recorrido, Cammode = Tour.</p>
+<p><b>Export</b> (mantenedores): copia de la instancia del autor sin entradas, dentro de un COMP anfitrión y con el nombre <a href="readGEN.html"><code>readGEN</code></a> → build6 → guardar en <code>tox/GEN/</code> → firmar (<code>tools/sign_tox.py</code>) → cargar en frío y comprobar (valores = defaults, sin errores, <code>.eval()</code> de todos los pares, render) → probar en un proyecto nuevo.</p>
+<p><b>Límites</b>: hasta 8000 caracteres; justificado sin separación silábica; Terms sin comodines; un destacado largo en varias líneas se encuadra por el conjunto o la primera parte; la modulación (Modulate) no existe en este módulo; el audio real con música no se ha probado (golpes simulados) ni el Auto de textbankCTRL esperando a un cambio solo.</p></div>
+<h3><span data-l="ca" lang="ca">Va bé amb</span><span data-l="es" lang="es">Va bien con</span><span data-l="en" lang="en">Goes well with</span></h3><div class="mate"><a class="r-ctrl" href="textbankCTRL.html">textbankCTRL</a><a class="r-ctrl" href="audioCTRL.html">audioCTRL</a><a class="r-ctrl" href="midiCTRL.html">midiCTRL</a><a class="r-ctrl" href="setupCTRL.html">setupCTRL</a></div>
+</div></section>
+<section id="pars"><div class="sec-head"><h2><span data-l="ca" lang="ca">Paràmetres</span><span data-l="es" lang="es">Parámetros</span><span data-l="en" lang="en">Parameters</span></h2></div><p class="hint" style="margin-bottom:16px"><span data-l="ca" lang="ca">El panell real del mòdul amb els seus valors per defecte. Prem una fila per saber què fa; les notes són en castellà.</span><span data-l="es" lang="es">El panel real del módulo con sus valores por defecto. Pulsa una fila para saber qué hace.</span><span data-l="en" lang="en">The module's real panel with its default values. Press a row to see what it does; notes are in Spanish.</span></p><div class="pp" id="panel"></div></section>
+<section id="understand"><div class="sec-head"><h2><span data-l="ca" lang="ca">Entendre</span><span data-l="es" lang="es">Entender</span><span data-l="en" lang="en">Understand</span></h2></div><div class="stackv"><p class="big"><span data-l="ca" lang="ca">Cada lletra és una instància d&#x27;un sol quad i el zoom és només una vista (tres números), així el text no es torna a maquetar quan la càmera es mou. Cada lletra barreja un bitmap i un camp de distàncies segons el zoom, i la cerca ignora accents i majúscules. Quieta la imatge, no es processa res.</span><span data-l="es" lang="es">Cada letra es una instancia de un solo quad y el zoom es solo una vista (tres números), así el texto no se vuelve a maquetar cuando la cámara se mueve. Cada letra mezcla un bitmap y un campo de distancias según el zoom, y la búsqueda ignora tildes y mayúsculas. Con la imagen quieta, no se procesa nada.</span><span data-l="en" lang="en">Every letter is one instance of a single quad and zoom is just a view (three numbers), so the text is not laid out again when the camera moves. Each letter blends a bitmap and a distance field depending on zoom, and the search ignores accents and case. With the image still, nothing is processed.</span></p>
+<h3><span data-l="ca" lang="ca">Les idees que hi ha a sota</span><span data-l="es" lang="es">Las ideas que hay debajo</span><span data-l="en" lang="en">The ideas underneath</span></h3><div class="mate"><a href="concepts.html#rellotge"><span data-l="ca" lang="ca">Un sol rellotge</span><span data-l="es" lang="es">Un solo reloj</span><span data-l="en" lang="en">One clock</span></a><a href="concepts.html#modular"><span data-l="ca" lang="ca">El so mou un control</span><span data-l="es" lang="es">El sonido mueve un control</span><span data-l="en" lang="en">Sound moves a control</span></a><a href="concepts.html#alfa"><span data-l="ca" lang="ca">Vores netes</span><span data-l="es" lang="es">Bordes limpios</span><span data-l="en" lang="en">Clean edges</span></a><a href="concepts.html#textures"><span data-l="ca" lang="ca">Imatges com a dades</span><span data-l="es" lang="es">Imágenes como datos</span><span data-l="en" lang="en">Images as data</span></a><a href="concepts.html#distancia"><span data-l="ca" lang="ca">Dibuixar amb distàncies</span><span data-l="es" lang="es">Dibujar con distancias</span><span data-l="en" lang="en">Drawing with distances</span></a><a href="concepts.html#atzar"><span data-l="ca" lang="ca">Atzar repetible</span><span data-l="es" lang="es">Azar repetible</span><span data-l="en" lang="en">Repeatable randomness</span></a><a href="concepts.html#memoria"><span data-l="ca" lang="ca">Recordar o no</span><span data-l="es" lang="es">Recordar o no</span><span data-l="en" lang="en">To remember or not</span></a></div>
+</div></section>
+<section id="inside"><div class="sec-head"><h2><span data-l="ca" lang="ca">Per dins</span><span data-l="es" lang="es">Por dentro</span><span data-l="en" lang="en">Inside</span></h2></div><div class="netbar" id="netbar"></div><div class="inside"><div class="net" id="net"></div><aside class="info" id="netinfo" aria-live="polite"></aside></div>
+<div style="margin-top:24px"><p class="esn"><span data-l="ca" lang="ca">Aquesta part és en castellà.</span><span data-l="es" lang="es"></span><span data-l="en" lang="en">This part is in Spanish.</span></p>
+<details class="fold "><summary>El recorrido de la señal <small>esquema en texto</small></summary><div class="in md"><pre class="code">TEXTO         Text par o Text DAT → util.compose: NFC → párrafos → palabras → búsqueda de Terms (normalizada, mapa a glifos)
+              → maqueta numpy (líneas voraces, justificado con tope, columnas, Reserve / Overlay) → DATA[comp.path]
+ATLAS         atlas0 (Text TOP + Spec DAT) + sdf_atlas (fuente del texto) · atlas1 + sdf_atlas1 (fuente del destacado)
+              metrics0 / metrics1 (Text TOP de medida a 200 px: ancho de carácter y kerning por pares, en caché)
+GLIFOS        glyph_chop (Script CHOP, 1 muestra por letra) → null_glyphs → glyph_geo (Geometry COMP instanciado)
+              + glyph_mat (GLSL MAT: glyph_vertex / glyph_pixel; bitmap ↔ SDF por glifo según el zoom, animación In / Out en el vertex)
+ADORNOS       deco_chop (Script CHOP: tramo por línea de cada destacado) → deco_geo + deco_mat (SDF: Pill, Underline, Oval; detrás del texto)
+CÁMARA        camera (módulo): Tour de destacados → Viewzoom / Viewx / Viewy · cam (ortográfica, 1 px = 1 unidad)
+RENDER        render (aa1) → cache_out (Cache TOP de 1 frame, congelado en reposo) → null_out → out1
+ANIMACIÓN     anim (módulo): estados static / in / shown / out / hidden; fase por glifo en el vertex (uAnim, uAnim2, uAnim3)
+AUDIO         in1 → am_* (núcleo audiomod, solo golpes) · hit · out2 = state (glyphs, lines, hits, camidx, camcount…)
+LÓGICA        util · param_exec (Parameter Execute) · exec_frame (Execute DAT: init / tick) · audiomod · libclock
+
+util · anim · camera · audiomod · libclock · build1 … build6</pre>
+<p>Cada letra es una <b>muestra</b> del CHOP y una instancia (posición X/Y en px, código de glifo, palabra, línea, frase y variante de atlas); la animación y el zoom nunca tocan Python: lo hace el vertex shader con uniforms.</p></div></details>
+<details class="fold "><summary>Operador a operador <small>configuración clave</small></summary><div class="in md"><div class="table-wrap"><table><thead><tr><th>Operador</th><th>Tipo</th><th>Configuración / qué hace</th></tr></thead><tbody><tr><td><code>util</code></td><td>Text DAT (módulo)</td><td>Todo el cálculo: <code>compose</code> (texto → búsqueda → maqueta → atlas → arrays), <code>layout</code>, <code>find_matches</code>, <code>build_atlas</code> / <code>build_sdf</code>, <code>fill</code> / <code>fill_deco</code>, <code>moving</code>, <code>tick</code>, <code>init</code>, <code>on_hit_extra</code>. Ver §5</td></tr><tr><td><code>anim</code></td><td>Text DAT (módulo)</td><td>Máquina de estados In / Out (static, in, shown, out, hidden): Python solo al disparar y mientras escribe la fase</td></tr><tr><td><code>camera</code></td><td>Text DAT (módulo)</td><td>Tour: orden de visita, vista de cada destacado (zoom en log, pan con peso 1/zoom), Next / Prev / Reset, Auto por beats o golpes</td></tr><tr><td><code>audiomod</code>, <code>libclock</code></td><td>Text DAT (módulos comunes)</td><td>Audio común (solo golpes) y reloj común</td></tr><tr><td><code>param_exec</code></td><td>Parameter Execute DAT</td><td>Sobre <code>*</code> del COMP. Cambios de maqueta → <code>compose</code>; Camera / Animate / Trigger → su módulo; las páginas Audio no rehacen nada (<code>AMOD_SKIP</code>)</td></tr><tr><td><code>exec_frame</code></td><td>Execute DAT</td><td><code>onStart</code> / <code>onCreate</code> → <code>util.init</code>; <code>onFrameStart</code> → <code>util.tick</code> (clave de reposo, anim, cámara, <code>lg_beats</code>, congelar el Render)</td></tr><tr><td><code>atlas0</code>, <code>atlas1</code></td><td>Text TOP</td><td>Atlas de glifos al tamaño en pantalla (bitmap) con su Spec DAT; el 1 es de la fuente del destacado</td></tr><tr><td><code>atlas_sdfsrc</code>, <code>atlas_sdfsrc1</code>, <code>sdf_atlas</code>, <code>sdf_atlas1</code></td><td>Text TOP / Script TOP</td><td>SDF de celda 64 px y alcance 6 px, calculado con numpy solo para los caracteres nuevos</td></tr><tr><td><code>metrics0</code>, <code>metrics1</code></td><td>Text TOP</td><td>Solo para medir (<code>evalTextSize</code> a 200 px): avance y kerning por pares</td></tr><tr><td><code>glyph_chop</code> → <code>null_glyphs</code></td><td>Script CHOP / Null</td><td>Una muestra por letra; lo instancia <code>glyph_geo</code></td></tr><tr><td><code>glyph_geo</code>, <code>glyph_mat</code></td><td>Geometry COMP / GLSL MAT</td><td>Un Rectangle SOP, cuatro bloques de custom attrib; el vertex coloca, escala y anima; el pixel mezcla bitmap y SDF; blending <code>one / omsa</code></td></tr><tr><td><code>deco_chop</code>, <code>deco_geo</code>, <code>deco_mat</code></td><td>Script CHOP / Geometry / GLSL MAT</td><td>Adornos de los destacados por SDF (<code>drawpriority</code> 10 contra 0 del texto)</td></tr><tr><td><code>cam</code>, <code>render</code></td><td>Camera / Render TOP</td><td>Ortográfica, 1 px = 1 unidad; antialias aa1; fondo = Background</td></tr><tr><td><code>cache_out</code></td><td>Cache TOP</td><td>1 frame; activo solo mientras algo cambia o se mueve</td></tr><tr><td><code>in1</code>, <code>am_*</code>, <code>hit</code></td><td>In CHOP / CHOPs</td><td>Audio común de solo golpes: 4 bandas, Hit Band, Every N Hits</td></tr><tr><td><code>out1</code>, <code>out2</code></td><td>Out TOP / Out CHOP</td><td>Imagen premultiplicada con alfa; <code>out2</code> = estado</td></tr></tbody></table></div></div></details>
+</div>
+</section>
+<section id="workshop"><div class="sec-head"><h2><span data-l="ca" lang="ca">Taller</span><span data-l="es" lang="es">Taller</span><span data-l="en" lang="en">Workshop</span></h2></div><div class="stackv">
+<h3><span data-l="ca" lang="ca">El codi</span><span data-l="es" lang="es">El código</span><span data-l="en" lang="en">The code</span></h3><div><details class="fold src" id="src-anim"><summary><code>anim</code> <small>python · 144 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python"># anim de readGEN (build2): máquina de estados de la animación In / Out y sus disparadores (Beat del reloj común, botones).
+# Estados: &#x27;static&#x27; (Animate Off: el texto se ve entero), &#x27;in&#x27; (entrando), &#x27;shown&#x27;, &#x27;out&#x27; (saliendo), &#x27;hidden&#x27;.
+# Python solo corre en el cambio de estado y, mientras algo entra o sale, escribe la fase (segundos) en el Constant CHOP
+# `state`; el vertex shader calcula por glifo su progreso con esa fase (uAnim) y su unidad (letra / palabra / línea / frase).
+# Quieto (static / shown / hidden): no escribe nada y el render se congela (Cache TOP).
+import math
+
+MODE = {&#x27;static&#x27;: 0.0, &#x27;in&#x27;: 1.0, &#x27;out&#x27;: 2.0, &#x27;hidden&#x27;: 3.0, &#x27;shown&#x27;: 0.0}
+UNITS = (&#x27;letter&#x27;, &#x27;word&#x27;, &#x27;line&#x27;, &#x27;sentence&#x27;)
+FX = (&#x27;fade&#x27;, &#x27;rise&#x27;, &#x27;drop&#x27;, &#x27;slideleft&#x27;, &#x27;slideright&#x27;, &#x27;scale&#x27;, &#x27;cut&#x27;)
+ORDERS = (&#x27;forward&#x27;, &#x27;reverse&#x27;, &#x27;center&#x27;, &#x27;random&#x27;)
+PULSES = (&#x27;Playin&#x27;, &#x27;Playout&#x27;, &#x27;Toggle&#x27;)
+
+
+def pv(comp, name, default):
+	p = getattr(comp.par, name, None)
+	return p.eval() if p is not None else default
+
+
+def setch(comp, name, val):
+	st = comp.op(&#x27;state&#x27;)
+	if st is None:
+		return
+	for j in range(st.seq.const.numBlocks):
+		if getattr(st.par, &#x27;const%dname&#x27; % j).eval() == name:
+			p = getattr(st.par, &#x27;const%dvalue&#x27; % j)
+			if abs(float(p.eval()) - float(val)) &gt; 1e-9:
+				p.val = float(val)
+			return
+
+
+def mode(comp):
+	return comp.fetch(&#x27;rg_mode&#x27;, &#x27;static&#x27;, search=False)
+
+
+def set_mode(comp, m, ui=True):
+	comp.store(&#x27;rg_mode&#x27;, m)
+	setch(comp, &#x27;amode&#x27;, MODE[m])
+	if m != &#x27;in&#x27; and m != &#x27;out&#x27;:
+		setch(comp, &#x27;aphase&#x27;, 0.0)
+	names = {&#x27;static&#x27;: &#x27;Off&#x27;, &#x27;in&#x27;: &#x27;Entering&#x27;, &#x27;shown&#x27;: &#x27;Shown&#x27;, &#x27;out&#x27;: &#x27;Leaving&#x27;, &#x27;hidden&#x27;: &#x27;Hidden&#x27;}
+	set_ro(comp, &#x27;Animstate&#x27;, names[m])
+	comp.op(&#x27;util&#x27;).module.wake(comp, 6)
+
+
+def set_ro(comp, name, val):
+	p = getattr(comp.par, name, None)
+	if p is None or p.eval() == val:
+		return
+	p.readOnly = False
+	p.val = val
+	p.readOnly = True
+
+
+def total(comp):
+	return max(0.01, float(pv(comp, &#x27;Animduration&#x27;, 0.6)) + float(pv(comp, &#x27;Animspread&#x27;, 1.0)))
+
+
+def start(comp, m):
+	&quot;&quot;&quot;Empieza In u Out ahora (desde el principio de la animación).&quot;&quot;&quot;
+	comp.store(&#x27;rg_t0&#x27;, absTime.seconds)
+	set_mode(comp, m)
+	setch(comp, &#x27;aphase&#x27;, 0.0)
+
+
+def fire(comp, what):
+	&quot;&quot;&quot;Una acción de disparo: &#x27;in&#x27;, &#x27;out&#x27; o &#x27;toggle&#x27;.&quot;&quot;&quot;
+	if not pv(comp, &#x27;Animate&#x27;, False):
+		return
+	m = mode(comp)
+	if what == &#x27;toggle&#x27;:
+		what = &#x27;out&#x27; if m in (&#x27;in&#x27;, &#x27;shown&#x27;) else &#x27;in&#x27;
+	if what == &#x27;out&#x27; and m == &#x27;hidden&#x27;:
+		return
+	start(comp, what)
+
+
+def refresh(comp):
+	&quot;&quot;&quot;Tras una maqueta: nº de unidades (letras, palabras, líneas, frases) a state.&quot;&quot;&quot;
+	d = comp.op(&#x27;util&#x27;).module.DATA.get(comp.path)
+	if d is None:
+		return
+	a = d[&#x27;arr&#x27;]
+	n = len(a[&#x27;wd&#x27;])
+	empty = (n == 1 and a[&#x27;ca&#x27;][0] == 0.0)
+	vals = {&#x27;nlet&#x27;: 0 if empty else n, &#x27;nword&#x27;: 0 if empty else int(a[&#x27;wd&#x27;].max()) + 1,
+			&#x27;nline&#x27;: 0 if empty else int(a[&#x27;ln&#x27;].max()) + 1, &#x27;nsent&#x27;: 0 if empty else int(a[&#x27;sn&#x27;].max()) + 1}
+	for k, v in vals.items():
+		setch(comp, k, v)
+
+
+def on_param(comp, par):
+	&quot;&quot;&quot;Un par de Animate / Trigger cambió (sin rehacer la maqueta).&quot;&quot;&quot;
+	n = par.name
+	if n == &#x27;Animate&#x27;:
+		if par.eval():
+			start(comp, &#x27;in&#x27;)
+		else:
+			set_mode(comp, &#x27;static&#x27;)
+	elif n in PULSES:
+		fire(comp, {&#x27;Playin&#x27;: &#x27;in&#x27;, &#x27;Playout&#x27;: &#x27;out&#x27;, &#x27;Toggle&#x27;: &#x27;toggle&#x27;}[n])
+	elif n in (&#x27;Beattrig&#x27;, &#x27;Beatevery&#x27;):
+		comp.unstore(&#x27;rg_k&#x27;)
+	comp.op(&#x27;util&#x27;).module.wake(comp, 6)
+
+
+def active(comp):
+	&quot;&quot;&quot;¿Algo entra o sale? (mantiene vivo el render).&quot;&quot;&quot;
+	return mode(comp) in (&#x27;in&#x27;, &#x27;out&#x27;)
+
+
+def tick(comp):
+	&quot;&quot;&quot;Cada frame (desde util.tick): Beat y avance de la fase. Solo hace algo con Animate On.&quot;&quot;&quot;
+	if not pv(comp, &#x27;Animate&#x27;, False):
+		if mode(comp) != &#x27;static&#x27;:
+			set_mode(comp, &#x27;static&#x27;)
+		return
+	if mode(comp) == &#x27;static&#x27;:
+		start(comp, &#x27;in&#x27;)
+	if pv(comp, &#x27;Beattrig&#x27;, False):
+		lc = comp.op(&#x27;libclock&#x27;)
+		if lc is not None:
+			ev = float(pv(comp, &#x27;Beatevery&#x27;, &#x27;4&#x27;))
+			k = int(math.floor(lc.module.beats() / ev))
+			last = comp.fetch(&#x27;rg_k&#x27;, None, search=False)
+			comp.store(&#x27;rg_k&#x27;, k)
+			if last is not None and k != last:
+				fire(comp, &#x27;toggle&#x27; if pv(comp, &#x27;Beataction&#x27;, &#x27;toggle&#x27;) == &#x27;toggle&#x27; else &#x27;in&#x27;)
+	m = mode(comp)
+	if m in (&#x27;in&#x27;, &#x27;out&#x27;):
+		ph = absTime.seconds - comp.fetch(&#x27;rg_t0&#x27;, absTime.seconds, search=False)
+		if ph &gt;= total(comp):
+			set_mode(comp, &#x27;shown&#x27; if m == &#x27;in&#x27; else &#x27;hidden&#x27;)
+		else:
+			setch(comp, &#x27;aphase&#x27;, ph)
+
+
+def init(comp):
+	comp.unstore(&#x27;rg_k&#x27;)
+	set_mode(comp, &#x27;static&#x27;)
+	refresh(comp)
+	if pv(comp, &#x27;Animate&#x27;, False):
+		start(comp, &#x27;in&#x27;)
+</pre></details><details class="fold src" id="src-util"><summary><code>util</code> <small>python · 803 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python"># util de readGEN: texto largo → palabras → maqueta (marco, columnas, alineación) → atlas bitmap + SDF → instancias.
+# DATA[comp.path] = arrays por glifo que lee glyph_chop (Script CHOP) al forzar su cook tras compose.
+# Medidas: ancho de cada carácter y kerning de cada par, medidos una vez con evalTextSize de metrics0 a 200 px (en caché):
+# cualquier cadena = suma de avances + kerning de sus pares (error &lt; 0,002 px a 200 px, medido en el spike 2).
+import math
+import re
+import unicodedata
+
+import numpy as np
+
+try:
+	import cv2
+except Exception:
+	cv2 = None
+
+DATA = {}                 # comp.path → dict de arrays (un valor por glifo) + tablas de palabras
+ATLAS = {}                # comp.path → info del atlas bitmap (celda, tamaño de fuente, mapa de caracteres)
+SDF = {}                  # comp.path → {&#x27;key&#x27;, &#x27;arr&#x27;, &#x27;ok&#x27;}: atlas de distancias (Script TOP sdf_atlas)
+LAST = {}                 # comp.path → resumen de la última maqueta
+ADV = {}                  # (fuente, estilo, archivo) → {carácter: avance a MSIZE}
+KRN = {}                  # (fuente, estilo, archivo) → {(a, b): kerning a MSIZE}
+WORDS = {}                # (fuente, estilo, archivo, palabra) → (x de cada letra a MSIZE, ancho a MSIZE)
+CAP = {}                  # altura de mayúsculas / tamaño por fuente
+ATLAS_MAX = 1280          # licencia no comercial: ningún TOP pasa de 1280 px por lado
+FONT_K = 0.6              # tamaño de la fuente en el atlas = 0,6 × celda
+BASE_K = 0.3              # línea base a 0,3 × celda desde abajo
+MSIZE = 200.0             # tamaño fijo de medida
+SDF_SRC = 128             # celda del atlas fuente del SDF (px), tamaño de letra 0,6 × celda
+SDF_CELL = 64            # celda del atlas SDF
+SDF_MARGIN = 0.1          # pluma a 0,1 × celda desde la izquierda
+SDF_SPREAD = 6.0         # alcance de la distancia (px del atlas SDF)
+SDF_MAXCOLS = 10          # 10 × 128 = 1280: más de 100 caracteres distintos → sin SDF (solo bitmap)
+ZOOM0 = 1.5               # con zoom ≤ ZOOM0, solo bitmap; con zoom ≥ ZOOM1, solo SDF; en medio, fundido
+ZOOM1 = 2.5
+HARD_MAX = 8000           # tope duro de Max Chars (spike 3)
+NL = chr(10)
+SENT = &#x27;.!?&#x27; + chr(8230)  # fin de frase: . ! ? …
+NAMES = {0: {&#x27;atlas&#x27;: &#x27;atlas0&#x27;, &#x27;spec&#x27;: &#x27;spec_atlas0&#x27;, &#x27;metrics&#x27;: &#x27;metrics0&#x27;, &#x27;ssrc&#x27;: &#x27;atlas_sdfsrc&#x27;, &#x27;sspec&#x27;: &#x27;spec_sdfsrc&#x27;, &#x27;sdf&#x27;: &#x27;sdf_atlas&#x27;},
+		 1: {&#x27;atlas&#x27;: &#x27;atlas1&#x27;, &#x27;spec&#x27;: &#x27;spec_atlas1&#x27;, &#x27;metrics&#x27;: &#x27;metrics1&#x27;, &#x27;ssrc&#x27;: &#x27;atlas_sdfsrc1&#x27;, &#x27;sspec&#x27;: &#x27;spec_sdfsrc1&#x27;, &#x27;sdf&#x27;: &#x27;sdf_atlas1&#x27;}}
+MOP = {}                  # comp.path → {clave de fuente: nombre del Text TOP que la mide}
+CHANS = [[&#x27;gx&#x27;, &#x27;gy&#x27;, &#x27;ga&#x27;, &#x27;gk&#x27;], [&#x27;ux&#x27;, &#x27;uy&#x27;, &#x27;up&#x27;, &#x27;uv&#x27;], [&#x27;cr&#x27;, &#x27;cg&#x27;, &#x27;cb&#x27;, &#x27;ca&#x27;], [&#x27;wd&#x27;, &#x27;ln&#x27;, &#x27;sn&#x27;, &#x27;ix&#x27;]]
+
+
+def pv(comp, name, default):
+	p = getattr(comp.par, name, None)
+	return p.eval() if p is not None else default
+
+
+def set_ro(comp, name, val):
+	p = getattr(comp.par, name, None)
+	if p is None or p.eval() == val:
+		return
+	p.readOnly = False
+	p.val = val
+	p.readOnly = True
+
+
+def canvas(comp):
+	if pv(comp, &#x27;Outres&#x27;, &#x27;project&#x27;) == &#x27;custom&#x27;:
+		return max(16, int(comp.par.Outsize1.eval())), max(16, int(comp.par.Outsize2.eval()))
+	win = op(&#x27;/perform&#x27;)
+	c = win.par.winop.eval() if win is not None else None
+	if c is not None and hasattr(c.par, &#x27;w&#x27;):
+		return max(16, int(c.par.w.eval())), max(16, int(c.par.h.eval()))
+	return 1280, 720
+
+
+def sdf_mix(zoom):
+	&quot;&quot;&quot;Cuánto SDF (0 = solo bitmap, 1 = solo SDF) según el zoom de la vista.&quot;&quot;&quot;
+	t = (float(zoom) - ZOOM0) / (ZOOM1 - ZOOM0)
+	t = min(max(t, 0.0), 1.0)
+	return t * t * (3.0 - 2.0 * t)
+
+
+# ---- texto ----
+def source_text(comp):
+	&quot;&quot;&quot;Text DAT (todo su texto) si está; si no, el par Text.&quot;&quot;&quot;
+	d = pv(comp, &#x27;Textdat&#x27;, None)
+	if d is not None and hasattr(d, &#x27;text&#x27;):
+		return d.text
+	return str(pv(comp, &#x27;Text&#x27;, &#x27;&#x27;))
+
+
+def clean_text(s):
+	&quot;&quot;&quot;NFC, sin retornos de carro ni tabuladores; cada línea del origen es un párrafo. Un | (los segmentos de textbankCTRL) es un salto de párrafo.&quot;&quot;&quot;
+	s = unicodedata.normalize(&#x27;NFC&#x27;, s).replace(chr(13), &#x27;&#x27;).replace(chr(9), &#x27; &#x27;).replace(&#x27;|&#x27;, chr(10))
+	return s
+
+
+def clip_text(s, mx, mode):
+	&quot;&quot;&quot;Recorta a mx caracteres: &#x27;sentence&#x27; en la última frase completa, &#x27;hard&#x27; justo en mx; añade …&quot;&quot;&quot;
+	if len(s) &lt;= mx:
+		return s, False
+	t = s[:mx]
+	if mode == &#x27;sentence&#x27;:
+		cut = max(t.rfind(e) for e in SENT)
+		if cut &gt; 0.3 * mx:
+			return t[:cut + 1] + &#x27; &#x27; + chr(8230), True
+		cut = t.rfind(&#x27; &#x27;)
+		if cut &gt; 0.3 * mx:
+			return t[:cut].rstrip() + chr(8230), True
+	return t.rstrip() + chr(8230), True
+
+
+def paragraphs(s):
+	&quot;&quot;&quot;Texto → lista de párrafos (listas de palabras). Una línea vacía es un párrafo vacío.&quot;&quot;&quot;
+	return [p.split() for p in s.split(NL)]
+
+
+# ---- fuente y medidas ----
+def _font_to(t, comp, idx=0):
+	&quot;&quot;&quot;Pone la fuente del módulo (idx 0) o la del destacado (idx 1: Hl Font / Hl Style; vacío = la del texto) en un Text TOP.&quot;&quot;&quot;
+	ff = str(pv(comp, &#x27;Fontfile&#x27;, &#x27;&#x27;)).strip()
+	if t.par.fontfile.eval() != ff:
+		t.par.fontfile = ff
+	font = str(pv(comp, &#x27;Font&#x27;, &#x27;Arial&#x27;)).strip() or &#x27;Arial&#x27;
+	tf = str(pv(comp, &#x27;Typeface&#x27;, &#x27;Regular&#x27;))
+	if idx:
+		font = str(pv(comp, &#x27;Hlfont&#x27;, &#x27;&#x27;)).strip() or font
+		tf = str(pv(comp, &#x27;Hltypeface&#x27;, &#x27;&#x27;)).strip() or tf
+	if t.par.font.eval() != font:
+		t.par.font = font
+	names = list(t.par.typeface.menuNames)
+	if names and tf not in names:
+		tf = &#x27;Regular&#x27; if &#x27;Regular&#x27; in names else names[0]
+	if t.par.typeface.eval() != tf:
+		t.par.typeface = tf
+
+
+def font_key(comp, idx=0):
+	&quot;&quot;&quot;Pone la fuente en su metrics y en su atlas y devuelve su clave (fuente, estilo, archivo).&quot;&quot;&quot;
+	nm = NAMES[idx]
+	mt = comp.op(nm[&#x27;metrics&#x27;])
+	_font_to(comp.op(nm[&#x27;atlas&#x27;]), comp, idx)
+	_font_to(mt, comp, idx)
+	if mt.par.fontsizex.eval() != MSIZE:
+		mt.par.fontsizex = MSIZE
+	fk = (mt.par.font.eval(), mt.par.typeface.eval(), mt.par.fontfile.eval())
+	d = MOP.setdefault(comp.path, {})
+	if idx == 0:
+		d.clear()
+	d.setdefault(fk, nm[&#x27;metrics&#x27;])
+	return fk
+
+
+def adv(comp, fk, c):
+	d = ADV.setdefault(fk, {})
+	v = d.get(c)
+	if v is None:
+		v = d[c] = float(comp.op(MOP.get(comp.path, {}).get(fk, &#x27;metrics0&#x27;)).evalTextSize(c)[0])
+	return v
+
+
+def kern(comp, fk, a, b):
+	d = KRN.setdefault(fk, {})
+	v = d.get((a, b))
+	if v is None:
+		v = d[(a, b)] = float(comp.op(MOP.get(comp.path, {}).get(fk, &#x27;metrics0&#x27;)).evalTextSize(a + b)[0]) - adv(comp, fk, a) - adv(comp, fk, b)
+	return v
+
+
+def word_entry(comp, fk, w):
+	&quot;&quot;&quot;(x de la pluma de cada letra, ancho) de una palabra a MSIZE, kerning incluido.&quot;&quot;&quot;
+	key = fk + (w,)
+	e = WORDS.get(key)
+	if e is None:
+		if len(WORDS) &gt; 60000:
+			WORDS.clear()
+		xs = np.zeros(len(w))
+		x = 0.0
+		for j, c in enumerate(w):
+			xs[j] = x
+			x += adv(comp, fk, c) + (kern(comp, fk, c, w[j + 1]) if j + 1 &lt; len(w) else 0.0)
+		e = WORDS[key] = (xs, x)
+	return e
+
+
+def cap_ratio(comp, fk):
+	&quot;&quot;&quot;Altura de las mayúsculas / tamaño de la fuente, medida con una H (una vez por fuente).&quot;&quot;&quot;
+	if fk in CAP:
+		return CAP[fk]
+	m = comp.op(&#x27;text_measure&#x27;)
+	m.par.fontfile = fk[2]
+	m.par.font = fk[0]
+	if fk[1] in list(m.par.typeface.menuNames):
+		m.par.typeface = fk[1]
+	r = 0.72
+	try:
+		m.cook(force=True)
+		a = m.numpyArray(delayed=False)[..., 3]
+		rows = np.nonzero((a &gt; 0.5).any(axis=1))[0]
+		if len(rows):
+			r = (rows.max() - 40 + 1) / 160.0
+	except Exception as e:
+		print(&#x27;readGEN: medida de fuente&#x27;, e)
+	r = r if 0.3 &lt; r &lt; 1.2 else 0.72
+	CAP[fk] = r
+	return r
+
+
+# ---- atlas bitmap (cada carácter distinto una vez, al tamaño en pantalla: 1 texel = 1 px) ----
+def build_atlas(comp, fk, chars, f_want, idx=0):
+	t, sp = comp.op(NAMES[idx][&#x27;atlas&#x27;]), comp.op(NAMES[idx][&#x27;spec&#x27;])
+	chars = sorted(set(c for c in chars if not c.isspace()))
+	n = len(chars)
+	cols = max(1, int(math.ceil(math.sqrt(max(n, 1)))))
+	rows = max(1, int(math.ceil(max(n, 1) / float(cols))))
+	cell = int(ATLAS_MAX // cols) if n else 16
+	cell = max(16, min(cell, int(math.ceil(f_want / FONT_K)) + 2))
+	f = min(f_want, cell * FONT_K)
+	advm = {c: adv(comp, fk, c) for c in chars}
+	mx = max(advm.values()) * f / MSIZE if advm else 0.0
+	if mx &gt; 0.92 * cell:                            # fuentes muy anchas: que la letra quepa en su celda
+		f *= 0.92 * cell / mx
+	if t.par.fontsizex.eval() != f:
+		t.par.fontsizex = f
+	a_px = {c: a * f / MSIZE for c, a in advm.items()}
+	bl = float(round(BASE_K * cell))
+	cmap = {}
+	new = [[&#x27;x&#x27;, &#x27;y&#x27;, &#x27;text&#x27;]]
+	for i, c in enumerate(chars):
+		x0, y0 = (i % cols) * cell, (i // cols) * cell
+		px = float(round((cell - a_px[c]) / 2.0))
+		cmap[c] = (x0, y0, px)
+		new.append([&#x27;%.2f&#x27; % (x0 + px), &#x27;%.2f&#x27; % (y0 + bl), c])
+	w, h = cols * cell, rows * cell
+	if t.par.resolutionw.eval() != w:
+		t.par.resolutionw = w
+	if t.par.resolutionh.eval() != h:
+		t.par.resolutionh = h
+	old = [[c.val for c in sp.row(r)] for r in range(sp.numRows)]
+	if new != old:
+		sp.clear()
+		for r in new:
+			sp.appendRow(r)
+	ATLAS[(comp.path, idx)] = {&#x27;cell&#x27;: cell, &#x27;f&#x27;: f, &#x27;bl&#x27;: bl, &#x27;w&#x27;: w, &#x27;h&#x27;: h, &#x27;map&#x27;: cmap, &#x27;n&#x27;: n, &#x27;cols&#x27;: cols, &#x27;rows&#x27;: rows,
+							   &#x27;chars&#x27;: chars, &#x27;fkey&#x27;: fk}
+	if t.errors():
+		print(&#x27;readGEN: %s&#x27; % NAMES[idx][&#x27;atlas&#x27;], t.errors())
+	return ATLAS[(comp.path, idx)]
+
+
+# ---- atlas SDF (celda de 48 px, letra de 0,6 × celda, pluma a la izquierda; independiente del tamaño en pantalla) ----
+def build_sdf(comp, fk, chars, idx=0):
+	&quot;&quot;&quot;Distancia con signo de cada carácter (Script TOP sdf_atlas). Solo se rehace si cambia la fuente o el juego de
+	caracteres (0,24 ms por carácter en numpy + una pasada del Text TOP). Devuelve True si hay SDF.&quot;&quot;&quot;
+	chars = sorted(set(c for c in chars if not c.isspace()))
+	n = len(chars)
+	cols = max(1, int(math.ceil(math.sqrt(max(n, 1)))))
+	key = (fk, tuple(chars))
+	nm = NAMES[idx]
+	cur = SDF.get((comp.path, idx))
+	if cur is not None and cur[&#x27;key&#x27;] == key:
+		return cur[&#x27;ok&#x27;]
+	if cv2 is None or n == 0 or cols &gt; SDF_MAXCOLS:
+		SDF[(comp.path, idx)] = {&#x27;key&#x27;: key, &#x27;arr&#x27;: None, &#x27;ok&#x27;: False, &#x27;cols&#x27;: cols}
+		comp.op(nm[&#x27;sdf&#x27;]).cook(force=True)
+		return False
+	rows = int(math.ceil(n / float(cols)))
+	src = comp.op(nm[&#x27;ssrc&#x27;])
+	sp = comp.op(nm[&#x27;sspec&#x27;])
+	_font_to(src, comp, idx)
+	fs = SDF_SRC * FONT_K
+	if src.par.fontsizex.eval() != fs:
+		src.par.fontsizex = fs
+	if src.par.resolutionw.eval() != cols * SDF_SRC:
+		src.par.resolutionw = cols * SDF_SRC
+	if src.par.resolutionh.eval() != rows * SDF_SRC:
+		src.par.resolutionh = rows * SDF_SRC
+	bl = float(round(BASE_K * SDF_SRC))
+	mg = SDF_MARGIN * SDF_SRC
+	sp.clear()
+	sp.appendRow([&#x27;x&#x27;, &#x27;y&#x27;, &#x27;text&#x27;])
+	for i, c in enumerate(chars):
+		sp.appendRow([&#x27;%.2f&#x27; % ((i % cols) * SDF_SRC + mg), &#x27;%.2f&#x27; % ((i // cols) * SDF_SRC + bl), c])
+	src.cook(force=True)
+	a = src.numpyArray(delayed=False)[..., 3]
+	k = float(SDF_CELL) / SDF_SRC
+	out = np.zeros((rows * SDF_CELL, cols * SDF_CELL, 4), dtype=np.float32)
+	out[..., 3] = 1.0
+	out[..., 0:3] = 0.0                              # 0 = muy fuera
+	for i in range(n):
+		x0, y0 = (i % cols) * SDF_SRC, (i // cols) * SDF_SRC
+		cellp = a[y0:y0 + SDF_SRC, x0:x0 + SDF_SRC]
+		m = (cellp &gt; 0.5).astype(np.uint8)
+		if m.any():
+			din = cv2.distanceTransform(m, cv2.DIST_L2, cv2.DIST_MASK_PRECISE)
+			dout = cv2.distanceTransform(1 - m, cv2.DIST_L2, cv2.DIST_MASK_PRECISE)
+			d = np.where(m &gt; 0, din - 0.5, -(dout - 0.5)).astype(np.float32)
+			edge = (cellp &gt; 0.03) &amp; (cellp &lt; 0.97)          # borde: el alfa da la posicion exacta dentro del pixel
+			d[edge] = cellp[edge] - 0.5
+			d = cv2.resize(d * k, (SDF_CELL, SDF_CELL), interpolation=cv2.INTER_AREA)
+			v = np.clip(d / (2.0 * SDF_SPREAD) + 0.5, 0.0, 1.0)
+		else:
+			v = np.zeros((SDF_CELL, SDF_CELL), dtype=np.float32)
+		xs, ys = (i % cols) * SDF_CELL, (i // cols) * SDF_CELL
+		out[ys:ys + SDF_CELL, xs:xs + SDF_CELL, 0] = v
+		out[ys:ys + SDF_CELL, xs:xs + SDF_CELL, 1] = v
+		out[ys:ys + SDF_CELL, xs:xs + SDF_CELL, 2] = v
+	SDF[(comp.path, idx)] = {&#x27;key&#x27;: key, &#x27;arr&#x27;: out, &#x27;ok&#x27;: True, &#x27;cols&#x27;: cols}
+	comp.op(nm[&#x27;sdf&#x27;]).cook(force=True)
+	return True
+
+
+def fill_sdf(scriptOp):
+	&quot;&quot;&quot;onCook de sdf_atlas: el atlas de distancias (rgba32f; sin SDF, un texel mínimo).&quot;&quot;&quot;
+	d = SDF.get((scriptOp.parent().path, 1 if scriptOp.name.endswith(&#x27;1&#x27;) else 0))
+	arr = d[&#x27;arr&#x27;] if d is not None and d[&#x27;arr&#x27;] is not None else np.zeros((8, 8, 4), dtype=np.float32)
+	scriptOp.copyNumpyArray(arr.astype(np.float32))
+
+
+# ---- búsqueda: términos del campo Terms dentro del texto, sin tildes ni mayúsculas (spike 4) ----
+FOLD = {&#x27;’&#x27;: &quot;&#x27;&quot;, &#x27;ʼ&#x27;: &quot;&#x27;&quot;, &#x27;‘&#x27;: &quot;&#x27;&quot;, &#x27;`&#x27;: &quot;&#x27;&quot;, &#x27;´&#x27;: &quot;&#x27;&quot;, &#x27;•&#x27;: &#x27;·&#x27;, &#x27;⋅&#x27;: &#x27;·&#x27;, &#x27;‧&#x27;: &#x27;·&#x27;, &#x27;∙&#x27;: &#x27;·&#x27;, &#x27;“&#x27;: &#x27;&quot;&#x27;, &#x27;”&#x27;: &#x27;&quot;&#x27;, &#x27;«&#x27;: &#x27;&quot;&#x27;, &#x27;»&#x27;: &#x27;&quot;&#x27;,
+		&#x27;–&#x27;: &#x27;-&#x27;, &#x27;—&#x27;: &#x27;-&#x27;, &#x27;‐&#x27;: &#x27;-&#x27;, &#x27;‑&#x27;: &#x27;-&#x27;, &#x27;ŀ&#x27;: &#x27;l·&#x27;, &#x27;Ŀ&#x27;: &#x27;l·&#x27;, &#x27;ß&#x27;: &#x27;ss&#x27;, &#x27;æ&#x27;: &#x27;ae&#x27;, &#x27;Æ&#x27;: &#x27;ae&#x27;, &#x27;œ&#x27;: &#x27;oe&#x27;, &#x27;Œ&#x27;: &#x27;oe&#x27;, &#x27;ø&#x27;: &#x27;o&#x27;,
+		&#x27;Ø&#x27;: &#x27;o&#x27;, &#x27;ł&#x27;: &#x27;l&#x27;, &#x27;Ł&#x27;: &#x27;l&#x27;, &#x27;đ&#x27;: &#x27;d&#x27;, &#x27;ð&#x27;: &#x27;d&#x27;, &#x27;þ&#x27;: &#x27;th&#x27;}
+NCACHE = {}
+PREP = {}                 # comp.path → (texto, normalizado, mapa a carácter de origen, glifo de cada carácter)
+LLDOT = re.compile(&#x27;(?&lt;=l)[.](?=l)&#x27;)       # l.l = l·l (la ela geminada escrita con punto)
+
+
+def nchar(c):
+	r = NCACHE.get(c)
+	if r is None:
+		r = FOLD.get(c)
+		if r is None:
+			d = &#x27;&#x27;.join(x for x in unicodedata.normalize(&#x27;NFKD&#x27;, c) if not unicodedata.combining(x))
+			r = &#x27;&#x27;.join(FOLD.get(x, x) for x in d.casefold())
+		if c.isspace():
+			r = &#x27; &#x27;
+		NCACHE[c] = r
+	return r
+
+
+def normalize(s):
+	&quot;&quot;&quot;(texto normalizado, mapa: índice de carácter de origen de cada carácter normalizado).&quot;&quot;&quot;
+	out, m = [], []
+	for i, c in enumerate(s):
+		r = nchar(c)
+		out.append(r)
+		m.extend([i] * len(r))
+	return &#x27;&#x27;.join(out), m
+
+
+def prepare(comp, txt):
+	&quot;&quot;&quot;Una vez por texto: normalizado + mapas. glifo[i] = nº de glifo (letras sin espacios) del carácter i.&quot;&quot;&quot;
+	p = PREP.get(comp.path)
+	if p is not None and p[0] == txt:
+		return p
+	n, m = normalize(txt)
+	n = LLDOT.sub(&#x27;·&#x27;, n)
+	nonsp = np.fromiter((not c.isspace() for c in txt), dtype=np.int64, count=len(txt))
+	p = PREP[comp.path] = (txt, n, m, np.cumsum(nonsp) - 1)
+	return p
+
+
+def _wordish(n, i):
+	if i &lt; 0 or i &gt;= len(n):
+		return False
+	ch = n[i]
+	if ch.isalnum():
+		return True
+	return ch == &#x27;·&#x27; and 0 &lt; i &lt; len(n) - 1 and n[i - 1].isalnum() and n[i + 1].isalnum()
+
+
+def find_matches(comp, txt, terms, whole, first):
+	&quot;&quot;&quot;[(término, nº de aparición, glifo inicial, glifo final + 1)], por término y en orden del texto.&quot;&quot;&quot;
+	if not terms or not txt:
+		return []
+	_, n, m, gl = prepare(comp, txt)
+	res = []
+	for ti, term in enumerate(terms):
+		q, _ = normalize(term.strip())
+		q = LLDOT.sub(&#x27;·&#x27;, re.sub(&#x27; +&#x27;, &#x27; &#x27;, q)).strip()
+		if not q:
+			continue
+		i, occ = 0, 0
+		while True:
+			k = n.find(q, i)
+			if k &lt; 0:
+				break
+			e = k + len(q)
+			if not whole or (not (_wordish(n, k - 1) and _wordish(n, k)) and not (_wordish(n, e) and _wordish(n, e - 1))):
+				res.append((ti, occ, int(gl[m[k]]), int(gl[m[e - 1]]) + 1))
+				occ += 1
+				if first:
+					break
+				i = e
+			else:
+				i = k + 1
+	return res
+
+
+# ---- maqueta ----
+def layout(comp, fk, fk2, paras, W, H, matches):
+	&quot;&quot;&quot;Párrafos → glifos colocados. Las palabras con una coincidencia llevan la fuente y el tamaño del destacado.
+	Reserve: su hueco se reserva a Size Max (el resto del texto no se mueve); Overlay: hueco normal, la palabra crece desde su centro.&quot;&quot;&quot;
+	f = max(4.0, float(pv(comp, &#x27;Size&#x27;, 0.035)) * H)
+	k = f / MSIZE
+	lead = float(pv(comp, &#x27;Leading&#x27;, 1.35)) * f
+	t200 = float(pv(comp, &#x27;Tracking&#x27;, 0.0)) * MSIZE
+	pad = 0.0 if pv(comp, &#x27;Frame&#x27;, &#x27;padding&#x27;) == &#x27;full&#x27; else float(pv(comp, &#x27;Padding&#x27;, 0.06)) * min(W, H)
+	fx0, fy0 = pad, pad
+	fw, fh = max(f, W - 2.0 * pad), max(f, H - 2.0 * pad)
+	ncol = max(1, int(pv(comp, &#x27;Columns&#x27;, 1)))
+	gpx = float(pv(comp, &#x27;Gutter&#x27;, 2.0)) * f
+	colw = max(f, (fw - gpx * (ncol - 1)) / ncol)
+	colw200 = colw / k
+	S = adv(comp, fk, &#x27; &#x27;) + t200
+	align = pv(comp, &#x27;Align&#x27;, &#x27;left&#x27;)
+	jmax = float(pv(comp, &#x27;Justifymax&#x27;, 2.0))
+	cap = cap_ratio(comp, fk) * f
+
+	# palabras destacadas: la palabra que contiene el primer y el último glifo de cada coincidencia y las de en medio
+	flat = [w for words in paras for w in words]
+	nw = len(flat)
+	hw = np.zeros(nw, dtype=bool)
+	hits = []
+	if matches and nw:
+		wend = np.cumsum([len(w) for w in flat])
+		for (ti, occ, g0, g1) in matches:
+			w0 = int(np.searchsorted(wend, g0, side=&#x27;right&#x27;))
+			w1 = int(np.searchsorted(wend, g1 - 1, side=&#x27;right&#x27;))
+			hw[w0:w1 + 1] = True
+			hits.append({&#x27;term&#x27;: ti, &#x27;occ&#x27;: occ, &#x27;w0&#x27;: w0, &#x27;w1&#x27;: w1})
+	reserve = pv(comp, &#x27;Sizemode&#x27;, &#x27;reserve&#x27;) == &#x27;reserve&#x27;
+	smax = max(1.0, float(pv(comp, &#x27;Sizemax&#x27;, 1.5)))
+	hs = max(0.3, float(pv(comp, &#x27;Hlsize&#x27;, 1.2)))
+	seff = min(hs, smax) if reserve else hs
+
+	# palabras (global): texto, x de sus letras, ancho natural con tracking, hueco, escala
+	wtxt, wlen, wnat, wslot, wsv = [], [], [], [], []
+	xs_list = []
+	for w in flat:
+		h = bool(hw[len(wtxt)])
+		xs, wd = word_entry(comp, fk2 if h else fk, w)
+		n = len(w)
+		nat = wd + t200 * n
+		sv = seff if h else 1.0
+		wtxt.append(w)
+		xs_list.append(xs)
+		wlen.append(n)
+		wnat.append(nat)
+		wsv.append(sv)
+		wslot.append(nat * max(smax, sv) if (h and reserve) else nat)
+	ww = wslot
+
+	# líneas: [(primera palabra, última + 1, ¿última de su párrafo?)], voraz; un párrafo vacío = una línea en blanco (-1)
+	lines = []
+	i = 0
+	for words in paras:
+		if not words:
+			lines.append((-1, -1, True))
+			continue
+		end = i + len(words)
+		while i &lt; end:
+			j = i + 1
+			tot = ww[i]
+			while j &lt; end and tot + S + ww[j] &lt;= colw200:
+				tot += S + ww[j]
+				j += 1
+			lines.append((i, j, j &gt;= end))
+			i = j
+	nl = len(lines)
+
+	# columnas y filas
+	cap_rows = max(1, int((fh - cap) / lead) + 1) if fh &gt; cap else 1
+	if pv(comp, &#x27;Colfill&#x27;, &#x27;balance&#x27;) == &#x27;balance&#x27;:
+		lpc = max(1, min(cap_rows, int(math.ceil(nl / float(ncol)))))
+	else:
+		lpc = cap_rows
+	line_col = np.arange(nl) // lpc
+	line_row = np.arange(nl) % lpc
+	shown = int(min(nl, lpc * ncol))
+	used_rows = min(lpc, nl)
+	block = cap + (used_rows - 1) * lead
+	va = pv(comp, &#x27;Valign&#x27;, &#x27;top&#x27;)
+	voff = 0.0 if va == &#x27;top&#x27; else ((fh - block) / 2.0 if va == &#x27;center&#x27; else fh - block)
+
+	# x del hueco de cada palabra dentro de su línea (a MSIZE)
+	wx = np.zeros(nw)
+	for li, (a, b, lastp) in enumerate(lines):
+		if a &lt; 0:
+			continue
+		n = b - a
+		tot = sum(ww[a:b])
+		nat = tot + S * (n - 1)
+		gap = S
+		x0 = 0.0
+		if align == &#x27;justify&#x27;:
+			if n &gt; 1 and not lastp:
+				g = (colw200 - tot) / (n - 1)
+				if g &lt;= S * jmax:
+					gap = g
+		elif align == &#x27;center&#x27;:
+			x0 = (colw200 - nat) / 2.0
+		elif align == &#x27;right&#x27;:
+			x0 = colw200 - nat
+		x = x0
+		for q in range(a, b):
+			wx[q] = x
+			x += ww[q] + gap
+
+	# glifos
+	if nw == 0:
+		return None, {&#x27;lines&#x27;: 0, &#x27;cols&#x27;: ncol, &#x27;shown&#x27;: 0, &#x27;glyphs&#x27;: 0, &#x27;f&#x27;: f, &#x27;seff&#x27;: seff, &#x27;hits&#x27;: [], &#x27;nhw&#x27;: 0}
+	lens = np.array(wlen)
+	N = int(lens.sum())
+	starts = np.concatenate(([0], np.cumsum(lens)[:-1]))
+	loc = np.arange(N) - np.repeat(starts, lens)
+	slot_a, nat_a, sv_a = np.array(ww), np.array(wnat), np.array(wsv)
+	svg = np.repeat(sv_a, lens)
+	gx200 = np.repeat(wx + slot_a / 2.0, lens) + (np.concatenate(xs_list) + t200 * loc - np.repeat(nat_a / 2.0, lens)) * svg
+	wline = np.zeros(nw, dtype=np.int64)
+	for li, (a, b, lastp) in enumerate(lines):
+		if a &gt;= 0:
+			wline[a:b] = li
+	gline = np.repeat(wline, lens)
+	gcol = line_col[gline]
+	grow = line_row[gline]
+	keep = gcol &lt; ncol
+	X = fx0 + gcol * (colw + gpx) + gx200 * k
+	Yd = fy0 + voff + cap + grow * lead + 0.35 * f * (svg - 1.0)       # lo grande crece desde el centro de la x: la base baja
+	chars = &#x27;&#x27;.join(wtxt)
+	codes = np.frombuffer(chars.encode(&#x27;utf-32-le&#x27;), dtype=np.uint32)
+	# frase: una más tras una palabra que termina en . ! ? …
+	ends = np.array([1 if (len(w) and w[-1] in SENT) else 0 for w in wtxt])
+	sn_w = np.concatenate(([0], np.cumsum(ends)[:-1]))
+	hwg = np.repeat(hw, lens)
+	out = {&#x27;X&#x27;: X, &#x27;Y&#x27;: H - Yd, &#x27;codes&#x27;: codes, &#x27;wd&#x27;: np.repeat(np.arange(nw), lens), &#x27;ln&#x27;: gline, &#x27;sn&#x27;: np.repeat(sn_w, lens),
+		   &#x27;keep&#x27;: keep, &#x27;chars&#x27;: chars, &#x27;hwg&#x27;: hwg}
+	# cajas de las palabras (px del lienzo, y hacia arriba) para los adornos y la cámara
+	wcol = line_col[wline]
+	wcx = fx0 + wcol * (colw + gpx) + (wx + slot_a / 2.0) * k
+	whalf = nat_a * sv_a * k / 2.0
+	wbase = H - (fy0 + voff + cap + line_row[wline] * lead + 0.35 * f * (sv_a - 1.0))
+	for h in hits:                                                   # un trozo por línea (y columna) de cada coincidencia
+		segs = []
+		w = h[&#x27;w0&#x27;]
+		while w &lt;= h[&#x27;w1&#x27;]:
+			e = w
+			while e + 1 &lt;= h[&#x27;w1&#x27;] and wline[e + 1] == wline[w]:
+				e += 1
+			if wcol[w] &lt; ncol:
+				segs.append({&#x27;x0&#x27;: float(wcx[w] - whalf[w]), &#x27;x1&#x27;: float(wcx[e] + whalf[e]), &#x27;base&#x27;: float(wbase[w]), &#x27;sv&#x27;: float(sv_a[w]),
+							 &#x27;line&#x27;: int(wline[w]), &#x27;col&#x27;: int(wcol[w])})
+			w = e + 1
+		h[&#x27;segs&#x27;] = segs
+	info = {&#x27;lines&#x27;: nl, &#x27;cols&#x27;: ncol, &#x27;shown&#x27;: shown, &#x27;glyphs&#x27;: int(keep.sum()), &#x27;f&#x27;: f, &#x27;words&#x27;: nw, &#x27;lpc&#x27;: lpc,
+			&#x27;wordspan&#x27;: np.stack([starts, starts + lens], axis=1), &#x27;wordline&#x27;: wline, &#x27;seff&#x27;: seff, &#x27;hits&#x27;: hits, &#x27;nhw&#x27;: int(hw.sum()),
+			&#x27;cap&#x27;: cap, &#x27;capr&#x27;: cap / f}
+	out[&#x27;chars0&#x27;] = &#x27;&#x27;.join(w for w, h in zip(wtxt, hw) if not h)
+	out[&#x27;chars1&#x27;] = &#x27;&#x27;.join(w for w, h in zip(wtxt, hw) if h)
+	return out, info
+
+
+def to_arrays(comp, out, ats):
+	&quot;&quot;&quot;Glifos colocados → arrays por canal (CHANS) para glyph_chop. ats = (atlas del texto, atlas del destacado).&quot;&quot;&quot;
+	if out is None or not out[&#x27;keep&#x27;].any():
+		a = {ch: np.zeros(1, dtype=np.float32) for blk in CHANS for ch in blk}
+		a[&#x27;ca&#x27;][0] = 0.0
+		return a
+	m = out[&#x27;keep&#x27;]
+	n = int(m.sum())
+	codes = out[&#x27;codes&#x27;][m]
+	var = out[&#x27;hwg&#x27;][m]
+	x0 = np.zeros(n); y0 = np.zeros(n); px = np.zeros(n)
+	for v in (0, 1):
+		sel = var == bool(v)
+		if not sel.any():
+			continue
+		mp = ats[v][&#x27;map&#x27;]
+		cs = codes[sel]
+		uniq = np.unique(cs)
+		tx = np.zeros((len(uniq), 3))
+		for i, cd in enumerate(uniq):
+			tx[i] = mp.get(chr(int(cd)), (0.0, 0.0, 0.0))
+		ii = np.searchsorted(uniq, cs)
+		x0[sel], y0[sel], px[sel] = tx[ii, 0], tx[ii, 1], tx[ii, 2]
+	a = {ch: np.zeros(n, dtype=np.float32) for blk in CHANS for ch in blk}
+	a[&#x27;gx&#x27;] = np.round(out[&#x27;X&#x27;][m]).astype(np.float32)           # horizontal y a escala 1: cada texel en su píxel
+	a[&#x27;gy&#x27;] = np.round(out[&#x27;Y&#x27;][m]).astype(np.float32)
+	a[&#x27;gk&#x27;][:] = 1.0
+	a[&#x27;ux&#x27;], a[&#x27;uy&#x27;], a[&#x27;up&#x27;] = x0.astype(np.float32), y0.astype(np.float32), px.astype(np.float32)
+	a[&#x27;uv&#x27;] = var.astype(np.float32)
+	col = (float(pv(comp, &#x27;Colorr&#x27;, 1.0)), float(pv(comp, &#x27;Colorg&#x27;, 1.0)), float(pv(comp, &#x27;Colorb&#x27;, 1.0)), float(pv(comp, &#x27;Colora&#x27;, 1.0)))
+	hcol = (float(pv(comp, &#x27;Hlcolorr&#x27;, 1.0)), float(pv(comp, &#x27;Hlcolorg&#x27;, 1.0)), float(pv(comp, &#x27;Hlcolorb&#x27;, 1.0)), float(pv(comp, &#x27;Hlcolora&#x27;, 1.0)))
+	for ch, v, hv in zip((&#x27;cr&#x27;, &#x27;cg&#x27;, &#x27;cb&#x27;, &#x27;ca&#x27;), col, hcol):
+		a[ch][:] = np.where(var, hv, v)
+	a[&#x27;wd&#x27;], a[&#x27;ln&#x27;], a[&#x27;sn&#x27;] = out[&#x27;wd&#x27;][m].astype(np.float32), out[&#x27;ln&#x27;][m].astype(np.float32), out[&#x27;sn&#x27;][m].astype(np.float32)
+	a[&#x27;ix&#x27;] = np.arange(n, dtype=np.float32)
+	return a
+
+
+def build_deco(comp, info):
+	&quot;&quot;&quot;Adornos de los destacados (Pill, Underline, Oval): una instancia por trozo y adorno, en px del lienzo.&quot;&quot;&quot;
+	rows = []
+	if info.get(&#x27;hits&#x27;):
+		cr = info.get(&#x27;capr&#x27;, 0.72)
+		pill, ul, ov = pv(comp, &#x27;Hlpill&#x27;, False), pv(comp, &#x27;Hlunder&#x27;, False), pv(comp, &#x27;Hloval&#x27;, False)
+		f = info[&#x27;f&#x27;]
+		pc = (pv(comp, &#x27;Pillcolorr&#x27;, 1), pv(comp, &#x27;Pillcolorg&#x27;, 1), pv(comp, &#x27;Pillcolorb&#x27;, 1), pv(comp, &#x27;Pillcolora&#x27;, 1))
+		oc = (pv(comp, &#x27;Orncolorr&#x27;, 1), pv(comp, &#x27;Orncolorg&#x27;, 1), pv(comp, &#x27;Orncolorb&#x27;, 1), pv(comp, &#x27;Orncolora&#x27;, 1))
+		for h in info[&#x27;hits&#x27;]:
+			for sg in h[&#x27;segs&#x27;]:
+				em = f * sg[&#x27;sv&#x27;]
+				cx, hx = (sg[&#x27;x0&#x27;] + sg[&#x27;x1&#x27;]) / 2.0, (sg[&#x27;x1&#x27;] - sg[&#x27;x0&#x27;]) / 2.0
+				cy = sg[&#x27;base&#x27;] + cr * em / 2.0
+				if pill:
+					rows.append((cx, cy, hx + float(pv(comp, &#x27;Pillpadx&#x27;, 0.3)) * em, cr * em / 2.0 + float(pv(comp, &#x27;Pillpady&#x27;, 0.2)) * em,
+								 0, 0, float(pv(comp, &#x27;Pillround&#x27;, 1.0))) + pc)
+				if ul:
+					th = max(1.0, float(pv(comp, &#x27;Ulthick&#x27;, 0.07)) * em)
+					rows.append((cx, sg[&#x27;base&#x27;] - float(pv(comp, &#x27;Uloffset&#x27;, 0.14)) * em - th / 2.0, hx, th / 2.0, 0, 0, 1.0) + oc)
+				if ov:
+					pd = float(pv(comp, &#x27;Ovalpad&#x27;, 0.25)) * em
+					rows.append((cx, cy, hx * 1.1 + pd * 1.3, cr * em / 2.0 * 1.15 + pd * 0.9, 1, max(1.0, float(pv(comp, &#x27;Ovalthick&#x27;, 0.06)) * em), 1.0) + oc)
+	if not rows:
+		rows = [(0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0)]
+	return np.array(rows, dtype=np.float32)
+
+
+DECOCH = (&#x27;dx&#x27;, &#x27;dy&#x27;, &#x27;dhx&#x27;, &#x27;dhy&#x27;, &#x27;dt&#x27;, &#x27;dth&#x27;, &#x27;drd&#x27;, &#x27;dr&#x27;, &#x27;dg&#x27;, &#x27;db&#x27;, &#x27;da&#x27;)
+
+
+def fill_deco(scriptOp):
+	&quot;&quot;&quot;onCook de deco_chop: una muestra por adorno.&quot;&quot;&quot;
+	comp = scriptOp.parent()
+	d = DATA.get(comp.path)
+	arr = d[&#x27;deco&#x27;] if d is not None and &#x27;deco&#x27; in d else np.zeros((1, len(DECOCH)), dtype=np.float32)
+	scriptOp.clear()
+	scriptOp.isTimeSlice = False
+	scriptOp.numSamples = len(arr)
+	for j, ch in enumerate(DECOCH):
+		scriptOp.appendChan(ch).copyNumpyArray(arr[:, j].astype(np.float32))
+
+
+def fill(scriptOp):
+	&quot;&quot;&quot;onCook de glyph_chop: una muestra por glifo.&quot;&quot;&quot;
+	comp = scriptOp.parent()
+	a = DATA.get(comp.path)
+	scriptOp.clear()
+	scriptOp.isTimeSlice = False
+	if a is None:
+		scriptOp.numSamples = 1
+		for blk in CHANS:
+			for ch in blk:
+				scriptOp.appendChan(ch)
+		return
+	arr = a[&#x27;arr&#x27;]
+	scriptOp.numSamples = len(arr[&#x27;gx&#x27;])
+	for blk in CHANS:
+		for ch in blk:
+			scriptOp.appendChan(ch).copyNumpyArray(arr[ch])
+
+
+def status(comp, info, cut, nchars, sdf_ok, at, nterms=0):
+	msg = &#x27;%d chars%s · %d words · %d lines · %d columns&#x27; % (nchars, &#x27; (cut)&#x27; if cut else &#x27;&#x27;, info.get(&#x27;words&#x27;, 0), info[&#x27;lines&#x27;], info[&#x27;cols&#x27;])
+	if nterms:
+		msg += &#x27; · %d matches of %d terms&#x27; % (len(info.get(&#x27;hits&#x27;, [])), nterms)
+	if info[&#x27;shown&#x27;] &lt; info[&#x27;lines&#x27;]:
+		msg += &#x27; · %d lines do not fit (reduce Size or add columns)&#x27; % (info[&#x27;lines&#x27;] - info[&#x27;shown&#x27;])
+	if not sdf_ok and at[&#x27;n&#x27;] &gt; 0:
+		msg += &#x27; · no SDF (too many distinct characters): blurry when zoomed&#x27;
+	set_ro(comp, &#x27;Status&#x27;, msg)
+
+
+def setch(comp, name, val):
+	st = comp.op(&#x27;state&#x27;)
+	if st is None:
+		return
+	for j in range(st.seq.const.numBlocks):
+		if getattr(st.par, &#x27;const%dname&#x27; % j).eval() == name:
+			p = getattr(st.par, &#x27;const%dvalue&#x27; % j)
+			if abs(float(p.eval()) - float(val)) &gt; 1e-9:
+				p.val = float(val)
+			return
+
+
+def terms_of(comp):
+	return [t.strip() for t in str(pv(comp, &#x27;Terms&#x27;, &#x27;&#x27;)).split(&#x27;|&#x27;) if t.strip()]
+
+
+def compose(comp):
+	W, H = canvas(comp)
+	fk = font_key(comp)
+	mx = min(HARD_MAX, max(1, int(pv(comp, &#x27;Maxchars&#x27;, 3000))))
+	raw = clean_text(source_text(comp))
+	txt, cut = clip_text(raw, mx, pv(comp, &#x27;Overflow&#x27;, &#x27;sentence&#x27;))
+	paras = paragraphs(txt)
+	terms = terms_of(comp) if pv(comp, &#x27;Hlon&#x27;, True) else []
+	matches = find_matches(comp, txt, terms, bool(pv(comp, &#x27;Wholeword&#x27;, True)), pv(comp, &#x27;Occ&#x27;, &#x27;all&#x27;) == &#x27;first&#x27;)
+	fk2 = font_key(comp, 1)
+	out, info = layout(comp, fk, fk2, paras, W, H, matches)
+	c0 = out[&#x27;chars0&#x27;] if out is not None else &#x27;&#x27;
+	c1 = out[&#x27;chars1&#x27;] if out is not None else &#x27;&#x27;
+	at0 = build_atlas(comp, fk, c0, info[&#x27;f&#x27;], 0)
+	at1 = build_atlas(comp, fk2, c1, info[&#x27;f&#x27;] * info[&#x27;seff&#x27;], 1)
+	sdf0 = build_sdf(comp, fk, c0, 0)
+	sdf1 = build_sdf(comp, fk2, c1, 1)
+	arr = to_arrays(comp, out, (at0, at1))
+	DATA[comp.path] = {&#x27;arr&#x27;: arr, &#x27;info&#x27;: info, &#x27;text&#x27;: txt, &#x27;paras&#x27;: paras, &#x27;out&#x27;: out, &#x27;deco&#x27;: build_deco(comp, info)}
+	for nme in (&#x27;glyph_chop&#x27;, &#x27;deco_chop&#x27;):
+		gc = comp.op(nme)
+		if gc is not None:
+			gc.cook(force=True)
+	st = comp.op(&#x27;state&#x27;)
+	if st is not None:
+		vals = (len(txt), info[&#x27;glyphs&#x27;], info[&#x27;lines&#x27;], info[&#x27;cols&#x27;], at0[&#x27;cell&#x27;], at0[&#x27;bl&#x27;], float(sdf0), float(cut), at0[&#x27;f&#x27;])
+		for j, v in enumerate(vals):
+			p = getattr(st.par, &#x27;const%dvalue&#x27; % j)
+			if p.eval() != v:
+				p.val = v
+		for nme, v in ((&#x27;atlascell1&#x27;, at1[&#x27;cell&#x27;]), (&#x27;atlasbl1&#x27;, at1[&#x27;bl&#x27;]), (&#x27;atlasf1&#x27;, at1[&#x27;f&#x27;]), (&#x27;sdfok1&#x27;, float(sdf1)),
+					   (&#x27;nhits&#x27;, len(info.get(&#x27;hits&#x27;, [])))):
+			setch(comp, nme, v)
+	LAST[comp.path] = info
+	status(comp, info, cut, len(txt), sdf0, at0, len(terms))
+	comp.store(&#x27;rg_key&#x27;, watch_key(comp))
+	an = comp.op(&#x27;anim&#x27;)
+	if an is not None:
+		an.module.refresh(comp)                    # nº de letras / palabras / líneas / frases para la animación
+	cm = comp.op(&#x27;camera&#x27;)
+	if cm is not None:
+		cm.module.refresh(comp)                    # la cámara sigue a su destacado
+	wake(comp)
+	return out
+
+
+def moving(comp):
+	&quot;&quot;&quot;¿Algo se anima? (entra o sale texto).&quot;&quot;&quot;
+	an = comp.op(&#x27;anim&#x27;)
+	if an is not None and an.module.active(comp):
+		return True
+	cm = comp.op(&#x27;camera&#x27;)
+	return cm is not None and cm.module.active(comp)
+
+
+def wake(comp, frames=4):
+	&quot;&quot;&quot;Render en vivo unos frames (los uniforms del GLSL MAT se evalúan una vez por frame) y luego congelado.&quot;&quot;&quot;
+	c = comp.op(&#x27;cache_out&#x27;)
+	if c is not None and not c.par.active.eval():
+		c.par.active = True
+	cur = comp.fetch(&#x27;rg_live&#x27;, None, search=False)
+	comp.store(&#x27;rg_live&#x27;, max(cur or 0, absTime.frame + frames))
+
+
+def watch_key(comp):
+	&quot;&quot;&quot;Lo que no avisa al Parameter Execute: el contenido del Text DAT y el lienzo del proyecto.&quot;&quot;&quot;
+	d = pv(comp, &#x27;Textdat&#x27;, None)
+	return (d.text if d is not None and hasattr(d, &#x27;text&#x27;) else None, canvas(comp))
+
+
+def on_hit_extra(comp):
+	&quot;&quot;&quot;Desde audiomod.on_hit (ya ha contado el golpe: CHOP hit, Hits, mínimo 0,12 s): cada Every N Hits dispara la animación
+	(Audio Hit Trigger) y la cámara (Auto Next on Audio Hit).&quot;&quot;&quot;
+	if not pv(comp, &#x27;Audio&#x27;, False):
+		return
+	am = comp.op(&#x27;audiomod&#x27;)
+	n = am.module.state(comp).get(&#x27;hits&#x27;, 0) if am is not None else 0
+	if n % max(int(pv(comp, &#x27;Hitevery&#x27;, 1)), 1):
+		return
+	an = comp.op(&#x27;anim&#x27;)
+	if an is not None and pv(comp, &#x27;Audiotrig&#x27;, False):
+		an.module.fire(comp, &#x27;toggle&#x27; if pv(comp, &#x27;Beataction&#x27;, &#x27;toggle&#x27;) == &#x27;toggle&#x27; else &#x27;in&#x27;)
+	cm = comp.op(&#x27;camera&#x27;)
+	if cm is not None and pv(comp, &#x27;Camaudio&#x27;, False):
+		cm.module.fire(comp, &#x27;next&#x27;)
+
+
+def tick(comp):
+	lc = comp.op(&#x27;libclock&#x27;)
+	if lc is not None:
+		comp.store(&#x27;lg_beats&#x27;, float(lc.module.beats()))   # textbankCTRL (Auto) lee el reloj de aquí
+	if comp.fetch(&#x27;rg_key&#x27;, None, search=False) != watch_key(comp) or comp.path not in DATA:
+		compose(comp)
+	an = comp.op(&#x27;anim&#x27;)
+	if an is not None:
+		an.module.tick(comp)                       # Beat y fase de la animación (solo con Animate On)
+	cm = comp.op(&#x27;camera&#x27;)
+	if cm is not None:
+		cm.module.tick(comp)                       # viaje de la cámara (solo en modo Tour)
+	live = comp.fetch(&#x27;rg_live&#x27;, None, search=False)
+	c = comp.op(&#x27;cache_out&#x27;)
+	if moving(comp):
+		if c is not None and not c.par.active.eval():
+			c.par.active = True
+	elif live is not None and absTime.frame &gt;= live and c is not None:
+		if c.par.active.eval():
+			c.cook(force=True)                      # guarda la última imagen aunque nadie mire la salida
+			c.par.active = False
+		comp.unstore(&#x27;rg_live&#x27;)
+
+
+def init(comp):
+	CAP.clear()
+	compose(comp)
+	an = comp.op(&#x27;anim&#x27;)
+	if an is not None:
+		an.module.init(comp)
+	cm = comp.op(&#x27;camera&#x27;)
+	if cm is not None:
+		cm.module.init(comp)
+</pre></details><details class="fold src" id="src-camera"><summary><code>camera</code> <small>python · 233 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python"># camera de readGEN (build4): recorre los destacados en el orden de la lista Terms (y, dentro de cada término, del texto).
+# Cammode Tour: Next / Prev / Reset a mano o Auto a beat (reloj común). El viaje interpola zoom (en log) y centro (pan constante en
+# pantalla) entre la vista actual y la del destacado; escribe Viewx / Viewy / Viewzoom, así que el render solo se mueve mientras viaja.
+# Un destacado en varias líneas: se encuadra el conjunto si el zoom resultante llega a Min Zoom; si no, solo la primera parte.
+import math
+
+PULSES = (&#x27;Camnext&#x27;, &#x27;Camprev&#x27;, &#x27;Camreset&#x27;)
+CAMP = (&#x27;Cammode&#x27;, &#x27;Camminzoom&#x27;, &#x27;Cammaxzoom&#x27;, &#x27;Campad&#x27;, &#x27;Camtravel&#x27;, &#x27;Camease&#x27;, &#x27;Camauto&#x27;, &#x27;Camevery&#x27;, &#x27;Camloop&#x27;,
+		&#x27;Camnext&#x27;, &#x27;Camprev&#x27;, &#x27;Camreset&#x27;)
+CAM = {}                  # comp.path → {&#x27;idx&#x27;, &#x27;t0&#x27;, &#x27;dur&#x27;, &#x27;a&#x27;, &#x27;b&#x27;, &#x27;on&#x27;}
+
+
+def pv(comp, name, default):
+	p = getattr(comp.par, name, None)
+	if p is None:
+		return default
+	try:
+		return p.eval()
+	except Exception:
+		return default
+
+
+def st(comp):
+	s = CAM.get(comp.path)
+	if s is None:
+		s = CAM[comp.path] = {&#x27;idx&#x27;: -1, &#x27;t0&#x27;: 0.0, &#x27;dur&#x27;: 1.0, &#x27;a&#x27;: (0.5, 0.5, 1.0), &#x27;b&#x27;: (0.5, 0.5, 1.0), &#x27;on&#x27;: False}
+	return s
+
+
+def set_ro(comp, name, val):
+	p = getattr(comp.par, name, None)
+	if p is not None:
+		p.readOnly = False
+		if p.eval() != val:
+			p.val = val
+		p.readOnly = True
+
+
+def tour(comp):
+	return pv(comp, &#x27;Cammode&#x27;, &#x27;manual&#x27;) == &#x27;tour&#x27;
+
+
+def hits(comp):
+	&quot;&quot;&quot;Los destacados en el orden de visita: por término (el orden de la lista) y por aparición.&quot;&quot;&quot;
+	info = comp.op(&#x27;util&#x27;).module.LAST.get(comp.path)
+	if not info:
+		return [], None
+	hs = sorted(info.get(&#x27;hits&#x27;, []), key=lambda h: (h[&#x27;term&#x27;], h[&#x27;occ&#x27;]))
+	return [h for h in hs if h.get(&#x27;segs&#x27;)], info
+
+
+def view_of(comp, h, info):
+	&quot;&quot;&quot;(x, y, zoom) de la vista que encuadra un destacado: x, y en fracción del lienzo.&quot;&quot;&quot;
+	W, H = comp.op(&#x27;util&#x27;).module.canvas(comp)
+	f, cr = info[&#x27;f&#x27;], info.get(&#x27;capr&#x27;, 0.72)
+	pad = min(0.45, max(0.0, float(pv(comp, &#x27;Campad&#x27;, 0.15))))
+	zmin = max(1.0, float(pv(comp, &#x27;Camminzoom&#x27;, 2.0)))
+	zmax = max(zmin, float(pv(comp, &#x27;Cammaxzoom&#x27;, 6.0)))
+
+	def fit(segs):
+		x0 = min(s[&#x27;x0&#x27;] for s in segs)
+		x1 = max(s[&#x27;x1&#x27;] for s in segs)
+		y0 = min(s[&#x27;base&#x27;] - 0.3 * f * s[&#x27;sv&#x27;] for s in segs)
+		y1 = max(s[&#x27;base&#x27;] + (cr + 0.12) * f * s[&#x27;sv&#x27;] for s in segs)
+		z = (1.0 - 2.0 * pad) * min(W / max(x1 - x0, 1.0), H / max(y1 - y0, 1.0))
+		return (x0 + x1) / 2.0, (y0 + y1) / 2.0, z
+
+	cx, cy, z = fit(h[&#x27;segs&#x27;])
+	if z &lt; zmin and len(h[&#x27;segs&#x27;]) &gt; 1:          # el conjunto no llega a Min Zoom: la primera parte
+		cx, cy, z = fit(h[&#x27;segs&#x27;][:1])
+	z = min(zmax, max(zmin, z))
+	return cx / W, cy / H, z
+
+
+def current(comp):
+	return (float(pv(comp, &#x27;Viewx&#x27;, 0.5)), float(pv(comp, &#x27;Viewy&#x27;, 0.5)), float(pv(comp, &#x27;Viewzoom&#x27;, 1.0)))
+
+
+def put(comp, v):
+	for n, x in zip((&#x27;Viewx&#x27;, &#x27;Viewy&#x27;, &#x27;Viewzoom&#x27;), v):
+		p = getattr(comp.par, n)
+		if abs(p.eval() - x) &gt; 1e-7:
+			p.val = x
+
+
+def ease(s, kind):
+	s = min(1.0, max(0.0, s))
+	if kind == &#x27;linear&#x27;:
+		return s
+	if kind == &#x27;out&#x27;:
+		return 1.0 - (1.0 - s) ** 3
+	return s * s * (3.0 - 2.0 * s)
+
+
+def blend(a, b, s):
+	&quot;&quot;&quot;Zoom en log; centro con pan constante en pantalla (1 / zoom lineal).&quot;&quot;&quot;
+	z = math.exp(math.log(a[2]) + (math.log(b[2]) - math.log(a[2])) * s)
+	if abs(a[2] - b[2]) &gt; 1e-6:
+		w = (1.0 / a[2] - 1.0 / z) / (1.0 / a[2] - 1.0 / b[2])
+	else:
+		w = s
+	return (a[0] + (b[0] - a[0]) * w, a[1] + (b[1] - a[1]) * w, z)
+
+
+def target(comp, idx):
+	hs, info = hits(comp)
+	if 0 &lt;= idx &lt; len(hs):
+		return view_of(comp, hs[idx], info)
+	return (0.5, 0.5, 1.0)
+
+
+def go(comp, idx):
+	&quot;&quot;&quot;Viaja al destacado idx (-1 = vista general).&quot;&quot;&quot;
+	s = st(comp)
+	hs, _ = hits(comp)
+	idx = max(-1, min(idx, len(hs) - 1))
+	s[&#x27;idx&#x27;] = idx
+	s[&#x27;a&#x27;] = current(comp)
+	s[&#x27;b&#x27;] = target(comp, idx)
+	s[&#x27;dur&#x27;] = max(0.0, float(pv(comp, &#x27;Camtravel&#x27;, 1.2)))
+	s[&#x27;t0&#x27;] = absTime.seconds
+	s[&#x27;on&#x27;] = s[&#x27;dur&#x27;] &gt; 0.0
+	if not s[&#x27;on&#x27;]:
+		put(comp, s[&#x27;b&#x27;])
+	status(comp)
+	comp.op(&#x27;util&#x27;).module.wake(comp, 6)
+
+
+def fire(comp, what):
+	if not tour(comp):
+		return
+	s = st(comp)
+	hs, _ = hits(comp)
+	n = len(hs)
+	if what == &#x27;reset&#x27; or n == 0:
+		go(comp, -1)
+		return
+	i = s[&#x27;idx&#x27;]
+	if what == &#x27;next&#x27;:
+		if i + 1 &lt; n:
+			go(comp, i + 1)
+		elif pv(comp, &#x27;Camloop&#x27;, True):
+			go(comp, -1 if i &gt;= 0 and pv(comp, &#x27;Camoverview&#x27;, False) else 0)
+	elif what == &#x27;prev&#x27;:
+		go(comp, i - 1 if i &gt;= 0 else (n - 1 if pv(comp, &#x27;Camloop&#x27;, True) else -1))
+
+
+def status(comp):
+	hs, info = hits(comp)
+	s = st(comp)
+	if not tour(comp):
+		msg = &#x27;Manual&#x27;
+	elif not hs:
+		msg = &#x27;No highlights to visit (write Terms)&#x27;
+	elif s[&#x27;idx&#x27;] &lt; 0:
+		msg = &#x27;Overview · %d to visit&#x27; % len(hs)
+	else:
+		t = str(pv(comp, &#x27;Terms&#x27;, &#x27;&#x27;)).split(&#x27;|&#x27;)
+		term = t[hs[s[&#x27;idx&#x27;]][&#x27;term&#x27;]].strip() if hs[s[&#x27;idx&#x27;]][&#x27;term&#x27;] &lt; len(t) else &#x27;&#x27;
+		msg = &#x27;%d / %d · %s%s&#x27; % (s[&#x27;idx&#x27;] + 1, len(hs), term, &#x27; · travelling&#x27; if s[&#x27;on&#x27;] else &#x27;&#x27;)
+	set_ro(comp, &#x27;Camstate&#x27;, msg)
+	u = comp.op(&#x27;util&#x27;).module
+	u.setch(comp, &#x27;camidx&#x27;, s[&#x27;idx&#x27;] + 1 if tour(comp) else 0)
+	u.setch(comp, &#x27;camcount&#x27;, len(hs))
+	u.setch(comp, &#x27;camtravel&#x27;, 1.0 if s[&#x27;on&#x27;] else 0.0)
+
+
+def refresh(comp):
+	&quot;&quot;&quot;Tras una maqueta: los destacados pueden haberse movido; la vista sigue a su destacado.&quot;&quot;&quot;
+	if not tour(comp):
+		return
+	s = st(comp)
+	hs, _ = hits(comp)
+	if s[&#x27;idx&#x27;] &gt;= len(hs):
+		s[&#x27;idx&#x27;] = len(hs) - 1
+	s[&#x27;b&#x27;] = target(comp, s[&#x27;idx&#x27;])
+	if not s[&#x27;on&#x27;]:
+		put(comp, s[&#x27;b&#x27;])
+	status(comp)
+
+
+def on_param(comp, par):
+	n = par.name
+	if n in PULSES:
+		fire(comp, {&#x27;Camnext&#x27;: &#x27;next&#x27;, &#x27;Camprev&#x27;: &#x27;prev&#x27;, &#x27;Camreset&#x27;: &#x27;reset&#x27;}[n])
+		return
+	if n == &#x27;Cammode&#x27;:
+		s = st(comp)
+		s[&#x27;on&#x27;] = False
+		if tour(comp):
+			s[&#x27;idx&#x27;] = -1
+			put(comp, (0.5, 0.5, 1.0))
+		comp.unstore(&#x27;rg_ck&#x27;)
+		status(comp)
+	elif n in (&#x27;Camauto&#x27;, &#x27;Camevery&#x27;):
+		comp.unstore(&#x27;rg_ck&#x27;)
+	elif n in (&#x27;Camminzoom&#x27;, &#x27;Cammaxzoom&#x27;, &#x27;Campad&#x27;):
+		refresh(comp)
+	comp.op(&#x27;util&#x27;).module.wake(comp, 6)
+
+
+def active(comp):
+	return bool(tour(comp) and st(comp)[&#x27;on&#x27;])
+
+
+def tick(comp):
+	if not tour(comp):
+		return
+	s = st(comp)
+	if pv(comp, &#x27;Camauto&#x27;, False):
+		lc = comp.op(&#x27;libclock&#x27;)
+		if lc is not None:
+			ev = float(pv(comp, &#x27;Camevery&#x27;, &#x27;4&#x27;))
+			k = int(math.floor(lc.module.beats() / ev))
+			last = comp.fetch(&#x27;rg_ck&#x27;, None, search=False)
+			comp.store(&#x27;rg_ck&#x27;, k)
+			if last is not None and k != last:
+				fire(comp, &#x27;next&#x27;)
+	if s[&#x27;on&#x27;]:
+		t = (absTime.seconds - s[&#x27;t0&#x27;]) / max(s[&#x27;dur&#x27;], 1e-4)
+		if t &gt;= 1.0:
+			s[&#x27;on&#x27;] = False
+			put(comp, s[&#x27;b&#x27;])
+			status(comp)
+		else:
+			put(comp, blend(s[&#x27;a&#x27;], s[&#x27;b&#x27;], ease(t, str(pv(comp, &#x27;Camease&#x27;, &#x27;smooth&#x27;)))))
+
+
+def init(comp):
+	CAM.pop(comp.path, None)
+	comp.unstore(&#x27;rg_ck&#x27;)
+	status(comp)
+</pre></details><details class="fold src" id="src-sdf_cb"><summary><code>sdf_cb</code> <small>python · 10 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python">def onSetupParameters(scriptOp):
+	return
+
+def onPulse(par):
+	return
+
+def onCook(scriptOp):
+	op(&#x27;util&#x27;).module.fill_sdf(scriptOp)
+	return
+</pre></details><details class="fold src" id="src-deco_cb"><summary><code>deco_cb</code> <small>python · 10 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python">def onSetupParameters(scriptOp):
+	return
+
+def onPulse(par):
+	return
+
+def onCook(scriptOp):
+	op(&#x27;util&#x27;).module.fill_deco(scriptOp)
+	return
+</pre></details><details class="fold src" id="src-glyph_cb"><summary><code>glyph_cb</code> <small>python · 10 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python">def onSetupParameters(scriptOp):
+	return
+
+def onPulse(par):
+	return
+
+def onCook(scriptOp):
+	op(&#x27;util&#x27;).module.fill(scriptOp)
+	return
+</pre></details><details class="fold src" id="src-deco_pixel"><summary><code>deco_pixel</code> <small>glsl · 36 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="glsl">// deco_mat: cobertura por distancia con signo (px de pantalla); salida premultiplicada.
+in Vertex {
+	vec2 lp;
+	flat vec2 hs;
+	flat vec4 par;
+	flat vec4 col;
+} iVert;
+
+out vec4 oFragColor;
+
+float sdRoundBox(vec2 p, vec2 b, float r)
+{
+	vec2 q = abs(p) - b + vec2(r);
+	return length(max(q, vec2(0.0))) + min(max(q.x, q.y), 0.0) - r;
+}
+
+void main()
+{
+	TDCheckDiscard();
+	float cov;
+	if (iVert.par.x &lt; 0.5) {
+		float r = clamp(iVert.par.z, 0.0, 1.0) * min(iVert.hs.x, iVert.hs.y);
+		float d = sdRoundBox(iVert.lp, iVert.hs, r);
+		cov = clamp(0.5 - d, 0.0, 1.0);
+	} else {
+		vec2 h = max(iVert.hs, vec2(0.5));
+		float k0 = length(iVert.lp / h);
+		float k1 = length(iVert.lp / (h * h));
+		float d = k1 &gt; 1e-6 ? k0 * (k0 - 1.0) / k1 : -min(h.x, h.y);   // distancia aproximada a la elipse
+		cov = clamp(iVert.par.y * 0.5 - abs(d) + 0.5, 0.0, 1.0);
+	}
+	float a = cov * iVert.col.a;
+	if (a &lt;= 0.0005) discard;
+	oFragColor = TDOutputSwizzle(vec4(iVert.col.rgb * a, a));
+}
+</pre></details><details class="fold src" id="src-exec_frame"><summary><code>exec_frame</code> <small>python · 30 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python">def onStart():
+	op(&#x27;util&#x27;).module.init(parent())
+	return
+
+def onCreate():
+	op(&#x27;util&#x27;).module.init(parent())
+	return
+
+def onExit():
+	return
+
+def onFrameStart(frame):
+	op(&#x27;util&#x27;).module.tick(parent())
+	return
+
+def onFrameEnd(frame):
+	return
+
+def onPlayStateChange(state):
+	return
+
+def onDeviceChange():
+	return
+
+def onProjectPreSave():
+	return
+
+def onProjectPostSave():
+	return
+</pre></details><details class="fold src" id="src-param_exec"><summary><code>param_exec</code> <small>python · 45 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python">SKIP = (&#x27;Status&#x27;, &#x27;Version&#x27;, &#x27;Module&#x27;, &#x27;Docs&#x27;, &#x27;Animstate&#x27;, &#x27;Camstate&#x27;)
+VIEW = (&#x27;Viewzoom&#x27;, &#x27;Viewx&#x27;, &#x27;Viewy&#x27;)
+CAMP = (&#x27;Cammode&#x27;, &#x27;Camminzoom&#x27;, &#x27;Cammaxzoom&#x27;, &#x27;Campad&#x27;, &#x27;Camtravel&#x27;, &#x27;Camease&#x27;, &#x27;Camauto&#x27;, &#x27;Camevery&#x27;, &#x27;Camloop&#x27;,
+		&#x27;Camoverview&#x27;, &#x27;Camnext&#x27;, &#x27;Camprev&#x27;, &#x27;Camreset&#x27;)
+ANIM = (&#x27;Animate&#x27;, &#x27;Inunit&#x27;, &#x27;Ineffect&#x27;, &#x27;Outunit&#x27;, &#x27;Outeffect&#x27;, &#x27;Animduration&#x27;, &#x27;Animspread&#x27;, &#x27;Animorder&#x27;,
+		&#x27;Animseed&#x27;, &#x27;Animdist&#x27;, &#x27;Playin&#x27;, &#x27;Playout&#x27;, &#x27;Toggle&#x27;, &#x27;Beattrig&#x27;, &#x27;Beatevery&#x27;, &#x27;Beataction&#x27;)
+
+AMOD_SKIP = (&#x27;Audiotrig&#x27;, &#x27;Camaudio&#x27;, &#x27;Hitevery&#x27;)
+
+def route(par):
+	if par.name in SKIP or par.readOnly:
+		return
+	if par.name in AMOD_SKIP or (par.page is not None and par.page.name in (&#x27;Audio&#x27;, &#x27;Modulate&#x27;)):   # lo lee audiomod
+		return
+	if par.name in ANIM:
+		op(&#x27;anim&#x27;).module.on_param(parent(), par)
+		return
+	if par.name in CAMP:
+		op(&#x27;camera&#x27;).module.on_param(parent(), par)
+		return
+	if par.name in VIEW:                       # solo la vista: los uniforms, sin rehacer la maqueta
+		op(&#x27;util&#x27;).module.wake(parent())
+		return
+	op(&#x27;util&#x27;).module.compose(parent())
+
+def onValueChange(par, prev):
+	route(par)
+	return
+
+def onPulse(par):
+	route(par)
+	return
+
+def onValuesChanged(changes):
+	return
+
+def onExpressionChange(par, val, prev):
+	return
+
+def onExportChange(par, val, prev):
+	return
+
+def onEnableChange(par, val, prev):
+	return
+</pre></details><details class="fold src" id="src-deco_vertex"><summary><code>deco_vertex</code> <small>glsl · 32 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="glsl">// deco_mat: adornos de los destacados (Pill, Underline, Oval), un rectángulo por adorno con su forma por distancia en el pixel shader.
+// Custom attrib 0 = (x, y del centro en px del lienzo, semiancho, semialto), 1 = (forma 0 rect. redondeado / 1 elipse en trazo,
+// grosor del trazo en px, redondeo 0..1, -), 2 = color RGBA.
+uniform vec4 uRes;       // xy = lienzo (px)
+uniform vec4 uView;      // xy = centro de la vista (px del lienzo), z = zoom
+
+out Vertex {
+	vec2 lp;
+	flat vec2 hs;
+	flat vec4 par;
+	flat vec4 col;
+} oVert;
+
+void main()
+{
+	vec3 p = TDPos();
+	vec4 a0 = TDInstanceCustomAttrib0();
+	vec4 a1 = TDInstanceCustomAttrib1();
+	vec4 a2 = TDInstanceCustomAttrib2();
+	float Z = uView.z;
+	vec2 hs = a0.zw * Z;
+	float th = a1.y * Z;
+	vec2 ext = hs + vec2(th * 0.5 + 2.0);                        // la forma + el trazo + el borde suave
+	vec2 lp = p.xy * 2.0 * ext;
+	vec2 c = (a0.xy - uView.xy) * Z + uRes.xy * 0.5;
+	oVert.lp = lp;
+	oVert.hs = hs;
+	oVert.par = vec4(a1.x, th, a1.z, 0.0);
+	oVert.col = a2;
+	gl_Position = vec4((c + lp) / uRes.xy * 2.0 - 1.0, 0.0, 1.0);
+}
+</pre></details><details class="fold src" id="src-glyph_pixel"><summary><code>glyph_pixel</code> <small>glsl · 38 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="glsl">// glyph_mat: alfa del glifo = mezcla de bitmap y SDF × color; salida premultiplicada.
+uniform sampler2D sAtlas0;
+uniform sampler2D sSdf;
+uniform sampler2D sAtlas1;
+uniform sampler2D sSdf1;
+uniform vec4 uFont;
+uniform vec4 uSdf;
+uniform vec4 uSdf1;
+
+in Vertex {
+	vec2 uv;
+	vec2 sp;
+	flat vec2 so;
+	float sk;
+	vec4 col;
+	flat float vv;
+	flat float mx;
+} iVert;
+
+out vec4 oFragColor;
+
+void main()
+{
+	TDCheckDiscard();
+	bool v1 = iVert.vv &gt; 0.5;
+	float a = v1 ? texture(sAtlas1, iVert.uv).a : texture(sAtlas0, iVert.uv).a;
+	if (iVert.mx &gt; 0.0) {
+		vec2 sp = clamp(iVert.sp, iVert.so + 1.0, iVert.so + uFont.z - 1.0);   // sin sangrar a la celda vecina
+		float r = v1 ? texture(sSdf1, sp / uSdf1.xy).r : texture(sSdf, sp / uSdf.xy).r;
+		float d = (r - 0.5) * 2.0 * uFont.w;                                    // px del atlas SDF, + = dentro
+		float ad = clamp(d * iVert.sk + 0.5, 0.0, 1.0);
+		a = mix(a, ad, iVert.mx);
+	}
+	a *= iVert.col.a;
+	if (a &lt;= 0.0005) discard;
+	oFragColor = TDOutputSwizzle(vec4(iVert.col.rgb * a, a));
+}
+</pre></details><details class="fold src" id="src-glyph_vertex"><summary><code>glyph_vertex</code> <small>glsl · 102 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="glsl">// glyph_mat: un rectángulo 1 × 1 por glifo = su celda del atlas bitmap, colocada en px, con la vista (centro + zoom)
+// y la animación In / Out por unidad (letra, palabra, línea o frase).
+// Custom attrib 0 = (x, y de la pluma en px del lienzo, giro, escala), 1 = (celda x0, y0 en el atlas, pluma dentro de la celda,
+// atlas: 0 = texto, 1 = destacado), 2 = color RGBA (recto), 3 = (palabra, línea, frase, índice de letra).
+uniform vec4 uRes;       // xy = lienzo (px)
+uniform vec4 uAtlas0;    // x = celda (px), y = línea base en la celda, zw = tamaño del atlas bitmap del texto
+uniform vec4 uFont;      // x = tamaño de letra del atlas del texto, y = letra del SDF (px del atlas SDF), z = celda SDF, w = alcance SDF
+uniform vec4 uSdf;       // xy = tamaño del atlas SDF del texto, z = pluma en la celda SDF (x), w = línea base en la celda SDF
+uniform vec4 uView;      // xy = centro de la vista (px del lienzo), z = zoom, w = hay SDF del texto (0 / 1)
+uniform vec4 uAnim;      // x = modo (0 entero, 1 entra, 2 sale, 3 oculto), y = fase (s), z = duración de cada pieza (s), w = reparto (s)
+uniform vec4 uAnim2;     // x = efecto de entrada, y = efecto de salida, z = distancia (px), w = nº de unidades
+uniform vec4 uAnim3;     // x = unidad (0 letra, 1 palabra, 2 línea, 3 frase), y = orden, z = semilla
+uniform vec4 uAtlas1;    // como uAtlas0, para el atlas del destacado
+uniform vec4 uFont1;     // x = tamaño de letra del atlas del destacado
+uniform vec4 uSdf1;      // xy = tamaño del atlas SDF del destacado, z = hay SDF del destacado (0 / 1)
+
+out Vertex {
+	vec2 uv;
+	vec2 sp;
+	flat vec2 so;
+	float sk;
+	vec4 col;
+	flat float vv;
+	flat float mx;
+} oVert;
+
+float hash1(float n)
+{
+	return fract(sin(n * 12.9898 + uAnim3.z * 78.233) * 43758.5453);
+}
+
+void main()
+{
+	vec3 p = TDPos();
+	vec2 q = p.xy + 0.5;
+	vec4 a0 = TDInstanceCustomAttrib0();
+	vec4 a1 = TDInstanceCustomAttrib1();
+	vec4 a2 = TDInstanceCustomAttrib2();
+	vec4 a3 = TDInstanceCustomAttrib3();
+	float Z = uView.z;
+	float v1 = a1.w &gt; 0.5 ? 1.0 : 0.0;
+	float cell = v1 &gt; 0.5 ? uAtlas1.x : uAtlas0.x;
+	float bl = v1 &gt; 0.5 ? uAtlas1.y : uAtlas0.y;
+	vec2 asz = v1 &gt; 0.5 ? uAtlas1.zw : uAtlas0.zw;
+	float fb = v1 &gt; 0.5 ? uFont1.x : uFont.x;
+	float sdfok = v1 &gt; 0.5 ? uSdf1.z : uView.w;
+
+	// progreso de este glifo: su unidad, su posición en el orden y la fase global
+	float vis = 1.0;
+	float fx = 0.0;
+	if (uAnim.x &gt; 0.5) {
+		if (uAnim.x &gt; 2.5) {
+			vis = 0.0;
+		} else {
+			float u = uAnim3.x &lt; 0.5 ? a3.w : (uAnim3.x &lt; 1.5 ? a3.x : (uAnim3.x &lt; 2.5 ? a3.y : a3.z));
+			float pos = u / max(uAnim2.w - 1.0, 1.0);
+			if (uAnim3.y &gt; 2.5) pos = hash1(u);
+			else if (uAnim3.y &gt; 1.5) pos = abs(pos * 2.0 - 1.0);
+			else if (uAnim3.y &gt; 0.5) pos = 1.0 - pos;
+			float pr = clamp((uAnim.y - pos * uAnim.w) / max(uAnim.z, 0.0001), 0.0, 1.0);
+			if (uAnim.x &lt; 1.5) {
+				vis = 1.0 - pow(1.0 - pr, 3.0);
+				fx = uAnim2.x;
+			} else {
+				vis = 1.0 - pr * pr;
+				fx = uAnim2.y;
+			}
+		}
+	}
+	float am = 1.0 - vis;                                         // cuánto falta para estar entero
+	vec2 off = vec2(0.0);
+	float sc = 1.0;
+	float alpha = 1.0;
+	if (uAnim.x &gt; 0.5) {
+		if (fx &lt; 0.5) alpha = vis;                                // Fade
+		else if (fx &lt; 1.5) { off.y = -am * uAnim2.z; alpha = vis; }   // Rise
+		else if (fx &lt; 2.5) { off.y = am * uAnim2.z; alpha = vis; }    // Drop
+		else if (fx &lt; 3.5) { off.x = -am * uAnim2.z; alpha = vis; }   // Slide Left
+		else if (fx &lt; 4.5) { off.x = am * uAnim2.z; alpha = vis; }    // Slide Right
+		else if (fx &lt; 5.5) { sc = vis; alpha = step(0.002, vis); }    // Scale
+		else alpha = step(0.002, vis);                                // Cut
+	}
+
+	vec2 locA = q * cell - vec2(a1.z, bl);                       // px del atlas respecto a la pluma
+	vec2 cc = vec2(0.5 * cell - a1.z, 0.5 * cell - bl);          // centro de la celda
+	vec2 loc = (cc + (locA - cc) * sc) * a0.w * Z;
+	float c = cos(a0.z);
+	float s = sin(a0.z);
+	vec2 pen = (a0.xy + off - uView.xy) * Z + uRes.xy * 0.5;
+	vec2 pos2 = pen + vec2(c * loc.x - s * loc.y, s * loc.x + c * loc.y);
+	oVert.uv = (a1.xy + q * cell) / asz;
+	vec2 e = locA / fb;                                          // em respecto a la pluma
+	vec2 o = floor(a1.xy / cell + 0.5) * uFont.z;                // celda del mismo carácter en el atlas SDF
+	oVert.so = o;
+	oVert.sp = o + vec2(uSdf.z, uSdf.w) + e * uFont.y;
+	oVert.sk = fb * a0.w * Z * max(sc, 0.0001) / uFont.y;        // px de pantalla por px del atlas SDF
+	oVert.mx = smoothstep(1.5, 2.5, Z * a0.w) * sdfok;           // 0 = bitmap, 1 = SDF
+	oVert.vv = v1;
+	oVert.col = vec4(a2.rgb, a2.a * alpha);
+	gl_Position = vec4(pos2 / uRes.xy * 2.0 - 1.0, 0.0, 1.0);
+}
+</pre></details></div>
+<div><p class="esn"><span data-l="ca" lang="ca">Aquesta part és en castellà.</span><span data-l="es" lang="es"></span><span data-l="en" lang="en">This part is in Spanish.</span></p>
+<details class="fold "><summary>Decisiones de diseño</summary><div class="in md"><ul><li><b>SDF + bitmap por glifo, no un solo atlas</b>: un SDF de celda 32 px iguala en nitidez a un bitmap de 96 px (16 veces menos memoria), pero a tamaño pequeño es peor que el Text TOP. Cada glifo mezcla bitmap (zoom ≤ ~1,5) y SDF (≥ ~2,5) con <code>smoothstep</code> sobre <code>Z × escala del glifo</code>, calculado en el vertex (así el destacado, que es más grande, pasa al SDF antes). SDF final de celda 64 px y alcance 6 px.</li><li><b>Maqueta en numpy con kerning por pares medido</b>: avance de cada carácter y kerning de cada par, medidos una vez con <code>evalTextSize</code> a 200 px y cacheados. Error máximo 0,0016 px contra <code>evalTextSize</code> de líneas enteras. Líneas voraces, justificado exacto al borde y flujo por columnas.</li><li><b>Justify Max Gap</b>: con 3–4 columnas el hueco entre palabras llegaba a 9× el espacio. La línea que supera el tope (2× por defecto) se queda a la izquierda; no hay separación silábica en la primera versión.</li><li><b>Max Chars 3000, tope 8000</b>: la maqueta crece lineal (~0,43 ms por 1000 caracteres) y el render casi no depende del nº de glifos.</li><li><b>Búsqueda sobre texto normalizado con mapa a glifos</b>: NFKD sin marcas + casefold + tabla de equivalencias (<code>ŀ</code>→<code>l·</code>, <code>ß</code>→<code>ss</code>, apóstrofos…), <code>l.l</code> = <code>l·l</code>, Whole Word por defecto. Un resultado es un rango de glifos que la maqueta parte en <b>un tramo por línea y columna</b>.</li><li><b>Reserve y Overlay</b>: Reserve deja a cada línea el hueco del destacado a Size Max, así cambiar Hlsize no mueve el resto; Overlay usa el hueco natural y el destacado crece desde su centro.</li><li><b>Cámara por vista, no por objetivo</b>: Viewzoom / Viewx / Viewy (fracción del lienzo, origen abajo) son los únicos parámetros del render; el Tour solo los escribe. Zoom en escala log y pan con peso 1/zoom: acercarse y alejarse a la misma velocidad.</li><li><b>Destacado en varias líneas</b> (decisión del autor): se encuadra el conjunto de los tramos si su zoom llega a Min Zoom; si no, la primera parte.</li><li><b>Orden de la cámara = orden de <code>Terms</code></b>, y dentro de cada término el del texto.</li><li><b>Animación en el vertex</b>: progreso por glifo con uniforms (<code>uAnim</code>, <code>uAnim2</code>, <code>uAnim3</code>); Python solo al disparar y mientras se escribe la fase.</li><li><b>Audio de solo golpes</b> (sin Modulate): los pares de maqueta cuestan milisegundos; un slot que los moviera cada frame rehacería la maqueta. Audio Hit dispara In / Out y Auto Next; sin audio, vuelve a beats.</li><li><b><code>|</code> como salto de párrafo</b>: así cada segmento de textbankCTRL llega en su línea; la lista de Terms usa <code>|</code> en su propio campo y no choca.</li><li><b>Render congelado</b>: Cache TOP de 1 frame, activo solo mientras algo cambia o se mueve (anim o cámara).</li></ul></div></details>
+<details class="fold "><summary>Lo que falló y cómo se arregló</summary><div class="in md"><div class="table-wrap"><table><thead><tr><th>Síntoma</th><th>Causa</th><th>Solución</th></tr></thead><tbody><tr><td>El borde del SDF salía ondulado a ×8</td><td>La fuente del SDF (77 px) tenía hinting</td><td>SDF de celda 64 px con el borde sub-píxel a partir del alfa de la fuente</td></tr><tr><td>Óvalo demasiado grande, cruzaba la línea de abajo</td><td>Padding del óvalo 0,25 y factores de la elipse</td><td>Ovalpad 0,15 y <code>hx·1,1 + pd·1,3</code>, <code>cr·em/2·1,15 + pd·0,9</code></td></tr><tr><td>Con Hlsize 1,3 el resto del texto se movía</td><td>Hueco natural en cada línea</td><td>Size Mode <b>Reserve</b>: hueco a Size Max; diferencia 0,0 px comprobada</td></tr><tr><td>El destacado salía borroso a ×6</td><td>La mezcla bitmap → SDF dependía del zoom, no del tamaño del glifo</td><td>Mezcla por vértice con <code>Z × escala del glifo</code></td></tr><tr><td>Un cambio de parámetro no se veía al leer en la misma llamada</td><td>Los pars y uniforms se evalúan al frame siguiente</td><td>Cambiar en una llamada y leer en otra, o <code>util.compose(comp)</code> explícito</td></tr><tr><td><code>time.sleep</code> dentro de <code>execute_code</code> retrasaba los <code>run(..., delayFrames)</code></td><td>Congela los frames de TD</td><td>Sondear en llamadas separadas</td></tr><tr><td>Setear <code>Text</code> no cambiaba el texto de la copia del autor</td><td>Tenía un Text DAT en <code>Textdat</code>, que manda sobre <code>Text</code></td><td><code>util.source_text</code> lo respeta; textbankCTRL avisa si hay Textdat</td></tr><tr><td>Re-ejecutar build1 deshacía el resto</td><td>build1 rehace el <code>util</code> y los canales</td><td>Orden fijo build1 → build5; cada uno avisa si no encuentra su punto</td></tr><tr><td>El <code>.tox</code> salía con la fuente del autor (PP Mori)</td><td>Default = valor actual</td><td>build6: FIXED <code>Font</code> Arial, <code>Typeface</code> Bold, <code>Fontfile</code> vacío</td></tr></tbody></table></div></div></details>
+<details class="fold "><summary>Cuánto cuesta</summary><div class="in md"><p>Medido a 1280 × 720 (licencia no comercial), texto de 3000 caracteres en una columna justificada con 5 términos (59 coincidencias, 568 palabras):</p>
+<div class="table-wrap"><table><thead><tr><th>Caso</th><th>Coste</th></tr></thead><tbody><tr><td><code>compose</code> completo (búsqueda + maqueta + arrays + CHOPs) en caliente</td><td>4,4 ms</td></tr><tr><td>Búsqueda + maqueta, 78 coincidencias (medido en build3)</td><td>1,4 ms</td></tr><tr><td><code>compose</code> la primera vez (atlas y SDF de los caracteres nuevos)</td><td>≈ 280 ms con 3000 caracteres de 80 distintos; 41 ms en el texto de prueba</td></tr><tr><td>Render + lectura de la imagen</td><td>5,8 ms (la lectura a CPU pone la mayor parte)</td></tr><tr><td>Maqueta, 10 000 caracteres (spike)</td><td>4,7 ms (lineal, ~0,43 ms por 1000)</td></tr><tr><td>Reposo (nada cambia)</td><td>0 cooks del Render (Cache TOP congelado)</td></tr><tr><td>Tras parar el Tour o la animación</td><td>0 cooks y cache inactiva</td></tr></tbody></table></div>
+<p>Cambiar fuente por primera vez puede tardar (la carga de la fuente, no las medidas). El render de un solo frame con GPU no se ha medido por separado: el criterio «&lt; 1 ms en movimiento» se comprobó en el spike (1,06–1,55 ms con la lectura de 16 × 16, sin cobertura de atlas).</p></div></details>
+</div>
+</div></section>
+<div class="pn"><a class="r-src" href="stickerGEN.html">← stickerGEN</a><a class="r-src" href="shape3D.html">shape3D →</a></div></div></div></div>
+<script type="application/json" id="mod-data">{"name":"readGEN","ver":"1.0.0","pages":[{"page":"Text","pars":[{"n":"Text","l":"Text (long text; one line = one paragraph)","s":"Str","t":"Text","d":"La ciutat respira de nit quan les llums s'apaguen i el so de les màquines omple els carrers buits. Ningú no recorda qui va començar la festa, però tothom sap que l'última cançó mai no acaba del tot: es queda a l'aire, entre els murs de l'antiga fàbrica, com una promesa que cada cap de setmana es renova. Els artistes arriben amb les maletes plenes de ritme, de silenci i d'il·lusió; les sales s'omplen de cossos que ballen, de mirades còmplices i de converses que es perden entre els baixos. Després de la mitjanit, la pista esdevé un organisme viu, una sola respiració col·lectiva que puja, cau i torna a començar."},{"n":"Textdat","l":"Text DAT (replaces Text)","s":"DAT","t":"Textdat","d":""},{"n":"Maxchars","l":"Max Chars (hard limit 8000)","s":"Int","t":"Maxchars","d":3000,"r":[100.0,8000.0]},{"n":"Overflow","l":"Overflow","s":"Menu","t":"Overflow","d":"sentence","m":["Cut at Last Full Sentence","Cut at Max Chars"],"mn":["sentence","hard"]},{"n":"Status","l":"Status","s":"Str","t":"Status","ro":1,"sec":1,"d":"616 chars · 111 words · 7 lines · 1 columns · 7 matches of 4 terms"}]},{"page":"Layout","pars":[{"n":"Frame","l":"Frame","s":"Menu","t":"Frame","d":"padding","m":["Padding","Fullscreen"],"mn":["padding","full"]},{"n":"Padding","l":"Padding (× short side)","s":"Float","t":"Padding","d":0.07,"r":[0.0,0.3]},{"n":"Columns","l":"Columns","s":"Int","t":"Columns","sec":1,"d":1,"r":[1.0,4.0]},{"n":"Gutter","l":"Gutter (× size)","s":"Float","t":"Gutter","d":1.19,"r":[0.0,8.0]},{"n":"Colfill","l":"Column Fill","s":"Menu","t":"Colfill","d":"balance","m":["Balance","Fill First"],"mn":["balance","sequential"]},{"n":"Align","l":"Align","s":"Menu","t":"Align","sec":1,"d":"justify","m":["Left","Center","Right","Justify"],"mn":["left","center","right","justify"]},{"n":"Justifymax","l":"Justify Max Gap (× space)","s":"Float","t":"Justifymax","d":4.03,"r":[1.0,6.0]},{"n":"Valign","l":"Vertical Align","s":"Menu","t":"Valign","d":"center","m":["Top","Center","Bottom"],"mn":["top","center","bottom"]}]},{"page":"Style","pars":[{"n":"Font","l":"Font","s":"StrMenu","t":"Font","d":"Arial"},{"n":"Typeface","l":"Style","s":"StrMenu","t":"Typeface","d":"Bold","m":["Regular","Italic","Bold","Bold Italic","Narrow","Black","Narrow Italic","Narrow Bold","Narrow Bold Italic"],"mn":["Regular","Italic","Bold","Bold Italic","Narrow","Black","Narrow Italic","Narrow Bold","Narrow Bold Italic"]},{"n":"Fontfile","l":"Font File (optional)","s":"File","t":"Fontfile","d":""},{"n":"Size","l":"Size (× height)","s":"Float","t":"Size","sec":1,"d":0.036,"r":[0.008,0.2]},{"n":"Colorr","l":"Color","s":"RGBA","t":"Color","d":1.0,"r":[0.0,1.0]},{"n":"Colorg","l":"Color","s":"RGBA","t":"Color","d":1.0,"r":[0.0,1.0]},{"n":"Colorb","l":"Color","s":"RGBA","t":"Color","d":1.0,"r":[0.0,1.0]},{"n":"Colora","l":"Color","s":"RGBA","t":"Color","d":1.0,"r":[0.0,1.0]},{"n":"Tracking","l":"Tracking (em)","s":"Float","t":"Tracking","d":-0.013,"r":[-0.1,0.5]},{"n":"Leading","l":"Leading (× size)","s":"Float","t":"Leading","d":1.13,"r":[0.8,3.0]}]},{"page":"Highlight","pars":[{"n":"Terms","l":"Terms (separated by |)","s":"Str","t":"Terms","d":"nit | tot | arriben | la"},{"n":"Hlon","l":"Highlight","s":"Toggle","t":"Hlon","d":true},{"n":"Wholeword","l":"Whole Word","s":"Toggle","t":"Wholeword","d":true},{"n":"Occ","l":"Occurrences","s":"Menu","t":"Occ","d":"all","m":["First of Each Term","All"],"mn":["first","all"]},{"n":"Hlcolorr","l":"Color","s":"RGBA","t":"Hlcolor","sec":1,"d":0.0,"r":[0.0,1.0]},{"n":"Hlcolorg","l":"Color","s":"RGBA","t":"Hlcolor","sec":1,"d":0.0,"r":[0.0,1.0]},{"n":"Hlcolorb","l":"Color","s":"RGBA","t":"Hlcolor","sec":1,"d":0.0,"r":[0.0,1.0]},{"n":"Hlcolora","l":"Color","s":"RGBA","t":"Hlcolor","sec":1,"d":1.0,"r":[0.0,1.0]},{"n":"Hlfont","l":"Font (empty = same)","s":"StrMenu","t":"Hlfont","d":""},{"n":"Hltypeface","l":"Style (empty = same)","s":"StrMenu","t":"Hltypeface","d":"","m":["Regular","Italic","Bold","Bold Italic","Narrow","Black","Narrow Italic","Narrow Bold","Narrow Bold Italic"],"mn":["Regular","Italic","Bold","Bold Italic","Narrow","Black","Narrow Italic","Narrow Bold","Narrow Bold Italic"]},{"n":"Hlsize","l":"Size (× text)","s":"Float","t":"Hlsize","d":1.0,"r":[0.5,2.5]},{"n":"Sizemode","l":"Size Mode","s":"Menu","t":"Sizemode","d":"overlay","m":["Reserve (others stay put)","Overlay (grows from centre)"],"mn":["reserve","overlay"]},{"n":"Sizemax","l":"Size Max (reserved ×)","s":"Float","t":"Sizemax","d":1.5,"r":[1.0,2.5]},{"n":"Hlunder","l":"Underline","s":"Toggle","t":"Hlunder","sec":1,"d":false},{"n":"Ulthick","l":"Underline Thickness (em)","s":"Float","t":"Ulthick","d":0.07,"r":[0.01,0.5]},{"n":"Uloffset","l":"Underline Offset (em)","s":"Float","t":"Uloffset","d":0.14,"r":[-0.5,1.0]},{"n":"Hlpill","l":"Pill","s":"Toggle","t":"Hlpill","sec":1,"d":true},{"n":"Pillcolorr","l":"Pill Color","s":"RGBA","t":"Pillcolor","d":1.0,"r":[0.0,1.0]},{"n":"Pillcolorg","l":"Pill Color","s":"RGBA","t":"Pillcolor","d":0.117,"r":[0.0,1.0]},{"n":"Pillcolorb","l":"Pill Color","s":"RGBA","t":"Pillcolor","d":0.039,"r":[0.0,1.0]},{"n":"Pillcolora","l":"Pill Color","s":"RGBA","t":"Pillcolor","d":1.0,"r":[0.0,1.0]},{"n":"Pillpadx","l":"Pill Padding X (em)","s":"Float","t":"Pillpadx","d":0.3,"r":[0.0,2.0]},{"n":"Pillpady","l":"Pill Padding Y (em)","s":"Float","t":"Pillpady","d":0.2,"r":[0.0,2.0]},{"n":"Pillround","l":"Pill Roundness","s":"Float","t":"Pillround","d":1.0,"r":[0.0,1.0]},{"n":"Hloval","l":"Oval","s":"Toggle","t":"Hloval","sec":1,"d":false},{"n":"Ovalpad","l":"Oval Padding (em)","s":"Float","t":"Ovalpad","d":0.28,"r":[0.0,2.0]},{"n":"Ovalthick","l":"Oval Thickness (em)","s":"Float","t":"Ovalthick","d":0.06,"r":[0.01,0.5]},{"n":"Orncolorr","l":"Underline / Oval Color","s":"RGBA","t":"Orncolor","d":0.86,"r":[0.0,1.0]},{"n":"Orncolorg","l":"Underline / Oval Color","s":"RGBA","t":"Orncolor","d":1.0,"r":[0.0,1.0]},{"n":"Orncolorb","l":"Underline / Oval Color","s":"RGBA","t":"Orncolor","d":0.18,"r":[0.0,1.0]},{"n":"Orncolora","l":"Underline / Oval Color","s":"RGBA","t":"Orncolor","d":1.0,"r":[0.0,1.0]}]},{"page":"Camera","pars":[{"n":"Cammode","l":"Camera","s":"Menu","t":"Cammode","sec":1,"d":"manual","m":["Manual (View below)","Tour (visit the highlights)"],"mn":["manual","tour"]},{"n":"Camnext","l":"Next","s":"Pulse","t":"Camnext"},{"n":"Camprev","l":"Previous","s":"Pulse","t":"Camprev"},{"n":"Camreset","l":"Overview","s":"Pulse","t":"Camreset"},{"n":"Camauto","l":"Auto Next on Beat","s":"Toggle","t":"Camauto","sec":1,"d":false},{"n":"Camevery","l":"Every (beats)","s":"Menu","t":"Camevery","d":"32","m":["1/2","1","2","4","8","16","32"],"mn":["0.5","1","2","4","8","16","32"]},{"n":"Camaudio","l":"Auto Next on Audio Hit","s":"Toggle","t":"Camaudio","d":false},{"n":"Camloop","l":"Loop","s":"Toggle","t":"Camloop","d":true},{"n":"Camoverview","l":"Overview Between Loops","s":"Toggle","t":"Camoverview","d":false},{"n":"Camtravel","l":"Travel Time (s)","s":"Float","t":"Camtravel","sec":1,"d":1.1,"r":[0.0,20.0]},{"n":"Camease","l":"Ease","s":"Menu","t":"Camease","d":"out","m":["Smooth","Ease Out","Linear"],"mn":["smooth","out","linear"]},{"n":"Camminzoom","l":"Min Zoom","s":"Float","t":"Camminzoom","sec":1,"d":1.0,"r":[1.0,16.0]},{"n":"Cammaxzoom","l":"Max Zoom","s":"Float","t":"Cammaxzoom","d":2.91,"r":[1.0,16.0]},{"n":"Campad","l":"Frame Padding","s":"Float","t":"Campad","d":0.378,"r":[0.0,0.45]},{"n":"Camstate","l":"State","s":"Str","t":"Camstate","ro":1,"sec":1,"d":"Manual"},{"n":"Viewzoom","l":"View Zoom","s":"Float","t":"Viewzoom","d":1.0,"r":[0.25,8.0]},{"n":"Viewx","l":"View X (canvas fraction)","s":"Float","t":"Viewx","d":0.5,"r":[0.0,1.0]},{"n":"Viewy","l":"View Y (canvas fraction)","s":"Float","t":"Viewy","d":0.5,"r":[0.0,1.0]}]},{"page":"Animate","pars":[{"n":"Animate","l":"Animate (In / Out)","s":"Toggle","t":"Animate","d":false},{"n":"Inunit","l":"In Unit","s":"Menu","t":"Inunit","d":"word","m":["Letter","Word","Line","Sentence"],"mn":["letter","word","line","sentence"]},{"n":"Ineffect","l":"In Effect","s":"Menu","t":"Ineffect","d":"scale","m":["Fade","Rise","Drop","Slide Left","Slide Right","Scale","Cut"],"mn":["fade","rise","drop","slideleft","slideright","scale","cut"]},{"n":"Outunit","l":"Out Unit","s":"Menu","t":"Outunit","sec":1,"d":"word","m":["Letter","Word","Line","Sentence"],"mn":["letter","word","line","sentence"]},{"n":"Outeffect","l":"Out Effect","s":"Menu","t":"Outeffect","d":"cut","m":["Fade","Rise","Drop","Slide Left","Slide Right","Scale","Cut"],"mn":["fade","rise","drop","slideleft","slideright","scale","cut"]},{"n":"Animduration","l":"Duration of Each Piece (s)","s":"Float","t":"Animduration","sec":1,"d":1.18,"r":[0.02,10.0]},{"n":"Animspread","l":"Spread Across the Text (s)","s":"Float","t":"Animspread","d":3.7,"r":[0.0,20.0]},{"n":"Animorder","l":"Order","s":"Menu","t":"Animorder","d":"forward","m":["Forward","Reverse","Center Out","Random"],"mn":["forward","reverse","center","random"]},{"n":"Animseed","l":"Seed (Random)","s":"Int","t":"Animseed","d":1,"r":[0.0,999.0]},{"n":"Animdist","l":"Distance (× size)","s":"Float","t":"Animdist","d":1.0,"r":[0.0,8.0]},{"n":"Animstate","l":"State","s":"Str","t":"Animstate","ro":1,"sec":1,"d":"Off"}]},{"page":"Trigger","pars":[{"n":"Playin","l":"Play In","s":"Pulse","t":"Playin"},{"n":"Playout","l":"Play Out","s":"Pulse","t":"Playout"},{"n":"Toggle","l":"Toggle In / Out","s":"Pulse","t":"Toggle"},{"n":"Beattrig","l":"Beat Trigger","s":"Toggle","t":"Beattrig","sec":1,"d":false},{"n":"Beatevery","l":"Every (beats)","s":"Menu","t":"Beatevery","d":"16","m":["1/4","1/2","1","2","4","8","16","32"],"mn":["0.25","0.5","1","2","4","8","16","32"]},{"n":"Beataction","l":"On Beat","s":"Menu","t":"Beataction","d":"toggle","m":["Toggle In / Out","Replay In"],"mn":["toggle","replay"]},{"n":"Audiotrig","l":"Audio Hit Trigger","s":"Toggle","t":"Audiotrig","d":false}]},{"page":"Audio","pars":[{"n":"Audio","l":"Enable","s":"Toggle","t":"Audio","d":false},{"n":"Audiosource","l":"Source","s":"Menu","t":"Audiosource","sec":1,"d":"ctrl","m":["Input (in1)","audioCTRL (no cable)"],"mn":["input","ctrl"]},{"n":"Audioctrl","l":"audioCTRL (empty = first found)","s":"StrMenu","t":"Audioctrl","d":"","m":["audioCTRL"],"mn":["audioCTRL"]},{"n":"Audioinput","l":"Input Type","s":"Menu","t":"Audioinput","d":"auto","m":["Auto","Level (0-1)","Raw Audio"],"mn":["auto","level","raw"]},{"n":"Audiochan","l":"Channel (empty = all / level)","s":"Str","t":"Audiochan","d":""},{"n":"Lowsplit","l":"Low / Mid Split (Hz)","s":"Float","t":"Lowsplit","sec":1,"d":200.0,"r":[40.0,1000.0]},{"n":"Highsplit","l":"Mid / High Split (Hz)","s":"Float","t":"Highsplit","d":2500.0,"r":[500.0,12000.0]},{"n":"Audiogain","l":"Gain (raw)","s":"Float","t":"Audiogain","d":2.0,"r":[0.0,20.0]},{"n":"Lowtrim","l":"Low Trim","s":"Float","t":"Lowtrim","sec":1,"d":1.0,"r":[0.0,4.0]},{"n":"Midtrim","l":"Mid Trim","s":"Float","t":"Midtrim","d":1.0,"r":[0.0,4.0]},{"n":"Hightrim","l":"High Trim","s":"Float","t":"Hightrim","d":1.0,"r":[0.0,4.0]},{"n":"Audiogate","l":"Gate","s":"Float","t":"Audiogate","d":0.02,"r":[0.0,0.5]},{"n":"Audiolag","l":"Smooth (s)","s":"Float","t":"Audiolag","d":0.08,"r":[0.0,1.0]},{"n":"Hitband","l":"Hit Band","s":"Menu","t":"Hitband","sec":1,"d":"low","m":["Low","Mid","High","Full"],"mn":["low","mid","high","full"]},{"n":"Hitlevel","l":"Hit Level","s":"Float","t":"Hitlevel","d":0.5,"r":[0.0,1.0]},{"n":"Hitevery","l":"Every N Hits","s":"Int","t":"Hitevery","sec":1,"d":1,"r":[1.0,32.0]},{"n":"Levellow","l":"Level Low","s":"Float","t":"Levellow","ro":1,"sec":1,"e":1,"r":[0.0,1.0]},{"n":"Levelmid","l":"Level Mid","s":"Float","t":"Levelmid","ro":1,"e":1,"r":[0.0,1.0]},{"n":"Levelhigh","l":"Level High","s":"Float","t":"Levelhigh","ro":1,"e":1,"r":[0.0,1.0]},{"n":"Levelfull","l":"Level Full","s":"Float","t":"Levelfull","ro":1,"e":1,"r":[0.0,1.0]},{"n":"Hits","l":"Hits","s":"Int","t":"Hits","ro":1,"d":0,"r":[0.0,1.0]}]},{"page":"Output","pars":[{"n":"Outres","l":"Output Resolution","s":"Menu","t":"Outres","d":"project","m":["Project","Custom"],"mn":["project","custom"]},{"n":"Outsize1","l":"Custom Size","s":"Int","t":"Outsize","d":1280,"r":[16.0,1920.0]},{"n":"Outsize2","l":"Custom Size","s":"Int","t":"Outsize","d":720,"r":[16.0,1920.0]},{"n":"Backgroundr","l":"Background (alpha 0 = transparent)","s":"RGBA","t":"Background","sec":1,"d":0.0,"r":[0.0,1.0]},{"n":"Backgroundg","l":"Background (alpha 0 = transparent)","s":"RGBA","t":"Background","sec":1,"d":0.0,"r":[0.0,1.0]},{"n":"Backgroundb","l":"Background (alpha 0 = transparent)","s":"RGBA","t":"Background","sec":1,"d":0.0,"r":[0.0,1.0]},{"n":"Backgrounda","l":"Background (alpha 0 = transparent)","s":"RGBA","t":"Background","sec":1,"d":1.0,"r":[0.0,1.0]}]},{"page":"About","pars":[{"n":"Version","l":"Version","s":"Str","t":"Version","ro":1,"d":"1.0.0"},{"n":"Module","l":"Module","s":"Str","t":"Module","ro":1,"d":"readGEN · Módulo 67 · GEN"},{"n":"Docs","l":"Docs","s":"Str","t":"Docs","ro":1,"d":"docs/modulos/readGEN_documentacion.md"},{"n":"Author","l":"Author","s":"Str","t":"Author","ro":1,"sec":1,"d":"l1vmet3s.av"},{"n":"License","l":"License","s":"Str","t":"License","ro":1,"d":"CC BY 4.0 · Creative Commons Attribution 4.0 International"},{"n":"Attribution","l":"Attribution","s":"Str","t":"Attribution","ro":1,"d":"readGEN 1.0.0 by l1vmet3s.av, CC BY 4.0"},{"n":"Licenseurl","l":"License URL","s":"Str","t":"Licenseurl","ro":1,"d":"https://creativecommons.org/licenses/by/4.0/"}]}],"net":[{"n":"cam","ty":"cameraCOMP","f":"COMP","x":875,"y":150,"w":160,"h":130,"rf":["./out1"],"ch":1},{"n":"hit","ty":"constantCHOP","f":"CHOP","x":100,"y":-1000,"w":130,"h":90,"e":[["rate","me.time.rate"],["autoexportroot","parent()"]]},{"n":"in1","ty":"inCHOP","f":"CHOP","x":-600,"y":-1350,"w":130,"h":90,"e":[["autoexportroot","parent()"]]},{"n":"anim","ty":"textDAT","f":"DAT","x":175,"y":600,"w":130,"h":90},{"n":"out1","ty":"outTOP","f":"TOP","x":1575,"y":300,"w":130,"h":90,"i":["null_out"]},{"n":"out2","ty":"outCHOP","f":"CHOP","x":1225,"y":-100,"w":130,"h":90,"i":["state"],"e":[["autoexportroot","parent()"]]},{"n":"util","ty":"textDAT","f":"DAT","x":0,"y":600,"w":130,"h":90},{"n":"state","ty":"constantCHOP","f":"CHOP","x":1050,"y":-100,"w":130,"h":90,"e":[["rate","me.time.rate"],["autoexportroot","parent()"]]},{"n":"am_cfg","ty":"tableDAT","f":"DAT","x":100,"y":-1150,"w":130,"h":90},{"n":"am_lag","ty":"lagCHOP","f":"CHOP","x":-425,"y":-1150,"w":130,"h":90,"i":["am_levels"],"e":[["lag1","parent().par.Audiolag"],["lag2","parent().par.Audiolag"],["autoexportroot","parent()"]]},{"n":"am_low","ty":"audiofilterCHOP","f":"CHOP","x":-75,"y":-1250,"w":130,"h":90,"i":["am_mono"],"e":[["cutofffrequency","parent().par.Lowsplit"],["autoexportroot","parent()"]]},{"n":"am_mid","ty":"audiofilterCHOP","f":"CHOP","x":100,"y":-1350,"w":130,"h":90,"i":["am_midhp"],"e":[["cutofffrequency","parent().par.Highsplit"],["autoexportroot","parent()"]]},{"n":"am_rms","ty":"analyzeCHOP","f":"CHOP","x":450,"y":-1350,"w":130,"h":90,"i":["am_merge"],"e":[["autoexportroot","parent()"]]},{"n":"atlas0","ty":"textTOP","f":"TOP","x":175,"y":300,"w":130,"h":90,"rf":["spec_atlas0"]},{"n":"atlas1","ty":"textTOP","f":"TOP","x":175,"y":750,"w":130,"h":90,"rf":["spec_atlas1"]},{"n":"camera","ty":"textDAT","f":"DAT","x":-1125,"y":1100,"w":130,"h":90},{"n":"render","ty":"renderTOP","f":"TOP","x":1050,"y":300,"w":130,"h":90,"e":[["bgcolorr","parent().par.Backgroundr * parent().par.Backgrounda"],["bgcolorg","parent().par.Backgroundg * parent().par.Backgrounda"],["bgcolorb","parent().par.Backgroundb * parent().par.Backgrounda"],["bgcolora","parent().par.Backgrounda"],["resolutionw","op('util').module.canvas(parent())[0]"],["resolutionh","op('util').module.canvas(parent())[1]"]],"rf":["cam","glyph_geo","deco_geo"]},{"n":"sdf_cb","ty":"textDAT","f":"DAT","x":350,"y":450,"w":130,"h":90},{"n":"am_high","ty":"audiofilterCHOP","f":"CHOP","x":-75,"y":-1450,"w":130,"h":90,"i":["am_mono"],"e":[["cutofffrequency","parent().par.Highsplit"],["autoexportroot","parent()"]]},{"n":"am_mono","ty":"mathCHOP","f":"CHOP","x":-250,"y":-1350,"w":130,"h":90,"i":["am_select"],"e":[["autoexportroot","parent()"]]},{"n":"deco_cb","ty":"textDAT","f":"DAT","x":350,"y":1050,"w":130,"h":90},{"n":"am_hitin","ty":"constantCHOP","f":"CHOP","x":-600,"y":-1000,"w":130,"h":90,"e":[["const0value","op('audiomod').module.hit_in(parent())"],["rate","me.time.rate"],["autoexportroot","parent()"]]},{"n":"am_level","ty":"nullCHOP","f":"CHOP","x":-250,"y":-1150,"w":130,"h":90,"i":["am_lag"],"e":[["autoexportroot","parent()"]]},{"n":"am_merge","ty":"mergeCHOP","f":"CHOP","x":275,"y":-1350,"w":130,"h":90,"i":["am_low","am_mid","am_high","am_mono"],"e":[["autoexportroot","parent()"]]},{"n":"am_midhp","ty":"audiofilterCHOP","f":"CHOP","x":-75,"y":-1350,"w":130,"h":90,"i":["am_mono"],"e":[["cutofffrequency","parent().par.Lowsplit"],["autoexportroot","parent()"]]},{"n":"audiomod","ty":"textDAT","f":"DAT","x":800,"y":-1150,"w":130,"h":90},{"n":"deco_geo","ty":"geometryCOMP","f":"COMP","x":875,"y":900,"w":160,"h":130,"rf":["null_deco","deco_mat","./out1"],"ch":1},{"n":"deco_mat","ty":"glslMAT","f":"MAT","x":875,"y":1050,"w":130,"h":90,"e":[["vec0valuex","op('util').module.canvas(parent())[0]"],["vec0valuey","op('util').module.canvas(parent())[1]"],["skelrootpath","parent()"],["vec1valuex","parent().par.Viewx * op('util').module.canvas(parent())[0]"],["vec1valuey","parent().par.Viewy * op('util').module.canvas(parent())[1]"],["vec1valuez","parent().par.Viewzoom"]],"rf":["deco_vertex","deco_pixel"]},{"n":"glyph_cb","ty":"textDAT","f":"DAT","x":350,"y":300,"w":130,"h":90},{"n":"libclock","ty":"textDAT","f":"DAT","x":350,"y":600,"w":130,"h":90},{"n":"metrics0","ty":"textTOP","f":"TOP","x":350,"y":150,"w":130,"h":90},{"n":"metrics1","ty":"textTOP","f":"TOP","x":350,"y":900,"w":130,"h":90},{"n":"null_out","ty":"nullTOP","f":"TOP","x":1400,"y":300,"w":130,"h":90,"i":["cache_out"]},{"n":"am_levels","ty":"constantCHOP","f":"CHOP","x":-600,"y":-1150,"w":130,"h":90,"e":[["const0value","op('audiomod').module.gated(parent(), 0)"],["rate","me.time.rate"],["autoexportroot","parent()"],["const1value","op('audiomod').module.gated(parent(), 1)"],["const2value","op('audiomod').module.gated(parent(), 2)"],["const3value","op('audiomod').module.gated(parent(), 3)"]]},{"n":"am_select","ty":"selectCHOP","f":"CHOP","x":-425,"y":-1350,"w":130,"h":90,"i":["in1"],"e":[["channames","parent().par.Audiochan.eval().strip() or '*'"],["autoexportroot","parent()"]]},{"n":"cache_out","ty":"cacheTOP","f":"TOP","x":1225,"y":300,"w":130,"h":90,"i":["render"]},{"n":"deco_chop","ty":"scriptCHOP","f":"CHOP","x":525,"y":1050,"w":130,"h":90,"e":[["autoexportroot","parent()"]],"rf":["deco_cb"]},{"n":"glyph_geo","ty":"geometryCOMP","f":"COMP","x":875,"y":300,"w":160,"h":130,"rf":["null_glyphs","glyph_mat","./out1"],"ch":1},{"n":"glyph_mat","ty":"glslMAT","f":"MAT","x":875,"y":450,"w":130,"h":90,"e":[["vec0valuex","op('util').module.canvas(parent())[0]"],["vec0valuey","op('util').module.canvas(parent())[1]"],["skelrootpath","parent()"],["vec1valuex","op('state')['atlascell']"],["vec1valuey","op('state')['atlasbl']"],["vec1valuez","op('atlas0').width"],["vec1valuew","op('atlas0').height"],["vec2valuex","op('state')['atlasf']"],["vec2valuey","op('util').module.SDF_SRC * op('util').module.FONT_K * op('util').module.SDF_CELL / op('util').module.SDF_SRC"],["vec2valuez","op('util').module.SDF_CELL"],["vec2valuew","op('util').module.SDF_SPREAD"],["vec3valuex","op('sdf_atlas').width"]],"rf":["glyph_vertex","glyph_pixel","atlas0","sdf_atlas","atlas1","sdf_atlas1"]},{"n":"null_deco","ty":"nullCHOP","f":"CHOP","x":700,"y":1050,"w":130,"h":90,"i":["deco_chop"],"e":[["autoexportroot","parent()"]]},{"n":"sdf_atlas","ty":"scriptTOP","f":"TOP","x":525,"y":450,"w":130,"h":90,"rf":["sdf_cb"]},{"n":"am_hitnull","ty":"nullCHOP","f":"CHOP","x":-250,"y":-1000,"w":130,"h":90,"i":["am_hitlogic"],"e":[["cooktype","'always' if parent().par.Audio else 'selective'"],["autoexportroot","parent()"]]},{"n":"deco_pixel","ty":"textDAT","f":"DAT","x":1050,"y":1200,"w":130,"h":90,"dk":"deco_mat"},{"n":"exec_frame","ty":"executeDAT","f":"DAT","x":700,"y":600,"w":130,"h":90,"e":[["fromop","parent()"]]},{"n":"glyph_chop","ty":"scriptCHOP","f":"CHOP","x":525,"y":300,"w":130,"h":90,"e":[["autoexportroot","parent()"]],"rf":["glyph_cb"]},{"n":"param_exec","ty":"parameterexecuteDAT","f":"DAT","x":525,"y":600,"w":130,"h":90,"e":[["fromop","parent()"]],"rf":[".."]},{"n":"sdf_atlas1","ty":"scriptTOP","f":"TOP","x":525,"y":750,"w":130,"h":90,"rf":["sdf_cb"]},{"n":"am_exec_hit","ty":"chopexecuteDAT","f":"DAT","x":-75,"y":-1000,"w":130,"h":90,"e":[["fromop","parent()"]],"rf":["am_hitnull"]},{"n":"am_hitlogic","ty":"logicCHOP","f":"CHOP","x":-425,"y":-1000,"w":130,"h":90,"i":["am_hitin"],"e":[["autoexportroot","parent()"]]},{"n":"deco_vertex","ty":"textDAT","f":"DAT","x":875,"y":1200,"w":130,"h":90,"dk":"deco_mat"},{"n":"glyph_pixel","ty":"textDAT","f":"DAT","x":1050,"y":600,"w":130,"h":90,"dk":"glyph_mat"},{"n":"null_glyphs","ty":"nullCHOP","f":"CHOP","x":700,"y":300,"w":130,"h":90,"i":["glyph_chop"],"e":[["autoexportroot","parent()"]]},{"n":"spec_atlas0","ty":"tableDAT","f":"DAT","x":0,"y":300,"w":130,"h":90},{"n":"spec_atlas1","ty":"tableDAT","f":"DAT","x":0,"y":750,"w":130,"h":90},{"n":"spec_sdfsrc","ty":"tableDAT","f":"DAT","x":0,"y":450,"w":130,"h":90},{"n":"atlas_sdfsrc","ty":"textTOP","f":"TOP","x":175,"y":450,"w":130,"h":90,"rf":["spec_sdfsrc"]},{"n":"glyph_vertex","ty":"textDAT","f":"DAT","x":875,"y":600,"w":130,"h":90,"dk":"glyph_mat"},{"n":"spec_measure","ty":"tableDAT","f":"DAT","x":0,"y":150,"w":130,"h":90},{"n":"spec_sdfsrc1","ty":"tableDAT","f":"DAT","x":0,"y":900,"w":130,"h":90},{"n":"text_measure","ty":"textTOP","f":"TOP","x":175,"y":150,"w":130,"h":90,"rf":["spec_measure"]},{"n":"am_param_exec","ty":"parameterexecuteDAT","f":"DAT","x":-75,"y":-1150,"w":130,"h":90,"e":[["fromop","parent()"]],"rf":[".."]},{"n":"atlas_sdfsrc1","ty":"textTOP","f":"TOP","x":175,"y":900,"w":130,"h":90,"rf":["spec_sdfsrc1"]}],"notes":{"Text":"Texto largo; cada línea es un párrafo y un <code>|<\/code> (segmentos de textbankCTRL) es un salto de párrafo. Se pasa a NFC","Textdat":"Si hay un Text DAT, manda sobre Text (textbankCTRL avisa de ello)","Maxchars":"Rango 100.0–8000.0.","Overflow":"Qué hacer con lo que pasa de Max Chars: cortar en la última frase, en el carácter exacto… Opciones: sentence, hard.","Status":"Solo lectura: caracteres, palabras, líneas, columnas, coincidencias y avisos («N lines do not fit») Solo lectura.","Frame":"Marco del texto: pantalla entera o con Padding Opciones: padding, full.","Padding":"Rango 0.0–0.3.","Columns":"Rango 1.0–4.0.","Gutter":"Rango 0.0–8.0.","Colfill":"Opciones: balance, sequential.","Align":"Opciones: left, center, right, justify.","Justifymax":"Tope del hueco entre palabras al justificar (× el espacio normal): la línea que lo pasa se queda a la izquierda (evita ríos con columnas estrechas)","Valign":"Opciones: top, center, bottom.","Font":"Familia (desplegable con las fuentes del sistema; se puede escribir)","Typeface":"Variante real de la familia; si no existe se elige una válida","Fontfile":"Manda sobre Font","Size":"Rango 0.008–0.2.","Colorr":"Relleno con Fill Color / Input × Color","Colorg":"Relleno con Fill Color / Input × Color","Colorb":"Luces","Colora":"Sombras del duotono y paleta de bloques","Tracking":"Rango -0.1–0.5.","Leading":"Rango 0.8–3.0.","Terms":"Palabras o frases separadas por <code>|<\/code>, sin tildes ni mayúsculas; <code>l.l<\/code> = <code>l·l<\/code>. <b>El orden de la lista es el orden de la cámara<\/b>","Wholeword":"Con Whole Word encendido, <code>tot<\/code> no encuentra <code>tothom<\/code> (la <code>·<\/code> entre letras cuenta como letra; el apóstrofo separa)","Occ":"First of Each Term = solo la primera aparición; All = todas, sin solapar Opciones: first, all.","Hlcolorr":"Relleno con Fill Color / Input × Color","Hlcolorg":"Relleno con Fill Color / Input × Color","Hlcolorb":"Relleno con Fill Color / Input × Color","Hlcolora":"Relleno con Fill Color / Input × Color","Hlfont":"Segundo atlas propio (con su SDF) para la fuente del destacado","Hlsize":"Tamaño del destacado × el del texto","Sizemode":"Reserve: la línea guarda hueco a Size Max (cambiar Hlsize no mueve nada más). Overlay: hueco natural y la palabra crece desde su centro Opciones: reserve, overlay.","Sizemax":"Rango 1.0–2.5.","Hlunder":"Subrayado (debajo de las letras)","Ulthick":"Rango 0.01–0.5.","Uloffset":"Rango -0.5–1.0.","Hlpill":"Pastilla por tramo y línea, detrás del texto (SDF en <code>deco_mat<\/code>)","Pillcolorr":"RGBA","Pillcolorg":"RGBA","Pillcolorb":"RGBA","Pillcolora":"RGBA","Pillpadx":"Rango 0.0–2.0.","Pillpady":"Rango 0.0–2.0.","Pillround":"Rango 0.0–1.0.","Hloval":"Óvalo de contorno alrededor del destacado","Ovalpad":"Rango 0.0–2.0.","Ovalthick":"Rango 0.01–0.5.","Cammode":"Manual: lo mandan Viewzoom / Viewx / Viewy. Tour: la cámara visita los destacados en el orden de Terms Opciones: manual, tour.","Camnext":"Prev vuelve al anterior y Sequential / Ping-Pong siguen desde ahí","Camevery":"Beats entre saltos con Auto Next (reloj común, Sync Timeline) Opciones: 0.5, 1, 2, 4, 8, 16, 32.","Camaudio":"Avanza la cámara con cada golpe (cada Every N Hits)","Camloop":"On = repite (empieza en el golpe de Quantize); Off = directo","Camtravel":"Rango 0.0–20.0.","Camease":"Opciones: smooth, out, linear.","Camminzoom":"Un destacado en varias líneas: si el zoom del conjunto llega a Min Zoom se encuadra el conjunto; si no, la primera parte","Cammaxzoom":"Rango 1.0–16.0.","Campad":"Rango 0.0–0.45.","Camstate":"Solo lectura: «1 / 7 · término» Solo lectura.","Viewzoom":"Zoom de la vista (1 = marco entero)","Viewx":"Centro de la vista en fracción del lienzo (0,5 = centro)","Viewy":"Rango 0.0–1.0.","Animate":"Enciende la animación In / Out por letra, palabra, línea o frase","Inunit":"Opciones: letter, word, line, sentence.","Ineffect":"Opciones: fade, rise, drop, slideleft, slideright, scale, cut.","Outunit":"Opciones: letter, word, line, sentence.","Outeffect":"Opciones: fade, rise, drop, slideleft, slideright, scale, cut.","Animduration":"Rango 0.02–10.0.","Animspread":"Reparto del retardo entre unidades (0 = todas a la vez)","Animorder":"Opciones: forward, reverse, center, random.","Animseed":"Rango 0.0–999.0.","Animdist":"Rango 0.0–8.0.","Animstate":"Solo lectura.","Toggle":"Alterna en cada pulsación (Momentary: On mientras se pulsa)","Beattrig":"Con Sync Timeline el reloj es el común de la librería","Beatevery":"Opciones: 0.25, 0.5, 1, 2, 4, 8, 16, 32.","Beataction":"Opciones: toggle, replay.","Audiotrig":"Cada Every N Hits dispara Toggle / In","Audio":"Off: los slots de audio dejan el par tal cual; los modos de golpe vuelven a beats","Audiosource":"Input (in N) / audioCTRL (no cable)","Audioctrl":"Menú vivo: hermanos primero, después el resto del proyecto","Audioinput":"Auto (Raw si &gt; 1 kHz) / Level (0-1) / Raw Audio","Audiochan":"Con Level: canal del nivel; <code>band1..3<\/code> se usan si existen","Lowsplit":"Solo Raw","Highsplit":"Solo Raw","Audiogain":"Solo Raw; × compensación interna por banda (1 / 2,5 / 10 / 1)","Lowtrim":"Por banda, también con audioCTRL","Midtrim":"Por banda, también con audioCTRL","Hightrim":"Por banda, también con audioCTRL","Audiogate":"Por debajo, 0; encima se reescala a 0..1","Audiolag":"Lag de subida y bajada","Hitlevel":"Umbral del golpe (mínimo 0,12 s entre golpes)","Hitevery":"Rango 1–32","Levellow":"Rango 0.0–1.0. Solo lectura.","Levelmid":"Rango 0.0–1.0. Solo lectura.","Levelhigh":"Rango 0.0–1.0. Solo lectura.","Levelfull":"Rango 0.0–1.0. Solo lectura.","Hits":"Nº de golpes","Outres":"Project o Custom (Outsize) Opciones: project, custom.","Outsize1":"Rango 16.0–1920.0.","Outsize2":"Rango 16.0–1920.0.","Backgroundr":"Visible en las bandas de Fit","Backgroundg":"Visible en las bandas de Fit","Backgroundb":"Visible en las bandas de Fit","Backgrounda":"Visible en las bandas de Fit","Version":"Versión del módulo","Module":"Nombre original del módulo","Docs":"Solo lectura","Author":"Firma","License":"Puedes usarlo, cambiarlo y compartirlo citando a l1vmet3s.av","Attribution":"Texto para citar","Licenseurl":"La licencia entera"},"types":{"analyzeCHOP":["Resumeix molts valors en un: mitjana, màxim, potència.","Resume muchos valores en uno: media, máximo, potencia.","Sums up many values into one: average, maximum, power."],"audiofilterCHOP":["Deixa passar una part del so: greus, mitjos o aguts.","Deja pasar una parte del sonido: graves, medios o agudos.","Lets part of the sound through: lows, mids or highs."],"cacheTOP":["Guarda els últims frames.","Guarda los últimos frames.","Keeps the last frames."],"cameraCOMP":["La càmera.","La cámara.","The camera."],"chopexecuteDAT":["Executa Python quan canvia un canal: el cop d'un beat, per exemple.","Ejecuta Python cuando cambia un canal: el golpe de un beat, por ejemplo.","Runs Python when a channel changes: a beat hit, for instance."],"constantCHOP":["Números fixos o calculats amb una expressió.","Números fijos o calculados con una expresión.","Fixed numbers, or numbers computed by an expression."],"executeDAT":["Executa Python al començament o al final de cada frame, o en carregar.","Ejecuta Python al principio o al final de cada frame, o al cargar.","Runs Python at the start or end of each frame, or on load."],"geometryCOMP":["La geometria que es dibuixa, sovint moltes còpies d'una mateixa peça.","La geometría que se dibuja, a menudo muchas copias de una misma pieza.","The geometry being drawn, often many copies of one piece."],"glslMAT":["Un material amb codi propi: decideix on cau cada vèrtex i de quin color és.","Un material con código propio: decide dónde cae cada vértice y de qué color es.","A material with its own code: decides where each vertex lands and its colour."],"inCHOP":["Entrada de números del mòdul.","Entrada de números del módulo.","The module's number input."],"lagCHOP":["Suavitza un senyal: atac i caiguda.","Suaviza una señal: ataque y caída.","Smooths a signal: attack and release."],"logicCHOP":["Converteix un valor en 0 o 1 segons un llindar.","Convierte un valor en 0 o 1 según un umbral.","Turns a value into 0 or 1 by a threshold."],"mathCHOP":["Opera amb canals: multiplica, suma, canvia de rang.","Opera con canales: multiplica, suma, cambia de rango.","Operates on channels: multiplies, adds, remaps."],"mergeCHOP":["Ajunta canals de diversos CHOP.","Junta canales de varios CHOP.","Joins channels from several CHOPs."],"nullCHOP":["No fa res: és el punt net d'on llegeixen els altres.","No hace nada: es el punto limpio de donde leen los demás.","Does nothing: it's the clean point others read from."],"nullTOP":["No fa res: el punt net d'on llegeixen els altres.","No hace nada: el punto limpio de donde leen los demás.","Does nothing: the clean point others read from."],"outCHOP":["Sortida de números del mòdul.","Salida de números del módulo.","The module's number output."],"outTOP":["Sortida d'imatge del mòdul.","Salida de imagen del módulo.","The module's image output."],"parameterexecuteDAT":["Executa Python quan canvia un paràmetre del panell.","Ejecuta Python cuando cambia un parámetro del panel.","Runs Python when a panel parameter changes."],"renderTOP":["Dibuixa la geometria vista per la càmera.","Dibuja la geometría vista por la cámara.","Draws the geometry as seen by the camera."],"scriptCHOP":["Canals calculats amb Python i numpy.","Canales calculados con Python y numpy.","Channels computed with Python and numpy."],"scriptTOP":["Una imatge calculada amb numpy: gairebé sempre dades.","Una imagen calculada con numpy: casi siempre datos.","An image computed with numpy: nearly always data."],"selectCHOP":["Tria canals d'un altre CHOP.","Elige canales de otro CHOP.","Picks channels from another CHOP."],"tableDAT":["Una taula de files i columnes.","Una tabla de filas y columnas.","A table of rows and columns."],"textDAT":["Text: codi Python, un shader o una nota.","Texto: código Python, un shader o una nota.","Text: Python code, a shader or a note."],"textTOP":["Dibuixa text com a imatge.","Dibuja texto como imagen.","Draws text as an image."]}}</script>
+</main>
+<div class="wrap"><footer><span>l1vmet3s.av · <a href="https://www.instagram.com/l1vmet3s.av">Instagram</a> · <a href="https://github.com/l1vmet3s/touchdesigner">GitHub</a></span><span class="cc"><b>CC BY 4.0</b> <span data-l="ca" lang="ca"><a href="https://creativecommons.org/licenses/by/4.0/deed.ca">Creative Commons Reconeixement 4.0</a></span><span data-l="es" lang="es"><a href="https://creativecommons.org/licenses/by/4.0/deed.es">Creative Commons Reconocimiento 4.0</a></span><span data-l="en" lang="en"><a href="https://creativecommons.org/licenses/by/4.0/deed.en">Creative Commons Attribution 4.0</a></span></span></footer></div>
+<script src="docs.js"></script>
+</body>
+</html>

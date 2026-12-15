@@ -435,6 +435,44 @@
    }
   },
   {
+   "name": "stickerGEN",
+   "cat": "GEN",
+   "version": "1.0.0",
+   "file": "tox/GEN/stickerGEN.tox",
+   "size": 126046,
+   "sha256": "932bbec10254f35e6d4add9a9547966b0aba4360c9691306e956df9ed6d72ff3",
+   "what": {
+    "ca": "Creador d'adhesius: forma, paleta, fins a sis textos en vuit disposicions, gràfics propis, vora, tall troquelat, ombra i brillantor, «enganxats» per tota la pantalla amb solapament. Es renoven, bateguen i es mouen a tempo o amb l'àudio.",
+    "es": "Creador de pegatinas: forma, paleta, hasta seis textos en ocho disposiciones, gráficos propios, borde, corte troquelado, sombra y brillo, «pegadas» por toda la pantalla con solape. Se renuevan, laten y se mueven a tempo o con el audio.",
+    "en": "Sticker maker: shape, palette, up to six texts in eight layouts, your own graphics, border, die-cut margin, shadow and gloss, \"stuck\" all over the screen with overlap. They refresh, pulse and move in tempo or with audio."
+   },
+   "date": "2026-12-15",
+   "news": {
+    "ca": "Mòdul nou. Crea adhesius de formes diferents amb paletes, fins a sis textos (recte, en arc, en anell, bandera, somriure, diagonal, apilat o vertical, o en dos arcs amb «|»), gràfics propis en PNG, vora, tall troquelat, ombra i brillantor, i els «enganxa» per tota la pantalla amb solapament, a tempo o amb el cop de l'àudio.",
+    "es": "Módulo nuevo. Crea pegatinas de formas distintas con paletas, hasta seis textos (recto, en arco, en anillo, bandera, sonrisa, diagonal, apilado o vertical, o en dos arcos con «|»), gráficos propios en PNG, borde, corte troquelado, sombra y brillo, y las «pega» por toda la pantalla con solape, a tempo o con el golpe del audio.",
+    "en": "New module. Creates stickers in all kinds of shapes with palettes, up to six texts (straight, arched, ring, flag, smile, diagonal, stacked or vertical, or in two arcs with \"|\"), your own PNG graphics, border, die-cut margin, shadow and gloss, and sticks them all over the screen with overlap, in tempo or on the audio hit."
+   }
+  },
+  {
+   "name": "readGEN",
+   "cat": "GEN",
+   "version": "1.0.0",
+   "file": "tox/GEN/readGEN.tox",
+   "size": 132598,
+   "sha256": "0d3de985b71c9d55758958aa6b5816ce6add9488e6f765def278ff69d284498b",
+   "what": {
+    "ca": "Text llarg que es llegeix: es maqueta en un marc d'1 a 4 columnes (justificat si vols), destaca paraules o frases amb color, pastilla, subratllat o oval, i una càmera viatja de destacat en destacat amb el text nítid fins a ×8. Entra i surt per lletra, paraula, línia o frase, a tempo o amb l'àudio.",
+    "es": "Texto largo que se lee: se maqueta en un marco de 1 a 4 columnas (justificado si quieres), destaca palabras o frases con color, pastilla, subrayado u óvalo, y una cámara viaja de destacado en destacado con el texto nítido hasta ×8. Entra y sale por letra, palabra, línea o frase, a tempo o con el audio.",
+    "en": "Long text you read: laid out in a frame of 1 to 4 columns (justified if you like), with words or phrases highlighted in colour, pill, underline or oval, and a camera that travels from highlight to highlight with text that stays sharp up to ×8. It enters and leaves by letter, word, line or sentence, in tempo or with audio."
+   },
+   "date": "2026-12-15",
+   "news": {
+    "ca": "Mòdul nou. Maqueta un text llarg (fins a 8000 caràcters) en un marc d'1 a 4 columnes, destaca paraules i frases d'una llista amb color, pastilla, subratllat o oval, i porta una càmera que viatja de destacat en destacat amb el text nítid fins a ×8. El text entra i surt per lletra, paraula, línia o frase, a tempo o amb el cop de l'àudio. Compatible amb textbankCTRL.",
+    "es": "Módulo nuevo. Maqueta un texto largo (hasta 8000 caracteres) en un marco de 1 a 4 columnas, destaca palabras y frases de una lista con color, pastilla, subrayado u óvalo, y lleva una cámara que viaja de destacado en destacado con el texto nítido hasta ×8. El texto entra y sale por letra, palabra, línea o frase, a tempo o con el golpe del audio. Compatible con textbankCTRL.",
+    "en": "New module. Lays out a long text (up to 8000 characters) in a frame of 1 to 4 columns, highlights words and phrases from a list with colour, pill, underline or oval, and carries a camera that travels from highlight to highlight with text that stays sharp up to ×8. The text enters and leaves by letter, word, line or sentence, in tempo or on the audio hit. Works with textbankCTRL."
+   }
+  },
+  {
    "name": "shape3D",
    "cat": "3D",
    "version": "1.2.1",
