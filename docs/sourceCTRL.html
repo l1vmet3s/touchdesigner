@@ -1,0 +1,1186 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sourceCTRL · l1vmet3s.av</title>
+<meta name="description" content="Brings in text from outside (Wikipedia, Wikisource, on-this-day, a file or the clipboard) and writes it into readGEN with the credit included, and works out its highlights.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Redaction+35:ital,wght@0,400;0,700;1,400&family=Datatype:wdth,wght@50..100,100..900&display=swap">
+<link rel="stylesheet" href="docs.css">
+<link rel="alternate" type="application/rss+xml" title="l1vmet3s.av" href="feed-en.xml">
+</head>
+<body>
+<div class="top"><div class="wrap"><a class="brand" href="index.html">l1vmet3s<span>.av</span></a><nav><a href="index.html" aria-current="page"><span data-l="ca" lang="ca">Mòduls</span><span data-l="es" lang="es">Módulos</span><span data-l="en" lang="en">Modules</span></a><a href="news.html"><span data-l="ca" lang="ca">Novetats</span><span data-l="es" lang="es">Novedades</span><span data-l="en" lang="en">News</span></a><a href="start.html"><span data-l="ca" lang="ca">Començar</span><span data-l="es" lang="es">Empezar</span><span data-l="en" lang="en">Start</span></a><a href="concepts.html"><span data-l="ca" lang="ca">Idees</span><span data-l="es" lang="es">Ideas</span><span data-l="en" lang="en">Ideas</span></a><a href="method.html"><span data-l="ca" lang="ca">Taller</span><span data-l="es" lang="es">Taller</span><span data-l="en" lang="en">Workshop</span></a><a href="contact.html"><span data-l="ca" lang="ca">Contacte</span><span data-l="es" lang="es">Contacto</span><span data-l="en" lang="en">Contact</span></a></nav>
+<div class="langs" role="group" aria-label="Idioma"><button data-lang="ca">CA</button><button data-lang="es">ES</button><button data-lang="en">EN</button></div></div></div>
+<main>
+<div class="r-ctrl"><header class="wrap mh"><div class="crumb"><a href="index.html"><span data-l="ca" lang="ca">Mòduls</span><span data-l="es" lang="es">Módulos</span><span data-l="en" lang="en">Modules</span></a><span>/</span><a href="index.html?fam=CTRL#moduls">CTRL</a></div>
+<h1>source<i>CTRL</i></h1><p class="lead"><span data-l="ca" lang="ca">Porta text de fora (Viquipèdia, Viquitexts, efemèrides, un fitxer o el porta-retalls) i l&#x27;escriu a readGEN amb el crèdit inclòs, i en calcula els ressaltats.</span><span data-l="es" lang="es">Trae texto de fuera (Wikipedia, Wikisource, efemérides, un archivo o el portapapeles) y lo escribe en readGEN con el crédito incluido, y calcula sus destacados.</span><span data-l="en" lang="en">Brings in text from outside (Wikipedia, Wikisource, on-this-day, a file or the clipboard) and writes it into readGEN with the credit included, and works out its highlights.</span></p>
+<div class="facts"><span>v<b>0.3.1</b></span><span><b>44</b> <span data-l="ca" lang="ca">controls</span><span data-l="es" lang="es">controles</span><span data-l="en" lang="en">controls</span></span><span><b>10</b> <span data-l="ca" lang="ca">operadors</span><span data-l="es" lang="es">operadores</span><span data-l="en" lang="en">operators</span></span><span><b>1120</b> <span data-l="ca" lang="ca">línies de codi</span><span data-l="es" lang="es">líneas de código</span><span data-l="en" lang="en">lines of code</span></span><span><b>53</b> KB</span></div><div class="getbar"><a class="btn primary" href="../tox/CTRL/sourceCTRL.tox" download><span data-l="ca" lang="ca">Baixa</span><span data-l="es" lang="es">Descargar</span><span data-l="en" lang="en">Download</span> sourceCTRL.tox</a><a class="btn" href="news.html#sourceCTRL-0.3.1"><span data-l="ca" lang="ca">Què hi ha de nou</span><span data-l="es" lang="es">Qué hay de nuevo</span><span data-l="en" lang="en">What's new</span></a><a class="btn" href="https://github.com/l1vmet3s/touchdesigner/issues/new?template=bug.yml&amp;title=sourceCTRL:+&amp;module=sourceCTRL&amp;version=0.3.1"><span data-l="ca" lang="ca">Alguna cosa falla?</span><span data-l="es" lang="es">¿Algo falla?</span><span data-l="en" lang="en">Something wrong?</span></a></div></header>
+<div class="wrap mbody"><aside class="rail"><ol><li><a href="#look"><span data-l="ca" lang="ca">Mirar</span><span data-l="es" lang="es">Mirar</span><span data-l="en" lang="en">Look</span></a></li><li><a href="#use"><span data-l="ca" lang="ca">Usar</span><span data-l="es" lang="es">Usar</span><span data-l="en" lang="en">Use</span></a></li><li><a href="#pars"><span data-l="ca" lang="ca">Paràmetres</span><span data-l="es" lang="es">Parámetros</span><span data-l="en" lang="en">Parameters</span></a></li><li><a href="#understand"><span data-l="ca" lang="ca">Entendre</span><span data-l="es" lang="es">Entender</span><span data-l="en" lang="en">Understand</span></a></li><li><a href="#inside"><span data-l="ca" lang="ca">Per dins</span><span data-l="es" lang="es">Por dentro</span><span data-l="en" lang="en">Inside</span></a></li><li><a href="#workshop"><span data-l="ca" lang="ca">Taller</span><span data-l="es" lang="es">Taller</span><span data-l="en" lang="en">Workshop</span></a></li></ol></aside><div>
+<section id="look" aria-label="Look">
+<div class="mimg tile"><img src="img/sourceCTRL.webp" width="420" height="434" alt="sourceCTRL"></div>
+<div class="ports"><ul><li><em><span data-l="ca" lang="ca">sense entrades</span><span data-l="es" lang="es">sin entradas</span><span data-l="en" lang="en">no inputs</span></em></li></ul><div class="bx">sourceCTRL</div><ul class="o"><li><b>out1</b><span class="fm">CHOP</span></li></ul></div></section>
+<section id="use"><div class="sec-head"><h2><span data-l="ca" lang="ca">Usar</span><span data-l="es" lang="es">Usar</span><span data-l="en" lang="en">Use</span></h2></div><div class="stackv">
+<div class="try"><b><span data-l="ca" lang="ca">Prova això</span><span data-l="es" lang="es">Prueba esto</span><span data-l="en" lang="en">Try this</span></b><p><span data-l="ca" lang="ca">Posa <code>Mode</code> en «On this day: events», deixa <code>Date</code> buit i prem <code>Fetch</code>.</span><span data-l="es" lang="es">Pon <code>Mode</code> en «On this day: events», deja <code>Date</code> vacío y pulsa <code>Fetch</code>.</span><span data-l="en" lang="en">Set <code>Mode</code> to “On this day: events”, leave <code>Date</code> empty and press <code>Fetch</code>.</span></p></div>
+<p class="esn"><span data-l="ca" lang="ca">Aquesta part és en castellà.</span><span data-l="es" lang="es"></span><span data-l="en" lang="en">This part is in Spanish.</span></p>
+<div class="md" lang="es"><ol><li>Arrastrar <code>tox/CTRL/sourceCTRL.tox</code> al proyecto, junto a un readGEN (Target = <a href="readGEN.html"><code>readGEN</code></a> por nombre pelado).</li><li><b>Provider</b> y <b>Mode</b>; escribir el título en <b>Query</b> (o <b>Date</b> en las efemérides) y pulsar <b>Fetch</b>. El texto aparece en readGEN con su crédito.</li><li>Varios títulos con <code>|</code> o una carpeta: <b>Prev / Next / Random</b> recorren la lista; <b>Auto</b> la recorre a beats del reloj de readGEN.</li><li><b>Terms Mode</b> (Most Used, Longest…) para que los destacados salgan solos con cada texto; <b>Manual</b> los deja como estén.</li><li>Sin red: la última descarga sale de la caché. Necesita internet la primera vez.</li></ol>
+<p>Con <b>textbankCTRL</b> 1.1 se pueden controlar los mismos Terms y los saltos entre destacados.</p></div>
+<h3><span data-l="ca" lang="ca">Va bé amb</span><span data-l="es" lang="es">Va bien con</span><span data-l="en" lang="en">Goes well with</span></h3><div class="mate"><a class="r-src" href="readGEN.html">readGEN</a><a class="r-ctrl" href="textbankCTRL.html">textbankCTRL</a></div>
+</div></section>
+<section id="pars"><div class="sec-head"><h2><span data-l="ca" lang="ca">Paràmetres</span><span data-l="es" lang="es">Parámetros</span><span data-l="en" lang="en">Parameters</span></h2></div><p class="hint" style="margin-bottom:16px"><span data-l="ca" lang="ca">El panell real del mòdul amb els seus valors per defecte. Prem una fila per saber què fa; les notes són en castellà.</span><span data-l="es" lang="es">El panel real del módulo con sus valores por defecto. Pulsa una fila para saber qué hace.</span><span data-l="en" lang="en">The module's real panel with its default values. Press a row to see what it does; notes are in Spanish.</span></p><div class="pp" id="panel"></div></section>
+<section id="understand"><div class="sec-head"><h2><span data-l="ca" lang="ca">Entendre</span><span data-l="es" lang="es">Entender</span><span data-l="en" lang="en">Understand</span></h2></div><div class="stackv"><p class="big"><span data-l="ca" lang="ca">Cada font és un proveïdor que baixa el text en segon pla, així el programa no es frena; sense xarxa fa servir l&#x27;última baixada.</span><span data-l="es" lang="es">Cada fuente es un proveedor que descarga el texto en segundo plano, así el programa no se frena; sin red usa la última descarga.</span><span data-l="en" lang="en">Each source is a provider that downloads the text in the background, so the program never stalls; with no network it uses the last download.</span></p>
+<h3><span data-l="ca" lang="ca">Les idees que hi ha a sota</span><span data-l="es" lang="es">Las ideas que hay debajo</span><span data-l="en" lang="en">The ideas underneath</span></h3><div class="mate"><a href="concepts.html#atzar"><span data-l="ca" lang="ca">Atzar repetible</span><span data-l="es" lang="es">Azar repetible</span><span data-l="en" lang="en">Repeatable randomness</span></a></div>
+</div></section>
+<section id="inside"><div class="sec-head"><h2><span data-l="ca" lang="ca">Per dins</span><span data-l="es" lang="es">Por dentro</span><span data-l="en" lang="en">Inside</span></h2></div><div class="netbar" id="netbar"></div><div class="inside"><div class="net" id="net"></div><aside class="info" id="netinfo" aria-live="polite"></aside></div>
+<div style="margin-top:24px"><p class="esn"><span data-l="ca" lang="ca">Aquesta part és en castellà.</span><span data-l="es" lang="es"></span><span data-l="en" lang="en">This part is in Spanish.</span></p>
+<details class="fold "><summary>El recorrido de la señal <small>esquema en texto</small></summary><div class="in md"><pre class="code">build1 … build4 (Text DATs; copias en builds/sourceCTRL/buildN.py) · build5 = export
+
+core (Text DAT, módulo): hilo de descarga, JOBS, apply, Terms, Auto, caché sin red
+prov_wikipedia · prov_wikisource · prov_local (Text DATs, un proveedor cada uno: LABEL, ORDER, MODES, items(), get())
+terms (Text DAT, módulo común builds/_shared/termsmod_module.py): analyze(text, modo, …) → (terms, info)
+parexec_source (Parameter Execute, OP = .., Pars = *) → core        menús, pulsos, Auto, Terms
+exec_poll (Execute, Frame Start: solo encendido mientras dura una descarga) → core.poll
+exec_auto (Execute, Frame Start: solo encendido con Auto On) → core.auto_tick
+
+const_state (Constant CHOP) → out1 (Out CHOP)
+core.apply() ──escribe──→ Target.par.Text  (+ Target.par.Terms)     referencia por parámetro, sin cable</pre>
+<p>El proveedor corre en un <b>hilo</b> (Python puro, sin OPs); el resultado vuelve por <code>JOBS</code> (dict del módulo, por ruta del COMP) y <code>exec_poll</code> lo recoge en el frame siguiente. Sin red, <code>apply</code> usa la copia de la última descarga.</p></div></details>
+<details class="fold "><summary>Operador a operador <small>configuración clave</small></summary><div class="in md"><div class="table-wrap"><table><thead><tr><th>Operador</th><th>Configuración clave</th></tr></thead><tbody><tr><td><code>core</code></td><td>Text DAT <code>language = python</code>, usado como módulo (<code>op(&#x27;core&#x27;).module</code>); <code>JOBS</code> y el hilo viven aquí</td></tr><tr><td><code>prov_*</code></td><td>Text DAT = módulo con <code>LABEL</code>, <code>ORDER</code>, <code>THREADED</code>, <code>QUERY_PAR</code> / <code>QUERY_PARS</code> (par por modo), <code>MODES</code>, <code>LICENSE</code>, <code>items(mode, query, ctx)</code>, <code>get(mode, item, lang, length, ctx)</code></td></tr><tr><td><code>terms</code></td><td>Text DAT = módulo compartido con textbankCTRL</td></tr><tr><td><code>parexec_source</code></td><td>OP = <code>..</code>, Pars = <code>*</code>, Custom On, Built-In Off, Value Change On, On Pulse On</td></tr><tr><td><code>exec_poll</code></td><td>Frame Start <b>apagado</b>; <code>core</code> lo enciende mientras hay descarga</td></tr><tr><td><code>exec_auto</code></td><td>Frame Start <b>apagado</b>; <code>core.auto_set</code> lo enciende con Auto On</td></tr><tr><td><code>const_state</code></td><td>Constant CHOP con los canales de estado → <code>out1</code></td></tr><tr><td>COMP</td><td><code>showCustomOnly = True</code>; páginas Source, Auto, Highlight, Result, Options, About</td></tr></tbody></table></div>
+<p>Estado: <code>core.JOBS[ruta]</code> (trabajo en curso) y <code>comp.storage</code> (lista y elemento actual, turno de Auto).</p>
+<h3>Contrato de un proveedor</h3>
+<pre class="code">LABEL, ORDER, THREADED, QUERY_PAR (&#x27;Query&#x27;), QUERY_PARS ({modo: par}), MODES [(nombre, etiqueta)], LICENSE
+items(mode, query, ctx)                      → lista de elementos (títulos, rutas…)
+get(mode, item, lang, length, ctx)           → {&#x27;title&#x27;, &#x27;text&#x27;, &#x27;lang&#x27;, &#x27;credit&#x27;, &#x27;license&#x27;, &#x27;url&#x27;}
+ctx = {&#x27;clipboard&#x27;, &#x27;minchars&#x27;, &#x27;http&#x27;}      &#x27;http&#x27; = core.http_get (con el arreglo del certificado caducado)</pre>
+<p>Un proveedor nuevo = un Text DAT <code>prov_&lt;nombre&gt;</code>: aparece solo en el menú (<code>refresh_menus</code>).</p></div></details>
+</div>
+</section>
+<section id="workshop"><div class="sec-head"><h2><span data-l="ca" lang="ca">Taller</span><span data-l="es" lang="es">Taller</span><span data-l="en" lang="en">Workshop</span></h2></div><div class="stackv">
+<h3><span data-l="ca" lang="ca">El codi</span><span data-l="es" lang="es">El código</span><span data-l="en" lang="en">The code</span></h3><div><details class="fold src" id="src-core"><summary><code>core</code> <small>python · 503 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python"># core: nucleo de sourceCTRL. Trae un texto de un proveedor (Text DATs prov_*) y lo escribe en Target.par.Text (readGEN).
+#
+# Contrato de un proveedor (Text DAT prov_&lt;nombre&gt;, usado como modulo):
+#   LABEL, ORDER, THREADED (True = descarga en un hilo), QUERY_PAR (&#x27;Query&#x27; o &#x27;File&#x27;: el par de Source que usa),
+#   MODES = [(nombre, etiqueta)], LICENSE
+#   items(mode, query, ctx)                  -&gt; lista de elementos (articulos, archivos...); [&#x27;&#x27;] si el modo no los usa
+#   get(mode, item, lang, length, ctx)       -&gt; {&#x27;title&#x27;,&#x27;text&#x27;,&#x27;lang&#x27;,&#x27;credit&#x27;,&#x27;license&#x27;,&#x27;url&#x27;}   (en el hilo si THREADED:
+#                                               solo Python puro, sin tocar TouchDesigner; ctx es un dict simple)
+#
+# Estado en comp.storage: sc_index (elemento actual). Trabajos en curso en JOBS (dict del modulo por ruta del COMP).
+import json, os, re, time, random, hashlib, threading, glob, ssl
+import urllib.request, urllib.error
+
+UA = &#x27;sourceCTRL/1.0 (TouchDesigner module)&#x27;    # nombre generico de cliente (sin datos personales)
+_NET = {&#x27;ctx&#x27;: None}    # contexto SSL de reserva (ver http_get)
+JOBS = {}             # ruta del COMP -&gt; {&#x27;id&#x27;, &#x27;state&#x27;, &#x27;result&#x27;, &#x27;err&#x27;, &#x27;t0&#x27;, &#x27;args&#x27;}
+TIMEOUT = 45.0          # segundos de espera de un trabajo
+HARD_MAX = 8000         # tope duro de caracteres de readGEN
+SENT = re.compile(r&#x27;[.!?…»”&quot;](?=\s|$)&#x27;)
+
+
+# ---------------------------------------------------------------------------
+# utilidades
+# ---------------------------------------------------------------------------
+def status(comp, msg):
+	comp.par.Status = msg
+
+
+def set_state(comp, name, val):
+	c = comp.op(&#x27;const_state&#x27;)
+	if c is None:
+		return
+	for k in range(c.seq.const.numBlocks):
+		if getattr(c.par, &#x27;const%dname&#x27; % k).eval() == name:
+			p = getattr(c.par, &#x27;const%dvalue&#x27; % k)
+			if p.eval() != val:
+				p.val = val
+			return
+
+
+def providers(comp):
+	out = []
+	for c in comp.children:
+		if c.name.startswith(&#x27;prov_&#x27;) and c.family == &#x27;DAT&#x27;:
+			try:
+				m = c.module
+				out.append((getattr(m, &#x27;ORDER&#x27;, 50), c.name[5:], getattr(m, &#x27;LABEL&#x27;, c.name[5:])))
+			except Exception as e:
+				print(&#x27;sourceCTRL: %s no compila: %s&#x27; % (c.name, e))
+	return [(n, l) for _, n, l in sorted(out)]
+
+
+def pmod(comp):
+	d = comp.op(&#x27;prov_&#x27; + str(comp.par.Provider.eval()))
+	return d.module if d is not None else None
+
+
+def refresh_menus(comp):
+	&quot;&quot;&quot;Provider = los prov_* presentes; Mode = los del proveedor elegido (se conserva el valor si sigue valiendo).&quot;&quot;&quot;
+	pr = providers(comp)
+	names = [n for n, _ in pr] or [&#x27;none&#x27;]
+	labels = [l for _, l in pr] or [&#x27;(no providers)&#x27;]
+	p = comp.par.Provider
+	if list(p.menuNames) != names or list(p.menuLabels) != labels:
+		keep = p.eval()
+		p.menuNames, p.menuLabels = names, labels
+		p.val = keep if keep in names else names[0]
+	m = pmod(comp)
+	modes = list(getattr(m, &#x27;MODES&#x27;, [])) or [(&#x27;none&#x27;, &#x27;(none)&#x27;)]
+	names = [n for n, _ in modes]
+	labels = [l for _, l in modes]
+	p = comp.par.Mode
+	if list(p.menuNames) != names or list(p.menuLabels) != labels:
+		keep = p.eval()
+		p.menuNames, p.menuLabels = names, labels
+		p.val = keep if keep in names else names[0]
+
+
+def target(comp):
+	t = comp.par.Target.eval()
+	if t is None:
+		status(comp, &#x27;No Target: drag a readGEN onto Target&#x27;)
+		set_state(comp, &#x27;ok&#x27;, 0)
+		return None
+	if getattr(t.par, &#x27;Text&#x27;, None) is None:
+		status(comp, &#x27;%s has no Text parameter (is it a readGEN?)&#x27; % t.name)
+		set_state(comp, &#x27;ok&#x27;, 0)
+		return None
+	return t
+
+
+def query(comp, m=None):
+	m = m or pmod(comp)
+	name = getattr(m, &#x27;QUERY_PARS&#x27;, {}).get(str(comp.par.Mode.eval())) or getattr(m, &#x27;QUERY_PAR&#x27;, &#x27;Query&#x27;)   # un modo puede tener su propio campo (Date)
+	p = getattr(comp.par, name, None)
+	if p is None:
+		p = comp.par.Query
+	return str(p.eval())
+
+
+def _roots_only_context():
+	&quot;&quot;&quot;Contexto SSL con solo las raices de confianza de Windows. El de por defecto tambien carga el almacen de intermedios,
+	y un certificado caducado ahi (medido en este ordenador) rompe cualquier conexion con &#x27;certificate has expired&#x27;.&quot;&quot;&quot;
+	c = ssl.SSLContext(ssl.PROTOCOL_TLS_CLIENT)
+	c.verify_mode = ssl.CERT_REQUIRED
+	c.check_hostname = True
+	for der, enc, _trust in ssl.enum_certificates(&#x27;ROOT&#x27;):
+		if enc == &#x27;x509_asn&#x27;:
+			try:
+				c.load_verify_locations(cadata=ssl.DER_cert_to_PEM_cert(der))
+			except Exception:
+				pass
+	return c
+
+
+def http_get(url, timeout=10, accept=&#x27;application/json&#x27;):
+	&quot;&quot;&quot;GET -&gt; texto. Segura para llamar desde un hilo. La verificacion del certificado siempre esta activa: si el contexto normal
+	falla por un certificado caducado del sistema, se repite con las raices de Windows.&quot;&quot;&quot;
+	req = urllib.request.Request(url, headers={&#x27;User-Agent&#x27;: UA, &#x27;Accept&#x27;: accept})
+	ctx = _NET[&#x27;ctx&#x27;]
+	try:
+		with urllib.request.urlopen(req, timeout=timeout, context=ctx) as r:
+			return r.read().decode(&#x27;utf-8&#x27;)
+	except urllib.error.URLError as e:
+		if ctx is None and isinstance(getattr(e, &#x27;reason&#x27;, None), ssl.SSLCertVerificationError) and hasattr(ssl, &#x27;enum_certificates&#x27;):
+			_NET[&#x27;ctx&#x27;] = _roots_only_context()
+			with urllib.request.urlopen(req, timeout=timeout, context=_NET[&#x27;ctx&#x27;]) as r:
+				return r.read().decode(&#x27;utf-8&#x27;)
+		raise
+
+
+def ctx_of(comp):
+	&quot;&quot;&quot;Datos simples para el proveedor (puede correr en un hilo): nada de objetos de TouchDesigner.&quot;&quot;&quot;
+	clip = &#x27;&#x27;
+	if comp.par.Mode.eval() == &#x27;clipboard&#x27;:
+		try:
+			clip = ui.clipboard or &#x27;&#x27;
+		except Exception:
+			clip = &#x27;&#x27;
+	return {&#x27;clipboard&#x27;: clip, &#x27;minchars&#x27;: int(comp.par.Minchars.eval()), &#x27;http&#x27;: http_get}
+
+
+def items(comp):
+	m = pmod(comp)
+	if m is None:
+		return []
+	try:
+		its = m.items(comp.par.Mode.eval(), query(comp, m), ctx_of(comp))
+	except Exception as e:
+		status(comp, &#x27;ERROR: &#x27; + str(e))
+		return []
+	set_state(comp, &#x27;count&#x27;, len(its))
+	return its
+
+
+def cur(comp):
+	return int(comp.fetch(&#x27;sc_index&#x27;, 0, search=False))
+
+
+def reset_index(comp):
+	comp.store(&#x27;sc_index&#x27;, 0)
+	comp.par.Item = &#x27;&#x27;
+
+
+# ---------------------------------------------------------------------------
+# texto: parrafos, recorte
+# ---------------------------------------------------------------------------
+def to_paragraphs(raw):
+	&quot;&quot;&quot;Texto -&gt; lista de parrafos. Cada linea es un parrafo; un | del origen (que en readGEN es salto de parrafo) pasa a /.&quot;&quot;&quot;
+	s = str(raw).replace(&#x27;\r\n&#x27;, &#x27;\n&#x27;).replace(&#x27;\r&#x27;, &#x27;\n&#x27;).replace(&#x27;\t&#x27;, &#x27; &#x27;).replace(&#x27;|&#x27;, &#x27;/&#x27;)
+	out = []
+	for ln in s.split(&#x27;\n&#x27;):
+		ln = re.sub(r&#x27;[  ]+&#x27;, &#x27; &#x27;, ln).strip()
+		if ln:
+			out.append(ln)
+	return out
+
+
+def cut_sentence(s, limit):
+	&quot;&quot;&quot;s cortado en el ultimo fin de frase dentro de limit; sin fin de frase, en la ultima palabra (con ...).&quot;&quot;&quot;
+	if len(s) &lt;= limit:
+		return s
+	w = s[:limit + 1]
+	ms = [m for m in SENT.finditer(w) if m.end() &lt;= limit]
+	if ms and ms[-1].end() &gt; limit * 0.4:
+		return w[:ms[-1].end()]
+	k = w[:limit].rfind(&#x27; &#x27;)
+	return (w[:k] if k &gt; 0 else w[:limit]).rstrip(&#x27; ,;:&#x27;) + &#x27;…&#x27;
+
+
+def fit(paras, budget):
+	&quot;&quot;&quot;Parrafos que caben en budget caracteres (unidos con |); el ultimo, cortado en frase. -&gt; (lista, recortado)&quot;&quot;&quot;
+	out, used = [], 0
+	for p in paras:
+		add = len(p) + (1 if out else 0)
+		if used + add &lt;= budget:
+			out.append(p)
+			used += add
+			continue
+		room = budget - used - (1 if out else 0)
+		if room &gt;= 80 or not out:
+			out.append(cut_sentence(p, max(room, 20)))
+		return out, True
+	return out, False
+
+
+# ---------------------------------------------------------------------------
+# cache sin conexion (solo proveedores con hilo)
+# ---------------------------------------------------------------------------
+def cache_dir(comp):
+	d = str(comp.par.Cachefolder.eval()).strip()
+	return d or os.path.join(os.path.expanduser(&#x27;~&#x27;), &#x27;Documents&#x27;, &#x27;l1vmet3s_av&#x27;, &#x27;sourceCTRL&#x27;)
+
+
+def _key(prov, args):
+	mode, item, lang, length, _ = args
+	if mode == &#x27;random&#x27;:
+		return None
+	return hashlib.sha1(&#x27;|&#x27;.join([prov, mode, item, lang, length]).encode(&#x27;utf-8&#x27;)).hexdigest()[:16]
+
+
+def save_cache(comp, res, args):
+	try:
+		prov = str(comp.par.Provider.eval())
+		d = cache_dir(comp)
+		os.makedirs(d, exist_ok=True)
+		k = _key(prov, args)
+		if k is None:
+			k = &#x27;random_%s_%s&#x27; % (args[2], hashlib.sha1(str(res.get(&#x27;title&#x27;, &#x27;&#x27;)).encode(&#x27;utf-8&#x27;)).hexdigest()[:12])
+		with open(os.path.join(d, &#x27;%s__%s.json&#x27; % (prov, k)), &#x27;w&#x27;, encoding=&#x27;utf-8&#x27;) as f:
+			json.dump(res, f, ensure_ascii=False)
+	except Exception as e:
+		print(&#x27;sourceCTRL: no se pudo guardar la cache: %s&#x27; % e)
+
+
+def load_cache(comp, args):
+	try:
+		prov = str(comp.par.Provider.eval())
+		d = cache_dir(comp)
+		k = _key(prov, args)
+		if k is not None:
+			path = os.path.join(d, &#x27;%s__%s.json&#x27; % (prov, k))
+		else:
+			fs = glob.glob(os.path.join(d, &#x27;%s__random_%s_*.json&#x27; % (prov, args[2])))
+			if not fs:
+				return None
+			path = random.choice(fs)
+		with open(path, encoding=&#x27;utf-8&#x27;) as f:
+			return json.load(f)
+	except Exception:
+		return None
+
+
+# ---------------------------------------------------------------------------
+# pedir, esperar, aplicar
+# ---------------------------------------------------------------------------
+def poll_on(comp, on):
+	e = comp.op(&#x27;exec_poll&#x27;)
+	if e is not None:
+		e.par.framestart = bool(on)
+
+
+def _run(path, jid, getter, args):
+	try:
+		res = getter(*args)
+		job = JOBS.get(path)
+		if job is not None and job[&#x27;id&#x27;] == jid:
+			job[&#x27;result&#x27;] = res
+			job[&#x27;state&#x27;] = &#x27;done&#x27;
+	except Exception as e:
+		job = JOBS.get(path)
+		if job is not None and job[&#x27;id&#x27;] == jid:
+			job[&#x27;err&#x27;] = &#x27;%s&#x27; % (e,) or type(e).__name__
+			job[&#x27;net&#x27;] = isinstance(e, OSError)      # fallo de red (URLError, timeout, SSL...) -&gt; vale la cache sin conexion
+			job[&#x27;state&#x27;] = &#x27;error&#x27;
+
+
+def request(comp, index=None):
+	m = pmod(comp)
+	if m is None:
+		status(comp, &#x27;No provider&#x27;)
+		return
+	if target(comp) is None:
+		return
+	job = JOBS.get(comp.path)
+	if job is not None and job[&#x27;state&#x27;] == &#x27;running&#x27;:
+		status(comp, &#x27;Busy: waiting for the current fetch&#x27;)
+		return
+	its = items(comp)
+	if not its:
+		status(comp, &#x27;Nothing to fetch (empty %s)&#x27; % getattr(m, &#x27;QUERY_PAR&#x27;, &#x27;Query&#x27;))
+		set_state(comp, &#x27;ok&#x27;, 0)
+		return
+	i = (cur(comp) if index is None else index) % len(its)
+	comp.store(&#x27;sc_index&#x27;, i)
+	set_state(comp, &#x27;index&#x27;, i)
+	comp.par.Item = &#x27;%d / %d&#x27; % (i + 1, len(its))
+	args = (comp.par.Mode.eval(), its[i], str(comp.par.Lang.eval()), str(comp.par.Length.eval()), ctx_of(comp))
+	if not m.THREADED:
+		try:
+			res = m.get(*args)
+		except Exception as e:
+			fail(comp, e, args, m)
+			return
+		apply(comp, res, args, m)
+		return
+	jid = time.time()
+	JOBS[comp.path] = {&#x27;id&#x27;: jid, &#x27;state&#x27;: &#x27;running&#x27;, &#x27;result&#x27;: None, &#x27;err&#x27;: &#x27;&#x27;, &#x27;t0&#x27;: jid, &#x27;args&#x27;: args}
+	threading.Thread(target=_run, args=(comp.path, jid, m.get, args), daemon=True).start()
+	set_state(comp, &#x27;busy&#x27;, 1)
+	status(comp, &#x27;Fetching…&#x27;)
+	poll_on(comp, True)
+
+
+def poll(comp):
+	&quot;&quot;&quot;Desde exec_poll en cada frame (solo encendido mientras hay un trabajo).&quot;&quot;&quot;
+	job = JOBS.get(comp.path)
+	if job is None:
+		poll_on(comp, False)
+		set_state(comp, &#x27;busy&#x27;, 0)
+		return
+	if job[&#x27;state&#x27;] == &#x27;running&#x27;:
+		if time.time() - job[&#x27;t0&#x27;] &gt; TIMEOUT:
+			JOBS.pop(comp.path, None)
+			set_state(comp, &#x27;busy&#x27;, 0)
+			poll_on(comp, False)
+			fail(comp, &#x27;timeout (%d s)&#x27; % TIMEOUT, job[&#x27;args&#x27;], pmod(comp))
+		return
+	JOBS.pop(comp.path, None)
+	set_state(comp, &#x27;busy&#x27;, 0)
+	poll_on(comp, False)
+	m = pmod(comp)
+	if job[&#x27;state&#x27;] == &#x27;done&#x27;:
+		apply(comp, job[&#x27;result&#x27;], job[&#x27;args&#x27;], m)
+	else:
+		fail(comp, job[&#x27;err&#x27;], job[&#x27;args&#x27;], m, nocache=not job.get(&#x27;net&#x27;, False))
+
+
+def fail(comp, err, args, m, nocache=False):
+	msg = str(err) or &#x27;unknown error&#x27;
+	if &#x27;HTTP Error 429&#x27; in msg:
+		msg = &#x27;too many requests (Wikipedia limits fast clients): wait a few seconds&#x27;
+	if m is not None and getattr(m, &#x27;THREADED&#x27;, False) and not nocache and comp.par.Offlinecache.eval():
+		res = load_cache(comp, args)
+		if res:
+			apply(comp, res, args, m, offline=msg)
+			return
+	set_state(comp, &#x27;ok&#x27;, 0)
+	status(comp, &#x27;ERROR · &#x27; + msg)
+
+
+def apply(comp, res, args, m, offline=None):
+	tgt = target(comp)
+	if tgt is None:
+		return
+	paras = to_paragraphs(res.get(&#x27;text&#x27;, &#x27;&#x27;))
+	if not paras:
+		fail(comp, &#x27;the source returned no text&#x27;, args, m, nocache=True)
+		return
+	cred = str(res.get(&#x27;credit&#x27;, &#x27;&#x27;)).replace(&#x27;|&#x27;, &#x27;/&#x27;)
+	lic = str(res.get(&#x27;license&#x27;, &#x27;&#x27;)).replace(&#x27;|&#x27;, &#x27;/&#x27;)
+	credit_par = &#x27;&#x27;
+	if comp.par.Showcredit.eval() and cred:
+		credit_par = &#x27;— &#x27; + cred + (&#x27; (%s)&#x27; % lic if lic else &#x27;&#x27;)
+	lim = HARD_MAX
+	if comp.par.Trim.eval():
+		mx = getattr(tgt.par, &#x27;Maxchars&#x27;, None)
+		if mx is not None:
+			lim = min(HARD_MAX, max(100, int(mx.eval())))
+	total = len(&#x27;|&#x27;.join(paras))
+	kept, cut = fit(paras, lim - (len(credit_par) + 1 if credit_par else 0))
+	body = &#x27;|&#x27;.join(kept)                       # lo que se analiza para los Terms: sin la linea de credito
+	if credit_par:
+		kept.append(credit_par)
+	text = &#x27;|&#x27;.join(kept)
+	tgt.par.Text = text
+	tmsg = update_terms(comp, tgt, body, on_fetch=True)
+	if getattr(m, &#x27;THREADED&#x27;, False) and offline is None and comp.par.Offlinecache.eval():
+		save_cache(comp, res, args)
+	p = comp.par
+	p.Title = str(res.get(&#x27;title&#x27;, &#x27;&#x27;))
+	p.Credit = cred
+	p.Srclicense = lic
+	p.Srcurl = str(res.get(&#x27;url&#x27;, &#x27;&#x27;))
+	p.Chars = len(text)
+	set_state(comp, &#x27;chars&#x27;, len(text))
+	set_state(comp, &#x27;ok&#x27;, 1)
+	msg = &#x27;OK · %d chars&#x27; % len(text)
+	if cut:
+		msg += &#x27; (cut from %d)&#x27; % total
+	if offline is not None:
+		msg = &#x27;OFFLINE, cached copy · %d chars (%s)&#x27; % (len(text), offline)
+	msg += tmsg
+	if getattr(getattr(tgt.par, &#x27;Textdat&#x27;, None), &#x27;eval&#x27;, lambda: None)() is not None:
+		msg += &#x27; · WARNING: %s has a Text DAT, which overrides Text&#x27; % tgt.name
+	status(comp, msg)
+
+
+# ---------------------------------------------------------------------------
+# Terms de readGEN (modulo `terms`: analizador comun de la libreria)
+# ---------------------------------------------------------------------------
+TERMS_PARS = (&#x27;Termsmode&#x27;, &#x27;Termscount&#x27;, &#x27;Termsminlen&#x27;, &#x27;Termsstop&#x27;, &#x27;Termsorder&#x27;, &#x27;Termsseed&#x27;, &#x27;Manualterms&#x27;)
+
+
+def update_terms(comp, tgt, text=None, on_fetch=False):
+	&quot;&quot;&quot;Calcula los destacados del texto y los escribe en Target.par.Terms. Manual = no toca nada. -&gt; trozo para el Status&quot;&quot;&quot;
+	pm = getattr(comp.par, &#x27;Termsmode&#x27;, None)
+	d = comp.op(&#x27;terms&#x27;)
+	if pm is None or d is None or pm.eval() == &#x27;manual&#x27;:
+		return &#x27;&#x27;
+	if on_fetch and not comp.par.Termsauto.eval():
+		return &#x27;&#x27;
+	if getattr(tgt.par, &#x27;Terms&#x27;, None) is None:
+		return &#x27; \u00b7 %s has no Terms parameter&#x27; % tgt.name
+	if text is None:
+		text = str(tgt.par.Text.eval())
+	paras = [x for x in re.split(r&#x27;[|\n]+&#x27;, text) if x.strip() and not x.lstrip().startswith(&#x27;\u2014&#x27;)]
+	p = comp.par
+	terms, info = d.module.analyze(&#x27;\n&#x27;.join(paras), pm.eval(), int(p.Termscount.eval()), int(p.Termsminlen.eval()),
+								   p.Termsstop.eval(), p.Termsorder.eval(), int(p.Termsseed.eval()), p.Manualterms.eval())
+	out = &#x27; | &#x27;.join(terms)
+	if str(tgt.par.Terms.eval()) != out:
+		tgt.par.Terms = out
+	p.Termsout = out
+	set_state(comp, &#x27;terms&#x27;, len(terms))
+	return &#x27; \u00b7 %d terms (%s)&#x27; % (len(terms), info[&#x27;lang&#x27;])
+
+
+def analyze_now(comp, reroll=False):
+	&quot;&quot;&quot;Pulso Analyze / Reroll y cambios de los pars de Terms: sobre el Text que tiene ahora el Target (venga de donde venga).&quot;&quot;&quot;
+	if getattr(comp.par, &#x27;Termsmode&#x27;, None) is None:
+		return
+	if reroll:
+		comp.par.Termsseed = int(comp.par.Termsseed.eval()) + 1
+	tgt = target(comp)
+	if tgt is None:
+		return
+	if comp.par.Termsmode.eval() == &#x27;manual&#x27;:
+		status(comp, &#x27;Terms Mode is Manual: pick a mode to calculate the highlights&#x27;)
+		return
+	msg = update_terms(comp, tgt)
+	status(comp, &#x27;Terms&#x27; + (msg[2:] if msg else &#x27;: nothing to analyze&#x27;))
+
+
+# ---------------------------------------------------------------------------
+# navegar por la lista de elementos
+# ---------------------------------------------------------------------------
+def step(comp, d):
+	its = items(comp)
+	if not its:
+		status(comp, &#x27;Nothing to fetch (empty list)&#x27;)
+		return
+	request(comp, (cur(comp) + d) % len(its))
+
+
+def pick_random(comp):
+	its = items(comp)
+	if not its:
+		status(comp, &#x27;Nothing to fetch (empty list)&#x27;)
+		return
+	c = cur(comp) % len(its)
+	request(comp, random.choice([k for k in range(len(its)) if k != c]) if len(its) &gt; 1 else 0)
+
+
+# ---------------------------------------------------------------------------
+# Auto: cada N beats del reloj de readGEN (el mismo que usa textbankCTRL)
+# ---------------------------------------------------------------------------
+def auto_set(comp):
+	&quot;&quot;&quot;Enciende o apaga el vigilante segun el par Auto; al encender, espera al siguiente turno (no dispara al momento).&quot;&quot;&quot;
+	e = comp.op(&#x27;exec_auto&#x27;)
+	p = getattr(comp.par, &#x27;Auto&#x27;, None)
+	if e is None or p is None:
+		return
+	comp.store(&#x27;sc_turn&#x27;, None)
+	e.par.framestart = bool(p.eval())
+
+
+def auto_tick(comp):
+	&quot;&quot;&quot;Cada frame con Auto On: un turno nuevo = un cambio. Con una lista de elementos, el siguiente (o uno al azar); con un solo
+	elemento (Random, efemerides del dia), otra descarga.&quot;&quot;&quot;
+	p = getattr(comp.par, &#x27;Auto&#x27;, None)
+	if p is None or not p.eval():
+		return
+	tgt = comp.par.Target.eval()
+	if tgt is None:
+		return
+	beats = tgt.fetch(&#x27;lg_beats&#x27;, None, search=False)
+	if beats is None:
+		return
+	n = max(1, int(comp.par.Autoevery.eval()))
+	turn = int(float(beats) // n)
+	last = comp.fetch(&#x27;sc_turn&#x27;, None, search=False)
+	comp.store(&#x27;sc_turn&#x27;, turn)
+	if last is None or turn == last:
+		return
+	job = JOBS.get(comp.path)
+	if job is not None and job[&#x27;state&#x27;] == &#x27;running&#x27;:
+		return                                        # el turno se pierde: una descarga lenta no apila otra
+	if comp.par.Autoorder.eval() == &#x27;random&#x27;:
+		pick_random(comp)
+	else:
+		step(comp, 1)
+</pre></details><details class="fold src" id="src-terms"><summary><code>terms</code> <small>python · 119 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python"># termsmod: analizador de destacados (Terms de readGEN) a partir de un texto. Python puro, sin TouchDesigner: se inserta como Text DAT
+# `terms` en sourceCTRL (y, en la 1.1, en textbankCTRL) y se prueba fuera de TD.
+#
+#   analyze(text, mode, count, minlen, stop, order, seed, manual) -&gt; (lista de terminos, info)
+#
+#   mode   most (las mas usadas) · least (las menos usadas: primero las que salen una vez; entre ellas, al azar segun seed) ·
+#          longest · names (palabras con mayuscula a mitad de frase) · random
+#   stop   auto (idioma por las palabras vacias que mas aparecen) · ca · es · en · none
+#   order  text (como salen en el texto: la camara lee de izquierda a derecha) · score (por puntuacion) · shuffle
+#   manual terminos propios separados por | que van delante, sin repetirse
+#
+# Normaliza como readGEN (sin tildes ni mayusculas, l.l = l·l): lo que se escribe en Terms se encuentra tal cual en el texto.
+# Un apostrofo separa palabras (l&#x27;ordre -&gt; ordre). Sin lematizar: festa y festes cuentan por separado.
+import re, random, unicodedata
+from collections import Counter
+
+TOKEN = re.compile(r&#x27;[^\W\d_]+(?:·[^\W\d_]+)*&#x27;)
+MODES = (&#x27;most&#x27;, &#x27;least&#x27;, &#x27;longest&#x27;, &#x27;names&#x27;, &#x27;random&#x27;)
+
+_STOP_SRC = {
+	&#x27;ca&#x27;: &#x27;el la els les un una uns unes i o u de del dels al als amb per pel pels que qui com quan on no ni si ja mes molt molta molts &#x27;
+		  &#x27;moltes tot tots tota totes aixo allo aquest aquesta aquests aquestes aquell aquella aquells aquelles es se em et ens us li hi ho en &#x27;
+		  &#x27;mai pero doncs perque fins sobre sota entre cap seu seva seus seves meu meva meus meves teu teva nostre nostra vostre vostra &#x27;
+		  &#x27;son era eren ser estat esta estan va van vaig fer fa fan pot poden pots hi ha han he has hem heu hauria haver havia anar &#x27;
+		  &#x27;tambe sempre mai aqui alli ara abans despres cada altre altra altres mateix mateixa algun alguna alguns algunes ningu res &#x27;
+		  &#x27;des durant vers cap sense segons tan tant tanta tants tantes massa gaire poc poca pocs poques&#x27;,
+	&#x27;es&#x27;: &#x27;el la los las un una unos unas y o u de del al a en con por para que quien como cuando donde no ni si ya mas muy mucho mucha &#x27;
+		  &#x27;muchos muchas todo todos toda todas esto eso aquello este esta estos estas ese esa esos esas aquel aquella aquellos aquellas se me &#x27;
+		  &#x27;te nos os le les lo mi tu su sus mis tus nuestro nuestra vuestro vuestra es son era eran ser estado esta estan fue fueron hay ha &#x27;
+		  &#x27;han he has hemos pero porque pues hasta sobre bajo entre sin tambien siempre nunca aqui alli ahora antes despues cada otro otra &#x27;
+		  &#x27;otros otras mismo misma algun alguna algunos algunas nadie nada desde durante hacia segun tan tanto tanta tantos tantas poco poca &#x27;
+		  &#x27;pocos pocas hacer hace puede pueden haber habia ir&#x27;,
+	&#x27;en&#x27;: &#x27;the a an and or of to in on at by for with from as is are was were be been being it its this that these those he she they we &#x27;
+		  &#x27;you i his her their our your my me him them us not no but if then so than too very can will would should could may might must &#x27;
+		  &#x27;have has had do does did there here which who whom whose what when where why how all any each every more most other some such &#x27;
+		  &#x27;only own same into over under about after before between through during without within also just now ever never again once &#x27;
+		  &#x27;out up down off both few many much one two&#x27;,
+}
+
+
+def norm(w):
+	&quot;&quot;&quot;Sin tildes ni mayusculas, ŀ -&gt; l·, ligaduras abiertas (como la busqueda de readGEN).&quot;&quot;&quot;
+	w = unicodedata.normalize(&#x27;NFKD&#x27;, w.replace(&#x27;ŀ&#x27;, &#x27;l·&#x27;).replace(&#x27;Ŀ&#x27;, &#x27;L·&#x27;))
+	w = &#x27;&#x27;.join(c for c in w if not unicodedata.combining(c)).casefold()
+	return w.replace(&#x27;ß&#x27;, &#x27;ss&#x27;).replace(&#x27;æ&#x27;, &#x27;ae&#x27;).replace(&#x27;œ&#x27;, &#x27;oe&#x27;).replace(&#x27;ø&#x27;, &#x27;o&#x27;).replace(&#x27;ł&#x27;, &#x27;l&#x27;)
+
+
+STOP = {k: frozenset(norm(x) for x in v.split()) for k, v in _STOP_SRC.items()}
+
+
+def detect_lang(norms):
+	&quot;&quot;&quot;ca / es / en por cuantas palabras vacias de cada lista aparecen; &#x27;none&#x27; si ninguna llega al 4 % de las palabras.&quot;&quot;&quot;
+	if not norms:
+		return &#x27;none&#x27;
+	best, hits = &#x27;none&#x27;, 0
+	for lang, sw in STOP.items():
+		h = sum(1 for n in norms if n in sw)
+		if h &gt; hits:
+			best, hits = lang, h
+	return best if hits &gt;= max(2, 0.04 * len(norms)) else &#x27;none&#x27;
+
+
+def _scan(text):
+	&quot;&quot;&quot;Texto -&gt; lista de (superficie, normalizada, empieza frase).&quot;&quot;&quot;
+	out = []
+	for para in re.split(r&#x27;[|\n]+&#x27;, str(text)):
+		para = re.sub(r&#x27;(?&lt;=[lL])\.(?=[lL])&#x27;, &#x27;·&#x27;, para)      # il.lusio = il·lusio (como la busqueda de readGEN; misma longitud)
+		last_end, sent = None, True
+		for m in TOKEN.finditer(para):
+			if last_end is not None and re.search(r&#x27;[.!?…:]&#x27;, para[last_end:m.start()]):
+				sent = True
+			out.append((m.group(), norm(m.group()), sent))
+			sent = False
+			last_end = m.end()
+	return out
+
+
+def analyze(text, mode=&#x27;most&#x27;, count=6, minlen=4, stop=&#x27;auto&#x27;, order=&#x27;text&#x27;, seed=0, manual=&#x27;&#x27;):
+	toks = _scan(text)
+	lang = detect_lang([t[1] for t in toks]) if stop == &#x27;auto&#x27; else (stop if stop in STOP else &#x27;none&#x27;)
+	sw = STOP.get(lang, frozenset())
+	stats = {}
+	for i, (surf, n, sent) in enumerate(toks):
+		if len(n.replace(&#x27;·&#x27;, &#x27;&#x27;)) &lt; minlen or n in sw:
+			continue
+		s = stats.get(n)
+		if s is None:
+			s = stats[n] = {&#x27;n&#x27;: 0, &#x27;first&#x27;: i, &#x27;cap&#x27;: 0, &#x27;mid&#x27;: 0, &#x27;forms&#x27;: Counter()}
+		s[&#x27;n&#x27;] += 1
+		s[&#x27;forms&#x27;][surf.casefold()] += 1
+		if not sent:                       # a mitad de frase: ahi la mayuscula dice algo
+			s[&#x27;mid&#x27;] += 1
+			if surf[:1].isupper():
+				s[&#x27;cap&#x27;] += 1
+	keys = list(stats)
+	L = lambda k: len(k.replace(&#x27;·&#x27;, &#x27;&#x27;))
+	if mode == &#x27;most&#x27;:
+		keys.sort(key=lambda k: (-stats[k][&#x27;n&#x27;], -L(k), stats[k][&#x27;first&#x27;]))
+	elif mode == &#x27;least&#x27;:                   # las mas raras; entre las que empatan (casi todas salen una vez), al azar segun Seed
+		rnd = random.Random(int(seed))
+		tie = {k: rnd.random() for k in keys}
+		keys.sort(key=lambda k: (stats[k][&#x27;n&#x27;], tie[k]))
+	elif mode == &#x27;longest&#x27;:
+		keys.sort(key=lambda k: (-L(k), stats[k][&#x27;first&#x27;]))
+	elif mode == &#x27;names&#x27;:
+		keys = [k for k in keys if stats[k][&#x27;cap&#x27;] &gt; 0 and stats[k][&#x27;cap&#x27;] * 2 &gt;= stats[k][&#x27;mid&#x27;]]
+		keys.sort(key=lambda k: (-stats[k][&#x27;cap&#x27;], stats[k][&#x27;first&#x27;]))
+	elif mode == &#x27;random&#x27;:
+		random.Random(int(seed)).shuffle(keys)
+	picked = keys[:max(0, int(count))]
+	if order == &#x27;text&#x27;:
+		picked.sort(key=lambda k: stats[k][&#x27;first&#x27;])
+	elif order == &#x27;shuffle&#x27;:
+		random.Random(int(seed) + 7919).shuffle(picked)
+	mine = [t.strip() for t in str(manual).split(&#x27;|&#x27;) if t.strip()]
+	have = {norm(t) for t in mine}
+	terms = mine + [stats[k][&#x27;forms&#x27;].most_common(1)[0][0] for k in picked if k not in have]
+	return terms, {&#x27;lang&#x27;: lang, &#x27;words&#x27;: len(toks), &#x27;candidates&#x27;: len(stats), &#x27;picked&#x27;: len(picked)}
+</pre></details><details class="fold src" id="src-exec_auto"><summary><code>exec_auto</code> <small>python · 30 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python"># exec_auto: Execute DAT con Frame Start encendido solo mientras Auto esta On (lo enciende core.auto_set).
+def onStart():
+	op(&#x27;core&#x27;).module.auto_set(parent())
+	return
+
+def onCreate():
+	return
+
+def onExit():
+	return
+
+def onFrameStart(frame):
+	op(&#x27;core&#x27;).module.auto_tick(parent())
+	return
+
+def onFrameEnd(frame):
+	return
+
+def onPlayStateChange(state):
+	return
+
+def onDeviceChange():
+	return
+
+def onProjectPreSave():
+	return
+
+def onProjectPostSave():
+	return
+</pre></details><details class="fold src" id="src-exec_poll"><summary><code>exec_poll</code> <small>python · 33 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python">def onStart():
+	comp = parent()
+	comp.op(&#x27;core&#x27;).module.refresh_menus(comp)
+	return
+
+def onCreate():
+	comp = parent()
+	comp.op(&#x27;core&#x27;).module.refresh_menus(comp)
+	return
+
+def onExit():
+	return
+
+def onFrameStart(frame):
+	# encendido solo mientras hay una descarga en curso (core.request lo enciende y core.poll lo apaga)
+	op(&#x27;core&#x27;).module.poll(parent())
+	return
+
+def onFrameEnd(frame):
+	return
+
+def onPlayStateChange(state):
+	return
+
+def onDeviceChange():
+	return
+
+def onProjectPreSave():
+	return
+
+def onProjectPostSave():
+	return
+</pre></details><details class="fold src" id="src-prov_local"><summary><code>prov_local</code> <small>python · 61 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python"># prov_local: textos propios. Un archivo .txt / .md, una carpeta (cada archivo es un elemento: Next / Prev / Random pasan de uno
+# a otro), varios separados por |, o el portapapeles. Sin credito (es tu texto). Se lee en el hilo principal (es instantaneo).
+import os, re
+
+LABEL = &#x27;Local file / Clipboard&#x27;
+ORDER = 20
+THREADED = False
+QUERY_PAR = &#x27;File&#x27;
+MODES = [(&#x27;file&#x27;, &#x27;File or folder&#x27;), (&#x27;clipboard&#x27;, &#x27;Clipboard&#x27;)]
+LICENSE = &#x27;&#x27;
+EXTS = (&#x27;.txt&#x27;, &#x27;.md&#x27;)
+
+
+def items(mode, query, ctx):
+	if mode == &#x27;clipboard&#x27;:
+		return [&#x27;&#x27;]
+	out = []
+	for part in str(query).split(&#x27;|&#x27;):
+		part = part.strip().strip(&#x27;&quot;&#x27;)
+		if not part:
+			continue
+		if os.path.isdir(part):
+			out += [os.path.join(part, f) for f in sorted(os.listdir(part)) if f.lower().endswith(EXTS)]
+		else:
+			out.append(part)
+	return out
+
+
+def _read(path):
+	for enc in (&#x27;utf-8-sig&#x27;, &#x27;cp1252&#x27;):
+		try:
+			with open(path, encoding=enc) as f:
+				return f.read()
+		except UnicodeDecodeError:
+			continue
+	with open(path, encoding=&#x27;latin-1&#x27;) as f:
+		return f.read()
+
+
+def _clean_md(text):
+	out = []
+	for ln in text.split(&#x27;\n&#x27;):
+		ln = re.sub(r&#x27;^\s*(#{1,6}\s+|&gt;\s?|[-*+]\s+)&#x27;, &#x27;&#x27;, ln)
+		ln = ln.replace(&#x27;**&#x27;, &#x27;&#x27;).replace(&#x27;__&#x27;, &#x27;&#x27;).replace(&#x27;`&#x27;, &#x27;&#x27;)
+		out.append(ln)
+	return &#x27;\n&#x27;.join(out)
+
+
+def get(mode, item, lang, length, ctx):
+	if mode == &#x27;clipboard&#x27;:
+		t = ctx.get(&#x27;clipboard&#x27;, &#x27;&#x27;)
+		if not t.strip():
+			raise RuntimeError(&#x27;the clipboard is empty&#x27;)
+		return {&#x27;title&#x27;: &#x27;clipboard&#x27;, &#x27;text&#x27;: t, &#x27;lang&#x27;: &#x27;&#x27;, &#x27;credit&#x27;: &#x27;&#x27;, &#x27;license&#x27;: &#x27;&#x27;, &#x27;url&#x27;: &#x27;&#x27;}
+	if not os.path.isfile(item):
+		raise RuntimeError(&#x27;file not found: %s&#x27; % item)
+	text = _read(item)
+	if item.lower().endswith(&#x27;.md&#x27;):
+		text = _clean_md(text)
+	return {&#x27;title&#x27;: os.path.splitext(os.path.basename(item))[0], &#x27;text&#x27;: text, &#x27;lang&#x27;: &#x27;&#x27;, &#x27;credit&#x27;: &#x27;&#x27;, &#x27;license&#x27;: &#x27;&#x27;, &#x27;url&#x27;: &#x27;&#x27;}
+</pre></details><details class="fold src" id="src-parexec_source"><summary><code>parexec_source</code> <small>python · 49 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python">def onValueChange(par, prev):
+	comp = par.owner
+	core = op(&#x27;core&#x27;).module
+	if par.name == &#x27;Provider&#x27;:
+		core.refresh_menus(comp)
+		core.reset_index(comp)
+	elif par.name in (&#x27;Mode&#x27;, &#x27;Query&#x27;, &#x27;File&#x27;, &#x27;Date&#x27;):
+		core.reset_index(comp)
+	elif par.name == &#x27;Auto&#x27;:
+		core.auto_set(comp)
+	elif par.name == &#x27;Autoevery&#x27;:
+		comp.store(&#x27;sc_turn&#x27;, None)
+	elif par.name in core.TERMS_PARS:                       # recalcula los destacados con lo que ya hay en el Target
+		if par.name != &#x27;Termsmode&#x27; or par.eval() != &#x27;manual&#x27;:
+			core.analyze_now(comp)
+	return
+
+def onPulse(par):
+	comp = par.owner
+	core = op(&#x27;core&#x27;).module
+	if par.name == &#x27;Fetch&#x27;:
+		core.request(comp)
+	elif par.name == &#x27;Next&#x27;:
+		core.step(comp, 1)
+	elif par.name == &#x27;Prev&#x27;:
+		core.step(comp, -1)
+	elif par.name == &#x27;Random&#x27;:
+		core.pick_random(comp)
+	elif par.name == &#x27;Analyze&#x27;:
+		core.analyze_now(comp)
+	elif par.name == &#x27;Reroll&#x27;:
+		core.analyze_now(comp, reroll=True)
+	return
+
+def onValuesChanged(changes):
+	return
+
+def onExpressionChange(par, val, prev):
+	return
+
+def onExportChange(par, val, prev):
+	return
+
+def onEnableChange(par, val, prev):
+	return
+
+def onModeChange(par, val, prev):
+	return
+</pre></details><details class="fold src" id="src-prov_wikipedia"><summary><code>prov_wikipedia</code> <small>python · 187 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python"># prov_wikipedia: Viquipedia / Wikipedia (ca / es / en) por la API publica (action=query). Texto CC BY-SA 4.0: se muestra el credito.
+# Modos: article (titulo, o varios separados por |), random (articulo al azar con un minimo de caracteres en su introduccion) y
+# events / births / deaths (efemerides del dia: Query vacio = hoy, o MM-DD / DD-MM; una muestra al azar de lineas ordenadas por año).
+# Efemerides: es y en por la API REST (feed/onthisday); ca no la tiene (404) y se lee el articulo del dia (&quot;15 de desembre&quot;).
+# Length: summary = la introduccion (antes del primer apartado) · full = el articulo entero sin titulos de apartado.
+# Corre en un hilo: Python puro, sin tocar TouchDesigner; la red va por ctx[&#x27;http&#x27;] (core.http_get).
+import json, re, time, random
+from urllib.parse import urlencode
+
+LABEL = &#x27;Wikipedia / Viquipèdia&#x27;
+ORDER = 10
+THREADED = True
+QUERY_PAR = &#x27;Query&#x27;
+QUERY_PARS = {&#x27;events&#x27;: &#x27;Date&#x27;, &#x27;births&#x27;: &#x27;Date&#x27;, &#x27;deaths&#x27;: &#x27;Date&#x27;}     # efemerides: campo Date (vacio = hoy)
+MODES = [(&#x27;article&#x27;, &#x27;Article&#x27;), (&#x27;random&#x27;, &#x27;Random article&#x27;), (&#x27;events&#x27;, &#x27;On this day: events&#x27;), (&#x27;births&#x27;, &#x27;On this day: births&#x27;), (&#x27;deaths&#x27;, &#x27;On this day: deaths&#x27;)]
+LICENSE = &#x27;CC BY-SA 4.0&#x27;
+LANGS = (&#x27;ca&#x27;, &#x27;es&#x27;, &#x27;en&#x27;)
+NAMES = {&#x27;ca&#x27;: &#x27;Viquipèdia&#x27;, &#x27;es&#x27;: &#x27;Wikipedia&#x27;, &#x27;en&#x27;: &#x27;Wikipedia&#x27;}
+PROPS = {&#x27;prop&#x27;: &#x27;extracts|info|pageprops&#x27;, &#x27;inprop&#x27;: &#x27;url&#x27;, &#x27;ppprop&#x27;: &#x27;disambiguation&#x27;, &#x27;exsectionformat&#x27;: &#x27;wiki&#x27;}
+HEADING = re.compile(r&#x27;^=+\s*.*?\s*=+\s*$&#x27;, re.M)
+
+
+DAY_MODES = (&#x27;events&#x27;, &#x27;births&#x27;, &#x27;deaths&#x27;)
+MONTHS = {&#x27;ca&#x27;: [&#x27;gener&#x27;, &#x27;febrer&#x27;, &#x27;març&#x27;, &#x27;abril&#x27;, &#x27;maig&#x27;, &#x27;juny&#x27;, &#x27;juliol&#x27;, &#x27;agost&#x27;, &#x27;setembre&#x27;, &#x27;octubre&#x27;, &#x27;novembre&#x27;, &#x27;desembre&#x27;],
+		  &#x27;es&#x27;: [&#x27;enero&#x27;, &#x27;febrero&#x27;, &#x27;marzo&#x27;, &#x27;abril&#x27;, &#x27;mayo&#x27;, &#x27;junio&#x27;, &#x27;julio&#x27;, &#x27;agosto&#x27;, &#x27;septiembre&#x27;, &#x27;octubre&#x27;, &#x27;noviembre&#x27;, &#x27;diciembre&#x27;],
+		  &#x27;en&#x27;: [&#x27;January&#x27;, &#x27;February&#x27;, &#x27;March&#x27;, &#x27;April&#x27;, &#x27;May&#x27;, &#x27;June&#x27;, &#x27;July&#x27;, &#x27;August&#x27;, &#x27;September&#x27;, &#x27;October&#x27;, &#x27;November&#x27;, &#x27;December&#x27;]}
+SECTION = {&#x27;events&#x27;: (&#x27;esdeveniments&#x27;, &#x27;acontecimientos&#x27;, &#x27;events&#x27;), &#x27;births&#x27;: (&#x27;naixements&#x27;, &#x27;nacimientos&#x27;, &#x27;births&#x27;),
+		   &#x27;deaths&#x27;: (&#x27;necrologiques&#x27;, &#x27;fallecimientos&#x27;, &#x27;deaths&#x27;)}
+CHARS = 2400      # lo que se toma de la lista del dia (lineas al azar, luego ordenadas por año)
+
+
+def items(mode, query, ctx):
+	if mode == &#x27;article&#x27;:
+		return [t.strip() for t in str(query).split(&#x27;|&#x27;) if t.strip()]
+	if mode in DAY_MODES:
+		return [t.strip() for t in str(query).split(&#x27;|&#x27;) if t.strip()] or [&#x27;&#x27;]
+	return [&#x27;&#x27;]
+
+
+def _day(q):
+	&quot;&quot;&quot;&#x27;&#x27; -&gt; hoy; &#x27;MM-DD&#x27; o &#x27;DD/MM&#x27; -&gt; (mes, dia).&quot;&quot;&quot;
+	q = str(q).strip()
+	if not q:
+		t = time.localtime()
+		return t.tm_mon, t.tm_mday
+	m = re.match(r&#x27;^(\d{1,2})[-/. ](\d{1,2})$&#x27;, q)
+	if not m:
+		raise RuntimeError(&#x27;Date must look like MM-DD (e.g. 12-15), or be empty for today&#x27;)
+	a, b = int(m.group(1)), int(m.group(2))
+	if a &gt; 12 and b &lt;= 12:
+		a, b = b, a
+	if not (1 &lt;= a &lt;= 12 and 1 &lt;= b &lt;= 31):
+		raise RuntimeError(&#x27;not a valid day: %s&#x27; % q)
+	return a, b
+
+
+def _sample(lines, limit):
+	&quot;&quot;&quot;Lineas (año, texto) al azar hasta ~limit caracteres, en orden cronologico.&quot;&quot;&quot;
+	pool = list(lines)
+	random.shuffle(pool)
+	out, n = [], 0
+	for y, t in pool:
+		if n + len(t) + 8 &gt; limit and out:
+			continue
+		out.append((y, t))
+		n += len(t) + 8
+	out.sort(key=lambda x: x[0])
+	return [&#x27;%s \u2014 %s&#x27; % (y, t) for y, t in out]
+
+
+def _clean(t):
+	return re.sub(r&#x27;\s+&#x27;, &#x27; &#x27;, re.sub(r&#x27;\[\d+\]&#x27;, &#x27;&#x27;, str(t))).strip()
+
+
+def _nomark(s):
+	import unicodedata
+	return &#x27;&#x27;.join(c for c in unicodedata.normalize(&#x27;NFKD&#x27;, s) if not unicodedata.combining(c)).casefold()
+
+
+def _rest_day(http, lang, kind, mm, dd):
+	d = json.loads(http(&#x27;https://%s.wikipedia.org/api/rest_v1/feed/onthisday/%s/%02d/%02d&#x27; % (lang, kind, mm, dd), 15))
+	rows = []
+	for e in d.get(kind, []):
+		t = _clean(e.get(&#x27;text&#x27;, &#x27;&#x27;))
+		y = e.get(&#x27;year&#x27;)
+		if t and isinstance(y, int):
+			rows.append((y, t))
+	return rows
+
+
+def _page_day(http, lang, kind, mm, dd):
+	&quot;&quot;&quot;Catalan (sin API de efemerides): la seccion del articulo del dia. Lineas &#x27;AAAA - texto&#x27; o &#x27;AAAA, texto&#x27;.&quot;&quot;&quot;
+	title = &#x27;%d de %s&#x27; % (dd, MONTHS[&#x27;ca&#x27;][mm - 1]) if MONTHS[&#x27;ca&#x27;][mm - 1][0] not in &#x27;aeiou&#x27; else &quot;%d d&#x27;%s&quot; % (dd, MONTHS[&#x27;ca&#x27;][mm - 1])
+	pages = _query(http, lang, {&#x27;titles&#x27;: title, &#x27;redirects&#x27;: 1})
+	if not pages or pages[0].get(&#x27;missing&#x27;):
+		raise RuntimeError(&#x27;day page not found: %s&#x27; % title)
+	text = pages[0].get(&#x27;extract&#x27;, &#x27;&#x27;) or &#x27;&#x27;
+	want = SECTION[kind]
+	body, on = [], False
+	for ln in text.split(&#x27;\n&#x27;):
+		h = re.match(r&#x27;^=+\s*(.*?)\s*=+\s*$&#x27;, ln)
+		if h:
+			on = _nomark(h.group(1)) in want
+			continue
+		if on:
+			body.append(ln)
+	rows = []
+	for ln in body:
+		m = re.match(r&#x27;^\s*(\d{1,4})\s*(?:[-\u2013\u2014,:])\s*(.+)$&#x27;, ln)
+		if m and m.group(2).strip():
+			rows.append((int(m.group(1)), _clean(m.group(2))))
+	return rows, title
+
+
+def _day_result(http, lang, kind, query):
+	mm, dd = _day(query)
+	if lang == &#x27;ca&#x27;:
+		rows, title = _page_day(http, lang, kind, mm, dd)
+	else:
+		rows = _rest_day(http, lang, kind, mm, dd)
+		title = &#x27;%d %s&#x27; % (dd, MONTHS[lang][mm - 1]) if lang == &#x27;es&#x27; else &#x27;%s %d&#x27; % (MONTHS[lang][mm - 1], dd)
+		if lang == &#x27;es&#x27;:
+			title = &#x27;%d de %s&#x27; % (dd, MONTHS[&#x27;es&#x27;][mm - 1])
+	if not rows:
+		raise RuntimeError(&#x27;no %s found for %s&#x27; % (kind, title))
+	lines = _sample(rows, CHARS)
+	return {&#x27;title&#x27;: title, &#x27;text&#x27;: &#x27;\n&#x27;.join(lines), &#x27;lang&#x27;: lang, &#x27;credit&#x27;: &#x27;%s: %s&#x27; % (NAMES.get(lang, &#x27;Wikipedia&#x27;), title),
+			&#x27;license&#x27;: LICENSE, &#x27;url&#x27;: &#x27;https://%s.wikipedia.org/wiki/%s&#x27; % (lang, title.replace(&#x27; &#x27;, &#x27;_&#x27;))}
+
+
+def _query(http, lang, extra):
+	q = {&#x27;action&#x27;: &#x27;query&#x27;, &#x27;explaintext&#x27;: 1, &#x27;format&#x27;: &#x27;json&#x27;, &#x27;formatversion&#x27;: 2}
+	q.update(PROPS)
+	q.update(extra)
+	d = json.loads(http(&#x27;https://%s.wikipedia.org/w/api.php?%s&#x27; % (lang, urlencode(q))))
+	return d.get(&#x27;query&#x27;, {}).get(&#x27;pages&#x27;, [])
+
+
+def _page(pg, lang):
+	&quot;&quot;&quot;Pagina de la API -&gt; resultado; RuntimeError si no existe, es de desambiguacion o no tiene texto.&quot;&quot;&quot;
+	title = pg.get(&#x27;title&#x27;, &#x27;&#x27;)
+	if pg.get(&#x27;missing&#x27;) or pg.get(&#x27;invalid&#x27;):
+		raise RuntimeError(&#x27;article not found: %s&#x27; % title)
+	if &#x27;disambiguation&#x27; in (pg.get(&#x27;pageprops&#x27;) or {}):
+		raise RuntimeError(&#x27;%s is a disambiguation page&#x27; % title)
+	text = HEADING.sub(&#x27;&#x27;, pg.get(&#x27;extract&#x27;, &#x27;&#x27;) or &#x27;&#x27;)
+	if not text.strip():
+		raise RuntimeError(&#x27;%s has no text&#x27; % title)
+	return {&#x27;title&#x27;: title, &#x27;text&#x27;: text, &#x27;lang&#x27;: lang, &#x27;credit&#x27;: &#x27;%s: %s&#x27; % (NAMES.get(lang, &#x27;Wikipedia&#x27;), title),
+			&#x27;license&#x27;: LICENSE, &#x27;url&#x27;: pg.get(&#x27;fullurl&#x27;, &#x27;&#x27;)}
+
+
+def _article(http, lang, title, length):
+	extra = {&#x27;titles&#x27;: title, &#x27;redirects&#x27;: 1}
+	if length == &#x27;summary&#x27;:
+		extra[&#x27;exintro&#x27;] = 1
+	pages = _query(http, lang, extra)
+	if not pages:
+		raise RuntimeError(&#x27;article not found: %s&#x27; % title)
+	return _page(pages[0], lang)
+
+
+def get(mode, item, lang, length, ctx):
+	lang = lang if lang in LANGS else &#x27;en&#x27;
+	http = ctx[&#x27;http&#x27;]
+	if mode in DAY_MODES:
+		return _day_result(http, lang, mode, item)
+	if mode != &#x27;random&#x27;:
+		return _article(http, lang, item, length)
+	minc = max(0, int(ctx.get(&#x27;minchars&#x27;, 0)))
+	for k in range(3):
+		if k:
+			time.sleep(0.4)          # sin rafagas: Wikipedia limita a los clientes rapidos (429)
+		# 20 candidatos con su introduccion en UNA peticion; el minimo se mide sobre la introduccion
+		ok = []
+		for pg in _query(http, lang, {&#x27;generator&#x27;: &#x27;random&#x27;, &#x27;grnnamespace&#x27;: 0, &#x27;grnlimit&#x27;: 20, &#x27;exlimit&#x27;: 20, &#x27;exintro&#x27;: 1}):
+			try:
+				r = _page(pg, lang)
+			except RuntimeError:
+				continue
+			if len(r[&#x27;text&#x27;]) &gt;= max(minc, 1):
+				ok.append(r)
+		if ok:
+			r = random.choice(ok)
+			return r if length == &#x27;summary&#x27; else _article(http, lang, r[&#x27;title&#x27;], &#x27;full&#x27;)
+	raise RuntimeError(&#x27;no random article with at least %d characters (lower Random Min Chars)&#x27; % minc)
+</pre></details><details class="fold src" id="src-prov_wikisource"><summary><code>prov_wikisource</code> <small>python · 138 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python"># prov_wikisource: Viquitexts / Wikisource (ca / es / en): literatura y textos historicos de dominio publico.
+# Modos: page (titulo de una pagina de texto, o varios separados por |), search (busca en el archivo y toma una pagina al azar de los
+# resultados) y random (pagina al azar con un minimo de caracteres). Se lee el texto ya montado (action=parse) sin cabeceras ni
+# notas de la edicion. Los textos son de dominio publico; la transcripcion es de Wikisource (CC BY-SA 4.0): se muestra el credito.
+# Corre en un hilo: Python puro, la red va por ctx[&#x27;http&#x27;].
+import json, re, time, random
+from html.parser import HTMLParser
+from urllib.parse import urlencode
+
+LABEL = &#x27;Viquitexts / Wikisource&#x27;
+ORDER = 15
+THREADED = True
+QUERY_PAR = &#x27;Query&#x27;
+MODES = [(&#x27;page&#x27;, &#x27;Page&#x27;), (&#x27;search&#x27;, &#x27;Search (random hit)&#x27;), (&#x27;random&#x27;, &#x27;Random page&#x27;)]
+LICENSE = &#x27;Public domain · CC BY-SA 4.0&#x27;
+LANGS = (&#x27;ca&#x27;, &#x27;es&#x27;, &#x27;en&#x27;)
+NAMES = {&#x27;ca&#x27;: &#x27;Viquitexts&#x27;, &#x27;es&#x27;: &#x27;Wikisource&#x27;, &#x27;en&#x27;: &#x27;Wikisource&#x27;}
+
+SKIP_CLASS = (&#x27;noprint&#x27;, &#x27;ws-noexport&#x27;, &#x27;mw-editsection&#x27;, &#x27;reference&#x27;, &#x27;mw-empty-elt&#x27;, &#x27;toc&#x27;, &#x27;navbox&#x27;, &#x27;metadata&#x27;, &#x27;ambox&#x27;,
+			  &#x27;headertemplate&#x27;, &#x27;footertemplate&#x27;, &#x27;wsbox&#x27;, &#x27;prp-page-qualityheader&#x27;, &#x27;pagenum&#x27;, &#x27;ws-pagenum&#x27;)
+SKIP_ID = (&#x27;headerContainer&#x27;, &#x27;footerContainer&#x27;, &#x27;headertemplate&#x27;, &#x27;footertemplate&#x27;, &#x27;toc&#x27;)
+SKIP_TAG = (&#x27;style&#x27;, &#x27;script&#x27;, &#x27;table&#x27;, &#x27;sup&#x27;, &#x27;noscript&#x27;)
+BLOCK = (&#x27;p&#x27;, &#x27;div&#x27;, &#x27;li&#x27;, &#x27;h1&#x27;, &#x27;h2&#x27;, &#x27;h3&#x27;, &#x27;h4&#x27;, &#x27;h5&#x27;, &#x27;h6&#x27;, &#x27;dd&#x27;, &#x27;dt&#x27;, &#x27;tr&#x27;, &#x27;blockquote&#x27;, &#x27;br&#x27;)
+
+
+class _Text(HTMLParser):
+	def __init__(self):
+		super().__init__(convert_charrefs=True)
+		self.out = []
+		self.stack = []              # (tag, saltado)
+		self.skip = 0
+
+	def handle_starttag(self, tag, attrs):
+		a = dict(attrs)
+		void = tag in (&#x27;br&#x27;, &#x27;hr&#x27;, &#x27;img&#x27;, &#x27;meta&#x27;, &#x27;link&#x27;, &#x27;input&#x27;)
+		if tag in BLOCK:
+			self.out.append(&#x27;\n&#x27;)
+		if void:
+			return
+		cls = (a.get(&#x27;class&#x27;) or &#x27;&#x27;).split()
+		bad = tag in SKIP_TAG or any(c in SKIP_CLASS for c in cls) or a.get(&#x27;id&#x27;) in SKIP_ID or &#x27;display:none&#x27; in (a.get(&#x27;style&#x27;) or &#x27;&#x27;).replace(&#x27; &#x27;, &#x27;&#x27;)
+		self.stack.append((tag, bad))
+		if bad:
+			self.skip += 1
+
+	def handle_startendtag(self, tag, attrs):
+		if tag in BLOCK:
+			self.out.append(&#x27;\n&#x27;)
+
+	def handle_endtag(self, tag):
+		if tag in BLOCK:
+			self.out.append(&#x27;\n&#x27;)
+		for k in range(len(self.stack) - 1, -1, -1):          # cierra hasta la etiqueta que coincide (HTML sin cerrar)
+			if self.stack[k][0] == tag:
+				for t, bad in self.stack[k:]:
+					if bad:
+						self.skip -= 1
+				del self.stack[k:]
+				break
+
+	def handle_data(self, data):
+		if not self.skip:
+			self.out.append(data)
+
+
+def clean(html):
+	p = _Text()
+	p.feed(html)
+	s = &#x27;&#x27;.join(p.out).replace(&#x27;\xa0&#x27;, &#x27; &#x27;).replace(&#x27;\u017f&#x27;, &#x27;s&#x27;)      # la s larga de las ediciones antiguas no esta en la mayoria de fuentes
+	lines = [re.sub(r&#x27;[ \t]+&#x27;, &#x27; &#x27;, x).strip() for x in s.split(&#x27;\n&#x27;)]
+	out = []
+	for x in lines:
+		if not x:
+			continue
+		if re.match(r&#x27;^(Baixa com a|Descargar como|Download as|Obtingut de|Obtenido de|Retrieved from|Categor[iíy]a?s?:|Categories:)&#x27;, x):
+			continue
+		out.append(x)
+	return &#x27;\n&#x27;.join(out)
+
+
+def items(mode, query, ctx):
+	if mode == &#x27;page&#x27;:
+		return [t.strip() for t in str(query).split(&#x27;|&#x27;) if t.strip()]
+	if mode == &#x27;search&#x27;:
+		return [str(query).strip()] if str(query).strip() else []
+	return [&#x27;&#x27;]
+
+
+def _api(http, lang, q):
+	q = dict(q, format=&#x27;json&#x27;, formatversion=2)
+	return json.loads(http(&#x27;https://%s.wikisource.org/w/api.php?%s&#x27; % (lang, urlencode(q)), 15))
+
+
+def _read(http, lang, title):
+	d = _api(http, lang, {&#x27;action&#x27;: &#x27;parse&#x27;, &#x27;prop&#x27;: &#x27;text&#x27;, &#x27;redirects&#x27;: 1, &#x27;disableeditsection&#x27;: 1, &#x27;page&#x27;: title})
+	if &#x27;error&#x27; in d:
+		raise RuntimeError(&#x27;page not found: %s&#x27; % title)
+	pg = d.get(&#x27;parse&#x27;, {})
+	text = clean(pg.get(&#x27;text&#x27;, &#x27;&#x27;))
+	t = pg.get(&#x27;title&#x27;, title)
+	url = &#x27;https://%s.wikisource.org/wiki/%s&#x27; % (lang, t.replace(&#x27; &#x27;, &#x27;_&#x27;))
+	return {&#x27;title&#x27;: t, &#x27;text&#x27;: text, &#x27;lang&#x27;: lang, &#x27;credit&#x27;: &#x27;%s: %s&#x27; % (NAMES.get(lang, &#x27;Wikisource&#x27;), t), &#x27;license&#x27;: LICENSE, &#x27;url&#x27;: url}
+
+
+def get(mode, item, lang, length, ctx):
+	lang = lang if lang in LANGS else &#x27;ca&#x27;
+	http = ctx[&#x27;http&#x27;]
+	minc = max(1, int(ctx.get(&#x27;minchars&#x27;, 0)))
+	if mode not in (&#x27;page&#x27;, &#x27;search&#x27;, &#x27;random&#x27;):
+		raise RuntimeError(&#x27;unknown mode: %s&#x27; % mode)
+	if mode == &#x27;page&#x27;:
+		r = _read(http, lang, item)
+		if not r[&#x27;text&#x27;].strip():
+			raise RuntimeError(&#x27;%s has no text (maybe an index page: try one of its chapters)&#x27; % r[&#x27;title&#x27;])
+		return r
+	if mode == &#x27;search&#x27;:
+		d = _api(http, lang, {&#x27;action&#x27;: &#x27;query&#x27;, &#x27;list&#x27;: &#x27;search&#x27;, &#x27;srsearch&#x27;: item, &#x27;srnamespace&#x27;: 0, &#x27;srlimit&#x27;: 20, &#x27;srprop&#x27;: &#x27;size|wordcount&#x27;})
+		hits = [h[&#x27;title&#x27;] for h in d.get(&#x27;query&#x27;, {}).get(&#x27;search&#x27;, []) if h.get(&#x27;wordcount&#x27;, 0) * 5 &gt;= minc]
+		if not hits:
+			raise RuntimeError(&#x27;no page found for &quot;%s&quot; with enough text (lower Random Min Chars?)&#x27; % item)
+		cand = random.sample(hits, min(4, len(hits)))
+	else:
+		cand = []
+		d = _api(http, lang, {&#x27;action&#x27;: &#x27;query&#x27;, &#x27;list&#x27;: &#x27;random&#x27;, &#x27;rnnamespace&#x27;: 0, &#x27;rnlimit&#x27;: 12})
+		cand = [h[&#x27;title&#x27;] for h in d.get(&#x27;query&#x27;, {}).get(&#x27;random&#x27;, [])]
+	last = None
+	for k, t in enumerate(cand[:6]):
+		if k:
+			time.sleep(0.4)
+		try:
+			r = _read(http, lang, t)
+		except RuntimeError as e:
+			last = e
+			continue
+		if len(r[&#x27;text&#x27;]) &gt;= minc:
+			return r
+	raise RuntimeError(&#x27;no page with at least %d characters found (lower Random Min Chars)&#x27; % minc if last is None else str(last))
+</pre></details></div>
+<div><p class="esn"><span data-l="ca" lang="ca">Aquesta part és en castellà.</span><span data-l="es" lang="es"></span><span data-l="en" lang="en">This part is in Spanish.</span></p>
+<details class="fold "><summary>Decisiones de diseño</summary><div class="in md"><ul><li><b>Proveedores como Text DATs</b> (no un <code>if</code> por fuente): añadir Mastodon, RSS o Gutenberg es un DAT nuevo. Un solo menú <b>Mode</b> que cambia con el proveedor.</li><li><b>Descarga en un hilo</b>, Python puro con la función HTTP en <code>ctx</code>: nada de OPs fuera del hilo principal. Una petición por pulso (Wikipedia limita con 429 las ráfagas de un cliente genérico).</li><li><b>Crédito dentro del texto</b> (Show Credit): la licencia CC BY-SA obliga a atribuir y así el crédito viaja con la imagen.</li><li><b>Sin red, copia de la última descarga</b> (<code>Documentos\l1vmet3s_av\sourceCTRL</code>, <code>.json</code>) solo si el fallo fue de red; un fallo lógico (no existe, mínimo imposible) no la usa.</li><li><b>Terms con un analizador común</b> (<code>termsmod</code>, compartido con textbankCTRL): normaliza como readGEN (sin tildes ni mayúsculas, <code>l·l</code>, apóstrofo separa) para que lo que cuenta aquí sea lo que readGEN encuentra. Manual por defecto: no pisa los Terms de nadie. Si sourceCTRL y textbankCTRL escriben el mismo readGEN, gana el último.</li><li><b>Least Used con desempate al azar</b> (casi todo sale una vez: sin el azar daba lo mismo que Longest). Names exige mayúscula en la mayoría de apariciones a mitad de frase.</li><li><b>Auto con el reloj del Target</b> (<code>lg_beats</code>), como textbankCTRL; al encender espera al siguiente turno y un turno con descarga en curso se pierde.</li><li><b>Efemérides en catalán por el artículo del día</b>: la API <code>feed/onthisday</code> no existe en <code>ca</code> (404). Se lee «15 de desembre» (secciones Esdeveniments / Naixements / Necrològiques) y se toma una muestra al azar ordenada por año.</li><li><b>Un campo por modo</b> (<code>QUERY_PARS</code>): las efemérides leían Query («Barcelona») y daban error de fecha; ahora tienen Date (0.3.1).</li></ul></div></details>
+<details class="fold "><summary>Lo que falló y cómo se arregló</summary><div class="in md"><div class="table-wrap"><table><thead><tr><th>Síntoma</th><th>Causa</th><th>Solución</th></tr></thead><tbody><tr><td><code>certificate has expired</code> con cualquier sitio (curl y el navegador van)</td><td><code>ssl.create_default_context()</code> de TD carga también el almacén de intermedios de Windows y hay uno caducado</td><td>Primero el contexto normal; solo si falla por caducidad, otro con las raíces (<code>ssl.enum_certificates(&#x27;ROOT&#x27;)</code>). La verificación sigue activa</td></tr><tr><td>HTTP 429 en las pruebas</td><td>Wikipedia limita a los clientes rápidos con nombre genérico</td><td>Una petición por pulso; pausas de 5 s en las pruebas</td></tr><tr><td>Wikisource devuelve texto vacío</td><td>Las páginas del archivo son transclusiones: <code>extracts</code> sale vacío</td><td><code>action=parse&amp;prop=text</code> + parser HTML (sin cabeceras, notas, tablas ni <code>noprint</code>)</td></tr><tr><td>Efemérides en catalán: 404</td><td><code>feed/onthisday</code> no existe en <code>ca</code></td><td>Leer el artículo del día y sus secciones</td></tr><tr><td>«On this day» da error de fecha con Query «Barcelona»</td><td>Las efemérides leían Query</td><td>Campo Date y <code>QUERY_PARS</code> por modo (0.3.1)</td></tr><tr><td>El menú Mode no se actualizaba al cambiar Provider en la misma llamada</td><td>El Parameter Execute avisa después de la llamada que cambia el par</td><td>En las pruebas, cambiar Provider y Mode en llamadas distintas</td></tr><tr><td>Least Used salía igual que Longest</td><td>Casi todas las palabras aparecen una vez</td><td>Desempate al azar según Seed (+ Reroll)</td></tr><tr><td>Names metía «ciutat» por «Ciutat Comtal»</td><td>Bastaba una aparición con mayúscula</td><td>Mayúscula en la mayoría de apariciones a mitad de frase</td></tr><tr><td>Se borraron archivos de la caché del autor en una prueba</td><td>Limpieza sin mirar fechas</td><td>Antes de borrar, comprobar la fecha (después, solo 12 archivos de las pruebas)</td></tr></tbody></table></div></div></details>
+<details class="fold "><summary>Cuánto cuesta</summary><div class="in md"><p>Sin coste cuando no hay nada que hacer: <code>exec_poll</code> y <code>exec_auto</code> solo corren mientras hay descarga o Auto On, y no hay Python por frame. Medido con red real: artículo (introducción) 0,2–0,4 s; Wikisource page 0,3–0,6 s, search 0,5–0,6 s, random 0,6–1,9 s; efemérides 0,4–1 s; Random con Min Chars 600, 4–8 s (una petición con 20 candidatos). El análisis de Terms de una introducción de 1 800 caracteres: 1–2,7 ms. La descarga va en el hilo; en el hilo principal solo se escribe el par.</p></div></details>
+</div>
+</div></section>
+<div class="pn"><a class="r-ctrl" href="stepseqCTRL.html">← stepseqCTRL</a><a class="r-ctrl" href="textbankCTRL.html">textbankCTRL →</a></div></div></div></div>
+<script type="application/json" id="mod-data">{"name":"sourceCTRL","ver":"0.3.1","pages":[{"page":"Source","pars":[{"n":"Target","l":"Target (readGEN)","s":"COMP","t":"Target","d":""},{"n":"Provider","l":"Provider","s":"Menu","t":"Provider","sec":1,"d":"wikipedia","m":["Wikipedia / Viquipèdia","Viquitexts / Wikisource","Local file / Clipboard"],"mn":["wikipedia","wikisource","local"]},{"n":"Mode","l":"Mode","s":"Menu","t":"Mode","d":"article","m":["Article","Random article","On this day: events","On this day: births","On this day: deaths"],"mn":["article","random","events","births","deaths"]},{"n":"Lang","l":"Language","s":"Menu","t":"Lang","d":"ca","m":["Català","Castellano","English"],"mn":["ca","es","en"]},{"n":"Query","l":"Article ( title | title )","s":"Str","t":"Query","d":"Barcelona"},{"n":"Date","l":"Date ( MM-DD, empty = today )","s":"Str","t":"Date","d":""},{"n":"File","l":"File / Folder ( path | path )","s":"File","t":"File","d":""},{"n":"Length","l":"Length","s":"Menu","t":"Length","d":"summary","m":["Summary","Full text"],"mn":["summary","full"]},{"n":"Minchars","l":"Random Min Chars","s":"Int","t":"Minchars","d":300,"r":[0.0,3000.0]},{"n":"Fetch","l":"Fetch","s":"Pulse","t":"Fetch","sec":1},{"n":"Prev","l":"Prev","s":"Pulse","t":"Prev"},{"n":"Next","l":"Next","s":"Pulse","t":"Next"},{"n":"Random","l":"Random (from the list)","s":"Pulse","t":"Random"},{"n":"Status","l":"Status","s":"Str","t":"Status","ro":1,"sec":1,"d":""}]},{"page":"Auto","pars":[{"n":"Auto","l":"Auto Change","s":"Toggle","t":"Auto","d":false},{"n":"Autoevery","l":"Every (beats)","s":"Menu","t":"Autoevery","d":"16","m":["1","2","4","8","16","32","64"],"mn":["1","2","4","8","16","32","64"]},{"n":"Autoorder","l":"Order","s":"Menu","t":"Autoorder","d":"next","m":["Next (the list in order)","Random (from the list)"],"mn":["next","random"]}]},{"page":"Highlight","pars":[{"n":"Termsmode","l":"Terms Mode","s":"Menu","t":"Termsmode","d":"manual","m":["Manual (do not touch Terms)","Most Used","Least Used","Longest","Names (capitalized)","Random"],"mn":["manual","most","least","longest","names","random"]},{"n":"Termscount","l":"Count","s":"Int","t":"Termscount","d":6,"r":[1.0,24.0]},{"n":"Termsminlen","l":"Min Length","s":"Int","t":"Termsminlen","d":4,"r":[2.0,10.0]},{"n":"Termsstop","l":"Skip Common Words","s":"Menu","t":"Termsstop","d":"auto","m":["Auto (detect language)","Català","Castellano","English","None"],"mn":["auto","ca","es","en","none"]},{"n":"Termsorder","l":"Order","s":"Menu","t":"Termsorder","d":"text","m":["As in the Text (left to right)","By Score","Shuffle"],"mn":["text","score","shuffle"]},{"n":"Termsseed","l":"Seed","s":"Int","t":"Termsseed","d":0,"r":[0.0,100.0]},{"n":"Reroll","l":"Reroll (Seed + 1)","s":"Pulse","t":"Reroll"},{"n":"Manualterms","l":"Manual Terms ( word | word ), first","s":"Str","t":"Manualterms","sec":1,"d":""},{"n":"Termsauto","l":"Update on Fetch","s":"Toggle","t":"Termsauto","d":true},{"n":"Analyze","l":"Analyze Target Text Now","s":"Pulse","t":"Analyze"},{"n":"Termsout","l":"Terms Written","s":"Str","t":"Termsout","ro":1,"sec":1,"d":""}]},{"page":"Result","pars":[{"n":"Title","l":"Title","s":"Str","t":"Title","ro":1,"d":""},{"n":"Item","l":"Item","s":"Str","t":"Item","ro":1,"d":""},{"n":"Chars","l":"Characters","s":"Str","t":"Chars","ro":1,"d":""},{"n":"Credit","l":"Credit","s":"Str","t":"Credit","ro":1,"d":""},{"n":"Srclicense","l":"Text License","s":"Str","t":"Srclicense","ro":1,"d":""},{"n":"Srcurl","l":"Source URL","s":"Str","t":"Srcurl","ro":1,"d":""}]},{"page":"Options","pars":[{"n":"Showcredit","l":"Show Credit in the Text","s":"Toggle","t":"Showcredit","d":true},{"n":"Trim","l":"Trim to Target Max Chars","s":"Toggle","t":"Trim","d":true},{"n":"Offlinecache","l":"Offline Cache","s":"Toggle","t":"Offlinecache","sec":1,"d":true},{"n":"Cachefolder","l":"Cache Folder (empty = Documents)","s":"Folder","t":"Cachefolder","d":""}]},{"page":"About","pars":[{"n":"Version","l":"Version","s":"Str","t":"Version","ro":1,"d":"0.3.1"},{"n":"Module","l":"Module","s":"Str","t":"Module","ro":1,"d":"sourceCTRL · Módulo 68 · CTRL"},{"n":"Author","l":"Author","s":"Str","t":"Author","ro":1,"sec":1,"d":"l1vmet3s.av"},{"n":"License","l":"License","s":"Str","t":"License","ro":1,"d":"CC BY 4.0 · Creative Commons Attribution 4.0 International"},{"n":"Attribution","l":"Attribution","s":"Str","t":"Attribution","ro":1,"d":"sourceCTRL 0.3.1 by l1vmet3s.av, CC BY 4.0"},{"n":"Licenseurl","l":"License URL","s":"Str","t":"Licenseurl","ro":1,"d":"https://creativecommons.org/licenses/by/4.0/"}]}],"net":[{"n":"core","ty":"textDAT","f":"DAT","x":175,"y":0,"w":130,"h":90},{"n":"out1","ty":"outCHOP","f":"CHOP","x":350,"y":-175,"w":130,"h":90,"i":["const_state"],"e":[["autoexportroot","parent()"]]},{"n":"terms","ty":"textDAT","f":"DAT","x":525,"y":175,"w":130,"h":90},{"n":"exec_auto","ty":"executeDAT","f":"DAT","x":350,"y":-125,"w":130,"h":90,"e":[["fromop","parent()"]]},{"n":"exec_poll","ty":"executeDAT","f":"DAT","x":525,"y":0,"w":130,"h":90,"e":[["fromop","parent()"]]},{"n":"prov_local","ty":"textDAT","f":"DAT","x":350,"y":175,"w":130,"h":90},{"n":"const_state","ty":"constantCHOP","f":"CHOP","x":175,"y":-175,"w":130,"h":90,"e":[["rate","me.time.rate"],["autoexportroot","parent()"]]},{"n":"parexec_source","ty":"parameterexecuteDAT","f":"DAT","x":350,"y":0,"w":130,"h":90,"e":[["fromop","parent()"]],"rf":[".."]},{"n":"prov_wikipedia","ty":"textDAT","f":"DAT","x":525,"y":0,"w":130,"h":90},{"n":"prov_wikisource","ty":"textDAT","f":"DAT","x":525,"y":-125,"w":130,"h":90}],"notes":{"Target":"Módulo que recibe el texto (readGEN); hermano por nombre pelado. Escribe en <code>Target.par.Text<\/code>","Provider":"Los proveedores son Text DATs <code>prov_*<\/code>; el menú se rellena con los que haya","Mode":"Cambia con el proveedor (menú vivo): Wikipedia = article / random / events / births / deaths; Wikisource = page / search / random; Local = file / clipboard","Lang":"ca / es / en","Query":"Título(s) separados por <code>|<\/code> (Wikipedia, Wikisource Page) o texto a buscar (Search); se atenúa en los modos que no lo usan","Date":"<code>MM-DD<\/code> o <code>DD/MM<\/code>; vacío = hoy. Solo en las efemérides (events / births / deaths). Si no es válida, error claro","File":"Archivo, carpeta (solo <code>.txt<\/code> / <code>.md<\/code>, en orden) o lista separada por <code>|<\/code>","Length":"Summary = introducción; Full text = completo (se recorta al Max Chars del Target)","Minchars":"Mínimo de caracteres de un artículo al azar (Random)","Fetch":"Descarga (o lee) lo que dice el panel y lo escribe en el Target","Prev":"Elemento anterior de la lista (varios títulos / archivos)","Next":"Elemento siguiente de la lista","Random":"Uno al azar de la lista","Status":"OK con nº de caracteres y de Terms, o el error en claro","Auto":"Cambia solo cada N beats del reloj del Target (<code>lg_beats<\/code>)","Autoevery":"Beats entre cambios (1–64)","Autoorder":"Next recorre la lista; con un solo elemento (Random, efemérides) vuelve a descargar","Termsmode":"Manual no toca los Terms de readGEN","Termscount":"Cuántos destacados","Termsminlen":"Largo mínimo de palabra","Termsstop":"Palabras vacías: Auto detecta ca / es / en","Termsorder":"Orden en que se escriben","Termsseed":"Semilla de Random y de Least Used (desempate al azar)","Reroll":"Seed + 1 y recalcula","Manualterms":"Van delante y sin repetirse","Termsauto":"Recalcula al descargar","Analyze":"Analiza el Text que tiene ahora el Target (venga de donde venga)","Termsout":"Lo último escrito en <code>Target.Terms<\/code>","Title":"Título de lo cargado","Item":"Nº de elemento / total","Chars":"Caracteres escritos","Credit":"Fuente y autoría de lo cargado","Srclicense":"Licencia del texto (p. ej. CC BY-SA 4.0)","Srcurl":"Dirección de la fuente","Showcredit":"Añade al final del texto una línea <code>— Fuente: …<\/code>","Trim":"Recorta en la última frase al Max Chars del Target; Off = hasta el tope duro de 8000","Offlinecache":"Guarda la última descarga y la usa si no hay red","Cachefolder":"Vacío = <code>Documentos\\l1vmet3s_av\\sourceCTRL<\/code>","Version":"Versión del módulo","Module":"Nombre original del módulo","Author":"Firma","License":"Puedes usarlo, cambiarlo y compartirlo citando a l1vmet3s.av","Attribution":"Texto para citar","Licenseurl":"La licencia entera"},"types":{"constantCHOP":["Números fixos o calculats amb una expressió.","Números fijos o calculados con una expresión.","Fixed numbers, or numbers computed by an expression."],"executeDAT":["Executa Python al començament o al final de cada frame, o en carregar.","Ejecuta Python al principio o al final de cada frame, o al cargar.","Runs Python at the start or end of each frame, or on load."],"outCHOP":["Sortida de números del mòdul.","Salida de números del módulo.","The module's number output."],"parameterexecuteDAT":["Executa Python quan canvia un paràmetre del panell.","Ejecuta Python cuando cambia un parámetro del panel.","Runs Python when a panel parameter changes."],"textDAT":["Text: codi Python, un shader o una nota.","Texto: código Python, un shader o una nota.","Text: Python code, a shader or a note."]}}</script>
+</main>
+<div class="wrap"><footer><span>l1vmet3s.av · <a href="https://www.instagram.com/l1vmet3s.av">Instagram</a> · <a href="https://github.com/l1vmet3s/touchdesigner">GitHub</a></span><span class="cc"><b>CC BY 4.0</b> <span data-l="ca" lang="ca"><a href="https://creativecommons.org/licenses/by/4.0/deed.ca">Creative Commons Reconeixement 4.0</a></span><span data-l="es" lang="es"><a href="https://creativecommons.org/licenses/by/4.0/deed.es">Creative Commons Reconocimiento 4.0</a></span><span data-l="en" lang="en"><a href="https://creativecommons.org/licenses/by/4.0/deed.en">Creative Commons Attribution 4.0</a></span></span></footer></div>
+<script src="docs.js"></script>
+</body>
+</html>

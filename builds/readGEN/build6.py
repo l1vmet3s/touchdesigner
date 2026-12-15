@@ -1,5 +1,5 @@
 # readGEN — build6: preparación para exportar
-# Ejecutar DENTRO de una COPIA de la instancia del autor, sin entradas, al final (build1 → … → build5 → build6). Idempotente.
+# Ejecutar DENTRO de una COPIA de la instancia del autor, sin entradas, al final (build1 → … → build5 → build7 → build6). Idempotente.
 #
 #   - borra los Info DATs y los DATs acoplados sin uso; coloca los build* y comprueba solapes
 #   - default = valor actual (salvo pulsos, solo lectura y expresiones) + defaults fijos
@@ -8,7 +8,7 @@
 # Después, la firma (tools/sign_tox.py): este build rehace About y la borraría.
 
 comp = me.parent()
-VERSION = '1.0.0'
+VERSION = '1.1.0'
 TAG = 'build6'
 
 OP_STYLES = ('OP', 'TOP', 'CHOP', 'SOP', 'DAT', 'COMP', 'MAT', 'POP', 'Object', 'PanelCOMP')
@@ -28,7 +28,7 @@ for o in list(comp.findChildren(depth=None)):
 		print('{}: borro {}'.format(TAG, o.path))
 		o.destroy()
 
-for i, n in enumerate(('build1', 'build2', 'build3', 'build4', 'build5', 'build6')):
+for i, n in enumerate(('build1', 'build2', 'build3', 'build4', 'build5', 'build6', 'build7')):
 	b = comp.op(n)
 	if b is not None:
 		b.nodeX, b.nodeY = -1300, 1100 - i * 150
@@ -55,7 +55,7 @@ for name, label, val in (('Version', 'Version', VERSION),
 	p = pg.appendStr(name, label=label)[0]
 	p.default = p.val = val
 	p.readOnly = True
-order = ['Text', 'Layout', 'Style', 'Highlight', 'Camera', 'Animate', 'Trigger', 'Audio', 'Output', 'About']
+order = ['Text', 'Layout', 'Style', 'Highlight', 'Coverage', 'Camera', 'Animate', 'Trigger', 'Audio', 'Output', 'About']
 have = [x.name for x in comp.customPages]
 try:
 	comp.sortCustomPages(*([n for n in order if n in have] + [n for n in have if n not in order]))
@@ -64,7 +64,8 @@ except Exception as e:
 
 # defaults fijos: fuente que hay en cualquier ordenador (Arial Bold, como typeGEN), sin audio (Audio Off, como toda la librería), vista y cámara neutras, nada animándose
 FIXED = {'Font': 'Arial', 'Typeface': 'Bold', 'Fontfile': '', 'Audio': False, 'Cammode': 'manual', 'Camauto': False, 'Camaudio': False, 'Audiotrig': False, 'Beattrig': False,
-		 'Viewzoom': 1.0, 'Viewx': 0.5, 'Viewy': 0.5}
+		 'Viewzoom': 1.0, 'Viewx': 0.5, 'Viewy': 0.5,
+		 'Covon': False, 'Coverage': 0.5, 'Covkeep': True, 'Covorder': 'random', 'Covseed': 1, 'Covsoft': 0.1, 'Covbeat': False, 'Covevery': '4', 'Covaudio': False}
 for name, v in FIXED.items():
 	p = getattr(comp.par, name, None)
 	if p is None:

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>textbankCTRL · l1vmet3s.av</title>
-<meta name="description" content="An editable bank of texts that feeds the modules with text: next, previous, random or automatic in tempo.">
+<meta name="description" content="An editable bank of texts that feeds several modules at once: choose which module and field gets each part of the text, and change in tempo or on the audio hit.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Redaction+35:ital,wght@0,400;0,700;1,400&family=Datatype:wdth,wght@50..100,100..900&display=swap">
@@ -16,42 +16,46 @@
 <div class="langs" role="group" aria-label="Idioma"><button data-lang="ca">CA</button><button data-lang="es">ES</button><button data-lang="en">EN</button></div></div></div>
 <main>
 <div class="r-ctrl"><header class="wrap mh"><div class="crumb"><a href="index.html"><span data-l="ca" lang="ca">Mòduls</span><span data-l="es" lang="es">Módulos</span><span data-l="en" lang="en">Modules</span></a><span>/</span><a href="index.html?fam=CTRL#moduls">CTRL</a></div>
-<h1>textbank<i>CTRL</i></h1><p class="lead"><span data-l="ca" lang="ca">Un banc de textos editable que alimenta els mòduls amb text: següent, anterior, a l&#x27;atzar o sol a tempo.</span><span data-l="es" lang="es">Un banco de textos editable que alimenta los módulos con texto: siguiente, anterior, al azar o solo a tempo.</span><span data-l="en" lang="en">An editable bank of texts that feeds the modules with text: next, previous, random or automatic in tempo.</span></p>
-<div class="facts"><span>v<b>1.0.1</b></span><span><b>22</b> <span data-l="ca" lang="ca">controls</span><span data-l="es" lang="es">controles</span><span data-l="en" lang="en">controls</span></span><span><b>5</b> <span data-l="ca" lang="ca">operadors</span><span data-l="es" lang="es">operadores</span><span data-l="en" lang="en">operators</span></span><span><b>205</b> <span data-l="ca" lang="ca">línies de codi</span><span data-l="es" lang="es">líneas de código</span><span data-l="en" lang="en">lines of code</span></span><span><b>5</b> KB</span></div><div class="getbar"><a class="btn primary" href="../tox/CTRL/textbankCTRL.tox" download><span data-l="ca" lang="ca">Baixa</span><span data-l="es" lang="es">Descargar</span><span data-l="en" lang="en">Download</span> textbankCTRL.tox</a><a class="btn" href="https://github.com/l1vmet3s/touchdesigner/issues/new?template=bug.yml&amp;title=textbankCTRL:+&amp;module=textbankCTRL&amp;version=1.0.1"><span data-l="ca" lang="ca">Alguna cosa falla?</span><span data-l="es" lang="es">¿Algo falla?</span><span data-l="en" lang="en">Something wrong?</span></a></div></header>
+<h1>textbank<i>CTRL</i></h1><p class="lead"><span data-l="ca" lang="ca">Un banc de textos editable que alimenta diversos mòduls alhora: tria quin mòdul i quin camp rep cada part del text, i canvia a tempo o amb el cop de l&#x27;àudio.</span><span data-l="es" lang="es">Un banco de textos editable que alimenta varios módulos a la vez: elige qué módulo y qué campo recibe cada parte del texto, y cambia a tempo o con el golpe del audio.</span><span data-l="en" lang="en">An editable bank of texts that feeds several modules at once: choose which module and field gets each part of the text, and change in tempo or on the audio hit.</span></p>
+<div class="facts"><span>v<b>1.1.0</b></span><span><b>70</b> <span data-l="ca" lang="ca">controls</span><span data-l="es" lang="es">controles</span><span data-l="en" lang="en">controls</span></span><span><b>27</b> <span data-l="ca" lang="ca">operadors</span><span data-l="es" lang="es">operadores</span><span data-l="en" lang="en">operators</span></span><span><b>624</b> <span data-l="ca" lang="ca">línies de codi</span><span data-l="es" lang="es">líneas de código</span><span data-l="en" lang="en">lines of code</span></span><span><b>26</b> KB</span></div><div class="getbar"><a class="btn primary" href="../tox/CTRL/textbankCTRL.tox" download><span data-l="ca" lang="ca">Baixa</span><span data-l="es" lang="es">Descargar</span><span data-l="en" lang="en">Download</span> textbankCTRL.tox</a><a class="btn" href="news.html#textbankCTRL-1.1.0"><span data-l="ca" lang="ca">Què hi ha de nou</span><span data-l="es" lang="es">Qué hay de nuevo</span><span data-l="en" lang="en">What's new</span></a><a class="btn" href="https://github.com/l1vmet3s/touchdesigner/issues/new?template=bug.yml&amp;title=textbankCTRL:+&amp;module=textbankCTRL&amp;version=1.1.0"><span data-l="ca" lang="ca">Alguna cosa falla?</span><span data-l="es" lang="es">¿Algo falla?</span><span data-l="en" lang="en">Something wrong?</span></a></div></header>
 <div class="wrap mbody"><aside class="rail"><ol><li><a href="#look"><span data-l="ca" lang="ca">Mirar</span><span data-l="es" lang="es">Mirar</span><span data-l="en" lang="en">Look</span></a></li><li><a href="#use"><span data-l="ca" lang="ca">Usar</span><span data-l="es" lang="es">Usar</span><span data-l="en" lang="en">Use</span></a></li><li><a href="#pars"><span data-l="ca" lang="ca">Paràmetres</span><span data-l="es" lang="es">Parámetros</span><span data-l="en" lang="en">Parameters</span></a></li><li><a href="#understand"><span data-l="ca" lang="ca">Entendre</span><span data-l="es" lang="es">Entender</span><span data-l="en" lang="en">Understand</span></a></li><li><a href="#inside"><span data-l="ca" lang="ca">Per dins</span><span data-l="es" lang="es">Por dentro</span><span data-l="en" lang="en">Inside</span></a></li><li><a href="#workshop"><span data-l="ca" lang="ca">Taller</span><span data-l="es" lang="es">Taller</span><span data-l="en" lang="en">Workshop</span></a></li></ol></aside><div>
 <section id="look" aria-label="Look">
-<div class="ports"><ul><li><em><span data-l="ca" lang="ca">sense entrades</span><span data-l="es" lang="es">sin entradas</span><span data-l="en" lang="en">no inputs</span></em></li></ul><div class="bx">textbankCTRL</div><ul class="o"><li><b>out1</b><span class="fm">CHOP</span></li></ul></div></section>
+<div class="mimg tile"><img src="img/textbankCTRL.webp" width="420" height="434" alt="textbankCTRL"></div>
+<div class="ports"><ul><li><b>in1</b><span class="fm">CHOP</span><em>audio</em></li></ul><div class="bx">textbankCTRL</div><ul class="o"><li><b>out1</b><span class="fm">CHOP</span></li></ul></div></section>
 <section id="use"><div class="sec-head"><h2><span data-l="ca" lang="ca">Usar</span><span data-l="es" lang="es">Usar</span><span data-l="en" lang="en">Use</span></h2></div><div class="stackv">
-<div class="try"><b><span data-l="ca" lang="ca">Prova això</span><span data-l="es" lang="es">Prueba esto</span><span data-l="en" lang="en">Try this</span></b><p><span data-l="ca" lang="ca">Dona pesos molt diferents a dues frases i prem <code>Random</code> unes quantes vegades.</span><span data-l="es" lang="es">Da pesos muy distintos a dos frases y pulsa <code>Random</code> unas cuantas veces.</span><span data-l="en" lang="en">Give two phrases very different weights and press <code>Random</code> a few times.</span></p></div>
+<div class="try"><b><span data-l="ca" lang="ca">Prova això</span><span data-l="es" lang="es">Prueba esto</span><span data-l="en" lang="en">Try this</span></b><p><span data-l="ca" lang="ca">A <code>Outputs</code>, afegeix una destinació amb <code>Send</code> = <code>Phrase N</code> cap a un altre mòdul i prem <code>Next</code>.</span><span data-l="es" lang="es">En <code>Outputs</code>, añade un destino con <code>Send</code> = <code>Phrase N</code> hacia otro módulo y pulsa <code>Next</code>.</span><span data-l="en" lang="en">In <code>Outputs</code>, add a destination with <code>Send</code> = <code>Phrase N</code> to another module and press <code>Next</code>.</span></p></div>
 <p class="esn"><span data-l="ca" lang="ca">Aquesta part és en castellà.</span><span data-l="es" lang="es"></span><span data-l="en" lang="en">This part is in Spanish.</span></p>
-<div class="md" lang="es"><ol><li>Arrastrar <code>tox/CTRL/textbankCTRL.tox</code> al proyecto, al lado del liquidtypeGEN.</li><li><b>Target</b>: si el liquidtypeGEN se llama distinto o hay varios, arrastrar el que toca. Con <b>blobtrackFX</b>: Target = <a href="blobtrackFX.html"><code>blobtrackFX</code></a> y, en él, Labels = Text o ID + Text y Text DAT vacío. Para controlar dos liquidtypeGEN, dos textbankCTRL.</li><li><b>Texts</b>: un bloque por texto (+ para añadir): Name, Weight, Text con frases separadas por <code>|</code>.</li><li>Lanzar con el Load de cada bloque, el menú Preset, Next / Prev o Random.</li><li><b>Auto</b> para rotar cada N beats (Next o Random ponderado).</li><li><code>out1</code> (<code>index</code>, <code>count</code>) para encadenar otros módulos al texto cargado.</li></ol></div>
-<h3><span data-l="ca" lang="ca">Va bé amb</span><span data-l="es" lang="es">Va bien con</span><span data-l="en" lang="en">Goes well with</span></h3><div class="mate"><a class="r-src" href="liquidtypeGEN.html">liquidtypeGEN</a><a class="r-fx" href="blobtrackFX.html">blobtrackFX</a><a class="r-src" href="readGEN.html">readGEN</a><a class="r-src" href="typeGEN.html">typeGEN</a><a class="r-src" href="faceTrackGEN.html">faceTrackGEN</a><a class="r-ctrl" href="sceneCTRL.html">sceneCTRL</a></div>
+<div class="md" lang="es"><ol><li>Arrastrar <code>tox/CTRL/textbankCTRL.tox</code> al proyecto, al lado del módulo que recibe el texto. <b>Outputs</b> (1.1): un destino por campo. Con readGEN: Target = <a href="readGEN.html"><code>readGEN</code></a> y la fila Terms (Highlights) en On. Para otro módulo, arrastrar su COMP a Module y elegir Field y Send.</li><li><b>Target</b>: si el liquidtypeGEN se llama distinto o hay varios, arrastrar el que toca. Con <b>blobtrackFX</b>: Target = <a href="blobtrackFX.html"><code>blobtrackFX</code></a> y, en él, Labels = Text o ID + Text y Text DAT vacío. Para controlar dos liquidtypeGEN, dos textbankCTRL.</li><li><b>Texts</b>: un bloque por texto (+ para añadir): Name, Weight, Text con frases separadas por <code>|</code>.</li><li>Lanzar con el Load de cada bloque, el menú Preset, Next / Prev o Random.</li><li><b>Auto</b> para rotar cada N beats (Next o Random ponderado).</li><li><code>out1</code> (<code>index</code>, <code>count</code>) para encadenar otros módulos al texto cargado.</li></ol></div>
+<h3><span data-l="ca" lang="ca">Va bé amb</span><span data-l="es" lang="es">Va bien con</span><span data-l="en" lang="en">Goes well with</span></h3><div class="mate"><a class="r-src" href="readGEN.html">readGEN</a><a class="r-src" href="liquidtypeGEN.html">liquidtypeGEN</a><a class="r-fx" href="blobtrackFX.html">blobtrackFX</a><a class="r-ctrl" href="sourceCTRL.html">sourceCTRL</a><a class="r-src" href="typeGEN.html">typeGEN</a><a class="r-src" href="faceTrackGEN.html">faceTrackGEN</a></div>
 </div></section>
 <section id="pars"><div class="sec-head"><h2><span data-l="ca" lang="ca">Paràmetres</span><span data-l="es" lang="es">Parámetros</span><span data-l="en" lang="en">Parameters</span></h2></div><p class="hint" style="margin-bottom:16px"><span data-l="ca" lang="ca">El panell real del mòdul amb els seus valors per defecte. Prem una fila per saber què fa; les notes són en castellà.</span><span data-l="es" lang="es">El panel real del módulo con sus valores por defecto. Pulsa una fila para saber qué hace.</span><span data-l="en" lang="en">The module's real panel with its default values. Press a row to see what it does; notes are in Spanish.</span></p><div class="pp" id="panel"></div></section>
-<section id="understand"><div class="sec-head"><h2><span data-l="ca" lang="ca">Entendre</span><span data-l="es" lang="es">Entender</span><span data-l="en" lang="en">Understand</span></h2></div><div class="stackv"><p class="big"><span data-l="ca" lang="ca">Escriu la frase al paràmetre del mòdul de destí i llegeix el seu mateix rellotge, així el canvi cau exactament al seu pols.</span><span data-l="es" lang="es">Escribe la frase en el parámetro del módulo de destino y lee su mismo reloj, así el cambio cae exactamente en su pulso.</span><span data-l="en" lang="en">It writes the phrase into the target module&#x27;s parameter and reads that module&#x27;s clock, so the change lands exactly on its pulse.</span></p>
+<section id="understand"><div class="sec-head"><h2><span data-l="ca" lang="ca">Entendre</span><span data-l="es" lang="es">Entender</span><span data-l="en" lang="en">Understand</span></h2></div><div class="stackv"><p class="big"><span data-l="ca" lang="ca">Una llista de destinacions escriu cada part (text sencer, ressaltats, una frase o el nom) al camp del mòdul que triïs, i llegeix el rellotge del mòdul principal perquè el canvi caigui al seu pols.</span><span data-l="es" lang="es">Una lista de destinos escribe cada parte (texto entero, destacados, una frase o el nombre) en el campo del módulo que elijas, y lee el reloj del módulo principal para que el cambio caiga en su pulso.</span><span data-l="en" lang="en">A list of destinations writes each part (whole text, highlights, one phrase or the name) into the field of the module you pick, and reads the main module&#x27;s clock so the change lands on its pulse.</span></p>
 <p class="esn"><span data-l="ca" lang="ca">Aquesta part és en castellà.</span><span data-l="es" lang="es"></span><span data-l="en" lang="en">This part is in Spanish.</span></p><div class="cards" lang="es"><div class="card"><h3>Con más detalle</h3><p>Lista de parámetros por bloques (nombre, peso, texto); escribe el texto en liquidtypeGEN y usa su mismo reloj para cambiar en el pulso.</p></div><div class="card"><h3>La idea</h3><p>Preparar antes de la sesión los textos de cada momento y lanzarlos con un clic, por MIDI o solos.</p></div></div>
+<h3><span data-l="ca" lang="ca">Les idees que hi ha a sota</span><span data-l="es" lang="es">Las ideas que hay debajo</span><span data-l="en" lang="en">The ideas underneath</span></h3><div class="mate"><a href="concepts.html#modular"><span data-l="ca" lang="ca">El so mou un control</span><span data-l="es" lang="es">El sonido mueve un control</span><span data-l="en" lang="en">Sound moves a control</span></a></div>
 </div></section>
 <section id="inside"><div class="sec-head"><h2><span data-l="ca" lang="ca">Per dins</span><span data-l="es" lang="es">Por dentro</span><span data-l="en" lang="en">Inside</span></h2></div><div class="netbar" id="netbar"></div><div class="inside"><div class="net" id="net"></div><aside class="info" id="netinfo" aria-live="polite"></aside></div>
 <div style="margin-top:24px"><p class="esn"><span data-l="ca" lang="ca">Aquesta part és en castellà.</span><span data-l="es" lang="es"></span><span data-l="en" lang="en">This part is in Spanish.</span></p>
-<details class="fold "><summary>El recorrido de la señal <small>esquema en texto</small></summary><div class="in md"><pre class="code">build1 (Text DAT: construye todo el módulo; copia en builds/textbankCTRL/build1.py)
+<details class="fold "><summary>El recorrido de la señal <small>esquema en texto</small></summary><div class="in md"><pre class="code">build1 (módulo base, 1.0.1) → build2 (Terms, Highlight, Jump) → build3 (Outputs, audio) · build4 = export
 
-bank (Text DAT, módulo Python: lista de textos, load / step / pick_random / auto_step / refresh_menu)
-parexec_bank (Parameter Execute, OP = .., Pars = *) → bank      pulsos, menú Preset, edición de bloques
-exec_auto (Execute, Frame Start) → bank                         Auto cada N beats + refresco del menú
+bank (Text DAT, módulo Python: entries, dests, load, step, pick_random, auto_step, on_hit, apply_terms, write_terms, jump…)
+terms (Text DAT, módulo común builds/_shared/termsmod_module.py)
+audiomod (Text DAT, núcleo de audio común) + util (on_hit_extra → bank.on_hit) + red am_* (in1 → filtros → niveles → golpes)
+parexec_bank (Parameter Execute, OP = .., Pars = *) → bank       pulsos, Preset, bloques de Texts y Outs, Terms, Jump
+exec_auto (Execute, Frame Start) → bank                          refresh_menu / refresh_outs + auto_step + auto_jump
 
-const_state (Constant CHOP: index, count) → out1 (Out CHOP)
+const_state (Constant CHOP: index, count, term, terms) → out1 (Out CHOP)
 
-bank.load() ──escribe──→ Target.par.Text   (liquidtypeGEN o blobtrackFX; referencia por parámetro, sin cable)</pre>
-<p>No hay cables hacia liquidtypeGEN: la línea de puntos que dibuja TD entre los dos nodos es la referencia del par Target.</p></div></details>
-<details class="fold "><summary>Operador a operador <small>configuración clave</small></summary><div class="in md"><div class="table-wrap"><table><thead><tr><th>Operador</th><th>Configuración clave</th></tr></thead><tbody><tr><td><code>bank</code></td><td>Text DAT <code>language = python</code>, usado como módulo (<code>op(&#x27;bank&#x27;).module</code>)</td></tr><tr><td><code>parexec_bank</code></td><td>OP = <code>..</code>, Pars = <code>*</code>, Custom On, Built-In Off, Value Change On, On Pulse On</td></tr><tr><td><code>exec_auto</code></td><td>Frame Start On; llama a <code>refresh_menu</code> y <code>auto_step</code> (~27 µs por frame)</td></tr><tr><td><code>const_state</code></td><td>2 canales: <code>const0name = index</code>, <code>const1name = count</code>; los valores los escribe <code>bank</code></td></tr><tr><td><code>out1</code></td><td>Out CHOP ← <code>const_state</code>; <code>opviewer</code> del COMP = <code>./out1</code></td></tr><tr><td>COMP</td><td><code>showCustomOnly = True</code>; páginas Bank, Texts, About</td></tr></tbody></table></div>
-<p>Estado en <code>comp.storage</code>: <code>tb_index</code> (texto cargado), <code>tb_turn</code> (último turno de Auto), <code>tb_quiet</code> (testigo de un frame para que mover el menú desde código no vuelva a cargar).</p></div></details>
+bank.load() ──escribe──→ cada destino activo de Outs:  Dest.par.&lt;Field&gt;   (referencia por parámetro, sin cable)</pre></div></details>
+<details class="fold "><summary>Operador a operador <small>configuración clave</small></summary><div class="in md"><div class="table-wrap"><table><thead><tr><th>Operador</th><th>Configuración clave</th></tr></thead><tbody><tr><td><code>bank</code></td><td>Text DAT <code>language = python</code>, usado como módulo (<code>op(&#x27;bank&#x27;).module</code>)</td></tr><tr><td><code>terms</code></td><td>Text DAT = módulo compartido con sourceCTRL</td></tr><tr><td><code>audiomod</code>, <code>util</code></td><td>Núcleo de audio común (solo golpes) y su gancho <code>on_hit_extra</code></td></tr><tr><td><code>parexec_bank</code></td><td>OP = <code>..</code>, Pars = <code>*</code>, Custom On, Built-In Off, Value Change On, On Pulse On</td></tr><tr><td><code>exec_auto</code></td><td>Frame Start On; <code>refresh_menu</code>, <code>refresh_outs</code>, <code>auto_step</code> y <code>auto_jump</code></td></tr><tr><td><code>const_state</code></td><td>Canales <code>index</code>, <code>count</code>, <code>term</code>, <code>terms</code>; los valores los escribe <code>bank</code></td></tr><tr><td><code>out1</code></td><td>Out CHOP ← <code>const_state</code>; <code>opviewer</code> del COMP = <code>./out1</code></td></tr><tr><td>COMP</td><td><code>showCustomOnly = True</code>; páginas Bank, Texts, Outputs, Highlight, Jump, Audio, About</td></tr></tbody></table></div>
+<p>Estado en <code>comp.storage</code>: <code>tb_index</code> (texto cargado), <code>tb_turn</code> / <code>tb_jturn</code> (último turno de Auto / Auto Jump), <code>tb_quiet</code> (testigo de un frame), <code>tb_terms</code> y <code>tb_ti</code> (destacados del texto cargado y el actual). El menú de <b>Field</b> es un <code>menuSource</code> en el par del primer bloque (<code>bank.field_menu</code>), <b>compartido por todos los bloques</b>.</p></div></details>
 </div>
 </section>
 <section id="workshop"><div class="sec-head"><h2><span data-l="ca" lang="ca">Taller</span><span data-l="es" lang="es">Taller</span><span data-l="en" lang="en">Workshop</span></h2></div><div class="stackv">
-<h3><span data-l="ca" lang="ca">El codi</span><span data-l="es" lang="es">El código</span><span data-l="en" lang="en">The code</span></h3><div><details class="fold src" id="src-bank"><summary><code>bank</code> <small>python · 131 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python"># bank: banco de textos para liquidtypeGEN. Cada bloque de la secuencia Texts (página Texts) es un texto:
+<h3><span data-l="ca" lang="ca">El codi</span><span data-l="es" lang="es">El código</span><span data-l="en" lang="en">The code</span></h3><div><details class="fold src" id="src-bank"><summary><code>bank</code> <small>python · 402 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python"># bank (1.1): banco de textos para liquidtypeGEN / readGEN. Cada bloque de la secuencia Texts (página Texts) es un texto:
 #   Name   = nombre que sale en el menú Preset
 #   Weight = prioridad en Random (0 = nunca sale en Random, 1 = normal, 3 = el triple de probable)
 #   Text   = frases separadas por | (máx. 8, igual que el par Text de liquidtypeGEN)
+#   Terms  = (1.1) destacados de ese texto para readGEN, separados por | ; vacio = se calculan con Highlight (Terms Mode) o no se tocan
 #   Load   = carga ese bloque
 # Cargar = escribir el texto en Target.par.Text. Estado en comp.storage:
 #   tb_index (texto cargado) · tb_turn (último turno de Auto) · tb_quiet (evita recargar al mover el menú)
@@ -63,12 +67,13 @@ MAX_PHR = 8
 
 
 def entries(comp):
-	&quot;&quot;&quot;Un (name, weight, text) por bloque de Texts; text vacío = bloque que no se carga.&quot;&quot;&quot;
+	&quot;&quot;&quot;Un (name, weight, text, terms) por bloque de Texts; text vacío = bloque que no se carga.&quot;&quot;&quot;
 	out = []
 	for k, b in enumerate(comp.seq.Texts.blocks):
 		name = b.par.Name.eval().strip()
 		text = b.par.Text.eval().strip()
-		out.append((name or &#x27;text %d&#x27; % (k + 1), max(b.par.Weight.eval(), 0.0), text))
+		terms = b.par.Terms.eval().strip() if hasattr(b.par, &#x27;Terms&#x27;) else &#x27;&#x27;
+		out.append((name or &#x27;text %d&#x27; % (k + 1), max(b.par.Weight.eval(), 0.0), text, terms))
 	return out
 
 
@@ -105,32 +110,141 @@ def current(comp):
 	return int(comp.fetch(&#x27;tb_index&#x27;, comp.par.Preset.menuIndex or 0, search=False))
 
 
-def load(comp, i):
-	&quot;&quot;&quot;Carga el texto i en el Target y deja el menú Preset apuntando a él.&quot;&quot;&quot;
-	items = entries(comp)
-	tgt = comp.par.Target.eval()
-	if not items or tgt is None:
-		print(&#x27;textbankCTRL: sin textos o sin Target&#x27;)
+# ---------------------------------------------------------------------------
+# Destinos (página Outputs): cada bloque de la secuencia Outs escribe algo del texto cargado en un campo de un módulo.
+#   Dest = módulo (vacío = el Target de la página Bank) · Field = su par de texto · Send = qué parte del bloque
+#   (whole / terms / phrase N / random / name) · Join = cómo se unen las frases · On
+# ---------------------------------------------------------------------------
+SENDS = (&#x27;whole&#x27;, &#x27;terms&#x27;, &#x27;phrase&#x27;, &#x27;random&#x27;, &#x27;name&#x27;)
+JOINS = {&#x27;bar&#x27;: &#x27;|&#x27;, &#x27;sbar&#x27;: &#x27; | &#x27;, &#x27;line&#x27;: chr(10), &#x27;space&#x27;: &#x27; &#x27;}
+
+
+def _split(s):
+	return [t.strip() for t in str(s).split(&#x27;|&#x27;) if t.strip()]
+
+
+def _outs(comp):
+	try:
+		return comp.seq.Outs
+	except Exception:
+		return None
+
+
+def dests(comp):
+	&quot;&quot;&quot;Destinos activos: [{k, tgt, field, par, send, join, phrase}]; los que no se pueden escribir quedan en warn.&quot;&quot;&quot;
+	out, warn = [], []
+	main = comp.par.Target.eval()
+	sq = _outs(comp)
+	for k, b in enumerate(sq.blocks if sq is not None else []):
+		if not b.par.On.eval():
+			continue
+		tgt = b.par.Dest.eval() or main
+		fname = b.par.Field.eval().strip()
+		if tgt is None:
+			warn.append(&#x27;out %d: no target&#x27; % (k + 1))
+			continue
+		par = getattr(tgt.par, fname, None) if fname else None
+		if par is None or par.readOnly:
+			warn.append(&#x27;out %d: %s has no field %r&#x27; % (k + 1, tgt.name, fname))
+			continue
+		out.append({&#x27;k&#x27;: k, &#x27;tgt&#x27;: tgt, &#x27;field&#x27;: fname, &#x27;par&#x27;: par, &#x27;send&#x27;: b.par.Send.eval(), &#x27;join&#x27;: b.par.Join.eval(),
+					&#x27;phrase&#x27;: max(int(b.par.Phrase.eval()), 1)})
+	seen = {}
+	for d in out:
+		key = (d[&#x27;tgt&#x27;].path, d[&#x27;field&#x27;])
+		if key in seen:
+			warn.append(&#x27;out %d writes the same field as out %d (the last one wins)&#x27; % (d[&#x27;k&#x27;] + 1, seen[key] + 1))
+		seen[key] = d[&#x27;k&#x27;]
+	return out, warn
+
+
+def field_menu(comp):
+	&quot;&quot;&quot;Menú del Field (compartido por todos los bloques): los pares de texto propios de los módulos de los destinos.&quot;&quot;&quot;
+	class M:
+		pass
+	m = M()
+	names = []
+	try:
+		tg = [comp.par.Target.eval()] + [bl.par.Dest.eval() for bl in _outs(comp).blocks]
+		for t in tg:
+			if t is not None:
+				for q in t.customPars:
+					if q.style in (&#x27;Str&#x27;, &#x27;StrMenu&#x27;) and not q.readOnly and q.page.name not in (&#x27;About&#x27;, &#x27;Audio&#x27;, &#x27;Modulate&#x27;) and q.name not in names:
+						names.append(q.name)
+	except Exception:
+		pass
+	m.menuNames = m.menuLabels = names or [&#x27;Text&#x27;]
+	return m
+
+
+def refresh_outs(comp):
+	&quot;&quot;&quot;El menú de Field vivo (el par es el mismo para todos los bloques de la secuencia).&quot;&quot;&quot;
+	sq = _outs(comp)
+	if sq is None:
 		return
-	if getattr(tgt.par, &#x27;Text&#x27;, None) is None:
-		print(&#x27;textbankCTRL: %s no tiene par Text (¿es un liquidtypeGEN o un blobtrackFX?)&#x27; % tgt.path)
+	want = &quot;me.op(&#x27;bank&#x27;).module.field_menu(me)&quot;
+	if sq.blocks and sq.blocks[0].par.Field.menuSource != want:
+		sq.blocks[0].par.Field.menuSource = want
+
+
+def _value(comp, d, items, i):
+	name, _, text, terms = items[i]
+	phr = _split(text)
+	sep = JOINS.get(d[&#x27;join&#x27;], &#x27;|&#x27;)
+	if d[&#x27;send&#x27;] == &#x27;whole&#x27;:
+		return text if d[&#x27;join&#x27;] == &#x27;bar&#x27; else sep.join(phr)
+	if d[&#x27;send&#x27;] == &#x27;phrase&#x27;:
+		return phr[(d[&#x27;phrase&#x27;] - 1) % len(phr)] if phr else &#x27;&#x27;
+	if d[&#x27;send&#x27;] == &#x27;random&#x27;:
+		return random.choice(phr) if phr else &#x27;&#x27;
+	if d[&#x27;send&#x27;] == &#x27;name&#x27;:
+		return name
+	return None
+
+
+def load(comp, i):
+	&quot;&quot;&quot;Carga el texto i en todos los destinos y deja el menú Preset apuntando a él.&quot;&quot;&quot;
+	items = entries(comp)
+	if not items:
+		print(&#x27;textbankCTRL: sin textos&#x27;)
 		return
 	i %= len(items)
-	name, _, text = items[i]
+	name, _, text, terms = items[i]
 	if not text:
 		print(&#x27;textbankCTRL: %r está vacío&#x27; % name)
 		return
-	if len([s for s in text.split(&#x27;|&#x27;) if s.strip()]) &gt; MAX_PHR:
+	if len(_split(text)) &gt; MAX_PHR:
 		print(&#x27;textbankCTRL: %r tiene más de %d frases; liquidtypeGEN usa las %d primeras&#x27; % (name, MAX_PHR, MAX_PHR))
-	if getattr(tgt.par, &#x27;Textdat&#x27;, None) is not None and tgt.par.Textdat.eval() is not None:
-		print(&#x27;textbankCTRL: %s tiene Text DAT puesto, que manda sobre Text&#x27; % tgt.name)
-	tgt.par.Text = text
+	ds, warn = dests(comp)
+	for d in ds:
+		if d[&#x27;send&#x27;] == &#x27;terms&#x27;:
+			continue
+		v = _value(comp, d, items, i)
+		if v is None:
+			continue
+		if d[&#x27;field&#x27;] == &#x27;Text&#x27; and getattr(d[&#x27;tgt&#x27;].par, &#x27;Textdat&#x27;, None) is not None and d[&#x27;tgt&#x27;].par.Textdat.eval() is not None:
+			warn.append(&#x27;%s has a Text DAT set, which wins over Text&#x27; % d[&#x27;tgt&#x27;].name)
+		if str(d[&#x27;par&#x27;].eval()) != v:
+			d[&#x27;par&#x27;] = getattr(d[&#x27;tgt&#x27;].par, d[&#x27;field&#x27;])
+			d[&#x27;par&#x27;].val = v
 	comp.store(&#x27;tb_index&#x27;, i)
 	comp.par.Current = name
 	set_state(comp, &#x27;index&#x27;, i)
 	if comp.par.Preset.menuIndex != i:
 		comp.store(&#x27;tb_quiet&#x27;, True)
 		comp.par.Preset.menuIndex = i
+	apply_terms(comp, i)
+	comp.par.Outinfo = (&#x27;%d outputs&#x27; % len(ds) if ds else &#x27;no outputs&#x27;) + ((&#x27; · &#x27; + &#x27; · &#x27;.join(warn)) if warn else &#x27;&#x27;)
+	if warn:
+		print(&#x27;textbankCTRL:&#x27;, &#x27; | &#x27;.join(warn))
+
+
+def reapply(comp):
+	&quot;&quot;&quot;Un destino cambió: vuelve a escribir el texto cargado en todos.&quot;&quot;&quot;
+	if &#x27;tb_index&#x27; in comp.storage:
+		load(comp, int(comp.storage[&#x27;tb_index&#x27;]))
+	else:
+		refresh_outs(comp)
 
 
 def step(comp, d):
@@ -158,13 +272,42 @@ def pick_random(comp):
 	load(comp, random.choices(range(len(items)), weights=w)[0])
 
 
+def change(comp):
+	if comp.par.Automode.eval() == &#x27;random&#x27;:
+		pick_random(comp)
+	else:
+		step(comp, 1)
+
+
+# ---------------------------------------------------------------------------
+# Reloj y golpes
+# ---------------------------------------------------------------------------
+def beats_now(comp):
+	&quot;&quot;&quot;Beats del reloj del Target (o del primer destino que lo tenga).&quot;&quot;&quot;
+	cands = [comp.par.Target.eval()] + [d[&#x27;tgt&#x27;] for d in dests(comp)[0]]
+	for t in cands:
+		if t is not None:
+			b = t.fetch(&#x27;lg_beats&#x27;, None, search=False)
+			if b is not None:
+				return b
+	return None
+
+
+def _hits_live(comp):
+	am = comp.op(&#x27;audiomod&#x27;)
+	return am is not None and am.module.hits_live(comp)
+
+
+def _src_beats(comp, par):
+	return par is None or par.eval() in (&#x27;beat&#x27;, &#x27;both&#x27;) or not _hits_live(comp)
+
+
 def auto_step(comp):
-	&quot;&quot;&quot;Desde exec_auto cada frame: cambia de texto cada Everybeats beats del reloj de liquidtypeGEN.&quot;&quot;&quot;
+	&quot;&quot;&quot;Desde exec_auto cada frame: cambia de texto cada Everybeats beats.&quot;&quot;&quot;
 	p = comp.par
-	tgt = p.Target.eval()
-	if not p.Auto.eval() or tgt is None:
+	if not p.Auto.eval() or not _src_beats(comp, getattr(p, &#x27;Autosource&#x27;, None)):
 		return
-	beats = tgt.fetch(&#x27;lg_beats&#x27;, None, search=False)
+	beats = beats_now(comp)
 	if beats is None:
 		return
 	turn = int(beats // max(int(p.Everybeats.eval()), 1))
@@ -174,11 +317,263 @@ def auto_step(comp):
 	comp.store(&#x27;tb_turn&#x27;, turn)
 	if last is None:                       # recién activado: espera al siguiente turno
 		return
-	if p.Automode.eval() == &#x27;random&#x27;:
-		pick_random(comp)
+	change(comp)
+
+
+def on_hit(comp):
+	&quot;&quot;&quot;Golpe de audio (lo llama util.on_hit_extra tras contarlo audiomod): cambia de texto cada Autohits golpes y salta de destacado cada Jumphits.&quot;&quot;&quot;
+	p = comp.par
+	if not getattr(p, &#x27;Audio&#x27;, None) or not p.Audio.eval() or not _hits_live(comp):
+		return
+	n = comp.op(&#x27;audiomod&#x27;).module.state(comp).get(&#x27;hits&#x27;, 0)
+	if p.Auto.eval() and p.Autosource.eval() in (&#x27;hit&#x27;, &#x27;both&#x27;) and n % max(int(p.Autohits.eval()), 1) == 0:
+		change(comp)
+	if p.Jumpauto.eval() and p.Jumpsource.eval() in (&#x27;hit&#x27;, &#x27;both&#x27;) and n % max(int(p.Jumphits.eval()), 1) == 0:
+		jump(comp, 1)
+
+
+# ---------------------------------------------------------------------------
+# Terms: destacados por bloque y saltos entre ellos (destinos con Send = terms)
+# ---------------------------------------------------------------------------
+TERMS_PARS = (&#x27;Termsmode&#x27;, &#x27;Termscount&#x27;, &#x27;Termsminlen&#x27;, &#x27;Termsstop&#x27;, &#x27;Termsorder&#x27;, &#x27;Termsseed&#x27;)
+
+
+def term_dests(comp):
+	return [d for d in dests(comp)[0] if d[&#x27;send&#x27;] == &#x27;terms&#x27;]
+
+
+def apply_terms(comp, i):
+	&quot;&quot;&quot;Calcula (o toma del bloque) los destacados del texto i y los escribe en los destinos Highlights. Sin Terms en el bloque y con
+	Terms Mode = Manual no toca nada, como la 1.0.&quot;&quot;&quot;
+	td = term_dests(comp)
+	if not td:
+		comp.par.Jumpinfo = &#x27;(no Highlights output)&#x27;
+		return
+	items = entries(comp)
+	if not items:
+		return
+	name, _, text, terms = items[i % len(items)]
+	mine = _split(terms)
+	mode = comp.par.Termsmode.eval()
+	if mine:
+		lst = mine
+	elif mode != &#x27;manual&#x27; and text:
+		p = comp.par
+		lst, _info = comp.op(&#x27;terms&#x27;).module.analyze(text.replace(&#x27;|&#x27;, chr(10)), mode, int(p.Termscount.eval()), int(p.Termsminlen.eval()),
+													 p.Termsstop.eval(), p.Termsorder.eval(), int(p.Termsseed.eval()), &#x27;&#x27;)
 	else:
-		step(comp, 1)
-</pre></details><details class="fold src" id="src-exec_auto"><summary><code>exec_auto</code> <small>python · 30 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python">def onStart():
+		comp.store(&#x27;tb_terms&#x27;, _split(td[0][&#x27;par&#x27;].eval()))     # a mano: los saltos usan los que ya tiene el destino
+		comp.store(&#x27;tb_ti&#x27;, 0)
+		info(comp)
+		return
+	comp.store(&#x27;tb_terms&#x27;, lst)
+	comp.store(&#x27;tb_ti&#x27;, 0)
+	write_terms(comp)
+
+
+def write_terms(comp):
+	&quot;&quot;&quot;Escribe en cada destino Highlights la lista del bloque (Jump = Camera) o la ventana de Window destacados desde el actual (Jump = Highlight).&quot;&quot;&quot;
+	td = term_dests(comp)
+	if not td:
+		return
+	lst = list(comp.fetch(&#x27;tb_terms&#x27;, [], search=False))
+	if comp.par.Jumpmode.eval() == &#x27;highlight&#x27; and lst:
+		k = max(1, int(comp.par.Window.eval()))
+		i = int(comp.fetch(&#x27;tb_ti&#x27;, 0, search=False)) % len(lst)
+		lst = [lst[(i + j) % len(lst)] for j in range(min(k, len(lst)))]
+	for d in td:
+		out = JOINS.get(d[&#x27;join&#x27;], &#x27; | &#x27;).join(lst)
+		if str(d[&#x27;par&#x27;].eval()) != out:
+			d[&#x27;par&#x27;].val = out
+	comp.par.Termsout = (JOINS.get(td[0][&#x27;join&#x27;], &#x27; | &#x27;)).join(lst)
+	info(comp)
+
+
+def info(comp):
+	lst = comp.fetch(&#x27;tb_terms&#x27;, [], search=False)
+	i = int(comp.fetch(&#x27;tb_ti&#x27;, 0, search=False))
+	set_state(comp, &#x27;terms&#x27;, len(lst))
+	set_state(comp, &#x27;term&#x27;, i % len(lst) if lst else 0)
+	comp.par.Jumpinfo = (&#x27;%d / %d  %s&#x27; % (i % len(lst) + 1, len(lst), lst[i % len(lst)])) if lst else &#x27;(no terms)&#x27;
+
+
+def jump(comp, d):
+	&quot;&quot;&quot;Termnext / Termprev: Camera = pulso Camnext / Camprev de cada módulo con destino Highlights (readGEN en Cammode Tour); Highlight = reescribe
+	los Terms con la ventana desplazada d destacados.&quot;&quot;&quot;
+	td = term_dests(comp)
+	if not td:
+		comp.par.Jumpinfo = &#x27;(no Highlights output)&#x27;
+		return
+	if comp.par.Jumpmode.eval() == &#x27;camera&#x27;:
+		seen, msg = set(), &#x27;camera &#x27; + (&#x27;next&#x27; if d &gt; 0 else &#x27;previous&#x27;)
+		for x in td:
+			tgt = x[&#x27;tgt&#x27;]
+			if tgt.path in seen:
+				continue
+			seen.add(tgt.path)
+			q = getattr(tgt.par, &#x27;Camnext&#x27; if d &gt; 0 else &#x27;Camprev&#x27;, None)
+			if q is None:
+				msg = &#x27;%s has no camera pulses&#x27; % tgt.name
+				continue
+			if getattr(tgt.par, &#x27;Cammode&#x27;, None) is not None and tgt.par.Cammode.eval() != &#x27;tour&#x27;:
+				msg = &#x27;set %s Cammode to Tour (camera does not move in Manual)&#x27; % tgt.name
+			q.pulse()
+		comp.par.Jumpinfo = msg
+		return
+	lst = comp.fetch(&#x27;tb_terms&#x27;, [], search=False)
+	if not lst:
+		comp.store(&#x27;tb_terms&#x27;, _split(td[0][&#x27;par&#x27;].eval()))
+		lst = comp.fetch(&#x27;tb_terms&#x27;, [], search=False)
+	if not lst:
+		comp.par.Jumpinfo = &#x27;(no terms)&#x27;
+		return
+	comp.store(&#x27;tb_ti&#x27;, (int(comp.fetch(&#x27;tb_ti&#x27;, 0, search=False)) + d) % len(lst))
+	write_terms(comp)
+
+
+def reroll(comp):
+	comp.par.Termsseed = int(comp.par.Termsseed.eval()) + 1
+	apply_terms(comp, current(comp))
+
+
+def auto_jump(comp):
+	&quot;&quot;&quot;Desde exec_auto: salta de destacado cada Jumpevery beats (turno propio, no el del cambio de texto).&quot;&quot;&quot;
+	p = comp.par
+	if not p.Jumpauto.eval() or not _src_beats(comp, getattr(p, &#x27;Jumpsource&#x27;, None)):
+		return
+	beats = beats_now(comp)
+	if beats is None:
+		return
+	turn = int(beats // max(int(p.Jumpevery.eval()), 1))
+	last = comp.fetch(&#x27;tb_jturn&#x27;, None, search=False)
+	if last == turn:
+		return
+	comp.store(&#x27;tb_jturn&#x27;, turn)
+	if last is None:
+		return
+	jump(comp, 1)
+</pre></details><details class="fold src" id="src-util"><summary><code>util</code> <small>python · 4 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python">def on_hit_extra(comp):
+	&quot;&quot;&quot;Desde audiomod.on_hit (ya ha contado el golpe): cambio de texto y salto de destacado por golpes.&quot;&quot;&quot;
+	comp.op(&#x27;bank&#x27;).module.on_hit(comp)
+</pre></details><details class="fold src" id="src-terms"><summary><code>terms</code> <small>python · 119 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python"># termsmod: analizador de destacados (Terms de readGEN) a partir de un texto. Python puro, sin TouchDesigner: se inserta como Text DAT
+# `terms` en sourceCTRL (y, en la 1.1, en textbankCTRL) y se prueba fuera de TD.
+#
+#   analyze(text, mode, count, minlen, stop, order, seed, manual) -&gt; (lista de terminos, info)
+#
+#   mode   most (las mas usadas) · least (las menos usadas: primero las que salen una vez; entre ellas, al azar segun seed) ·
+#          longest · names (palabras con mayuscula a mitad de frase) · random
+#   stop   auto (idioma por las palabras vacias que mas aparecen) · ca · es · en · none
+#   order  text (como salen en el texto: la camara lee de izquierda a derecha) · score (por puntuacion) · shuffle
+#   manual terminos propios separados por | que van delante, sin repetirse
+#
+# Normaliza como readGEN (sin tildes ni mayusculas, l.l = l·l): lo que se escribe en Terms se encuentra tal cual en el texto.
+# Un apostrofo separa palabras (l&#x27;ordre -&gt; ordre). Sin lematizar: festa y festes cuentan por separado.
+import re, random, unicodedata
+from collections import Counter
+
+TOKEN = re.compile(r&#x27;[^\W\d_]+(?:·[^\W\d_]+)*&#x27;)
+MODES = (&#x27;most&#x27;, &#x27;least&#x27;, &#x27;longest&#x27;, &#x27;names&#x27;, &#x27;random&#x27;)
+
+_STOP_SRC = {
+	&#x27;ca&#x27;: &#x27;el la els les un una uns unes i o u de del dels al als amb per pel pels que qui com quan on no ni si ja mes molt molta molts &#x27;
+		  &#x27;moltes tot tots tota totes aixo allo aquest aquesta aquests aquestes aquell aquella aquells aquelles es se em et ens us li hi ho en &#x27;
+		  &#x27;mai pero doncs perque fins sobre sota entre cap seu seva seus seves meu meva meus meves teu teva nostre nostra vostre vostra &#x27;
+		  &#x27;son era eren ser estat esta estan va van vaig fer fa fan pot poden pots hi ha han he has hem heu hauria haver havia anar &#x27;
+		  &#x27;tambe sempre mai aqui alli ara abans despres cada altre altra altres mateix mateixa algun alguna alguns algunes ningu res &#x27;
+		  &#x27;des durant vers cap sense segons tan tant tanta tants tantes massa gaire poc poca pocs poques&#x27;,
+	&#x27;es&#x27;: &#x27;el la los las un una unos unas y o u de del al a en con por para que quien como cuando donde no ni si ya mas muy mucho mucha &#x27;
+		  &#x27;muchos muchas todo todos toda todas esto eso aquello este esta estos estas ese esa esos esas aquel aquella aquellos aquellas se me &#x27;
+		  &#x27;te nos os le les lo mi tu su sus mis tus nuestro nuestra vuestro vuestra es son era eran ser estado esta estan fue fueron hay ha &#x27;
+		  &#x27;han he has hemos pero porque pues hasta sobre bajo entre sin tambien siempre nunca aqui alli ahora antes despues cada otro otra &#x27;
+		  &#x27;otros otras mismo misma algun alguna algunos algunas nadie nada desde durante hacia segun tan tanto tanta tantos tantas poco poca &#x27;
+		  &#x27;pocos pocas hacer hace puede pueden haber habia ir&#x27;,
+	&#x27;en&#x27;: &#x27;the a an and or of to in on at by for with from as is are was were be been being it its this that these those he she they we &#x27;
+		  &#x27;you i his her their our your my me him them us not no but if then so than too very can will would should could may might must &#x27;
+		  &#x27;have has had do does did there here which who whom whose what when where why how all any each every more most other some such &#x27;
+		  &#x27;only own same into over under about after before between through during without within also just now ever never again once &#x27;
+		  &#x27;out up down off both few many much one two&#x27;,
+}
+
+
+def norm(w):
+	&quot;&quot;&quot;Sin tildes ni mayusculas, ŀ -&gt; l·, ligaduras abiertas (como la busqueda de readGEN).&quot;&quot;&quot;
+	w = unicodedata.normalize(&#x27;NFKD&#x27;, w.replace(&#x27;ŀ&#x27;, &#x27;l·&#x27;).replace(&#x27;Ŀ&#x27;, &#x27;L·&#x27;))
+	w = &#x27;&#x27;.join(c for c in w if not unicodedata.combining(c)).casefold()
+	return w.replace(&#x27;ß&#x27;, &#x27;ss&#x27;).replace(&#x27;æ&#x27;, &#x27;ae&#x27;).replace(&#x27;œ&#x27;, &#x27;oe&#x27;).replace(&#x27;ø&#x27;, &#x27;o&#x27;).replace(&#x27;ł&#x27;, &#x27;l&#x27;)
+
+
+STOP = {k: frozenset(norm(x) for x in v.split()) for k, v in _STOP_SRC.items()}
+
+
+def detect_lang(norms):
+	&quot;&quot;&quot;ca / es / en por cuantas palabras vacias de cada lista aparecen; &#x27;none&#x27; si ninguna llega al 4 % de las palabras.&quot;&quot;&quot;
+	if not norms:
+		return &#x27;none&#x27;
+	best, hits = &#x27;none&#x27;, 0
+	for lang, sw in STOP.items():
+		h = sum(1 for n in norms if n in sw)
+		if h &gt; hits:
+			best, hits = lang, h
+	return best if hits &gt;= max(2, 0.04 * len(norms)) else &#x27;none&#x27;
+
+
+def _scan(text):
+	&quot;&quot;&quot;Texto -&gt; lista de (superficie, normalizada, empieza frase).&quot;&quot;&quot;
+	out = []
+	for para in re.split(r&#x27;[|\n]+&#x27;, str(text)):
+		para = re.sub(r&#x27;(?&lt;=[lL])\.(?=[lL])&#x27;, &#x27;·&#x27;, para)      # il.lusio = il·lusio (como la busqueda de readGEN; misma longitud)
+		last_end, sent = None, True
+		for m in TOKEN.finditer(para):
+			if last_end is not None and re.search(r&#x27;[.!?…:]&#x27;, para[last_end:m.start()]):
+				sent = True
+			out.append((m.group(), norm(m.group()), sent))
+			sent = False
+			last_end = m.end()
+	return out
+
+
+def analyze(text, mode=&#x27;most&#x27;, count=6, minlen=4, stop=&#x27;auto&#x27;, order=&#x27;text&#x27;, seed=0, manual=&#x27;&#x27;):
+	toks = _scan(text)
+	lang = detect_lang([t[1] for t in toks]) if stop == &#x27;auto&#x27; else (stop if stop in STOP else &#x27;none&#x27;)
+	sw = STOP.get(lang, frozenset())
+	stats = {}
+	for i, (surf, n, sent) in enumerate(toks):
+		if len(n.replace(&#x27;·&#x27;, &#x27;&#x27;)) &lt; minlen or n in sw:
+			continue
+		s = stats.get(n)
+		if s is None:
+			s = stats[n] = {&#x27;n&#x27;: 0, &#x27;first&#x27;: i, &#x27;cap&#x27;: 0, &#x27;mid&#x27;: 0, &#x27;forms&#x27;: Counter()}
+		s[&#x27;n&#x27;] += 1
+		s[&#x27;forms&#x27;][surf.casefold()] += 1
+		if not sent:                       # a mitad de frase: ahi la mayuscula dice algo
+			s[&#x27;mid&#x27;] += 1
+			if surf[:1].isupper():
+				s[&#x27;cap&#x27;] += 1
+	keys = list(stats)
+	L = lambda k: len(k.replace(&#x27;·&#x27;, &#x27;&#x27;))
+	if mode == &#x27;most&#x27;:
+		keys.sort(key=lambda k: (-stats[k][&#x27;n&#x27;], -L(k), stats[k][&#x27;first&#x27;]))
+	elif mode == &#x27;least&#x27;:                   # las mas raras; entre las que empatan (casi todas salen una vez), al azar segun Seed
+		rnd = random.Random(int(seed))
+		tie = {k: rnd.random() for k in keys}
+		keys.sort(key=lambda k: (stats[k][&#x27;n&#x27;], tie[k]))
+	elif mode == &#x27;longest&#x27;:
+		keys.sort(key=lambda k: (-L(k), stats[k][&#x27;first&#x27;]))
+	elif mode == &#x27;names&#x27;:
+		keys = [k for k in keys if stats[k][&#x27;cap&#x27;] &gt; 0 and stats[k][&#x27;cap&#x27;] * 2 &gt;= stats[k][&#x27;mid&#x27;]]
+		keys.sort(key=lambda k: (-stats[k][&#x27;cap&#x27;], stats[k][&#x27;first&#x27;]))
+	elif mode == &#x27;random&#x27;:
+		random.Random(int(seed)).shuffle(keys)
+	picked = keys[:max(0, int(count))]
+	if order == &#x27;text&#x27;:
+		picked.sort(key=lambda k: stats[k][&#x27;first&#x27;])
+	elif order == &#x27;shuffle&#x27;:
+		random.Random(int(seed) + 7919).shuffle(picked)
+	mine = [t.strip() for t in str(manual).split(&#x27;|&#x27;) if t.strip()]
+	have = {norm(t) for t in mine}
+	terms = mine + [stats[k][&#x27;forms&#x27;].most_common(1)[0][0] for k in picked if k not in have]
+	return terms, {&#x27;lang&#x27;: lang, &#x27;words&#x27;: len(toks), &#x27;candidates&#x27;: len(stats), &#x27;picked&#x27;: len(picked)}
+</pre></details><details class="fold src" id="src-exec_auto"><summary><code>exec_auto</code> <small>python · 32 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python">def onStart():
 	return
 
 def onCreate():
@@ -189,8 +584,10 @@ def onExit():
 
 def onFrameStart(frame):
 	bank = op(&#x27;bank&#x27;).module
-	bank.refresh_menu(parent())   # red de seguridad: bloques recién añadidos no siempre avisan a parexec_bank
+	bank.refresh_menu(parent())
+	bank.refresh_outs(parent())   # red de seguridad: bloques recién añadidos no siempre avisan a parexec_bank
 	bank.auto_step(parent())
+	bank.auto_jump(parent())
 	return
 
 def onFrameEnd(frame):
@@ -207,18 +604,35 @@ def onProjectPreSave():
 
 def onProjectPostSave():
 	return
-</pre></details><details class="fold src" id="src-parexec_bank"><summary><code>parexec_bank</code> <small>python · 44 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python">def onValueChange(par, prev):
+</pre></details><details class="fold src" id="src-parexec_bank"><summary><code>parexec_bank</code> <small>python · 67 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python">def onValueChange(par, prev):
 	comp = par.owner
 	bank = op(&#x27;bank&#x27;).module
-	if par.sequence is not None or par.name == &#x27;Texts&#x27;:   # bloques añadidos, quitados o editados
+	sq = par.sequence
+	if sq is not None and sq.name == &#x27;Outs&#x27;:               # destinos: añadidos, quitados o editados
+		bank.refresh_outs(comp)
+		bank.reapply(comp)
+	elif par.name == &#x27;Outs&#x27;:
+		bank.refresh_outs(comp)
+	elif sq is not None or par.name == &#x27;Texts&#x27;:   # bloques añadidos, quitados o editados
 		bank.refresh_menu(comp)
+		if par.name.endswith(&#x27;terms&#x27;) and par.sequenceBlock is not None and par.sequenceBlock.index == bank.current(comp):
+			bank.apply_terms(comp, par.sequenceBlock.index)   # editó los Terms del texto cargado
 	elif par.name == &#x27;Preset&#x27;:
 		if comp.fetch(&#x27;tb_quiet&#x27;, False, search=False):
 			comp.unstore(&#x27;tb_quiet&#x27;)
 		elif comp.par.Loadonselect.eval():
 			bank.load(comp, par.menuIndex)
-	elif par.name in (&#x27;Auto&#x27;, &#x27;Everybeats&#x27;):
+	elif par.name in (&#x27;Auto&#x27;, &#x27;Everybeats&#x27;, &#x27;Autosource&#x27;):
 		comp.unstore(&#x27;tb_turn&#x27;)
+	elif par.name in (&#x27;Jumpauto&#x27;, &#x27;Jumpevery&#x27;, &#x27;Jumpsource&#x27;):
+		comp.unstore(&#x27;tb_jturn&#x27;)
+	elif par.name in bank.TERMS_PARS:
+		if par.name != &#x27;Termsmode&#x27; or par.eval() != &#x27;manual&#x27;:
+			bank.apply_terms(comp, bank.current(comp))
+	elif par.name in (&#x27;Jumpmode&#x27;, &#x27;Window&#x27;):
+		bank.write_terms(comp)
+	elif par.name == &#x27;Target&#x27;:
+		bank.reapply(comp)
 	return
 
 def onPulse(par):
@@ -234,6 +648,12 @@ def onPulse(par):
 		bank.step(comp, -1)
 	elif par.name == &#x27;Random&#x27;:
 		bank.pick_random(comp)
+	elif par.name == &#x27;Termnext&#x27;:
+		bank.jump(comp, 1)
+	elif par.name == &#x27;Termprev&#x27;:
+		bank.jump(comp, -1)
+	elif par.name == &#x27;Reroll&#x27;:
+		bank.reroll(comp)
 	return
 
 def onValuesChanged(changes):
@@ -252,13 +672,16 @@ def onModeChange(par, val, prev):
 	return
 </pre></details></div>
 <div><p class="esn"><span data-l="ca" lang="ca">Aquesta part és en castellà.</span><span data-l="es" lang="es"></span><span data-l="en" lang="en">This part is in Spanish.</span></p>
-<details class="fold "><summary>Decisiones de diseño</summary><div class="in md"><ul><li><b>Escribir el par Text en vez de un Text DAT</b>: liquidtypeGEN ya separa por <code>|</code> y re-renderiza solo las frases que cambian (una por frame), así que basta con un string; no hace falta tocar el módulo destino.</li><li><b>Textos como secuencia de parámetros</b> (no tabla): se editan en el panel, cada uno con su botón Load, y viajan dentro del <code>.tox</code> como parámetros. Una tabla obligaba a entrar en el COMP.</li><li><b>Prioridad = Weight continuo</b>: más flexible que un toggle &quot;prioritario&quot; (0 excluye de Random).</li><li><b>Random sin repetir el actual</b>: con pocos textos, repetir se lee como &quot;no ha pasado nada&quot;.</li><li><b>Auto sincronizado con el reloj de liquidtypeGEN</b> (<code>lg_beats</code> en su storage): el cambio de texto cae en el mismo pulso que la rejilla, con el mismo BPM y Animate. Si el Target no está animando, Auto se queda quieto.</li><li><b>Menú por índice + etiqueta</b>: nombres repetidos o con espacios no rompen el menú.</li></ul></div></details>
-<details class="fold "><summary>Lo que falló y cómo se arregló</summary><div class="in md"><div class="table-wrap"><table><thead><tr><th>Síntoma</th><th>Causa</th><th>Solución</th></tr></thead><tbody><tr><td>Error en el COMP (<code>menusource: Preset … table argument must be a non-empty DAT</code>) tras quitar la tabla de la 1.ª versión</td><td>El error de script del <code>menuSource</code> (<code>tdu.TableMenu(op(&#x27;table_texts&#x27;))</code>) queda registrado aunque luego se vacíe el par</td><td>Vaciar <code>menuSource</code> y <code>comp.clearScriptErrors(recurse=True)</code>; el <code>.tox</code> se exportó desde una carga limpia, sin el error</td></tr><tr><td>El menú Preset no se actualizaba al añadir bloques desde código</td><td>El Parameter Execute no avisó de los cambios en pars de bloques recién creados en ese mismo frame</td><td><code>refresh_menu</code> también en <code>exec_auto</code> (compara listas antes de escribir: coste despreciable)</td></tr><tr><td>&quot;No carga en liquidtypeGEN&quot;</td><td>Se lanzaba el texto que ya estaba puesto, y liquidtypeGEN repinta las frases de una en una y solo en las celdas de texto</td><td>Probar con un texto distinto; el campo Loaded confirma qué texto se cargó</td></tr></tbody></table></div></div></details>
-<details class="fold "><summary>Cuánto cuesta</summary><div class="in md"><p>Solo Python en Frame Start: <code>refresh_menu</code> + <code>auto_step</code> ≈ <b>27 µs por frame</b> (3 bloques, medido con 1000 llamadas). Cargar un texto es escribir un par; el coste real es el re-render de liquidtypeGEN (un slot de frase por frame).</p></div></details>
+<details class="fold "><summary>Decisiones de diseño</summary><div class="in md"><p><b>1.1</b></p>
+<ul><li><b>Una lista de destinos en vez de un solo Target</b>: ahora afecta a más módulos y a varios campos. Target sigue siendo el módulo por defecto y el reloj; el 1.0 se reproduce con dos filas.</li><li><b>Send por tipo de dato</b> (entero, Highlights, frase N, frase al azar, nombre): <a href="stickerGEN.html"><code>stickerGEN</code></a> o <a href="carouselGEN.html"><code>carouselGEN</code></a>, con varios textos, reciben frases distintas en cada campo.</li><li><b>Terms por bloque</b> (campo Highlights) con prioridad sobre Terms Mode; Manual por defecto = la 1.0. Cuando dos módulos escriben los mismos Terms, gana el último.</li><li><b>Saltos entre destacados</b>: Camera (pulsos Camnext / Camprev de readGEN, que debe estar en Tour) o Highlight (ventana de Terms desplazada, con vuelta). Turnos propios de Auto Jump.</li><li><b>Audio de solo golpes</b> con el núcleo común: la fuente (Beat / Audio Hit / Both) por separado para el cambio de texto y el salto, y beats cuando no hay golpes posibles (#331).</li><li><b>Reloj de Auto</b> = el del Target; si no lo tiene, el del primer destino que lo tenga.</li></ul>
+<p><b>1.0</b></p>
+<ul><li><b>Escribir el par Text en vez de un Text DAT</b>: liquidtypeGEN ya separa por <code>|</code> y re-renderiza solo las frases que cambian (una por frame), así que basta con un string; no hace falta tocar el módulo destino.</li><li><b>Textos como secuencia de parámetros</b> (no tabla): se editan en el panel, cada uno con su botón Load, y viajan dentro del <code>.tox</code> como parámetros. Una tabla obligaba a entrar en el COMP.</li><li><b>Prioridad = Weight continuo</b>: más flexible que un toggle &quot;prioritario&quot; (0 excluye de Random).</li><li><b>Random sin repetir el actual</b>: con pocos textos, repetir se lee como &quot;no ha pasado nada&quot;.</li><li><b>Auto sincronizado con el reloj de liquidtypeGEN</b> (<code>lg_beats</code> en su storage): el cambio de texto cae en el mismo pulso que la rejilla, con el mismo BPM y Animate. Si el Target no está animando, Auto se queda quieto.</li><li><b>Menú por índice + etiqueta</b>: nombres repetidos o con espacios no rompen el menú.</li></ul></div></details>
+<details class="fold "><summary>Lo que falló y cómo se arregló</summary><div class="in md"><div class="table-wrap"><table><thead><tr><th>Síntoma</th><th>Causa</th><th>Solución</th></tr></thead><tbody><tr><td>Error en el COMP (<code>menusource: Preset … table argument must be a non-empty DAT</code>) tras quitar la tabla de la 1.ª versión</td><td>El error de script del <code>menuSource</code> (<code>tdu.TableMenu(op(&#x27;table_texts&#x27;))</code>) queda registrado aunque luego se vacíe el par</td><td>Vaciar <code>menuSource</code> y <code>comp.clearScriptErrors(recurse=True)</code>; el <code>.tox</code> se exportó desde una carga limpia, sin el error</td></tr><tr><td>El menú Preset no se actualizaba al añadir bloques desde código</td><td>El Parameter Execute no avisó de los cambios en pars de bloques recién creados en ese mismo frame</td><td><code>refresh_menu</code> también en <code>exec_auto</code> (compara listas antes de escribir: coste despreciable)</td></tr><tr><td>El menú Field de un destino mostraba los campos de otro módulo</td><td>El <code>menuSource</code> de un par de una secuencia es <b>uno solo</b> para todos los bloques</td><td>Menú compartido: la unión de los pares de texto de los módulos de todos los destinos</td></tr><tr><td>Phrase N salía como 0 en el <code>.tox</code></td><td>El valor del par del bloque nuevo era 0 (por debajo del mínimo); la fórmula <code>(N − 1) % len</code> cogía la última frase</td><td><code>max(Phrase, 1)</code> en el código y Phrase = 1 al crear y exportar</td></tr><tr><td>Un destino apuntaba a un campo que no existe</td><td>Nombre mal escrito o módulo distinto</td><td>Se salta y se avisa en Outputs Status y en el Textport; los demás destinos siguen</td></tr><tr><td>&quot;No carga en liquidtypeGEN&quot;</td><td>Se lanzaba el texto que ya estaba puesto, y liquidtypeGEN repinta las frases de una en una y solo en las celdas de texto</td><td>Probar con un texto distinto; el campo Loaded confirma qué texto se cargó</td></tr></tbody></table></div></div></details>
+<details class="fold "><summary>Cuánto cuesta</summary><div class="in md"><p>Solo Python en Frame Start: <code>refresh_menu</code> + <code>refresh_outs</code> + <code>auto_step</code> + <code>auto_jump</code>, decenas de µs por frame (1.0.1: <b>27 µs</b> con 3 bloques). Los golpes llaman a <code>bank.on_hit</code> solo cuando llegan. Cargar un texto es escribir un par; el coste real es el re-render de liquidtypeGEN (un slot de frase por frame).</p></div></details>
 </div>
 </div></section>
-<div class="pn"><a class="r-ctrl" href="stepseqCTRL.html">← stepseqCTRL</a><a class="r-out" href="videoOUT.html">videoOUT →</a></div></div></div></div>
-<script type="application/json" id="mod-data">{"name":"textbankCTRL","ver":"1.0.1","pages":[{"page":"Bank","pars":[{"n":"Target","l":"Target","s":"COMP","t":"Target","d":""},{"n":"Preset","l":"Preset","s":"Menu","t":"Preset","sec":1,"d":"0","m":["llumetes","intro","peak"],"mn":["0","1","2"]},{"n":"Loadonselect","l":"Load on Select","s":"Toggle","t":"Loadonselect","d":true},{"n":"Load","l":"Load","s":"Pulse","t":"Load"},{"n":"Prev","l":"Prev","s":"Pulse","t":"Prev","sec":1},{"n":"Next","l":"Next","s":"Pulse","t":"Next"},{"n":"Random","l":"Random (weighted)","s":"Pulse","t":"Random"},{"n":"Auto","l":"Auto","s":"Toggle","t":"Auto","sec":1,"d":false},{"n":"Automode","l":"Auto Mode","s":"Menu","t":"Automode","d":"next","m":["Next","Random (weighted)"],"mn":["next","random"]},{"n":"Everybeats","l":"Every N Beats","s":"Int","t":"Everybeats","d":8,"r":[1.0,32.0]},{"n":"Current","l":"Loaded","s":"Str","t":"Current","ro":1,"sec":1,"d":""}]},{"page":"Texts","pars":[{"n":"Texts","l":"Texts","s":"Sequence","t":"Texts"},{"n":"Texts0name","l":"Name","s":"Str","t":"Texts0name","blk":1,"d":"llumetes"},{"n":"Texts0weight","l":"Weight (Random)","s":"Float","t":"Texts0weight","blk":1,"d":1.0,"r":[0.0,5.0]},{"n":"Texts0text","l":"Text ( frase|frase )","s":"Str","t":"Texts0text","blk":1,"d":"Smile|Dance|llumetes|repeat"},{"n":"Texts0play","l":"Load","s":"Pulse","t":"Texts0play","blk":1}]},{"page":"About","pars":[{"n":"Version","l":"Version","s":"Str","t":"Version","ro":1,"d":"1.0.1"},{"n":"Module","l":"Module","s":"Str","t":"Module","ro":1,"d":"textbankCTRL · Módulo 19 · CTRL"},{"n":"Author","l":"Author","s":"Str","t":"Author","ro":1,"sec":1,"d":"l1vmet3s.av"},{"n":"License","l":"License","s":"Str","t":"License","ro":1,"d":"CC BY 4.0 · Creative Commons Attribution 4.0 International"},{"n":"Attribution","l":"Attribution","s":"Str","t":"Attribution","ro":1,"d":"textbankCTRL 1.0.1 by l1vmet3s.av, CC BY 4.0"},{"n":"Licenseurl","l":"License URL","s":"Str","t":"Licenseurl","ro":1,"d":"https://creativecommons.org/licenses/by/4.0/"}]}],"net":[{"n":"bank","ty":"textDAT","f":"DAT","x":175,"y":0,"w":130,"h":90},{"n":"out1","ty":"outCHOP","f":"CHOP","x":350,"y":-175,"w":130,"h":90,"i":["const_state"],"e":[["autoexportroot","parent()"]]},{"n":"exec_auto","ty":"executeDAT","f":"DAT","x":525,"y":0,"w":130,"h":90,"e":[["fromop","parent()"]]},{"n":"const_state","ty":"constantCHOP","f":"CHOP","x":175,"y":-175,"w":130,"h":90,"e":[["rate","me.time.rate"],["autoexportroot","parent()"]]},{"n":"parexec_bank","ty":"parameterexecuteDAT","f":"DAT","x":350,"y":0,"w":130,"h":90,"e":[["fromop","parent()"]],"rf":[".."]}],"notes":{"Target":"Hermano por nombre pelado: se engancha solo si se carga junto a un <a href=\"liquidtypeGEN.html\"><code>liquidtypeGEN<\/code><\/a>. Arrastrar otro (o escribir su nombre, p. ej. <a href=\"blobtrackFX.html\"><code>blobtrackFX<\/code><\/a>) para cambiarlo","Preset":"Opciones = Name de cada bloque (names internos = índice, así se admiten nombres repetidos)","Loadonselect":"Elegir en el menú carga al momento","Load":"Carga el texto del menú Preset","Prev":"Bloque anterior / siguiente con texto, dando la vuelta","Next":"Bloque anterior / siguiente con texto, dando la vuelta","Random":"Al azar ponderado por Weight, nunca el mismo que está cargado (si hay otro)","Auto":"Cambia solo cada Every N Beats","Everybeats":"Mín. 1, slider hasta 32 sin techo","Current":"Solo lectura: nombre del texto cargado","Texts0name":"Nombre en el menú; vacío → &quot;text N&quot;","Texts0weight":"0 = nunca sale en Random; 3 = el triple de probable. Slider 0–5 sin techo","Texts0play":"Carga el texto del menú Preset","Version":"Versión del módulo","Module":"Nombre original del módulo","Author":"Firma","License":"Puedes usarlo, cambiarlo y compartirlo citando a l1vmet3s.av","Attribution":"Texto para citar","Licenseurl":"La licencia entera"},"types":{"constantCHOP":["Números fixos o calculats amb una expressió.","Números fijos o calculados con una expresión.","Fixed numbers, or numbers computed by an expression."],"executeDAT":["Executa Python al començament o al final de cada frame, o en carregar.","Ejecuta Python al principio o al final de cada frame, o al cargar.","Runs Python at the start or end of each frame, or on load."],"outCHOP":["Sortida de números del mòdul.","Salida de números del módulo.","The module's number output."],"parameterexecuteDAT":["Executa Python quan canvia un paràmetre del panell.","Ejecuta Python cuando cambia un parámetro del panel.","Runs Python when a panel parameter changes."],"textDAT":["Text: codi Python, un shader o una nota.","Texto: código Python, un shader o una nota.","Text: Python code, a shader or a note."]}}</script>
+<div class="pn"><a class="r-ctrl" href="sourceCTRL.html">← sourceCTRL</a><a class="r-out" href="videoOUT.html">videoOUT →</a></div></div></div></div>
+<script type="application/json" id="mod-data">{"name":"textbankCTRL","ver":"1.1.0","pages":[{"page":"Bank","pars":[{"n":"Target","l":"Target","s":"COMP","t":"Target","d":""},{"n":"Preset","l":"Preset","s":"Menu","t":"Preset","sec":1,"d":"0","m":["llumetes","intro","peak"],"mn":["0","1","2"]},{"n":"Loadonselect","l":"Load on Select","s":"Toggle","t":"Loadonselect","d":true},{"n":"Load","l":"Load","s":"Pulse","t":"Load"},{"n":"Prev","l":"Prev","s":"Pulse","t":"Prev","sec":1},{"n":"Next","l":"Next","s":"Pulse","t":"Next"},{"n":"Random","l":"Random (weighted)","s":"Pulse","t":"Random"},{"n":"Auto","l":"Auto","s":"Toggle","t":"Auto","sec":1,"d":false},{"n":"Automode","l":"Auto Mode","s":"Menu","t":"Automode","d":"next","m":["Next","Random (weighted)"],"mn":["next","random"]},{"n":"Autosource","l":"Change On","s":"Menu","t":"Autosource","d":"beat","m":["Beat","Audio Hit","Beat + Audio Hit"],"mn":["beat","hit","both"]},{"n":"Everybeats","l":"Every N Beats","s":"Int","t":"Everybeats","d":8,"r":[1.0,32.0]},{"n":"Autohits","l":"Every N Hits","s":"Int","t":"Autohits","d":1,"r":[1.0,32.0]},{"n":"Current","l":"Loaded","s":"Str","t":"Current","ro":1,"sec":1,"d":""}]},{"page":"Texts","pars":[{"n":"Texts","l":"Texts","s":"Sequence","t":"Texts"},{"n":"Texts0name","l":"Name","s":"Str","t":"Texts0name","blk":1,"d":"llumetes"},{"n":"Texts0weight","l":"Weight (Random)","s":"Float","t":"Texts0weight","blk":1,"d":1.0,"r":[0.0,5.0]},{"n":"Texts0text","l":"Text ( frase|frase )","s":"Str","t":"Texts0text","blk":1,"d":"Smile|Dance|llumetes|repeat"},{"n":"Texts0terms","l":"Highlights ( word | word )","s":"Str","t":"Texts0terms","blk":1,"d":""},{"n":"Texts0play","l":"Load","s":"Pulse","t":"Texts0play","blk":1}]},{"page":"Outputs","pars":[{"n":"Outs","l":"Outputs","s":"Sequence","t":"Outs"},{"n":"Outs0dest","l":"Module (empty = Target)","s":"COMP","t":"Outs0dest","blk":1,"d":""},{"n":"Outs0field","l":"Field","s":"StrMenu","t":"Outs0field","blk":1,"d":"Text","m":["Text"],"mn":["Text"]},{"n":"Outs0send","l":"Send","s":"Menu","t":"Outs0send","blk":1,"d":"whole","m":["Whole text","Highlights","Phrase N","Random phrase","Block name"],"mn":["whole","terms","phrase","random","name"]},{"n":"Outs0join","l":"Join","s":"Menu","t":"Outs0join","blk":1,"d":"bar","m":["Phrase|Phrase","Word | Word","New line","Space"],"mn":["bar","sbar","line","space"]},{"n":"Outs0phrase","l":"Phrase N","s":"Int","t":"Outs0phrase","blk":1,"d":1,"r":[1.0,8.0]},{"n":"Outs0on","l":"On","s":"Toggle","t":"Outs0on","blk":1,"d":true},{"n":"Outinfo","l":"Outputs Status","s":"Str","t":"Outinfo","ro":1,"d":""}]},{"page":"Highlight","pars":[{"n":"Termsmode","l":"Terms Mode","s":"Menu","t":"Termsmode","d":"manual","m":["Manual (only the Highlights of each text)","Most Used","Least Used","Longest","Names (capitalized)","Random"],"mn":["manual","most","least","longest","names","random"]},{"n":"Termscount","l":"Count","s":"Int","t":"Termscount","d":6,"r":[1.0,24.0]},{"n":"Termsminlen","l":"Min Length","s":"Int","t":"Termsminlen","d":4,"r":[2.0,10.0]},{"n":"Termsstop","l":"Skip Common Words","s":"Menu","t":"Termsstop","d":"auto","m":["Auto (detect language)","Català","Castellano","English","None"],"mn":["auto","ca","es","en","none"]},{"n":"Termsorder","l":"Order","s":"Menu","t":"Termsorder","d":"text","m":["As in the Text (left to right)","By Score","Shuffle"],"mn":["text","score","shuffle"]},{"n":"Termsseed","l":"Seed","s":"Int","t":"Termsseed","d":0,"r":[0.0,100.0]},{"n":"Reroll","l":"Reroll (Seed + 1)","s":"Pulse","t":"Reroll"},{"n":"Termsout","l":"Terms Written","s":"Str","t":"Termsout","ro":1,"sec":1,"d":""}]},{"page":"Jump","pars":[{"n":"Jumpmode","l":"Jump Mode","s":"Menu","t":"Jumpmode","d":"camera","m":["Camera (Next / Previous of the Target)","Highlight (Terms window)"],"mn":["camera","highlight"]},{"n":"Window","l":"Window (terms shown)","s":"Int","t":"Window","d":1,"r":[1.0,8.0]},{"n":"Termprev","l":"Term Prev","s":"Pulse","t":"Termprev","sec":1},{"n":"Termnext","l":"Term Next","s":"Pulse","t":"Termnext"},{"n":"Jumpauto","l":"Auto Jump","s":"Toggle","t":"Jumpauto","sec":1,"d":false},{"n":"Jumpsource","l":"Jump On","s":"Menu","t":"Jumpsource","d":"beat","m":["Beat","Audio Hit","Beat + Audio Hit"],"mn":["beat","hit","both"]},{"n":"Jumpevery","l":"Every N Beats","s":"Int","t":"Jumpevery","d":4,"r":[1.0,32.0]},{"n":"Jumphits","l":"Every N Hits","s":"Int","t":"Jumphits","d":1,"r":[1.0,32.0]},{"n":"Jumpinfo","l":"Term","s":"Str","t":"Jumpinfo","ro":1,"sec":1,"d":""}]},{"page":"Audio","pars":[{"n":"Audio","l":"Enable","s":"Toggle","t":"Audio","d":false},{"n":"Audiosource","l":"Source","s":"Menu","t":"Audiosource","sec":1,"d":"input","m":["Input (in1)","audioCTRL (no cable)"],"mn":["input","ctrl"]},{"n":"Audioctrl","l":"audioCTRL (empty = first found)","s":"StrMenu","t":"Audioctrl","d":"","m":["audioCTRL"],"mn":["audioCTRL"]},{"n":"Audioinput","l":"Input Type","s":"Menu","t":"Audioinput","d":"auto","m":["Auto","Level (0-1)","Raw Audio"],"mn":["auto","level","raw"]},{"n":"Audiochan","l":"Channel (empty = all / level)","s":"Str","t":"Audiochan","d":""},{"n":"Lowsplit","l":"Low / Mid Split (Hz)","s":"Float","t":"Lowsplit","sec":1,"d":200.0,"r":[40.0,1000.0]},{"n":"Highsplit","l":"Mid / High Split (Hz)","s":"Float","t":"Highsplit","d":2500.0,"r":[500.0,12000.0]},{"n":"Audiogain","l":"Gain (raw)","s":"Float","t":"Audiogain","d":2.0,"r":[0.0,20.0]},{"n":"Lowtrim","l":"Low Trim","s":"Float","t":"Lowtrim","sec":1,"d":1.0,"r":[0.0,4.0]},{"n":"Midtrim","l":"Mid Trim","s":"Float","t":"Midtrim","d":1.0,"r":[0.0,4.0]},{"n":"Hightrim","l":"High Trim","s":"Float","t":"Hightrim","d":1.0,"r":[0.0,4.0]},{"n":"Audiogate","l":"Gate","s":"Float","t":"Audiogate","d":0.02,"r":[0.0,0.5]},{"n":"Audiolag","l":"Smooth (s)","s":"Float","t":"Audiolag","d":0.08,"r":[0.0,1.0]},{"n":"Hitband","l":"Hit Band","s":"Menu","t":"Hitband","sec":1,"d":"low","m":["Low","Mid","High","Full"],"mn":["low","mid","high","full"]},{"n":"Hitlevel","l":"Hit Level","s":"Float","t":"Hitlevel","d":0.5,"r":[0.0,1.0]},{"n":"Levellow","l":"Level Low","s":"Float","t":"Levellow","ro":1,"sec":1,"e":1,"r":[0.0,1.0]},{"n":"Levelmid","l":"Level Mid","s":"Float","t":"Levelmid","ro":1,"e":1,"r":[0.0,1.0]},{"n":"Levelhigh","l":"Level High","s":"Float","t":"Levelhigh","ro":1,"e":1,"r":[0.0,1.0]},{"n":"Levelfull","l":"Level Full","s":"Float","t":"Levelfull","ro":1,"e":1,"r":[0.0,1.0]},{"n":"Hits","l":"Hits","s":"Int","t":"Hits","ro":1,"d":0,"r":[0.0,1.0]}]},{"page":"About","pars":[{"n":"Version","l":"Version","s":"Str","t":"Version","ro":1,"d":"1.1.0"},{"n":"Module","l":"Module","s":"Str","t":"Module","ro":1,"d":"textbankCTRL · Módulo 19 · CTRL"},{"n":"Author","l":"Author","s":"Str","t":"Author","ro":1,"sec":1,"d":"l1vmet3s.av"},{"n":"License","l":"License","s":"Str","t":"License","ro":1,"d":"CC BY 4.0 · Creative Commons Attribution 4.0 International"},{"n":"Attribution","l":"Attribution","s":"Str","t":"Attribution","ro":1,"d":"textbankCTRL 1.1.0 by l1vmet3s.av, CC BY 4.0"},{"n":"Licenseurl","l":"License URL","s":"Str","t":"Licenseurl","ro":1,"d":"https://creativecommons.org/licenses/by/4.0/"}]}],"net":[{"n":"hit","ty":"constantCHOP","f":"CHOP","x":700,"y":50,"w":130,"h":90,"e":[["rate","me.time.rate"],["autoexportroot","parent()"]]},{"n":"in1","ty":"inCHOP","f":"CHOP","x":0,"y":-300,"w":130,"h":90,"e":[["autoexportroot","parent()"]]},{"n":"bank","ty":"textDAT","f":"DAT","x":175,"y":0,"w":130,"h":90},{"n":"out1","ty":"outCHOP","f":"CHOP","x":350,"y":-175,"w":130,"h":90,"i":["const_state"],"e":[["autoexportroot","parent()"]]},{"n":"util","ty":"textDAT","f":"DAT","x":175,"y":0,"w":130,"h":90},{"n":"terms","ty":"textDAT","f":"DAT","x":700,"y":0,"w":130,"h":90},{"n":"am_cfg","ty":"tableDAT","f":"DAT","x":700,"y":-100,"w":130,"h":90},{"n":"am_lag","ty":"lagCHOP","f":"CHOP","x":175,"y":-100,"w":130,"h":90,"i":["am_levels"],"e":[["lag1","parent().par.Audiolag"],["lag2","parent().par.Audiolag"],["autoexportroot","parent()"]]},{"n":"am_low","ty":"audiofilterCHOP","f":"CHOP","x":525,"y":-200,"w":130,"h":90,"i":["am_mono"],"e":[["cutofffrequency","parent().par.Lowsplit"],["autoexportroot","parent()"]]},{"n":"am_mid","ty":"audiofilterCHOP","f":"CHOP","x":700,"y":-300,"w":130,"h":90,"i":["am_midhp"],"e":[["cutofffrequency","parent().par.Highsplit"],["autoexportroot","parent()"]]},{"n":"am_rms","ty":"analyzeCHOP","f":"CHOP","x":1050,"y":-300,"w":130,"h":90,"i":["am_merge"],"e":[["autoexportroot","parent()"]]},{"n":"am_high","ty":"audiofilterCHOP","f":"CHOP","x":525,"y":-400,"w":130,"h":90,"i":["am_mono"],"e":[["cutofffrequency","parent().par.Highsplit"],["autoexportroot","parent()"]]},{"n":"am_mono","ty":"mathCHOP","f":"CHOP","x":350,"y":-300,"w":130,"h":90,"i":["am_select"],"e":[["autoexportroot","parent()"]]},{"n":"am_hitin","ty":"constantCHOP","f":"CHOP","x":0,"y":50,"w":130,"h":90,"e":[["const0value","op('audiomod').module.hit_in(parent())"],["rate","me.time.rate"],["autoexportroot","parent()"]]},{"n":"am_level","ty":"nullCHOP","f":"CHOP","x":350,"y":-100,"w":130,"h":90,"i":["am_lag"],"e":[["autoexportroot","parent()"]]},{"n":"am_merge","ty":"mergeCHOP","f":"CHOP","x":875,"y":-300,"w":130,"h":90,"i":["am_low","am_mid","am_high","am_mono"],"e":[["autoexportroot","parent()"]]},{"n":"am_midhp","ty":"audiofilterCHOP","f":"CHOP","x":525,"y":-300,"w":130,"h":90,"i":["am_mono"],"e":[["cutofffrequency","parent().par.Lowsplit"],["autoexportroot","parent()"]]},{"n":"audiomod","ty":"textDAT","f":"DAT","x":350,"y":0,"w":130,"h":90},{"n":"am_levels","ty":"constantCHOP","f":"CHOP","x":0,"y":-100,"w":130,"h":90,"e":[["const0value","op('audiomod').module.gated(parent(), 0)"],["rate","me.time.rate"],["autoexportroot","parent()"],["const1value","op('audiomod').module.gated(parent(), 1)"],["const2value","op('audiomod').module.gated(parent(), 2)"],["const3value","op('audiomod').module.gated(parent(), 3)"]]},{"n":"am_select","ty":"selectCHOP","f":"CHOP","x":175,"y":-300,"w":130,"h":90,"i":["in1"],"e":[["channames","parent().par.Audiochan.eval().strip() or '*'"],["autoexportroot","parent()"]]},{"n":"exec_auto","ty":"executeDAT","f":"DAT","x":525,"y":0,"w":130,"h":90,"e":[["fromop","parent()"]]},{"n":"am_hitnull","ty":"nullCHOP","f":"CHOP","x":350,"y":50,"w":130,"h":90,"i":["am_hitlogic"],"e":[["cooktype","'always' if parent().par.Audio else 'selective'"],["autoexportroot","parent()"]]},{"n":"am_exec_hit","ty":"chopexecuteDAT","f":"DAT","x":525,"y":50,"w":130,"h":90,"e":[["fromop","parent()"]],"rf":["am_hitnull"]},{"n":"am_hitlogic","ty":"logicCHOP","f":"CHOP","x":175,"y":50,"w":130,"h":90,"i":["am_hitin"],"e":[["autoexportroot","parent()"]]},{"n":"const_state","ty":"constantCHOP","f":"CHOP","x":175,"y":-175,"w":130,"h":90,"e":[["rate","me.time.rate"],["autoexportroot","parent()"]]},{"n":"parexec_bank","ty":"parameterexecuteDAT","f":"DAT","x":350,"y":0,"w":130,"h":90,"e":[["fromop","parent()"]],"rf":[".."]},{"n":"am_param_exec","ty":"parameterexecuteDAT","f":"DAT","x":525,"y":-100,"w":130,"h":90,"e":[["fromop","parent()"]],"rf":[".."]}],"notes":{"Target":"Módulo por defecto de los destinos (los que tienen Module vacío) y reloj de Auto. Hermano por nombre pelado","Preset":"Opciones = Name de cada bloque (names internos = índice: admite nombres repetidos)","Loadonselect":"Elegir en el menú carga al momento","Load":"Carga el texto del menú Preset","Prev":"Bloque anterior con texto, dando la vuelta","Next":"Bloque siguiente con texto, dando la vuelta","Random":"Al azar ponderado por Weight, nunca el cargado (si hay otro)","Auto":"Cambia solo de texto","Autosource":"1.1: por beats del reloj del Target, por golpes de audio, o los dos. Sin golpes posibles vuelve a beats","Everybeats":"Con Beat / Both","Autohits":"1.1: con Audio Hit / Both; cada N golpes","Current":"Nombre del texto cargado","Texts0name":"Nombre en el menú; vacío → «text N»","Texts0weight":"0 = nunca sale en Random; 3 = el triple. Slider 0–5 sin techo","Texts0text":"Frases separadas por <code>|<\/code>, máx. 8 (como liquidtypeGEN). Vacío = bloque que se salta","Texts0terms":"1.1: destacados de ese texto para readGEN. Vacío = los calcula Highlight o no se tocan","Texts0play":"Carga este bloque","Outs":"1–6 salidas (<code>out1<\/code>…<code>out6<\/code>); las de más no cocinan","Outs0dest":"1.1: módulo del destino; vacío = Target","Outs0field":"Menú vivo con los pares de texto de los módulos de los destinos (compartido por todos los bloques)","Outs0join":"Phrase|Phrase (<code>|<\/code>) / Word | Word (<code> | <\/code>) / New line / Space","Outs0phrase":"Con Send = Phrase N (1–8, da la vuelta si el texto tiene menos)","Outs0on":"Apaga el destino","Outinfo":"Cuántos destinos escribieron y los avisos (campo inexistente, dos filas al mismo campo, Text DAT que manda)","Termsmode":"Manual = solo los Highlights de cada texto (como la 1.0); el resto calcula para los textos sin Highlights","Termscount":"Cuántos","Termsminlen":"Largo mínimo","Termsstop":"Palabras vacías","Termsorder":"Orden","Termsseed":"Semilla","Reroll":"Seed + 1","Termsout":"Lo último escrito","Jumpmode":"Camera = Camnext / Camprev de cada módulo con destino Highlights (readGEN en Cammode Tour); Highlight = ventana de Terms","Window":"Con Highlight: cuántos destacados se ven a la vez","Termprev":"Destacado anterior","Termnext":"Destacado siguiente","Jumpauto":"Salta solo","Jumpsource":"Beat / Audio Hit / Both","Jumpevery":"Con Beat / Both","Jumphits":"Con Audio Hit / Both","Jumpinfo":"Destacado actual (n / total) o el aviso (p. ej. cámara en Manual)","Audio":"Off: los slots de audio dejan el par tal cual; los modos de golpe vuelven a beats","Audiosource":"Input (in N) / audioCTRL (no cable)","Audioctrl":"Menú vivo: hermanos primero, después el resto del proyecto","Audioinput":"Auto (Raw si &gt; 1 kHz) / Level (0-1) / Raw Audio","Audiochan":"Con Level: canal del nivel; <code>band1..3<\/code> se usan si existen","Lowsplit":"Solo Raw","Highsplit":"Solo Raw","Audiogain":"Solo Raw; × compensación interna por banda (1 / 2,5 / 10 / 1)","Lowtrim":"Por banda, también con audioCTRL","Midtrim":"Por banda, también con audioCTRL","Hightrim":"Por banda, también con audioCTRL","Audiogate":"Por debajo, 0; encima se reescala a 0..1","Audiolag":"Lag de subida y bajada","Hitlevel":"Umbral del golpe (mínimo 0,12 s entre golpes)","Levellow":"Rango 0–1.","Levelmid":"Rango 0–1.","Levelhigh":"Rango 0–1.","Levelfull":"Rango 0–1.","Hits":"Nº de golpes","Version":"Versión del módulo","Module":"Nombre original del módulo","Author":"Firma","License":"Puedes usarlo, cambiarlo y compartirlo citando a l1vmet3s.av","Attribution":"Texto para citar","Licenseurl":"La licencia entera"},"types":{"analyzeCHOP":["Resumeix molts valors en un: mitjana, màxim, potència.","Resume muchos valores en uno: media, máximo, potencia.","Sums up many values into one: average, maximum, power."],"audiofilterCHOP":["Deixa passar una part del so: greus, mitjos o aguts.","Deja pasar una parte del sonido: graves, medios o agudos.","Lets part of the sound through: lows, mids or highs."],"chopexecuteDAT":["Executa Python quan canvia un canal: el cop d'un beat, per exemple.","Ejecuta Python cuando cambia un canal: el golpe de un beat, por ejemplo.","Runs Python when a channel changes: a beat hit, for instance."],"constantCHOP":["Números fixos o calculats amb una expressió.","Números fijos o calculados con una expresión.","Fixed numbers, or numbers computed by an expression."],"executeDAT":["Executa Python al començament o al final de cada frame, o en carregar.","Ejecuta Python al principio o al final de cada frame, o al cargar.","Runs Python at the start or end of each frame, or on load."],"inCHOP":["Entrada de números del mòdul.","Entrada de números del módulo.","The module's number input."],"lagCHOP":["Suavitza un senyal: atac i caiguda.","Suaviza una señal: ataque y caída.","Smooths a signal: attack and release."],"logicCHOP":["Converteix un valor en 0 o 1 segons un llindar.","Convierte un valor en 0 o 1 según un umbral.","Turns a value into 0 or 1 by a threshold."],"mathCHOP":["Opera amb canals: multiplica, suma, canvia de rang.","Opera con canales: multiplica, suma, cambia de rango.","Operates on channels: multiplies, adds, remaps."],"mergeCHOP":["Ajunta canals de diversos CHOP.","Junta canales de varios CHOP.","Joins channels from several CHOPs."],"nullCHOP":["No fa res: és el punt net d'on llegeixen els altres.","No hace nada: es el punto limpio de donde leen los demás.","Does nothing: it's the clean point others read from."],"outCHOP":["Sortida de números del mòdul.","Salida de números del módulo.","The module's number output."],"parameterexecuteDAT":["Executa Python quan canvia un paràmetre del panell.","Ejecuta Python cuando cambia un parámetro del panel.","Runs Python when a panel parameter changes."],"selectCHOP":["Tria canals d'un altre CHOP.","Elige canales de otro CHOP.","Picks channels from another CHOP."],"tableDAT":["Una taula de files i columnes.","Una tabla de filas y columnas.","A table of rows and columns."],"textDAT":["Text: codi Python, un shader o una nota.","Texto: código Python, un shader o una nota.","Text: Python code, a shader or a note."]}}</script>
 </main>
 <div class="wrap"><footer><span>l1vmet3s.av · <a href="https://www.instagram.com/l1vmet3s.av">Instagram</a> · <a href="https://github.com/l1vmet3s/touchdesigner">GitHub</a></span><span class="cc"><b>CC BY 4.0</b> <span data-l="ca" lang="ca"><a href="https://creativecommons.org/licenses/by/4.0/deed.ca">Creative Commons Reconeixement 4.0</a></span><span data-l="es" lang="es"><a href="https://creativecommons.org/licenses/by/4.0/deed.es">Creative Commons Reconocimiento 4.0</a></span><span data-l="en" lang="en"><a href="https://creativecommons.org/licenses/by/4.0/deed.en">Creative Commons Attribution 4.0</a></span></span></footer></div>
 <script src="docs.js"></script>

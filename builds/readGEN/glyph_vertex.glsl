@@ -13,6 +13,8 @@ uniform vec4 uAnim3;     // x = unidad (0 letra, 1 palabra, 2 línea, 3 frase), 
 uniform vec4 uAtlas1;    // como uAtlas0, para el atlas del destacado
 uniform vec4 uFont1;     // x = tamaño de letra del atlas del destacado
 uniform vec4 uSdf1;      // xy = tamaño del atlas SDF del destacado, z = hay SDF del destacado (0 / 1)
+uniform vec4 uCov;       // x = Coverage On, y = Coverage, z = Softness, w = Keep Highlighted
+uniform vec4 uCov2;      // x = orden (0 Random, 1 Sentence, 2 Forward, 3 Reverse), y = semilla, z = nº de palabras, w = nº de frases
 
 out Vertex {
 	vec2 uv;
@@ -27,6 +29,19 @@ out Vertex {
 float hash1(float n)
 {
 	return fract(sin(n * 12.9898 + uAnim3.z * 78.233) * 43758.5453);
+}
+
+float covHash(float n)
+{
+	return fract(sin(n * 12.9898 + uCov2.y * 78.233 + 4.1) * 43758.5453);
+}
+
+// palabra visible (1) o quitada (0) según su rango: quedan las primeras del orden elegido (clamp suave, como el Coverage del resto)
+float covVis(float w, float sn)
+{
+	float rank = uCov2.x < 0.5 ? covHash(w) : (uCov2.x < 1.5 ? covHash(sn + 977.0) : (uCov2.x < 2.5 ? w / max(uCov2.z - 1.0, 1.0) : 1.0 - w / max(uCov2.z - 1.0, 1.0)));
+	float sf = max(uCov.z, 0.0001);
+	return clamp((uCov.y * (1.0 + sf) - rank) / sf, 0.0, 1.0);
 }
 
 void main()
@@ -80,6 +95,7 @@ void main()
 		else if (fx < 5.5) { sc = vis; alpha = step(0.002, vis); }    // Scale
 		else alpha = step(0.002, vis);                                // Cut
 	}
+	if (uCov.x > 0.5 && !(v1 > 0.5 && uCov.w > 0.5)) alpha *= covVis(a3.x, a3.z);   // Coverage: palabras quitadas (los destacados, si Keep)
 
 	vec2 locA = q * cell - vec2(a1.z, bl);                       // px del atlas respecto a la pluma
 	vec2 cc = vec2(0.5 * cell - a1.z, 0.5 * cell - bl);          // centro de la celda

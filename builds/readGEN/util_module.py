@@ -547,7 +547,7 @@ def layout(comp, fk, fk2, paras, W, H, matches):
 		h['segs'] = segs
 	info = {'lines': nl, 'cols': ncol, 'shown': shown, 'glyphs': int(keep.sum()), 'f': f, 'words': nw, 'lpc': lpc,
 			'wordspan': np.stack([starts, starts + lens], axis=1), 'wordline': wline, 'seff': seff, 'hits': hits, 'nhw': int(hw.sum()),
-			'cap': cap, 'capr': cap / f}
+			'cap': cap, 'capr': cap / f, 'wsent': sn_w}
 	out['chars0'] = ''.join(w for w, h in zip(wtxt, hw) if not h)
 	out['chars1'] = ''.join(w for w, h in zip(wtxt, hw) if h)
 	return out, info
@@ -592,34 +592,38 @@ def to_arrays(comp, out, ats):
 
 
 def build_deco(comp, info):
-	"""Adornos de los destacados (Pill, Underline, Oval): una instancia por trozo y adorno, en px del lienzo."""
+	"""Adornos de los destacados (Pill, Underline, Oval): una instancia por trozo y adorno, en px del lienzo.
+	dt = forma (0 rectángulo redondeado, 1 elipse) + 2 × la frase de su palabra; dw = su palabra (Coverage sin Keep)."""
 	rows = []
 	if info.get('hits'):
 		cr = info.get('capr', 0.72)
 		pill, ul, ov = pv(comp, 'Hlpill', False), pv(comp, 'Hlunder', False), pv(comp, 'Hloval', False)
 		f = info['f']
+		ws = info.get('wsent')
 		pc = (pv(comp, 'Pillcolorr', 1), pv(comp, 'Pillcolorg', 1), pv(comp, 'Pillcolorb', 1), pv(comp, 'Pillcolora', 1))
 		oc = (pv(comp, 'Orncolorr', 1), pv(comp, 'Orncolorg', 1), pv(comp, 'Orncolorb', 1), pv(comp, 'Orncolora', 1))
 		for h in info['hits']:
+			w0 = int(h['w0'])
+			sn = 2 * int(ws[w0]) if ws is not None and w0 < len(ws) else 0
 			for sg in h['segs']:
 				em = f * sg['sv']
 				cx, hx = (sg['x0'] + sg['x1']) / 2.0, (sg['x1'] - sg['x0']) / 2.0
 				cy = sg['base'] + cr * em / 2.0
 				if pill:
 					rows.append((cx, cy, hx + float(pv(comp, 'Pillpadx', 0.3)) * em, cr * em / 2.0 + float(pv(comp, 'Pillpady', 0.2)) * em,
-								 0, 0, float(pv(comp, 'Pillround', 1.0))) + pc)
+								 0 + sn, 0, float(pv(comp, 'Pillround', 1.0)), w0) + pc)
 				if ul:
 					th = max(1.0, float(pv(comp, 'Ulthick', 0.07)) * em)
-					rows.append((cx, sg['base'] - float(pv(comp, 'Uloffset', 0.14)) * em - th / 2.0, hx, th / 2.0, 0, 0, 1.0) + oc)
+					rows.append((cx, sg['base'] - float(pv(comp, 'Uloffset', 0.14)) * em - th / 2.0, hx, th / 2.0, 0 + sn, 0, 1.0, w0) + oc)
 				if ov:
 					pd = float(pv(comp, 'Ovalpad', 0.25)) * em
-					rows.append((cx, cy, hx * 1.1 + pd * 1.3, cr * em / 2.0 * 1.15 + pd * 0.9, 1, max(1.0, float(pv(comp, 'Ovalthick', 0.06)) * em), 1.0) + oc)
+					rows.append((cx, cy, hx * 1.1 + pd * 1.3, cr * em / 2.0 * 1.15 + pd * 0.9, 1 + sn, max(1.0, float(pv(comp, 'Ovalthick', 0.06)) * em), 1.0, w0) + oc)
 	if not rows:
-		rows = [(0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0)]
+		rows = [(0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0)]
 	return np.array(rows, dtype=np.float32)
 
 
-DECOCH = ('dx', 'dy', 'dhx', 'dhy', 'dt', 'dth', 'drd', 'dr', 'dg', 'db', 'da')
+DECOCH = ('dx', 'dy', 'dhx', 'dhy', 'dt', 'dth', 'drd', 'dw', 'dr', 'dg', 'db', 'da')
 
 
 def fill_deco(scriptOp):
@@ -750,6 +754,28 @@ def watch_key(comp):
 	return (d.text if d is not None and hasattr(d, 'text') else None, canvas(comp))
 
 
+def cov_reroll(comp):
+	"""Otras palabras quitadas: Seed + 1 (solo cambia un uniform: sin maqueta)."""
+	p = getattr(comp.par, 'Covseed', None)
+	if p is not None:
+		p.val = int(p.eval()) + 1
+	wake(comp)
+
+
+def cov_tick(comp):
+	"""Cada frame: Coverage a beat (Every N beats del reloj común). Sin Coverage On + Beat, no lee el reloj."""
+	if not (pv(comp, 'Covon', False) and pv(comp, 'Covbeat', False)):
+		return
+	lc = comp.op('libclock')
+	if lc is None:
+		return
+	k = int(math.floor(lc.module.beats() / float(pv(comp, 'Covevery', '4'))))
+	last = comp.fetch('rg_ck', None, search=False)
+	comp.store('rg_ck', k)
+	if last is not None and k != last:
+		cov_reroll(comp)
+
+
 def on_hit_extra(comp):
 	"""Desde audiomod.on_hit (ya ha contado el golpe: CHOP hit, Hits, mínimo 0,12 s): cada Every N Hits dispara la animación
 	(Audio Hit Trigger) y la cámara (Auto Next on Audio Hit)."""
@@ -759,6 +785,8 @@ def on_hit_extra(comp):
 	n = am.module.state(comp).get('hits', 0) if am is not None else 0
 	if n % max(int(pv(comp, 'Hitevery', 1)), 1):
 		return
+	if pv(comp, 'Covaudio', False) and pv(comp, 'Covon', False):
+		cov_reroll(comp)
 	an = comp.op('anim')
 	if an is not None and pv(comp, 'Audiotrig', False):
 		an.module.fire(comp, 'toggle' if pv(comp, 'Beataction', 'toggle') == 'toggle' else 'in')
@@ -773,6 +801,7 @@ def tick(comp):
 		comp.store('lg_beats', float(lc.module.beats()))   # textbankCTRL (Auto) lee el reloj de aquí
 	if comp.fetch('rg_key', None, search=False) != watch_key(comp) or comp.path not in DATA:
 		compose(comp)
+	cov_tick(comp)
 	an = comp.op('anim')
 	if an is not None:
 		an.module.tick(comp)                       # Beat y fase de la animación (solo con Animate On)
