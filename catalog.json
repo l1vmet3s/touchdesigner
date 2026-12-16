@@ -636,20 +636,20 @@
   {
    "name": "type3D",
    "cat": "3D",
-   "version": "1.0.0",
+   "version": "1.0.1",
    "file": "tox/3D/type3D.tox",
-   "size": 79014,
-   "sha256": "b99a15bd595a7422d87ec84192b23406f8f5eeed2432013d22b55a415d3613de",
+   "size": 83006,
+   "sha256": "de30d5419f377fe555012acfbc7d57f96ce482c8b18aa8c67a007f49f2913d72",
    "what": {
     "ca": "Frases en 3D: el text es repeteix per la superfície d'una caixa, un prisma, un cilindre, un tub, un tor, una esfera o una cinta, hi viatja i pot continuar d'una cara a la següent. Cada cara té el seu text i els seus colors, la figura es torça i es repeteix en graelles amb ombra, tot a tempo o amb l'àudio.",
     "es": "Frases en 3D: el texto se repite por la superficie de una caja, un prisma, un cilindro, un tubo, un toro, una esfera o una cinta, viaja por ella y puede seguir de una cara a la siguiente. Cada cara tiene su texto y sus colores, la figura se tuerce y se repite en rejillas con sombra, todo a tempo o con el audio.",
     "en": "Type in 3D: the text repeats over the surface of a box, prism, cylinder, tube, torus, sphere or ribbon, travels along it and can flow from one face to the next. Each face has its own text and colours, the shape twists and repeats in grids with a shadow, all in tempo or with audio."
    },
-   "date": "2026-12-15",
+   "date": "2026-12-16",
    "news": {
-    "ca": "Mòdul nou. Frases en 3D sobre formes bàsiques (caixa, prisma, cilindre, con, tub, tor, esfera i cintes): el text es repeteix, viatja i continua d'una cara a la següent; cada cara té el seu text i els seus colors, amb paletes que es poden desar, la figura es torça i es corba, es repeteix en graelles o piles amb ombra al terra i vistes isomètriques, i tot es mou a tempo o amb el cop de l'àudio.",
-    "es": "Módulo nuevo. Frases en 3D sobre formas básicas (caja, prisma, cilindro, cono, tubo, toro, esfera y cintas): el texto se repite, viaja y sigue de una cara a la siguiente; cada cara tiene su texto y sus colores, con paletas que se pueden guardar, la figura se tuerce y se curva, se repite en rejillas o pilas con sombra en el suelo y vistas isométricas, y todo se mueve a tempo o con el golpe del audio.",
-    "en": "New module. Type in 3D on basic shapes (box, prism, cylinder, cone, tube, torus, sphere and ribbons): the text repeats, travels and flows from one face to the next; every face has its own text and colours, with savable palettes, the shape twists and bends, repeats in grids or stacks with a ground shadow and isometric views, and everything moves in tempo or on the audio hit."
+    "ca": "El selector de `Font` ara mostra totes les fonts de l’ordinador i `Style`, les variants de la font triada.",
+    "es": "El selector de `Font` ahora muestra todas las fuentes del ordenador y `Style`, las variantes de la fuente elegida.",
+    "en": "The `Font` picker now lists every font on your computer, and `Style` the variants of the chosen one."
    }
   },
   {

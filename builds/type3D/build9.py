@@ -9,7 +9,7 @@
 # Después, la firma (tools/sign_tox.py): este build rehace About y la borraría.
 
 comp = me.parent()
-VERSION = '1.0.0'
+VERSION = '1.0.1'
 TAG = 'build9'
 
 OP_STYLES = ('OP', 'TOP', 'CHOP', 'SOP', 'DAT', 'COMP', 'MAT', 'POP', 'Object', 'PanelCOMP')
