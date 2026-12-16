@@ -919,6 +919,30 @@
    }
   },
   {
+   "name": "shapemaskFX",
+   "cat": "FX",
+   "version": "1.0.0",
+   "file": "tox/FX/shapemaskFX.tox",
+   "size": 66654,
+   "sha256": "66c86b2ba23fc37c27e6629e538d55cbb14d09634f2738358d178276b35ff923",
+   "what": {
+    "ca": "Retalla la imatge amb fins a quatre figures que se sumen o es resten, es mouen i canvien de forma a tempo o amb cada cop.",
+    "es": "Recorta la imagen con hasta cuatro figuras que se suman o se restan, se mueven y cambian de forma a tempo o con cada golpe.",
+    "en": "Cuts the image out with up to four shapes that add or subtract, move and change form in tempo or with each hit."
+   },
+   "date": "2026-12-16",
+   "news": {
+    "ca": "Mòdul nou. Retalla una imatge amb fins a quatre figures (30 formes) que se sumen, resten, creuen o exclouen, amb vora suau, expansió, inversió i línia de contorn. Giren, es mouen, fan pols i canvien de forma amb morph a tempo o amb el cop de l'àudio. La segona sortida és la màscara.",
+    "es": "Módulo nuevo. Recorta una imagen con hasta cuatro figuras (30 formas) que se suman, restan, cruzan o excluyen, con borde suave, expansión, inversión y línea de contorno. Giran, se mueven, laten y cambian de forma con morph a tempo o con el golpe del audio. La segunda salida es la máscara.",
+    "en": "New module. Cuts an image out with up to four shapes (30 forms) that add, subtract, intersect or exclude, with soft edge, grow, invert and outline. They spin, move, pulse and morph into new shapes in tempo or on the audio hit. The second output is the mask."
+   },
+   "note": {
+    "ca": "La línia de contorn surt amb `Width (px)` a 0: puja'l per veure-la.",
+    "es": "La línea de contorno sale con `Width (px)` a 0: súbelo para verla.",
+    "en": "The outline comes out with `Width (px)` at 0: raise it to see it."
+   }
+  },
+  {
    "name": "blobtrackFX",
    "cat": "FX",
    "version": "1.1.1",
