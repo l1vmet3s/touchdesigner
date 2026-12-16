@@ -10,7 +10,7 @@ uniform vec4 uScroll; // scroll x, y (vueltas), activo, -
 uniform vec4 uView;   // zoom, pan x, pan y, giro (rad)
 uniform vec4 uSym;    // modo (0 no, 1 x, 2 y, 3 quad, 4 kaleido), segmentos, ángulo (rad), otro lado
 uniform vec4 uSymC;   // centro x, y
-uniform vec4 uRep;    // modo (0 no, 1 grid, 2 brick, 3 radial, 4 line, 5 spiral, 6 scatter), columnas, filas, gap
+uniform vec4 uRep;    // modo (0 no, 1 grid, 2 brick, 3 radial, 4 line, 5 spiral, 6 scatter, 7 path), columnas, filas, gap
 uniform vec4 uRep2;   // desplazamiento de ladrillo, espejo alterno (0 no, 1 col, 2 filas, 3 ambos), copias, tamaño
 uniform vec4 uRep3;   // radio, separación, ángulo (rad), arco (rad)
 uniform vec4 uRep4;   // orientar, giro por copia (rad), escala final, fade
@@ -34,6 +34,13 @@ uniform vec4 uSpace3; // centro x, y, giro (rad), avance
 uniform vec4 uTilt;   // inclinación x, y (rad), ángulo de cámara (rad), plano (0 solo, 1 repetir, 2 espejo)
 uniform vec4 uWarp;   // onda x, onda y, frecuencia, remolino (rad)
 uniform vec4 uWarp2;  // onda circular, su frecuencia, fase 0..1, atenuar la lejanía
+
+uniform vec4 uPathB;  // tamaño de la forma, abierta, -, -
+uniform vec4 uZone;   // zona visible: inicio, largo, tramos, borde suave
+uniform vec4 uZoneB;  // copias dentro de la zona, -, -, -
+uniform vec4 uCov;    // coverage, orden (0 índice, 1 revés, 2 del medio, 3 de los extremos, 4 x, 5 arriba-abajo, 6 centro, 7 azar), entrada (0 corte, 1 fundido, 2 escala), suavidad
+uniform vec4 uPath[256];   // forma a distancias iguales: x, y (medios lados cortos), tangente x, y
+uniform float uPerm[256];  // Coverage al azar: puesto de cada copia
 
 const float TAU = 6.28318530718;
 vec2 res;
@@ -216,6 +223,59 @@ float Order(int order, float index, vec2 c, float hr)
 
 float Tri(float x) { return 1.0 - abs(mod(x, 2.0) - 1.0); }
 
+// Punto de la forma en s (0..1)
+vec4 PathAt(float s)
+{
+	bool open = uPathB.y > 0.5;
+	float f = open ? clamp(s, 0.0, 1.0) * 255.0 : fract(s) * 256.0;
+	int i = min(int(f), 255);
+	int j = open ? min(i + 1, 255) : (i + 1) % 256;
+	return mix(uPath[i], uPath[j], f - floor(f));
+}
+
+// Zona visible: q = sitio de la copia a lo largo del recorrido (0..1)
+float Zone(float q)
+{
+	float len = clamp(uZone.y, 0.0, 1.0);
+	if (len >= 0.9999) return 1.0;
+	float w = fract((q - uZone.x) * max(uZone.z, 1.0) + 1e-5);
+	if (w >= len) return 0.0;
+	float e = uZone.w * len * 0.5;
+	return e > 1e-4 ? clamp(min(w, len - w) / e, 0.0, 1.0) : 1.0;
+}
+
+// Coverage: i = puesto de la copia en la secuencia, n = cuántas hay, c = dónde está
+float Cover(int i, int n, vec2 c)
+{
+	float amt = clamp(uCov.x, 0.0, 1.0);
+	if (amt >= 0.9999) return 1.0;
+	if (amt <= 1e-4) return 0.0;
+	float last = float(n - 1);
+	int order = int(uCov.y + 0.5);
+	float r = float(i);
+	if (order == 1) r = last - r;
+	else if (order == 2) r = abs(r * 2.0 - last);
+	else if (order == 3) r = last - abs(r * 2.0 - last);
+	else if (order == 4) r = clamp(c.x / res.x + 0.5, 0.0, 1.0) * last;
+	else if (order == 5) r = clamp(0.5 - c.y / res.y, 0.0, 1.0) * last;
+	else if (order == 6) r = clamp(length(c) / (0.5 * length(res)), 0.0, 1.0) * last;
+	else if (order == 7) r = uPerm[((i % n) + n) % n % 256];
+	if (uCov.z < 0.5) return r + 0.5 < amt * float(n) ? 1.0 : 0.0;
+	float k = max(uCov.w * float(n), 1.0);
+	return clamp((amt * (last + k) - r) / k, 0.0, 1.0);
+}
+
+// La zona y el Coverage sobre una copia; false = no se ve
+bool Show(inout Var v, float zone, float cov)
+{
+	if (zone <= 0.0 || cov <= 0.0) return false;
+	v.scale *= zone;
+	int trans = int(uCov.z + 0.5);
+	if (trans == 1) v.alpha *= cov;
+	else v.scale *= cov;
+	return true;
+}
+
 // Vista -> ondas -> inclinación -> espacio -> plano. p: del lienzo a la composición;
 // k: px de salida por unidad de composición (para el antialias y el mipmap); a: opacidad que queda.
 bool Place(inout vec2 p, inout float k, inout float a, out float inner)
@@ -379,11 +439,14 @@ vec4 Compose(vec2 p, float k)
 		float hr = Hash(seed + uint(int(column) + 4096) * 7919u + uint(int(row) + 4096) * 104729u);
 		float u = Order(order, ((n.y - 1.0 - at.y) * n.x + at.x) / max(count - 1.0, 1.0), sc, hr);
 		bool alt = mod(column + row, 2.0) > 0.5;
-		col = Copy(local, cell * 0.5 * (1.0 - uRep.w), uRep4.y * u * (count - 1.0), k, Vary(u, alt, hr));
+		Var v = Vary(u, alt, hr);
+		int seat = int((n.y - 1.0 - at.y) * n.x + at.x);
+		if (Show(v, 1.0, Cover(seat, int(count), sc)))
+			col = Copy(local, cell * 0.5 * (1.0 - uRep.w), uRep4.y * u * (count - 1.0), k, v);
 	}
 	else
 	{
-		int N = clamp(int(uRep2.z + 0.5), 1, 64);
+		int N = clamp(int(uRep2.z + 0.5), 1, 128);
 		vec2 inres = uTD2DInfos[0].res.zw;
 		float fit = min(res.x / inres.x, res.y / inres.y);
 		vec2 half0 = inres * fit * 0.5 * uRep2.w;    // ventana con la proporción de la imagen
@@ -395,6 +458,27 @@ vec4 Compose(vec2 p, float k)
 			int id = rep == 6 ? j : j - int(uRep5.w);
 			vec2 c = vec2(0.0);
 			float th = uRep4.y * t;
+			// sitio en el recorrido y zona visible (Radial, Line, Spiral, Path)
+			float zone = 1.0;
+			if (rep != 6)
+			{
+				bool mid = rep == 4 || (rep == 7 && uPathB.y > 0.5);
+				float q = (t + (mid ? 0.5 : 0.0)) / float(N);
+				if (uZoneB.x > 0.5)                       // todas las copias dentro de la zona
+				{
+					float seg = max(uZone.z, 1.0);
+					float part = q * seg;
+					float w = fract(part);
+					float len = clamp(uZone.y, 0.0, 1.0);
+					float e = uZone.w * 0.5;
+					if (len <= 1e-4) zone = 0.0;
+					else if (len < 0.9999 && e > 1e-4) zone = clamp(min(w, 1.0 - w) / e, 0.0, 1.0);
+					q = uZone.x + (floor(part) + w * len) / seg;
+					t = q * float(N) - (mid ? 0.5 : 0.0);  // Radial, Line y Spiral la colocan con t
+				}
+				else zone = Zone(q);
+				if (zone <= 0.0) continue;
+			}
 			if (rep == 3)
 			{
 				float a = uRep3.z + (uRep3.w > TAU - 0.001 ? -TAU * t / float(N)
@@ -411,6 +495,13 @@ vec4 Compose(vec2 p, float k)
 				c = uRep3.x * S * w * vec2(-sin(a), cos(a));
 				if (uRep4.x > 0.5) th += a;
 			}
+			else if (rep == 7)
+			{
+				float q = (t + (uPathB.y > 0.5 ? 0.5 : 0.0)) / float(N);
+				vec4 pt = PathAt(q);
+				c = Rot(uRep3.z) * pt.xy * uPathB.x * S;
+				if (uRep4.x > 0.5) th += uRep3.z + atan(pt.w, pt.z);
+			}
 			else
 			{
 				uint h = seed + uint(j) * 7919u;
@@ -420,6 +511,8 @@ vec4 Compose(vec2 p, float k)
 			float hr = Hash(seed + uint(id + 8192) * 15485863u);
 			float u = Order(order, t / float(max(N - 1, 1)), c, hr);
 			Var v = Vary(u, (id & 1) != 0, hr);
+			int order7 = int(uCov.y + 0.5);
+			if (!Show(v, zone, Cover(order7 == 7 ? id : j, N, c))) continue;
 			vec2 d = p - c;
 			float far = reach * v.scale * max(2.0 * v.height - 1.0, 1.0) + length(v.off * half0);
 			if (dot(d, d) > far * far) continue;

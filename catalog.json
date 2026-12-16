@@ -655,20 +655,30 @@
   {
    "name": "transformFX",
    "cat": "FX",
-   "version": "1.0.0",
+   "version": "1.1.0",
    "file": "tox/FX/transformFX.tox",
-   "size": 70998,
-   "sha256": "dbcadedde86cd2b1e91c8f17ebc67ba5380d73ceb1c05154a7b4ab1da1899633",
+   "size": 90710,
+   "sha256": "b0cca3e98791f05873b7dcd1ba8d2241582e0d368ff117ac122ea71a9b541957",
    "what": {
-    "ca": "Transforma una imatge en directe: la mou i la retalla, la reflecteix, la repeteix, la converteix en túnel, en disc o en una imatge dins d'ella mateixa, i ho anima tot a tempo o amb l'àudio.",
-    "es": "Transforma una imagen en directo: la mueve y recorta, la refleja, la repite, la convierte en túnel, en disco o en una imagen dentro de sí misma, y lo anima todo a tempo o con el audio.",
-    "en": "Transforms an image live: moves and crops it, mirrors it, repeats it, turns it into a tunnel, a disc or a picture inside itself, and animates it all in tempo or with audio."
+    "ca": "Transforma una imatge en directe: la mou i la retalla, la reflecteix, la repeteix (també seguint una forma), la converteix en túnel, en disc o en una imatge dins d'ella mateixa, i ho anima tot a tempo o amb l'àudio.",
+    "es": "Transforma una imagen en directo: la mueve y recorta, la refleja, la repite (también siguiendo una forma), la convierte en túnel, en disco o en una imagen dentro de sí misma, y lo anima todo a tempo o con el audio.",
+    "en": "Transforms an image live: moves and crops it, mirrors it, repeats it (along a shape too), turns it into a tunnel, a disc or a picture inside itself, and animates it all in tempo or with audio."
    },
-   "date": "2026-12-15",
+   "date": "2026-12-16",
    "news": {
-    "ca": "Mòdul nou. Transforma una imatge en directe: la mou, la gira i la retalla, la reflecteix i la repeteix, la converteix en un túnel, un disc o una imatge dins d'ella mateixa, i tot es mou a tempo o amb el cop de l'àudio, amb quatre poses guardables, cops de zoom, retard per còpia i desenfocament de moviment.",
-    "es": "Módulo nuevo. Transforma una imagen en directo: la mueve, gira y recorta, la refleja y repite, la convierte en un túnel, un disco o una imagen dentro de sí misma, y todo se mueve a tempo o con el golpe del audio, con cuatro poses guardables, golpes de zoom, retraso por copia y desenfoque de movimiento.",
-    "en": "New module. Transforms an image live: moves, rotates and crops it, mirrors and repeats it, turns it into a tunnel, a disc or a picture inside itself, all moving in tempo or on the audio hit, with four storable poses, punch-ins, per-copy delay and motion blur."
+    "ca": "Les còpies ara poden seguir una forma (ona, ziga-zaga, Lissajous, polígon, estrella, rosa o cor) i se'n pot mostrar només un tram, que llisca, es dibuixa o va i ve a tempo. Pàgina nova Coverage: les còpies apareixen i desapareixen en ordre o a l'atzar, també en graella, a tempo o amb l'àudio. Fins a 128 còpies.",
+    "es": "Las copias ahora pueden seguir una forma (onda, zigzag, Lissajous, polígono, estrella, rosa o corazón) y se puede mostrar solo un tramo, que se desliza, se dibuja o va y viene a tempo. Página nueva Coverage: las copias aparecen y desaparecen en orden o al azar, también en rejilla, a tempo o con el audio. Hasta 128 copias.",
+    "en": "Copies can now follow a shape (wave, zigzag, Lissajous, polygon, star, rose or heart), and you can show just a stretch of it, which slides, draws itself or ping-pongs in tempo. New Coverage page: copies appear and disappear in order or at random, on grids too, in tempo or with the audio. Up to 128 copies."
+   },
+   "note": {
+    "ca": "Sense tocar les opcions noves la imatge és la mateixa, i en actualitzar es conserven les poses. Amb `Repeat Flow`, les còpies alternes i la segona imatge ara viatgen amb la seva còpia.",
+    "es": "Sin tocar las opciones nuevas la imagen es la misma, y al actualizar se conservan las poses. Con `Repeat Flow`, las copias alternas y la segunda imagen ahora viajan con su copia.",
+    "en": "With the new options untouched the picture is the same, and your poses survive the update. With `Repeat Flow`, alternate copies and the second image now travel with their copy."
+   },
+   "keep": {
+    "dats": [
+     "pose_table"
+    ]
    }
   },
   {

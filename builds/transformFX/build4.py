@@ -1,5 +1,5 @@
 # transformFX — build4: preparación para exportar
-# Ejecutar DENTRO de una COPIA sin entradas, después de build1 → build2 → build3. Idempotente.
+# Ejecutar DENTRO de una COPIA sin entradas, después de build1 → build2 → build3 → build5. Idempotente.
 #
 #   - borra DATs acoplados sin uso; coloca los build* y comprueba solapes
 #   - default = valor actual (salvo pulsos, solo lectura y expresiones) + defaults fijos
@@ -31,7 +31,7 @@ for o in list(comp.findChildren(depth=None)):
 		print('{}: borro {}'.format(TAG, o.name))
 		o.destroy()
 
-for i, n in enumerate(('build1', 'build2', 'build3', 'build4')):
+for i, n in enumerate(('build1', 'build2', 'build3', 'build5', 'build4')):
 	b = comp.op(n)
 	if b is not None:
 		b.nodeX, b.nodeY = -950, 600 - i * 150
