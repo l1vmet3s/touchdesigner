@@ -15,7 +15,7 @@ UA = 'sourceCTRL/1.0 (TouchDesigner module)'    # nombre generico de cliente (si
 _NET = {'ctx': None}    # contexto SSL de reserva (ver http_get)
 JOBS = {}             # ruta del COMP -> {'id', 'state', 'result', 'err', 't0', 'args'}
 TIMEOUT = 45.0          # segundos de espera de un trabajo
-HARD_MAX = 8000         # tope duro de caracteres de readGEN
+HARD_MAX = 20000        # tope duro de caracteres de readGEN
 SENT = re.compile(r'[.!?…»”"](?=\s|$)')
 
 
@@ -472,26 +472,43 @@ def auto_set(comp):
 	if e is None or p is None:
 		return
 	comp.store('sc_turn', None)
-	e.par.framestart = bool(p.eval())
+	comp.store('sc_rturn', None)
+	r = getattr(comp.par, 'Rerollbeat', None)
+	e.par.framestart = bool(p.eval()) or bool(r is not None and r.eval())
+
+
+def new_turn(comp, key, every):
+	"""True en el frame en que el reloj de readGEN entra en un turno nuevo de `every` beats (nunca en el primero)."""
+	tgt = comp.par.Target.eval()
+	beats = tgt.fetch('lg_beats', None, search=False) if tgt is not None else None
+	if beats is None:
+		return False
+	turn = int(float(beats) // max(1, int(every)))
+	last = comp.fetch(key, None, search=False)
+	comp.store(key, turn)
+	return last is not None and turn != last
+
+
+def reroll_tick(comp):
+	"""Cada frame con Reroll on Beat: un turno nuevo = Seed + 1 (el Parameter Execute recalcula los destacados). Solo cuando
+	la semilla cambia algo (Random, Least Used u Order Shuffle) y sin una descarga en marcha."""
+	p = getattr(comp.par, 'Rerollbeat', None)
+	if p is None or not p.eval() or not new_turn(comp, 'sc_rturn', comp.par.Rerollevery.eval()):
+		return
+	mode = comp.par.Termsmode.eval()
+	if mode == 'manual' or not (mode in ('random', 'least') or comp.par.Termsorder.eval() == 'shuffle'):
+		return
+	job = JOBS.get(comp.path)
+	if job is not None and job['state'] == 'running':
+		return
+	comp.par.Termsseed = int(comp.par.Termsseed.eval()) + 1
 
 
 def auto_tick(comp):
 	"""Cada frame con Auto On: un turno nuevo = un cambio. Con una lista de elementos, el siguiente (o uno al azar); con un solo
 	elemento (Random, efemerides del dia), otra descarga."""
 	p = getattr(comp.par, 'Auto', None)
-	if p is None or not p.eval():
-		return
-	tgt = comp.par.Target.eval()
-	if tgt is None:
-		return
-	beats = tgt.fetch('lg_beats', None, search=False)
-	if beats is None:
-		return
-	n = max(1, int(comp.par.Autoevery.eval()))
-	turn = int(float(beats) // n)
-	last = comp.fetch('sc_turn', None, search=False)
-	comp.store('sc_turn', turn)
-	if last is None or turn == last:
+	if p is None or not p.eval() or not new_turn(comp, 'sc_turn', comp.par.Autoevery.eval()):
 		return
 	job = JOBS.get(comp.path)
 	if job is not None and job['state'] == 'running':

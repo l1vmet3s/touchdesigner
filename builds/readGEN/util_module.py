@@ -32,7 +32,7 @@ SDF_SPREAD = 6.0         # alcance de la distancia (px del atlas SDF)
 SDF_MAXCOLS = 10          # 10 × 128 = 1280: más de 100 caracteres distintos → sin SDF (solo bitmap)
 ZOOM0 = 1.5               # con zoom ≤ ZOOM0, solo bitmap; con zoom ≥ ZOOM1, solo SDF; en medio, fundido
 ZOOM1 = 2.5
-HARD_MAX = 8000           # tope duro de Max Chars (spike 3)
+HARD_MAX = 20000          # tope duro de Max Chars (1.2: antes 8000)
 NL = chr(10)
 SENT = '.!?' + chr(8230)  # fin de frase: . ! ? …
 NAMES = {0: {'atlas': 'atlas0', 'spec': 'spec_atlas0', 'metrics': 'metrics0', 'ssrc': 'atlas_sdfsrc', 'sspec': 'spec_sdfsrc', 'sdf': 'sdf_atlas'},
@@ -577,7 +577,7 @@ def to_arrays(comp, out, ats):
 		ii = np.searchsorted(uniq, cs)
 		x0[sel], y0[sel], px[sel] = tx[ii, 0], tx[ii, 1], tx[ii, 2]
 	a = {ch: np.zeros(n, dtype=np.float32) for blk in CHANS for ch in blk}
-	a['gx'] = np.round(out['X'][m]).astype(np.float32)           # horizontal y a escala 1: cada texel en su píxel
+	a['gx'] = out['X'][m].astype(np.float32)                     # X exacta: la redondea el vertex a escala 1
 	a['gy'] = np.round(out['Y'][m]).astype(np.float32)
 	a['gk'][:] = 1.0
 	a['ux'], a['uy'], a['up'] = x0.astype(np.float32), y0.astype(np.float32), px.astype(np.float32)

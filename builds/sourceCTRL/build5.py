@@ -1,6 +1,6 @@
-# sourceCTRL -- build5: EXPORT (0.3.1). Ejecutar en una COPIA sin conexiones (p. ej. /project1/test_box/sourceCTRL), nunca en la instancia del autor.
+# sourceCTRL -- build5: EXPORT (0.4.0, despues de build6). Ejecutar en una COPIA sin conexiones (p. ej. /project1/test_box/sourceCTRL), nunca en la instancia del autor.
 # Deja el modulo como sale del .tox: todo a su default de diseno (Provider Wikipedia, Article, ca, Query Barcelona, Terms Mode Manual,
-# Auto Off), sin estado (storage, trabajos, textos de resultado), vigilantes apagados y Target = readGEN por nombre pelado.
+# Auto y Reroll on Beat Off), sin estado (storage, trabajos, textos de resultado), vigilantes apagados y Target = readGEN por nombre pelado.
 # Despues: comp.save(.../tox/CTRL/sourceCTRL.tox), tools/sign_tox.py (sign_all(root, only=['sourceCTRL'])) y carga en frio para comprobar.
 comp = me.parent()
 core = comp.op('core').module

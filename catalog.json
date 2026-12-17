@@ -456,25 +456,25 @@
   {
    "name": "readGEN",
    "cat": "GEN",
-   "version": "1.1.0",
+   "version": "1.2.0",
    "file": "tox/GEN/readGEN.tox",
-   "size": 139782,
-   "sha256": "753f159d7906ef0abf0a9b16fc0afd13bb2e6a7c1af33a6735ff9353b0a15d59",
+   "size": 141838,
+   "sha256": "2723ff0a00e963917cade98a7f06bf3d59b8f8f4ca2ef6b5b814817903a3dd5f",
    "what": {
     "ca": "Text llarg que es llegeix: es maqueta en un marc d'1 a 4 columnes (justificat si vols), destaca paraules o frases amb color, pastilla, subratllat o oval, i una càmera viatja de destacat en destacat amb el text nítid fins a ×8. Entra i surt per lletra, paraula, línia o frase, a tempo o amb l'àudio, i pot treure paraules a l'atzar fins a deixar només les destacades.",
     "es": "Texto largo que se lee: se maqueta en un marco de 1 a 4 columnas (justificado si quieres), destaca palabras o frases con color, pastilla, subrayado u óvalo, y una cámara viaja de destacado en destacado con el texto nítido hasta ×8. Entra y sale por letra, palabra, línea o frase, a tempo o con el audio, y puede quitar palabras al azar hasta dejar solo las destacadas.",
     "en": "Long text you read: laid out in a frame of 1 to 4 columns (justified if you like), with words or phrases highlighted in colour, pill, underline or oval, and a camera that travels from highlight to highlight with text that stays sharp up to ×8. It enters and leaves by letter, word, line or sentence, in tempo or with audio, and it can drop words at random until only the highlighted ones are left."
    },
-   "date": "2026-12-15",
+   "date": "2026-12-17",
    "news": {
-    "ca": "Ara pot treure paraules a l'atzar (pàgina Coverage): `Coverage` decideix quantes es veuen i `Keep Highlighted` manté sempre les destacades, fins a deixar-les soles. Els buits es queden al seu lloc. Ordre a l'atzar, per frases o de lectura, i canvi de paraules a tempo o amb el cop de l'àudio.",
-    "es": "Ahora puede quitar palabras al azar (página Coverage): `Coverage` decide cuántas se ven y `Keep Highlighted` mantiene siempre las destacadas, hasta dejarlas solas. Los huecos se quedan en su sitio. Orden al azar, por frases o de lectura, y cambio de palabras a tempo o con el golpe del audio.",
-    "en": "It can now drop words at random (Coverage page): `Coverage` sets how many are shown and `Keep Highlighted` always keeps the highlighted ones, down to them alone. The gaps stay where they are. Random, sentence or reading order, and the words change in tempo or on the audio hit."
+    "ca": "Ara admet textos de fins a 20 000 caràcters (abans 8000) i la lletra pot ser més petita (`Size` fins a 0,005). Quan s'amplia amb el zoom, l'espaiat entre lletres és exacte també amb lletra petita.",
+    "es": "Ahora admite textos de hasta 20 000 caracteres (antes 8000) y la letra puede ser más pequeña (`Size` hasta 0,005). Al ampliar con el zoom, el espaciado entre letras es exacto también con letra pequeña.",
+    "en": "It now takes texts of up to 20,000 characters (before 8,000) and the type can be smaller (`Size` down to 0.005). When you zoom in, the letter spacing is exact even with small type."
    },
    "note": {
-    "ca": "`Coverage On` surt apagat: la imatge és la mateixa que a la versió anterior.",
-    "es": "`Coverage On` sale apagado: la imagen es la misma que en la versión anterior.",
-    "en": "`Coverage On` comes out off: the picture is the same as in the previous version."
+    "ca": "`Max Chars` surt a 3000 com abans; puja'l per a textos llargs. Sense zoom la imatge és la mateixa que a la versió anterior.",
+    "es": "`Max Chars` sale en 3000 como antes; súbelo para textos largos. Sin zoom la imagen es la misma que en la versión anterior.",
+    "en": "`Max Chars` comes out at 3000 as before; raise it for long texts. Without zoom the picture is the same as in the previous version."
    }
   },
   {
@@ -1350,25 +1350,25 @@
   {
    "name": "sourceCTRL",
    "cat": "CTRL",
-   "version": "0.3.1",
+   "version": "0.4.0",
    "file": "tox/CTRL/sourceCTRL.tox",
-   "size": 54950,
-   "sha256": "03fb780c6f735d0346bd78e7fc0c66f044a8ec58842369e7a9e8715c888b50bd",
+   "size": 63390,
+   "sha256": "26f611b4b655c7c85f65a47a5d6998b4d3383f6d42f5a10bf4c1d163b374f0a5",
    "what": {
     "ca": "Porta text de fora (Viquipèdia, Viquitexts, efemèrides, un fitxer o el porta-retalls) i l'escriu a readGEN amb el crèdit inclòs, i en calcula els ressaltats.",
     "es": "Trae texto de fuera (Wikipedia, Wikisource, efemérides, un archivo o el portapapeles) y lo escribe en readGEN con el crédito incluido, y calcula sus destacados.",
     "en": "Brings in text from outside (Wikipedia, Wikisource, on-this-day, a file or the clipboard) and writes it into readGEN with the credit included, and works out its highlights."
    },
-   "date": "2026-12-15",
+   "date": "2026-12-17",
    "news": {
-    "ca": "Mòdul nou. Porta text de fora i l'escriu al Text de readGEN amb el crèdit inclòs: Viquipèdia (article, a l'atzar i efemèrides del dia), Viquitexts, un fitxer, una carpeta o el porta-retalls, en català, castellà i anglès. Canvia sol a tempo, desa l'última baixada per a sales sense xarxa i calcula els ressaltats (Terms) de readGEN: més usats, menys usats, més llargs, noms propis o a l'atzar.",
-    "es": "Módulo nuevo. Trae texto de fuera y lo escribe en el Text de readGEN con el crédito incluido: Wikipedia (artículo, al azar y efemérides del día), Wikisource, un archivo, una carpeta o el portapapeles, en catalán, castellano e inglés. Cambia solo a tempo, guarda la última descarga para salas sin red y calcula los destacados (Terms) de readGEN: más usados, menos usados, más largos, nombres propios o al azar.",
-    "en": "New module. Brings in text from outside and writes it into readGEN's Text with the credit included: Wikipedia (article, random and on-this-day), Wikisource, a file, a folder or the clipboard, in Catalan, Spanish and English. It changes by itself in tempo, keeps the last download for venues with no network and works out readGEN's highlights (Terms): most used, least used, longest, proper names or random."
+    "ca": "Ara pot sortejar els ressaltats sol: `Reroll on Beat` canvia la tria cada 1 a 64 beats del rellotge de readGEN (amb Random, Least Used o Order Shuffle). Pots demanar fins a 100 ressaltats (`Count`, abans el lliscador s'aturava a 24) i porta textos de fins a 20 000 caràcters.",
+    "es": "Ahora puede sortear los destacados solo: `Reroll on Beat` cambia la selección cada 1 a 64 beats del reloj de readGEN (con Random, Least Used u Order Shuffle). Puedes pedir hasta 100 destacados (`Count`, antes el slider se paraba en 24) y trae textos de hasta 20 000 caracteres.",
+    "en": "It can now redraw the highlights by itself: `Reroll on Beat` changes the selection every 1 to 64 beats of readGEN's clock (with Random, Least Used or Order Shuffle). You can ask for up to 100 highlights (`Count`, the slider used to stop at 24) and it brings texts of up to 20,000 characters."
    },
    "note": {
-    "ca": "Necessita internet la primera vegada. En publicar un text de la Viquipèdia o Viquitexts cal mantenir-ne el crèdit (CC BY-SA 4.0).",
-    "es": "Necesita internet la primera vez. Al publicar un texto de Wikipedia o Wikisource hay que mantener su crédito (CC BY-SA 4.0).",
-    "en": "It needs internet the first time. When you publish a Wikipedia or Wikisource text, keep its credit (CC BY-SA 4.0)."
+    "ca": "`Reroll on Beat` surt apagat. Per passar de 8000 caràcters cal readGEN 1.2.",
+    "es": "`Reroll on Beat` sale apagado. Para pasar de 8000 caracteres hace falta readGEN 1.2.",
+    "en": "`Reroll on Beat` comes out off. To go past 8,000 characters you need readGEN 1.2."
    }
   },
   {

@@ -1,5 +1,5 @@
 # readGEN — build6: preparación para exportar
-# Ejecutar DENTRO de una COPIA de la instancia del autor, sin entradas, al final (build1 → … → build5 → build7 → build6). Idempotente.
+# Ejecutar DENTRO de una COPIA de la instancia del autor, sin entradas, al final (build1 → … → build5 → build7 → build8 → build6). Idempotente.
 #
 #   - borra los Info DATs y los DATs acoplados sin uso; coloca los build* y comprueba solapes
 #   - default = valor actual (salvo pulsos, solo lectura y expresiones) + defaults fijos
@@ -8,7 +8,7 @@
 # Después, la firma (tools/sign_tox.py): este build rehace About y la borraría.
 
 comp = me.parent()
-VERSION = '1.1.0'
+VERSION = '1.2.0'
 TAG = 'build6'
 
 OP_STYLES = ('OP', 'TOP', 'CHOP', 'SOP', 'DAT', 'COMP', 'MAT', 'POP', 'Object', 'PanelCOMP')
@@ -28,7 +28,7 @@ for o in list(comp.findChildren(depth=None)):
 		print('{}: borro {}'.format(TAG, o.path))
 		o.destroy()
 
-for i, n in enumerate(('build1', 'build2', 'build3', 'build4', 'build5', 'build6', 'build7')):
+for i, n in enumerate(('build1', 'build2', 'build3', 'build4', 'build5', 'build6', 'build7', 'build8')):
 	b = comp.op(n)
 	if b is not None:
 		b.nodeX, b.nodeY = -1300, 1100 - i * 150

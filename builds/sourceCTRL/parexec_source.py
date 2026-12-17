@@ -6,10 +6,12 @@ def onValueChange(par, prev):
 		core.reset_index(comp)
 	elif par.name in ('Mode', 'Query', 'File', 'Date'):
 		core.reset_index(comp)
-	elif par.name == 'Auto':
+	elif par.name in ('Auto', 'Rerollbeat'):
 		core.auto_set(comp)
 	elif par.name == 'Autoevery':
 		comp.store('sc_turn', None)
+	elif par.name == 'Rerollevery':
+		comp.store('sc_rturn', None)
 	elif par.name in core.TERMS_PARS:                       # recalcula los destacados con lo que ya hay en el Target
 		if par.name != 'Termsmode' or par.eval() != 'manual':
 			core.analyze_now(comp)

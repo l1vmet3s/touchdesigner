@@ -10,7 +10,9 @@ def onExit():
 	return
 
 def onFrameStart(frame):
-	op('core').module.auto_tick(parent())
+	core = op('core').module
+	core.auto_tick(parent())
+	core.reroll_tick(parent())
 	return
 
 def onFrameEnd(frame):

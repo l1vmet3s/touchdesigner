@@ -102,7 +102,8 @@ void main()
 	vec2 loc = (cc + (locA - cc) * sc) * a0.w * Z;
 	float c = cos(a0.z);
 	float s = sin(a0.z);
-	vec2 pen = (a0.xy + off - uView.xy) * Z + uRes.xy * 0.5;
+	float ax = mix(floor(a0.x + 0.5), a0.x, clamp(Z * a0.w - 1.0, 0.0, 1.0));   // a escala 1, en su píxel; al acercarse, exacta
+	vec2 pen = (vec2(ax, a0.y) + off - uView.xy) * Z + uRes.xy * 0.5;
 	vec2 pos2 = pen + vec2(c * loc.x - s * loc.y, s * loc.x + c * loc.y);
 	oVert.uv = (a1.xy + q * cell) / asz;
 	vec2 e = locA / fb;                                          // em respecto a la pluma
