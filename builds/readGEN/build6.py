@@ -8,7 +8,7 @@
 # Después, la firma (tools/sign_tox.py): este build rehace About y la borraría.
 
 comp = me.parent()
-VERSION = '1.2.0'
+VERSION = '1.2.1'
 TAG = 'build6'
 
 OP_STYLES = ('OP', 'TOP', 'CHOP', 'SOP', 'DAT', 'COMP', 'MAT', 'POP', 'Object', 'PanelCOMP')
@@ -28,7 +28,7 @@ for o in list(comp.findChildren(depth=None)):
 		print('{}: borro {}'.format(TAG, o.path))
 		o.destroy()
 
-for i, n in enumerate(('build1', 'build2', 'build3', 'build4', 'build5', 'build6', 'build7', 'build8')):
+for i, n in enumerate(('build1', 'build2', 'build3', 'build4', 'build5', 'build6', 'build7', 'build8', 'build9')):
 	b = comp.op(n)
 	if b is not None:
 		b.nodeX, b.nodeY = -1300, 1100 - i * 150
@@ -65,7 +65,7 @@ except Exception as e:
 # defaults fijos: fuente que hay en cualquier ordenador (Arial Bold, como typeGEN), sin audio (Audio Off, como toda la librería), vista y cámara neutras, nada animándose
 FIXED = {'Font': 'Arial', 'Typeface': 'Bold', 'Fontfile': '', 'Audio': False, 'Cammode': 'manual', 'Camauto': False, 'Camaudio': False, 'Audiotrig': False, 'Beattrig': False,
 		 'Viewzoom': 1.0, 'Viewx': 0.5, 'Viewy': 0.5,
-		 'Covon': False, 'Coverage': 0.5, 'Covkeep': True, 'Covorder': 'random', 'Covseed': 1, 'Covsoft': 0.1, 'Covbeat': False, 'Covevery': '4', 'Covaudio': False}
+		 'Covon': False, 'Coverage': 0.5, 'Covkeep': True, 'Covorder': 'random', 'Covseed': 1, 'Covsoft': 0.1, 'Covbeat': False, 'Covevery': '4', 'Covaudio': False, 'Breakpause': False}
 for name, v in FIXED.items():
 	p = getattr(comp.par, name, None)
 	if p is None:

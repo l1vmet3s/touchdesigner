@@ -456,10 +456,10 @@
   {
    "name": "readGEN",
    "cat": "GEN",
-   "version": "1.2.0",
+   "version": "1.2.1",
    "file": "tox/GEN/readGEN.tox",
-   "size": 141838,
-   "sha256": "2723ff0a00e963917cade98a7f06bf3d59b8f8f4ca2ef6b5b814817903a3dd5f",
+   "size": 143534,
+   "sha256": "63b00fffcdd2d9323ca8007eaa172bd941c3c0b4d4015529ed8f7d1b72808b60",
    "what": {
     "ca": "Text llarg que es llegeix: es maqueta en un marc d'1 a 4 columnes (justificat si vols), destaca paraules o frases amb color, pastilla, subratllat o oval, i una càmera viatja de destacat en destacat amb el text nítid fins a ×8. Entra i surt per lletra, paraula, línia o frase, a tempo o amb l'àudio, i pot treure paraules a l'atzar fins a deixar només les destacades.",
     "es": "Texto largo que se lee: se maqueta en un marco de 1 a 4 columnas (justificado si quieres), destaca palabras o frases con color, pastilla, subrayado u óvalo, y una cámara viaja de destacado en destacado con el texto nítido hasta ×8. Entra y sale por letra, palabra, línea o frase, a tempo o con el audio, y puede quitar palabras al azar hasta dejar solo las destacadas.",
@@ -467,14 +467,14 @@
    },
    "date": "2026-12-17",
    "news": {
-    "ca": "Ara admet textos de fins a 20 000 caràcters (abans 8000) i la lletra pot ser més petita (`Size` fins a 0,005). Quan s'amplia amb el zoom, l'espaiat entre lletres és exacte també amb lletra petita.",
-    "es": "Ahora admite textos de hasta 20 000 caracteres (antes 8000) y la letra puede ser más pequeña (`Size` hasta 0,005). Al ampliar con el zoom, el espaciado entre letras es exacto también con letra pequeña.",
-    "en": "It now takes texts of up to 20,000 characters (before 8,000) and the type can be smaller (`Size` down to 0.005). When you zoom in, the letter spacing is exact even with small type."
+    "ca": "La càmera a beat ara fa pausa en els breaks: amb `Pause Camera in Breaks`, si l'àudio deixa de donar cops durant `Break After` segons, la càmera es queda quieta i continua quan torna el drop (amb `Fire on Return` salta al ressaltat següent amb el primer cop).",
+    "es": "La cámara a beat ahora hace pausa en los breaks: con `Pause Camera in Breaks`, si el audio deja de dar golpes durante `Break After` segundos, la cámara se queda quieta y continúa cuando vuelve el drop (con `Fire on Return` salta al siguiente destacado con el primer golpe).",
+    "en": "The beat-driven camera now pauses in breaks: with `Pause Camera in Breaks`, if the audio stops hitting for `Break After` seconds the camera stays put and carries on when the drop returns (with `Fire on Return` it jumps to the next highlight on the first hit)."
    },
    "note": {
-    "ca": "`Max Chars` surt a 3000 com abans; puja'l per a textos llargs. Sense zoom la imatge és la mateixa que a la versió anterior.",
-    "es": "`Max Chars` sale en 3000 como antes; súbelo para textos largos. Sin zoom la imagen es la misma que en la versión anterior.",
-    "en": "`Max Chars` comes out at 3000 as before; raise it for long texts. Without zoom the picture is the same as in the previous version."
+    "ca": "`Pause Camera in Breaks` surt apagat i només actua amb `Audio` encès; sense la pausa la imatge és la mateixa que a la versió anterior.",
+    "es": "`Pause Camera in Breaks` sale apagado y solo actúa con `Audio` encendido; sin la pausa la imagen es la misma que en la versión anterior.",
+    "en": "`Pause Camera in Breaks` comes out off and only works with `Audio` on; without the pause the picture is the same as in the previous version."
    }
   },
   {
