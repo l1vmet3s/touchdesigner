@@ -220,25 +220,25 @@
   {
    "name": "typeGEN",
    "cat": "GEN",
-   "version": "1.2.1",
+   "version": "1.3.0",
    "file": "tox/GEN/typeGEN.tox",
-   "size": 109342,
-   "sha256": "191a62d2834ff9570dad0f7d3a7a453174d9fee04dff57e625c73ffde201399b",
+   "size": 122070,
+   "sha256": "99f2fa6b9a10ecfd7e0a1090875d21e429e66f876597d60b69ebcc5039de902e",
    "what": {
-    "ca": "Composicions tipogràfiques sobre fons transparent: 10 maquetes, text que recorre formes, paraules destacades i graelles de text.",
-    "es": "Composiciones tipográficas sobre fondo transparente: 10 maquetas, texto que recorre formas, palabras destacadas y rejillas de texto.",
-    "en": "Typographic compositions on transparent: 10 layouts, text running along shapes, highlighted words and text grids."
+    "ca": "Composicions tipogràfiques sobre fons transparent: 10 maquetes, text que recorre formes, paraules destacades, graelles de text i animacions a tempo.",
+    "es": "Composiciones tipográficas sobre fondo transparente: 10 maquetas, texto que recorre formas, palabras destacadas, rejillas de texto y animaciones a tempo.",
+    "en": "Typographic compositions on transparent: 10 layouts, text running along shapes, highlighted words, text grids and animations in tempo."
    },
-   "date": "2026-12-03",
+   "date": "2026-12-23",
    "news": {
-    "ca": "Els mòduls que escolten el so gasten menys quan no hi ha cap audioCTRL al projecte, el troben sols quan n'afegeixes un i ja no dibuixen línies entre ells a la xarxa.",
-    "es": "Los módulos que escuchan el sonido gastan menos cuando no hay ningún audioCTRL en el proyecto, lo encuentran solos cuando añades uno y ya no dibujan líneas entre ellos en la red.",
-    "en": "Modules that listen to sound use less when there is no audioCTRL in the project, find it on their own once you add one, and no longer draw lines between each other in the network."
+    "ca": "El text es mou a tempo: pàgina nova `Animate` amb deriva en X / Y, lletres que s'expandeixen, onada, pols de zoom, aparició una a una, rètol que corre i tremolor. A Corners, un o dos textos poden omplir les quatre cantonades, i `||` força un salt de línia.",
+    "es": "El texto se mueve a tempo: página nueva `Animate` con deriva en X / Y, letras que se expanden, ola, pulso de zoom, aparición una a una, rótulo que corre y temblor. En Corners, uno o dos textos pueden llenar las cuatro esquinas, y `||` fuerza un salto de línea.",
+    "en": "Text moves in tempo: a new `Animate` page with X / Y drift, expanding letters, wave, zoom pulse, one-by-one reveal, running ticker and jitter. In Corners, one or two texts can fill all four corners, and `||` forces a line break."
    },
    "note": {
-    "ca": "Tots surten amb l'àudio apagat. Canvia'ls tots alhora al projecte: la millora es nota quan no en queda cap d'antic.",
-    "es": "Todos salen con el audio apagado. Cámbialos todos a la vez en el proyecto: la mejora se nota cuando no queda ninguno antiguo.",
-    "en": "They all ship with audio off. Replace them all at once in your project: the gain shows when no old one is left."
+    "ca": "El mòdul nou surt amb `Expand` i `Wave` activats; posa'ls a 0 per tenir el text quiet.",
+    "es": "El módulo nuevo sale con `Expand` y `Wave` activados; ponlos a 0 para tener el texto quieto.",
+    "en": "A freshly added module comes out with `Expand` and `Wave` on; set them to 0 for still text."
    },
    "neutral": {
     "Pathsizeby": "short",
@@ -247,7 +247,10 @@
      "from": "Gridgap",
      "mul": 1
     },
-    "Gridalt": false
+    "Gridalt": false,
+    "Cornerfill": "off",
+    "Expand": 0,
+    "Wave": 0
    }
   },
   {

@@ -1,5 +1,5 @@
-# typeGEN — build5: preparación para exportar (1.2.0)
-# Ejecutar DENTRO del COMP al final (build1 → 2 → 3 → 4 → 5), en una COPIA montada de cero sin entradas y en una
+# typeGEN — build5: preparación para exportar (1.3.0)
+# Ejecutar DENTRO del COMP al final (build1 → 2 → 3 → 4 → 6 → 7 → 8 → 5), en una COPIA montada de cero sin entradas y en una
 # llamada aparte de la que la monta (el onCreate del Execute DAT corre en la misma llamada, #433). Idempotente.
 #
 #   - default = valor actual (los de la instancia validada del autor) + FIXED: Audio Off; Text DAT y Font File vacíos
@@ -9,7 +9,7 @@
 #   - comprueba solapes y rutas absolutas
 
 comp = me.parent()
-VERSION = '1.2.1'
+VERSION = '1.3.0'
 SAFE_FONTS = ('Arial', 'Arial Black', 'Bahnschrift', 'Calibri', 'Cambria', 'Consolas', 'Courier New', 'Georgia',
 			  'Impact', 'Segoe UI', 'Tahoma', 'Times New Roman', 'Trebuchet MS', 'Verdana')
 ARIAL_STYLES = ('Regular', 'Bold', 'Italic', 'Bold Italic')
@@ -47,10 +47,10 @@ for o in list(comp.findChildren(depth=None)):
 		print('build5: borro', o.path)
 		o.destroy()
 
-for i, n in enumerate(('build1', 'build2', 'build3', 'build4', 'build5')):
+for i, n in enumerate(('build1', 'build2', 'build3', 'build4', 'build5', 'build6', 'build7', 'build8')):
 	b = comp.op(n)
 	if b is not None:
-		b.nodeX, b.nodeY = -200, 750 - 150 * i
+		b.nodeX, b.nodeY = -200, 750 - 120 * i
 
 vis = [o for o in comp.children if o.dock is None]
 over = []
