@@ -1,12 +1,12 @@
-# recXPORT — build4: preparación para exportar (1.0.0)
-# Ejecutar DENTRO del COMP al final (build1 → build2 → build3 → build4), en una COPIA sin entradas. Idempotente.
+# recXPORT — build4: preparación para exportar (1.1.0)
+# Ejecutar DENTRO del COMP al final (build1 → build2 → build3 → build5 → build4), en una COPIA sin entradas. Idempotente.
 #
 #   - borra DATs acoplados sin uso; coloca los build* y comprueba solapes
 #   - default = valor actual (los de la instancia validada) + FIXED (carpeta vacía = Documentos/recXPORT)
 #   - estado limpio: sin toma en curso, Movie File Out parado y sin archivo ni audio, Status a cero, tile en READY
 
 comp = me.parent()
-VERSION = '1.0.0'
+VERSION = '1.1.0'
 FIXED = {'Folder': ''}
 
 OP_STYLES = ('OP', 'TOP', 'CHOP', 'SOP', 'DAT', 'COMP', 'MAT', 'POP', 'Object', 'PanelCOMP')
@@ -27,7 +27,7 @@ for o in list(comp.findChildren(depth=None)):
 		print('build4: borro', o.path)
 		o.destroy()
 
-for i, n in enumerate(('build1', 'build2', 'build3', 'build4')):
+for i, n in enumerate(('build1', 'build2', 'build3', 'build4', 'build5')):
 	b = comp.op(n)
 	if b is not None:
 		b.nodeX, b.nodeY = -600 + i * 175, 800

@@ -1348,10 +1348,10 @@
   {
    "name": "cueCTRL",
    "cat": "CTRL",
-   "version": "1.0.0",
+   "version": "1.1.0",
    "file": "tox/CTRL/cueCTRL.tox",
-   "size": 57686,
-   "sha256": "0a3f53819fd68608e7a34eb980e2d692bc1c0127b7972578e84cf6af97e2d15e",
+   "size": 58358,
+   "sha256": "3610cd9c496b234cd812b834bae373e8b60d22d0c8d9c5d0eafdde47d50a8d06",
    "what": {
     "ca": "Canvia alhora les escenes de diversos mòduls: cada cue diu quina escena va a cada sceneCTRL, i es llança amb un pad, un clic, a beat o amb el cop de l'àudio.",
     "es": "Cambia a la vez las escenas de varios módulos: cada cue dice qué escena va en cada sceneCTRL, y se lanza con un pad, un clic, a beat o con el golpe del audio.",
@@ -1359,14 +1359,14 @@
    },
    "date": "2026-12-23",
    "news": {
-    "ca": "Mòdul nou. Canvia alhora les escenes de diversos mòduls: cada cue diu quina escena va a cada `sceneCTRL` de la xarxa. Es llança amb pads, clic o slider, o en `Auto` a beat, amb els cops de l'àudio o tots dos, amb pausa als breaks. La llista de cues es desa en un arxiu.",
-    "es": "Módulo nuevo. Cambia a la vez las escenas de varios módulos: cada cue dice qué escena va en cada `sceneCTRL` de la red. Se lanza con pads, clic o slider, o en `Auto` a beat, con los golpes del audio o los dos, con pausa en los breaks. La lista de cues se guarda en un archivo.",
-    "en": "New module. Changes the scenes of several modules at once: each cue says which scene goes in each `sceneCTRL` of the network. Fire it with pads, a click or a slider, or with `Auto` on the beat, on audio hits or both, pausing in breaks. The cue list saves to a file."
+    "ca": "Grava tots els cues d'una tirada: a `recXPORT`, `Length` = Cue Sequence recorre els cues de `cueCTRL`, cadascun els seus beats, i s'atura sol.",
+    "es": "Graba todos los cues de una tirada: en `recXPORT`, `Length` = Cue Sequence recorre los cues de `cueCTRL`, cada uno sus beats, y para solo.",
+    "en": "Record all your cues in one go: in `recXPORT`, `Length` = Cue Sequence plays the `cueCTRL` cues, each for its beats, and stops by itself."
    },
    "note": {
-    "ca": "Necessita un `sceneCTRL` per mòdul a la mateixa xarxa. Surt buit, amb `Audio` i `Auto` apagats.",
-    "es": "Necesita un `sceneCTRL` por módulo en la misma red. Sale vacío, con `Audio` y `Auto` apagados.",
-    "en": "It needs one `sceneCTRL` per module in the same network. It comes out empty, with `Audio` and `Auto` off."
+    "ca": "Cal actualitzar tots dos i tenir-los a la mateixa xarxa. Els beats per cue són `Every` de `cueCTRL`.",
+    "es": "Hay que actualizar los dos y tenerlos en la misma red. Los beats por cue son `Every` de `cueCTRL`.",
+    "en": "Update both and keep them in the same network. Beats per cue is `Every` in `cueCTRL`."
    },
    "keep": {
     "dats": [
@@ -1515,14 +1515,25 @@
   {
    "name": "recXPORT",
    "cat": "XPORT",
-   "version": "1.0.0",
+   "version": "1.1.0",
    "file": "tox/XPORT/recXPORT.tox",
-   "size": 16814,
-   "sha256": "347916a41a0d54b59d8f9579573802f2f81f205e874a8b2a16fe27e465a0fb50",
+   "size": 19694,
+   "sha256": "7da0d453eae1ec15e199718655704ad34dbe4f7925acbd8af1465766b082dbd8",
    "what": {
     "ca": "Grava el show en vídeo amb el seu àudio sense frenar el directe, en compassos exactes que fan loop net.",
     "es": "Graba el show en vídeo con su audio sin frenar el directo, en compases exactos que hacen loop limpio.",
     "en": "Records the show to video with its audio without slowing the set down, in exact bars that loop cleanly."
+   },
+   "date": "2026-12-23",
+   "news": {
+    "ca": "Grava tots els cues d'una tirada: a `recXPORT`, `Length` = Cue Sequence recorre els cues de `cueCTRL`, cadascun els seus beats, i s'atura sol.",
+    "es": "Graba todos los cues de una tirada: en `recXPORT`, `Length` = Cue Sequence recorre los cues de `cueCTRL`, cada uno sus beats, y para solo.",
+    "en": "Record all your cues in one go: in `recXPORT`, `Length` = Cue Sequence plays the `cueCTRL` cues, each for its beats, and stops by itself."
+   },
+   "note": {
+    "ca": "Cal actualitzar tots dos i tenir-los a la mateixa xarxa. Els beats per cue són `Every` de `cueCTRL`.",
+    "es": "Hay que actualizar los dos y tenerlos en la misma red. Los beats por cue son `Every` de `cueCTRL`.",
+    "en": "Update both and keep them in the same network. Beats per cue is `Every` in `cueCTRL`."
    }
   },
   {

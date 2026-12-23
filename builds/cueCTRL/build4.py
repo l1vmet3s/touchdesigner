@@ -1,5 +1,5 @@
-# cueCTRL — build4: preparación para exportar (1.0.0)
-# Ejecutar DENTRO del COMP al final (build1 → build2 → build3 → build4), en una copia montada de cero y SIN ningún
+# cueCTRL — build4: preparación para exportar (1.1.0)
+# Ejecutar DENTRO del COMP al final (build1 → build2 → build3 → build5 → build4), en una copia montada de cero y SIN ningún
 # sceneCTRL a su lado, y guardar después.
 #
 #   - el .tox sale VACÍO: sin cues, nombres ni alias, y todos los pars a su default (Auto Off, Audio Off)
@@ -7,14 +7,14 @@
 #   - coloca los build*, comprueba solapes
 
 comp = me.parent()
-VERSION = '1.0.0'
+VERSION = '1.1.0'
 u = comp.op('util').module
 assert not u.ctrls(comp), 'build4: la copia tiene sceneCTRL al lado; exportar desde una caja vacía'
 
-for i in range(1, 5):
+for i in range(1, 6):
 	b = comp.op('build%d' % i)
 	if b is not None:
-		b.nodeX, b.nodeY = -900, 300 - (i - 1) * 150
+		b.nodeX, b.nodeY = -900, 450 - (i - 1) * 150
 
 comp.seq.Deck.numBlocks = 1
 changed = []
