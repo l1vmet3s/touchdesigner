@@ -251,6 +251,30 @@
    }
   },
   {
+   "name": "logoGEN",
+   "cat": "GEN",
+   "version": "1.0.0",
+   "file": "tox/GEN/logoGEN.tox",
+   "size": 6438,
+   "sha256": "e92e6b5cb7077067caea2100b4d20c71e066c8ed694a1c9f88206f06a68aed40",
+   "what": {
+    "ca": "Un sol logo sobre fons transparent, retallat i centrat, amb els seus colors o tenyit amb un, dos o tres.",
+    "es": "Un solo logo sobre fondo transparente, recortado y centrado, con sus colores o tintado con uno, dos o tres.",
+    "en": "A single logo on transparent, trimmed and centred, in its own colours or tinted with one, two or three."
+   },
+   "date": "2026-12-23",
+   "news": {
+    "ca": "Mòdul nou. Un sol logo sobre fons transparent, amb el marge retallat, i tint d'un, dos o tres colors repartits segons la claredat.",
+    "es": "Módulo nuevo. Un solo logo sobre fondo transparente, con el margen recortado, y tinte de uno, dos o tres colores repartidos según la claridad.",
+    "en": "New module. A single logo on transparent, with its margin trimmed, and a tint of one, two or three colours spread by lightness."
+   },
+   "note": {
+    "ca": "Surt sense arxiu i amb el tint posat a dos colors; amb `Tint Amount` a 0 es veu l'original.",
+    "es": "Sale sin archivo y con el tinte puesto en dos colores; con `Tint Amount` a 0 se ve el original.",
+    "en": "It comes out with no file and a two-colour tint on; set `Tint Amount` to 0 to see the original."
+   }
+  },
+  {
    "name": "carouselGEN",
    "cat": "GEN",
    "version": "1.0.0",
