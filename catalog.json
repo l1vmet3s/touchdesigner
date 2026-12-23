@@ -1346,6 +1346,35 @@
    }
   },
   {
+   "name": "cueCTRL",
+   "cat": "CTRL",
+   "version": "1.0.0",
+   "file": "tox/CTRL/cueCTRL.tox",
+   "size": 57686,
+   "sha256": "0a3f53819fd68608e7a34eb980e2d692bc1c0127b7972578e84cf6af97e2d15e",
+   "what": {
+    "ca": "Canvia alhora les escenes de diversos mòduls: cada cue diu quina escena va a cada sceneCTRL, i es llança amb un pad, un clic, a beat o amb el cop de l'àudio.",
+    "es": "Cambia a la vez las escenas de varios módulos: cada cue dice qué escena va en cada sceneCTRL, y se lanza con un pad, un clic, a beat o con el golpe del audio.",
+    "en": "Changes the scenes of several modules at once: each cue says which scene goes in each sceneCTRL, and it fires with a pad, a click, on the beat or on an audio hit."
+   },
+   "date": "2026-12-23",
+   "news": {
+    "ca": "Mòdul nou. Canvia alhora les escenes de diversos mòduls: cada cue diu quina escena va a cada `sceneCTRL` de la xarxa. Es llança amb pads, clic o slider, o en `Auto` a beat, amb els cops de l'àudio o tots dos, amb pausa als breaks. La llista de cues es desa en un arxiu.",
+    "es": "Módulo nuevo. Cambia a la vez las escenas de varios módulos: cada cue dice qué escena va en cada `sceneCTRL` de la red. Se lanza con pads, clic o slider, o en `Auto` a beat, con los golpes del audio o los dos, con pausa en los breaks. La lista de cues se guarda en un archivo.",
+    "en": "New module. Changes the scenes of several modules at once: each cue says which scene goes in each `sceneCTRL` of the network. Fire it with pads, a click or a slider, or with `Auto` on the beat, on audio hits or both, pausing in breaks. The cue list saves to a file."
+   },
+   "note": {
+    "ca": "Necessita un `sceneCTRL` per mòdul a la mateixa xarxa. Surt buit, amb `Audio` i `Auto` apagats.",
+    "es": "Necesita un `sceneCTRL` por módulo en la misma red. Sale vacío, con `Audio` y `Auto` apagados.",
+    "en": "It needs one `sceneCTRL` per module in the same network. It comes out empty, with `Audio` and `Auto` off."
+   },
+   "keep": {
+    "dats": [
+     "bank"
+    ]
+   }
+  },
+  {
    "name": "setupCTRL",
    "cat": "CTRL",
    "version": "1.0.0",

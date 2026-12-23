@@ -1,0 +1,4087 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>cueCTRL · l1vmet3s.av</title>
+<meta name="description" content="Changes the scenes of several modules at once: each cue says which scene goes in each sceneCTRL, and it fires with a pad, a click, on the beat or on an audio hit.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Redaction+35:ital,wght@0,400;0,700;1,400&family=Datatype:wdth,wght@50..100,100..900&display=swap">
+<link rel="stylesheet" href="docs.css">
+<link rel="alternate" type="application/rss+xml" title="l1vmet3s.av" href="feed-en.xml">
+</head>
+<body>
+<div class="top"><div class="wrap"><a class="brand" href="index.html">l1vmet3s<span>.av</span></a><nav><a href="index.html" aria-current="page"><span data-l="ca" lang="ca">Mòduls</span><span data-l="es" lang="es">Módulos</span><span data-l="en" lang="en">Modules</span></a><a href="news.html"><span data-l="ca" lang="ca">Novetats</span><span data-l="es" lang="es">Novedades</span><span data-l="en" lang="en">News</span></a><a href="start.html"><span data-l="ca" lang="ca">Començar</span><span data-l="es" lang="es">Empezar</span><span data-l="en" lang="en">Start</span></a><a href="concepts.html"><span data-l="ca" lang="ca">Idees</span><span data-l="es" lang="es">Ideas</span><span data-l="en" lang="en">Ideas</span></a><a href="method.html"><span data-l="ca" lang="ca">Taller</span><span data-l="es" lang="es">Taller</span><span data-l="en" lang="en">Workshop</span></a><a href="contact.html"><span data-l="ca" lang="ca">Contacte</span><span data-l="es" lang="es">Contacto</span><span data-l="en" lang="en">Contact</span></a></nav>
+<div class="langs" role="group" aria-label="Idioma"><button data-lang="ca">CA</button><button data-lang="es">ES</button><button data-lang="en">EN</button></div></div></div>
+<main>
+<div class="r-ctrl"><header class="wrap mh"><div class="crumb"><a href="index.html"><span data-l="ca" lang="ca">Mòduls</span><span data-l="es" lang="es">Módulos</span><span data-l="en" lang="en">Modules</span></a><span>/</span><a href="index.html?fam=CTRL#moduls">CTRL</a></div>
+<h1>cue<i>CTRL</i></h1><p class="lead"><span data-l="ca" lang="ca">Canvia alhora les escenes de diversos mòduls: cada cue diu quina escena va a cada sceneCTRL, i es llança amb un pad, un clic, a beat o amb el cop de l&#x27;àudio.</span><span data-l="es" lang="es">Cambia a la vez las escenas de varios módulos: cada cue dice qué escena va en cada sceneCTRL, y se lanza con un pad, un clic, a beat o con el golpe del audio.</span><span data-l="en" lang="en">Changes the scenes of several modules at once: each cue says which scene goes in each sceneCTRL, and it fires with a pad, a click, on the beat or on an audio hit.</span></p>
+<div class="facts"><span>v<b>1.0.0</b></span><span><b>110</b> <span data-l="ca" lang="ca">controls</span><span data-l="es" lang="es">controles</span><span data-l="en" lang="en">controls</span></span><span><b>40</b> <span data-l="ca" lang="ca">operadors</span><span data-l="es" lang="es">operadores</span><span data-l="en" lang="en">operators</span></span><span><b>1177</b> <span data-l="ca" lang="ca">línies de codi</span><span data-l="es" lang="es">líneas de código</span><span data-l="en" lang="en">lines of code</span></span><span><b>56</b> KB</span></div><div class="getbar"><a class="btn primary" href="../tox/CTRL/cueCTRL.tox" download><span data-l="ca" lang="ca">Baixa</span><span data-l="es" lang="es">Descargar</span><span data-l="en" lang="en">Download</span> cueCTRL.tox</a><a class="btn" href="news.html#cueCTRL-1.0.0"><span data-l="ca" lang="ca">Què hi ha de nou</span><span data-l="es" lang="es">Qué hay de nuevo</span><span data-l="en" lang="en">What's new</span></a><a class="btn" href="https://github.com/l1vmet3s/touchdesigner/issues/new?template=bug.yml&amp;title=cueCTRL:+&amp;module=cueCTRL&amp;version=1.0.0"><span data-l="ca" lang="ca">Alguna cosa falla?</span><span data-l="es" lang="es">¿Algo falla?</span><span data-l="en" lang="en">Something wrong?</span></a></div></header>
+<div class="wrap mbody"><aside class="rail"><ol><li><a href="#look"><span data-l="ca" lang="ca">Mirar</span><span data-l="es" lang="es">Mirar</span><span data-l="en" lang="en">Look</span></a></li><li><a href="#use"><span data-l="ca" lang="ca">Usar</span><span data-l="es" lang="es">Usar</span><span data-l="en" lang="en">Use</span></a></li><li><a href="#pars"><span data-l="ca" lang="ca">Paràmetres</span><span data-l="es" lang="es">Parámetros</span><span data-l="en" lang="en">Parameters</span></a></li><li><a href="#understand"><span data-l="ca" lang="ca">Entendre</span><span data-l="es" lang="es">Entender</span><span data-l="en" lang="en">Understand</span></a></li><li><a href="#inside"><span data-l="ca" lang="ca">Per dins</span><span data-l="es" lang="es">Por dentro</span><span data-l="en" lang="en">Inside</span></a></li><li><a href="#workshop"><span data-l="ca" lang="ca">Taller</span><span data-l="es" lang="es">Taller</span><span data-l="en" lang="en">Workshop</span></a></li></ol></aside><div>
+<section id="look" aria-label="Look">
+<div class="mimg tile"><img src="img/cueCTRL.webp" width="640" height="488" alt="cueCTRL"></div>
+<div class="ports"><ul><li><b>in1</b><span class="fm">CHOP</span><em>audio</em></li></ul><div class="bx">cueCTRL</div><ul class="o"><li><b>out1</b><span class="fm">CHOP</span><em>state</em></li></ul></div></section>
+<section id="use"><div class="sec-head"><h2><span data-l="ca" lang="ca">Usar</span><span data-l="es" lang="es">Usar</span><span data-l="en" lang="en">Use</span></h2></div><div class="stackv">
+<div class="try"><b><span data-l="ca" lang="ca">Prova això</span><span data-l="es" lang="es">Prueba esto</span><span data-l="en" lang="en">Try this</span></b><p><span data-l="ca" lang="ca">Posa dos sceneCTRL, desa dos cues amb <code>Store</code> i engega <code>Auto</code> en On Audio Hit amb <code>Pause in Breaks</code>: al break es queda quiet.</span><span data-l="es" lang="es">Pon dos sceneCTRL, guarda dos cues con <code>Store</code> y enciende <code>Auto</code> en On Audio Hit con <code>Pause in Breaks</code>: en el break se queda quieto.</span><span data-l="en" lang="en">Add two sceneCTRL, store two cues with <code>Store</code> and set <code>Auto</code> to On Audio Hit with <code>Pause in Breaks</code>: in the break it holds still.</span></p></div>
+<p class="esn"><span data-l="ca" lang="ca">Aquesta part és en castellà.</span><span data-l="es" lang="es"></span><span data-l="en" lang="en">This part is in Spanish.</span></p>
+<div class="md" lang="es"><ol><li>Cada módulo, con su <a href="sceneCTRL.html"><code>sceneCTRL</code></a> y sus escenas guardadas, en la misma red. Arrastrar <code>tox/CTRL/cueCTRL.tox</code> ahí.</li><li>Poner cada sceneCTRL en su escena, pulsar <b>STORE</b> en el tile y hacer clic en una fila. Repetir por cada cue; ponerles nombre en Names.</li><li>Lanzar: clic en la fila, <b>&lt;</b> <b>&gt;</b>, o <b>Cue 1…16</b> mapeados a pads con midiCTRL.</li><li><b>AUTO</b>: a beat, con golpes (cada N) o los dos, en la página Auto. Para golpes, encender Audio (audioCTRL o <code>in1</code>). <b>Pause in Breaks</b> lo para cuando dejan de llegar golpes.</li><li>Los cues viajan en el <code>.toe</code>. <b>Save List</b> / <b>Load List</b> (página Files) para llevarlos a otro proyecto.</li></ol>
+<p>Export (mantenedores): COMP vacío en una caja sin sceneCTRL → build1 → build2 → build3 → build4 → guardar en <code>tox/CTRL/</code> → <code>tools/sign_tox.py</code> → cargar en frío.</p>
+<p><b>Límites</b>: hasta 16 cues y 8 sceneCTRL visibles en el tile. La lista guardada no lleva las escenas (cada sceneCTRL tiene su Save Bank) y reconoce los sceneCTRL por su nombre. Si un sceneCTRL tiene su propio Auto encendido, cambiará por su cuenta después del cue (el Status avisa).</p></div>
+<h3><span data-l="ca" lang="ca">Va bé amb</span><span data-l="es" lang="es">Va bien con</span><span data-l="en" lang="en">Goes well with</span></h3><div class="mate"><a class="r-ctrl" href="sceneCTRL.html">sceneCTRL</a><a class="r-ctrl" href="audioCTRL.html">audioCTRL</a><a class="r-src" href="patternGEN.html">patternGEN</a><a class="r-src" href="gradientGEN.html">gradientGEN</a><a class="r-src" href="particleGEN.html">particleGEN</a><a class="r-src" href="shape3D.html">shape3D</a></div>
+</div></section>
+<section id="pars"><div class="sec-head"><h2><span data-l="ca" lang="ca">Paràmetres</span><span data-l="es" lang="es">Parámetros</span><span data-l="en" lang="en">Parameters</span></h2></div><p class="hint" style="margin-bottom:16px"><span data-l="ca" lang="ca">El panell real del mòdul amb els seus valors per defecte. Prem una fila per saber què fa; les notes són en castellà.</span><span data-l="es" lang="es">El panel real del módulo con sus valores por defecto. Pulsa una fila para saber qué hace.</span><span data-l="en" lang="en">The module's real panel with its default values. Press a row to see what it does; notes are in Spanish.</span></p><div class="pp" id="panel"></div></section>
+<section id="understand"><div class="sec-head"><h2><span data-l="ca" lang="ca">Entendre</span><span data-l="es" lang="es">Entender</span><span data-l="en" lang="en">Understand</span></h2></div><div class="stackv"><p class="big"><span data-l="ca" lang="ca">No desa paràmetres: demana a cada sceneCTRL la seva escena i tots canvien al mateix fotograma, cadascun amb el seu tall o morph. La graella ensenya les miniatures de cadascun.</span><span data-l="es" lang="es">No guarda parámetros: pide a cada sceneCTRL su escena y todos cambian en el mismo fotograma, cada uno con su corte o morph. El tile enseña las miniaturas de cada uno.</span><span data-l="en" lang="en">It stores no parameters: it asks each sceneCTRL for its scene and they all change on the same frame, each with its own cut or morph. The tile shows each one&#x27;s thumbnails.</span></p>
+<h3><span data-l="ca" lang="ca">Les idees que hi ha a sota</span><span data-l="es" lang="es">Las ideas que hay debajo</span><span data-l="en" lang="en">The ideas underneath</span></h3><div class="mate"><a href="concepts.html#rellotge"><span data-l="ca" lang="ca">Un sol rellotge</span><span data-l="es" lang="es">Un solo reloj</span><span data-l="en" lang="en">One clock</span></a><a href="concepts.html#modular"><span data-l="ca" lang="ca">El so mou un control</span><span data-l="es" lang="es">El sonido mueve un control</span><span data-l="en" lang="en">Sound moves a control</span></a><a href="concepts.html#textures"><span data-l="ca" lang="ca">Imatges com a dades</span><span data-l="es" lang="es">Imágenes como datos</span><span data-l="en" lang="en">Images as data</span></a></div>
+</div></section>
+<section id="inside"><div class="sec-head"><h2><span data-l="ca" lang="ca">Per dins</span><span data-l="es" lang="es">Por dentro</span><span data-l="en" lang="en">Inside</span></h2></div><div class="netbar" id="netbar"></div><div class="inside"><div class="net" id="net"></div><aside class="info" id="netinfo" aria-live="polite"></aside></div>
+<div style="margin-top:24px"><p class="esn"><span data-l="ca" lang="ca">Aquesta part és en castellà.</span><span data-l="es" lang="es"></span><span data-l="en" lang="en">This part is in Spanish.</span></p>
+<details class="fold "><summary>El recorrido de la señal <small>esquema en texto</small></summary><div class="in md"><pre class="code">in1 (audio / nivel) → am_* (núcleo audiomod: golpes) ── o un audioCTRL del proyecto, sin cable
+list_exec (Parameter Execute, pars propios) → util.on_change / on_pulse
+start (Execute) → onStart / onCreate: util.on_start · onFrameStart: util.tick (Cue, espera, Auto, revisión cada 30)
+bank (Text DAT) = JSON de cues (y alias / Include de cada sceneCTRL)
+util → util.module.go(...) de cada sceneCTRL · state (Constant CHOP) → null_out → out1
+
+tile_size ─┬→ tile_data (Script TOP: rects) ──┐
+           ├→ thumbs (Script TOP: atlas 8 × 16) ┼→ tile_glsl → null_tile → tile (Container) = opviewer
+           └→ tile_spec → tile_txt (Text TOP) ─┘
+tile_click (Panel Execute) → util.tile_click (fila = cue, STORE, &lt;, &gt;, AUTO)</pre></div></details>
+<details class="fold "><summary>Operador a operador <small>configuración clave</small></summary><div class="in md"><p><code>util</code> se monta en tres secciones (build1, build2 y build3): cada una redefine funciones de la anterior. Re-ejecutar un build obliga a re-ejecutar los siguientes. build4 solo prepara el export.</p>
+<ul><li><b>Detección</b>: COMPs de la misma red cuyo About › Module empieza por <a href="sceneCTRL.html"><code>sceneCTRL</code></a> y tienen <code>util</code> y <code>bank</code>. Se revisa cada 30 frames; si uno cambia de nombre, sus cues le siguen (por <code>id</code>).</li><li><b>Lanzar</b> (<code>util.fire</code>): cancela el pad que el sceneCTRL tuviera esperando y llama a su <code>go</code>. Así se salta su Quantize y todos entran en el mismo frame; el morph de cada uno se respeta.</li><li><b>Miniaturas</b>: salen del banco de cada sceneCTRL (JPEG en base64); el atlas solo lleva las que usan los cues.</li></ul>
+<h3><code>build1.py</code>: detección, cues, Store, pads, Quantize y out1</h3>
+<p><code>build1.py</code></p>
+<pre class="code"># cueCTRL — build1: cues que llaman a una escena en cada sceneCTRL de la red (fase 1)
+# Ejecutar DENTRO del COMP (Text DAT build1 → Run Script). Idempotente; conserva los valores y los cues (Text DAT bank).
+#
+#   bank (Text DAT): JSON {&#x27;cues&#x27;: {&#x27;1&#x27;: {nombre del sceneCTRL: escena}}, &#x27;decks&#x27;: {nombre: {&#x27;alias&#x27;, &#x27;use&#x27;}}}
+#   list_exec (pars propios) → util.on_change / on_pulse;  start (Execute) → util.on_start / tick
+#   util.fire → util.module.go de cada sceneCTRL;  state (Constant CHOP: cue, change, armed, waiting) → null_out → out1
+
+comp = me.parent()
+VERSION = &#x27;0.1.0&#x27;
+NCUE = 16
+
+def setpar(o, name, val):
+	p = getattr(o.par, name, None)
+	if p is None:
+		print(&#x27;build1: AVISO, {} no tiene par {}&#x27;.format(o.path, name))
+		return None
+	try:
+		p.val = val
+	except Exception as e:
+		print(&#x27;build1: AVISO, {}.{} = {!r}: {}&#x27;.format(o.path, name, val, e))
+	return p
+
+def make(optype, name, x, y):
+	o = comp.op(name)
+	if o is not None and o.OPType != optype.__name__:
+		o.destroy()
+		o = None
+	if o is None:
+		o = comp.create(optype, name)
+	o.nodeX, o.nodeY = x, y
+	o.viewer = True
+	return o
+
+def connect(dst, idx, src):
+	ic = dst.inputConnectors[idx]
+	if ic.connections and ic.connections[0].owner != src:
+		ic.disconnect()
+	if not ic.connections:
+		ic.connect(src)
+
+def text_dat(name, x, y, txt):
+	d = make(textDAT, name, x, y)
+	d.text = txt
+	setpar(d, &#x27;language&#x27;, &#x27;python&#x27;)
+	return d
+
+def num(pg, kind, name, label, default, lo, hi, clamp=(False, False), cmin=None):
+	p = (pg.appendFloat if kind == &#x27;f&#x27; else pg.appendInt)(name, label=label)[0]
+	p.normMin, p.normMax = lo, hi
+	p.clampMin, p.clampMax = clamp
+	if clamp[0]:
+		p.min = lo if cmin is None else cmin
+	if clamp[1]:
+		p.max = hi
+	p.default = p.val = default
+	return p
+
+def menu(pg, name, label, names, labels, default):
+	p = pg.appendMenu(name, label=label)[0]
+	p.menuNames, p.menuLabels = names, labels
+	p.default = p.val = default
+	return p
+
+def toggle(pg, name, label, default=False):
+	p = pg.appendToggle(name, label=label)[0]
+	p.default = p.val = default
+	return p
+
+def text(pg, name, label, default=&#x27;&#x27;, ro=False):
+	p = pg.appendStr(name, label=label)[0]
+	p.default = p.val = default
+	p.readOnly = ro
+	return p
+
+LIBCLOCK = r&#x27;&#x27;&#x27;# libclock: reloj común de la librería para Sync = Timeline.
+# Un solo contador de beats en op(&#x27;/&#x27;).storage[&#x27;lib_clock&#x27;] = {&#x27;frame&#x27;, &#x27;beats&#x27;}: lo avanza el
+# primer módulo que lo lee en cada frame (beats += frames / cookRate × tempo / 60) y todos los
+# módulos en Timeline leen el mismo valor → sus golpes coinciden. Integra el tempo: no salta al
+# cambiarlo (beats = absTime × tempo saltaba 16,8 beats con +0,1 BPM tras horas abiertas).
+# Se inserta en cada módulo con tools/splice_module.py (bloque LIBCLOCK); fuente: este archivo.
+import math
+
+BAR = 16.0         # Resync global: la fase 0 cae en un múltiplo de 16 beats (sirve a cualquier Every)
+
+
+def tempo():
+	t = op(&#x27;/local/time&#x27;)
+	try:
+		return float(t.par.tempo.eval())
+	except Exception:
+		return 120.0
+
+
+def beats():
+	&quot;&quot;&quot;Beats del reloj común. Lee absTime.frame siempre: la expresión que lo use se recalcula cada frame.&quot;&quot;&quot;
+	f = absTime.frame
+	root = op(&#x27;/&#x27;)
+	st = root.fetch(&#x27;lib_clock&#x27;, None, search=False)
+	bpm = tempo()
+	if not isinstance(st, dict) or &#x27;frame&#x27; not in st or &#x27;beats&#x27; not in st:
+		st = {&#x27;frame&#x27;: f, &#x27;beats&#x27;: 0.0}  # desde 0: los CHOPs guardan float32 (a 23 000 beats, pasos de 0,002)
+	elif st[&#x27;frame&#x27;] != f:
+		df = f - st[&#x27;frame&#x27;]
+		if df &lt; 0 or df &gt; 600:                   # reinicio del proyecto o salto raro: un frame
+			df = 1
+		st[&#x27;beats&#x27;] += df / max(project.cookRate, 1.0) * bpm / 60.0
+		st[&#x27;frame&#x27;] = f
+	root.store(&#x27;lib_clock&#x27;, st)
+	return st[&#x27;beats&#x27;]
+
+
+def held(comp, running):
+	&quot;&quot;&quot;Para un Constant CHOP &#x27;beat_lib&#x27;: el reloj común mientras el módulo corre; con la animación
+	parada (Animate / Play off) se queda en el último valor (guardado en el storage del módulo).&quot;&quot;&quot;
+	if running:
+		b = beats()
+		comp.store(&#x27;lib_hold&#x27;, b)
+		return b
+	return comp.fetch(&#x27;lib_hold&#x27;, 0.0, search=False)
+
+
+def resync():
+	&quot;&quot;&quot;Fase 0 AHORA para todos los módulos en Timeline (salta al siguiente múltiplo de BAR).&quot;&quot;&quot;
+	b = beats()
+	st = op(&#x27;/&#x27;).fetch(&#x27;lib_clock&#x27;, None, search=False)
+	st[&#x27;beats&#x27;] = (math.floor(b / BAR) + 1.0) * BAR
+	op(&#x27;/&#x27;).store(&#x27;lib_clock&#x27;, st)&#x27;&#x27;&#x27;
+
+# ---------------------------------------------------------------------------
+# 1. Parámetros
+# ---------------------------------------------------------------------------
+PAGES = (&#x27;Cues&#x27;, &#x27;Modules&#x27;, &#x27;Names&#x27;, &#x27;Timing&#x27;, &#x27;About&#x27;)
+saved = {}
+for pg in comp.customPages:
+	if pg.name in PAGES:
+		for p in pg.pars:
+			if p.readOnly or p.sequenceBlock is not None or p.style in (&#x27;Pulse&#x27;, &#x27;Momentary&#x27;, &#x27;Header&#x27;, &#x27;Sequence&#x27;):
+				continue
+			saved[p.name] = (p.mode, p.expr, p.val)
+for pg in list(comp.customPages):
+	if pg.name in PAGES:
+		pg.destroy()
+
+pg = comp.appendCustomPage(&#x27;Cues&#x27;)
+num(pg, &#x27;i&#x27;, &#x27;Cue&#x27;, &#x27;Cue&#x27;, 0, 0, NCUE, (True, True))
+num(pg, &#x27;i&#x27;, &#x27;Cues&#x27;, &#x27;Cues Used&#x27;, 8, 1, NCUE, (True, True))
+p = pg.appendPulse(&#x27;Prev&#x27;, label=&#x27;Prev&#x27;)[0]
+p.startSection = True
+pg.appendPulse(&#x27;Next&#x27;, label=&#x27;Next&#x27;)
+for i in range(1, NCUE + 1):
+	p = pg.appendPulse(&#x27;Go%d&#x27; % i, label=&#x27;Cue %d&#x27; % i)[0]
+	p.enableExpr = &#x27;me.par.Cues &gt;= %d&#x27; % i
+	if i == 1:
+		p.startSection = True
+p = toggle(pg, &#x27;Store&#x27;, &#x27;Store (then press a Cue)&#x27;)
+p.startSection = True
+pg.appendPulse(&#x27;Update&#x27;, label=&#x27;Store in Current Cue&#x27;)
+pg.appendPulse(&#x27;Storenew&#x27;, label=&#x27;Store in Next Empty Cue&#x27;)
+pg.appendPulse(&#x27;Clearcue&#x27;, label=&#x27;Clear Current Cue&#x27;)
+pg.appendPulse(&#x27;Undo&#x27;, label=&#x27;Undo Last Change&#x27;)
+p = text(pg, &#x27;Info&#x27;, &#x27;Status&#x27;, &#x27;&#x27;, ro=True)
+p.startSection = True
+
+pg = comp.appendCustomPage(&#x27;Modules&#x27;)
+p = pg.appendSequence(&#x27;Deck&#x27;, label=&#x27;sceneCTRL&#x27;)[0]
+text(pg, &#x27;Module&#x27;, &#x27;Controls&#x27;, &#x27;&#x27;, ro=True)
+num(pg, &#x27;i&#x27;, &#x27;Scene&#x27;, &#x27;Scene in this Cue (0 = leave)&#x27;, 0, 0, NCUE, (True, True))
+text(pg, &#x27;Scenename&#x27;, &#x27;Scene Name&#x27;, &#x27;&#x27;, ro=True)
+text(pg, &#x27;Alias&#x27;, &#x27;Alias&#x27;, &#x27;&#x27;)
+toggle(pg, &#x27;Use&#x27;, &#x27;Include&#x27;, True)
+comp.seq.Deck.blockSize = 5
+comp.seq.Deck.numBlocks = 1
+
+pg = comp.appendCustomPage(&#x27;Names&#x27;)
+for i in range(1, NCUE + 1):
+	p = text(pg, &#x27;Name%d&#x27; % i, &#x27;Cue %d&#x27; % i, &#x27;&#x27;)
+	p.enableExpr = &#x27;me.par.Cues &gt;= %d&#x27; % i
+
+pg = comp.appendCustomPage(&#x27;Timing&#x27;)
+menu(pg, &#x27;Quantize&#x27;, &#x27;Pads Wait for&#x27;, [&#x27;now&#x27;, &#x27;1&#x27;, &#x27;4&#x27;, &#x27;16&#x27;], [&#x27;Nothing (now)&#x27;, &#x27;Next Beat&#x27;, &#x27;Next Bar&#x27;, &#x27;Next 4 Bars&#x27;], &#x27;now&#x27;)
+menu(pg, &#x27;Sync&#x27;, &#x27;Tempo Sync&#x27;, [&#x27;timeline&#x27;, &#x27;manual&#x27;], [&#x27;Timeline (project tempo)&#x27;, &#x27;Manual BPM&#x27;], &#x27;timeline&#x27;)
+p = num(pg, &#x27;f&#x27;, &#x27;Bpm&#x27;, &#x27;Manual BPM&#x27;, 120.0, 40.0, 240.0, (True, False), cmin=1.0)
+p.enableExpr = &quot;me.par.Sync == &#x27;manual&#x27;&quot;
+pg.appendPulse(&#x27;Resync&#x27;, label=&#x27;Resync&#x27;)
+
+pg = comp.appendCustomPage(&#x27;About&#x27;)
+for name, label, val in ((&#x27;Version&#x27;, &#x27;Version&#x27;, VERSION),
+						 (&#x27;Module&#x27;, &#x27;Module&#x27;, &#x27;cueCTRL · Módulo 72 · CTRL&#x27;),
+						 (&#x27;Docs&#x27;, &#x27;Docs&#x27;, &#x27;docs/modulos/cueCTRL_documentacion.md&#x27;)):
+	text(pg, name, label, val, ro=True)
+
+for name, (mode, expr, val) in saved.items():
+	p = getattr(comp.par, name, None)
+	if p is None or name == &#x27;Store&#x27; or p.readOnly:
+		continue
+	try:
+		if mode == ParMode.EXPRESSION:
+			p.expr = expr
+			p.mode = mode
+		elif p.style == &#x27;Menu&#x27; and str(val) not in p.menuNames:
+			print(&#x27;restore: %s=%r ya no es válido, queda %r&#x27; % (name, val, p.val))
+		else:
+			p.val = val
+	except Exception as e:
+		print(&#x27;restore: AVISO&#x27;, name, e)
+
+# ---------------------------------------------------------------------------
+# 2. Lógica (util). Sin comillas triples ni barras invertidas dentro.
+# ---------------------------------------------------------------------------
+UTIL = r&#x27;&#x27;&#x27;# cueCTRL util — cues sobre los sceneCTRL de la misma red. Todo por evento; cada 30 frames, una revisión barata.
+import json
+import math
+
+NCUE = 16
+STATE = {}
+
+
+def state(comp):
+	return STATE.setdefault(comp.path, {})
+
+
+def put(p, v):
+	if p.eval() != v:
+		p.val = v
+
+
+def info(comp, msg):
+	put(comp.par.Info, msg)
+
+
+# ---- los sceneCTRL de la red
+def is_scenectrl(o):
+	if not o.isCOMP:
+		return False
+	p = getattr(o.par, &#x27;Module&#x27;, None)
+	return (p is not None and str(p.eval()).startswith(&#x27;sceneCTRL&#x27;)
+			and o.op(&#x27;util&#x27;) is not None and o.op(&#x27;bank&#x27;) is not None)
+
+
+def ctrls(comp):
+	return sorted([o for o in comp.parent().children if o.path != comp.path and is_scenectrl(o)],
+				  key=lambda o: o.name.lower())
+
+
+def ctrl(comp, name):
+	o = comp.parent().op(name) if name else None
+	return o if o is not None and is_scenectrl(o) else None
+
+
+def decks(comp):
+	return state(comp).get(&#x27;decks&#x27;, [])
+
+
+def deck(comp, name):
+	return bank(comp)[&#x27;decks&#x27;].get(name, {&#x27;alias&#x27;: &#x27;&#x27;, &#x27;use&#x27;: True})
+
+
+def label(comp, name):
+	a = deck(comp, name).get(&#x27;alias&#x27;, &#x27;&#x27;)
+	if a:
+		return a
+	o = ctrl(comp, name)
+	return (o.par.Target.eval() if o is not None else &#x27;&#x27;) or name
+
+
+def scene_of(o):
+	return int(o.fetch(&#x27;sc_current&#x27;, 0, search=False))
+
+
+def scene_name(o, k):
+	if o is None or not k:
+		return &#x27;&#x27;
+	if not o.op(&#x27;util&#x27;).module.scene(o, k):
+		return &#x27;empty&#x27;
+	return getattr(o.par, &#x27;Name%d&#x27; % k).eval() or &#x27;Scene %d&#x27; % k
+
+
+# ---- el banco
+def bank(comp):
+	s = state(comp)
+	if s.get(&#x27;bank&#x27;) is None:
+		try:
+			s[&#x27;bank&#x27;] = json.loads(comp.op(&#x27;bank&#x27;).text or &#x27;{}&#x27;)
+		except Exception as e:
+			print(&#x27;cueCTRL: bank no se puede leer:&#x27;, e)
+			s[&#x27;bank&#x27;] = {}
+		s[&#x27;bank&#x27;].setdefault(&#x27;cues&#x27;, {})
+		s[&#x27;bank&#x27;].setdefault(&#x27;decks&#x27;, {})
+	return s[&#x27;bank&#x27;]
+
+
+def write_bank(comp, keep_undo=True):
+	d = comp.op(&#x27;bank&#x27;)
+	if keep_undo:
+		state(comp)[&#x27;undo&#x27;] = d.text
+	d.text = json.dumps(bank(comp), ensure_ascii=False, separators=(&#x27;,&#x27;, &#x27;:&#x27;))
+
+
+def cue(comp, n):
+	return bank(comp)[&#x27;cues&#x27;].get(str(n))
+
+
+def used(comp):
+	return int(comp.par.Cues.eval())
+
+
+def filled(comp):
+	return [i for i in range(1, used(comp) + 1) if cue(comp, i)]
+
+
+def title(comp, n):
+	nm = getattr(comp.par, &#x27;Name%d&#x27; % n).eval()
+	return &#x27;Cue %d · %s&#x27; % (n, nm) if nm else &#x27;Cue %d&#x27; % n
+
+
+def current(comp):
+	return int(comp.fetch(&#x27;cq_current&#x27;, 0, search=False))
+
+
+def set_current(comp, n):
+	comp.store(&#x27;cq_current&#x27;, n)
+	put(comp.par.Cue, n)
+
+
+# ---- la página Modules: la escribe el módulo
+def show(comp, full=True):
+	&quot;&quot;&quot;full=False (revisión periódica): solo lo de lectura, para no pisar una edición que aún no ha avisado.&quot;&quot;&quot;
+	names = decks(comp)
+	if comp.seq.Deck.numBlocks != max(len(names), 1):
+		comp.seq.Deck.numBlocks = max(len(names), 1)
+	c = cue(comp, current(comp)) or {}
+	for k in range(max(len(names), 1)):
+		n = names[k] if k &lt; len(names) else &#x27;&#x27;
+		o = ctrl(comp, n)
+		v = int(c.get(n, 0))
+		g = lambda f: getattr(comp.par, &#x27;Deck%d%s&#x27; % (k, f))
+		put(g(&#x27;module&#x27;), &#x27;%s  (%s)&#x27; % (o.par.Target.eval() or &#x27;no target&#x27;, n) if o is not None else &#x27;No sceneCTRL found&#x27;)
+		put(g(&#x27;scenename&#x27;), scene_name(o, v))
+		if not full:
+			continue
+		put(g(&#x27;scene&#x27;), v)
+		put(g(&#x27;alias&#x27;), deck(comp, n).get(&#x27;alias&#x27;, &#x27;&#x27;) if n else &#x27;&#x27;)
+		put(g(&#x27;use&#x27;), bool(deck(comp, n).get(&#x27;use&#x27;, True)))
+		for f in (&#x27;scene&#x27;, &#x27;alias&#x27;, &#x27;use&#x27;):
+			g(f).enable = bool(n)
+
+
+def rename(comp, old, new):
+	b = bank(comp)
+	for c in b[&#x27;cues&#x27;].values():
+		if old in c:
+			c[new] = c.pop(old)
+	if old in b[&#x27;decks&#x27;]:
+		b[&#x27;decks&#x27;][new] = b[&#x27;decks&#x27;].pop(old)
+	write_bank(comp, keep_undo=False)
+	state(comp).pop(&#x27;undo&#x27;, None)
+
+
+def scan(comp):
+	&quot;&quot;&quot;Lista de sceneCTRL; sigue a los renombrados. Devuelve True si algo cambió.&quot;&quot;&quot;
+	s = state(comp)
+	found = ctrls(comp)
+	names = [o.name for o in found]
+	ids = s.get(&#x27;ids&#x27;, {})
+	for old, i in ids.items():
+		if old not in names:
+			new = next((o.name for o in found if o.id == i), None)
+			if new:
+				rename(comp, old, new)
+	s[&#x27;ids&#x27;] = {o.name: o.id for o in found}
+	sig = [(o.name, o.par.Target.eval()) for o in found]
+	if sig == s.get(&#x27;sig&#x27;):
+		return False
+	s[&#x27;sig&#x27;] = sig
+	s[&#x27;decks&#x27;] = names
+	return True
+
+
+# ---- guardar
+def snapshot(comp):
+	out = {}
+	for n in decks(comp):
+		o = ctrl(comp, n)
+		if o is not None and deck(comp, n).get(&#x27;use&#x27;, True) and scene_of(o):
+			out[n] = scene_of(o)
+	return out
+
+
+def store_cue(comp, n):
+	if n &lt; 1 or n &gt; used(comp):
+		info(comp, &#x27;Choose a cue first (Store, then press a Cue)&#x27;)
+		return False
+	c = snapshot(comp)
+	if not c:
+		info(comp, &#x27;Nothing to store: go to a scene in your sceneCTRL first&#x27;)
+		return False
+	old = cue(comp, n)
+	bank(comp)[&#x27;cues&#x27;][str(n)] = c
+	write_bank(comp)
+	set_current(comp, n)
+	edited = [label(comp, k) for k in c if ctrl(comp, k).op(&#x27;state&#x27;).par.const2value.eval()]
+	state(comp)[&#x27;note&#x27;] = &#x27;updated&#x27; if old else &#x27;stored&#x27;
+	if edited:
+		state(comp)[&#x27;note&#x27;] += &#x27; · unsaved edits not included: &#x27; + &#x27;, &#x27;.join(edited)
+	review(comp)
+	return True
+
+
+def clear_cue(comp, n):
+	if not cue(comp, n):
+		info(comp, &#x27;No cue to clear&#x27;)
+		return
+	bank(comp)[&#x27;cues&#x27;].pop(str(n))
+	write_bank(comp)
+	set_current(comp, 0)
+	state(comp)[&#x27;note&#x27;] = &#x27;%s cleared&#x27; % title(comp, n)
+	review(comp)
+
+
+def undo(comp):
+	s = state(comp)
+	t = s.get(&#x27;undo&#x27;)
+	if t is None:
+		info(comp, &#x27;Nothing to undo&#x27;)
+		return
+	d = comp.op(&#x27;bank&#x27;)
+	s[&#x27;undo&#x27;] = d.text                           # pulsarlo otra vez lo rehace
+	d.text = t
+	s[&#x27;bank&#x27;] = None
+	if not cue(comp, current(comp)):
+		set_current(comp, 0)
+	s[&#x27;note&#x27;] = &#x27;undone&#x27;
+	review(comp)
+
+
+# ---- lanzar
+def fire(comp, n):
+	c = cue(comp, n)
+	if not c or n &gt; used(comp):
+		info(comp, &#x27;%s is empty&#x27; % title(comp, n))
+		put(comp.par.Cue, current(comp))
+		return False
+	set_current(comp, n)
+	missed = []
+	for name, k in c.items():
+		if not deck(comp, name).get(&#x27;use&#x27;, True):
+			continue
+		o = ctrl(comp, name)
+		if o is None:
+			missed.append(&#x27;%s is gone&#x27; % name)
+			continue
+		try:
+			m = o.op(&#x27;util&#x27;).module
+			if hasattr(m, &#x27;cancel_wait&#x27;):
+				m.cancel_wait(o)                   # un pad suyo en espera pisaría el cue
+			if not m.go(o, k):
+				missed.append(&#x27;%s: %s&#x27; % (label(comp, name), o.par.Info.eval()))
+		except Exception as e:
+			missed.append(&#x27;%s: %s&#x27; % (label(comp, name), e))
+			print(&#x27;cueCTRL:&#x27;, name, e)
+	state(comp)[&#x27;note&#x27;] = &#x27; · &#x27;.join(missed)
+	flash(comp)
+	review(comp)
+	return True
+
+
+def cancel_wait(comp):
+	state(comp)[&#x27;wait&#x27;] = None
+	put(comp.op(&#x27;state&#x27;).par.const3value, 0)
+
+
+def request(comp, n):
+	q = comp.par.Quantize.eval()
+	s = state(comp)
+	if q == &#x27;now&#x27; or not cue(comp, n) or n &gt; used(comp):
+		cancel_wait(comp)
+		fire(comp, n)
+		return
+	put(comp.par.Cue, current(comp))             # el slider no enseña el cue hasta que entra
+	w = s.get(&#x27;wait&#x27;)
+	if w is not None and w[0] == n:
+		cancel_wait(comp)
+	else:
+		u = float(q)
+		s[&#x27;wait&#x27;] = (n, (math.floor(beats(comp) / u + 1e-6) + 1.0) * u)
+		put(comp.op(&#x27;state&#x27;).par.const3value, n)
+	review(comp)
+
+
+def press(comp, n):
+	&quot;&quot;&quot;Un pad de cue: con Store armado guarda ahí; si no, va.&quot;&quot;&quot;
+	if comp.par.Store.eval():
+		comp.par.Store.val = False
+		if not store_cue(comp, n):
+			comp.par.Store.val = True
+		return
+	request(comp, n)
+
+
+def step(comp, d):
+	f = filled(comp)
+	if not f:
+		info(comp, &#x27;No cues stored yet&#x27;)
+		return
+	c = current(comp)
+	if d &gt; 0:
+		request(comp, next((x for x in f if x &gt; c), f[0]))
+	else:
+		request(comp, next((x for x in reversed(f) if x &lt; c), f[-1]))
+
+
+def beats(comp):
+	if comp.par.Sync.eval() == &#x27;timeline&#x27;:
+		return comp.op(&#x27;libclock&#x27;).module.beats()
+	s = state(comp)
+	f = absTime.frame
+	if &#x27;mb&#x27; not in s:
+		s[&#x27;mb&#x27;], s[&#x27;mf&#x27;] = 0.0, f
+	df = f - s[&#x27;mf&#x27;]
+	if df &lt; 0 or df &gt; 600:
+		df = 1
+	s[&#x27;mb&#x27;] += df / max(project.cookRate, 1.0) * comp.par.Bpm.eval() / 60.0
+	s[&#x27;mf&#x27;] = f
+	return s[&#x27;mb&#x27;]
+
+
+def flash(comp):
+	comp.op(&#x27;state&#x27;).par.const1value = 1
+	run(&quot;args[0].op(&#x27;state&#x27;).par.const1value = 0&quot;, comp, delayFrames=1)
+
+
+# ---- Status, out1 y página Modules
+def extra_status(comp):                      # build3 lo redefine
+	return &#x27;&#x27;
+
+
+def review(comp, full=True):
+	s = state(comp)
+	c = current(comp)
+	armed = bool(comp.par.Store.eval())
+	names = decks(comp)
+	if not names:
+		msg = &#x27;No sceneCTRL found in this network&#x27;
+	elif armed:
+		msg = &#x27;STORE: press a Cue&#x27;
+	else:
+		msg = title(comp, c) if c else &#x27;No cue&#x27;
+		if s.get(&#x27;note&#x27;):
+			msg += &#x27; · &#x27; + s[&#x27;note&#x27;]
+		w = s.get(&#x27;wait&#x27;)
+		if w is not None:
+			msg += &#x27; · waiting: %s&#x27; % title(comp, w[0])
+		x = extra_status(comp)
+		if x:
+			msg += &#x27; · &#x27; + x
+		auto = [label(comp, n) for n in names if ctrl(comp, n) is not None and deck(comp, n).get(&#x27;use&#x27;, True)
+				and ctrl(comp, n).par.Auto.eval() != &#x27;off&#x27;]
+		if auto:
+			msg += &#x27; · sceneCTRL Auto is on in &#x27; + &#x27;, &#x27;.join(auto)
+		msg += &#x27; · %d sceneCTRL · %d cues&#x27; % (len(names), len(filled(comp)))
+	info(comp, msg)
+	st = comp.op(&#x27;state&#x27;).par
+	put(st.const0value, c)
+	put(st.const2value, 1 if armed else 0)
+	show(comp, full)
+
+
+# ---- eventos
+def on_change(comp, par, prev):
+	if par.readOnly:
+		return
+	n = par.name
+	b = par.sequenceBlock
+	if b is not None:
+		names = decks(comp)
+		if b.index &gt;= len(names):
+			return
+		name = names[b.index]
+		if n.endswith(&#x27;scene&#x27;):
+			set_scene(comp, name, int(par.eval()))
+		elif n.endswith(&#x27;alias&#x27;) or n.endswith(&#x27;use&#x27;):
+			key = &#x27;alias&#x27; if n.endswith(&#x27;alias&#x27;) else &#x27;use&#x27;
+			v = str(par.eval()) if key == &#x27;alias&#x27; else bool(par.eval())
+			d = dict(deck(comp, name))
+			if d.get(key) != v:
+				d[key] = v
+				bank(comp)[&#x27;decks&#x27;][name] = d
+				write_bank(comp, keep_undo=False)
+				review(comp)
+		return
+	if n == &#x27;Cue&#x27;:
+		v = int(par.eval())
+		if v != current(comp):
+			if v:
+				press(comp, v)
+			else:
+				put(par, current(comp))
+	elif n == &#x27;Quantize&#x27;:
+		cancel_wait(comp)
+		review(comp)
+	elif n in (&#x27;Store&#x27;, &#x27;Cues&#x27;) or n.startswith(&#x27;Name&#x27;):
+		state(comp)[&#x27;note&#x27;] = &#x27;&#x27;
+		review(comp)
+
+
+def set_scene(comp, name, v):
+	&quot;&quot;&quot;Editar a mano la escena de un sceneCTRL en el cue actual (no lanza nada).&quot;&quot;&quot;
+	n = current(comp)
+	c = dict(cue(comp, n) or {})
+	if v == int(c.get(name, 0)):
+		return
+	if not n:
+		review(comp)
+		info(comp, &#x27;Choose a cue first&#x27;)
+		return
+	if v:
+		c[name] = v
+	else:
+		c.pop(name, None)
+	if c:
+		bank(comp)[&#x27;cues&#x27;][str(n)] = c
+	else:
+		bank(comp)[&#x27;cues&#x27;].pop(str(n), None)
+	write_bank(comp)
+	state(comp)[&#x27;note&#x27;] = &#x27;edited&#x27;
+	review(comp)
+
+
+def on_pulse(comp, par):
+	n = par.name
+	if n.startswith(&#x27;Go&#x27;) and n[2:].isdigit():
+		press(comp, int(n[2:]))
+	elif n == &#x27;Next&#x27;:
+		step(comp, 1)
+	elif n == &#x27;Prev&#x27;:
+		step(comp, -1)
+	elif n == &#x27;Update&#x27;:
+		store_cue(comp, current(comp))
+	elif n == &#x27;Storenew&#x27;:
+		e = next((i for i in range(1, used(comp) + 1) if not cue(comp, i)), None)
+		if e is None:
+			info(comp, &#x27;All %d cues are full: raise Cues Used&#x27; % used(comp))
+		else:
+			store_cue(comp, e)
+	elif n == &#x27;Clearcue&#x27;:
+		clear_cue(comp, current(comp))
+	elif n == &#x27;Undo&#x27;:
+		undo(comp)
+	elif n == &#x27;Resync&#x27;:
+		if comp.par.Sync.eval() == &#x27;timeline&#x27;:
+			comp.op(&#x27;libclock&#x27;).module.resync()
+		else:
+			state(comp)[&#x27;mb&#x27;] = 0.0
+		cancel_wait(comp)
+		review(comp)
+
+
+def tick(comp, frame):
+	v = int(comp.par.Cue.eval())                 # dos cambios seguidos entre avisos del Parameter Execute no llegan
+	if v != current(comp):
+		on_change(comp, comp.par.Cue, None)
+	s = state(comp)
+	w = s.get(&#x27;wait&#x27;)
+	if w is not None and beats(comp) &gt;= w[1] - 1e-6:
+		cancel_wait(comp)
+		fire(comp, w[0])
+	s[&#x27;ntick&#x27;] = s.get(&#x27;ntick&#x27;, 0) + 1
+	if s[&#x27;ntick&#x27;] % 30 == 0:
+		review(comp, scan(comp))
+
+
+def on_start(comp):
+	s = state(comp)
+	for k in (&#x27;bank&#x27;, &#x27;sig&#x27;, &#x27;ids&#x27;, &#x27;wait&#x27;):
+		s.pop(k, None)
+	comp.par.Store.val = False
+	scan(comp)
+	cancel_wait(comp)
+	review(comp)
+&#x27;&#x27;&#x27;
+text_dat(&#x27;libclock&#x27;, -425, 300, LIBCLOCK)
+u = text_dat(&#x27;util&#x27;, -600, 300, UTIL)
+b = comp.op(&#x27;bank&#x27;)
+if b is None:
+	b = make(textDAT, &#x27;bank&#x27;, -600, 450)
+	b.text = &#x27;&#x27;
+
+pe = make(parameterexecuteDAT, &#x27;list_exec&#x27;, -600, 150)
+pe.text = &#x27;&#x27;&#x27;# list_exec: pars del propio cueCTRL → util
+def onValueChange(par, prev):
+	op(&#x27;util&#x27;).module.on_change(me.parent(), par, prev)
+	return
+
+def onPulse(par):
+	op(&#x27;util&#x27;).module.on_pulse(me.parent(), par)
+	return
+
+def onExpressionChange(par, val, prev):
+	return
+
+def onExportChange(par, val, prev):
+	return
+
+def onEnableChange(par, val, prev):
+	return
+
+def onModeChange(par, val, prev):
+	return
+&#x27;&#x27;&#x27;
+for n, v in ((&#x27;op&#x27;, &#x27;..&#x27;), (&#x27;pars&#x27;, &#x27;*&#x27;), (&#x27;custom&#x27;, True), (&#x27;builtin&#x27;, False), (&#x27;valuechange&#x27;, True),
+			 (&#x27;onpulse&#x27;, True), (&#x27;active&#x27;, True)):
+	setpar(pe, n, v)
+
+st = make(executeDAT, &#x27;start&#x27;, -600, 0)
+st.text = &#x27;&#x27;&#x27;# start: al abrir el proyecto o soltar el .tox, y cada frame
+def onStart():
+	op(&#x27;util&#x27;).module.on_start(me.parent())
+	return
+
+def onCreate():
+	op(&#x27;util&#x27;).module.on_start(me.parent())
+	return
+
+def onExit():
+	return
+
+def onFrameStart(frame):
+	op(&#x27;util&#x27;).module.tick(me.parent(), frame)
+	return
+
+def onFrameEnd(frame):
+	return
+
+def onPlayStateChange(state):
+	return
+
+def onDeviceChange():
+	return
+
+def onProjectPreSave():
+	return
+
+def onProjectPostSave():
+	return
+&#x27;&#x27;&#x27;
+for n in (&#x27;start&#x27;, &#x27;create&#x27;, &#x27;framestart&#x27;, &#x27;active&#x27;):
+	setpar(st, n, True)
+
+# ---------------------------------------------------------------------------
+# 3. Salida
+# ---------------------------------------------------------------------------
+sc = make(constantCHOP, &#x27;state&#x27;, -300, 0)
+CH = (&#x27;cue&#x27;, &#x27;change&#x27;, &#x27;armed&#x27;, &#x27;waiting&#x27;)
+if sc.seq.const.numBlocks &lt; len(CH):
+	sc.seq.const.numBlocks = len(CH)
+for i, n in enumerate(CH):
+	setpar(sc, &#x27;const%dname&#x27; % i, n)
+no = make(nullCHOP, &#x27;null_out&#x27;, -125, 0)
+connect(no, 0, sc)
+o1 = make(outCHOP, &#x27;out1&#x27;, 50, 0)
+setpar(o1, &#x27;label&#x27;, &#x27;state&#x27;)
+connect(o1, 0, no)
+comp.par.opviewer = &#x27;./null_out&#x27;
+comp.viewer = True
+comp.showCustomOnly = True
+b1 = comp.op(&#x27;build1&#x27;)
+if b1 is not None:
+	b1.nodeX, b1.nodeY = -900, 300
+
+comp.clearScriptErrors(recurse=True)
+pe.cook(force=True)
+u.module.on_start(comp)
+print(&#x27;build1: hecho,&#x27;, comp.par.Info.eval())</pre>
+<h3><code>build2.py</code>: tile con miniaturas</h3>
+<p><code>build2.py</code></p>
+<pre class="code"># cueCTRL — build2: tile clicable con las miniaturas de cada cue (fase 2)
+# Ejecutar DENTRO del COMP después de build1 (build1 → build2). Idempotente; no toca valores ni cues.
+# Re-ejecutar build1 rehace util: después, build2 otra vez.
+#
+#   Filas = cues, columnas = sceneCTRL (hasta 8). Las miniaturas salen del banco de cada sceneCTRL (no se copian).
+#   util.draw → rects en una textura (tile_data) + textos (tile_txt) + atlas de miniaturas (thumbs) → tile_glsl → tile.
+#   Clic en una fila = pad del cue (con Store, guarda); STORE, &lt; y &gt; en la cabecera.
+
+comp = me.parent()
+VERSION = &#x27;0.2.0&#x27;
+
+def setpar(o, name, val):
+	p = getattr(o.par, name, None)
+	if p is None:
+		print(&#x27;build2: AVISO, {} no tiene par {}&#x27;.format(o.path, name))
+		return None
+	try:
+		p.val = val
+	except Exception as e:
+		print(&#x27;build2: AVISO, {}.{} = {!r}: {}&#x27;.format(o.path, name, val, e))
+	return p
+
+def setexpr(o, name, expr):
+	p = getattr(o.par, name, None)
+	if p is None:
+		print(&#x27;build2: AVISO, {} no tiene par {}&#x27;.format(o.path, name))
+		return
+	p.expr = expr
+	p.mode = ParMode.EXPRESSION
+
+def make(optype, name, x, y):
+	o = comp.op(name)
+	if o is not None and o.OPType != optype.__name__:
+		o.destroy()
+		o = None
+	if o is None:
+		o = comp.create(optype, name)
+	o.nodeX, o.nodeY = x, y
+	o.viewer = True
+	return o
+
+def connect(dst, idx, src):
+	ic = dst.inputConnectors[idx]
+	if ic.connections and ic.connections[0].owner != src:
+		ic.disconnect()
+	if not ic.connections:
+		ic.connect(src)
+
+def text_dat(name, x, y, txt, lang=&#x27;python&#x27;):
+	d = make(textDAT, name, x, y)
+	d.text = txt
+	setpar(d, &#x27;language&#x27;, lang)
+	return d
+
+ut = comp.op(&#x27;util&#x27;)
+assert ut is not None and &#x27;def fire&#x27; in ut.text, &#x27;build2: ejecutar antes build1&#x27;
+
+# ---------------------------------------------------------------------------
+# 1. util
+# ---------------------------------------------------------------------------
+MARK = &#x27;# ---- build2: tile ----&#x27;
+UTIL = MARK + r&#x27;&#x27;&#x27;
+import base64
+import cv2
+import numpy as np
+
+TW = 640                                         # ancho del tile (px)
+HMAX = 1280                                      # licencia no comercial
+THW, THH = 128, 72                               # miniatura en el atlas
+ACOLS, AROWS = 8, 16                             # atlas 1024 x 1152: 16 cues x 8 sceneCTRL como mucho
+MAXD = 8
+HEAD, COLH, PAD, GAP, NAMEW = 48, 24, 12, 6, 150
+BG = (0.024, 0.024, 0.024)
+CELL = (0.085, 0.085, 0.08)
+BTN = (0.16, 0.16, 0.155)
+LINE = (0.3, 0.3, 0.28)
+ACC = (0.863, 1.0, 0.18)
+INK = (0.024, 0.024, 0.024)
+TXT = (0.96, 0.96, 0.94)
+DIM = (0.5, 0.5, 0.48)
+AMB = (1.0, 0.6, 0.18)
+
+
+def thumb_of(o, k):
+	&quot;&quot;&quot;JPEG en base64 de la escena k de un sceneCTRL, o None. Segundo valor: si la escena existe.&quot;&quot;&quot;
+	try:
+		sc = o.op(&#x27;util&#x27;).module.scene(o, k) if o is not None else None
+	except Exception:
+		sc = None
+	return (sc.get(&#x27;thumb&#x27;) if sc else None), bool(sc)
+
+
+def atlas(comp):
+	s = state(comp)
+	if s.get(&#x27;atlas&#x27;) is None:
+		s[&#x27;atlas&#x27;] = np.zeros((THH * AROWS, THW * ACOLS, 4), np.uint8)
+		s[&#x27;akeys&#x27;] = {}
+		s[&#x27;dec&#x27;] = {}
+	return s[&#x27;atlas&#x27;]
+
+
+def update_atlas(comp, pics):
+	&quot;&quot;&quot;pics = lista de JPEG; la posición es el hueco. Solo copia los que cambian y decodifica cada uno una vez.&quot;&quot;&quot;
+	a, s = atlas(comp), state(comp)
+	hit = False
+	for j, t in enumerate(pics):
+		if s[&#x27;akeys&#x27;].get(j) == t:
+			continue
+		s[&#x27;akeys&#x27;][j] = t
+		hit = True
+		img = s[&#x27;dec&#x27;].get(t)
+		if img is None:
+			try:
+				img = cv2.imdecode(np.frombuffer(base64.b64decode(t), np.uint8), cv2.IMREAD_COLOR)
+				img = cv2.resize(img, (THW, THH), interpolation=cv2.INTER_AREA)[::-1, :, ::-1].copy()
+			except Exception as e:
+				print(&#x27;cueCTRL: miniatura:&#x27;, e)
+				img = np.zeros((THH, THW, 3), np.uint8)
+			if len(s[&#x27;dec&#x27;]) &gt; 300:
+				s[&#x27;dec&#x27;].clear()
+			s[&#x27;dec&#x27;][t] = img
+		r, c = divmod(j, ACOLS)
+		y, x = r * THH, c * THW
+		a[y:y + THH, x:x + THW, :3] = img
+		a[y:y + THH, x:x + THW, 3] = 255
+	return hit
+
+
+def text_w(comp, t):
+	c = state(comp).setdefault(&#x27;tw&#x27;, {})
+	if t not in c:
+		if len(c) &gt; 1000:
+			c.clear()
+		try:
+			c[t] = float(comp.op(&#x27;tile_txt&#x27;).evalTextSize(t)[0])
+		except Exception:
+			c[t] = 8.0 * len(t)
+	return c[t]
+
+
+def fit(comp, t, w):
+	if text_w(comp, t) &lt;= w:
+		return t
+	while len(t) &gt; 1 and text_w(comp, t + chr(8230)) &gt; w:
+		t = t[:-1]
+	return t + chr(8230)
+
+
+# Ganchos que build3 redefine (Auto)
+def header_extra(comp, x, button):
+	return x
+
+
+def cue_dim(comp, i):
+	return False
+
+
+def extra_look(comp):
+	return ()
+
+
+def toggle_auto(comp):
+	return
+
+
+def look_key(comp):
+	&quot;&quot;&quot;Lo que cambia el tile y puede no pasar por review (nombres, miniaturas retomadas en un sceneCTRL).&quot;&quot;&quot;
+	names = decks(comp)[:MAXD]
+	cells = []
+	for i in range(1, used(comp) + 1):
+		c = cue(comp, i) or {}
+		for n in names:
+			k = int(c.get(n, 0))
+			cells.append((k,) + thumb_of(ctrl(comp, n), k) if k else 0)
+	w = state(comp).get(&#x27;wait&#x27;)
+	return (extra_look(comp), tuple(cells), tuple(label(comp, n) for n in names), current(comp), w[0] if w else 0,
+			tuple(getattr(comp.par, &#x27;Name%d&#x27; % i).eval() for i in range(1, used(comp) + 1)))
+
+
+def blink(comp):
+	return state(comp).get(&#x27;wait&#x27;) is not None and int(absTime.frame // 10) % 2 == 0
+
+
+def draw(comp):
+	if comp.op(&#x27;tile_size&#x27;) is None:
+		return
+	s = state(comp)
+	s[&#x27;look&#x27;] = look_key(comp)
+	n, cur = used(comp), current(comp)
+	w = s.get(&#x27;wait&#x27;)
+	wait = w[0] if w else 0
+	armed = bool(comp.par.Store.eval())
+	allnames = decks(comp)
+	names = allnames[:MAXD]
+	nd = max(len(names), 1)
+	cw = (TW - 2 * PAD - NAMEW - GAP * nd) / nd
+	# alto de fila: la miniatura a 16:9, sin pasar de 72 px ni del alto máximo del tile
+	room = (HMAX - HEAD - COLH - PAD) // n - GAP
+	ih = int(max(24, min(THH, round(cw * 9 / 16), room - 4)))
+	iw = int(min(cw - 4, round(ih * 16 / 9)))
+	rh = ih + 4
+	H = int(HEAD + COLH + n * (rh + GAP) - GAP + PAD)
+	rects, texts, hits, pics, slot = [], [], [], [], {}
+
+	def rect(x0, y0, x1, y1, fill=None, ink=None, pic=0):
+		rects.append((x0, y0, x1, y1, fill, ink, pic))
+
+	def words(x, yc, t, ink):
+		tw = text_w(comp, t)
+		texts.append((x, H - yc - 5, t))
+		rect(x - 1, yc - 11, x + tw + 2, yc + 11, None, ink)
+
+	def button(x1, t, what, fill, ink):
+		x0 = x1 - text_w(comp, t) - 20
+		rect(x0, 9, x1, HEAD - 11, fill)
+		words(x0 + 10, HEAD / 2 - 1, t, ink)
+		hits.append((x0, 4, x1, HEAD - 6, what, 0))
+		return x0 - 6
+
+	rect(0, 0, TW, H, BG)
+	x = TW - PAD
+	for t, what in ((&#x27;&gt;&#x27;, &#x27;next&#x27;), (&#x27;&lt;&#x27;, &#x27;prev&#x27;)):
+		x = button(x, t, what, BTN, TXT)
+	x = button(x, &#x27;STORE&#x27;, &#x27;store&#x27;, AMB if armed else BTN, INK if armed else TXT)
+	x = header_extra(comp, x, button)
+	head = &#x27;No sceneCTRL found&#x27; if not allnames else &#x27;cueCTRL&#x27;
+	if len(allnames) &gt; MAXD:
+		head = &#x27;cueCTRL  (%d of %d shown)&#x27; % (MAXD, len(allnames))
+	words(PAD, HEAD / 2 - 1, fit(comp, head, x - PAD - 10), TXT if allnames else AMB)
+
+	colx = [round(PAD + NAMEW + GAP + k * (cw + GAP)) for k in range(len(names))]
+	for k, name in enumerate(names):
+		on = deck(comp, name).get(&#x27;use&#x27;, True)
+		words(colx[k] + 2, HEAD + COLH / 2 - 3, fit(comp, label(comp, name), cw - 4),
+			  AMB if ctrl(comp, name) is None else TXT if on else DIM)
+
+	for i in range(1, n + 1):
+		y0 = HEAD + COLH + (i - 1) * (rh + GAP)
+		y1, yc = y0 + rh, y0 + rh / 2
+		c = cue(comp, i)
+		on, wt = i == cur, i == wait and blink(comp)
+		edge = ACC if on else AMB if armed or wt else LINE
+		b = 3 if on or wt else 1
+		rect(PAD, y0, PAD + NAMEW, y1, edge)
+		rect(PAD + b, y0 + b, PAD + NAMEW - b, y1 - b, ACC if on else AMB if wt else CELL if c else BG)
+		ink = INK if on or wt else TXT if c and not cue_dim(comp, i) else DIM
+		words(PAD + 9, yc, str(i), ink)
+		nm = getattr(comp.par, &#x27;Name%d&#x27; % i).eval()
+		if nm:
+			words(PAD + 32, yc, fit(comp, nm, NAMEW - 38), ink)
+		for k, name in enumerate(names):
+			x0 = colx[k]
+			x1 = round(x0 + cw)
+			v = int(c.get(name, 0)) if c else 0
+			use = deck(comp, name).get(&#x27;use&#x27;, True)
+			rect(x0, y0, x1, y1, ACC if on and v and use else LINE)
+			rect(x0 + 1 + on, y0 + 1 + on, x1 - 1 - on, y1 - 1 - on, CELL if v else BG)
+			if not v:
+				if c:
+					words(x0 + cw / 2 - text_w(comp, &#x27;-&#x27;) / 2, yc, &#x27;-&#x27;, DIM)
+				continue
+			t, there = thumb_of(ctrl(comp, name), v)
+			px = round(x0 + (cw - iw) / 2)
+			if t:
+				if t not in slot and len(pics) &lt; ACOLS * AROWS:
+					slot[t] = len(pics)
+					pics.append(t)
+				if t in slot:
+					rect(px, y0 + 2, px + iw, y0 + 2 + ih, None, None, slot[t] + 1)
+			tag = str(v) if there else &#x27;%d empty&#x27; % v
+			if not use:
+				tag += &#x27; off&#x27;
+			tw = text_w(comp, tag)
+			rect(x0 + 2, y1 - 21, x0 + tw + 12, y1 - 2, BG)
+			words(x0 + 7, y1 - 11, tag, AMB if not there else TXT if use else DIM)
+		hits.append((PAD, y0, TW - PAD, y1, &#x27;go&#x27;, i))
+
+	s[&#x27;hits&#x27;], s[&#x27;H&#x27;] = hits, H
+	key = (H, tuple(texts))
+	if s.get(&#x27;tkey&#x27;) != key:
+		s[&#x27;tkey&#x27;] = key
+		comp.op(&#x27;tile_spec&#x27;).text = chr(10).join([&#x27;x&#x27; + chr(9) + &#x27;y&#x27; + chr(9) + &#x27;text&#x27;] +
+			[&#x27;%.1f%s%.1f%s%s&#x27; % (a, chr(9), b, chr(9), t.replace(chr(9), &#x27; &#x27;).replace(chr(10), &#x27; &#x27;)) for a, b, t in texts])
+	arr = np.zeros((3, len(rects), 4), np.float32)
+	for k, (x0, y0, x1, y1, fill, ink, pic) in enumerate(rects):
+		arr[0, k] = (x0, y0, x1, y1)
+		if fill is not None:
+			arr[1, k] = fill + (1.0,)
+		if pic:
+			arr[1, k] = (pic, 0.0, 0.0, 2.0)
+		if ink is not None:
+			arr[2, k] = ink + (1.0,)
+	ts = comp.op(&#x27;tile_size&#x27;).par
+	old = s.get(&#x27;tarr&#x27;)
+	if old is None or old.shape != arr.shape or not np.array_equal(old, arr):
+		s[&#x27;tarr&#x27;] = arr
+		put(ts.const1value, H)
+		put(ts.const2value, len(rects))
+		ts.const3value = (ts.const3value.eval() + 1) % 100000
+	if update_atlas(comp, pics):
+		ts.const4value = (ts.const4value.eval() + 1) % 100000
+
+
+def tile_array(comp):
+	a = state(comp).get(&#x27;tarr&#x27;)
+	return a if a is not None else np.zeros((3, 1, 4), np.float32)
+
+
+def tile_click(comp, u, v):
+	s = state(comp)
+	x, y = u * TW, (1.0 - v) * s.get(&#x27;H&#x27;, 1)
+	for x0, y0, x1, y1, what, i in s.get(&#x27;hits&#x27;, []):
+		if x0 &lt;= x &lt; x1 and y0 &lt;= y &lt; y1:
+			if what == &#x27;go&#x27;:
+				press(comp, i)
+			elif what == &#x27;store&#x27;:
+				comp.par.Store.val = not comp.par.Store.eval()
+			elif what == &#x27;auto&#x27;:
+				toggle_auto(comp)
+			else:
+				step(comp, 1 if what == &#x27;next&#x27; else -1)
+			draw(comp)
+			return
+
+
+_review_1 = review
+
+
+def review(comp, full=True):
+	_review_1(comp, full)
+	draw(comp)
+
+
+_tick_1 = tick
+
+
+def tick(comp, frame):
+	_tick_1(comp, frame)
+	s = state(comp)
+	if s.get(&#x27;wait&#x27;) is not None and frame % 10 == 0:
+		draw(comp)                               # el cue que espera parpadea
+	elif frame % 15 == 0 and s.get(&#x27;look&#x27;) != look_key(comp):
+		draw(comp)
+
+
+_on_start_1 = on_start
+
+
+def on_start(comp):
+	s = state(comp)
+	for k in (&#x27;tkey&#x27;, &#x27;tarr&#x27;, &#x27;atlas&#x27;):
+		s.pop(k, None)
+	_on_start_1(comp)
+&#x27;&#x27;&#x27;
+t = ut.text
+if MARK in t:
+	t = t[:t.index(MARK)]
+ut.text = t.rstrip() + chr(10) * 3 + UTIL
+
+# ---------------------------------------------------------------------------
+# 2. Red del tile
+# ---------------------------------------------------------------------------
+X = 300
+ts = make(constantCHOP, &#x27;tile_size&#x27;, X, 300)
+CH = (&#x27;w&#x27;, &#x27;h&#x27;, &#x27;n&#x27;, &#x27;tick&#x27;, &#x27;pics&#x27;)
+ts.seq.const.numBlocks = len(CH)
+for i, n in enumerate(CH):
+	setpar(ts, &#x27;const%dname&#x27; % i, n)
+setpar(ts, &#x27;const0value&#x27;, 640)
+if ts.par.const1value.eval() &lt; 1:
+	setpar(ts, &#x27;const1value&#x27;, 360)
+if ts.par.const2value.eval() &lt; 1:
+	setpar(ts, &#x27;const2value&#x27;, 1)
+
+def script_top(name, x, y, chan, call, fmt):
+	s = make(scriptTOP, name, x, y)
+	cb = text_dat(name + &#x27;_cb&#x27;, x, y + 130, &quot;&quot;&quot;# %s: solo se procesa cuando cambia tile_size (%s)
+def onSetupParameters(scriptOp):
+	return
+
+def onPulse(par):
+	return
+
+def onCook(scriptOp):
+	c = scriptOp.parent()
+	c.op(&#x27;tile_size&#x27;)[&#x27;%s&#x27;].eval()
+	scriptOp.copyNumpyArray(c.op(&#x27;util&#x27;).module.%s(c))
+	return
+&quot;&quot;&quot; % (name, chan, chan, call))
+	setpar(s, &#x27;callbacks&#x27;, cb.name)
+	for d in list(s.docked):
+		if d is not cb:
+			d.destroy()
+	cb.dock = s
+	setpar(s, &#x27;format&#x27;, fmt)
+	return s
+
+td_ = script_top(&#x27;tile_data&#x27;, X + 175, 300, &#x27;tick&#x27;, &#x27;tile_array&#x27;, &#x27;rgba32float&#x27;)
+th = script_top(&#x27;thumbs&#x27;, X + 350, 300, &#x27;pics&#x27;, &#x27;atlas&#x27;, &#x27;rgba8fixed&#x27;)
+
+sp = make(tableDAT, &#x27;tile_spec&#x27;, X, 100)
+if sp.numRows &lt; 1 or sp[0, 0].val != &#x27;x&#x27;:
+	sp.clear()
+	sp.appendRow([&#x27;x&#x27;, &#x27;y&#x27;, &#x27;text&#x27;])
+tt = make(textTOP, &#x27;tile_txt&#x27;, X + 175, 100)
+for n, v in ((&#x27;specdat&#x27;, &#x27;tile_spec&#x27;), (&#x27;text&#x27;, &#x27;&#x27;), (&#x27;outputresolution&#x27;, &#x27;custom&#x27;), (&#x27;format&#x27;, &#x27;rgba8fixed&#x27;),
+			 (&#x27;font&#x27;, &#x27;Arial&#x27;), (&#x27;bold&#x27;, True), (&#x27;fontsizexunit&#x27;, &#x27;pixels&#x27;), (&#x27;fontsizex&#x27;, 15), (&#x27;keepfontratio&#x27;, True),
+			 (&#x27;alignx&#x27;, &#x27;left&#x27;), (&#x27;aligny&#x27;, &#x27;bottom&#x27;), (&#x27;fontcolorr&#x27;, 1), (&#x27;fontcolorg&#x27;, 1), (&#x27;fontcolorb&#x27;, 1),
+			 (&#x27;fontalpha&#x27;, 1), (&#x27;bgcolorr&#x27;, 0), (&#x27;bgcolorg&#x27;, 0), (&#x27;bgcolorb&#x27;, 0), (&#x27;bgalpha&#x27;, 0)):
+	setpar(tt, n, v)
+tg = make(glslTOP, &#x27;tile_glsl&#x27;, X + 525, 100)
+for k, o in enumerate((td_, tt, th)):
+	connect(tg, k, o)
+sh = text_dat(&#x27;tile_shader&#x27;, X + 525, 230, &#x27;&#x27;&#x27;// tile. Entrada 0 = rects (N x 3: fila 0 caja x0 y0 x1 y1 en px, y hacia abajo; fila 1 relleno, alfa 2 = miniatura nº r;
+// fila 2 tinta del texto). Entrada 1 = textos en blanco. Entrada 2 = atlas 8 x 16 de miniaturas. El último rect manda.
+uniform float uN;
+out vec4 fragColor;
+void main() {
+	vec2 R = uTDOutputInfo.res.zw;
+	vec2 p = vUV.st * R;
+	p.y = R.y - p.y;
+	vec3 c = vec3(0.024);
+	vec3 ink = vec3(0.96);
+	int n = int(uN + 0.5);
+	for (int i = 0; i &lt; n; i++) {
+		vec4 r = texelFetch(sTD2DInputs[0], ivec2(i, 0), 0);
+		if (p.x &gt;= r.x &amp;&amp; p.x &lt; r.z &amp;&amp; p.y &gt;= r.y &amp;&amp; p.y &lt; r.w) {
+			vec4 f = texelFetch(sTD2DInputs[0], ivec2(i, 1), 0);
+			vec4 k = texelFetch(sTD2DInputs[0], ivec2(i, 2), 0);
+			if (f.a &gt; 1.5) {
+				int j = int(f.r + 0.5) - 1;
+				vec2 q = (p - r.xy) / (r.zw - r.xy);
+				q = clamp(vec2(q.x, 1.0 - q.y), 0.006, 0.994);
+				c = textureLod(sTD2DInputs[2], (vec2(float(j - (j / 8) * 8), float(j / 8)) + q) / vec2(8.0, 16.0), 0.0).rgb;
+			} else if (f.a &gt; 0.0) c = f.rgb;
+			if (k.a &gt; 0.0) ink = k.rgb;
+		}
+	}
+	c = mix(c, ink, texture(sTD2DInputs[1], vUV.st).a);
+	fragColor = TDOutputSwizzle(vec4(c, 1.0));
+}
+&#x27;&#x27;&#x27;, &#x27;glsl&#x27;)
+sh.dock = tg
+setpar(tg, &#x27;pixeldat&#x27;, &#x27;tile_shader&#x27;)
+for d in list(tg.docked):
+	if d is not sh:
+		d.destroy()
+setpar(tg, &#x27;computedat&#x27;, &#x27;&#x27;)
+setpar(tg, &#x27;format&#x27;, &#x27;rgba8fixed&#x27;)
+setpar(tg, &#x27;outputresolution&#x27;, &#x27;custom&#x27;)
+for o in (tt, tg):
+	setexpr(o, &#x27;resolutionw&#x27;, &quot;op(&#x27;tile_size&#x27;)[&#x27;w&#x27;]&quot;)
+	setexpr(o, &#x27;resolutionh&#x27;, &quot;op(&#x27;tile_size&#x27;)[&#x27;h&#x27;]&quot;)
+tg.seq.vec.numBlocks = 1
+setpar(tg, &#x27;vec0name&#x27;, &#x27;uN&#x27;)
+setexpr(tg, &#x27;vec0valuex&#x27;, &quot;op(&#x27;tile_size&#x27;)[&#x27;n&#x27;]&quot;)
+nt = make(nullTOP, &#x27;null_tile&#x27;, X + 700, 100)
+connect(nt, 0, tg)
+tl = make(containerCOMP, &#x27;tile&#x27;, X + 875, 100)
+setexpr(tl, &#x27;w&#x27;, &quot;op(&#x27;tile_size&#x27;)[&#x27;w&#x27;]&quot;)
+setexpr(tl, &#x27;h&#x27;, &quot;op(&#x27;tile_size&#x27;)[&#x27;h&#x27;]&quot;)
+setpar(tl, &#x27;top&#x27;, &#x27;null_tile&#x27;)
+setpar(tl, &#x27;topfill&#x27;, &#x27;best&#x27;)
+setpar(tl, &#x27;bgalpha&#x27;, 1)
+pc = make(panelexecuteDAT, &#x27;tile_click&#x27;, X + 875, -50)
+pc.text = &#x27;&#x27;&#x27;# tile_click: un clic en el tile (fila de un cue, Store, Prev, Next)
+def onOffToOn(panelValue):
+	t = me.parent().op(&#x27;tile&#x27;)
+	op(&#x27;util&#x27;).module.tile_click(me.parent(), float(t.panel.u), float(t.panel.v))
+	return
+
+def whileOn(panelValue):
+	return
+
+def onOnToOff(panelValue):
+	return
+
+def whileOff(panelValue):
+	return
+
+def onValueChange(panelValue, prev):
+	return
+&#x27;&#x27;&#x27;
+for n, v in ((&#x27;panels&#x27;, &#x27;tile&#x27;), (&#x27;panelvalue&#x27;, &#x27;lselect&#x27;), (&#x27;offtoon&#x27;, True), (&#x27;ontooff&#x27;, False), (&#x27;whileon&#x27;, False),
+			 (&#x27;whileoff&#x27;, False), (&#x27;valuechange&#x27;, False), (&#x27;active&#x27;, True)):
+	setpar(pc, n, v)
+comp.par.opviewer = &#x27;./tile&#x27;
+comp.viewer = True
+
+p = comp.par.Version
+p.readOnly = False
+p.default = p.val = VERSION
+p.readOnly = True
+b2 = comp.op(&#x27;build2&#x27;)
+if b2 is not None:
+	b2.nodeX, b2.nodeY = -900, 150
+comp.clearScriptErrors(recurse=True)
+comp.op(&#x27;list_exec&#x27;).cook(force=True)
+ut.module.on_start(comp)
+print(&#x27;build2: hecho,&#x27;, comp.par.Info.eval())</pre>
+<h3><code>build3.py</code>: Auto (beat / golpes / pausa en breaks), audio y archivos</h3>
+<p><code>build3.py</code></p>
+<pre class="code"># cueCTRL — build3: Auto a tempo o con golpes de audio y lista de cues en .json (fase 3)
+# Ejecutar DENTRO del COMP después de build1 y build2 (build1 → build2 → build3). Idempotente; conserva valores y cues.
+# Re-ejecutar build1 o build2 quita esta parte de util: después, build3 otra vez.
+#
+#   Auto: cada N beats, cada N golpes de audio (audiomod; in1 o un audioCTRL sin cable) o los dos, pasa al siguiente cue guardado con su casilla (en orden, ida y vuelta o al azar). Un pad en espera
+#   manda; con Store armado no se mueve. Files: &lt;carpeta&gt;/&lt;nombre&gt;.json con cues, nombres, alias y casillas. Las escenas
+#   NO van dentro: son de cada sceneCTRL (su propio Save Bank).
+
+comp = me.parent()
+VERSION = &#x27;0.5.0&#x27;
+NCUE = 16
+
+def setpar(o, name, val):
+	p = getattr(o.par, name, None)
+	if p is None:
+		print(&#x27;build3: AVISO, {} no tiene par {}&#x27;.format(o.path, name))
+		return None
+	try:
+		p.val = val
+	except Exception as e:
+		print(&#x27;build3: AVISO, {}.{} = {!r}: {}&#x27;.format(o.path, name, val, e))
+	return p
+
+AUDIOMOD = &#x27;&#x27;&#x27;# audiomod: audio y Modulate comunes de la librería.
+# - Audio: 4 bandas (Low / Mid / High / Full) desde la entrada propia del módulo (audio en bruto o niveles) o desde
+#   un audioCTRL del proyecto elegido en el panel (sin cable). Gate, Smooth, Trim por banda, golpes en una banda.
+# - Modulate: 6 slots (Target, Source, Min / Max, Every, Steps); Source = Audio Low / Mid / High / Full, Beat Pulse,
+#   Beat Random, LFO o Ramp. Solo las expresiones de los pars que lleva un slot pasan por val() (route).
+# Se inserta en cada módulo con tools/splice_module.py (bloque AUDIOMOD) en un Text DAT &#x27;audiomod&#x27;.
+# Fuente: builds/_shared/audiomod_module.py. install(comp, cfg) crea / actualiza las páginas Audio y Modulate y la
+# red am_* (crece hacia arriba desde cfg[&#x27;pos&#x27;]: filtros, niveles a +200, golpes a +350; re-ejecutable, sin destruir páginas: los valores del usuario se conservan). El resto son las funciones
+# que leen las expresiones del módulo.
+import math
+import re
+import zlib
+
+VERSION = &#x27;1.2&#x27;          # 1.1: install(..., {&#x27;modulate&#x27;: False}) = solo la página Audio
+                         # 1.2: la búsqueda del audioCTRL no enlaza con los demás módulos y, sin ninguno, va a ~1 por segundo
+SLOTS = 6
+BANDS = (&#x27;low&#x27;, &#x27;mid&#x27;, &#x27;high&#x27;, &#x27;full&#x27;)
+BAND_LABELS = (&#x27;Low&#x27;, &#x27;Mid&#x27;, &#x27;High&#x27;, &#x27;Full&#x27;)
+SRC = ([&#x27;off&#x27;, &#x27;low&#x27;, &#x27;mid&#x27;, &#x27;high&#x27;, &#x27;full&#x27;, &#x27;pulse&#x27;, &#x27;random&#x27;, &#x27;lfo&#x27;, &#x27;ramp&#x27;],
+	   [&#x27;Off&#x27;, &#x27;Audio Low&#x27;, &#x27;Audio Mid&#x27;, &#x27;Audio High&#x27;, &#x27;Audio Full&#x27;, &#x27;Beat Pulse&#x27;, &#x27;Beat Random&#x27;, &#x27;LFO&#x27;, &#x27;Ramp&#x27;])
+EV = ([&#x27;0.25&#x27;, &#x27;0.5&#x27;, &#x27;1&#x27;, &#x27;2&#x27;, &#x27;4&#x27;, &#x27;8&#x27;, &#x27;16&#x27;, &#x27;32&#x27;], [&#x27;1/4&#x27;, &#x27;1/2&#x27;, &#x27;1&#x27;, &#x27;2&#x27;, &#x27;4&#x27;, &#x27;8&#x27;, &#x27;16&#x27;, &#x27;32&#x27;])
+# compensación interna en Raw (× Gain): la música tiene menos energía en medios y agudos que en graves.
+# Medido con música (p90 del RMS con cortes 200 / 2500 Hz: graves 0,39, medios 0,14, agudos 0,03): con Gain 2 y
+# Trim 1 las tres bandas llegan a ~0,6–0,8 en los golpes.
+RAW_COMP = [1.0, 2.5, 10.0, 1.0]
+HIT_MIN = 0.12            # segundos mínimos entre golpes
+RETRY = 1.0               # segundos entre búsquedas del audioCTRL mientras no se encuentra
+STATE = {}
+
+
+def state(comp):
+	return STATE.setdefault(comp.path, {})
+
+
+def pv(comp, name, default=None):
+	p = getattr(comp.par, name, None)
+	return p.eval() if p is not None else default
+
+
+def cfg(comp):
+	&quot;&quot;&quot;{&#x27;input&#x27;: nombre del In CHOP de audio}: Table DAT am_cfg (viaja en el .tox; el storage lo vacía el export).&quot;&quot;&quot;
+	s = state(comp)
+	c = s.get(&#x27;cfg&#x27;)
+	if c is None:
+		c = {&#x27;input&#x27;: &#x27;in2&#x27;}
+		t = comp.op(&#x27;am_cfg&#x27;)
+		if t is not None:
+			for r in t.rows():
+				if len(r) &gt;= 2:
+					c[r[0].val] = r[1].val
+		s[&#x27;cfg&#x27;] = c
+	return c
+
+
+def targets(comp):
+	&quot;&quot;&quot;[(key, label, par)] de los destinos de Modulate: el menú de M1 Target; key = par en minúsculas.&quot;&quot;&quot;
+	q = getattr(comp.par, &#x27;M1target&#x27;, None)
+	if q is None:
+		return []
+	return [(k, l, k.capitalize()) for k, l in zip(q.menuNames, q.menuLabels)]
+
+
+def _keys(comp):
+	s = state(comp)
+	k = s.get(&#x27;keys&#x27;)
+	if k is None:
+		t = targets(comp)
+		k = ({x[2]: x[0] for x in t}, {x[0]: x[2] for x in t})
+		s[&#x27;keys&#x27;] = k
+	return k
+
+
+# ---- reloj ----
+def beats(comp):
+	n = comp.op(&#x27;null_beats&#x27;)
+	if n is not None and n.numChans:
+		return float(n[0].eval())
+	lc = comp.op(&#x27;libclock&#x27;)
+	return lc.module.beats() if lc is not None else 0.0
+
+
+def bps(comp):
+	u = comp.op(&#x27;util&#x27;)
+	try:
+		return float(u.module.bps(comp))
+	except Exception:
+		pass
+	try:
+		return float(op(&#x27;/local/time&#x27;).par.tempo.eval()) / 60.0
+	except Exception:
+		return 2.0
+
+
+# ---- audioCTRL del proyecto (sin cable) ----
+def _is_ctrl(o):
+	p = getattr(o.par, &#x27;Module&#x27;, None)
+	return p is not None and str(p.eval()).startswith(&#x27;audioCTRL&#x27;)
+
+
+def _scope(comp):
+	&quot;&quot;&quot;El COMP de proyecto que contiene al módulo (/project1 o el que sea): ahí se buscan los audioCTRL.&quot;&quot;&quot;
+	r = comp
+	while r.parent() is not None and r.parent().parent() is not None:
+		r = r.parent()
+	return r
+
+
+def ctrl_list(comp):
+	&quot;&quot;&quot;audioCTRL del proyecto: primero los hermanos del módulo, después el resto.&quot;&quot;&quot;
+	# el filtro va en key=: mirar el par Module de cada COMP fuera de findChildren deja una dependencia (una línea en la
+	# red) con todos los módulos del proyecto; así solo queda con los audioCTRL
+	out = comp.parent().findChildren(type=COMP, depth=1, key=_is_ctrl)
+	return out + [o for o in _scope(comp).findChildren(type=COMP, key=_is_ctrl) if o not in out]
+
+
+def ctrl_name(comp, o):
+	return o.name if o.parent() == comp.parent() else comp.parent().relativePath(o)
+
+
+class _Menu:
+	def __init__(self, names):
+		self.menuNames = names
+		self.menuLabels = names
+
+
+def ctrl_menu(comp):
+	&quot;&quot;&quot;menuSource del par Audioctrl: se evalúa al abrir el desplegable (lista viva).&quot;&quot;&quot;
+	try:
+		return _Menu([ctrl_name(comp, o) for o in ctrl_list(comp)])
+	except Exception:
+		return _Menu([])
+
+
+def ctrl_op(comp):
+	&quot;&quot;&quot;El audioCTRL elegido (vacío = el primero que se encuentre) o None. Encontrado, no se busca más mientras exista;
+	si se pierde, se busca al momento y después cada RETRY s (cada módulo con su ritmo: no todos en el mismo frame).&quot;&quot;&quot;
+	name = str(pv(comp, &#x27;Audioctrl&#x27;, &#x27;&#x27;)).strip()
+	s = state(comp)
+	hit = s.get(&#x27;ctrl&#x27;)
+	now = absTime.seconds
+	if hit is not None and hit[0] == name:
+		if hit[1]:
+			o = op(hit[1])
+			if o is not None and _is_ctrl(o):
+				return o
+		elif now &lt; hit[2]:
+			return None
+	o = None
+	if name:
+		o = comp.parent().op(name)
+		if o is not None and not _is_ctrl(o):
+			o = None
+	if o is None:
+		lst = ctrl_list(comp)
+		if name:
+			lst = [x for x in lst if x.name == name] or []
+		o = lst[0] if lst else None
+	s[&#x27;ctrl&#x27;] = (name, o.path if o is not None else &#x27;&#x27;, now + RETRY * (1.0 + 0.5 * (zlib.crc32(comp.path.encode()) % 997) / 997.0))
+	return o
+
+
+# ---- niveles (0..1) por banda ----
+def _input(comp):
+	return comp.op(cfg(comp).get(&#x27;input&#x27;, &#x27;in2&#x27;))
+
+
+def mode(comp):
+	&quot;&quot;&quot;&#x27;off&#x27;, &#x27;ctrl&#x27;, &#x27;raw&#x27; o &#x27;level&#x27; (lo que se está usando ahora).&quot;&quot;&quot;
+	p = comp.par
+	if not p.Audio.eval():
+		return &#x27;off&#x27;
+	if p.Audiosource.eval() == &#x27;ctrl&#x27;:
+		return &#x27;ctrl&#x27;
+	c = _input(comp)
+	if c is None or not c.numChans:
+		return &#x27;off&#x27;
+	m = p.Audioinput.eval()
+	if m == &#x27;auto&#x27;:
+		m = &#x27;raw&#x27; if c.rate &gt; 1000 else &#x27;level&#x27;
+	return m
+
+
+def _chan(c, name):
+	try:
+		ch = c[name]
+		return float(ch.eval()) if ch is not None else None
+	except Exception:
+		return None
+
+
+def raw_levels(comp):
+	&quot;&quot;&quot;(low, mid, high, full) antes de Gate, 0..1. Una vez por frame (lo piden 5 expresiones).&quot;&quot;&quot;
+	s = state(comp)
+	f = absTime.frame
+	hit = s.get(&#x27;raw&#x27;)
+	if hit is not None and hit[0] == f:
+		return hit[1]
+	p = comp.par
+	m = mode(comp)
+	v = [0.0, 0.0, 0.0, 0.0]
+	try:
+		if m == &#x27;ctrl&#x27;:
+			o = ctrl_op(comp)
+			if o is not None:
+				b, l = o.op(&#x27;bandsOut&#x27;), o.op(&#x27;level_name&#x27;)
+				for k in range(3):
+					v[k] = _chan(b, &#x27;band%d&#x27; % (k + 1)) or 0.0
+				v[3] = _chan(l, &#x27;level&#x27;) or 0.0
+		elif m == &#x27;raw&#x27;:
+			n = comp.op(&#x27;am_rms&#x27;)
+			if n is not None and n.numChans &gt;= 4:
+				g = p.Audiogain.eval()
+				v = [float(n[k].eval()) * g * RAW_COMP[k] for k in range(4)]
+		elif m == &#x27;level&#x27;:
+			c = _input(comp)
+			name = p.Audiochan.eval().strip()
+			bands = [_chan(c, &#x27;band%d&#x27; % (k + 1)) for k in range(3)]
+			full = _chan(c, name) if name else _chan(c, &#x27;level&#x27;)
+			if full is None:
+				full = float(c[0].eval())
+			v = [b if b is not None else full for b in bands] + [full]
+	except Exception:
+		v = [0.0, 0.0, 0.0, 0.0]
+	if m in (&#x27;ctrl&#x27;, &#x27;raw&#x27;, &#x27;level&#x27;):
+		for k, t in enumerate((&#x27;Lowtrim&#x27;, &#x27;Midtrim&#x27;, &#x27;Hightrim&#x27;)):
+			v[k] *= p[t].eval()
+	v = tuple(min(max(x, 0.0), 1.0) for x in v)
+	s[&#x27;raw&#x27;] = (f, v)
+	return v
+
+
+def gated(comp, k):
+	&quot;&quot;&quot;Banda k (0 low … 3 full) tras el Gate. Con Audio Off no lee nada (no crea dependencias).&quot;&quot;&quot;
+	if not comp.par.Audio.eval():
+		return 0.0
+	g = comp.par.Audiogate.eval()
+	v = raw_levels(comp)[k]
+	return 0.0 if v &lt;= g else (v - g) / max(1.0 - g, 1e-4)
+
+
+def hit_in(comp):
+	&quot;&quot;&quot;Lo que mira el detector de golpes: la banda Hit Band tras el Gate, menos Hit Level (&gt; 0 = golpe).&quot;&quot;&quot;
+	if not comp.par.Audio.eval():
+		return -1.0
+	return gated(comp, BANDS.index(comp.par.Hitband.eval())) - comp.par.Hitlevel.eval()
+
+
+def band(comp, name):
+	&quot;&quot;&quot;Nivel final (tras Gate y Smooth) de &#x27;low&#x27; / &#x27;mid&#x27; / &#x27;high&#x27; / &#x27;full&#x27;. 0 con Audio Off.&quot;&quot;&quot;
+	if not comp.par.Audio.eval():
+		return 0.0
+	n = comp.op(&#x27;am_level&#x27;)
+	return float(n[name].eval()) if n is not None and n.numChans &gt;= 4 else 0.0
+
+
+def level(comp):
+	return band(comp, &#x27;full&#x27;)
+
+
+# ---- golpes ----
+def on_hit(comp):
+	&quot;&quot;&quot;Desde am_exec_hit: golpe de audio (mínimo HIT_MIN s entre golpes).&quot;&quot;&quot;
+	now = absTime.seconds
+	s = state(comp)
+	if now - s.get(&#x27;hit_t&#x27;, -1e9) &lt; HIT_MIN:
+		return
+	s[&#x27;hit_t&#x27;] = now
+	s[&#x27;hits&#x27;] = s.get(&#x27;hits&#x27;, 0) + 1
+	comp.op(&#x27;hit&#x27;).par.const0value = s[&#x27;hits&#x27;] % 65536
+	try:
+		comp.par.Hits.val = s[&#x27;hits&#x27;]
+	except Exception:
+		pass
+	u = comp.op(&#x27;util&#x27;)
+	f = getattr(u.module, &#x27;on_hit_extra&#x27;, None) if u is not None else None
+	if f is not None:
+		f(comp)
+
+
+def hit_count(comp):
+	return int(comp.op(&#x27;hit&#x27;)[&#x27;n&#x27;].eval())
+
+
+def hit_age(comp):
+	&quot;&quot;&quot;Segundos desde el último golpe (lee absTime: solo llamarla con la opción que la usa activa).&quot;&quot;&quot;
+	return absTime.seconds - state(comp).get(&#x27;hit_t&#x27;, -1e9)
+
+
+def hits_live(comp):
+	&quot;&quot;&quot;¿Hay golpes posibles? (Audio On con algo que leer). Si no, lo que va por golpes vuelve a beats.&quot;&quot;&quot;
+	return mode(comp) != &#x27;off&#x27;
+
+
+# ---- Modulate ----
+def mod_slot(comp, name):
+	&quot;&quot;&quot;Primer slot activo cuyo Target es el par (0 = ninguno). Solo lee Target / Source: sin tiempo.&quot;&quot;&quot;
+	key = _keys(comp)[0].get(name)
+	if key is None:
+		return 0
+	p = comp.par
+	for i in range(1, SLOTS + 1):
+		if p[&#x27;M%dtarget&#x27; % i].eval() == key and p[&#x27;M%dsrc&#x27; % i].eval() != &#x27;off&#x27;:
+			return i
+	return 0
+
+
+def _acts(comp, i):
+	&quot;&quot;&quot;¿El slot i actúa? (una fuente de audio con Audio Off no: manda el par).&quot;&quot;&quot;
+	return not (comp.par[&#x27;M%dsrc&#x27; % i].eval() in BANDS and not comp.par.Audio.eval())
+
+
+def modded(comp, name):
+	&quot;&quot;&quot;¿Lo lleva un slot ahora? (atenúa el par en su página).&quot;&quot;&quot;
+	i = mod_slot(comp, name)
+	return i &gt; 0 and _acts(comp, i)
+
+
+def _smooth(x):
+	x = min(max(x, 0.0), 1.0)
+	return x * x * (3.0 - 2.0 * x)
+
+
+def _hash01(k, salt, seed):
+	h = (int(k) * 374761393 + int(salt) * 668265263 + int(seed) * 2246822519) &amp; 0xFFFFFFFF
+	h = ((h ^ (h &gt;&gt; 13)) * 1274126177) &amp; 0xFFFFFFFF
+	h ^= h &gt;&gt; 16
+	return (h &amp; 0xFFFFFF) / float(0x1000000)
+
+
+def mod_phase(comp, i):
+	&quot;&quot;&quot;(nº de ciclo o disparo, fase 0..1). Pulse / Random con Trigger = Audio Hit: el nº de golpe y el tiempo desde
+	él en intervalos de Every (sin audio, beats).&quot;&quot;&quot;
+	p = comp.par
+	ev = max(float(p[&#x27;M%devery&#x27; % i].eval()), 0.0625)
+	src = p[&#x27;M%dsrc&#x27; % i].eval()
+	if src in (&#x27;pulse&#x27;, &#x27;random&#x27;) and p.Modtrigger.eval() == &#x27;hit&#x27; and hits_live(comp):
+		since = hit_age(comp) * bps(comp)
+		return hit_count(comp), min(max(since / ev, 0.0), 1.0)
+	b = beats(comp) / ev
+	k = math.floor(b)
+	return int(k), b - k
+
+
+def mod_value(comp, i):
+	&quot;&quot;&quot;0..1 de la fuente del slot i (antes de Min / Max).&quot;&quot;&quot;
+	p = comp.par
+	src = p[&#x27;M%dsrc&#x27; % i].eval()
+	if src in BANDS:
+		v = band(comp, src)
+	else:
+		k, ph = mod_phase(comp, i)
+		if src == &#x27;lfo&#x27;:
+			v = 0.5 - 0.5 * math.cos(ph * 2.0 * math.pi)
+		elif src == &#x27;ramp&#x27;:
+			v = ph
+		elif src == &#x27;pulse&#x27;:
+			v = max(0.0, 1.0 - ph / max(p.Moddecay.eval(), 1e-3)) ** 2
+		else:
+			seed = pv(comp, &#x27;Seed&#x27;, 0)
+			r1 = _hash01(k, 100 + i, seed)
+			g = p.Modglide.eval()
+			if g &gt; 0.0:
+				r0 = _hash01(k - 1, 100 + i, seed)
+				v = r0 + (r1 - r0) * _smooth(ph / g)
+			else:
+				v = r1
+	n = int(p[&#x27;M%dsteps&#x27; % i].eval())
+	if n &gt;= 2:
+		v = round(v * (n - 1)) / (n - 1)
+	return v
+
+
+def val(comp, name):
+	&quot;&quot;&quot;El par tal cual, o su Modulate: Min → Max (fuente de audio con Audio Off = el par tal cual), en sus límites.&quot;&quot;&quot;
+	base = comp.par[name]
+	i = mod_slot(comp, name)
+	if not i or not _acts(comp, i):
+		return base.eval()
+	# caché por frame: un valor modulado lo piden a menudo varias expresiones (ya depende del tiempo)
+	c = state(comp).setdefault(&#x27;modcache&#x27;, {})
+	f = absTime.frame
+	hit = c.get(name)
+	if hit is not None and hit[0] == f:
+		return hit[1]
+	p = comp.par
+	lo, hi = p[&#x27;M%dmin&#x27; % i].eval(), p[&#x27;M%dmax&#x27; % i].eval()
+	v = lo + (hi - lo) * mod_value(comp, i)
+	if base.clampMin:
+		v = max(v, base.min)
+	if base.clampMax:
+		v = min(v, base.max)
+	c[name] = (f, v)
+	return v
+
+
+def mod_src(comp, name):
+	&quot;&quot;&quot;Source del slot que lleva el par (&#x27;off&#x27; si ninguno actúa).&quot;&quot;&quot;
+	i = mod_slot(comp, name)
+	return comp.par[&#x27;M%dsrc&#x27; % i].eval() if i and _acts(comp, i) else &#x27;off&#x27;
+
+
+def mod_ranges(comp, i=None, reset=False):
+	&quot;&quot;&quot;Rango de los sliders Min / Max = el de su Target; reset (al cambiar de Target): Min / Max a ese rango.&quot;&quot;&quot;
+	k2p = _keys(comp)[1]
+	for j in ((i,) if i else range(1, SLOTS + 1)):
+		pn = k2p.get(comp.par[&#x27;M%dtarget&#x27; % j].eval())
+		base = getattr(comp.par, pn, None) if pn else None
+		if base is None:
+			continue
+		for suf in (&#x27;min&#x27;, &#x27;max&#x27;):
+			q = comp.par[&#x27;M%d%s&#x27; % (j, suf)]
+			q.normMin, q.normMax = base.normMin, base.normMax
+			if reset:
+				q.val = base.normMin if suf == &#x27;min&#x27; else base.normMax
+
+
+# route: las expresiones de los pars que lleva un slot leen val(); las demás, el par directo (sin coste)
+_RX = {}
+
+
+def _rx(names):
+	key = tuple(names)
+	r = _RX.get(key)
+	if r is None:
+		alt = &#x27;(&#x27; + &#x27;|&#x27;.join(re.escape(n) for n in names) + &#x27;)&#x27;
+		e = re.escape
+		B = chr(92) + &#x27;b&#x27;
+		plain = re.compile(e(&#x27;parent(&#x27;) + &#x27;([0-9]*)&#x27; + e(&#x27;).par.&#x27;) + alt + B + &#x27;(&#x27; + e(&#x27;.eval()&#x27;) + &#x27;)?&#x27;)
+		viaval = re.compile(e(&#x27;parent(&#x27;) + &#x27;([0-9]*)&#x27; + e(&quot;).op(&#x27;audiomod&#x27;).module.val(parent(&quot;) + &#x27;[0-9]*&#x27; +
+							e(&quot;), &#x27;&quot;) + alt + e(&quot;&#x27;)&quot;))
+		legacy = re.compile(e(&quot;op(&#x27;util&#x27;).module.val(parent(), &#x27;&quot;) + alt + e(&quot;&#x27;)&quot;))
+		r = (plain, viaval, legacy)
+		_RX[key] = r
+	return r
+
+
+def route(comp):
+	&quot;&quot;&quot;Reescribe las expresiones del módulo: par modulado → val(); si no, el par directo. Devuelve cuántas van por val.&quot;&quot;&quot;
+	names = [x[2] for x in targets(comp)]
+	if not names:
+		return 0
+	plain, viaval, legacy = _rx(names)
+	act = set(n for n in names if mod_slot(comp, n))
+	n = 0
+	for o in comp.findChildren(depth=None):
+		for q in o.pars():
+			if q.mode != ParMode.EXPRESSION:
+				continue
+			e = q.expr
+			if &#x27;.par.&#x27; not in e and &#x27;.val(parent(&#x27; not in e:
+				continue
+			e2 = legacy.sub(lambda m: &#x27;parent().par.%s.eval()&#x27; % m.group(1), e)
+			e2 = viaval.sub(lambda m: &#x27;parent(%s).par.%s.eval()&#x27; % (m.group(1), m.group(2)), e2)
+			e2 = plain.sub(lambda m: (&quot;parent(%s).op(&#x27;audiomod&#x27;).module.val(parent(%s), &#x27;%s&#x27;)&quot; % (m.group(1), m.group(1), m.group(2)))
+						   if m.group(2) in act else m.group(0), e2)
+			n += e2.count(&#x27;.val(parent(&#x27;)
+			if e2 != e:
+				q.expr = e2
+	return n
+
+
+def on_par(par):
+	&quot;&quot;&quot;Desde am_param_exec.&quot;&quot;&quot;
+	comp = par.owner
+	n = par.name
+	if n[:1] == &#x27;M&#x27; and n.endswith(&#x27;target&#x27;):
+		mod_ranges(comp, int(n[1:-6]), reset=True)
+	if n[:1] == &#x27;M&#x27; and (n.endswith(&#x27;target&#x27;) or n.endswith(&#x27;src&#x27;)):
+		state(comp).pop(&#x27;modcache&#x27;, None)
+		route(comp)
+	if n in (&#x27;Audio&#x27;, &#x27;Audioctrl&#x27;, &#x27;Audiosource&#x27;):
+		state(comp).pop(&#x27;ctrl&#x27;, None)
+
+
+# =====================================================================================================
+# install(comp, cfg): páginas Audio y Modulate + red am_* (lo llama el build del módulo)
+#   cfg = {&#x27;input&#x27;: &#x27;in2&#x27;, &#x27;targets&#x27;: [(key, label, par)...], &#x27;defaults&#x27;: [key × SLOTS],
+#          &#x27;audio_extra&#x27;: [pars del módulo en la página Audio, tras Hit Level], &#x27;pos&#x27;: (x, y),
+#          &#x27;legacy_ops&#x27;: [OPs del bloque de audio anterior], &#x27;legacy_level&#x27;: [(par viejo, target key, &#x27;add&#x27; | &#x27;mul&#x27; | &#x27;fade&#x27;)],
+#          &#x27;legacy_slots&#x27;: [{&#x27;key&#x27;, &#x27;src&#x27;, &#x27;min&#x27;, &#x27;max&#x27;, &#x27;every&#x27;}] (bloques fijos de Modulate), &#x27;legacy_pars&#x27;: {par: valor},
+#          &#x27;legacy_chop&#x27;: nombre del par OP &#x27;Audio CHOP&#x27; de la versión anterior,
+#          &#x27;modulate&#x27;: False = solo la página Audio y la red am_* (módulos de solo golpes: targets puede ir vacío)}
+# =====================================================================================================
+def _warn(msg):
+	print(&#x27;audiomod: AVISO, &#x27; + msg)
+
+
+def _get(page, name, kind, label):
+	&quot;&quot;&quot;Crea el par si falta (o si es de otro tipo) y le pone el label; conserva el valor si ya existía.&quot;&quot;&quot;
+	comp = page.owner
+	p = getattr(comp.par, name, None)
+	if p is not None and p.style != kind:
+		try:
+			p.destroy()
+		except Exception as e:
+			_warn(&#x27;%s: %s&#x27; % (name, e))
+		p = None
+	new = p is None
+	if new:
+		f = {&#x27;Float&#x27;: page.appendFloat, &#x27;Int&#x27;: page.appendInt, &#x27;Toggle&#x27;: page.appendToggle, &#x27;Menu&#x27;: page.appendMenu,
+			 &#x27;StrMenu&#x27;: page.appendStrMenu, &#x27;Str&#x27;: page.appendStr, &#x27;Pulse&#x27;: page.appendPulse}[kind]
+		p = f(name, label=label)[0]
+	p.label = label
+	return p, new
+
+
+def _num(page, name, label, default, lo, hi, clamp=(True, True), kind=&#x27;Float&#x27;):
+	p, new = _get(page, name, kind, label)
+	p.normMin, p.normMax = lo, hi
+	p.clampMin, p.clampMax = clamp
+	if clamp[0]:
+		p.min = lo
+	if clamp[1]:
+		p.max = hi
+	p.default = default
+	if new:
+		p.val = default
+	return p
+
+
+def _menu(page, name, label, names, labels, default):
+	p, new = _get(page, name, &#x27;Menu&#x27;, label)
+	old = str(p.eval()) if not new else None
+	p.menuNames, p.menuLabels = names, labels
+	p.default = default
+	if new or old not in names:
+		p.val = default
+	else:
+		p.val = old
+	return p
+
+
+def _toggle(page, name, label, default):
+	p, new = _get(page, name, &#x27;Toggle&#x27;, label)
+	p.default = default
+	if new:
+		p.val = default
+	return p
+
+
+def _readonly(page, name, label, kind=&#x27;Float&#x27;):
+	p, new = _get(page, name, kind, label)
+	p.readOnly = True
+	return p
+
+
+def _page(comp, name):
+	for pg in comp.customPages:
+		if pg.name == name:
+			return pg
+	return comp.appendCustomPage(name)
+
+
+def _make(comp, optype, name, x, y):
+	o = comp.op(name)
+	if o is not None and o.OPType != optype.__name__:
+		o.destroy()
+		o = None
+	if o is None:
+		o = comp.create(optype, name)
+	o.nodeX, o.nodeY = x, y
+	o.viewer = False                                # con el visor abierto en el editor, cocinaría cada frame
+	return o
+
+
+def _connect(dst, idx, src):
+	ic = dst.inputConnectors[idx]
+	if ic.connections and ic.connections[0].owner != src:
+		ic.disconnect()
+	if not ic.connections:
+		ic.connect(src)
+
+
+def _set(o, name, v):
+	p = getattr(o.par, name, None)
+	if p is None:
+		_warn(&#x27;%s no tiene par %s&#x27; % (o.path, name))
+		return
+	p.val = v
+
+
+def _expr(o, name, e):
+	p = getattr(o.par, name, None)
+	if p is None:
+		_warn(&#x27;%s no tiene par %s&#x27; % (o.path, name))
+		return
+	p.expr = e
+	p.mode = ParMode.EXPRESSION
+
+
+def _when(comp, names, e):
+	for n in names:
+		p = getattr(comp.par, n, None)
+		if p is not None:
+			p.enableExpr = e
+
+
+CB = &quot;&quot;&quot;def onOffToOn(channel, sampleIndex, val, prev):
+	op(&#x27;audiomod&#x27;).module.on_hit(parent())
+	return
+
+def whileOn(channel, sampleIndex, val, prev):
+	return
+
+def onOnToOff(channel, sampleIndex, val, prev):
+	return
+
+def whileOff(channel, sampleIndex, val, prev):
+	return
+
+def onValueChange(channel, sampleIndex, val, prev):
+	return
+&quot;&quot;&quot;
+
+PE = &quot;&quot;&quot;def onValueChange(par, prev):
+	op(&#x27;audiomod&#x27;).module.on_par(par)
+	return
+
+def onPulse(par):
+	return
+&quot;&quot;&quot;
+
+
+NO_PAGES = (&#x27;Audio&#x27;, &#x27;Modulate&#x27;, &#x27;About&#x27;, &#x27;Tempo&#x27;, &#x27;Output&#x27;, &#x27;Presets&#x27;, &#x27;Looks&#x27;, &#x27;View&#x27;)
+NO_PARS = (&#x27;Bpm&#x27;, &#x27;Seed&#x27;, &#x27;Bypass&#x27;, &#x27;Version&#x27;)
+_RXR = []
+
+
+def _rx_reads():
+	&quot;&quot;&quot;Nombres de par leídos en el código Python de un DAT (comp.par.X / p.X / par[&#x27;X&#x27;]).&quot;&quot;&quot;
+	if not _RXR:
+		_RXR.append(re.compile(&quot;[.]par[.]([A-Z][a-z0-9]*)&quot;))
+		_RXR.append(re.compile(&quot;par[[][&#x27;&quot; + chr(34) + &quot;]([A-Z][a-z0-9]*)[&#x27;&quot; + chr(34) + &quot;][]]&quot;))
+		_RXR.append(re.compile(&quot;(?&lt;![A-Za-z0-9_])p[.]([A-Z][a-z0-9]*)[.]eval&quot;))
+	return _RXR
+
+
+def foreign_reads(comp, skip=()):
+	&quot;&quot;&quot;Pars que lee el Python de otros DATs del módulo (callbacks de Script OPs, motores insertados…): Modulate no los
+	alcanza (route solo reescribe expresiones; val solo lo llama el util), así que no se ofrecen como destino.&quot;&quot;&quot;
+	out = set()
+	for d in comp.findChildren(type=DAT, depth=None):
+		n = d.name
+		if n in (&#x27;util&#x27;, &#x27;audiomod&#x27;, &#x27;libclock&#x27;) or n in skip or n.startswith((&#x27;build&#x27;, &#x27;diag&#x27;)) or d.family != &#x27;DAT&#x27;:
+			continue
+		try:
+			t = d.text
+		except Exception:
+			continue
+		if &#x27;.par&#x27; not in t and &#x27;p.&#x27; not in t:
+			continue
+		for rx in _rx_reads():
+			out.update(rx.findall(t))
+	return out
+
+
+def auto_targets(comp, c):
+	&quot;&quot;&quot;Todos los Float del módulo (y los Int de c[&#x27;int_ok&#x27;]) de sus páginas de contenido, en el orden del panel, con la
+	página delante en la etiqueta. Fuera: Audio / Modulate / Tempo / Output…, solo lectura, expresiones, Seed / BPM y
+	lo que lee Python fuera del util.&quot;&quot;&quot;
+	no_pages = set(NO_PAGES) | set(c.get(&#x27;no_pages&#x27;, ()))
+	no_pars = set(NO_PARS) | set(c.get(&#x27;no_pars&#x27;, ())) | foreign_reads(comp, tuple(c.get(&#x27;val_dats&#x27;, ())))
+	ints = set(c.get(&#x27;int_ok&#x27;, ()))
+	out = []
+	for pg in comp.customPages:
+		if pg.name in no_pages:
+			continue
+		for q in pg.pars:
+			if q.readOnly or q.name in no_pars or q.mode != ParMode.CONSTANT:
+				continue
+			if q.style == &#x27;Float&#x27; or (q.style == &#x27;Int&#x27; and q.name in ints):
+				lab = q.label
+				if len(q.tuplet) &gt; 1:            # Position X / Y / Z (o 1 / 2 si no es un vector)
+					lab += &#x27; &#x27; + (&#x27;XYZW&#x27; if len(q.tuplet) &lt;= 4 else &#x27;1234&#x27;)[q.vecIndex]
+				out.append((q.name.lower(), &#x27;%s · %s&#x27; % (pg.name, lab), q.name))
+	return out
+
+
+PV_MARK = &#x27;# ---- audiomod: pv por val ----&#x27;
+PV_TXT = chr(10).join([PV_MARK, &#x27;def pv(comp, name, default=None):&#x27;, chr(9) + &#x27;p = getattr(comp.par, name, None)&#x27;,
+					   chr(9) + &#x27;return default if p is None else val(comp, name)&#x27;, &#x27;&#x27;])
+_RXD = []
+
+
+def _rx_dyn():
+	if not _RXD:
+		e = re.escape
+		_RXD.append(re.compile(e(&#x27;getattr(&#x27;) + &#x27;(?:p|comp[.]par), ([^(),]+?)&#x27; + e(&#x27;).eval()&#x27;)))
+		_RXD.append(re.compile(e(&#x27;comp.par[&#x27;) + &#x27;([^][,]+?)&#x27; + e(&#x27;].eval()&#x27;)))
+	return _RXD
+
+
+def util_val(comp, names, dats=()):
+	&quot;&quot;&quot;En el util (y en los DATs de c[&#x27;val_dats&#x27;], p. ej. callbacks de Script OPs), las lecturas de un par modulable
+	(comp.par.X.eval() / p.X.eval() / getattr / comp.par[X], dentro de funciones con comp) pasan por val(): así
+	Modulate llega también a lo que se calcula en Python. En el util solo si tiene val; en los otros, por audiomod.&quot;&quot;&quot;
+	n = 0
+	for dn in (&#x27;util&#x27;,) + tuple(dats):
+		u = comp.op(dn)
+		if u is None:
+			continue
+		if dn == &#x27;util&#x27;:
+			if &#x27;def val(comp, name)&#x27; not in u.text:
+				continue
+			fn = &#x27;val(&#x27;
+		else:
+			fn = &quot;op(&#x27;audiomod&#x27;).module.val(&quot;
+		t = u.text
+		parts = t.split(chr(10) + &#x27;def &#x27;)
+		for k in range(1, len(parts)):
+			head = parts[k].split(chr(10), 1)[0]
+			if &#x27;(comp&#x27; not in head or head.startswith(&#x27;val(&#x27;):
+				continue
+			body = parts[k]
+			for nm in names:
+				for pre in (&#x27;comp.par.&#x27;, &#x27;p.&#x27;):
+					a = pre + nm + &#x27;.eval()&#x27;
+					if a in body:
+						c = body.count(a)
+						rep_ = fn + &quot;comp, &#x27;%s&#x27;)&quot; % nm
+						if pre == &#x27;p.&#x27;:          # solo el p del par: (?&lt;![A-Za-z0-9_.])
+							body = re.sub(&#x27;(?&lt;![A-Za-z0-9_.])&#x27; + re.escape(a), lambda m, r=rep_: r, body)
+						else:
+							body = body.replace(a, rep_)
+						n += c
+			# nombres calculados: getattr(p, X).eval() / getattr(comp.par, X).eval() / comp.par[X].eval()
+			for rx in _rx_dyn():
+				body, c = rx.subn(lambda m: fn + &#x27;comp, %s)&#x27; % m.group(1), body)
+				n += c
+			parts[k] = body
+		t2 = (chr(10) + &#x27;def &#x27;).join(parts)
+		# pv(comp, name, default) de los módulos que leen por nombre (gradientGEN): por val si existe el par
+		if dn == &#x27;util&#x27; and &#x27;def pv(comp, name&#x27; in t2 and PV_MARK not in t2:
+			t2 = t2.rstrip() + chr(10) * 3 + PV_TXT
+		if t2 != t:
+			u.text = t2
+	return n
+
+
+def relink(comp):
+	&quot;&quot;&quot;Para los builds que se ejecutan después de install y reescriben el util o un DAT de val_dats (o añaden
+	expresiones): vuelve a pasar sus lecturas por val() y a enrutar las expresiones.&quot;&quot;&quot;
+	cf = cfg(comp)
+	n = 0
+	if cf.get(&#x27;auto&#x27;) == &#x27;1&#x27;:
+		n = util_val(comp, [x[2] for x in targets(comp)], tuple(cf.get(&#x27;val_dats&#x27;, &#x27;&#x27;).split()))
+	return n, route(comp)
+
+
+def install(comp, c):
+	inp = c.get(&#x27;input&#x27;, &#x27;in2&#x27;)
+	MOD = c.get(&#x27;modulate&#x27;, True)
+	tl = list(c.get(&#x27;targets&#x27;, [])) if MOD else []
+	if MOD and c.get(&#x27;auto_targets&#x27;):            # la lista elegida primero; después, todos los demás números del panel
+		have = set(x[2] for x in tl)
+		tl += [x for x in auto_targets(comp, c) if x[2] not in have]
+		lab = []                         # con la página delante también en los elegidos (la lista es larga)
+		for key, l, pn in tl:
+			q = getattr(comp.par, pn, None)
+			pgn = q.page.name if q is not None and q.page is not None else &#x27;&#x27;
+			lab.append((key, l if &#x27; · &#x27; in l or not pgn else &#x27;%s · %s&#x27; % (pgn, l), pn))
+		tl = lab
+	keys = [x[0] for x in tl]
+	k2p = {x[0]: x[2] for x in tl}
+	for key, lab, pn in tl:
+		assert key == pn.lower(), &#x27;audiomod: la key de %s debe ser %s&#x27; % (pn, pn.lower())
+	ct = _make(comp, tableDAT, &#x27;am_cfg&#x27;, c.get(&#x27;pos&#x27;, (0, -800))[0] + 700, c.get(&#x27;pos&#x27;, (0, -800))[1] + 200)
+	ct.clear()
+	ct.appendRow([&#x27;input&#x27;, inp])
+	ct.appendRow([&#x27;auto&#x27;, &#x27;1&#x27; if (MOD and c.get(&#x27;auto_targets&#x27;)) else &#x27;0&#x27;])
+	ct.appendRow([&#x27;val_dats&#x27;, &#x27; &#x27;.join(c.get(&#x27;val_dats&#x27;, ()))])
+	comp.unstore(&#x27;am_cfg&#x27;)
+	state(comp).clear()
+	P = comp.par
+
+	# ---- 1. lo que hay que convertir, leído antes de tocar menús ----
+	ab = getattr(P, &#x27;Audioband&#x27;, None)
+	old_band = &#x27;low&#x27; if (ab is not None and ab.eval() == &#x27;kick&#x27;) else &#x27;full&#x27;
+	old_src = {}
+	for i in range(1, SLOTS + 1):
+		q = getattr(P, &#x27;M%dsrc&#x27; % i, None)
+		if q is not None:
+			old_src[i] = q.eval()
+	old_chop = None                       # par OP &#x27;Audio CHOP&#x27; de los módulos sin entrada de audio (patternGEN, liquid*)
+	q = getattr(P, c.get(&#x27;legacy_chop&#x27;, &#x27;&#x27;), None) if c.get(&#x27;legacy_chop&#x27;) else None
+	if q is not None:
+		try:
+			old_chop = q.eval()
+		except Exception:
+			old_chop = None
+		q.destroy()
+	legacy = []
+	for old, key, how in c.get(&#x27;legacy_level&#x27;, []):
+		q = getattr(P, old, None)
+		if q is not None and q.mode == ParMode.CONSTANT and q.eval() and key in k2p:
+			legacy.append((old, key, how, q.eval()))
+
+	# ---- 2. página Audio ----
+	pg = _page(comp, &#x27;Audio&#x27;)
+	_toggle(pg, &#x27;Audio&#x27;, &#x27;Enable&#x27;, False)
+	_menu(pg, &#x27;Audiosource&#x27;, &#x27;Source&#x27;, [&#x27;input&#x27;, &#x27;ctrl&#x27;], [&#x27;Input (%s)&#x27; % inp, &#x27;audioCTRL (no cable)&#x27;], &#x27;input&#x27;)
+	p, new = _get(pg, &#x27;Audioctrl&#x27;, &#x27;StrMenu&#x27;, &#x27;audioCTRL (empty = first found)&#x27;)
+	if new:
+		p.val = &#x27;&#x27;
+	p.default = &#x27;&#x27;
+	p.menuSource = &quot;me.op(&#x27;audiomod&#x27;).module.ctrl_menu(me)&quot;
+	_menu(pg, &#x27;Audioinput&#x27;, &#x27;Input Type&#x27;, [&#x27;auto&#x27;, &#x27;level&#x27;, &#x27;raw&#x27;], [&#x27;Auto&#x27;, &#x27;Level (0-1)&#x27;, &#x27;Raw Audio&#x27;], &#x27;auto&#x27;)
+	p, new = _get(pg, &#x27;Audiochan&#x27;, &#x27;Str&#x27;, &#x27;Channel (empty = all / level)&#x27;)
+	p.default = &#x27;&#x27;
+	_num(pg, &#x27;Lowsplit&#x27;, &#x27;Low / Mid Split (Hz)&#x27;, 200.0, 40.0, 1000.0, (True, False))
+	_num(pg, &#x27;Highsplit&#x27;, &#x27;Mid / High Split (Hz)&#x27;, 2500.0, 500.0, 12000.0, (True, False))
+	_num(pg, &#x27;Audiogain&#x27;, &#x27;Gain (raw)&#x27;, 2.0, 0.0, 20.0, (True, False))
+	_num(pg, &#x27;Lowtrim&#x27;, &#x27;Low Trim&#x27;, 1.0, 0.0, 4.0, (True, False))
+	_num(pg, &#x27;Midtrim&#x27;, &#x27;Mid Trim&#x27;, 1.0, 0.0, 4.0, (True, False))
+	_num(pg, &#x27;Hightrim&#x27;, &#x27;High Trim&#x27;, 1.0, 0.0, 4.0, (True, False))
+	_num(pg, &#x27;Audiogate&#x27;, &#x27;Gate&#x27;, 0.02, 0.0, 0.5)
+	_num(pg, &#x27;Audiolag&#x27;, &#x27;Smooth (s)&#x27;, 0.08, 0.0, 1.0, (True, False))
+	hb = _menu(pg, &#x27;Hitband&#x27;, &#x27;Hit Band&#x27;, list(BANDS), list(BAND_LABELS), &#x27;low&#x27;)
+	if ab is not None:
+		hb.val = old_band
+	_num(pg, &#x27;Hitlevel&#x27;, &#x27;Hit Level&#x27;, 0.5, 0.0, 1.0)
+	for k, b in enumerate(BAND_LABELS):
+		_readonly(pg, &#x27;Level&#x27; + BANDS[k], &#x27;Level %s&#x27; % b)
+	_readonly(pg, &#x27;Hits&#x27;, &#x27;Hits&#x27;, &#x27;Int&#x27;)
+	for n in (&#x27;Audioband&#x27;, &#x27;Audiolevel&#x27;):
+		q = getattr(P, n, None)
+		if q is not None:
+			q.destroy()
+	extra = [n for n in c.get(&#x27;audio_extra&#x27;, []) if getattr(P, n, None) is not None]
+	order = [&#x27;Audio&#x27;, &#x27;Audiosource&#x27;, &#x27;Audioctrl&#x27;, &#x27;Audioinput&#x27;, &#x27;Audiochan&#x27;, &#x27;Lowsplit&#x27;, &#x27;Highsplit&#x27;, &#x27;Audiogain&#x27;,
+			 &#x27;Lowtrim&#x27;, &#x27;Midtrim&#x27;, &#x27;Hightrim&#x27;, &#x27;Audiogate&#x27;, &#x27;Audiolag&#x27;, &#x27;Hitband&#x27;, &#x27;Hitlevel&#x27;] + extra + [
+			&#x27;Levellow&#x27;, &#x27;Levelmid&#x27;, &#x27;Levelhigh&#x27;, &#x27;Levelfull&#x27;, &#x27;Hits&#x27;]
+	try:
+		pg.sort(*order)
+	except Exception as e:
+		_warn(&#x27;orden de Audio: %s&#x27; % e)
+	for n in order:
+		getattr(P, n).startSection = n in (&#x27;Audiosource&#x27;, &#x27;Lowsplit&#x27;, &#x27;Lowtrim&#x27;, &#x27;Hitband&#x27;, &#x27;Levellow&#x27;) or bool(
+			extra and n == extra[0])
+	on = &#x27;me.par.Audio&#x27;
+	_when(comp, [&#x27;Audiosource&#x27;, &#x27;Lowtrim&#x27;, &#x27;Midtrim&#x27;, &#x27;Hightrim&#x27;, &#x27;Audiogate&#x27;, &#x27;Audiolag&#x27;, &#x27;Hitband&#x27;, &#x27;Hitlevel&#x27;], on)
+	_when(comp, [&#x27;Audioctrl&#x27;], on + &quot; and me.par.Audiosource == &#x27;ctrl&#x27;&quot;)
+	_when(comp, [&#x27;Audioinput&#x27;, &#x27;Audiochan&#x27;], on + &quot; and me.par.Audiosource == &#x27;input&#x27;&quot;)
+	_when(comp, [&#x27;Lowsplit&#x27;, &#x27;Highsplit&#x27;, &#x27;Audiogain&#x27;], on + &quot; and me.par.Audiosource == &#x27;input&#x27; and me.par.Audioinput != &#x27;level&#x27;&quot;)
+	for k, b in enumerate(BANDS):
+		q = getattr(P, &#x27;Level&#x27; + b)
+		q.expr = &quot;me.op(&#x27;am_level&#x27;)[&#x27;%s&#x27;]&quot; % b
+		q.mode = ParMode.EXPRESSION
+
+	# ---- 3. página Modulate ----
+	if MOD:
+		_modulate_page(comp, c, tl, keys, k2p)
+	elif c.get(&#x27;legacy_level&#x27;) or c.get(&#x27;legacy_slots&#x27;):
+		_warn(&#x27;modulate False: legacy_level / legacy_slots no se convierten&#x27;)
+	return _install_rest(comp, c, inp, tl, keys, k2p, legacy, old_src, old_band, old_chop, MOD)
+
+
+def _modulate_page(comp, c, tl, keys, k2p):
+	P = comp.par
+	pg = _page(comp, &#x27;Modulate&#x27;)
+	defs = list(c.get(&#x27;defaults&#x27;, [])) + keys * SLOTS
+	order = []
+	for i in range(1, SLOTS + 1):
+		k = &#x27;M%d&#x27; % i
+		t = _menu(pg, k + &#x27;target&#x27;, &#x27;Mod %d Target&#x27; % i, keys, [x[1] for x in tl], defs[i - 1])
+		t.startSection = i &gt; 1
+		_menu(pg, k + &#x27;src&#x27;, &#x27;Mod %d Source&#x27; % i, SRC[0], SRC[1], &#x27;off&#x27;)
+		base = getattr(P, k2p[t.eval()])
+		_num(pg, k + &#x27;min&#x27;, &#x27;Mod %d Min&#x27; % i, base.normMin, base.normMin, base.normMax, (False, False))
+		_num(pg, k + &#x27;max&#x27;, &#x27;Mod %d Max&#x27; % i, base.normMax, base.normMin, base.normMax, (False, False))
+		_menu(pg, k + &#x27;every&#x27;, &#x27;Mod %d Every (beats)&#x27; % i, EV[0], EV[1], &#x27;1&#x27;)
+		_num(pg, k + &#x27;steps&#x27;, &#x27;Mod %d Steps (0 = smooth)&#x27; % i, 0, 0, 16, (True, False), kind=&#x27;Int&#x27;)
+		_when(comp, [k + &#x27;min&#x27;, k + &#x27;max&#x27;, k + &#x27;steps&#x27;], &quot;me.par.%ssrc != &#x27;off&#x27;&quot; % k)
+		_when(comp, [k + &#x27;every&#x27;], &quot;me.par.%ssrc in (&#x27;pulse&#x27;, &#x27;random&#x27;, &#x27;lfo&#x27;, &#x27;ramp&#x27;)&quot; % k)
+		order += [k + s for s in (&#x27;target&#x27;, &#x27;src&#x27;, &#x27;min&#x27;, &#x27;max&#x27;, &#x27;every&#x27;, &#x27;steps&#x27;)]
+	q = _menu(pg, &#x27;Modtrigger&#x27;, &#x27;Pulse / Random Trigger&#x27;, [&#x27;beat&#x27;, &#x27;hit&#x27;], [&#x27;Beats&#x27;, &#x27;Audio Hit&#x27;], &#x27;beat&#x27;)
+	q.startSection = True
+	_num(pg, &#x27;Moddecay&#x27;, &#x27;Pulse Decay (of interval)&#x27;, 1.0, 0.05, 1.0)
+	_num(pg, &#x27;Modglide&#x27;, &#x27;Random Glide (of interval)&#x27;, 0.0, 0.0, 1.0)
+	try:
+		pg.sort(*(order + [&#x27;Modtrigger&#x27;, &#x27;Moddecay&#x27;, &#x27;Modglide&#x27;]))
+	except Exception as e:
+		_warn(&#x27;orden de Modulate: %s&#x27; % e)
+
+
+def _install_rest(comp, c, inp, tl, keys, k2p, legacy, old_src, old_band, old_chop, MOD):
+	P = comp.par
+	# ---- 4. conversiones: Audio Level (1 banda) → la banda que usaba; Level → X viejos → slots libres ----
+	for i, v in old_src.items():
+		if v == &#x27;level&#x27;:
+			P[&#x27;M%dsrc&#x27; % i].val = old_band
+			print(&#x27;audiomod: Mod %d Audio Level → Audio %s&#x27; % (i, old_band.capitalize()))
+	# bloques fijos de Modulate de versiones anteriores (particleGEN 2.1, shape3D 1.1, terrain3D): cada uno a un slot
+	for d in (c.get(&#x27;legacy_slots&#x27;, []) if MOD else []):
+		if d.get(&#x27;src&#x27;, &#x27;off&#x27;) == &#x27;off&#x27; or d.get(&#x27;key&#x27;) not in k2p:
+			continue
+		free = [i for i in range(1, SLOTS + 1) if P[&#x27;M%dsrc&#x27; % i].eval() == &#x27;off&#x27;]
+		if not free:
+			print(&#x27;audiomod: AVISO, el Modulate de %s no se convierte: no quedan slots libres&#x27; % k2p[d[&#x27;key&#x27;]])
+			continue
+		i = free[0]
+		src = old_band if d[&#x27;src&#x27;] == &#x27;level&#x27; else d[&#x27;src&#x27;]
+		P[&#x27;M%dtarget&#x27; % i].val = d[&#x27;key&#x27;]
+		P[&#x27;M%dsrc&#x27; % i].val = src
+		P[&#x27;M%dmin&#x27; % i].val = d.get(&#x27;min&#x27;, 0.0)
+		P[&#x27;M%dmax&#x27; % i].val = d.get(&#x27;max&#x27;, 1.0)
+		if str(d.get(&#x27;every&#x27;)) in EV[0]:
+			P[&#x27;M%devery&#x27; % i].val = str(d[&#x27;every&#x27;])
+		print(&#x27;audiomod: Modulate de %s → Mod %d (%s, %g → %g)&#x27; % (k2p[d[&#x27;key&#x27;]], i, src, d.get(&#x27;min&#x27;, 0.0), d.get(&#x27;max&#x27;, 1.0)))
+	for old, key, how, k in (legacy if MOD else []):
+		free = [i for i in range(1, SLOTS + 1) if P[&#x27;M%dsrc&#x27; % i].eval() == &#x27;off&#x27;]
+		pn = k2p[key]
+		if any(P[&#x27;M%dtarget&#x27; % i].eval() == key and P[&#x27;M%dsrc&#x27; % i].eval() != &#x27;off&#x27; for i in range(1, SLOTS + 1)):
+			print(&#x27;audiomod: AVISO, %s = %g no se convierte: %s ya lo lleva un slot&#x27; % (old, k, pn))
+		elif not free:
+			print(&#x27;audiomod: AVISO, %s = %g no se convierte: no quedan slots libres&#x27; % (old, k))
+		else:
+			i = free[0]
+			b = P[pn].eval()
+			P[&#x27;M%dtarget&#x27; % i].val = key
+			P[&#x27;M%dsrc&#x27; % i].val = old_band
+			if how == &#x27;fade&#x27;:                       # Level → Opacity: silencio = base × (1 − k), nivel 1 = base
+				P[&#x27;M%dmin&#x27; % i].val = b * (1.0 - k)
+				P[&#x27;M%dmax&#x27; % i].val = b
+			else:
+				P[&#x27;M%dmin&#x27; % i].val = b
+				P[&#x27;M%dmax&#x27; % i].val = b + k if how == &#x27;add&#x27; else b * (1.0 + k)
+			print(&#x27;audiomod: %s %g → Mod %d (%s, Audio %s, %g → %g)&#x27; % (old, k, i, pn, old_band.capitalize(), P[&#x27;M%dmin&#x27; % i].eval(), P[&#x27;M%dmax&#x27; % i].eval()))
+		q = getattr(P, old, None)
+		if q is not None:
+			q.destroy()
+	for old, key, how in c.get(&#x27;legacy_level&#x27;, []):
+		q = getattr(P, old, None)
+		if q is not None:
+			q.destroy()
+	if old_chop is not None:              # apuntaba a un audioCTRL (o a algo dentro): Source = audioCTRL con ese nombre
+		o, ctrl = old_chop, None
+		while o is not None and ctrl is None:
+			ctrl = o if (o.isCOMP and _is_ctrl(o)) else None
+			o = o.parent()
+		if ctrl is not None:
+			P.Audiosource.val = &#x27;ctrl&#x27;
+			P.Audioctrl.val = ctrl_name(comp, ctrl)
+			print(&#x27;audiomod: Audio CHOP (%s) → Source = audioCTRL (%s)&#x27; % (old_chop.path, P.Audioctrl.eval()))
+		else:
+			print(&#x27;audiomod: AVISO, Audio CHOP (%s): ahora el audio entra por %s (conectar el cable)&#x27; % (old_chop.path, inp))
+	for n, v in c.get(&#x27;legacy_pars&#x27;, {}).items():
+		q = getattr(P, n, None)
+		if q is not None:
+			q.val = v
+
+	# ---- 5. red ----
+	for n in c.get(&#x27;legacy_ops&#x27;, []):
+		o = comp.op(n)
+		if o is not None:
+			o.destroy()
+	x0, y0 = c.get(&#x27;pos&#x27;, (0, -800))
+	i_in = comp.op(inp)
+	if i_in is None:
+		i_in = _make(comp, inCHOP, inp, x0, y0)
+		i_in.par.label = &#x27;audio&#x27;
+	sel = _make(comp, selectCHOP, &#x27;am_select&#x27;, x0 + 175, y0)
+	_connect(sel, 0, i_in)
+	_expr(sel, &#x27;channames&#x27;, &quot;parent().par.Audiochan.eval().strip() or &#x27;*&#x27;&quot;)
+	mono = _make(comp, mathCHOP, &#x27;am_mono&#x27;, x0 + 350, y0)
+	_connect(mono, 0, sel)
+	_set(mono, &#x27;chanop&#x27;, &#x27;avg&#x27;)
+	flt = []
+	for j, (nm, kind, cut, src) in enumerate(((&#x27;am_low&#x27;, &#x27;lowpass&#x27;, &#x27;Lowsplit&#x27;, mono),
+											   (&#x27;am_midhp&#x27;, &#x27;highpass&#x27;, &#x27;Lowsplit&#x27;, mono),
+											   (&#x27;am_high&#x27;, &#x27;highpass&#x27;, &#x27;Highsplit&#x27;, mono))):
+		f = _make(comp, audiofilterCHOP, nm, x0 + 525, y0 + 100 - 100 * j)
+		_connect(f, 0, src)
+		_set(f, &#x27;filter&#x27;, kind)
+		_set(f, &#x27;units&#x27;, &#x27;frequency&#x27;)
+		_expr(f, &#x27;cutofffrequency&#x27;, &#x27;parent().par.%s&#x27; % cut)
+		_set(f, &#x27;rolloff&#x27;, 24)
+		flt.append(f)
+	mid = _make(comp, audiofilterCHOP, &#x27;am_mid&#x27;, x0 + 700, y0)
+	_connect(mid, 0, flt[1])
+	_set(mid, &#x27;filter&#x27;, &#x27;lowpass&#x27;)
+	_set(mid, &#x27;units&#x27;, &#x27;frequency&#x27;)
+	_expr(mid, &#x27;cutofffrequency&#x27;, &#x27;parent().par.Highsplit&#x27;)
+	_set(mid, &#x27;rolloff&#x27;, 24)
+	mg = _make(comp, mergeCHOP, &#x27;am_merge&#x27;, x0 + 875, y0)
+	for j, src in enumerate((flt[0], mid, flt[2], mono)):
+		_connect(mg, j, src)
+	_set(mg, &#x27;duplicate&#x27;, &#x27;unique&#x27;)
+	rms = _make(comp, analyzeCHOP, &#x27;am_rms&#x27;, x0 + 1050, y0)
+	_connect(rms, 0, mg)
+	_set(rms, &#x27;function&#x27;, &#x27;rmspower&#x27;)
+	lv = _make(comp, constantCHOP, &#x27;am_levels&#x27;, x0, y0 + 200)
+	for k, b in enumerate(BANDS):
+		_set(lv, &#x27;const%dname&#x27; % k, b)
+		_expr(lv, &#x27;const%dvalue&#x27; % k, &quot;op(&#x27;audiomod&#x27;).module.gated(parent(), %d)&quot; % k)
+	lg = _make(comp, lagCHOP, &#x27;am_lag&#x27;, x0 + 175, y0 + 200)
+	_connect(lg, 0, lv)
+	_set(lg, &#x27;lagunit&#x27;, &#x27;seconds&#x27;)
+	_expr(lg, &#x27;lag1&#x27;, &#x27;parent().par.Audiolag&#x27;)
+	_expr(lg, &#x27;lag2&#x27;, &#x27;parent().par.Audiolag&#x27;)
+	nl = _make(comp, nullCHOP, &#x27;am_level&#x27;, x0 + 350, y0 + 200)
+	_connect(nl, 0, lg)
+	hi_ = _make(comp, constantCHOP, &#x27;am_hitin&#x27;, x0, y0 + 350)
+	_set(hi_, &#x27;const0name&#x27;, &#x27;hit&#x27;)
+	_expr(hi_, &#x27;const0value&#x27;, &quot;op(&#x27;audiomod&#x27;).module.hit_in(parent())&quot;)
+	hl = _make(comp, logicCHOP, &#x27;am_hitlogic&#x27;, x0 + 175, y0 + 350)
+	_connect(hl, 0, hi_)
+	_set(hl, &#x27;convert&#x27;, &#x27;pos&#x27;)
+	nh = _make(comp, nullCHOP, &#x27;am_hitnull&#x27;, x0 + 350, y0 + 350)
+	_connect(nh, 0, hl)
+	_expr(nh, &#x27;cooktype&#x27;, &quot;&#x27;always&#x27; if parent().par.Audio else &#x27;selective&#x27;&quot;)   # el CHOP Execute no tira de su CHOP
+	eh = _make(comp, chopexecuteDAT, &#x27;am_exec_hit&#x27;, x0 + 525, y0 + 350)
+	eh.text = CB
+	_set(eh, &#x27;chop&#x27;, &#x27;am_hitnull&#x27;)
+	_set(eh, &#x27;offtoon&#x27;, True)
+	_set(eh, &#x27;valuechange&#x27;, False)
+	ht = _make(comp, constantCHOP, &#x27;hit&#x27;, x0 + 700, y0 + 350)     # nº de golpes (lo escribe on_hit)
+	_set(ht, &#x27;const0name&#x27;, &#x27;n&#x27;)
+	pe = _make(comp, parameterexecuteDAT, &#x27;am_param_exec&#x27;, x0 + 525, y0 + 200)
+	pe.text = PE
+	_set(pe, &#x27;op&#x27;, &#x27;..&#x27;)
+	_set(pe, &#x27;pars&#x27;, &#x27; &#x27;.join([&#x27;M%d%s&#x27; % (i, s) for i in range(1, SLOTS + 1) for s in (&#x27;target&#x27;, &#x27;src&#x27;) if MOD] +
+						   [&#x27;Audio&#x27;, &#x27;Audioctrl&#x27;, &#x27;Audiosource&#x27;]))
+	_set(pe, &#x27;valuechange&#x27;, True)
+	_set(pe, &#x27;onpulse&#x27;, False)
+
+	# ---- 6. los pars que puede llevar Modulate se atenúan cuando un slot los lleva ----
+	for key, lab, pn in tl:
+		q = P[pn]
+		e = _unmod(q.enableExpr or &#x27;&#x27;)
+		m = &quot;not me.op(&#x27;audiomod&#x27;).module.modded(me, &#x27;%s&#x27;)&quot; % pn
+		q.enableExpr = &#x27;(%s) and %s&#x27; % (e, m) if e else m
+	# Modulate justo después de Audio y About al final (el resto de páginas, en su orden)
+	names = [x.name for x in comp.customPages if x.name not in (&#x27;Modulate&#x27;, &#x27;About&#x27;)]
+	k = names.index(&#x27;Audio&#x27;) + 1 if &#x27;Audio&#x27; in names else len(names)
+	has_mod = &#x27;Modulate&#x27; in [x.name for x in comp.customPages]
+	names = names[:k] + ([&#x27;Modulate&#x27;] if has_mod else []) + names[k:] + ([&#x27;About&#x27;] if &#x27;About&#x27; in [x.name for x in comp.customPages] else [])
+	try:
+		comp.sortCustomPages(*names)
+	except Exception as e:
+		_warn(&#x27;orden de páginas: %s&#x27; % e)
+	if MOD:
+		mod_ranges(comp)
+	nv = util_val(comp, [x[2] for x in tl], tuple(c.get(&#x27;val_dats&#x27;, ()))) if (MOD and c.get(&#x27;auto_targets&#x27;)) else 0
+	n = route(comp)
+	pe.cook(force=True)
+	if nv:
+		print(&#x27;audiomod: %d lecturas del util por val()&#x27; % nv)
+	if MOD:
+		print(&#x27;audiomod %s: Audio + Modulate (%d slots, %d destinos), %d expresiones por val&#x27; % (VERSION, SLOTS, len(tl), n))
+	else:
+		print(&#x27;audiomod %s: solo Audio (sin Modulate)&#x27; % VERSION)
+	return n
+
+
+def _unmod(e):
+	&quot;&quot;&quot;Quita el &#x27;not …modded(me, X)&#x27; que añadió una instalación anterior (o el util de decayFX 1.1): el resto es el
+	enableExpr propio del par (que se envolvió entre paréntesis).&quot;&quot;&quot;
+	for mod in (&#x27;audiomod&#x27;, &#x27;util&#x27;):
+		tag = &quot;not me.op(&#x27;%s&#x27;).module.modded(me, &#x27;&quot; % mod
+		if tag in e:
+			e = e[:e.index(tag)].rstrip()
+			if e.endswith(&#x27; and&#x27;):
+				e = e[:-4].rstrip()
+				if e.startswith(&#x27;(&#x27;) and e.endswith(&#x27;)&#x27;):
+					e = e[1:-1]
+			return e.strip()
+	return e&#x27;&#x27;&#x27;
+
+ut = comp.op(&#x27;util&#x27;)
+assert ut is not None and &#x27;def header_extra&#x27; in ut.text, &#x27;build3: ejecutar antes build1 y build2&#x27;
+
+# ---------------------------------------------------------------------------
+# 1. Páginas Auto y Files
+# ---------------------------------------------------------------------------
+saved = {}
+for pg in list(comp.customPages):
+	if pg.name in (&#x27;Auto&#x27;, &#x27;Files&#x27;):
+		for p in pg.pars:
+			if not p.readOnly and p.style != &#x27;Pulse&#x27; and p.name != &#x27;Loadbank&#x27;:
+				saved[p.name] = p.val
+		pg.destroy()
+
+def toggle(pg, name, label, default):
+	p = pg.appendToggle(name, label=label)[0]
+	p.default = p.val = default
+	return p
+
+def menu(pg, name, label, names, labels, default):
+	p = pg.appendMenu(name, label=label)[0]
+	p.menuNames, p.menuLabels = names, labels
+	p.default = p.val = default
+	return p
+
+pg = comp.appendCustomPage(&#x27;Auto&#x27;)
+menu(pg, &#x27;Auto&#x27;, &#x27;Auto Change&#x27;, [&#x27;off&#x27;, &#x27;beat&#x27;, &#x27;hit&#x27;, &#x27;beathit&#x27;], [&#x27;Off&#x27;, &#x27;On Beat&#x27;, &#x27;On Audio Hit&#x27;, &#x27;On Beat + Audio Hit&#x27;], &#x27;off&#x27;)
+p = menu(pg, &#x27;Every&#x27;, &#x27;Every (beats)&#x27;, [&#x27;1&#x27;, &#x27;2&#x27;, &#x27;4&#x27;, &#x27;8&#x27;, &#x27;16&#x27;, &#x27;32&#x27;, &#x27;64&#x27;], [&#x27;1&#x27;, &#x27;2&#x27;, &#x27;4&#x27;, &#x27;8&#x27;, &#x27;16&#x27;, &#x27;32&#x27;, &#x27;64&#x27;], &#x27;16&#x27;)
+p.enableExpr = &quot;me.par.Auto != &#x27;off&#x27;&quot;
+p = pg.appendInt(&#x27;Hitevery&#x27;, label=&#x27;Every N Hits&#x27;)[0]
+p.normMin, p.normMax = 1, 32
+p.clampMin, p.min = True, 1
+p.default = p.val = 4
+p.enableExpr = &quot;me.par.Auto in (&#x27;hit&#x27;, &#x27;beathit&#x27;)&quot;
+menu(pg, &#x27;Order&#x27;, &#x27;Order&#x27;, [&#x27;sequential&#x27;, &#x27;pingpong&#x27;, &#x27;random&#x27;], [&#x27;Sequential&#x27;, &#x27;Ping-Pong&#x27;, &#x27;Random (no repeat)&#x27;], &#x27;sequential&#x27;)
+for i in range(1, NCUE + 1):
+	p = toggle(pg, &#x27;Use%d&#x27; % i, &#x27;Cue %d in Auto&#x27; % i, True)
+	p.enableExpr = &#x27;me.par.Cues &gt;= %d&#x27; % i
+	if i == 1:
+		p.startSection = True
+
+pg = comp.appendCustomPage(&#x27;Files&#x27;)
+pg.appendStr(&#x27;Bankname&#x27;, label=&#x27;List Name (empty = project)&#x27;)
+pg.appendPulse(&#x27;Savebank&#x27;, label=&#x27;Save List&#x27;)
+p = menu(pg, &#x27;Loadbank&#x27;, &#x27;Load List&#x27;, [&#x27;pick&#x27;], [&#x27;Load…&#x27;], &#x27;pick&#x27;)
+p.startSection = True
+p = pg.appendFolder(&#x27;Bankfolder&#x27;, label=&#x27;Folder (empty = Documents)&#x27;)[0]
+p.startSection = True
+pg.appendPulse(&#x27;Openbanks&#x27;, label=&#x27;Open Folder&#x27;)
+pg.appendPulse(&#x27;Refreshbanks&#x27;, label=&#x27;Refresh List&#x27;)
+p = pg.appendStr(&#x27;Bankinfo&#x27;, label=&#x27;Info&#x27;)[0]
+p.readOnly = True
+p.startSection = True
+for n, v in saved.items():
+	if n == &#x27;Auto&#x27; and str(v) not in (&#x27;off&#x27;, &#x27;beat&#x27;, &#x27;hit&#x27;, &#x27;beathit&#x27;):
+		v = &#x27;beat&#x27; if v in (True, 1, &#x27;1&#x27;, &#x27;True&#x27;) else &#x27;off&#x27;      # 0.3.0: era un interruptor
+	if getattr(comp.par, n, None) is not None:
+		setpar(comp, n, v)
+
+# ---------------------------------------------------------------------------
+# 2. util
+# ---------------------------------------------------------------------------
+MARK = &#x27;# ---- build3: Auto y archivos ----&#x27;
+UTIL = MARK + r&#x27;&#x27;&#x27;
+import os
+import random
+import re
+
+
+# ---- Auto
+def rotation(comp):
+	return [i for i in filled(comp) if getattr(comp.par, &#x27;Use%d&#x27; % i).eval()]
+
+
+def auto_step(comp):
+	s = state(comp)
+	if s.get(&#x27;wait&#x27;) is not None or comp.par.Store.eval():
+		return                                   # un pad esperando manda; con Store armado no se mueve nada
+	f, c = rotation(comp), current(comp)
+	if not [x for x in f if x != c]:
+		return
+	order = comp.par.Order.eval()
+	if order == &#x27;random&#x27;:
+		n = random.choice([x for x in f if x != c])
+	elif order == &#x27;pingpong&#x27;:
+		d = s.get(&#x27;dir&#x27;, 1)
+		side = [x for x in f if (x &gt; c if d &gt; 0 else x &lt; c)]
+		if not side:
+			d = -d
+			side = [x for x in f if (x &gt; c if d &gt; 0 else x &lt; c)]
+		s[&#x27;dir&#x27;] = d
+		n = side[0] if d &gt; 0 else side[-1]
+	else:
+		n = next((x for x in f if x &gt; c), f[0])
+	fire(comp, n)
+
+
+def toggle_auto(comp):
+	a = comp.par.Auto.eval()
+	if a != &#x27;off&#x27;:
+		comp.store(&#x27;cq_auto&#x27;, a)
+		comp.par.Auto.val = &#x27;off&#x27;
+	else:
+		comp.par.Auto.val = comp.fetch(&#x27;cq_auto&#x27;, &#x27;beat&#x27;, search=False)
+	state(comp)[&#x27;ak&#x27;] = None
+	state(comp)[&#x27;hitc&#x27;] = 0
+	review(comp)
+
+
+def audio_on(comp):
+	am = comp.op(&#x27;audiomod&#x27;)
+	return am is not None and am.module.hits_live(comp)
+
+
+def auto_by(comp, what):
+	&quot;&quot;&quot;¿Cambia Auto con &#x27;beat&#x27; / &#x27;hit&#x27;? Sin audio, Audio Hit va por beats (nunca parado).&quot;&quot;&quot;
+	a = comp.par.Auto.eval()
+	if a == &#x27;off&#x27;:
+		return False
+	live = a != &#x27;beat&#x27; and audio_on(comp)
+	if what == &#x27;hit&#x27;:
+		return live
+	return a != &#x27;hit&#x27; or not live
+
+
+def since_hit(comp):
+	return absTime.seconds - state(comp).get(&#x27;hit&#x27;, -1e9)
+
+
+def in_break(comp):
+	return bool(comp.par.Breakpause.eval()) and audio_on(comp) and since_hit(comp) &gt; comp.par.Breaktime.eval()
+
+
+def on_hit_extra(comp):
+	&quot;&quot;&quot;Desde audiomod.on_hit: pulso en out1; la vuelta de un break cambia ya; cada N golpes, un paso.&quot;&quot;&quot;
+	s = state(comp)
+	brk = in_break(comp)
+	s[&#x27;hit&#x27;] = absTime.seconds
+	comp.op(&#x27;state&#x27;).par.const4value = 1
+	run(&quot;args[0].op(&#x27;state&#x27;).par.const4value = 0&quot;, comp, delayFrames=1)
+	if brk:
+		put(comp.par.Inbreak, False)
+		if comp.par.Auto.eval() != &#x27;off&#x27; and comp.par.Breakdrop.eval():
+			s[&#x27;hitc&#x27;] = 0
+			auto_step(comp)
+			return
+	if auto_by(comp, &#x27;hit&#x27;):
+		s[&#x27;hitc&#x27;] = s.get(&#x27;hitc&#x27;, 0) + 1
+		if s[&#x27;hitc&#x27;] &gt;= max(int(comp.par.Hitevery.eval()), 1):
+			s[&#x27;hitc&#x27;] = 0
+			auto_step(comp)
+
+
+def extra_status(comp):
+	if comp.par.Auto.eval() in (&#x27;hit&#x27;, &#x27;beathit&#x27;) and not audio_on(comp):
+		return &#x27;no audio (Audio page): hits go by beats&#x27;
+	if comp.par.Auto.eval() != &#x27;off&#x27; and in_break(comp):
+		return &#x27;in break&#x27;
+	return &#x27;&#x27;
+
+
+def header_extra(comp, x, button):
+	a = comp.par.Auto.eval()
+	on = a != &#x27;off&#x27;
+	e, h = int(comp.par.Every.eval()), int(comp.par.Hitevery.eval())
+	beat = &#x27;%d beat%s&#x27; % (e, &#x27;&#x27; if e == 1 else &#x27;s&#x27;)
+	hit = &#x27;hit&#x27; if h == 1 else &#x27;%d hits&#x27; % h
+	t = &#x27;AUTO  &#x27; + {&#x27;beat&#x27;: beat, &#x27;hit&#x27;: hit, &#x27;beathit&#x27;: beat + &#x27; + &#x27; + hit}[a] if on else &#x27;AUTO&#x27;
+	brk = on and bool(comp.par.Inbreak.eval())
+	return button(x, t, &#x27;auto&#x27;, (AMB if brk else ACC) if on else BTN, INK if on else TXT)
+
+
+def cue_dim(comp, i):
+	return comp.par.Auto.eval() != &#x27;off&#x27; and not getattr(comp.par, &#x27;Use%d&#x27; % i).eval()
+
+
+def extra_look(comp):
+	return (comp.par.Auto.eval(), comp.par.Every.eval(), comp.par.Hitevery.eval(), comp.par.Inbreak.eval(),
+			tuple(getattr(comp.par, &#x27;Use%d&#x27; % i).eval() for i in range(1, NCUE + 1)))
+
+
+_tick_2 = tick
+
+
+def tick(comp, frame):
+	s = state(comp)
+	if auto_by(comp, &#x27;beat&#x27;):
+		every = float(comp.par.Every.eval())
+		k = math.floor(beats(comp) / every + 1e-6)
+		last = s.get(&#x27;ak&#x27;)
+		s[&#x27;ak&#x27;] = (every, k)
+		if last is not None and last[0] == every and last[1] != k and not in_break(comp):
+			auto_step(comp)
+	else:
+		s[&#x27;ak&#x27;] = None
+	if frame % 15 == 0:
+		put(comp.par.Inbreak, in_break(comp))
+	_tick_2(comp, frame)
+
+
+# ---- archivos
+def bank_dir(comp):
+	d = comp.par.Bankfolder.eval()
+	return d if d else os.path.join(os.path.expanduser(&#x27;~&#x27;), &#x27;Documents&#x27;, &#x27;l1vmet3s_av&#x27;, &#x27;cueCTRL&#x27;)
+
+
+def safe(name):
+	return re.sub(&#x27;[^A-Za-z0-9 _.()-]&#x27;, &#x27;_&#x27;, name).strip(&#x27; .&#x27;)
+
+
+def bank_menu(comp):
+	try:
+		f = sorted((x[:-5] for x in os.listdir(bank_dir(comp)) if x.lower().endswith(&#x27;.json&#x27;)), key=str.lower)
+	except OSError:
+		f = []
+	p = comp.par.Loadbank
+	names = [&#x27;pick&#x27;] + [&#x27;f%d&#x27; % i for i in range(len(f))]
+	labels = [&#x27;Load&#x27; + chr(8230)] + f
+	if list(p.menuNames) != names or list(p.menuLabels) != labels:
+		p.menuNames, p.menuLabels = names, labels
+	put(p, &#x27;pick&#x27;)
+
+
+def save_bank(comp):
+	name = safe(comp.par.Bankname.eval() or project.name.rsplit(&#x27;.toe&#x27;, 1)[0])
+	if not name or not bank(comp)[&#x27;cues&#x27;]:
+		put(comp.par.Bankinfo, &#x27;Nothing to save&#x27; if name else &#x27;Write a List Name&#x27;)
+		return
+	data = {&#x27;cueCTRL&#x27;: 1, &#x27;used&#x27;: used(comp),
+			&#x27;names&#x27;: {str(i): getattr(comp.par, &#x27;Name%d&#x27; % i).eval() for i in range(1, NCUE + 1)},
+			&#x27;use&#x27;: {str(i): bool(getattr(comp.par, &#x27;Use%d&#x27; % i).eval()) for i in range(1, NCUE + 1)},
+			&#x27;cues&#x27;: bank(comp)[&#x27;cues&#x27;], &#x27;decks&#x27;: bank(comp)[&#x27;decks&#x27;]}
+	try:
+		d = bank_dir(comp)
+		os.makedirs(d, exist_ok=True)
+		path = os.path.join(d, name + &#x27;.json&#x27;)
+		with open(path + &#x27;.tmp&#x27;, &#x27;w&#x27;, encoding=&#x27;utf-8&#x27;) as f:
+			json.dump(data, f, ensure_ascii=False, indent=1)
+		os.replace(path + &#x27;.tmp&#x27;, path)
+		put(comp.par.Bankinfo, &#x27;Saved %d cues: %s.json&#x27; % (len(data[&#x27;cues&#x27;]), name))
+	except Exception as e:
+		put(comp.par.Bankinfo, &#x27;Save error: %s&#x27; % e)
+	bank_menu(comp)
+
+
+def list_pars(comp):
+	ns = [&#x27;Cues&#x27;] + [a + str(i) for i in range(1, NCUE + 1) for a in (&#x27;Name&#x27;, &#x27;Use&#x27;)]
+	return [(n, getattr(comp.par, n).eval()) for n in ns]
+
+
+def load_bank(comp, name):
+	try:
+		with open(os.path.join(bank_dir(comp), name + &#x27;.json&#x27;), encoding=&#x27;utf-8&#x27;) as f:
+			data = json.load(f)
+		assert data.get(&#x27;cueCTRL&#x27;), &#x27;not a cueCTRL list&#x27;
+		cues = {str(int(k)): {str(n): int(v) for n, v in c.items()} for k, c in data[&#x27;cues&#x27;].items() if 1 &lt;= int(k) &lt;= NCUE}
+		dks = {str(n): dict(d) for n, d in data.get(&#x27;decks&#x27;, {}).items()}
+	except Exception as e:
+		put(comp.par.Bankinfo, &#x27;Load error: %s&#x27; % e)
+		return
+	cancel_wait(comp)
+	was = list_pars(comp)
+	b = bank(comp)
+	b[&#x27;cues&#x27;], b[&#x27;decks&#x27;] = cues, dks
+	last = max([int(k) for k in cues] or [1])
+	put(comp.par.Cues, max(min(int(data.get(&#x27;used&#x27;, last)), NCUE), last))
+	names, use = data.get(&#x27;names&#x27;, {}), data.get(&#x27;use&#x27;, {})
+	for i in range(1, NCUE + 1):
+		put(getattr(comp.par, &#x27;Name%d&#x27; % i), names.get(str(i), &#x27;&#x27;))
+		put(getattr(comp.par, &#x27;Use%d&#x27; % i), bool(use.get(str(i), True)))
+	write_bank(comp)
+	state(comp)[&#x27;loaded&#x27;] = (comp.op(&#x27;bank&#x27;).text, was)
+	set_current(comp, 0)
+	gone = sorted(set(n for c in cues.values() for n in c if ctrl(comp, n) is None))
+	msg = &#x27;Loaded %d cues: %s&#x27; % (len(cues), name)
+	if gone:
+		msg += &#x27; · not in this network: &#x27; + &#x27;, &#x27;.join(gone)
+	put(comp.par.Bankinfo, msg)
+	state(comp)[&#x27;note&#x27;] = &#x27;list loaded&#x27;
+	review(comp)
+
+
+_undo_1 = undo
+
+
+def undo(comp):
+	&quot;&quot;&quot;Deshacer la carga de una lista devuelve también los nombres, las casillas de Auto y el nº de cues.&quot;&quot;&quot;
+	l = state(comp).pop(&#x27;loaded&#x27;, None)
+	same = l is not None and l[0] == comp.op(&#x27;bank&#x27;).text
+	_undo_1(comp)
+	if same:
+		for n, v in l[1]:
+			put(getattr(comp.par, n), v)
+		review(comp)
+
+
+_on_change_1 = on_change
+
+
+def on_change(comp, par, prev):
+	n = par.name
+	if par.sequenceBlock is None and not par.readOnly:
+		if n == &#x27;Loadbank&#x27;:
+			v = par.eval()
+			if v != &#x27;pick&#x27;:
+				name = par.menuLabels[par.menuIndex]
+				par.val = &#x27;pick&#x27;
+				load_bank(comp, name)
+			return
+		if n == &#x27;Bankfolder&#x27;:
+			bank_menu(comp)
+			return
+		if n in (&#x27;Auto&#x27;, &#x27;Every&#x27;, &#x27;Hitevery&#x27;, &#x27;Order&#x27;, &#x27;Audio&#x27;, &#x27;Audiosource&#x27;, &#x27;Breakpause&#x27;) or (n.startswith(&#x27;Use&#x27;) and n[3:].isdigit()):
+			if n in (&#x27;Auto&#x27;, &#x27;Every&#x27;):
+				state(comp)[&#x27;ak&#x27;] = None
+			if n in (&#x27;Auto&#x27;, &#x27;Hitevery&#x27;):
+				state(comp)[&#x27;hitc&#x27;] = 0
+			review(comp)
+			return
+	_on_change_1(comp, par, prev)
+
+
+_on_pulse_1 = on_pulse
+
+
+def on_pulse(comp, par):
+	n = par.name
+	if n == &#x27;Savebank&#x27;:
+		save_bank(comp)
+	elif n == &#x27;Refreshbanks&#x27;:
+		bank_menu(comp)
+	elif n == &#x27;Openbanks&#x27;:
+		os.makedirs(bank_dir(comp), exist_ok=True)
+		os.startfile(bank_dir(comp))
+	else:
+		if n == &#x27;Resync&#x27;:
+			state(comp)[&#x27;ak&#x27;] = None
+		_on_pulse_1(comp, par)
+
+
+_on_start_2 = on_start
+
+
+def on_start(comp):
+	state(comp).pop(&#x27;ak&#x27;, None)
+	state(comp)[&#x27;hitc&#x27;] = 0
+	bank_menu(comp)
+	_on_start_2(comp)
+&#x27;&#x27;&#x27;
+t = ut.text
+if MARK in t:
+	t = t[:t.index(MARK)]
+ut.text = t.rstrip() + chr(10) * 3 + UTIL
+
+# ---------------------------------------------------------------------------
+# 3. Audio común (solo golpes): in1 o un audioCTRL sin cable → red am_* → audiomod.on_hit → util.on_hit_extra
+# ---------------------------------------------------------------------------
+def make(optype, name, x, y):
+	o = comp.op(name)
+	if o is None:
+		o = comp.create(optype, name)
+	o.nodeX, o.nodeY = x, y
+	o.viewer = True
+	return o
+
+amd = make(textDAT, &#x27;audiomod&#x27;, -425, 450)
+amd.text = AUDIOMOD
+setpar(amd, &#x27;language&#x27;, &#x27;python&#x27;)
+i1 = make(inCHOP, &#x27;in1&#x27;, -600, -1000)
+setpar(i1, &#x27;label&#x27;, &#x27;audio&#x27;)
+am = amd.module
+pg = am._page(comp, &#x27;Audio&#x27;)
+am._toggle(pg, &#x27;Breakpause&#x27;, &#x27;Pause in Breaks&#x27;, False)
+am._num(pg, &#x27;Breaktime&#x27;, &#x27;Break After (s without hits)&#x27;, 2.0, 0.25, 16.0, (True, False))
+am._toggle(pg, &#x27;Breakdrop&#x27;, &#x27;Fire on Return&#x27;, True)
+am._readonly(pg, &#x27;Inbreak&#x27;, &#x27;In Break&#x27;, &#x27;Toggle&#x27;)
+am.install(comp, {&#x27;modulate&#x27;: False, &#x27;input&#x27;: &#x27;in1&#x27;, &#x27;pos&#x27;: (-600, -1000),
+				  &#x27;audio_extra&#x27;: [&#x27;Breakpause&#x27;, &#x27;Breaktime&#x27;, &#x27;Breakdrop&#x27;, &#x27;Inbreak&#x27;]})
+comp.par.Breakpause.enableExpr = &#x27;me.par.Audio&#x27;
+for n in (&#x27;Breaktime&#x27;, &#x27;Breakdrop&#x27;):
+	comp.par[n].enableExpr = &#x27;me.par.Audio and me.par.Breakpause&#x27;
+sc = comp.op(&#x27;state&#x27;)
+if sc.seq.const.numBlocks &lt; 5:
+	sc.seq.const.numBlocks = 5
+setpar(sc, &#x27;const4name&#x27;, &#x27;hit&#x27;)
+ORDER = [&#x27;Cues&#x27;, &#x27;Modules&#x27;, &#x27;Names&#x27;, &#x27;Timing&#x27;, &#x27;Auto&#x27;, &#x27;Audio&#x27;, &#x27;Files&#x27;, &#x27;About&#x27;]
+have = [q.name for q in comp.customPages]
+comp.sortCustomPages(*[n for n in ORDER if n in have])
+
+p = comp.par.Version
+p.readOnly = False
+p.default = p.val = VERSION
+p.readOnly = True
+b3 = comp.op(&#x27;build3&#x27;)
+if b3 is not None:
+	b3.nodeX, b3.nodeY = -900, 0
+comp.clearScriptErrors(recurse=True)
+comp.op(&#x27;list_exec&#x27;).cook(force=True)
+ut.module.on_start(comp)
+print(&#x27;build3: hecho,&#x27;, comp.par.Info.eval())</pre>
+<h3><code>build4.py</code>: export</h3>
+<p><code>build4.py</code></p>
+<pre class="code"># cueCTRL — build4: preparación para exportar (1.0.0)
+# Ejecutar DENTRO del COMP al final (build1 → build2 → build3 → build4), en una copia montada de cero y SIN ningún
+# sceneCTRL a su lado, y guardar después.
+#
+#   - el .tox sale VACÍO: sin cues, nombres ni alias, y todos los pars a su default (Auto Off, Audio Off)
+#   - menú Load List solo con &quot;Load…&quot;; sin storage ni estado
+#   - coloca los build*, comprueba solapes
+
+comp = me.parent()
+VERSION = &#x27;1.0.0&#x27;
+u = comp.op(&#x27;util&#x27;).module
+assert not u.ctrls(comp), &#x27;build4: la copia tiene sceneCTRL al lado; exportar desde una caja vacía&#x27;
+
+for i in range(1, 5):
+	b = comp.op(&#x27;build%d&#x27; % i)
+	if b is not None:
+		b.nodeX, b.nodeY = -900, 300 - (i - 1) * 150
+
+comp.seq.Deck.numBlocks = 1
+changed = []
+for pg in comp.customPages:
+	for p in pg.pars:
+		if p.style in (&#x27;Pulse&#x27;, &#x27;Momentary&#x27;, &#x27;Header&#x27;, &#x27;Sequence&#x27;) or p.readOnly:
+			continue
+		if p.mode != ParMode.CONSTANT:
+			print(&#x27;build4: AVISO, %s iba por expresión&#x27; % p.name)
+			p.mode = ParMode.CONSTANT
+		if p.val != p.default:
+			changed.append(p.name)
+			p.val = p.default
+print(&#x27;build4: a default:&#x27;, changed if changed else &#x27;ya estaban&#x27;)
+comp.par.Loadbank.menuNames, comp.par.Loadbank.menuLabels = [&#x27;pick&#x27;], [&#x27;Load&#x27; + chr(8230)]
+comp.par.Loadbank.val = &#x27;pick&#x27;
+
+# ---- sin cues ni estado
+u.STATE.pop(comp.path, None)
+comp.op(&#x27;bank&#x27;).text = &#x27;&#x27;
+for o in [comp] + list(comp.findChildren(depth=None)):
+	for k in list(o.storage.keys()):
+		o.unstore(k)
+for i in range(comp.op(&#x27;state&#x27;).seq.const.numBlocks):
+	setattr(comp.op(&#x27;state&#x27;).par, &#x27;const%dvalue&#x27; % i, 0)
+comp.op(&#x27;hit&#x27;).par.const0value = 0
+u.on_start(comp)                                 # Status, página Modules y tile vacíos
+comp.op(&#x27;bank&#x27;).text = &#x27;&#x27;
+u.STATE.pop(comp.path, None)
+for o in [comp] + list(comp.findChildren(depth=None)):
+	for k in list(o.storage.keys()):
+		o.unstore(k)
+
+def ro(name, val):
+	p = getattr(comp.par, name)
+	p.readOnly = False
+	p.default = p.val = val
+	p.readOnly = True
+
+ro(&#x27;Version&#x27;, VERSION)
+ro(&#x27;Bankinfo&#x27;, &#x27;&#x27;)
+ro(&#x27;Info&#x27;, comp.par.Info.eval())
+ro(&#x27;Hits&#x27;, 0)
+ro(&#x27;Inbreak&#x27;, False)
+
+vis = [o for o in comp.children if o.dock is None]
+over = []
+for i, a in enumerate(vis):
+	for b in vis[i + 1:]:
+		if a.nodeX &lt; b.nodeX + b.nodeWidth and b.nodeX &lt; a.nodeX + a.nodeWidth and \
+				a.nodeY &lt; b.nodeY + b.nodeHeight and b.nodeY &lt; a.nodeY + a.nodeHeight:
+			over.append((a.name, b.name))
+print(&#x27;build4: solapes visibles:&#x27;, over if over else &#x27;ninguno&#x27;)
+
+comp.par.opviewer = &#x27;./tile&#x27;
+comp.viewer = True
+comp.showCustomOnly = True
+comp.clearScriptErrors(recurse=True)
+print(&#x27;build4: hecho (%s)&#x27; % VERSION)</pre></div></details>
+</div>
+</section>
+<section id="workshop"><div class="sec-head"><h2><span data-l="ca" lang="ca">Taller</span><span data-l="es" lang="es">Taller</span><span data-l="en" lang="en">Workshop</span></h2></div><div class="stackv">
+<h3><span data-l="ca" lang="ca">El codi</span><span data-l="es" lang="es">El código</span><span data-l="en" lang="en">The code</span></h3><div><details class="fold src" id="src-util"><summary><code>util</code> <small>python · 1052 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python"># cueCTRL util — cues sobre los sceneCTRL de la misma red. Todo por evento; cada 30 frames, una revisión barata.
+import json
+import math
+
+NCUE = 16
+STATE = {}
+
+
+def state(comp):
+	return STATE.setdefault(comp.path, {})
+
+
+def put(p, v):
+	if p.eval() != v:
+		p.val = v
+
+
+def info(comp, msg):
+	put(comp.par.Info, msg)
+
+
+# ---- los sceneCTRL de la red
+def is_scenectrl(o):
+	if not o.isCOMP:
+		return False
+	p = getattr(o.par, &#x27;Module&#x27;, None)
+	return (p is not None and str(p.eval()).startswith(&#x27;sceneCTRL&#x27;)
+			and o.op(&#x27;util&#x27;) is not None and o.op(&#x27;bank&#x27;) is not None)
+
+
+def ctrls(comp):
+	return sorted([o for o in comp.parent().children if o.path != comp.path and is_scenectrl(o)],
+				  key=lambda o: o.name.lower())
+
+
+def ctrl(comp, name):
+	o = comp.parent().op(name) if name else None
+	return o if o is not None and is_scenectrl(o) else None
+
+
+def decks(comp):
+	return state(comp).get(&#x27;decks&#x27;, [])
+
+
+def deck(comp, name):
+	return bank(comp)[&#x27;decks&#x27;].get(name, {&#x27;alias&#x27;: &#x27;&#x27;, &#x27;use&#x27;: True})
+
+
+def label(comp, name):
+	a = deck(comp, name).get(&#x27;alias&#x27;, &#x27;&#x27;)
+	if a:
+		return a
+	o = ctrl(comp, name)
+	return (o.par.Target.eval() if o is not None else &#x27;&#x27;) or name
+
+
+def scene_of(o):
+	return int(o.fetch(&#x27;sc_current&#x27;, 0, search=False))
+
+
+def scene_name(o, k):
+	if o is None or not k:
+		return &#x27;&#x27;
+	if not o.op(&#x27;util&#x27;).module.scene(o, k):
+		return &#x27;empty&#x27;
+	return getattr(o.par, &#x27;Name%d&#x27; % k).eval() or &#x27;Scene %d&#x27; % k
+
+
+# ---- el banco
+def bank(comp):
+	s = state(comp)
+	if s.get(&#x27;bank&#x27;) is None:
+		try:
+			s[&#x27;bank&#x27;] = json.loads(comp.op(&#x27;bank&#x27;).text or &#x27;{}&#x27;)
+		except Exception as e:
+			print(&#x27;cueCTRL: bank no se puede leer:&#x27;, e)
+			s[&#x27;bank&#x27;] = {}
+		s[&#x27;bank&#x27;].setdefault(&#x27;cues&#x27;, {})
+		s[&#x27;bank&#x27;].setdefault(&#x27;decks&#x27;, {})
+	return s[&#x27;bank&#x27;]
+
+
+def write_bank(comp, keep_undo=True):
+	d = comp.op(&#x27;bank&#x27;)
+	if keep_undo:
+		state(comp)[&#x27;undo&#x27;] = d.text
+	d.text = json.dumps(bank(comp), ensure_ascii=False, separators=(&#x27;,&#x27;, &#x27;:&#x27;))
+
+
+def cue(comp, n):
+	return bank(comp)[&#x27;cues&#x27;].get(str(n))
+
+
+def used(comp):
+	return int(comp.par.Cues.eval())
+
+
+def filled(comp):
+	return [i for i in range(1, used(comp) + 1) if cue(comp, i)]
+
+
+def title(comp, n):
+	nm = getattr(comp.par, &#x27;Name%d&#x27; % n).eval()
+	return &#x27;Cue %d · %s&#x27; % (n, nm) if nm else &#x27;Cue %d&#x27; % n
+
+
+def current(comp):
+	return int(comp.fetch(&#x27;cq_current&#x27;, 0, search=False))
+
+
+def set_current(comp, n):
+	comp.store(&#x27;cq_current&#x27;, n)
+	put(comp.par.Cue, n)
+
+
+# ---- la página Modules: la escribe el módulo
+def show(comp, full=True):
+	&quot;&quot;&quot;full=False (revisión periódica): solo lo de lectura, para no pisar una edición que aún no ha avisado.&quot;&quot;&quot;
+	names = decks(comp)
+	if comp.seq.Deck.numBlocks != max(len(names), 1):
+		comp.seq.Deck.numBlocks = max(len(names), 1)
+	c = cue(comp, current(comp)) or {}
+	for k in range(max(len(names), 1)):
+		n = names[k] if k &lt; len(names) else &#x27;&#x27;
+		o = ctrl(comp, n)
+		v = int(c.get(n, 0))
+		g = lambda f: getattr(comp.par, &#x27;Deck%d%s&#x27; % (k, f))
+		put(g(&#x27;module&#x27;), &#x27;%s  (%s)&#x27; % (o.par.Target.eval() or &#x27;no target&#x27;, n) if o is not None else &#x27;No sceneCTRL found&#x27;)
+		put(g(&#x27;scenename&#x27;), scene_name(o, v))
+		if not full:
+			continue
+		put(g(&#x27;scene&#x27;), v)
+		put(g(&#x27;alias&#x27;), deck(comp, n).get(&#x27;alias&#x27;, &#x27;&#x27;) if n else &#x27;&#x27;)
+		put(g(&#x27;use&#x27;), bool(deck(comp, n).get(&#x27;use&#x27;, True)))
+		for f in (&#x27;scene&#x27;, &#x27;alias&#x27;, &#x27;use&#x27;):
+			g(f).enable = bool(n)
+
+
+def rename(comp, old, new):
+	b = bank(comp)
+	for c in b[&#x27;cues&#x27;].values():
+		if old in c:
+			c[new] = c.pop(old)
+	if old in b[&#x27;decks&#x27;]:
+		b[&#x27;decks&#x27;][new] = b[&#x27;decks&#x27;].pop(old)
+	write_bank(comp, keep_undo=False)
+	state(comp).pop(&#x27;undo&#x27;, None)
+
+
+def scan(comp):
+	&quot;&quot;&quot;Lista de sceneCTRL; sigue a los renombrados. Devuelve True si algo cambió.&quot;&quot;&quot;
+	s = state(comp)
+	found = ctrls(comp)
+	names = [o.name for o in found]
+	ids = s.get(&#x27;ids&#x27;, {})
+	for old, i in ids.items():
+		if old not in names:
+			new = next((o.name for o in found if o.id == i), None)
+			if new:
+				rename(comp, old, new)
+	s[&#x27;ids&#x27;] = {o.name: o.id for o in found}
+	sig = [(o.name, o.par.Target.eval()) for o in found]
+	if sig == s.get(&#x27;sig&#x27;):
+		return False
+	s[&#x27;sig&#x27;] = sig
+	s[&#x27;decks&#x27;] = names
+	return True
+
+
+# ---- guardar
+def snapshot(comp):
+	out = {}
+	for n in decks(comp):
+		o = ctrl(comp, n)
+		if o is not None and deck(comp, n).get(&#x27;use&#x27;, True) and scene_of(o):
+			out[n] = scene_of(o)
+	return out
+
+
+def store_cue(comp, n):
+	if n &lt; 1 or n &gt; used(comp):
+		info(comp, &#x27;Choose a cue first (Store, then press a Cue)&#x27;)
+		return False
+	c = snapshot(comp)
+	if not c:
+		info(comp, &#x27;Nothing to store: go to a scene in your sceneCTRL first&#x27;)
+		return False
+	old = cue(comp, n)
+	bank(comp)[&#x27;cues&#x27;][str(n)] = c
+	write_bank(comp)
+	set_current(comp, n)
+	edited = [label(comp, k) for k in c if ctrl(comp, k).op(&#x27;state&#x27;).par.const2value.eval()]
+	state(comp)[&#x27;note&#x27;] = &#x27;updated&#x27; if old else &#x27;stored&#x27;
+	if edited:
+		state(comp)[&#x27;note&#x27;] += &#x27; · unsaved edits not included: &#x27; + &#x27;, &#x27;.join(edited)
+	review(comp)
+	return True
+
+
+def clear_cue(comp, n):
+	if not cue(comp, n):
+		info(comp, &#x27;No cue to clear&#x27;)
+		return
+	bank(comp)[&#x27;cues&#x27;].pop(str(n))
+	write_bank(comp)
+	set_current(comp, 0)
+	state(comp)[&#x27;note&#x27;] = &#x27;%s cleared&#x27; % title(comp, n)
+	review(comp)
+
+
+def undo(comp):
+	s = state(comp)
+	t = s.get(&#x27;undo&#x27;)
+	if t is None:
+		info(comp, &#x27;Nothing to undo&#x27;)
+		return
+	d = comp.op(&#x27;bank&#x27;)
+	s[&#x27;undo&#x27;] = d.text                           # pulsarlo otra vez lo rehace
+	d.text = t
+	s[&#x27;bank&#x27;] = None
+	if not cue(comp, current(comp)):
+		set_current(comp, 0)
+	s[&#x27;note&#x27;] = &#x27;undone&#x27;
+	review(comp)
+
+
+# ---- lanzar
+def fire(comp, n):
+	c = cue(comp, n)
+	if not c or n &gt; used(comp):
+		info(comp, &#x27;%s is empty&#x27; % title(comp, n))
+		put(comp.par.Cue, current(comp))
+		return False
+	set_current(comp, n)
+	missed = []
+	for name, k in c.items():
+		if not deck(comp, name).get(&#x27;use&#x27;, True):
+			continue
+		o = ctrl(comp, name)
+		if o is None:
+			missed.append(&#x27;%s is gone&#x27; % name)
+			continue
+		try:
+			m = o.op(&#x27;util&#x27;).module
+			if hasattr(m, &#x27;cancel_wait&#x27;):
+				m.cancel_wait(o)                   # un pad suyo en espera pisaría el cue
+			if not m.go(o, k):
+				missed.append(&#x27;%s: %s&#x27; % (label(comp, name), o.par.Info.eval()))
+		except Exception as e:
+			missed.append(&#x27;%s: %s&#x27; % (label(comp, name), e))
+			print(&#x27;cueCTRL:&#x27;, name, e)
+	state(comp)[&#x27;note&#x27;] = &#x27; · &#x27;.join(missed)
+	flash(comp)
+	review(comp)
+	return True
+
+
+def cancel_wait(comp):
+	state(comp)[&#x27;wait&#x27;] = None
+	put(comp.op(&#x27;state&#x27;).par.const3value, 0)
+
+
+def request(comp, n):
+	q = comp.par.Quantize.eval()
+	s = state(comp)
+	if q == &#x27;now&#x27; or not cue(comp, n) or n &gt; used(comp):
+		cancel_wait(comp)
+		fire(comp, n)
+		return
+	put(comp.par.Cue, current(comp))             # el slider no enseña el cue hasta que entra
+	w = s.get(&#x27;wait&#x27;)
+	if w is not None and w[0] == n:
+		cancel_wait(comp)
+	else:
+		u = float(q)
+		s[&#x27;wait&#x27;] = (n, (math.floor(beats(comp) / u + 1e-6) + 1.0) * u)
+		put(comp.op(&#x27;state&#x27;).par.const3value, n)
+	review(comp)
+
+
+def press(comp, n):
+	&quot;&quot;&quot;Un pad de cue: con Store armado guarda ahí; si no, va.&quot;&quot;&quot;
+	if comp.par.Store.eval():
+		comp.par.Store.val = False
+		if not store_cue(comp, n):
+			comp.par.Store.val = True
+		return
+	request(comp, n)
+
+
+def step(comp, d):
+	f = filled(comp)
+	if not f:
+		info(comp, &#x27;No cues stored yet&#x27;)
+		return
+	c = current(comp)
+	if d &gt; 0:
+		request(comp, next((x for x in f if x &gt; c), f[0]))
+	else:
+		request(comp, next((x for x in reversed(f) if x &lt; c), f[-1]))
+
+
+def beats(comp):
+	if comp.par.Sync.eval() == &#x27;timeline&#x27;:
+		return comp.op(&#x27;libclock&#x27;).module.beats()
+	s = state(comp)
+	f = absTime.frame
+	if &#x27;mb&#x27; not in s:
+		s[&#x27;mb&#x27;], s[&#x27;mf&#x27;] = 0.0, f
+	df = f - s[&#x27;mf&#x27;]
+	if df &lt; 0 or df &gt; 600:
+		df = 1
+	s[&#x27;mb&#x27;] += df / max(project.cookRate, 1.0) * comp.par.Bpm.eval() / 60.0
+	s[&#x27;mf&#x27;] = f
+	return s[&#x27;mb&#x27;]
+
+
+def flash(comp):
+	comp.op(&#x27;state&#x27;).par.const1value = 1
+	run(&quot;args[0].op(&#x27;state&#x27;).par.const1value = 0&quot;, comp, delayFrames=1)
+
+
+# ---- Status, out1 y página Modules
+def extra_status(comp):                      # build3 lo redefine
+	return &#x27;&#x27;
+
+
+def review(comp, full=True):
+	s = state(comp)
+	c = current(comp)
+	armed = bool(comp.par.Store.eval())
+	names = decks(comp)
+	if not names:
+		msg = &#x27;No sceneCTRL found in this network&#x27;
+	elif armed:
+		msg = &#x27;STORE: press a Cue&#x27;
+	else:
+		msg = title(comp, c) if c else &#x27;No cue&#x27;
+		if s.get(&#x27;note&#x27;):
+			msg += &#x27; · &#x27; + s[&#x27;note&#x27;]
+		w = s.get(&#x27;wait&#x27;)
+		if w is not None:
+			msg += &#x27; · waiting: %s&#x27; % title(comp, w[0])
+		x = extra_status(comp)
+		if x:
+			msg += &#x27; · &#x27; + x
+		auto = [label(comp, n) for n in names if ctrl(comp, n) is not None and deck(comp, n).get(&#x27;use&#x27;, True)
+				and ctrl(comp, n).par.Auto.eval() != &#x27;off&#x27;]
+		if auto:
+			msg += &#x27; · sceneCTRL Auto is on in &#x27; + &#x27;, &#x27;.join(auto)
+		msg += &#x27; · %d sceneCTRL · %d cues&#x27; % (len(names), len(filled(comp)))
+	info(comp, msg)
+	st = comp.op(&#x27;state&#x27;).par
+	put(st.const0value, c)
+	put(st.const2value, 1 if armed else 0)
+	show(comp, full)
+
+
+# ---- eventos
+def on_change(comp, par, prev):
+	if par.readOnly:
+		return
+	n = par.name
+	b = par.sequenceBlock
+	if b is not None:
+		names = decks(comp)
+		if b.index &gt;= len(names):
+			return
+		name = names[b.index]
+		if n.endswith(&#x27;scene&#x27;):
+			set_scene(comp, name, int(par.eval()))
+		elif n.endswith(&#x27;alias&#x27;) or n.endswith(&#x27;use&#x27;):
+			key = &#x27;alias&#x27; if n.endswith(&#x27;alias&#x27;) else &#x27;use&#x27;
+			v = str(par.eval()) if key == &#x27;alias&#x27; else bool(par.eval())
+			d = dict(deck(comp, name))
+			if d.get(key) != v:
+				d[key] = v
+				bank(comp)[&#x27;decks&#x27;][name] = d
+				write_bank(comp, keep_undo=False)
+				review(comp)
+		return
+	if n == &#x27;Cue&#x27;:
+		v = int(par.eval())
+		if v != current(comp):
+			if v:
+				press(comp, v)
+			else:
+				put(par, current(comp))
+	elif n == &#x27;Quantize&#x27;:
+		cancel_wait(comp)
+		review(comp)
+	elif n in (&#x27;Store&#x27;, &#x27;Cues&#x27;) or n.startswith(&#x27;Name&#x27;):
+		state(comp)[&#x27;note&#x27;] = &#x27;&#x27;
+		review(comp)
+
+
+def set_scene(comp, name, v):
+	&quot;&quot;&quot;Editar a mano la escena de un sceneCTRL en el cue actual (no lanza nada).&quot;&quot;&quot;
+	n = current(comp)
+	c = dict(cue(comp, n) or {})
+	if v == int(c.get(name, 0)):
+		return
+	if not n:
+		review(comp)
+		info(comp, &#x27;Choose a cue first&#x27;)
+		return
+	if v:
+		c[name] = v
+	else:
+		c.pop(name, None)
+	if c:
+		bank(comp)[&#x27;cues&#x27;][str(n)] = c
+	else:
+		bank(comp)[&#x27;cues&#x27;].pop(str(n), None)
+	write_bank(comp)
+	state(comp)[&#x27;note&#x27;] = &#x27;edited&#x27;
+	review(comp)
+
+
+def on_pulse(comp, par):
+	n = par.name
+	if n.startswith(&#x27;Go&#x27;) and n[2:].isdigit():
+		press(comp, int(n[2:]))
+	elif n == &#x27;Next&#x27;:
+		step(comp, 1)
+	elif n == &#x27;Prev&#x27;:
+		step(comp, -1)
+	elif n == &#x27;Update&#x27;:
+		store_cue(comp, current(comp))
+	elif n == &#x27;Storenew&#x27;:
+		e = next((i for i in range(1, used(comp) + 1) if not cue(comp, i)), None)
+		if e is None:
+			info(comp, &#x27;All %d cues are full: raise Cues Used&#x27; % used(comp))
+		else:
+			store_cue(comp, e)
+	elif n == &#x27;Clearcue&#x27;:
+		clear_cue(comp, current(comp))
+	elif n == &#x27;Undo&#x27;:
+		undo(comp)
+	elif n == &#x27;Resync&#x27;:
+		if comp.par.Sync.eval() == &#x27;timeline&#x27;:
+			comp.op(&#x27;libclock&#x27;).module.resync()
+		else:
+			state(comp)[&#x27;mb&#x27;] = 0.0
+		cancel_wait(comp)
+		review(comp)
+
+
+def tick(comp, frame):
+	v = int(comp.par.Cue.eval())                 # dos cambios seguidos entre avisos del Parameter Execute no llegan
+	if v != current(comp):
+		on_change(comp, comp.par.Cue, None)
+	s = state(comp)
+	w = s.get(&#x27;wait&#x27;)
+	if w is not None and beats(comp) &gt;= w[1] - 1e-6:
+		cancel_wait(comp)
+		fire(comp, w[0])
+	s[&#x27;ntick&#x27;] = s.get(&#x27;ntick&#x27;, 0) + 1
+	if s[&#x27;ntick&#x27;] % 30 == 0:
+		review(comp, scan(comp))
+
+
+def on_start(comp):
+	s = state(comp)
+	for k in (&#x27;bank&#x27;, &#x27;sig&#x27;, &#x27;ids&#x27;, &#x27;wait&#x27;):
+		s.pop(k, None)
+	comp.par.Store.val = False
+	scan(comp)
+	cancel_wait(comp)
+	review(comp)
+
+
+# ---- build2: tile ----
+import base64
+import cv2
+import numpy as np
+
+TW = 640                                         # ancho del tile (px)
+HMAX = 1280                                      # licencia no comercial
+THW, THH = 128, 72                               # miniatura en el atlas
+ACOLS, AROWS = 8, 16                             # atlas 1024 x 1152: 16 cues x 8 sceneCTRL como mucho
+MAXD = 8
+HEAD, COLH, PAD, GAP, NAMEW = 48, 24, 12, 6, 150
+BG = (0.024, 0.024, 0.024)
+CELL = (0.085, 0.085, 0.08)
+BTN = (0.16, 0.16, 0.155)
+LINE = (0.3, 0.3, 0.28)
+ACC = (0.863, 1.0, 0.18)
+INK = (0.024, 0.024, 0.024)
+TXT = (0.96, 0.96, 0.94)
+DIM = (0.5, 0.5, 0.48)
+AMB = (1.0, 0.6, 0.18)
+
+
+def thumb_of(o, k):
+	&quot;&quot;&quot;JPEG en base64 de la escena k de un sceneCTRL, o None. Segundo valor: si la escena existe.&quot;&quot;&quot;
+	try:
+		sc = o.op(&#x27;util&#x27;).module.scene(o, k) if o is not None else None
+	except Exception:
+		sc = None
+	return (sc.get(&#x27;thumb&#x27;) if sc else None), bool(sc)
+
+
+def atlas(comp):
+	s = state(comp)
+	if s.get(&#x27;atlas&#x27;) is None:
+		s[&#x27;atlas&#x27;] = np.zeros((THH * AROWS, THW * ACOLS, 4), np.uint8)
+		s[&#x27;akeys&#x27;] = {}
+		s[&#x27;dec&#x27;] = {}
+	return s[&#x27;atlas&#x27;]
+
+
+def update_atlas(comp, pics):
+	&quot;&quot;&quot;pics = lista de JPEG; la posición es el hueco. Solo copia los que cambian y decodifica cada uno una vez.&quot;&quot;&quot;
+	a, s = atlas(comp), state(comp)
+	hit = False
+	for j, t in enumerate(pics):
+		if s[&#x27;akeys&#x27;].get(j) == t:
+			continue
+		s[&#x27;akeys&#x27;][j] = t
+		hit = True
+		img = s[&#x27;dec&#x27;].get(t)
+		if img is None:
+			try:
+				img = cv2.imdecode(np.frombuffer(base64.b64decode(t), np.uint8), cv2.IMREAD_COLOR)
+				img = cv2.resize(img, (THW, THH), interpolation=cv2.INTER_AREA)[::-1, :, ::-1].copy()
+			except Exception as e:
+				print(&#x27;cueCTRL: miniatura:&#x27;, e)
+				img = np.zeros((THH, THW, 3), np.uint8)
+			if len(s[&#x27;dec&#x27;]) &gt; 300:
+				s[&#x27;dec&#x27;].clear()
+			s[&#x27;dec&#x27;][t] = img
+		r, c = divmod(j, ACOLS)
+		y, x = r * THH, c * THW
+		a[y:y + THH, x:x + THW, :3] = img
+		a[y:y + THH, x:x + THW, 3] = 255
+	return hit
+
+
+def text_w(comp, t):
+	c = state(comp).setdefault(&#x27;tw&#x27;, {})
+	if t not in c:
+		if len(c) &gt; 1000:
+			c.clear()
+		try:
+			c[t] = float(comp.op(&#x27;tile_txt&#x27;).evalTextSize(t)[0])
+		except Exception:
+			c[t] = 8.0 * len(t)
+	return c[t]
+
+
+def fit(comp, t, w):
+	if text_w(comp, t) &lt;= w:
+		return t
+	while len(t) &gt; 1 and text_w(comp, t + chr(8230)) &gt; w:
+		t = t[:-1]
+	return t + chr(8230)
+
+
+# Ganchos que build3 redefine (Auto)
+def header_extra(comp, x, button):
+	return x
+
+
+def cue_dim(comp, i):
+	return False
+
+
+def extra_look(comp):
+	return ()
+
+
+def toggle_auto(comp):
+	return
+
+
+def look_key(comp):
+	&quot;&quot;&quot;Lo que cambia el tile y puede no pasar por review (nombres, miniaturas retomadas en un sceneCTRL).&quot;&quot;&quot;
+	names = decks(comp)[:MAXD]
+	cells = []
+	for i in range(1, used(comp) + 1):
+		c = cue(comp, i) or {}
+		for n in names:
+			k = int(c.get(n, 0))
+			cells.append((k,) + thumb_of(ctrl(comp, n), k) if k else 0)
+	w = state(comp).get(&#x27;wait&#x27;)
+	return (extra_look(comp), tuple(cells), tuple(label(comp, n) for n in names), current(comp), w[0] if w else 0,
+			tuple(getattr(comp.par, &#x27;Name%d&#x27; % i).eval() for i in range(1, used(comp) + 1)))
+
+
+def blink(comp):
+	return state(comp).get(&#x27;wait&#x27;) is not None and int(absTime.frame // 10) % 2 == 0
+
+
+def draw(comp):
+	if comp.op(&#x27;tile_size&#x27;) is None:
+		return
+	s = state(comp)
+	s[&#x27;look&#x27;] = look_key(comp)
+	n, cur = used(comp), current(comp)
+	w = s.get(&#x27;wait&#x27;)
+	wait = w[0] if w else 0
+	armed = bool(comp.par.Store.eval())
+	allnames = decks(comp)
+	names = allnames[:MAXD]
+	nd = max(len(names), 1)
+	cw = (TW - 2 * PAD - NAMEW - GAP * nd) / nd
+	# alto de fila: la miniatura a 16:9, sin pasar de 72 px ni del alto máximo del tile
+	room = (HMAX - HEAD - COLH - PAD) // n - GAP
+	ih = int(max(24, min(THH, round(cw * 9 / 16), room - 4)))
+	iw = int(min(cw - 4, round(ih * 16 / 9)))
+	rh = ih + 4
+	H = int(HEAD + COLH + n * (rh + GAP) - GAP + PAD)
+	rects, texts, hits, pics, slot = [], [], [], [], {}
+
+	def rect(x0, y0, x1, y1, fill=None, ink=None, pic=0):
+		rects.append((x0, y0, x1, y1, fill, ink, pic))
+
+	def words(x, yc, t, ink):
+		tw = text_w(comp, t)
+		texts.append((x, H - yc - 5, t))
+		rect(x - 1, yc - 11, x + tw + 2, yc + 11, None, ink)
+
+	def button(x1, t, what, fill, ink):
+		x0 = x1 - text_w(comp, t) - 20
+		rect(x0, 9, x1, HEAD - 11, fill)
+		words(x0 + 10, HEAD / 2 - 1, t, ink)
+		hits.append((x0, 4, x1, HEAD - 6, what, 0))
+		return x0 - 6
+
+	rect(0, 0, TW, H, BG)
+	x = TW - PAD
+	for t, what in ((&#x27;&gt;&#x27;, &#x27;next&#x27;), (&#x27;&lt;&#x27;, &#x27;prev&#x27;)):
+		x = button(x, t, what, BTN, TXT)
+	x = button(x, &#x27;STORE&#x27;, &#x27;store&#x27;, AMB if armed else BTN, INK if armed else TXT)
+	x = header_extra(comp, x, button)
+	head = &#x27;No sceneCTRL found&#x27; if not allnames else &#x27;cueCTRL&#x27;
+	if len(allnames) &gt; MAXD:
+		head = &#x27;cueCTRL  (%d of %d shown)&#x27; % (MAXD, len(allnames))
+	words(PAD, HEAD / 2 - 1, fit(comp, head, x - PAD - 10), TXT if allnames else AMB)
+
+	colx = [round(PAD + NAMEW + GAP + k * (cw + GAP)) for k in range(len(names))]
+	for k, name in enumerate(names):
+		on = deck(comp, name).get(&#x27;use&#x27;, True)
+		words(colx[k] + 2, HEAD + COLH / 2 - 3, fit(comp, label(comp, name), cw - 4),
+			  AMB if ctrl(comp, name) is None else TXT if on else DIM)
+
+	for i in range(1, n + 1):
+		y0 = HEAD + COLH + (i - 1) * (rh + GAP)
+		y1, yc = y0 + rh, y0 + rh / 2
+		c = cue(comp, i)
+		on, wt = i == cur, i == wait and blink(comp)
+		edge = ACC if on else AMB if armed or wt else LINE
+		b = 3 if on or wt else 1
+		rect(PAD, y0, PAD + NAMEW, y1, edge)
+		rect(PAD + b, y0 + b, PAD + NAMEW - b, y1 - b, ACC if on else AMB if wt else CELL if c else BG)
+		ink = INK if on or wt else TXT if c and not cue_dim(comp, i) else DIM
+		words(PAD + 9, yc, str(i), ink)
+		nm = getattr(comp.par, &#x27;Name%d&#x27; % i).eval()
+		if nm:
+			words(PAD + 32, yc, fit(comp, nm, NAMEW - 38), ink)
+		for k, name in enumerate(names):
+			x0 = colx[k]
+			x1 = round(x0 + cw)
+			v = int(c.get(name, 0)) if c else 0
+			use = deck(comp, name).get(&#x27;use&#x27;, True)
+			rect(x0, y0, x1, y1, ACC if on and v and use else LINE)
+			rect(x0 + 1 + on, y0 + 1 + on, x1 - 1 - on, y1 - 1 - on, CELL if v else BG)
+			if not v:
+				if c:
+					words(x0 + cw / 2 - text_w(comp, &#x27;-&#x27;) / 2, yc, &#x27;-&#x27;, DIM)
+				continue
+			t, there = thumb_of(ctrl(comp, name), v)
+			px = round(x0 + (cw - iw) / 2)
+			if t:
+				if t not in slot and len(pics) &lt; ACOLS * AROWS:
+					slot[t] = len(pics)
+					pics.append(t)
+				if t in slot:
+					rect(px, y0 + 2, px + iw, y0 + 2 + ih, None, None, slot[t] + 1)
+			tag = str(v) if there else &#x27;%d empty&#x27; % v
+			if not use:
+				tag += &#x27; off&#x27;
+			tw = text_w(comp, tag)
+			rect(x0 + 2, y1 - 21, x0 + tw + 12, y1 - 2, BG)
+			words(x0 + 7, y1 - 11, tag, AMB if not there else TXT if use else DIM)
+		hits.append((PAD, y0, TW - PAD, y1, &#x27;go&#x27;, i))
+
+	s[&#x27;hits&#x27;], s[&#x27;H&#x27;] = hits, H
+	key = (H, tuple(texts))
+	if s.get(&#x27;tkey&#x27;) != key:
+		s[&#x27;tkey&#x27;] = key
+		comp.op(&#x27;tile_spec&#x27;).text = chr(10).join([&#x27;x&#x27; + chr(9) + &#x27;y&#x27; + chr(9) + &#x27;text&#x27;] +
+			[&#x27;%.1f%s%.1f%s%s&#x27; % (a, chr(9), b, chr(9), t.replace(chr(9), &#x27; &#x27;).replace(chr(10), &#x27; &#x27;)) for a, b, t in texts])
+	arr = np.zeros((3, len(rects), 4), np.float32)
+	for k, (x0, y0, x1, y1, fill, ink, pic) in enumerate(rects):
+		arr[0, k] = (x0, y0, x1, y1)
+		if fill is not None:
+			arr[1, k] = fill + (1.0,)
+		if pic:
+			arr[1, k] = (pic, 0.0, 0.0, 2.0)
+		if ink is not None:
+			arr[2, k] = ink + (1.0,)
+	ts = comp.op(&#x27;tile_size&#x27;).par
+	old = s.get(&#x27;tarr&#x27;)
+	if old is None or old.shape != arr.shape or not np.array_equal(old, arr):
+		s[&#x27;tarr&#x27;] = arr
+		put(ts.const1value, H)
+		put(ts.const2value, len(rects))
+		ts.const3value = (ts.const3value.eval() + 1) % 100000
+	if update_atlas(comp, pics):
+		ts.const4value = (ts.const4value.eval() + 1) % 100000
+
+
+def tile_array(comp):
+	a = state(comp).get(&#x27;tarr&#x27;)
+	return a if a is not None else np.zeros((3, 1, 4), np.float32)
+
+
+def tile_click(comp, u, v):
+	s = state(comp)
+	x, y = u * TW, (1.0 - v) * s.get(&#x27;H&#x27;, 1)
+	for x0, y0, x1, y1, what, i in s.get(&#x27;hits&#x27;, []):
+		if x0 &lt;= x &lt; x1 and y0 &lt;= y &lt; y1:
+			if what == &#x27;go&#x27;:
+				press(comp, i)
+			elif what == &#x27;store&#x27;:
+				comp.par.Store.val = not comp.par.Store.eval()
+			elif what == &#x27;auto&#x27;:
+				toggle_auto(comp)
+			else:
+				step(comp, 1 if what == &#x27;next&#x27; else -1)
+			draw(comp)
+			return
+
+
+_review_1 = review
+
+
+def review(comp, full=True):
+	_review_1(comp, full)
+	draw(comp)
+
+
+_tick_1 = tick
+
+
+def tick(comp, frame):
+	_tick_1(comp, frame)
+	s = state(comp)
+	if s.get(&#x27;wait&#x27;) is not None and frame % 10 == 0:
+		draw(comp)                               # el cue que espera parpadea
+	elif frame % 15 == 0 and s.get(&#x27;look&#x27;) != look_key(comp):
+		draw(comp)
+
+
+_on_start_1 = on_start
+
+
+def on_start(comp):
+	s = state(comp)
+	for k in (&#x27;tkey&#x27;, &#x27;tarr&#x27;, &#x27;atlas&#x27;):
+		s.pop(k, None)
+	_on_start_1(comp)
+
+
+# ---- build3: Auto y archivos ----
+import os
+import random
+import re
+
+
+# ---- Auto
+def rotation(comp):
+	return [i for i in filled(comp) if getattr(comp.par, &#x27;Use%d&#x27; % i).eval()]
+
+
+def auto_step(comp):
+	s = state(comp)
+	if s.get(&#x27;wait&#x27;) is not None or comp.par.Store.eval():
+		return                                   # un pad esperando manda; con Store armado no se mueve nada
+	f, c = rotation(comp), current(comp)
+	if not [x for x in f if x != c]:
+		return
+	order = comp.par.Order.eval()
+	if order == &#x27;random&#x27;:
+		n = random.choice([x for x in f if x != c])
+	elif order == &#x27;pingpong&#x27;:
+		d = s.get(&#x27;dir&#x27;, 1)
+		side = [x for x in f if (x &gt; c if d &gt; 0 else x &lt; c)]
+		if not side:
+			d = -d
+			side = [x for x in f if (x &gt; c if d &gt; 0 else x &lt; c)]
+		s[&#x27;dir&#x27;] = d
+		n = side[0] if d &gt; 0 else side[-1]
+	else:
+		n = next((x for x in f if x &gt; c), f[0])
+	fire(comp, n)
+
+
+def toggle_auto(comp):
+	a = comp.par.Auto.eval()
+	if a != &#x27;off&#x27;:
+		comp.store(&#x27;cq_auto&#x27;, a)
+		comp.par.Auto.val = &#x27;off&#x27;
+	else:
+		comp.par.Auto.val = comp.fetch(&#x27;cq_auto&#x27;, &#x27;beat&#x27;, search=False)
+	state(comp)[&#x27;ak&#x27;] = None
+	state(comp)[&#x27;hitc&#x27;] = 0
+	review(comp)
+
+
+def audio_on(comp):
+	am = comp.op(&#x27;audiomod&#x27;)
+	return am is not None and am.module.hits_live(comp)
+
+
+def auto_by(comp, what):
+	&quot;&quot;&quot;¿Cambia Auto con &#x27;beat&#x27; / &#x27;hit&#x27;? Sin audio, Audio Hit va por beats (nunca parado).&quot;&quot;&quot;
+	a = comp.par.Auto.eval()
+	if a == &#x27;off&#x27;:
+		return False
+	live = a != &#x27;beat&#x27; and audio_on(comp)
+	if what == &#x27;hit&#x27;:
+		return live
+	return a != &#x27;hit&#x27; or not live
+
+
+def since_hit(comp):
+	return absTime.seconds - state(comp).get(&#x27;hit&#x27;, -1e9)
+
+
+def in_break(comp):
+	return bool(comp.par.Breakpause.eval()) and audio_on(comp) and since_hit(comp) &gt; comp.par.Breaktime.eval()
+
+
+def on_hit_extra(comp):
+	&quot;&quot;&quot;Desde audiomod.on_hit: pulso en out1; la vuelta de un break cambia ya; cada N golpes, un paso.&quot;&quot;&quot;
+	s = state(comp)
+	brk = in_break(comp)
+	s[&#x27;hit&#x27;] = absTime.seconds
+	comp.op(&#x27;state&#x27;).par.const4value = 1
+	run(&quot;args[0].op(&#x27;state&#x27;).par.const4value = 0&quot;, comp, delayFrames=1)
+	if brk:
+		put(comp.par.Inbreak, False)
+		if comp.par.Auto.eval() != &#x27;off&#x27; and comp.par.Breakdrop.eval():
+			s[&#x27;hitc&#x27;] = 0
+			auto_step(comp)
+			return
+	if auto_by(comp, &#x27;hit&#x27;):
+		s[&#x27;hitc&#x27;] = s.get(&#x27;hitc&#x27;, 0) + 1
+		if s[&#x27;hitc&#x27;] &gt;= max(int(comp.par.Hitevery.eval()), 1):
+			s[&#x27;hitc&#x27;] = 0
+			auto_step(comp)
+
+
+def extra_status(comp):
+	if comp.par.Auto.eval() in (&#x27;hit&#x27;, &#x27;beathit&#x27;) and not audio_on(comp):
+		return &#x27;no audio (Audio page): hits go by beats&#x27;
+	if comp.par.Auto.eval() != &#x27;off&#x27; and in_break(comp):
+		return &#x27;in break&#x27;
+	return &#x27;&#x27;
+
+
+def header_extra(comp, x, button):
+	a = comp.par.Auto.eval()
+	on = a != &#x27;off&#x27;
+	e, h = int(comp.par.Every.eval()), int(comp.par.Hitevery.eval())
+	beat = &#x27;%d beat%s&#x27; % (e, &#x27;&#x27; if e == 1 else &#x27;s&#x27;)
+	hit = &#x27;hit&#x27; if h == 1 else &#x27;%d hits&#x27; % h
+	t = &#x27;AUTO  &#x27; + {&#x27;beat&#x27;: beat, &#x27;hit&#x27;: hit, &#x27;beathit&#x27;: beat + &#x27; + &#x27; + hit}[a] if on else &#x27;AUTO&#x27;
+	brk = on and bool(comp.par.Inbreak.eval())
+	return button(x, t, &#x27;auto&#x27;, (AMB if brk else ACC) if on else BTN, INK if on else TXT)
+
+
+def cue_dim(comp, i):
+	return comp.par.Auto.eval() != &#x27;off&#x27; and not getattr(comp.par, &#x27;Use%d&#x27; % i).eval()
+
+
+def extra_look(comp):
+	return (comp.par.Auto.eval(), comp.par.Every.eval(), comp.par.Hitevery.eval(), comp.par.Inbreak.eval(),
+			tuple(getattr(comp.par, &#x27;Use%d&#x27; % i).eval() for i in range(1, NCUE + 1)))
+
+
+_tick_2 = tick
+
+
+def tick(comp, frame):
+	s = state(comp)
+	if auto_by(comp, &#x27;beat&#x27;):
+		every = float(comp.par.Every.eval())
+		k = math.floor(beats(comp) / every + 1e-6)
+		last = s.get(&#x27;ak&#x27;)
+		s[&#x27;ak&#x27;] = (every, k)
+		if last is not None and last[0] == every and last[1] != k and not in_break(comp):
+			auto_step(comp)
+	else:
+		s[&#x27;ak&#x27;] = None
+	if frame % 15 == 0:
+		put(comp.par.Inbreak, in_break(comp))
+	_tick_2(comp, frame)
+
+
+# ---- archivos
+def bank_dir(comp):
+	d = comp.par.Bankfolder.eval()
+	return d if d else os.path.join(os.path.expanduser(&#x27;~&#x27;), &#x27;Documents&#x27;, &#x27;l1vmet3s_av&#x27;, &#x27;cueCTRL&#x27;)
+
+
+def safe(name):
+	return re.sub(&#x27;[^A-Za-z0-9 _.()-]&#x27;, &#x27;_&#x27;, name).strip(&#x27; .&#x27;)
+
+
+def bank_menu(comp):
+	try:
+		f = sorted((x[:-5] for x in os.listdir(bank_dir(comp)) if x.lower().endswith(&#x27;.json&#x27;)), key=str.lower)
+	except OSError:
+		f = []
+	p = comp.par.Loadbank
+	names = [&#x27;pick&#x27;] + [&#x27;f%d&#x27; % i for i in range(len(f))]
+	labels = [&#x27;Load&#x27; + chr(8230)] + f
+	if list(p.menuNames) != names or list(p.menuLabels) != labels:
+		p.menuNames, p.menuLabels = names, labels
+	put(p, &#x27;pick&#x27;)
+
+
+def save_bank(comp):
+	name = safe(comp.par.Bankname.eval() or project.name.rsplit(&#x27;.toe&#x27;, 1)[0])
+	if not name or not bank(comp)[&#x27;cues&#x27;]:
+		put(comp.par.Bankinfo, &#x27;Nothing to save&#x27; if name else &#x27;Write a List Name&#x27;)
+		return
+	data = {&#x27;cueCTRL&#x27;: 1, &#x27;used&#x27;: used(comp),
+			&#x27;names&#x27;: {str(i): getattr(comp.par, &#x27;Name%d&#x27; % i).eval() for i in range(1, NCUE + 1)},
+			&#x27;use&#x27;: {str(i): bool(getattr(comp.par, &#x27;Use%d&#x27; % i).eval()) for i in range(1, NCUE + 1)},
+			&#x27;cues&#x27;: bank(comp)[&#x27;cues&#x27;], &#x27;decks&#x27;: bank(comp)[&#x27;decks&#x27;]}
+	try:
+		d = bank_dir(comp)
+		os.makedirs(d, exist_ok=True)
+		path = os.path.join(d, name + &#x27;.json&#x27;)
+		with open(path + &#x27;.tmp&#x27;, &#x27;w&#x27;, encoding=&#x27;utf-8&#x27;) as f:
+			json.dump(data, f, ensure_ascii=False, indent=1)
+		os.replace(path + &#x27;.tmp&#x27;, path)
+		put(comp.par.Bankinfo, &#x27;Saved %d cues: %s.json&#x27; % (len(data[&#x27;cues&#x27;]), name))
+	except Exception as e:
+		put(comp.par.Bankinfo, &#x27;Save error: %s&#x27; % e)
+	bank_menu(comp)
+
+
+def list_pars(comp):
+	ns = [&#x27;Cues&#x27;] + [a + str(i) for i in range(1, NCUE + 1) for a in (&#x27;Name&#x27;, &#x27;Use&#x27;)]
+	return [(n, getattr(comp.par, n).eval()) for n in ns]
+
+
+def load_bank(comp, name):
+	try:
+		with open(os.path.join(bank_dir(comp), name + &#x27;.json&#x27;), encoding=&#x27;utf-8&#x27;) as f:
+			data = json.load(f)
+		assert data.get(&#x27;cueCTRL&#x27;), &#x27;not a cueCTRL list&#x27;
+		cues = {str(int(k)): {str(n): int(v) for n, v in c.items()} for k, c in data[&#x27;cues&#x27;].items() if 1 &lt;= int(k) &lt;= NCUE}
+		dks = {str(n): dict(d) for n, d in data.get(&#x27;decks&#x27;, {}).items()}
+	except Exception as e:
+		put(comp.par.Bankinfo, &#x27;Load error: %s&#x27; % e)
+		return
+	cancel_wait(comp)
+	was = list_pars(comp)
+	b = bank(comp)
+	b[&#x27;cues&#x27;], b[&#x27;decks&#x27;] = cues, dks
+	last = max([int(k) for k in cues] or [1])
+	put(comp.par.Cues, max(min(int(data.get(&#x27;used&#x27;, last)), NCUE), last))
+	names, use = data.get(&#x27;names&#x27;, {}), data.get(&#x27;use&#x27;, {})
+	for i in range(1, NCUE + 1):
+		put(getattr(comp.par, &#x27;Name%d&#x27; % i), names.get(str(i), &#x27;&#x27;))
+		put(getattr(comp.par, &#x27;Use%d&#x27; % i), bool(use.get(str(i), True)))
+	write_bank(comp)
+	state(comp)[&#x27;loaded&#x27;] = (comp.op(&#x27;bank&#x27;).text, was)
+	set_current(comp, 0)
+	gone = sorted(set(n for c in cues.values() for n in c if ctrl(comp, n) is None))
+	msg = &#x27;Loaded %d cues: %s&#x27; % (len(cues), name)
+	if gone:
+		msg += &#x27; · not in this network: &#x27; + &#x27;, &#x27;.join(gone)
+	put(comp.par.Bankinfo, msg)
+	state(comp)[&#x27;note&#x27;] = &#x27;list loaded&#x27;
+	review(comp)
+
+
+_undo_1 = undo
+
+
+def undo(comp):
+	&quot;&quot;&quot;Deshacer la carga de una lista devuelve también los nombres, las casillas de Auto y el nº de cues.&quot;&quot;&quot;
+	l = state(comp).pop(&#x27;loaded&#x27;, None)
+	same = l is not None and l[0] == comp.op(&#x27;bank&#x27;).text
+	_undo_1(comp)
+	if same:
+		for n, v in l[1]:
+			put(getattr(comp.par, n), v)
+		review(comp)
+
+
+_on_change_1 = on_change
+
+
+def on_change(comp, par, prev):
+	n = par.name
+	if par.sequenceBlock is None and not par.readOnly:
+		if n == &#x27;Loadbank&#x27;:
+			v = par.eval()
+			if v != &#x27;pick&#x27;:
+				name = par.menuLabels[par.menuIndex]
+				par.val = &#x27;pick&#x27;
+				load_bank(comp, name)
+			return
+		if n == &#x27;Bankfolder&#x27;:
+			bank_menu(comp)
+			return
+		if n in (&#x27;Auto&#x27;, &#x27;Every&#x27;, &#x27;Hitevery&#x27;, &#x27;Order&#x27;, &#x27;Audio&#x27;, &#x27;Audiosource&#x27;, &#x27;Breakpause&#x27;) or (n.startswith(&#x27;Use&#x27;) and n[3:].isdigit()):
+			if n in (&#x27;Auto&#x27;, &#x27;Every&#x27;):
+				state(comp)[&#x27;ak&#x27;] = None
+			if n in (&#x27;Auto&#x27;, &#x27;Hitevery&#x27;):
+				state(comp)[&#x27;hitc&#x27;] = 0
+			review(comp)
+			return
+	_on_change_1(comp, par, prev)
+
+
+_on_pulse_1 = on_pulse
+
+
+def on_pulse(comp, par):
+	n = par.name
+	if n == &#x27;Savebank&#x27;:
+		save_bank(comp)
+	elif n == &#x27;Refreshbanks&#x27;:
+		bank_menu(comp)
+	elif n == &#x27;Openbanks&#x27;:
+		os.makedirs(bank_dir(comp), exist_ok=True)
+		os.startfile(bank_dir(comp))
+	else:
+		if n == &#x27;Resync&#x27;:
+			state(comp)[&#x27;ak&#x27;] = None
+		_on_pulse_1(comp, par)
+
+
+_on_start_2 = on_start
+
+
+def on_start(comp):
+	state(comp).pop(&#x27;ak&#x27;, None)
+	state(comp)[&#x27;hitc&#x27;] = 0
+	bank_menu(comp)
+	_on_start_2(comp)
+</pre></details><details class="fold src" id="src-start"><summary><code>start</code> <small>python · 31 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python"># start: al abrir el proyecto o soltar el .tox, y cada frame
+def onStart():
+	op(&#x27;util&#x27;).module.on_start(me.parent())
+	return
+
+def onCreate():
+	op(&#x27;util&#x27;).module.on_start(me.parent())
+	return
+
+def onExit():
+	return
+
+def onFrameStart(frame):
+	op(&#x27;util&#x27;).module.tick(me.parent(), frame)
+	return
+
+def onFrameEnd(frame):
+	return
+
+def onPlayStateChange(state):
+	return
+
+def onDeviceChange():
+	return
+
+def onProjectPreSave():
+	return
+
+def onProjectPostSave():
+	return
+</pre></details><details class="fold src" id="src-list_exec"><summary><code>list_exec</code> <small>python · 21 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python"># list_exec: pars del propio cueCTRL → util
+def onValueChange(par, prev):
+	op(&#x27;util&#x27;).module.on_change(me.parent(), par, prev)
+	return
+
+def onPulse(par):
+	op(&#x27;util&#x27;).module.on_pulse(me.parent(), par)
+	return
+
+def onExpressionChange(par, val, prev):
+	return
+
+def onExportChange(par, val, prev):
+	return
+
+def onEnableChange(par, val, prev):
+	return
+
+def onModeChange(par, val, prev):
+	return
+</pre></details><details class="fold src" id="src-thumbs_cb"><summary><code>thumbs_cb</code> <small>python · 13 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python"># thumbs: solo se procesa cuando cambia tile_size (pics)
+def onSetupParameters(scriptOp):
+	return
+
+def onPulse(par):
+	return
+
+def onCook(scriptOp):
+	c = scriptOp.parent()
+	c.op(&#x27;tile_size&#x27;)[&#x27;pics&#x27;].eval()
+	scriptOp.copyNumpyArray(c.op(&#x27;util&#x27;).module.atlas(c))
+	return
+</pre></details><details class="fold src" id="src-tile_click"><summary><code>tile_click</code> <small>python · 18 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python"># tile_click: un clic en el tile (fila de un cue, Store, Prev, Next)
+def onOffToOn(panelValue):
+	t = me.parent().op(&#x27;tile&#x27;)
+	op(&#x27;util&#x27;).module.tile_click(me.parent(), float(t.panel.u), float(t.panel.v))
+	return
+
+def whileOn(panelValue):
+	return
+
+def onOnToOff(panelValue):
+	return
+
+def whileOff(panelValue):
+	return
+
+def onValueChange(panelValue, prev):
+	return
+</pre></details><details class="fold src" id="src-tile_shader"><summary><code>tile_shader</code> <small>glsl · 29 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="glsl">// tile. Entrada 0 = rects (N x 3: fila 0 caja x0 y0 x1 y1 en px, y hacia abajo; fila 1 relleno, alfa 2 = miniatura nº r;
+// fila 2 tinta del texto). Entrada 1 = textos en blanco. Entrada 2 = atlas 8 x 16 de miniaturas. El último rect manda.
+uniform float uN;
+out vec4 fragColor;
+void main() {
+	vec2 R = uTDOutputInfo.res.zw;
+	vec2 p = vUV.st * R;
+	p.y = R.y - p.y;
+	vec3 c = vec3(0.024);
+	vec3 ink = vec3(0.96);
+	int n = int(uN + 0.5);
+	for (int i = 0; i &lt; n; i++) {
+		vec4 r = texelFetch(sTD2DInputs[0], ivec2(i, 0), 0);
+		if (p.x &gt;= r.x &amp;&amp; p.x &lt; r.z &amp;&amp; p.y &gt;= r.y &amp;&amp; p.y &lt; r.w) {
+			vec4 f = texelFetch(sTD2DInputs[0], ivec2(i, 1), 0);
+			vec4 k = texelFetch(sTD2DInputs[0], ivec2(i, 2), 0);
+			if (f.a &gt; 1.5) {
+				int j = int(f.r + 0.5) - 1;
+				vec2 q = (p - r.xy) / (r.zw - r.xy);
+				q = clamp(vec2(q.x, 1.0 - q.y), 0.006, 0.994);
+				c = textureLod(sTD2DInputs[2], (vec2(float(j - (j / 8) * 8), float(j / 8)) + q) / vec2(8.0, 16.0), 0.0).rgb;
+			} else if (f.a &gt; 0.0) c = f.rgb;
+			if (k.a &gt; 0.0) ink = k.rgb;
+		}
+	}
+	c = mix(c, ink, texture(sTD2DInputs[1], vUV.st).a);
+	fragColor = TDOutputSwizzle(vec4(c, 1.0));
+}
+</pre></details><details class="fold src" id="src-tile_data_cb"><summary><code>tile_data_cb</code> <small>python · 13 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python"># tile_data: solo se procesa cuando cambia tile_size (tick)
+def onSetupParameters(scriptOp):
+	return
+
+def onPulse(par):
+	return
+
+def onCook(scriptOp):
+	c = scriptOp.parent()
+	c.op(&#x27;tile_size&#x27;)[&#x27;tick&#x27;].eval()
+	scriptOp.copyNumpyArray(c.op(&#x27;util&#x27;).module.tile_array(c))
+	return
+</pre></details></div>
+<div><p class="esn"><span data-l="ca" lang="ca">Aquesta part és en castellà.</span><span data-l="es" lang="es"></span><span data-l="en" lang="en">This part is in Spanish.</span></p>
+<details class="fold "><summary>Decisiones de diseño</summary><div class="in md"><ul><li><b>Módulo aparte</b>, no una ampliación de sceneCTRL: sceneCTRL sigue siendo «un módulo, sus escenas».</li><li><b>Referencia, no copia</b>: el cue guarda el número de escena.</li><li><b>Escena 0 = no se toca</b>: un cue puede cambiar solo una parte.</li><li><b>Quantize propio</b>: el de cada sceneCTRL se ignora para que no entren desfasados.</li><li><b>La lista de sceneCTRL se mantiene sola</b>: no hay que añadirlos a mano; Include los saca de los cues.</li><li><b>Con Audio Hit y sin audio, va por beats</b> (nunca parado), y el Status lo dice.</li><li><b>Casillas de Auto en la página Auto</b>, no en Names: re-ejecutar build1 no las borra.</li></ul></div></details>
+<details class="fold "><summary>Lo que falló y cómo se arregló</summary><div class="in md"><div class="table-wrap"><table><thead><tr><th>Síntoma</th><th>Causa</th><th>Solución</th></tr></thead><tbody><tr><td>Una edición a mano de la escena de un cue se perdía a veces</td><td>La revisión periódica reescribía la página Modules antes de que el Parameter Execute avisara</td><td>La revisión periódica solo refresca los pars de solo lectura</td></tr><tr><td>La carga de una lista no se podía deshacer del todo</td><td>Undo solo devolvía el banco</td><td>Undo de una carga restaura también nombres, casillas de Auto y nº de cues</td></tr></tbody></table></div></div></details>
+<details class="fold "><summary>Cuánto cuesta</summary><div class="in md"><p>Medido con dos sceneCTRL y módulos ligeros.</p>
+<div class="table-wrap"><table><thead><tr><th>Qué</th><th>Medido</th></tr></thead><tbody><tr><td>Tick (con la revisión cada 30 frames)</td><td>~16 µs de media</td></tr><tr><td>Lanzar un cue</td><td>~4 ms, una vez (lo que tarde cada módulo en rehacerse es suyo)</td></tr><tr><td>Redibujar el tile</td><td>7–9 ms con la GPU; en reposo no se redibuja</td></tr><tr><td>Mirar si hay que redibujar</td><td>0,14 ms cada 15 frames</td></tr></tbody></table></div></div></details>
+</div>
+</div></section>
+<div class="pn"><a class="r-ctrl" href="sceneCTRL.html">← sceneCTRL</a><a class="r-ctrl" href="setupCTRL.html">setupCTRL →</a></div></div></div></div>
+<script type="application/json" id="mod-data">{"name":"cueCTRL","ver":"1.0.0","pages":[{"page":"Cues","pars":[{"n":"Cue","l":"Cue","s":"Int","t":"Cue","d":0,"r":[0.0,16.0]},{"n":"Cues","l":"Cues Used","s":"Int","t":"Cues","d":8,"r":[1.0,16.0]},{"n":"Prev","l":"Prev","s":"Pulse","t":"Prev","sec":1},{"n":"Next","l":"Next","s":"Pulse","t":"Next"},{"n":"Go1","l":"Cue 1","s":"Pulse","t":"Go1","sec":1},{"n":"Go2","l":"Cue 2","s":"Pulse","t":"Go2"},{"n":"Go3","l":"Cue 3","s":"Pulse","t":"Go3"},{"n":"Go4","l":"Cue 4","s":"Pulse","t":"Go4"},{"n":"Go5","l":"Cue 5","s":"Pulse","t":"Go5"},{"n":"Go6","l":"Cue 6","s":"Pulse","t":"Go6"},{"n":"Go7","l":"Cue 7","s":"Pulse","t":"Go7"},{"n":"Go8","l":"Cue 8","s":"Pulse","t":"Go8"},{"n":"Go9","l":"Cue 9","s":"Pulse","t":"Go9"},{"n":"Go10","l":"Cue 10","s":"Pulse","t":"Go10"},{"n":"Go11","l":"Cue 11","s":"Pulse","t":"Go11"},{"n":"Go12","l":"Cue 12","s":"Pulse","t":"Go12"},{"n":"Go13","l":"Cue 13","s":"Pulse","t":"Go13"},{"n":"Go14","l":"Cue 14","s":"Pulse","t":"Go14"},{"n":"Go15","l":"Cue 15","s":"Pulse","t":"Go15"},{"n":"Go16","l":"Cue 16","s":"Pulse","t":"Go16"},{"n":"Store","l":"Store (then press a Cue)","s":"Toggle","t":"Store","sec":1,"d":false},{"n":"Update","l":"Store in Current Cue","s":"Pulse","t":"Update"},{"n":"Storenew","l":"Store in Next Empty Cue","s":"Pulse","t":"Storenew"},{"n":"Clearcue","l":"Clear Current Cue","s":"Pulse","t":"Clearcue"},{"n":"Undo","l":"Undo Last Change","s":"Pulse","t":"Undo"},{"n":"Info","l":"Status","s":"Str","t":"Info","ro":1,"sec":1,"d":"No sceneCTRL found in this network"}]},{"page":"Modules","pars":[{"n":"Deck","l":"sceneCTRL","s":"Sequence","t":"Deck"},{"n":"Deck0module","l":"Controls","s":"Str","t":"Deck0module","ro":1,"blk":1,"d":"No sceneCTRL found"},{"n":"Deck0scene","l":"Scene in this Cue (0 = leave)","s":"Int","t":"Deck0scene","blk":1,"d":0,"r":[0.0,16.0]},{"n":"Deck0scenename","l":"Scene Name","s":"Str","t":"Deck0scenename","ro":1,"blk":1,"d":""},{"n":"Deck0alias","l":"Alias","s":"Str","t":"Deck0alias","blk":1,"d":""},{"n":"Deck0use","l":"Include","s":"Toggle","t":"Deck0use","blk":1,"d":true}]},{"page":"Names","pars":[{"n":"Name1","l":"Cue 1","s":"Str","t":"Name1","d":""},{"n":"Name2","l":"Cue 2","s":"Str","t":"Name2","d":""},{"n":"Name3","l":"Cue 3","s":"Str","t":"Name3","d":""},{"n":"Name4","l":"Cue 4","s":"Str","t":"Name4","d":""},{"n":"Name5","l":"Cue 5","s":"Str","t":"Name5","d":""},{"n":"Name6","l":"Cue 6","s":"Str","t":"Name6","d":""},{"n":"Name7","l":"Cue 7","s":"Str","t":"Name7","d":""},{"n":"Name8","l":"Cue 8","s":"Str","t":"Name8","d":""},{"n":"Name9","l":"Cue 9","s":"Str","t":"Name9","d":""},{"n":"Name10","l":"Cue 10","s":"Str","t":"Name10","d":""},{"n":"Name11","l":"Cue 11","s":"Str","t":"Name11","d":""},{"n":"Name12","l":"Cue 12","s":"Str","t":"Name12","d":""},{"n":"Name13","l":"Cue 13","s":"Str","t":"Name13","d":""},{"n":"Name14","l":"Cue 14","s":"Str","t":"Name14","d":""},{"n":"Name15","l":"Cue 15","s":"Str","t":"Name15","d":""},{"n":"Name16","l":"Cue 16","s":"Str","t":"Name16","d":""}]},{"page":"Timing","pars":[{"n":"Quantize","l":"Pads Wait for","s":"Menu","t":"Quantize","d":"now","m":["Nothing (now)","Next Beat","Next Bar","Next 4 Bars"],"mn":["now","1","4","16"]},{"n":"Sync","l":"Tempo Sync","s":"Menu","t":"Sync","d":"timeline","m":["Timeline (project tempo)","Manual BPM"],"mn":["timeline","manual"]},{"n":"Bpm","l":"Manual BPM","s":"Float","t":"Bpm","d":120.0,"r":[40.0,240.0]},{"n":"Resync","l":"Resync","s":"Pulse","t":"Resync"}]},{"page":"Auto","pars":[{"n":"Auto","l":"Auto Change","s":"Menu","t":"Auto","d":"off","m":["Off","On Beat","On Audio Hit","On Beat + Audio Hit"],"mn":["off","beat","hit","beathit"]},{"n":"Every","l":"Every (beats)","s":"Menu","t":"Every","d":"16","m":["1","2","4","8","16","32","64"],"mn":["1","2","4","8","16","32","64"]},{"n":"Hitevery","l":"Every N Hits","s":"Int","t":"Hitevery","d":4,"r":[1.0,32.0]},{"n":"Order","l":"Order","s":"Menu","t":"Order","d":"sequential","m":["Sequential","Ping-Pong","Random (no repeat)"],"mn":["sequential","pingpong","random"]},{"n":"Use1","l":"Cue 1 in Auto","s":"Toggle","t":"Use1","sec":1,"d":true},{"n":"Use2","l":"Cue 2 in Auto","s":"Toggle","t":"Use2","d":true},{"n":"Use3","l":"Cue 3 in Auto","s":"Toggle","t":"Use3","d":true},{"n":"Use4","l":"Cue 4 in Auto","s":"Toggle","t":"Use4","d":true},{"n":"Use5","l":"Cue 5 in Auto","s":"Toggle","t":"Use5","d":true},{"n":"Use6","l":"Cue 6 in Auto","s":"Toggle","t":"Use6","d":true},{"n":"Use7","l":"Cue 7 in Auto","s":"Toggle","t":"Use7","d":true},{"n":"Use8","l":"Cue 8 in Auto","s":"Toggle","t":"Use8","d":true},{"n":"Use9","l":"Cue 9 in Auto","s":"Toggle","t":"Use9","d":true},{"n":"Use10","l":"Cue 10 in Auto","s":"Toggle","t":"Use10","d":true},{"n":"Use11","l":"Cue 11 in Auto","s":"Toggle","t":"Use11","d":true},{"n":"Use12","l":"Cue 12 in Auto","s":"Toggle","t":"Use12","d":true},{"n":"Use13","l":"Cue 13 in Auto","s":"Toggle","t":"Use13","d":true},{"n":"Use14","l":"Cue 14 in Auto","s":"Toggle","t":"Use14","d":true},{"n":"Use15","l":"Cue 15 in Auto","s":"Toggle","t":"Use15","d":true},{"n":"Use16","l":"Cue 16 in Auto","s":"Toggle","t":"Use16","d":true}]},{"page":"Audio","pars":[{"n":"Audio","l":"Enable","s":"Toggle","t":"Audio","d":false},{"n":"Audiosource","l":"Source","s":"Menu","t":"Audiosource","sec":1,"d":"input","m":["Input (in1)","audioCTRL (no cable)"],"mn":["input","ctrl"]},{"n":"Audioctrl","l":"audioCTRL (empty = first found)","s":"StrMenu","t":"Audioctrl","d":"","m":["audioCTRL"],"mn":["audioCTRL"]},{"n":"Audioinput","l":"Input Type","s":"Menu","t":"Audioinput","d":"auto","m":["Auto","Level (0-1)","Raw Audio"],"mn":["auto","level","raw"]},{"n":"Audiochan","l":"Channel (empty = all / level)","s":"Str","t":"Audiochan","d":""},{"n":"Lowsplit","l":"Low / Mid Split (Hz)","s":"Float","t":"Lowsplit","sec":1,"d":200.0,"r":[40.0,1000.0]},{"n":"Highsplit","l":"Mid / High Split (Hz)","s":"Float","t":"Highsplit","d":2500.0,"r":[500.0,12000.0]},{"n":"Audiogain","l":"Gain (raw)","s":"Float","t":"Audiogain","d":2.0,"r":[0.0,20.0]},{"n":"Lowtrim","l":"Low Trim","s":"Float","t":"Lowtrim","sec":1,"d":1.0,"r":[0.0,4.0]},{"n":"Midtrim","l":"Mid Trim","s":"Float","t":"Midtrim","d":1.0,"r":[0.0,4.0]},{"n":"Hightrim","l":"High Trim","s":"Float","t":"Hightrim","d":1.0,"r":[0.0,4.0]},{"n":"Audiogate","l":"Gate","s":"Float","t":"Audiogate","d":0.02,"r":[0.0,0.5]},{"n":"Audiolag","l":"Smooth (s)","s":"Float","t":"Audiolag","d":0.08,"r":[0.0,1.0]},{"n":"Hitband","l":"Hit Band","s":"Menu","t":"Hitband","sec":1,"d":"low","m":["Low","Mid","High","Full"],"mn":["low","mid","high","full"]},{"n":"Hitlevel","l":"Hit Level","s":"Float","t":"Hitlevel","d":0.5,"r":[0.0,1.0]},{"n":"Breakpause","l":"Pause in Breaks","s":"Toggle","t":"Breakpause","sec":1,"d":false},{"n":"Breaktime","l":"Break After (s without hits)","s":"Float","t":"Breaktime","d":2.0,"r":[0.25,16.0]},{"n":"Breakdrop","l":"Fire on Return","s":"Toggle","t":"Breakdrop","d":true},{"n":"Inbreak","l":"In Break","s":"Toggle","t":"Inbreak","ro":1,"d":false},{"n":"Levellow","l":"Level Low","s":"Float","t":"Levellow","ro":1,"sec":1,"e":1,"r":[0.0,1.0]},{"n":"Levelmid","l":"Level Mid","s":"Float","t":"Levelmid","ro":1,"e":1,"r":[0.0,1.0]},{"n":"Levelhigh","l":"Level High","s":"Float","t":"Levelhigh","ro":1,"e":1,"r":[0.0,1.0]},{"n":"Levelfull","l":"Level Full","s":"Float","t":"Levelfull","ro":1,"e":1,"r":[0.0,1.0]},{"n":"Hits","l":"Hits","s":"Int","t":"Hits","ro":1,"d":0,"r":[0.0,1.0]}]},{"page":"Files","pars":[{"n":"Bankname","l":"List Name (empty = project)","s":"Str","t":"Bankname","d":""},{"n":"Savebank","l":"Save List","s":"Pulse","t":"Savebank"},{"n":"Loadbank","l":"Load List","s":"Menu","t":"Loadbank","sec":1,"d":"pick","m":["Load…"],"mn":["pick"]},{"n":"Bankfolder","l":"Folder (empty = Documents)","s":"Folder","t":"Bankfolder","sec":1,"d":""},{"n":"Openbanks","l":"Open Folder","s":"Pulse","t":"Openbanks"},{"n":"Refreshbanks","l":"Refresh List","s":"Pulse","t":"Refreshbanks"},{"n":"Bankinfo","l":"Info","s":"Str","t":"Bankinfo","ro":1,"sec":1,"d":""}]},{"page":"About","pars":[{"n":"Version","l":"Version","s":"Str","t":"Version","ro":1,"d":"1.0.0"},{"n":"Module","l":"Module","s":"Str","t":"Module","ro":1,"d":"cueCTRL · Módulo 72 · CTRL"},{"n":"Docs","l":"Docs","s":"Str","t":"Docs","ro":1,"d":"docs/modulos/cueCTRL_documentacion.md"},{"n":"Author","l":"Author","s":"Str","t":"Author","ro":1,"sec":1,"d":"l1vmet3s.av"},{"n":"License","l":"License","s":"Str","t":"License","ro":1,"d":"CC BY 4.0 · Creative Commons Attribution 4.0 International"},{"n":"Attribution","l":"Attribution","s":"Str","t":"Attribution","ro":1,"d":"cueCTRL 1.0.0 by l1vmet3s.av, CC BY 4.0"},{"n":"Licenseurl","l":"License URL","s":"Str","t":"Licenseurl","ro":1,"d":"https://creativecommons.org/licenses/by/4.0/"}]}],"net":[{"n":"hit","ty":"constantCHOP","f":"CHOP","x":100,"y":-650,"w":130,"h":90,"e":[["rate","me.time.rate"],["autoexportroot","parent()"]]},{"n":"in1","ty":"inCHOP","f":"CHOP","x":-600,"y":-1000,"w":130,"h":90,"e":[["autoexportroot","parent()"]]},{"n":"bank","ty":"textDAT","f":"DAT","x":-600,"y":450,"w":130,"h":90},{"n":"out1","ty":"outCHOP","f":"CHOP","x":50,"y":0,"w":130,"h":90,"i":["null_out"],"e":[["autoexportroot","parent()"]]},{"n":"tile","ty":"containerCOMP","f":"COMP","x":1175,"y":100,"w":160,"h":130,"e":[["w","op('tile_size')['w']"],["h","op('tile_size')['h']"],["resizecomp","me"],["repocomp","me"]],"rf":["null_tile","/sys/drag","/sys/drop","./out1"]},{"n":"util","ty":"textDAT","f":"DAT","x":-600,"y":300,"w":130,"h":90},{"n":"start","ty":"executeDAT","f":"DAT","x":-600,"y":0,"w":130,"h":90,"e":[["fromop","parent()"]]},{"n":"state","ty":"constantCHOP","f":"CHOP","x":-300,"y":0,"w":130,"h":90,"e":[["rate","me.time.rate"],["autoexportroot","parent()"]]},{"n":"am_cfg","ty":"tableDAT","f":"DAT","x":100,"y":-800,"w":130,"h":90},{"n":"am_lag","ty":"lagCHOP","f":"CHOP","x":-425,"y":-800,"w":130,"h":90,"i":["am_levels"],"e":[["lag1","parent().par.Audiolag"],["lag2","parent().par.Audiolag"],["autoexportroot","parent()"]]},{"n":"am_low","ty":"audiofilterCHOP","f":"CHOP","x":-75,"y":-900,"w":130,"h":90,"i":["am_mono"],"e":[["cutofffrequency","parent().par.Lowsplit"],["autoexportroot","parent()"]]},{"n":"am_mid","ty":"audiofilterCHOP","f":"CHOP","x":100,"y":-1000,"w":130,"h":90,"i":["am_midhp"],"e":[["cutofffrequency","parent().par.Highsplit"],["autoexportroot","parent()"]]},{"n":"am_rms","ty":"analyzeCHOP","f":"CHOP","x":450,"y":-1000,"w":130,"h":90,"i":["am_merge"],"e":[["autoexportroot","parent()"]]},{"n":"thumbs","ty":"scriptTOP","f":"TOP","x":650,"y":300,"w":130,"h":90,"rf":["thumbs_cb"]},{"n":"am_high","ty":"audiofilterCHOP","f":"CHOP","x":-75,"y":-1100,"w":130,"h":90,"i":["am_mono"],"e":[["cutofffrequency","parent().par.Highsplit"],["autoexportroot","parent()"]]},{"n":"am_mono","ty":"mathCHOP","f":"CHOP","x":-250,"y":-1000,"w":130,"h":90,"i":["am_select"],"e":[["autoexportroot","parent()"]]},{"n":"am_hitin","ty":"constantCHOP","f":"CHOP","x":-600,"y":-650,"w":130,"h":90,"e":[["const0value","op('audiomod').module.hit_in(parent())"],["rate","me.time.rate"],["autoexportroot","parent()"]]},{"n":"am_level","ty":"nullCHOP","f":"CHOP","x":-250,"y":-800,"w":130,"h":90,"i":["am_lag"],"e":[["autoexportroot","parent()"]]},{"n":"am_merge","ty":"mergeCHOP","f":"CHOP","x":275,"y":-1000,"w":130,"h":90,"i":["am_low","am_mid","am_high","am_mono"],"e":[["autoexportroot","parent()"]]},{"n":"am_midhp","ty":"audiofilterCHOP","f":"CHOP","x":-75,"y":-1000,"w":130,"h":90,"i":["am_mono"],"e":[["cutofffrequency","parent().par.Lowsplit"],["autoexportroot","parent()"]]},{"n":"audiomod","ty":"textDAT","f":"DAT","x":-425,"y":450,"w":130,"h":90},{"n":"libclock","ty":"textDAT","f":"DAT","x":-425,"y":300,"w":130,"h":90},{"n":"null_out","ty":"nullCHOP","f":"CHOP","x":-125,"y":0,"w":130,"h":90,"i":["state"],"e":[["autoexportroot","parent()"]]},{"n":"tile_txt","ty":"textTOP","f":"TOP","x":475,"y":100,"w":130,"h":90,"e":[["resolutionw","op('tile_size')['w']"],["resolutionh","op('tile_size')['h']"]],"rf":["tile_spec"]},{"n":"am_levels","ty":"constantCHOP","f":"CHOP","x":-600,"y":-800,"w":130,"h":90,"e":[["const0value","op('audiomod').module.gated(parent(), 0)"],["rate","me.time.rate"],["autoexportroot","parent()"],["const1value","op('audiomod').module.gated(parent(), 1)"],["const2value","op('audiomod').module.gated(parent(), 2)"],["const3value","op('audiomod').module.gated(parent(), 3)"]]},{"n":"am_select","ty":"selectCHOP","f":"CHOP","x":-425,"y":-1000,"w":130,"h":90,"i":["in1"],"e":[["channames","parent().par.Audiochan.eval().strip() or '*'"],["autoexportroot","parent()"]]},{"n":"list_exec","ty":"parameterexecuteDAT","f":"DAT","x":-600,"y":150,"w":130,"h":90,"e":[["fromop","parent()"]],"rf":[".."]},{"n":"null_tile","ty":"nullTOP","f":"TOP","x":1000,"y":100,"w":130,"h":90,"i":["tile_glsl"]},{"n":"thumbs_cb","ty":"textDAT","f":"DAT","x":650,"y":430,"w":130,"h":90,"dk":"thumbs"},{"n":"tile_data","ty":"scriptTOP","f":"TOP","x":475,"y":300,"w":130,"h":90,"rf":["tile_data_cb"]},{"n":"tile_glsl","ty":"glslTOP","f":"TOP","x":825,"y":100,"w":130,"h":90,"i":["tile_data","tile_txt","thumbs"],"e":[["vec0valuex","op('tile_size')['n']"],["resolutionw","op('tile_size')['w']"],["resolutionh","op('tile_size')['h']"]],"rf":["tile_shader"]},{"n":"tile_size","ty":"constantCHOP","f":"CHOP","x":300,"y":300,"w":130,"h":90,"e":[["rate","me.time.rate"],["autoexportroot","parent()"]]},{"n":"tile_spec","ty":"tableDAT","f":"DAT","x":300,"y":100,"w":130,"h":90},{"n":"am_hitnull","ty":"nullCHOP","f":"CHOP","x":-250,"y":-650,"w":130,"h":90,"i":["am_hitlogic"],"e":[["cooktype","'always' if parent().par.Audio else 'selective'"],["autoexportroot","parent()"]]},{"n":"tile_click","ty":"panelexecuteDAT","f":"DAT","x":1175,"y":-50,"w":130,"h":90,"e":[["fromop","parent()"]],"rf":["tile"]},{"n":"am_exec_hit","ty":"chopexecuteDAT","f":"DAT","x":-75,"y":-650,"w":130,"h":90,"e":[["fromop","parent()"]],"rf":["am_hitnull"]},{"n":"am_hitlogic","ty":"logicCHOP","f":"CHOP","x":-425,"y":-650,"w":130,"h":90,"i":["am_hitin"],"e":[["autoexportroot","parent()"]]},{"n":"tile_shader","ty":"textDAT","f":"DAT","x":825,"y":230,"w":130,"h":90,"dk":"tile_glsl"},{"n":"tile_data_cb","ty":"textDAT","f":"DAT","x":475,"y":430,"w":130,"h":90,"dk":"tile_data"},{"n":"am_param_exec","ty":"parameterexecuteDAT","f":"DAT","x":-75,"y":-800,"w":130,"h":90,"e":[["fromop","parent()"]],"rf":[".."]}],"notes":{"Cue":"Cue actual; moverlo lanza ese cue (para un encoder o fader). 0 = ninguno [0 – 16]","Cues":"Cuántas filas enseña el tile y recorren Prev / Next / Auto [1 – 16]","Prev":"Cue guardado anterior, en ciclo","Next":"Cue guardado siguiente, en ciclo","Go1":"Lanzar ese cue; con Store encendido, guardar en él. Es lo que se mapea a un pad","Go2":"Igual, cue 2","Go3":"Igual, cue 3","Go4":"Igual, cue 4","Go5":"Igual, cue 5","Go6":"Igual, cue 6","Go7":"Igual, cue 7","Go8":"Igual, cue 8","Go9":"Igual, cue 9","Go10":"Igual, cue 10","Go11":"Igual, cue 11","Go12":"Igual, cue 12","Go13":"Igual, cue 13","Go14":"Igual, cue 14","Go15":"Igual, cue 15","Go16":"Igual, cue 16","Store":"Encendido: el siguiente pad o clic guarda en ese cue la escena actual de cada sceneCTRL","Update":"Guarda en el cue actual las escenas de ahora","Storenew":"Guarda en el primer cue vacío","Clearcue":"Borra el cue actual","Undo":"Deshace el último guardado, borrado, edición o carga","Info":"Cue, avisos (espera, Auto de un sceneCTRL, sin audio, break) y recuento","Deck":"Un bloque por cada sceneCTRL de la red","Deck0module":"El módulo que controla y el nombre del sceneCTRL","Deck0scene":"Escena de ese sceneCTRL en el cue actual (0 = no se toca). Editarlo no lanza nada [0 – 16]","Deck0scenename":"Nombre de la escena","Deck0alias":"Nombre propio para la columna del tile","Deck0use":"Apagado: los cues no lo tocan","Name1":"Nombre del cue en el tile","Name2":"Nombre del cue 2","Name3":"Nombre del cue 3","Name4":"Nombre del cue 4","Name5":"Nombre del cue 5","Name6":"Nombre del cue 6","Name7":"Nombre del cue 7","Name8":"Nombre del cue 8","Name9":"Nombre del cue 9","Name10":"Nombre del cue 10","Name11":"Nombre del cue 11","Name12":"Nombre del cue 12","Name13":"Nombre del cue 13","Name14":"Nombre del cue 14","Name15":"Nombre del cue 15","Name16":"Nombre del cue 16","Quantize":"El pad o el clic espera al siguiente beat, compás o 4 compases. Otro pad sustituye al que espera; el mismo lo cancela [Nothing (now) / Next Beat / Next Bar / Next 4 Bars]","Sync":"Timeline = el reloj común de la librería [Timeline (project tempo) / Manual BPM]","Bpm":"Tempo propio con Sync Manual [40 – 240]","Resync":"Pone el «1» ahora","Auto":"Cambio automático: cada N beats, cada N golpes o los dos [Off / On Beat / On Audio Hit / On Beat + Audio Hit]","Every":"Cada cuántos beats [1 / 2 / 4 / 8 / 16 / 32 / 64]","Hitevery":"Cada cuántos golpes [1 – 32]","Order":"En orden, ida y vuelta o al azar sin repetir el actual [Sequential / Ping-Pong / Random (no repeat)]","Use1":"Apagado: Auto no elige ese cue; a mano sí se puede","Use2":"Igual, cue 2","Use3":"Igual, cue 3","Use4":"Igual, cue 4","Use5":"Igual, cue 5","Use6":"Igual, cue 6","Use7":"Igual, cue 7","Use8":"Igual, cue 8","Use9":"Igual, cue 9","Use10":"Igual, cue 10","Use11":"Igual, cue 11","Use12":"Igual, cue 12","Use13":"Igual, cue 13","Use14":"Igual, cue 14","Use15":"Igual, cue 15","Use16":"Igual, cue 16","Audio":"Off: los slots de audio dejan el par tal cual; los modos de golpe vuelven a beats","Audiosource":"Input (in N) / audioCTRL (no cable)","Audioctrl":"Menú vivo: hermanos primero, después el resto del proyecto","Audioinput":"Auto (Raw si &gt; 1 kHz) / Level (0-1) / Raw Audio","Audiochan":"Con Level: canal del nivel; <code>band1..3<\/code> se usan si existen","Lowsplit":"Solo Raw","Highsplit":"Solo Raw","Audiogain":"Solo Raw; × compensación interna por banda (1 / 2,5 / 10 / 1)","Lowtrim":"Por banda, también con audioCTRL","Midtrim":"Por banda, también con audioCTRL","Hightrim":"Por banda, también con audioCTRL","Audiogate":"Por debajo, 0; encima se reescala a 0..1","Audiolag":"Lag de subida y bajada","Hitlevel":"Umbral del golpe (mínimo 0,12 s entre golpes)","Breakpause":"Opcional: Off = sigue a beat siempre","Breaktime":"0,25–16","Breakdrop":"El primer golpe tras el break cambia al momento","Inbreak":"Se actualiza una vez por beat","Levellow":"Rango 0–1.","Levelmid":"Rango 0–1.","Levelhigh":"Rango 0–1.","Levelfull":"Rango 0–1.","Hits":"Nº de golpes","Bankname":"Nombre del archivo (vacío = el del proyecto)","Savebank":"Guarda cues, nombres, alias y casillas en un .json","Loadbank":"Carga una lista de la carpeta [Load…]","Bankfolder":"Vacía = Documentos/l1vmet3s_av/cueCTRL","Openbanks":"Abre la carpeta","Refreshbanks":"Vuelve a leer la carpeta","Bankinfo":"Resultado del último guardado o carga","Version":"Versión del módulo","Module":"Nombre original del módulo","Docs":"Solo lectura","Author":"Firma","License":"Puedes usarlo, cambiarlo y compartirlo citando a l1vmet3s.av","Attribution":"Texto para citar","Licenseurl":"La licencia entera"},"types":{"analyzeCHOP":["Resumeix molts valors en un: mitjana, màxim, potència.","Resume muchos valores en uno: media, máximo, potencia.","Sums up many values into one: average, maximum, power."],"audiofilterCHOP":["Deixa passar una part del so: greus, mitjos o aguts.","Deja pasar una parte del sonido: graves, medios o agudos.","Lets part of the sound through: lows, mids or highs."],"chopexecuteDAT":["Executa Python quan canvia un canal: el cop d'un beat, per exemple.","Ejecuta Python cuando cambia un canal: el golpe de un beat, por ejemplo.","Runs Python when a channel changes: a beat hit, for instance."],"constantCHOP":["Números fixos o calculats amb una expressió.","Números fijos o calculados con una expresión.","Fixed numbers, or numbers computed by an expression."],"containerCOMP":["Un tros d'interfície.","Un trozo de interfaz.","A piece of interface."],"executeDAT":["Executa Python al començament o al final de cada frame, o en carregar.","Ejecuta Python al principio o al final de cada frame, o al cargar.","Runs Python at the start or end of each frame, or on load."],"glslTOP":["Un shader: un petit programa que s'executa per a cada píxel a la GPU.","Un shader: un pequeño programa que se ejecuta para cada píxel en la GPU.","A shader: a small program run for every pixel on the GPU."],"inCHOP":["Entrada de números del mòdul.","Entrada de números del módulo.","The module's number input."],"lagCHOP":["Suavitza un senyal: atac i caiguda.","Suaviza una señal: ataque y caída.","Smooths a signal: attack and release."],"logicCHOP":["Converteix un valor en 0 o 1 segons un llindar.","Convierte un valor en 0 o 1 según un umbral.","Turns a value into 0 or 1 by a threshold."],"mathCHOP":["Opera amb canals: multiplica, suma, canvia de rang.","Opera con canales: multiplica, suma, cambia de rango.","Operates on channels: multiplies, adds, remaps."],"mergeCHOP":["Ajunta canals de diversos CHOP.","Junta canales de varios CHOP.","Joins channels from several CHOPs."],"nullCHOP":["No fa res: és el punt net d'on llegeixen els altres.","No hace nada: es el punto limpio de donde leen los demás.","Does nothing: it's the clean point others read from."],"nullTOP":["No fa res: el punt net d'on llegeixen els altres.","No hace nada: el punto limpio de donde leen los demás.","Does nothing: the clean point others read from."],"outCHOP":["Sortida de números del mòdul.","Salida de números del módulo.","The module's number output."],"panelexecuteDAT":["Executa Python quan es toca una interfície.","Ejecuta Python cuando se toca una interfaz.","Runs Python when an interface is touched."],"parameterexecuteDAT":["Executa Python quan canvia un paràmetre del panell.","Ejecuta Python cuando cambia un parámetro del panel.","Runs Python when a panel parameter changes."],"scriptTOP":["Una imatge calculada amb numpy: gairebé sempre dades.","Una imagen calculada con numpy: casi siempre datos.","An image computed with numpy: nearly always data."],"selectCHOP":["Tria canals d'un altre CHOP.","Elige canales de otro CHOP.","Picks channels from another CHOP."],"tableDAT":["Una taula de files i columnes.","Una tabla de filas y columnas.","A table of rows and columns."],"textDAT":["Text: codi Python, un shader o una nota.","Texto: código Python, un shader o una nota.","Text: Python code, a shader or a note."],"textTOP":["Dibuixa text com a imatge.","Dibuja texto como imagen.","Draws text as an image."]}}</script>
+</main>
+<div class="wrap"><footer><span>l1vmet3s.av · <a href="https://www.instagram.com/l1vmet3s.av">Instagram</a> · <a href="https://github.com/l1vmet3s/touchdesigner">GitHub</a></span><span class="cc"><b>CC BY 4.0</b> <span data-l="ca" lang="ca"><a href="https://creativecommons.org/licenses/by/4.0/deed.ca">Creative Commons Reconeixement 4.0</a></span><span data-l="es" lang="es"><a href="https://creativecommons.org/licenses/by/4.0/deed.es">Creative Commons Reconocimiento 4.0</a></span><span data-l="en" lang="en"><a href="https://creativecommons.org/licenses/by/4.0/deed.en">Creative Commons Attribution 4.0</a></span></span></footer></div>
+<script src="docs.js"></script>
+</body>
+</html>
