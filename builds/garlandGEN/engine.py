@@ -541,11 +541,11 @@ CABLE_ROWS = 128       # 128 × 1024 = 131 072 puntos de cable
 
 def pack(res):
 	"""res de trace() → dict(bulbs (12, 1024, 4), cable (128, 1024, 4), nbulbs, ncable, truncated).
-	bulbs: filas 0-5 = x, y, nx, ny; filas 6-11 = u, tira, nº en la tira, azar. cable: x, y, tipo, empieza (1 = 1.er punto)."""
-	bulbs = np.zeros((BULB_ROWS * 2, 1024, 4), np.float32)
+	bulbs: filas 0-5 = x, y, nx, ny; filas 6-11 = u, tira, nº en la tira, azar. cable: x, y, longitud recorrida, empieza (1 = 1.er punto)."""
+	bulbs = np.zeros((BULB_ROWS * 3, 1024, 4), np.float32)
 	cable = np.zeros((CABLE_ROWS, 1024, 4), np.float32)
 	if res is None:
-		return dict(bulbs=bulbs, cable=cable, nbulbs=0, ncable=0, truncated=False)
+		return dict(bulbs=bulbs, cable=cable, nbulbs=0, ncable=0, truncated=False, box=(0.0, 0.0, 1.0, 1.0))
 	B = res['bulbs']
 	n = min(len(B), BULB_ROWS * 1024)
 	if n:
@@ -553,12 +553,20 @@ def pack(res):
 		r, c = idx // 1024, idx % 1024
 		bulbs[r, c] = B[:n, 0:4]
 		bulbs[BULB_ROWS + r, c] = B[:n, 4:8]
+		# tercer bloque: posición 0..1 dentro de su tramo y un azar por tramo
+		us = np.zeros((n, 4), np.float32)
+		for s in np.unique(B[:n, 5]):
+			m = B[:n, 5] == s
+			u = B[:n, 4][m]
+			us[m, 0] = (u - u.min()) / max(float(u.max() - u.min()), 1e-6) * 0.999
+			us[m, 1] = (s * 0.61803398875 + 0.13) % 1.0
+		bulbs[BULB_ROWS * 2 + r, c] = us
 	pts = []
 	for line, kind in res['cables']:
 		m = len(line)
 		blk = np.zeros((m, 4), np.float32)
 		blk[:, 0:2] = line
-		blk[:, 2] = kind
+		blk[1:, 2] = np.cumsum(np.hypot(*np.diff(blk[:, 0:2], axis=0).T))      # longitud recorrida (trenzado del cable)
 		blk[0, 3] = 1.0
 		pts.append(blk)
 	m_all = 0
@@ -569,4 +577,5 @@ def pack(res):
 		trunc = trunc or len(P) > m_all
 		idx = np.arange(m_all)
 		cable[idx // 1024, idx % 1024] = P[:m_all]
-	return dict(bulbs=bulbs, cable=cable, nbulbs=n, ncable=m_all, truncated=trunc)
+	return dict(bulbs=bulbs, cable=cable, nbulbs=n, ncable=m_all, truncated=trunc,
+				box=(*B[:n, 0:2].min(0).tolist(), *B[:n, 0:2].max(0).tolist()) if n else (0.0, 0.0, 1.0, 1.0))

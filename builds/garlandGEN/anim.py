@@ -1,6 +1,6 @@
 # anim de garlandGEN (fase 3): reloj y golpes de las luces. Sin Python por frame: el nivel de cada bombilla se calcula en el
 # vertex shader a partir de los ciclos (null_clk), los segundos (null_sec) y el último golpe (hit_data).
-MODES = ['steady', 'twinkle', 'blink', 'alternate', 'chase', 'wave', 'sparkle', 'drawon', 'breathe']
+MODES = ['steady', 'twinkle', 'blink', 'alternate', 'chase', 'wave', 'sparkle', 'drawon', 'breathe', 'comet']
 HITS = ['off', 'flash', 'step', 'pop', 'burst']
 
 

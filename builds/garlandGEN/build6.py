@@ -1,5 +1,5 @@
 # garlandGEN — build6: preparación para exportar
-# Ejecutar DENTRO del COMP al final (build1 → build2 → build3 → build4 → build5; build6 = export). Idempotente.
+# Ejecutar DENTRO del COMP al final (build1 → build2 → build3 → build4 → build5 → build7 → build8; build6 = export). Idempotente.
 #
 #   - borra DATs acoplados sin uso; coloca los build* y comprueba solapes
 #   - los valores del autor pasan a default (salvo pulsos, solo lectura y expresiones) + defaults fijos
@@ -9,7 +9,7 @@
 # Después, la firma (tools/sign_tox.py): este build rehace About y la borraría.
 
 comp = me.parent()
-VERSION = '1.0.0'
+VERSION = '1.2.0'
 TAG = 'build6'
 
 OP_STYLES = ('OP', 'TOP', 'CHOP', 'SOP', 'DAT', 'COMP', 'MAT', 'POP', 'Object', 'PanelCOMP')
@@ -30,7 +30,7 @@ for o in list(comp.findChildren(depth=None)):
 		print('{}: borro {}'.format(TAG, o.name))
 		o.destroy()
 
-for i, n in enumerate(('build1', 'build2', 'build3', 'build4', 'build5', 'build6')):
+for i, n in enumerate(('build1', 'build2', 'build3', 'build4', 'build5', 'build6', 'build7', 'build8')):
 	b = comp.op(n)
 	if b is not None:
 		b.nodeX, b.nodeY = -175 + i * 175, -450
@@ -57,7 +57,7 @@ for name, label, val in (('Version', 'Version', VERSION),
 	p = pg.appendStr(name, label=label)[0]
 	p.default = p.val = val
 	p.readOnly = True
-order = ['Trace', 'Circuit', 'Lights', 'Color', 'Glow', 'Cable', 'Animate', 'Hits', 'Audio', 'Modulate', 'Preview', 'About']
+order = ['Trace', 'Circuit', 'Lights', 'Color', 'Glow', 'Cable', 'Wall', 'Animate', 'Hits', 'Audio', 'Modulate', 'Preview', 'About']
 have = [x.name for x in comp.customPages]
 comp.sortCustomPages(*([n for n in order if n in have] + [n for n in have if n not in order]))
 

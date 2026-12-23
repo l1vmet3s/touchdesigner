@@ -86,6 +86,9 @@ def publish(comp):
 	STATE['tex'] = tex
 	c.par.const0value = tex['nbulbs']
 	c.par.const1value = tex['ncable']
+	if c.seq.const.numBlocks >= 6:           # caja de las bombillas (orígenes por posición)
+		for k, v in enumerate(tex['box']):
+			c.par['const%dvalue' % (k + 2)] = v
 	comp.op('bulb_data').cook(force=True)
 	comp.op('cable_data').cook(force=True)
 	comp.op('preview').cook(force=True)

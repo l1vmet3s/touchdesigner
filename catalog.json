@@ -504,25 +504,38 @@
   {
    "name": "garlandGEN",
    "cat": "GEN",
-   "version": "1.0.0",
+   "version": "1.2.0",
    "file": "tox/GEN/garlandGEN.tox",
-   "size": 97918,
-   "sha256": "241140fe71183c71cbbb16a7a5b9c292c2fd28316caa585822284a5cb53cb9ee",
+   "size": 138238,
+   "sha256": "0308e9af4c4c1d4fbdc3c215fbfb02ee9fc92fe85962320bb5e2683a3a84a5a8",
    "what": {
     "ca": "Dibuixa garlandes de llums de Nadal sobre qualsevol forma: una paraula, una figura o una cara. Les bombetes canvien de color i de forma i s'encenen a tempo o amb cada cop.",
     "es": "Dibuja guirnaldas de luces de Navidad sobre cualquier forma: una palabra, una figura o una cara. Las bombillas cambian de color y de forma y se encienden a tempo o con cada golpe.",
     "en": "Draws Christmas-light garlands on any shape: a word, a figure or a face. The bulbs change colour and shape and light up in tempo or on each hit."
    },
-   "date": "2026-12-19",
+   "date": "2026-12-23",
    "news": {
-    "ca": "Mòdul nou. Dibuixa garlandes de llums de Nadal sobre qualsevol imatge: traça el contorn una sola vegada (silueta, vores, línia central, corbes de nivell o anells) i hi reparteix cable i bombetes. Color, forma i mida de la bombeta, caiguda del cable, i encesa a tempo, amb el cop de l'àudio o amb Modulate.",
-    "es": "Módulo nuevo. Dibuja guirnaldas de luces de Navidad sobre cualquier imagen: traza el contorno una sola vez (silueta, bordes, línea central, curvas de nivel o anillos) y reparte cable y bombillas. Color, forma y tamaño de la bombilla, caída del cable, y encendido a tempo, con el golpe del audio o con Modulate.",
-    "en": "New module. Draws Christmas-light garlands on any image: it traces the outline once (silhouette, edges, centre line, contour levels or rings) and spaces cable and bulbs along it. Bulb colour, shape and size, cable sag, and lighting in tempo, on the audio hit or with Modulate."
+    "ca": "Les llums semblen de veritat: bombetes de vidre amb filament (o mates, o LED), casquet, cable trenat, halos que se sumen i paret il·luminada. Més varietat en l'encesa: `Draw On` des de diferents punts, grups que s'encenen junts i un mode nou, Comet.",
+    "es": "Las luces parecen de verdad: bombillas de vidrio con filamento (o mates, o LED), casquillo, cable trenzado, halos que se suman y pared iluminada. Más variedad en el encendido: `Draw On` desde distintos puntos, grupos que se encienden juntos y un modo nuevo, Comet.",
+    "en": "The lights look real: glass bulbs with a filament (or frosted, or LED), sockets, twisted cable, glows that add up and a lit wall. More variety in lighting: `Draw On` from different points, groups that light together and a new Comet mode."
    },
    "note": {
-    "ca": "Surt sense entrada (diu «No input») i amb `Audio` apagat: connecta una imatge a `in1`. L'animació surt en Alternate a beat.",
-    "es": "Sale sin entrada (dice «No input») y con `Audio` apagado: conecta una imagen a `in1`. La animación sale en Alternate a beat.",
-    "en": "It comes out with no input (it says \"No input\") and `Audio` off: connect an image to `in1`. The animation comes out on Alternate at beat."
+    "ca": "Ara surt amb paret i la imatge és opaca: posa `Wall` en Off per tenir fons transparent. `Glow Size` és ara el radi de l'halo proper.",
+    "es": "Ahora sale con pared y la imagen es opaca: pon `Wall` en Off para tener fondo transparente. `Glow Size` es ahora el radio del halo cercano.",
+    "en": "It now comes out with a wall and the picture is opaque: set `Wall` to Off for a transparent background. `Glow Size` is now the radius of the near glow."
+   },
+   "neutral": {
+    "Wall": "off",
+    "Tilt": 0,
+    "Haloamount": 0,
+    "Origin": "cable",
+    "Way": "forward",
+    "Points": 1,
+    "Originpos": 0,
+    "Shuffle": false,
+    "Drawend": "reset",
+    "Cluster": 1,
+    "Clusterby": "cable"
    }
   },
   {
