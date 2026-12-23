@@ -526,6 +526,30 @@
    }
   },
   {
+   "name": "neonGEN",
+   "cat": "GEN",
+   "version": "1.0.0",
+   "file": "tox/GEN/neonGEN.tox",
+   "size": 107718,
+   "sha256": "8e3ef9a52dc593f2bea294f854dfaf43dd9127960503bb19304b66c40db3b862",
+   "what": {
+    "ca": "Converteix qualsevol forma en un rètol de neó: tubs de vidre encesos, amb halo, paret, elèctrodes i cables. S'encén, parpelleja, falla i respon als cops.",
+    "es": "Convierte cualquier forma en un rótulo de neón: tubos de vidrio encendidos, con halo, pared, electrodos y cables. Se enciende, parpadea, falla y responde a los golpes.",
+    "en": "Turns any shape into a neon sign: lit glass tubes with glow, wall, electrodes and cables. It ignites, flickers, breaks down and reacts to hits."
+   },
+   "date": "2026-12-23",
+   "news": {
+    "ca": "Mòdul nou. Un rètol de neó sobre qualsevol forma: tubs amb halo i paret, talls, elèctrodes i cables, colors de gas per lletra, encesa, avaries i cops a tempo o amb l'àudio.",
+    "es": "Módulo nuevo. Un rótulo de neón sobre cualquier forma: tubos con halo y pared, cortes, electrodos y cables, colores de gas por letra, encendido, averías y golpes a tempo o con el audio.",
+    "en": "New module. A neon sign on any shape: tubes with glow and wall, cuts, electrodes and cables, gas colours per letter, ignition, faults and hits in tempo or with audio."
+   },
+   "note": {
+    "ca": "Surt amb l'àudio apagat i sense entrada: connecta-hi un text o una imatge. Amb `Wall` en Off el fons és transparent.",
+    "es": "Sale con el audio apagado y sin entrada: conéctale un texto o una imagen. Con `Wall` en Off el fondo es transparente.",
+    "en": "It comes out with audio off and no input: connect a text or an image. Set `Wall` to Off for a transparent background."
+   }
+  },
+  {
    "name": "shape3D",
    "cat": "3D",
    "version": "1.2.1",
