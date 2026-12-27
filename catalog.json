@@ -1439,6 +1439,30 @@
    }
   },
   {
+   "name": "tab5CTRL",
+   "cat": "CTRL",
+   "version": "1.4.0",
+   "file": "tox/CTRL/tab5CTRL.tox",
+   "size": 55110,
+   "sha256": "c408ee98c53f4093a4cfae51dc4e216e8d35b5b74a6524759516444e451cd052",
+   "what": {
+    "ca": "Converteix una tauleta M5Stack Tab5 en una superfície de control tàctil: faders, pads, XY, color, text i la imatge en directe, amb els controls que tu tries.",
+    "es": "Convierte una tablet M5Stack Tab5 en una superficie de control táctil: faders, pads, XY, color, texto y la imagen en directo, con los controles que tú eliges.",
+    "en": "Turns an M5Stack Tab5 tablet into a touch control surface: faders, pads, XY, colour, text and the live picture, with the controls you choose."
+   },
+   "date": "2026-12-27",
+   "news": {
+    "ca": "Mòdul nou. Una tauleta M5Stack Tab5 com a superfície de control tàctil, per cable: faders, knobs, pads, XY, inclinació, color, text amb teclat a la pantalla, mesuradors i la imatge en directe, en fins a 8 pàgines que s'ordenen amb el dit.",
+    "es": "Módulo nuevo. Una tablet M5Stack Tab5 como superficie de control táctil, por cable: faders, knobs, pads, XY, inclinación, color, texto con teclado en pantalla, medidores y la imagen en directo, en hasta 8 páginas que se ordenan con el dedo.",
+    "en": "New module. An M5Stack Tab5 tablet as a wired touch control surface: faders, knobs, pads, XY, tilt, colour, text with an on-screen keyboard, meters and the live picture, on up to 8 pages you arrange with your finger."
+   },
+   "note": {
+    "ca": "Cal gravar abans el firmware 0.12 a la Tab5; els passos són a `builds/tab5CTRL/firmware/README.md`. Provat a Windows.",
+    "es": "Hay que grabar antes el firmware 0.12 en la Tab5; los pasos están en `builds/tab5CTRL/firmware/README.md`. Probado en Windows.",
+    "en": "Flash firmware 0.12 on the Tab5 first; the steps are in `builds/tab5CTRL/firmware/README.md`. Tested on Windows."
+   }
+  },
+  {
    "name": "setupCTRL",
    "cat": "CTRL",
    "version": "1.0.0",
