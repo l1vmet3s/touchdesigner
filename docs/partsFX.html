@@ -1,0 +1,2148 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>partsFX · l1vmet3s.av</title>
+<meta name="description" content="Recognises the parts of the face and body in a photo and does something different to each one: fill the hair with triangles, cover the eyes, or cover everything but the mouth.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Redaction+35:ital,wght@0,400;0,700;1,400&family=Datatype:wdth,wght@50..100,100..900&display=swap">
+<link rel="stylesheet" href="docs.css">
+<link rel="alternate" type="application/rss+xml" title="l1vmet3s.av" href="feed-en.xml">
+</head>
+<body>
+<div class="top"><div class="wrap"><a class="brand" href="index.html">l1vmet3s<span>.av</span></a><nav><a href="index.html" aria-current="page"><span data-l="ca" lang="ca">Mòduls</span><span data-l="es" lang="es">Módulos</span><span data-l="en" lang="en">Modules</span></a><a href="news.html"><span data-l="ca" lang="ca">Novetats</span><span data-l="es" lang="es">Novedades</span><span data-l="en" lang="en">News</span></a><a href="start.html"><span data-l="ca" lang="ca">Començar</span><span data-l="es" lang="es">Empezar</span><span data-l="en" lang="en">Start</span></a><a href="concepts.html"><span data-l="ca" lang="ca">Idees</span><span data-l="es" lang="es">Ideas</span><span data-l="en" lang="en">Ideas</span></a><a href="method.html"><span data-l="ca" lang="ca">Taller</span><span data-l="es" lang="es">Taller</span><span data-l="en" lang="en">Workshop</span></a><a href="contact.html"><span data-l="ca" lang="ca">Contacte</span><span data-l="es" lang="es">Contacto</span><span data-l="en" lang="en">Contact</span></a></nav>
+<div class="langs" role="group" aria-label="Idioma"><button data-lang="ca">CA</button><button data-lang="es">ES</button><button data-lang="en">EN</button></div></div></div>
+<main>
+<div class="r-fx"><header class="wrap mh"><div class="crumb"><a href="index.html"><span data-l="ca" lang="ca">Mòduls</span><span data-l="es" lang="es">Módulos</span><span data-l="en" lang="en">Modules</span></a><span>/</span><a href="index.html?fam=FX#moduls">FX</a></div>
+<h1>parts<i>FX</i></h1><p class="lead"><span data-l="ca" lang="ca">Reconeix les parts de la cara i del cos en una foto i fa una cosa diferent a cadascuna: omplir els cabells de triangles, tapar els ulls o tapar-ho tot menys la boca.</span><span data-l="es" lang="es">Reconoce las partes de la cara y del cuerpo en una foto y hace algo distinto en cada una: llenar el pelo de triángulos, tapar los ojos o tapar todo menos la boca.</span><span data-l="en" lang="en">Recognises the parts of the face and body in a photo and does something different to each one: fill the hair with triangles, cover the eyes, or cover everything but the mouth.</span></p>
+<div class="facts"><span>v<b>1.0.0</b></span><span><b>202</b> <span data-l="ca" lang="ca">controls</span><span data-l="es" lang="es">controles</span><span data-l="en" lang="en">controls</span></span><span><b>46</b> <span data-l="ca" lang="ca">operadors</span><span data-l="es" lang="es">operadores</span><span data-l="en" lang="en">operators</span></span><span><b>1133</b> <span data-l="ca" lang="ca">línies de codi</span><span data-l="es" lang="es">líneas de código</span><span data-l="en" lang="en">lines of code</span></span><span><b>9845</b> KB</span></div><div class="getbar"><a class="btn primary" href="https://llumetes.pages.dev/tox/FX/partsFX.tox" download><span data-l="ca" lang="ca">Baixa</span><span data-l="es" lang="es">Descargar</span><span data-l="en" lang="en">Download</span> partsFX.tox</a><a class="btn" href="news.html#partsFX-1.0.0"><span data-l="ca" lang="ca">Què hi ha de nou</span><span data-l="es" lang="es">Qué hay de nuevo</span><span data-l="en" lang="en">What's new</span></a><a class="btn" href="https://github.com/l1vmet3s/touchdesigner/issues/new?template=bug.yml&amp;title=partsFX:+&amp;module=partsFX&amp;version=1.0.0"><span data-l="ca" lang="ca">Alguna cosa falla?</span><span data-l="es" lang="es">¿Algo falla?</span><span data-l="en" lang="en">Something wrong?</span></a></div></header>
+<div class="wrap mbody"><aside class="rail"><ol><li><a href="#look"><span data-l="ca" lang="ca">Mirar</span><span data-l="es" lang="es">Mirar</span><span data-l="en" lang="en">Look</span></a></li><li><a href="#use"><span data-l="ca" lang="ca">Usar</span><span data-l="es" lang="es">Usar</span><span data-l="en" lang="en">Use</span></a></li><li><a href="#pars"><span data-l="ca" lang="ca">Paràmetres</span><span data-l="es" lang="es">Parámetros</span><span data-l="en" lang="en">Parameters</span></a></li><li><a href="#understand"><span data-l="ca" lang="ca">Entendre</span><span data-l="es" lang="es">Entender</span><span data-l="en" lang="en">Understand</span></a></li><li><a href="#inside"><span data-l="ca" lang="ca">Per dins</span><span data-l="es" lang="es">Por dentro</span><span data-l="en" lang="en">Inside</span></a></li><li><a href="#workshop"><span data-l="ca" lang="ca">Taller</span><span data-l="es" lang="es">Taller</span><span data-l="en" lang="en">Workshop</span></a></li></ol></aside><div>
+<section id="look" aria-label="Look">
+<div class="mimg"><img src="img/partsFX.webp" width="1120" height="630" alt="partsFX"></div>
+<div class="ports"><ul><li><b>in1</b><span class="fm">TOP</span><em>Photo</em></li><li><b>in2</b><span class="fm">TOP</span><em>Symbol A</em></li><li><b>in3</b><span class="fm">TOP</span><em>Symbol B</em></li><li><b>in4</b><span class="fm">TOP</span><em>Symbol C</em></li></ul><div class="bx">partsFX</div><ul class="o"><li><b>out1</b><span class="fm">TOP</span><em>Image</em></li><li><b>out2</b><span class="fm">TOP</span><em>Mask</em></li></ul></div></section>
+<section id="use"><div class="sec-head"><h2><span data-l="ca" lang="ca">Usar</span><span data-l="es" lang="es">Usar</span><span data-l="en" lang="en">Use</span></h2></div><div class="stackv">
+<div class="try"><b><span data-l="ca" lang="ca">Prova això</span><span data-l="es" lang="es">Prueba esto</span><span data-l="en" lang="en">Try this</span></b><p><span data-l="ca" lang="ca">Connecta-hi un retrat i un símbol amb transparència. Per tapar-ho tot menys la boca, deixa encesa una sola regla amb Solid Color, <code>Mouth</code> i <code>Invert</code>.</span><span data-l="es" lang="es">Conéctale un retrato y un símbolo con transparencia. Para tapar todo menos la boca, deja encendida una sola regla con Solid Color, <code>Mouth</code> e <code>Invert</code>.</span><span data-l="en" lang="en">Connect a portrait and a symbol with transparency. To cover everything but the mouth, leave a single rule on with Solid Color, <code>Mouth</code> and <code>Invert</code>.</span></p></div>
+<p class="esn"><span data-l="ca" lang="ca">Aquesta part és en castellà.</span><span data-l="es" lang="es"></span><span data-l="en" lang="en">This part is in Spanish.</span></p>
+<div class="md" lang="es"><ol><li>Arrastra <code>partsFX.tox</code> y conecta una foto (Movie File In TOP) a la primera entrada.</li><li>Espera a que <code>Status</code> diga Ready. Con <code>View</code> en All Parts se ve qué ha reconocido.</li><li>Conecta símbolos con transparencia a las otras tres entradas y elige en cada regla cuál usa (<code>Symbol</code>).</li><li>Tapar todo menos la boca: una sola regla encendida, <code>Action</code> Solid Color, <code>Mouth</code> e <code>Invert</code>.</li></ol>
+<p>Con el fondo ya quitado (<a href="cutoutFX.html"><code>cutoutFX</code></a> antes), la foto entra con su transparencia.</p>
+<p>Export: <code>build3.py</code> en una copia sin entradas, guardar y firmar.</p>
+<p><b>Límites conocidos</b></p>
+<ul><li>Foto fija. Con vídeo, <code>Detect Now</code> se queda con el momento que se ve.</li><li>Una cara muy de perfil puede salir como piel del cuerpo, sin rasgos.</li><li>El pelo que cae por detrás del cuello puede quedar como fondo.</li><li>No separa orejas, brazos, manos ni piernas.</li><li>Una imagen sin nadie no siempre da No person found.</li><li>La vigilancia usa el timeline: en pausa no analiza.</li></ul></div>
+<h3><span data-l="ca" lang="ca">Va bé amb</span><span data-l="es" lang="es">Va bien con</span><span data-l="en" lang="en">Goes well with</span></h3><div class="mate"><a class="r-fx" href="cutoutFX.html">cutoutFX</a></div>
+</div></section>
+<section id="pars"><div class="sec-head"><h2><span data-l="ca" lang="ca">Paràmetres</span><span data-l="es" lang="es">Parámetros</span><span data-l="en" lang="en">Parameters</span></h2></div><p class="hint" style="margin-bottom:16px"><span data-l="ca" lang="ca">El panell real del mòdul amb els seus valors per defecte. Prem una fila per saber què fa; les notes són en castellà.</span><span data-l="es" lang="es">El panel real del módulo con sus valores por defecto. Pulsa una fila para saber qué hace.</span><span data-l="en" lang="en">The module's real panel with its default values. Press a row to see what it does; notes are in Spanish.</span></p><div class="pp" id="panel"></div></section>
+<section id="understand"><div class="sec-head"><h2><span data-l="ca" lang="ca">Entendre</span><span data-l="es" lang="es">Entender</span><span data-l="en" lang="en">Understand</span></h2></div><div class="stackv"><p class="big"><span data-l="ca" lang="ca">Dos models d&#x27;IA de Google (MediaPipe, amb llicència Apache 2.0) van dins del mateix fitxer i analitzen cada foto un sol cop. Després, fins a sis regles en ordre diuen quines parts toquen i què hi passa, amb els símbols que connectis a les entrades. Els símbols es poden moure.</span><span data-l="es" lang="es">Dos modelos de IA de Google (MediaPipe, con licencia Apache 2.0) van dentro del propio archivo y analizan cada foto una sola vez. Después, hasta seis reglas en orden dicen qué partes tocan y qué ocurre en ellas, con los símbolos que conectes a las entradas. Los símbolos pueden moverse.</span><span data-l="en" lang="en">Two Google AI models (MediaPipe, Apache 2.0 licence) travel inside the file and analyse each photo once. Then up to six rules, in order, say which parts they touch and what happens there, using the symbols you connect to the inputs. The symbols can move.</span></p>
+<h3><span data-l="ca" lang="ca">Les idees que hi ha a sota</span><span data-l="es" lang="es">Las ideas que hay debajo</span><span data-l="en" lang="en">The ideas underneath</span></h3><div class="mate"><a href="concepts.html#cost"><span data-l="ca" lang="ca">El que no es veu no gasta</span><span data-l="es" lang="es">Lo que no se ve no gasta</span><span data-l="en" lang="en">What isn't seen costs nothing</span></a><a href="concepts.html#textures"><span data-l="ca" lang="ca">Imatges com a dades</span><span data-l="es" lang="es">Imágenes como datos</span><span data-l="en" lang="en">Images as data</span></a><a href="concepts.html#atzar"><span data-l="ca" lang="ca">Atzar repetible</span><span data-l="es" lang="es">Azar repetible</span><span data-l="en" lang="en">Repeatable randomness</span></a></div>
+</div></section>
+<section id="inside"><div class="sec-head"><h2><span data-l="ca" lang="ca">Per dins</span><span data-l="es" lang="es">Por dentro</span><span data-l="en" lang="en">Inside</span></h2></div><div class="netbar" id="netbar"></div><div class="inside"><div class="net" id="net"></div><aside class="info" id="netinfo" aria-live="polite"></aside></div>
+<div style="margin-top:24px"><p class="esn"><span data-l="ca" lang="ca">Aquesta part és en castellà.</span><span data-l="es" lang="es"></span><span data-l="en" lang="en">This part is in Spanish.</span></p>
+<details class="fold "><summary>El recorrido de la señal <small>esquema en texto</small></summary><div class="in md"><pre class="code">in1 → photo ┬→ thumb ······ tick mira si la foto ha cambiado y si está quieta
+            └ lectura única → engine, en un hilo: segmentación + cara
+                 ├→ still (la foto analizada) → hold (Switch: en directo / analizada)
+                 ├→ parts0-2 (10 partes) ┬→ view   (All Parts / One Part)
+                 │                       └→ mask
+                 └→ zone0-2 (por regla: máscara suave + distancia al borde)
+in2-in4 → sym0-2 (miniaturas) → recorte del margen ┐
+ajustes de las reglas y sitio de los sellos ───────┴→ data (una fila por regla)
+hold + data + zone0-2 + in2-in4 → rules ──────→ viewsw → null_fx → cross1 (Dry/Wet) → switch1 (Bypass) → out1
+                                → rules_mask ─→ masksw → null_mask → out2
+panel (Parameter Execute) → Detect Now
+parts16.bin en el VFS del COMP · model_license (Text DAT)</pre>
+<ul><li><code>engine</code>: los modelos, las partes, las zonas de cada regla, los sellos, la memoria de fotos y el estado.</li><li><code>tick</code>: Execute DAT, una llamada por frame.</li><li>Se ve la foto analizada, no la de la entrada: al cambiar, la anterior se mantiene hasta tener las partes de la nueva.</li></ul></div></details>
+<details class="fold "><summary>Operador a operador <small>configuración clave</small></summary><div class="in md"><ul><li><code>parts0-2</code>, <code>zone0-2</code>, <code>still</code> y <code>data</code>: Script TOP que solo copian el último resultado; no cocinan si nada cambia.</li><li><code>zone0-2</code> guardan dos reglas cada una: máscara suave y distancia al borde. <code>Grow</code> y <code>Feather</code> salen de la distancia, sin volver a calcular nada; a cero manda la máscara suave, que conserva los pelos.</li><li><code>hold</code>: Switch TOP; en 0 deja pasar la entrada hasta que hay un primer resultado.</li><li>Los modelos se descomprimen en la primera foto y se quedan en memoria. También las últimas fotos: volver a una es casi inmediato.</li></ul>
+<p><code>engine.py</code></p>
+<pre class="code"># engine de partsFX: reconoce las partes de la cara y del cuerpo (cv2.dnn, CPU) en un hilo que no toca TouchDesigner.
+#   tick(comp)       cada frame (Execute DAT tick): vigila la foto por su miniatura y recoge el resultado
+#   detect(comp)     analiza ya lo que haya en in1 (botón Detect)
+#   draw(top, i)     cook de los Script TOP parts0-2: máscaras suaves de las 10 partes, cuatro por textura
+#   draw_still       la foto analizada: lo que se ve no cambia hasta tener las partes de la foto nueva
+#   draw_zone(i)     zonas de las reglas, dos por textura: (máscara suave, distancia al borde) de cada una
+#   draw_data        una fila por regla: ajustes y sellos (Stamp); la fila 6, los símbolos conectados
+# Los modelos van en el VFS del COMP (parts16.bin, ver pack_model.py): no hay archivos ni procesos fuera.
+import hashlib, json, math, threading, zlib
+from collections import OrderedDict
+import cv2
+import numpy as np
+
+PARTS = (&#x27;background&#x27;, &#x27;hair&#x27;, &#x27;face&#x27;, &#x27;body&#x27;, &#x27;clothes&#x27;, &#x27;accessories&#x27;, &#x27;eyes&#x27;, &#x27;brows&#x27;, &#x27;nose&#x27;, &#x27;mouth&#x27;)
+FILE = &#x27;parts16.bin&#x27;
+S = {}             # estado por COMP: aquí y no en el storage, que viaja en el .toe
+MODEL = {}
+LOCK = threading.Lock()
+SETTLE = 6         # lecturas seguidas iguales de la miniatura para dar la foto por quieta
+MOVING = 90        # frames sin quedarse quieta para avisar
+KEEP = 8           # fotos guardadas en memoria
+SIDE = 1280        # lado largo máximo de las máscaras
+RULES = 6
+STAMPS = 24        # sellos por regla
+KEYS = (&#x27;Background&#x27;, &#x27;Hair&#x27;, &#x27;Face&#x27;, &#x27;Body&#x27;, &#x27;Clothes&#x27;, &#x27;Accessories&#x27;, &#x27;Eyes&#x27;, &#x27;Brows&#x27;, &#x27;Nose&#x27;, &#x27;Mouth&#x27;)      # pares: Hair1, Hair2…
+HOLD = 45          # lecturas que cuenta el recorte de un símbolo animado
+
+# Contornos en la malla de 478 puntos de MediaPipe
+EYES = ((33, 246, 161, 160, 159, 158, 157, 173, 133, 155, 154, 153, 145, 144, 163, 7),
+		(263, 466, 388, 387, 386, 385, 384, 398, 362, 382, 381, 380, 374, 373, 390, 249))
+BROWS = ((70, 63, 105, 66, 107, 55, 65, 52, 53, 46), (300, 293, 334, 296, 336, 285, 295, 282, 283, 276))
+NOSE = ((168, 193, 122, 174, 198, 49, 48, 64, 98, 97, 2, 326, 327, 294, 278, 279, 420, 399, 351, 417),)
+MOUTH = ((61, 185, 40, 39, 37, 0, 267, 269, 270, 409, 291, 375, 321, 405, 314, 17, 84, 181, 91, 146),)
+
+
+# ---- sin TouchDesigner ------------------------------------------------------
+def load(b):
+	if &#x27;seg&#x27; in MODEL:
+		return
+	n = int.from_bytes(b[:4], &#x27;little&#x27;)
+	h = json.loads(bytes(b[4:4 + n]).decode())
+	d = np.frombuffer(zlib.decompress(bytes(b[4 + n:])), np.uint8)
+	cut = np.cumsum([0] + h[&#x27;parts&#x27;])
+	rest, w16, det, mesh = [d[cut[i]:cut[i + 1]] for i in range(4)]
+	w = np.frombuffer(w16.tobytes(), np.float16).astype(np.float32).view(np.uint8)
+	out = np.empty(h[&#x27;size&#x27;], np.uint8)
+	p = q = r = 0
+	for a, l in h[&#x27;reg&#x27;]:
+		out[p:a] = rest[q:q + a - p]
+		q += a - p
+		out[a:a + l] = w[r:r + l]
+		r += l
+		p = a + l
+	out[p:] = rest[q:]
+	MODEL[&#x27;det&#x27;] = cv2.dnn.readNetFromTFLite(det.copy())
+	MODEL[&#x27;mesh&#x27;] = cv2.dnn.readNetFromTFLite(mesh.copy())
+	MODEL[&#x27;seg&#x27;] = cv2.dnn.readNetFromONNX(out)
+
+
+def _seg(rgb):
+	x = cv2.resize(rgb, (256, 256), interpolation=cv2.INTER_AREA).astype(np.float32) / 127.5 - 1.0
+	MODEL[&#x27;seg&#x27;].setInput(x.transpose(2, 0, 1)[None])
+	m = MODEL[&#x27;seg&#x27;].forward()[0]
+	m = np.exp(m - m.max(0))
+	return (m / m.sum(0)).transpose(1, 2, 0)
+
+
+def segment(rgb):
+	&quot;&quot;&quot;Seis clases (fondo, pelo, cuerpo, cara, ropa, accesorios), 0-1. Si la persona ocupa poco, segunda pasada de cerca.&quot;&quot;&quot;
+	h, w = rgb.shape[:2]
+	m = cv2.resize(_seg(rgb), (w, h), interpolation=cv2.INTER_CUBIC)
+	ys, xs = np.nonzero(m[::4, ::4, 0] &lt; 0.5)
+	if len(xs) &gt; 20:
+		x0, x1 = np.percentile(xs, (0.5, 99.5)) * 4
+		y0, y1 = np.percentile(ys, (0.5, 99.5)) * 4
+		mx, my = 0.12 * (x1 - x0) + 8, 0.12 * (y1 - y0) + 8
+		x0, x1, y0, y1 = int(max(0, x0 - mx)), int(min(w, x1 + mx)), int(max(0, y0 - my)), int(min(h, y1 + my))
+		if (x1 - x0) * (y1 - y0) &lt; 0.6 * w * h:
+			c = cv2.resize(_seg(rgb[y0:y1, x0:x1]), (x1 - x0, y1 - y0), interpolation=cv2.INTER_CUBIC)
+			m[y0:y1, x0:x1] = c
+	return np.clip(m, 0, 1)
+
+
+def islands(m):
+	&quot;&quot;&quot;Manchas pequeñas de una clase metidas dentro de otra (un trozo de flequillo visto como piel) pasan a la que las rodea.&quot;&quot;&quot;
+	h, w = m.shape[:2]
+	k = min(1.0, 384.0 / max(h, w))
+	lab = np.dstack([cv2.resize(m[..., i], None, fx=k, fy=k, interpolation=cv2.INTER_LINEAR) for i in range(6)]).argmax(2).astype(np.uint8)
+	ker = np.ones((3, 3), np.uint8)
+	for c in (1, 2, 3, 4):      # los accesorios y el fondo pueden ser pequeños de verdad
+		n, ids, st, _ = cv2.connectedComponentsWithStats((lab == c).astype(np.uint8))
+		if n &lt; 3:
+			continue
+		big = st[1:, 4].max()
+		for i in range(1, n):
+			if st[i, 4] &gt; 0.08 * big or st[i, 4] &gt; 0.01 * lab.size:
+				continue
+			a = (ids == i).astype(np.uint8)
+			ring = lab[(cv2.dilate(a, ker) - a) &gt; 0]
+			if not len(ring):
+				continue
+			to = np.bincount(ring, minlength=6)
+			if to.max() &lt; 0.75 * len(ring) or to.argmax() == 0:      # un mechón suelto sobre el fondo se queda
+				continue
+			g = cv2.resize(cv2.dilate(a, ker, iterations=2).astype(np.float32), (w, h), interpolation=cv2.INTER_LINEAR)
+			t = int(to.argmax())
+			m[..., t] += m[..., c] * g
+			m[..., c] *= 1 - g
+	return m
+
+
+def refine(rgb, m):
+	&quot;&quot;&quot;Ajusta las máscaras a los bordes de la foto (filtro guiado en color, a media resolución).&quot;&quot;&quot;
+	h, w = m.shape[:2]
+	sw, sh = max(1, w // 2), max(1, h // 2)
+	I = cv2.resize(rgb, (sw, sh), interpolation=cv2.INTER_AREA).astype(np.float32) / 255.0
+	P = np.dstack([cv2.resize(m[..., i:i + 3], (sw, sh), interpolation=cv2.INTER_AREA) for i in (0, 3)])      # INTER_AREA: 4 canales como mucho
+	k = 2 * max(2, int(round(min(sw, sh) * 0.012))) + 1
+	box = lambda z: cv2.blur(z, (k, k)).reshape(z.shape)
+	mi, mp = box(I), box(P)
+	cov = box((I[..., :, None] * I[..., None, :]).reshape(sh, sw, 9)).reshape(sh, sw, 3, 3) - mi[..., :, None] * mi[..., None, :]
+	inv = np.linalg.inv(cov + np.eye(3, dtype=np.float32) * 4e-4)
+	full = rgb.astype(np.float32) / 255.0
+	out = np.empty_like(m)
+	for c in range(m.shape[2]):
+		p = P[..., c:c + 1]
+		cip = box(I * p) - mi * mp[..., c:c + 1]
+		a = np.einsum(&#x27;hwij,hwj-&gt;hwi&#x27;, inv, cip)
+		b = mp[..., c] - (a * mi).sum(-1)
+		a = cv2.resize(box(a), (w, h))
+		b = cv2.resize(box(b), (w, h))
+		out[..., c] = (a * full).sum(-1) + b
+	out = np.clip((out - 0.12) / 0.76, 0, 1)      # el modelo casi nunca llega a 1: sin esto Hide deja un velo
+	return out / np.maximum(out.sum(2, keepdims=True), 1e-4)
+
+
+def _square(rgb, cx, cy, side, n, ang=0.0):
+	&quot;&quot;&quot;Recorte cuadrado girado de n x n y la matriz que lleva del recorte a la foto.&quot;&quot;&quot;
+	c, s = np.cos(ang) * side / n, np.sin(ang) * side / n
+	M = np.array([[c, -s, cx - (c - s) * n / 2], [s, c, cy - (s + c) * n / 2]], np.float32)
+	return cv2.warpAffine(rgb, M, (n, n), flags=cv2.INTER_LINEAR | cv2.WARP_INVERSE_MAP, borderMode=cv2.BORDER_REPLICATE), M
+
+
+def _anchors():
+	a = [((x + .5) / 16, (y + .5) / 16) for y in range(16) for x in range(16) for _ in range(2)]
+	return np.array(a + [((x + .5) / 8, (y + .5) / 8) for y in range(8) for x in range(8) for _ in range(6)], np.float32)
+
+
+ANCH = _anchors()
+
+
+def _detect(rgb, cx, cy, side):
+	&quot;&quot;&quot;Caras en un cuadrado de la foto: (nota, centro, ojo derecho, ojo izquierdo, lado de la cara).&quot;&quot;&quot;
+	# el cuadrado se reduce antes para que el muestreo no salte píxeles
+	k = min(1.0, 256.0 / side)
+	small = cv2.resize(rgb, None, fx=k, fy=k, interpolation=cv2.INTER_AREA) if k &lt; 1 else rgb
+	im, M = _square(small, cx * k, cy * k, side * k, 128)
+	MODEL[&#x27;det&#x27;].setInput((im.astype(np.float32) / 127.5 - 1.0).transpose(2, 0, 1)[None])
+	o = {v.shape[-1]: v[0] for v in MODEL[&#x27;det&#x27;].forward(MODEL[&#x27;det&#x27;].getUnconnectedOutLayersNames())}
+	sc = 1 / (1 + np.exp(-np.clip(o[1][:, 0], -50, 50)))
+	out = []
+	for i in np.argsort(-sc)[:40]:
+		if sc[i] &lt; 0.5:
+			break
+		r = o[16][i]
+		pts = np.array([r[0:2], r[4:6], r[6:8]]) + ANCH[i] * 128
+		pts = (pts @ M[:, :2].T + M[:, 2]) / k
+		size = float(max(r[2], r[3])) * side / 128
+		if all(np.hypot(*(pts[0] - q[1])) &gt; 0.5 * min(size, q[4]) for q in out):
+			out.append((float(sc[i]), pts[0], pts[1], pts[2], size))
+	return out
+
+
+def _mesh(rgb, cx, cy, side, ang):
+	im, M = _square(rgb, cx, cy, side, 256, ang)
+	MODEL[&#x27;mesh&#x27;].setInput((im.astype(np.float32) / 255.0).transpose(2, 0, 1)[None])
+	o = MODEL[&#x27;mesh&#x27;].forward(MODEL[&#x27;mesh&#x27;].getUnconnectedOutLayersNames())
+	pts = next(v for v in o if v.size == 1434).reshape(478, 3)[:, :2]
+	return pts @ M[:, :2].T + M[:, 2], [float(v.ravel()[0]) for v in o if v.size == 1]
+
+
+def _angle(a, b):
+	return float(np.arctan2(b[1] - a[1], b[0] - a[0]))
+
+
+def faces(rgb, skin):
+	&quot;&quot;&quot;Malla de 478 puntos de cada cara; se busca de cerca donde la segmentación ha visto piel de cara.&quot;&quot;&quot;
+	h, w = skin.shape
+	n, _, st, _ = cv2.connectedComponentsWithStats((skin &gt; 0.5).astype(np.uint8))
+	out = []
+	for i in sorted(range(1, n), key=lambda i: -st[i, 4])[:12]:
+		x, y, bw, bh, area = st[i]
+		if area &lt; 0.0004 * h * w or max(bw, bh) &lt; 24:
+			continue
+		for z in (1.5, 2.2, 1.1):
+			found = _detect(rgb, x + bw / 2, y + bh / 2, max(bw, bh) * z)
+			if found:
+				break
+		for sc, c, e0, e1, size in found:
+			if any(np.hypot(*(c - q.mean(0))) &lt; 0.4 * np.ptp(q[:, 1]) for q in out):
+				continue
+			ang = _angle(e0, e1)
+			pts, flag = _mesh(rgb, c[0], c[1], size * 1.5, ang)
+			if max(flag) &lt; 0.5:
+				continue
+			for _ in range(2):      # se vuelve a encuadrar con la propia malla
+				ang = _angle(pts[33], pts[263])
+				R = np.array([[np.cos(ang), -np.sin(ang)], [np.sin(ang), np.cos(ang)]])
+				q = pts @ R
+				lo, hi = q.min(0), q.max(0)
+				cc = R @ ((lo + hi) / 2)
+				pts, flag = _mesh(rgb, cc[0], cc[1], float((hi - lo).max()) * 1.5, ang)
+			out.append(pts)
+	return out
+
+
+def _fill(shape, meshes, polys):
+	m = np.zeros(shape, np.uint8)
+	for pts in meshes:
+		for p in polys:
+			cv2.fillPoly(m, [np.round(pts[list(p)] * 16).astype(np.int32)], 255, cv2.LINE_AA, 4)
+	return m.astype(np.float32) / 255.0
+
+
+def analyse(raw, px):
+	&quot;&quot;&quot;px: RGBA uint8, primera fila arriba. Devuelve máscaras uint8 (h, w, 12) en el orden de PARTS y las mallas (0-1).&quot;&quot;&quot;
+	al = px[..., 3:].astype(np.float32) / 255.0
+	rgb = px[..., :3]
+	if al.min() &lt; 1.0:      # TouchDesigner trae el color premultiplicado: sobre gris, para que el hueco no parezca pelo negro
+		rgb = np.clip(rgb + (1 - al) * 128, 0, 255).astype(np.uint8)
+	h, w = rgb.shape[:2]
+	k = min(1.0, SIDE / max(h, w))
+	if k &lt; 1:
+		rgb = cv2.resize(rgb, (int(round(w * k)), int(round(h * k))), interpolation=cv2.INTER_AREA)
+	rgb = np.ascontiguousarray(rgb)
+	h, w = rgb.shape[:2]
+	with LOCK:
+		load(raw)
+		m = segment(rgb)
+		m = islands(m)
+		fs = faces(rgb, m[..., 3])
+	m = refine(rgb, m)
+	mouth, nose = _fill((h, w), fs, MOUTH), _fill((h, w), fs, NOSE)
+	eyes, brows = _fill((h, w), fs, EYES), _fill((h, w), fs, BROWS) * (1 - m[..., 1])
+	mouth = mouth * (1 - eyes)      # sin solapes: cada píxel es de una sola parte
+	nose = nose * (1 - mouth) * (1 - eyes)
+	brows = brows * (1 - eyes) * (1 - nose)
+	keep = (1 - eyes) * (1 - brows) * (1 - nose) * (1 - mouth)
+	out = np.zeros((h, w, 12), np.float32)
+	for i, c in enumerate((0, 1, 3, 2, 4, 5)):
+		out[..., i] = m[..., c] * keep
+	out[..., 6], out[..., 7], out[..., 8], out[..., 9] = eyes, brows, nose, mouth
+	return (out * 255).round().astype(np.uint8), [f / (w, h) for f in fs]
+
+
+def zone(out, bits):
+	&quot;&quot;&quot;Máscara suave y distancia con signo al borde (dentro &gt; 0, en partes del lado corto) de un conjunto de partes.&quot;&quot;&quot;
+	z = out[&#x27;zones&#x27;].get(bits)
+	if z is None:
+		m = out[&#x27;m&#x27;]
+		h, w = m.shape[:2]
+		on = [i for i in range(10) if bits &gt;&gt; i &amp; 1]
+		# entre el total del píxel: con Invert no queda rastro por el redondeo
+		soft = m[..., on].sum(2, dtype=np.float32) / np.maximum(m[..., :10].sum(2, dtype=np.float32), 1) if on else np.zeros((h, w), np.float32)
+		b = (soft &gt; 0.5).astype(np.uint8)
+		if b.all() or not b.any():
+			d = np.full((h, w), 9.0 if b.all() else -9.0, np.float32)
+		else:
+			d = (cv2.distanceTransform(b, cv2.DIST_L2, 5) - cv2.distanceTransform(1 - b, cv2.DIST_L2, 5)) / min(h, w)
+		z = out[&#x27;zones&#x27;][bits] = np.dstack([soft, d]).astype(np.float32)
+		while len(out[&#x27;zones&#x27;]) &gt; 24:
+			out[&#x27;zones&#x27;].popitem(last=False)
+	return z
+
+
+def stamps(out, bits):
+	&quot;&quot;&quot;Un sello por parte: (x, y de 0 a 1 con y hacia arriba, ancho y alto en partes del lado corto, giro).&quot;&quot;&quot;
+	r = out[&#x27;stamps&#x27;].get(bits)
+	if r is not None:
+		return r
+	m = out[&#x27;m&#x27;]
+	h, w = m.shape[:2]
+	s = min(h, w)
+	r = []
+	for i, polys in ((2, None), (6, EYES), (7, BROWS), (8, NOSE), (9, MOUTH)):
+		if not bits &gt;&gt; i &amp; 1:
+			continue
+		for f in out[&#x27;faces&#x27;]:
+			q = f * (w, h)
+			ang = _angle(q[33], q[263])
+			rot = np.array([[math.cos(ang), -math.sin(ang)], [math.sin(ang), math.cos(ang)]])
+			for p in polys or (range(468),):
+				a = q[list(p)] @ rot
+				lo, hi = a.min(0), a.max(0)
+				c = rot @ ((lo + hi) / 2)
+				r.append((c[0] / w, 1 - c[1] / h, (hi[0] - lo[0]) / s, (hi[1] - lo[1]) / s, -ang))
+	for i in (0, 1, 3, 4, 5):
+		if bits &gt;&gt; i &amp; 1:
+			n, _, st, _ = cv2.connectedComponentsWithStats((m[..., i] &gt; 127).astype(np.uint8))
+			for k in sorted(range(1, n), key=lambda k: -st[k, 4])[:8]:
+				x, y, bw, bh, area = st[k]
+				if area &gt; 0.002 * h * w:
+					r.append(((x + bw / 2) / w, 1 - (y + bh / 2) / h, bw / s, bh / s, 0.0))
+	r = out[&#x27;stamps&#x27;][bits] = r[:STAMPS]
+	return r
+
+
+def _work(job, raw, px):
+	try:
+		m, fs = analyse(raw, px)
+		job[&#x27;out&#x27;] = {&#x27;m&#x27;: m, &#x27;faces&#x27;: fs, &#x27;px&#x27;: px, &#x27;zones&#x27;: OrderedDict(), &#x27;stamps&#x27;: {}}
+	except Exception as e:
+		job[&#x27;error&#x27;] = &#x27;{}: {}&#x27;.format(type(e).__name__, str(e)[:160])
+	job[&#x27;done&#x27;] = True
+
+
+# ---- con TouchDesigner (hilo principal) --------------------------------------
+def state(comp):
+	return S.setdefault(comp.path, {&#x27;out&#x27;: None, &#x27;job&#x27;: None, &#x27;cache&#x27;: OrderedDict(), &#x27;thumb&#x27;: None, &#x27;same&#x27;: 0,
+		&#x27;moving&#x27;: 0, &#x27;cooks&#x27;: -1, &#x27;read&#x27;: 0, &#x27;done&#x27;: False, &#x27;force&#x27;: False, &#x27;sym&#x27;: [None] * 3})
+
+
+def status(comp, txt):
+	if comp.par.Status.eval() != txt:
+		comp.par.Status = txt
+
+
+def show(comp, s, out):
+	s[&#x27;out&#x27;] = out
+	for n in (&#x27;still&#x27;, &#x27;parts0&#x27;, &#x27;parts1&#x27;, &#x27;parts2&#x27;, &#x27;zone0&#x27;, &#x27;zone1&#x27;, &#x27;zone2&#x27;, &#x27;data&#x27;):
+		comp.op(n).cook(force=True)
+
+
+def detect(comp):
+	state(comp)[&#x27;force&#x27;] = True
+
+
+def _start(comp, s):
+	a = comp.op(&#x27;photo&#x27;).numpyArray(delayed=False)
+	if a is None:
+		return
+	s[&#x27;done&#x27;] = True
+	px = np.ascontiguousarray(a[::-1])
+	if px.dtype != np.uint8:
+		px = (np.clip(px, 0, 1) * 255.0).round().astype(np.uint8)
+	key = (px.shape, hashlib.blake2b(px, digest_size=16).digest())
+	hit = s[&#x27;cache&#x27;].get(key)
+	if hit is not None:
+		s[&#x27;cache&#x27;].move_to_end(key)
+		_finish(comp, s, hit)
+		return
+	f = next((f for f in comp.vfs if f.name == FILE), None)
+	if f is None:
+		status(comp, &#x27;Error: model missing&#x27;)
+		return
+	job = {&#x27;key&#x27;: key, &#x27;done&#x27;: False}
+	s[&#x27;job&#x27;] = job
+	status(comp, &#x27;Detecting...&#x27;)
+	raw = None if &#x27;seg&#x27; in MODEL else bytes(f.byteArray)
+	threading.Thread(target=_work, args=(job, raw, px), daemon=True).start()
+
+
+def _finish(comp, s, out):
+	show(comp, s, out)
+	n = len(out[&#x27;faces&#x27;])
+	if out[&#x27;m&#x27;][..., 0].mean() &gt; 254:
+		status(comp, &#x27;No person found&#x27;)
+	else:
+		status(comp, &#x27;Ready: {} face{}&#x27;.format(n, &#x27;&#x27; if n == 1 else &#x27;s&#x27;) if n else &#x27;Ready: no face, body only&#x27;)
+
+
+def _symbols(comp, s):
+	&quot;&quot;&quot;Qué símbolos hay y qué trozo ocupan (sin el margen transparente). Solo lee los que han cambiado.&quot;&quot;&quot;
+	new = []
+	for i in range(3):
+		old = s[&#x27;sym&#x27;][i]
+		if not comp.inputConnectors[i + 1].connections:
+			new.append(None)
+			continue
+		t = comp.op(&#x27;sym%d&#x27; % i)
+		t.cook()
+		src = comp.op(&#x27;in%d&#x27; % (i + 2))
+		size = (src.width, src.height)
+		if old is None or old[&#x27;size&#x27;] != size:
+			old = {&#x27;size&#x27;: size, &#x27;cooks&#x27;: -1, &#x27;read&#x27;: 0, &#x27;boxes&#x27;: [], &#x27;box&#x27;: (0.0, 0.0, 1.0, 1.0)}
+		new.append(old)
+		if t.totalCooks != old[&#x27;cooks&#x27;]:
+			old[&#x27;cooks&#x27;], old[&#x27;read&#x27;] = t.totalCooks, 4
+		if old[&#x27;read&#x27;] &lt;= 0:
+			continue
+		old[&#x27;read&#x27;] -= 1
+		a = t.numpyArray(delayed=True)
+		if a is None:
+			continue
+		a = a[..., 3] &gt; (8 if a.dtype == np.uint8 else 0.03)
+		if a.any():
+			x, y = np.flatnonzero(a.any(0)), np.flatnonzero(a.any(1))
+			h, w = a.shape
+			old[&#x27;boxes&#x27;] = (old[&#x27;boxes&#x27;] + [(max(0, x[0] - 1) / w, max(0, y[0] - 1) / h, min(w, x[-1] + 2) / w, min(h, y[-1] + 2) / h)])[-HOLD:]
+			b = np.array(old[&#x27;boxes&#x27;])
+			old[&#x27;box&#x27;] = tuple(b[:, :2].min(0)) + tuple(b[:, 2:].max(0))
+	s[&#x27;sym&#x27;] = new
+	key = [q and (q[&#x27;size&#x27;], q[&#x27;box&#x27;]) for q in new]
+	if key != s.get(&#x27;symkey&#x27;):
+		s[&#x27;symkey&#x27;] = key
+		comp.op(&#x27;data&#x27;).cook(force=True)
+
+
+def tick(comp):
+	s = state(comp)
+	_symbols(comp, s)
+	hold = int(s[&#x27;out&#x27;] is not None)      # sin resultado todavía, pasa la foto tal cual
+	if comp.op(&#x27;hold&#x27;).par.index.eval() != hold:
+		comp.op(&#x27;hold&#x27;).par.index = hold
+	job = s[&#x27;job&#x27;]
+	if job is not None:
+		if not job[&#x27;done&#x27;]:
+			return
+		s[&#x27;job&#x27;] = None
+		if &#x27;error&#x27; in job:
+			status(comp, &#x27;Error: &#x27; + job[&#x27;error&#x27;])
+			print(comp.path, job[&#x27;error&#x27;])
+		else:
+			s[&#x27;cache&#x27;][job[&#x27;key&#x27;]] = job[&#x27;out&#x27;]
+			while len(s[&#x27;cache&#x27;]) &gt; KEEP:
+				s[&#x27;cache&#x27;].popitem(last=False)
+			_finish(comp, s, job[&#x27;out&#x27;])
+	if not comp.inputConnectors[0].connections:
+		if s[&#x27;out&#x27;] is not None or s[&#x27;thumb&#x27;] is not None:
+			s.update(thumb=None, same=0, done=False)
+			show(comp, s, None)
+		s[&#x27;force&#x27;] = False
+		status(comp, &#x27;No input&#x27;)
+		return
+	if s[&#x27;force&#x27;]:
+		s[&#x27;force&#x27;] = False
+		_start(comp, s)
+		return
+	if not comp.par.Auto.eval():
+		if not s[&#x27;done&#x27;]:
+			status(comp, &#x27;Press Detect&#x27;)
+		return
+	t = comp.op(&#x27;thumb&#x27;)
+	t.cook()
+	if t.totalCooks != s[&#x27;cooks&#x27;]:
+		s[&#x27;cooks&#x27;], s[&#x27;read&#x27;] = t.totalCooks, SETTLE + 4      # la lectura va un frame por detrás: seguir unos cuantos
+	if s[&#x27;read&#x27;] &lt;= 0:
+		return
+	s[&#x27;read&#x27;] -= 1
+	a = t.numpyArray(delayed=True)
+	if a is None:
+		return
+	a = a[..., :4].astype(np.float32) / (255.0 if a.dtype == np.uint8 else 1.0)
+	b = s[&#x27;thumb&#x27;]
+	p = comp.op(&#x27;photo&#x27;)
+	size = (p.width, p.height)
+	if b is None or b.shape != a.shape or s.get(&#x27;size&#x27;) != size or np.abs(a - b).max() &gt; 0.02:
+		s.update(thumb=a.copy(), size=size, same=0, done=False, read=SETTLE + 4)
+		s[&#x27;moving&#x27;] += 1
+		if s[&#x27;moving&#x27;] &gt; MOVING:
+			status(comp, &#x27;Moving image: press Detect&#x27;)
+		return
+	s[&#x27;same&#x27;] += 1
+	if s[&#x27;same&#x27;] &gt;= SETTLE:
+		s[&#x27;moving&#x27;] = 0
+		if not s[&#x27;done&#x27;]:
+			_start(comp, s)
+
+
+def draw(top, comp, i):
+	out = state(comp)[&#x27;out&#x27;]
+	if out is None:
+		a = np.zeros((16, 16, 4), np.uint8)
+		if i == 0:
+			a[..., 0] = 255      # todo es fondo
+	else:
+		a = out[&#x27;m&#x27;][::-1, :, i * 4:i * 4 + 4]
+	top.copyNumpyArray(np.ascontiguousarray(a))
+
+
+def draw_still(top, comp):
+	out = state(comp)[&#x27;out&#x27;]
+	top.copyNumpyArray(np.zeros((16, 16, 4), np.uint8) if out is None else np.ascontiguousarray(out[&#x27;px&#x27;][::-1]))
+
+
+def _bits(comp, r):
+	&quot;&quot;&quot;Partes que toca la regla r (1-6), con Invert ya aplicado.&quot;&quot;&quot;
+	b = sum(1 &lt;&lt; i for i, k in enumerate(KEYS) if comp.par[k + str(r)].eval())
+	return 1023 - b if comp.par[&#x27;Invert%d&#x27; % r].eval() else b
+
+
+def draw_zone(top, comp, i):
+	out = state(comp)[&#x27;out&#x27;]
+	rs = [r for r in (2 * i + 1, 2 * i + 2)]
+	on = [comp.par[&#x27;On%d&#x27; % r].eval() for r in rs]
+	bits = [_bits(comp, r) for r in rs]
+	if out is None or not any(on):
+		a = np.zeros((16, 16, 4), np.float32)
+		a[..., 1::2] = -9
+	else:
+		h, w = out[&#x27;m&#x27;].shape[:2]
+		off = np.zeros((h, w, 2), np.float32)
+		a = np.dstack([zone(out, b) if o else off for b, o in zip(bits, on)])[::-1]
+	top.copyNumpyArray(np.ascontiguousarray(a))
+
+
+def draw_data(top, comp):
+	s = state(comp)
+	out = s[&#x27;out&#x27;]
+	a = np.zeros((RULES + 1, 8 + 2 * STAMPS, 4), np.float32)
+	for r in range(1, RULES + 1):
+		P = lambda n: comp.par[n + str(r)]
+		v = lambda n: float(P(n).eval())
+		rgb = lambda n: [comp.par[&#x27;%s%d%s&#x27; % (n, r, c)].eval() for c in &#x27;rgb&#x27;]
+		d = a[r - 1]
+		on, act, bits = P(&#x27;On&#x27;).eval(), P(&#x27;Action&#x27;).menuIndex, _bits(comp, r)
+		d[0] = (act + 1 if on and out is not None else 0, P(&#x27;Symbol&#x27;).menuIndex, P(&#x27;Edge&#x27;).menuIndex, P(&#x27;Colormode&#x27;).menuIndex)
+		d[1] = (v(&#x27;Size&#x27;) / 100, v(&#x27;Spacing&#x27;), math.radians(v(&#x27;Rotate&#x27;)), math.radians(v(&#x27;Rotrandom&#x27;)))
+		d[2] = (v(&#x27;Sizerandom&#x27;), v(&#x27;Posrandom&#x27;), P(&#x27;Layout&#x27;).menuIndex, v(&#x27;Seed&#x27;))
+		d[3] = (*rgb(&#x27;Color&#x27;), v(&#x27;Opacity&#x27;))
+		d[4] = (*rgb(&#x27;Backcolor&#x27;), P(&#x27;Behind&#x27;).menuIndex)
+		d[5] = (v(&#x27;Grow&#x27;) / 100, v(&#x27;Feather&#x27;) / 100, 0, v(&#x27;Stampscale&#x27;))
+		if on and out is not None and act == 1:
+			st = stamps(out, bits)
+			d[5, 2] = len(st)
+			for k, q in enumerate(st):
+				d[8 + 2 * k] = q[:4]
+				d[9 + 2 * k, 0] = q[4]
+	trim = comp.par.Trim.eval()
+	have = [i for i in range(3) if s[&#x27;sym&#x27;][i]]
+	for i in have:
+		a[RULES, i] = s[&#x27;sym&#x27;][i][&#x27;box&#x27;] if trim else (0, 0, 1, 1)
+	for k, i in enumerate(have):
+		a[RULES, 4, k] = i
+	a[RULES, 3] = [i in have for i in range(3)] + [len(have)]
+	top.copyNumpyArray(a)</pre>
+<p><code>build1_src.py</code></p>
+<pre class="code"># partsFX — build1: motor. Foto de una persona por in1 → máscaras suaves de 10 partes (fase 1: se ven en colores).
+# Ejecutar DENTRO del COMP (Text DAT build1 → Run Script). Idempotente; conserva los valores del panel.
+# build1.py se monta con assemble.py (build1_src.py + engine.py). Los modelos (parts16.bin, en esta carpeta) se guardan en
+# el VFS del COMP y viajan en el .tox: si aún no están dentro, el build pide el archivo (o lo toma de MODEL_FILE).
+#
+#   in1 → photo ┬→ thumb (64 × 64: solo para saber si la foto ha cambiado)
+#               └ (lectura única) → engine, en un hilo → parts0-2 (Script TOP) → view / mask → cross1 → switch1 → out1, out2
+comp = me.parent()
+VERSION = &#x27;0.1.0&#x27;
+MODEL_FILE = globals().get(&#x27;MODEL_FILE&#x27;, &#x27;&#x27;)
+
+ENGINE = &#x27;&#x27;&#x27;@@ENGINE@@&#x27;&#x27;&#x27;
+
+def setpar(o, name, val):
+	p = getattr(o.par, name, None)
+	if p is None:
+		print(&#x27;build1: AVISO, {} no tiene par {}&#x27;.format(o.name, name))
+		return
+	try:
+		p.val = val
+	except Exception as e:
+		print(&#x27;build1: AVISO, {}.{} = {!r}: {}&#x27;.format(o.name, name, val, e))
+
+def setexpr(o, name, expr):
+	p = getattr(o.par, name, None)
+	if p is None:
+		print(&#x27;build1: AVISO, {} no tiene par {}&#x27;.format(o.name, name))
+		return
+	p.expr = expr
+	p.mode = ParMode.EXPRESSION
+
+def make(optype, name, x, y):
+	o = comp.op(name)
+	if o is not None and o.OPType != optype.__name__:
+		o.destroy()
+		o = None
+	if o is None:
+		o = comp.create(optype, name)
+	o.nodeX, o.nodeY = x, y
+	return o
+
+def connect(dst, idx, src):
+	ic = dst.inputConnectors[idx]
+	if ic.connections and ic.connections[0].owner != src:
+		ic.disconnect()
+	if not ic.connections:
+		ic.connect(src)
+
+def dat(name, x, y, txt):
+	d = make(textDAT, name, x, y)
+	setpar(d, &#x27;language&#x27;, &#x27;python&#x27;)
+	d.text = txt
+	return d
+
+def page(name):
+	return next((x for x in comp.customPages if x.name == name), None) or comp.appendCustomPage(name)
+
+def par(name, create, default=None, **kw):
+	p = getattr(comp.par, name, None)
+	new = p is None
+	if new:
+		p = create()[0]
+	for k, v in kw.items():
+		setattr(p, k, v)
+	if default is not None:
+		p.default = default
+		if new:
+			p.val = default
+	return p
+
+# 1. Parámetros
+NAMES = [&#x27;background&#x27;, &#x27;hair&#x27;, &#x27;face&#x27;, &#x27;body&#x27;, &#x27;clothes&#x27;, &#x27;accessories&#x27;, &#x27;eyes&#x27;, &#x27;brows&#x27;, &#x27;nose&#x27;, &#x27;mouth&#x27;]
+LABELS = [&#x27;Background&#x27;, &#x27;Hair&#x27;, &#x27;Face Skin&#x27;, &#x27;Body Skin&#x27;, &#x27;Clothes&#x27;, &#x27;Accessories&#x27;, &#x27;Eyes&#x27;, &#x27;Eyebrows&#x27;, &#x27;Nose&#x27;, &#x27;Mouth&#x27;]
+pg = page(&#x27;Parts&#x27;)
+par(&#x27;Drywet&#x27;, lambda: pg.appendFloat(&#x27;Drywet&#x27;, label=&#x27;Dry/Wet&#x27;), 1.0, min=0, max=1, normMin=0, normMax=1, clampMin=True, clampMax=True)
+par(&#x27;Bypass&#x27;, lambda: pg.appendToggle(&#x27;Bypass&#x27;, label=&#x27;Bypass&#x27;), False)
+par(&#x27;Auto&#x27;, lambda: pg.appendToggle(&#x27;Auto&#x27;, label=&#x27;Detect on New Photo&#x27;), True, startSection=True)
+par(&#x27;Detect&#x27;, lambda: pg.appendPulse(&#x27;Detect&#x27;, label=&#x27;Detect Now&#x27;))
+par(&#x27;Status&#x27;, lambda: pg.appendStr(&#x27;Status&#x27;, label=&#x27;Status&#x27;), &#x27;&#x27;, readOnly=True)
+par(&#x27;View&#x27;, lambda: pg.appendMenu(&#x27;View&#x27;, label=&#x27;View&#x27;), &#x27;all&#x27;, menuNames=[&#x27;all&#x27;, &#x27;one&#x27;], menuLabels=[&#x27;All Parts&#x27;, &#x27;One Part&#x27;], startSection=True)
+par(&#x27;Part&#x27;, lambda: pg.appendMenu(&#x27;Part&#x27;, label=&#x27;Part&#x27;), &#x27;hair&#x27;, menuNames=NAMES, menuLabels=LABELS)
+comp.par.Part.enableExpr = &quot;me.par.View == &#x27;one&#x27;&quot;
+pg = page(&#x27;About&#x27;)
+for n, v in ((&#x27;Version&#x27;, VERSION), (&#x27;Module&#x27;, &#x27;partsFX · Módulo 77 · FX&#x27;), (&#x27;Docs&#x27;, &#x27;docs/modulos/partsFX_documentacion.md&#x27;),
+			 (&#x27;Model&#x27;, &#x27;MediaPipe Multiclass Segmentation + Face Landmarker (Google), Apache License 2.0&#x27;)):
+	p = par(n, lambda: pg.appendStr(n, label=n), readOnly=False)
+	p.val = p.default = v
+	p.readOnly = True
+
+# 2. Modelos en el VFS
+if not any(f.name == &#x27;parts16.bin&#x27; for f in comp.vfs):
+	path = MODEL_FILE or ui.chooseFile(load=True, fileTypes=[&#x27;bin&#x27;], title=&#x27;parts16.bin&#x27;)
+	if path:
+		with open(str(path), &#x27;rb&#x27;) as fh:
+			comp.vfs.addByteArray(bytearray(fh.read()), &#x27;parts16.bin&#x27;)
+
+# 3. Red
+i1 = make(inTOP, &#x27;in1&#x27;, 0, 0)
+i1.par.label = &#x27;Photo&#x27;
+ph = make(nullTOP, &#x27;photo&#x27;, 175, 0)
+connect(ph, 0, i1)
+th = make(resolutionTOP, &#x27;thumb&#x27;, 350, 150)
+connect(th, 0, ph)
+for n, v in ((&#x27;outputresolution&#x27;, &#x27;custom&#x27;), (&#x27;resolutionw&#x27;, 64), (&#x27;resolutionh&#x27;, 64), (&#x27;outputaspect&#x27;, &#x27;resolution&#x27;)):
+	setpar(th, n, v)
+dat(&#x27;engine&#x27;, 0, -300, ENGINE)
+sc = []
+for i in range(3):
+	t = make(scriptTOP, &#x27;parts%d&#x27; % i, 350, -150 * (i + 1))
+	cb = dat(&#x27;parts%d_code&#x27; % i, 175, -300 - 150 * i,
+		&quot;def onCook(scriptOp):\n\tme.parent().op(&#x27;engine&#x27;).module.draw(scriptOp, me.parent(), %d)\n\treturn\n&quot; % i)
+	setpar(t, &#x27;callbacks&#x27;, cb.name)
+	for d in list(t.docked):
+		if d.name != cb.name:
+			d.destroy()
+	sc.append(t)
+
+GL = &#x27;&#x27;&#x27;out vec4 fragColor;
+uniform vec2 uView;      // x: 0 todas / 1 una sola; y: parte
+void main() {
+	vec4 src = texture(sTD2DInputs[0], vUV.st);
+	vec4 a = texture(sTD2DInputs[1], vUV.st), b = texture(sTD2DInputs[2], vUV.st), c = texture(sTD2DInputs[3], vUV.st);
+	float w[12] = float[12](a.r, a.g, a.b, a.a, b.r, b.g, b.b, b.a, c.r, c.g, c.b, c.a);
+	float m = w[int(uView.y)];
+#ifdef MASK
+	fragColor = TDOutputSwizzle(vec4(vec3(uView.x &gt; .5 ? m : 1. - w[0]), 1.));
+#else
+	vec3 K[10] = vec3[10](vec3(.10), vec3(1., .22, .22), vec3(.98, .82, .24), vec3(.24, .78, .36), vec3(.27, .47, 1.),
+		vec3(.9, .3, .9), vec3(0., 1., 1.), vec3(1.), vec3(1., .55, 0.), vec3(.65, 0., .25));
+	vec3 col = vec3(0.);
+	for (int i = 0; i &lt; 10; i++) col += K[i] * w[i];
+	col = mix(src.rgb, col, .7);
+	if (uView.x &gt; .5) col = mix(src.rgb * .15, src.rgb, m);
+	fragColor = TDOutputSwizzle(vec4(col, 1.));
+#endif
+}
+&#x27;&#x27;&#x27;
+def glsl(name, x, y, txt):
+	g = make(glslmultiTOP, name, x, y)
+	for k, o in enumerate([ph] + sc):
+		connect(g, k, o)
+	c = make(textDAT, name + &#x27;_code&#x27;, x, y - 150)
+	setpar(c, &#x27;language&#x27;, &#x27;glsl&#x27;)
+	c.text = txt
+	setpar(g, &#x27;pixeldat&#x27;, c.name)
+	for d in list(g.docked):
+		if d.name != c.name:
+			d.destroy()
+	setpar(g, &#x27;vec0name&#x27;, &#x27;uView&#x27;)
+	setexpr(g, &#x27;vec0valuex&#x27;, &#x27;parent().par.View.menuIndex&#x27;)
+	setexpr(g, &#x27;vec0valuey&#x27;, &#x27;parent().par.Part.menuIndex&#x27;)
+	return g
+g = glsl(&#x27;view&#x27;, 525, 0, GL)
+m = glsl(&#x27;mask&#x27;, 525, -300, &#x27;#define MASK\n&#x27; + GL)
+nf = make(nullTOP, &#x27;null_fx&#x27;, 700, 0)
+connect(nf, 0, g)
+nm = make(nullTOP, &#x27;null_mask&#x27;, 700, -300)
+connect(nm, 0, m)
+cr = make(crossTOP, &#x27;cross1&#x27;, 875, 0)
+connect(cr, 0, ph)
+connect(cr, 1, nf)
+setexpr(cr, &#x27;cross&#x27;, &#x27;parent().par.Drywet&#x27;)
+sw = make(switchTOP, &#x27;switch1&#x27;, 1050, 0)
+connect(sw, 0, cr)
+connect(sw, 1, ph)
+setexpr(sw, &#x27;index&#x27;, &#x27;int(parent().par.Bypass)&#x27;)
+for n, src, x, y, lab in ((&#x27;out1&#x27;, sw, 1225, 0, &#x27;Image&#x27;), (&#x27;out2&#x27;, nm, 1225, -300, &#x27;Mask&#x27;)):
+	o = make(outTOP, n, x, y)
+	connect(o, 0, src)
+	o.par.label = lab
+
+# 4. Vigilancia y botón
+tk = make(executeDAT, &#x27;tick&#x27;, 0, -150)
+tk.text = &#x27;&#x27;&#x27;def onStart():
+	return
+def onCreate():
+	return
+def onExit():
+	return
+def onFrameStart(frame):
+	me.parent().op(&#x27;engine&#x27;).module.tick(me.parent())
+	return
+def onFrameEnd(frame):
+	return
+def onPlayStateChange(state):
+	return
+def onDeviceChange():
+	return
+def onProjectPreSave():
+	return
+def onProjectPostSave():
+	return
+&#x27;&#x27;&#x27;
+setpar(tk, &#x27;framestart&#x27;, True)
+setpar(tk, &#x27;active&#x27;, True)
+pe = make(parameterexecuteDAT, &#x27;panel&#x27;, 175, -150)
+pe.text = &#x27;&#x27;&#x27;def onValueChange(par, prev):
+	return
+def onPulse(par):
+	me.parent().op(&#x27;engine&#x27;).module.detect(me.parent())
+	return
+def onExpressionChange(par, val, prev):
+	return
+def onExportChange(par, val, prev):
+	return
+def onEnableChange(par, val, prev):
+	return
+def onModeChange(par, val, prev):
+	return
+&#x27;&#x27;&#x27;
+for n, v in ((&#x27;op&#x27;, &#x27;..&#x27;), (&#x27;pars&#x27;, &#x27;Detect&#x27;), (&#x27;valuechange&#x27;, False), (&#x27;onpulse&#x27;, True), (&#x27;custom&#x27;, True), (&#x27;builtin&#x27;, False), (&#x27;active&#x27;, True)):
+	setpar(pe, n, v)
+comp.par.opviewer = &#x27;./out1&#x27;
+comp.viewer = True
+comp.showCustomOnly = True
+print(&#x27;build1: hecho, modelo en el VFS:&#x27;, [(f.name, f.size) for f in comp.vfs])</pre>
+<p><code>build2_src.py</code></p>
+<pre class="code"># partsFX — build2: reglas. Hasta seis, una encima de otra: qué partes, y qué pasa en ellas (Fill, Stamp, Color, Hide).
+# Ejecutar DENTRO del COMP (Text DAT build2 → Run Script) después de build1. Idempotente; conserva los valores del panel.
+# build2.py se monta con assemble.py (build2_src.py + engine.py + rules.glsl).
+#
+#   photo ─┐
+#   still ─┴→ hold ─┬→ rules (data, zone0-2, in2-in4) → null_fx ─┐
+#                   ├→ view (partes en colores) ─────────────────┴→ viewsw → cross1 → switch1 → out1
+#                   └→ rules_mask → masksw → null_mask → out2
+comp = me.parent()
+VERSION = &#x27;0.2.0&#x27;
+
+ENGINE = &#x27;&#x27;&#x27;@@ENGINE@@&#x27;&#x27;&#x27;
+
+RULES_GLSL = &#x27;&#x27;&#x27;@@GLSL@@&#x27;&#x27;&#x27;
+
+# @@HELPERS@@
+def rewire(o, srcs):
+	# en un OP de varias entradas, desconectar una corre las demás: se rehacen todas
+	if [k.connections[0].owner if k.connections else None for k in o.inputConnectors][:len(srcs)] != srcs:
+		for k in reversed(o.inputConnectors):
+			if k.connections:
+				k.disconnect()
+		for i, x in enumerate(srcs):
+			o.inputConnectors[i].connect(x)
+
+# 1. Parámetros
+pg = page(&#x27;Parts&#x27;)
+v = par(&#x27;View&#x27;, lambda: pg.appendMenu(&#x27;View&#x27;, label=&#x27;View&#x27;))
+was = v.eval() if len(v.menuNames) == 3 else &#x27;result&#x27;
+v.menuNames, v.menuLabels = [&#x27;result&#x27;, &#x27;all&#x27;, &#x27;one&#x27;], [&#x27;Result&#x27;, &#x27;All Parts&#x27;, &#x27;One Part&#x27;]
+v.default = &#x27;result&#x27;
+v.val = was
+par(&#x27;Trim&#x27;, lambda: pg.appendToggle(&#x27;Trim&#x27;, label=&#x27;Trim Symbols&#x27;), True, startSection=True)
+
+KEYS = [(&#x27;Hair&#x27;, &#x27;Hair&#x27;), (&#x27;Face&#x27;, &#x27;Face Skin&#x27;), (&#x27;Eyes&#x27;, &#x27;Eyes&#x27;), (&#x27;Brows&#x27;, &#x27;Eyebrows&#x27;), (&#x27;Nose&#x27;, &#x27;Nose&#x27;), (&#x27;Mouth&#x27;, &#x27;Mouth&#x27;),
+		(&#x27;Body&#x27;, &#x27;Body Skin&#x27;), (&#x27;Clothes&#x27;, &#x27;Clothes&#x27;), (&#x27;Accessories&#x27;, &#x27;Accessories&#x27;), (&#x27;Background&#x27;, &#x27;Background&#x27;)]
+#        partes, invertir, acción
+START = [([&#x27;Hair&#x27;], False, &#x27;fill&#x27;), ([&#x27;Eyes&#x27;], False, &#x27;stamp&#x27;), ([&#x27;Mouth&#x27;], True, &#x27;color&#x27;), ([&#x27;Clothes&#x27;], False, &#x27;fill&#x27;),
+		 ([&#x27;Background&#x27;], False, &#x27;hide&#x27;), ([&#x27;Face&#x27;], False, &#x27;fill&#x27;)]
+COLORS = [(1, .92, .1), (1, .15, .35), (.05, .05, .05), (.1, .9, .55), (1, 1, 1), (.35, .4, 1)]
+def rule(r):
+	n = str(r)
+	pg = page(&#x27;Rule &#x27; + n)
+	on, inv, act = START[r - 1]
+	F = lambda name, label, d, lo, hi, cmin=True, cmax=False, **k: par(name + n, lambda: pg.appendFloat(name + n, label=label), d,
+		normMin=lo, normMax=hi, min=lo, max=hi, clampMin=cmin, clampMax=cmax, **k)
+	def M(name, label, d, names, labels, **k):
+		new = getattr(comp.par, name + n, None) is None
+		p = par(name + n, lambda: pg.appendMenu(name + n, label=label), menuNames=names, menuLabels=labels, **k)
+		p.default = d
+		if new:
+			p.val = d
+	def RGB(name, label, d):
+		new = getattr(comp.par, name + n + &#x27;r&#x27;, None) is None
+		if new:
+			pg.appendRGB(name + n, label=label)
+		for c, x in zip(&#x27;rgb&#x27;, d):
+			p = getattr(comp.par, name + n + c)
+			p.default = x
+			if new:
+				p.val = x
+	T = lambda name, label, d, **k: par(name + n, lambda: pg.appendToggle(name + n, label=label), d, **k)
+	T(&#x27;On&#x27;, &#x27;Rule On&#x27;, r == 1)
+	M(&#x27;Action&#x27;, &#x27;Action&#x27;, act, [&#x27;fill&#x27;, &#x27;stamp&#x27;, &#x27;color&#x27;, &#x27;hide&#x27;], [&#x27;Fill with Symbols&#x27;, &#x27;Stamp on Each Part&#x27;, &#x27;Solid Color&#x27;, &#x27;Hide&#x27;])
+	F(&#x27;Opacity&#x27;, &#x27;Opacity&#x27;, 1.0, 0, 1, cmax=True)
+	for i, (k, lab) in enumerate(KEYS):
+		T(k, lab, k in on, startSection=i == 0)
+	T(&#x27;Invert&#x27;, &#x27;Invert (All But These)&#x27;, inv)
+	F(&#x27;Grow&#x27;, &#x27;Grow / Shrink %&#x27;, 0.0, -10, 10, cmin=False, startSection=True)
+	F(&#x27;Feather&#x27;, &#x27;Feather %&#x27;, 0.0, 0, 10)
+	M(&#x27;Symbol&#x27;, &#x27;Symbol&#x27;, &#x27;a&#x27;, [&#x27;a&#x27;, &#x27;b&#x27;, &#x27;c&#x27;, &#x27;mix&#x27;], [&#x27;A&#x27;, &#x27;B&#x27;, &#x27;C&#x27;, &#x27;Mix&#x27;], startSection=True)
+	F(&#x27;Size&#x27;, &#x27;Size %&#x27;, 5.0, 1, 30)
+	F(&#x27;Spacing&#x27;, &#x27;Spacing&#x27;, 0.8, 0.4, 3)
+	M(&#x27;Layout&#x27;, &#x27;Layout&#x27;, &#x27;brick&#x27;, [&#x27;grid&#x27;, &#x27;brick&#x27;], [&#x27;Grid&#x27;, &#x27;Brick&#x27;])
+	M(&#x27;Edge&#x27;, &#x27;Edge&#x27;, &#x27;cut&#x27;, [&#x27;cut&#x27;, &#x27;whole&#x27;], [&#x27;Cut at the Edge&#x27;, &#x27;Whole Symbols&#x27;])
+	F(&#x27;Stampscale&#x27;, &#x27;Stamp Scale&#x27;, 1.4, 0.2, 4)
+	F(&#x27;Rotate&#x27;, &#x27;Rotate&#x27;, 0.0, -180, 180, cmin=False)
+	F(&#x27;Rotrandom&#x27;, &#x27;Random Rotate&#x27;, 0.0, 0, 180, startSection=True)
+	F(&#x27;Sizerandom&#x27;, &#x27;Random Size&#x27;, 0.0, 0, 1, cmax=True)
+	F(&#x27;Posrandom&#x27;, &#x27;Random Position&#x27;, 0.0, 0, 1, cmax=True)
+	par(&#x27;Seed&#x27; + n, lambda: pg.appendInt(&#x27;Seed&#x27; + n, label=&#x27;Seed&#x27;), r, normMin=0, normMax=100)
+	M(&#x27;Colormode&#x27;, &#x27;Symbol Color&#x27;, &#x27;tint&#x27;, [&#x27;original&#x27;, &#x27;tint&#x27;, &#x27;photo&#x27;], [&#x27;Original&#x27;, &#x27;Color&#x27;, &#x27;From Photo&#x27;], startSection=True)
+	RGB(&#x27;Color&#x27;, &#x27;Color&#x27;, COLORS[r - 1])
+	M(&#x27;Behind&#x27;, &#x27;Behind Symbols&#x27;, &#x27;photo&#x27;, [&#x27;photo&#x27;, &#x27;color&#x27;, &#x27;none&#x27;], [&#x27;Photo&#x27;, &#x27;Color&#x27;, &#x27;Transparent&#x27;])
+	RGB(&#x27;Backcolor&#x27;, &#x27;Behind Color&#x27;, (.05, .05, .05))
+	a = &#x27;me.par.Action%s&#x27; % n
+	fill, sym = a + &quot; == &#x27;fill&#x27;&quot;, a + &quot; in (&#x27;fill&#x27;, &#x27;stamp&#x27;)&quot;
+	for names, e in (((&#x27;Size&#x27;, &#x27;Spacing&#x27;, &#x27;Layout&#x27;, &#x27;Edge&#x27;, &#x27;Sizerandom&#x27;, &#x27;Posrandom&#x27;), fill), ((&#x27;Stampscale&#x27;,), a + &quot; == &#x27;stamp&#x27;&quot;),
+			((&#x27;Symbol&#x27;, &#x27;Rotate&#x27;, &#x27;Rotrandom&#x27;, &#x27;Seed&#x27;, &#x27;Colormode&#x27;), sym), ((&#x27;Behind&#x27;,), fill), ((&#x27;Grow&#x27;, &#x27;Feather&#x27;), a + &quot; != &#x27;stamp&#x27;&quot;)):
+		for q in names:
+			getattr(comp.par, q + n).enableExpr = e
+	for c in &#x27;rgb&#x27;:
+		getattr(comp.par, &#x27;Color&#x27; + n + c).enableExpr = &quot;%s == &#x27;color&#x27; or (%s and me.par.Colormode%s == &#x27;tint&#x27;)&quot; % (a, sym, n)
+		getattr(comp.par, &#x27;Backcolor&#x27; + n + c).enableExpr = &quot;%s and me.par.Behind%s == &#x27;color&#x27;&quot; % (fill, n)
+for r in range(1, 7):
+	rule(r)
+comp.sortCustomPages(&#x27;Parts&#x27;, *[&#x27;Rule %d&#x27; % r for r in range(1, 7)], &#x27;About&#x27;)
+p = comp.par.Version
+p.readOnly = False
+p.val = p.default = VERSION
+p.readOnly = True
+
+# 2. Entradas y datos
+ph = comp.op(&#x27;photo&#x27;)
+ins = []
+for i, L in enumerate(&#x27;ABC&#x27;):
+	o = make(inTOP, &#x27;in%d&#x27; % (i + 2), 0, 600 - 150 * i)
+	o.par.label = &#x27;Symbol &#x27; + L
+	setpar(o, &#x27;connectorder&#x27;, i + 1)
+	t = make(resolutionTOP, &#x27;sym%d&#x27; % i, 175, 600 - 150 * i)
+	connect(t, 0, o)
+	for n, v in ((&#x27;outputresolution&#x27;, &#x27;custom&#x27;), (&#x27;resolutionw&#x27;, 128), (&#x27;resolutionh&#x27;, 128), (&#x27;outputaspect&#x27;, &#x27;resolution&#x27;)):
+		setpar(t, n, v)
+	ins.append(o)
+dat(&#x27;engine&#x27;, 0, -300, ENGINE)
+def script(name, x, y, call):
+	t = make(scriptTOP, name, x, y)
+	cb = dat(name + &#x27;_code&#x27;, x - 175, y, &quot;def onCook(scriptOp):\n\tme.parent().op(&#x27;engine&#x27;).module.%s\n\treturn\n&quot; % call)
+	setpar(t, &#x27;callbacks&#x27;, cb.name)
+	for d in list(t.docked):
+		if d.name != cb.name:
+			d.destroy()
+	return t
+st = script(&#x27;still&#x27;, 350, -600, &#x27;draw_still(scriptOp, me.parent())&#x27;)
+da = script(&#x27;data&#x27;, 350, -750, &#x27;draw_data(scriptOp, me.parent())&#x27;)
+zs = [script(&#x27;zone%d&#x27; % i, 350, -900 - 150 * i, &#x27;draw_zone(scriptOp, me.parent(), %d)&#x27; % i) for i in range(3)]
+ho = make(switchTOP, &#x27;hold&#x27;, 525, 150)
+connect(ho, 0, ph)
+connect(ho, 1, st)
+
+# 3. Shader de reglas
+def glsl(name, x, y, txt):
+	g = make(glslmultiTOP, name, x, y)
+	rewire(g, [ho, da] + zs + ins)
+	c = make(textDAT, name + &#x27;_code&#x27;, x, y - 150)
+	setpar(c, &#x27;language&#x27;, &#x27;glsl&#x27;)
+	c.text = txt
+	setpar(g, &#x27;pixeldat&#x27;, c.name)
+	setpar(g, &#x27;inputfiltertype&#x27;, &#x27;mipmap&#x27;)
+	setpar(g, &#x27;format&#x27;, &#x27;rgba8fixed&#x27;)
+	for d in list(g.docked):
+		if d.name != c.name:
+			d.destroy()
+	return g
+g = glsl(&#x27;rules&#x27;, 525, -600, RULES_GLSL)
+gm = glsl(&#x27;rules_mask&#x27;, 525, -900, &#x27;#define MASK\n&#x27; + RULES_GLSL)
+vw, mk = comp.op(&#x27;view&#x27;), comp.op(&#x27;mask&#x27;)
+for o in (vw, mk):
+	rewire(o, [ho] + [comp.op(&#x27;parts%d&#x27; % i) for i in range(3)])
+	setexpr(o, &#x27;vec0valuex&#x27;, &#x27;max(parent().par.View.menuIndex - 1, 0)&#x27;)
+vs = make(switchTOP, &#x27;viewsw&#x27;, 700, 0)
+ms = make(switchTOP, &#x27;masksw&#x27;, 700, -300)
+nf, nm = comp.op(&#x27;null_fx&#x27;), comp.op(&#x27;null_mask&#x27;)
+nf.nodeX = nm.nodeX = 875
+for s, a, b, n in ((vs, g, vw, nf), (ms, gm, mk, nm)):
+	connect(s, 0, a)
+	connect(s, 1, b)
+	setexpr(s, &#x27;index&#x27;, &#x27;min(parent().par.View.menuIndex, 1)&#x27;)
+	connect(n, 0, s)
+cr = comp.op(&#x27;cross1&#x27;)
+connect(cr, 0, ho)
+for n, x in ((&#x27;cross1&#x27;, 1050), (&#x27;switch1&#x27;, 1225), (&#x27;out1&#x27;, 1400), (&#x27;out2&#x27;, 1400)):
+	comp.op(n).nodeX = x
+print(&#x27;build2: hecho&#x27;)</pre>
+<p><code>pack_model.py</code></p>
+<pre class="code">&quot;&quot;&quot;Prepara parts16.bin, los modelos que partsFX lleva dentro (VFS). Con el Python de TouchDesigner:
+   python.exe tools/parts/convert.py &lt;selfie_multiclass_256x256.tflite&gt; &lt;seg.onnx&gt;
+   python.exe pack_model.py &lt;seg.onnx&gt; &lt;face_detector.tflite&gt; &lt;face_landmarks_detector.tflite&gt;
+Los pesos float32 de la segmentación pasan a float16; el módulo los devuelve a float32 al cargar.&quot;&quot;&quot;
+import sys, os, json, zlib
+import numpy as np
+
+def fields(b, i, end):
+	def vi(i):
+		v = s = 0
+		while True:
+			c = b[i]; i += 1; v |= (c &amp; 127) &lt;&lt; s; s += 7
+			if c &lt; 128: return v, i
+	while i &lt; end:
+		t, i = vi(i); n, k = t &gt;&gt; 3, t &amp; 7
+		if k == 0: v, i = vi(i); yield n, v, i, i
+		elif k == 2: l, i = vi(i); yield n, None, i, i + l; i += l
+		elif k == 5: yield n, None, i, i + 4; i += 4
+		else: yield n, None, i, i + 8; i += 8
+
+base = open(sys.argv[1], &#x27;rb&#x27;).read()
+reg = []
+for n, _, a, z in fields(base, 0, len(base)):
+	if n != 7: continue
+	for n2, _, a2, z2 in fields(base, a, z):
+		if n2 != 5: continue
+		f = list(fields(base, a2, z2))
+		if any(x[0] == 2 and x[1] == 1 for x in f):
+			reg += [[x[2], x[3] - x[2]] for x in f if x[0] == 9 and x[3] - x[2] &gt;= 64]
+rest, w, p = [], [], 0
+for a, n in reg:
+	rest.append(base[p:a]); w.append(np.frombuffer(base[a:a + n], np.float32).astype(np.float16)); p = a + n
+rest.append(base[p:]); w = np.concatenate(w); assert np.isfinite(w).all()
+parts = [b&#x27;&#x27;.join(rest), w.tobytes(), open(sys.argv[2], &#x27;rb&#x27;).read(), open(sys.argv[3], &#x27;rb&#x27;).read()]
+head = json.dumps({&#x27;size&#x27;: len(base), &#x27;reg&#x27;: reg, &#x27;parts&#x27;: [len(x) for x in parts]}).encode()
+out = os.path.join(os.path.dirname(os.path.abspath(__file__)), &#x27;parts16.bin&#x27;)
+open(out, &#x27;wb&#x27;).write(len(head).to_bytes(4, &#x27;little&#x27;) + head + zlib.compress(b&#x27;&#x27;.join(parts), 9))
+print(out, os.path.getsize(out) // 1000, &#x27;KB;&#x27;, len(reg), &#x27;pesos&#x27;)</pre>
+<p><code>build1.py</code> y <code>build2.py</code> son esos <code>_src</code> con <code>engine.py</code> y el shader dentro (<code>assemble.py</code>). <code>build3.py</code> pone la versión, los defaults y la licencia de los modelos. <code>parts16.bin</code> no está en el repositorio: va en el VFS del <code>.tox</code>; <code>tools/parts/convert.py</code> y <code>pack_model.py</code> lo rehacen desde los modelos originales de Google.</p></div></details>
+</div>
+</section>
+<section id="workshop"><div class="sec-head"><h2><span data-l="ca" lang="ca">Taller</span><span data-l="es" lang="es">Taller</span><span data-l="en" lang="en">Workshop</span></h2></div><div class="stackv">
+<h3><span data-l="ca" lang="ca">El codi</span><span data-l="es" lang="es">El código</span><span data-l="en" lang="en">The code</span></h3><div><details class="fold src" id="src-tick"><summary><code>tick</code> <small>python · 20 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python">def onStart():
+	return
+def onCreate():
+	return
+def onExit():
+	return
+def onFrameStart(frame):
+	me.parent().op(&#x27;engine&#x27;).module.tick(me.parent())
+	return
+def onFrameEnd(frame):
+	return
+def onPlayStateChange(state):
+	return
+def onDeviceChange():
+	return
+def onProjectPreSave():
+	return
+def onProjectPostSave():
+	return
+</pre></details><details class="fold src" id="src-panel"><summary><code>panel</code> <small>python · 14 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python">def onValueChange(par, prev):
+	return
+def onPulse(par):
+	me.parent().op(&#x27;engine&#x27;).module.detect(me.parent())
+	return
+def onExpressionChange(par, val, prev):
+	return
+def onExportChange(par, val, prev):
+	return
+def onEnableChange(par, val, prev):
+	return
+def onModeChange(par, val, prev):
+	return
+</pre></details><details class="fold src" id="src-engine"><summary><code>engine</code> <small>python · 537 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python"># engine de partsFX: reconoce las partes de la cara y del cuerpo (cv2.dnn, CPU) en un hilo que no toca TouchDesigner.
+#   tick(comp)       cada frame (Execute DAT tick): vigila la foto por su miniatura y recoge el resultado
+#   detect(comp)     analiza ya lo que haya en in1 (botón Detect)
+#   draw(top, i)     cook de los Script TOP parts0-2: máscaras suaves de las 10 partes, cuatro por textura
+#   draw_still       la foto analizada: lo que se ve no cambia hasta tener las partes de la foto nueva
+#   draw_zone(i)     zonas de las reglas, dos por textura: (máscara suave, distancia al borde) de cada una
+#   draw_data        una fila por regla: ajustes y sellos (Stamp); la fila 6, los símbolos conectados
+# Los modelos van en el VFS del COMP (parts16.bin, ver pack_model.py): no hay archivos ni procesos fuera.
+import hashlib, json, math, threading, zlib
+from collections import OrderedDict
+import cv2
+import numpy as np
+
+PARTS = (&#x27;background&#x27;, &#x27;hair&#x27;, &#x27;face&#x27;, &#x27;body&#x27;, &#x27;clothes&#x27;, &#x27;accessories&#x27;, &#x27;eyes&#x27;, &#x27;brows&#x27;, &#x27;nose&#x27;, &#x27;mouth&#x27;)
+FILE = &#x27;parts16.bin&#x27;
+S = {}             # estado por COMP: aquí y no en el storage, que viaja en el .toe
+MODEL = {}
+LOCK = threading.Lock()
+SETTLE = 6         # lecturas seguidas iguales de la miniatura para dar la foto por quieta
+MOVING = 90        # frames sin quedarse quieta para avisar
+KEEP = 8           # fotos guardadas en memoria
+SIDE = 1280        # lado largo máximo de las máscaras
+RULES = 6
+STAMPS = 24        # sellos por regla
+KEYS = (&#x27;Background&#x27;, &#x27;Hair&#x27;, &#x27;Face&#x27;, &#x27;Body&#x27;, &#x27;Clothes&#x27;, &#x27;Accessories&#x27;, &#x27;Eyes&#x27;, &#x27;Brows&#x27;, &#x27;Nose&#x27;, &#x27;Mouth&#x27;)      # pares: Hair1, Hair2…
+HOLD = 45          # lecturas que cuenta el recorte de un símbolo animado
+
+# Contornos en la malla de 478 puntos de MediaPipe
+EYES = ((33, 246, 161, 160, 159, 158, 157, 173, 133, 155, 154, 153, 145, 144, 163, 7),
+		(263, 466, 388, 387, 386, 385, 384, 398, 362, 382, 381, 380, 374, 373, 390, 249))
+BROWS = ((70, 63, 105, 66, 107, 55, 65, 52, 53, 46), (300, 293, 334, 296, 336, 285, 295, 282, 283, 276))
+NOSE = ((168, 193, 122, 174, 198, 49, 48, 64, 98, 97, 2, 326, 327, 294, 278, 279, 420, 399, 351, 417),)
+MOUTH = ((61, 185, 40, 39, 37, 0, 267, 269, 270, 409, 291, 375, 321, 405, 314, 17, 84, 181, 91, 146),)
+
+
+# ---- sin TouchDesigner ------------------------------------------------------
+def load(b):
+	if &#x27;seg&#x27; in MODEL:
+		return
+	n = int.from_bytes(b[:4], &#x27;little&#x27;)
+	h = json.loads(bytes(b[4:4 + n]).decode())
+	d = np.frombuffer(zlib.decompress(bytes(b[4 + n:])), np.uint8)
+	cut = np.cumsum([0] + h[&#x27;parts&#x27;])
+	rest, w16, det, mesh = [d[cut[i]:cut[i + 1]] for i in range(4)]
+	w = np.frombuffer(w16.tobytes(), np.float16).astype(np.float32).view(np.uint8)
+	out = np.empty(h[&#x27;size&#x27;], np.uint8)
+	p = q = r = 0
+	for a, l in h[&#x27;reg&#x27;]:
+		out[p:a] = rest[q:q + a - p]
+		q += a - p
+		out[a:a + l] = w[r:r + l]
+		r += l
+		p = a + l
+	out[p:] = rest[q:]
+	MODEL[&#x27;det&#x27;] = cv2.dnn.readNetFromTFLite(det.copy())
+	MODEL[&#x27;mesh&#x27;] = cv2.dnn.readNetFromTFLite(mesh.copy())
+	MODEL[&#x27;seg&#x27;] = cv2.dnn.readNetFromONNX(out)
+
+
+def _seg(rgb):
+	x = cv2.resize(rgb, (256, 256), interpolation=cv2.INTER_AREA).astype(np.float32) / 127.5 - 1.0
+	MODEL[&#x27;seg&#x27;].setInput(x.transpose(2, 0, 1)[None])
+	m = MODEL[&#x27;seg&#x27;].forward()[0]
+	m = np.exp(m - m.max(0))
+	return (m / m.sum(0)).transpose(1, 2, 0)
+
+
+def segment(rgb):
+	&quot;&quot;&quot;Seis clases (fondo, pelo, cuerpo, cara, ropa, accesorios), 0-1. Si la persona ocupa poco, segunda pasada de cerca.&quot;&quot;&quot;
+	h, w = rgb.shape[:2]
+	m = cv2.resize(_seg(rgb), (w, h), interpolation=cv2.INTER_CUBIC)
+	ys, xs = np.nonzero(m[::4, ::4, 0] &lt; 0.5)
+	if len(xs) &gt; 20:
+		x0, x1 = np.percentile(xs, (0.5, 99.5)) * 4
+		y0, y1 = np.percentile(ys, (0.5, 99.5)) * 4
+		mx, my = 0.12 * (x1 - x0) + 8, 0.12 * (y1 - y0) + 8
+		x0, x1, y0, y1 = int(max(0, x0 - mx)), int(min(w, x1 + mx)), int(max(0, y0 - my)), int(min(h, y1 + my))
+		if (x1 - x0) * (y1 - y0) &lt; 0.6 * w * h:
+			c = cv2.resize(_seg(rgb[y0:y1, x0:x1]), (x1 - x0, y1 - y0), interpolation=cv2.INTER_CUBIC)
+			m[y0:y1, x0:x1] = c
+	return np.clip(m, 0, 1)
+
+
+def islands(m):
+	&quot;&quot;&quot;Manchas pequeñas de una clase metidas dentro de otra (un trozo de flequillo visto como piel) pasan a la que las rodea.&quot;&quot;&quot;
+	h, w = m.shape[:2]
+	k = min(1.0, 384.0 / max(h, w))
+	lab = np.dstack([cv2.resize(m[..., i], None, fx=k, fy=k, interpolation=cv2.INTER_LINEAR) for i in range(6)]).argmax(2).astype(np.uint8)
+	ker = np.ones((3, 3), np.uint8)
+	for c in (1, 2, 3, 4):      # los accesorios y el fondo pueden ser pequeños de verdad
+		n, ids, st, _ = cv2.connectedComponentsWithStats((lab == c).astype(np.uint8))
+		if n &lt; 3:
+			continue
+		big = st[1:, 4].max()
+		for i in range(1, n):
+			if st[i, 4] &gt; 0.08 * big or st[i, 4] &gt; 0.01 * lab.size:
+				continue
+			a = (ids == i).astype(np.uint8)
+			ring = lab[(cv2.dilate(a, ker) - a) &gt; 0]
+			if not len(ring):
+				continue
+			to = np.bincount(ring, minlength=6)
+			if to.max() &lt; 0.75 * len(ring) or to.argmax() == 0:      # un mechón suelto sobre el fondo se queda
+				continue
+			g = cv2.resize(cv2.dilate(a, ker, iterations=2).astype(np.float32), (w, h), interpolation=cv2.INTER_LINEAR)
+			t = int(to.argmax())
+			m[..., t] += m[..., c] * g
+			m[..., c] *= 1 - g
+	return m
+
+
+def refine(rgb, m):
+	&quot;&quot;&quot;Ajusta las máscaras a los bordes de la foto (filtro guiado en color, a media resolución).&quot;&quot;&quot;
+	h, w = m.shape[:2]
+	sw, sh = max(1, w // 2), max(1, h // 2)
+	I = cv2.resize(rgb, (sw, sh), interpolation=cv2.INTER_AREA).astype(np.float32) / 255.0
+	P = np.dstack([cv2.resize(m[..., i:i + 3], (sw, sh), interpolation=cv2.INTER_AREA) for i in (0, 3)])      # INTER_AREA: 4 canales como mucho
+	k = 2 * max(2, int(round(min(sw, sh) * 0.012))) + 1
+	box = lambda z: cv2.blur(z, (k, k)).reshape(z.shape)
+	mi, mp = box(I), box(P)
+	cov = box((I[..., :, None] * I[..., None, :]).reshape(sh, sw, 9)).reshape(sh, sw, 3, 3) - mi[..., :, None] * mi[..., None, :]
+	inv = np.linalg.inv(cov + np.eye(3, dtype=np.float32) * 4e-4)
+	full = rgb.astype(np.float32) / 255.0
+	out = np.empty_like(m)
+	for c in range(m.shape[2]):
+		p = P[..., c:c + 1]
+		cip = box(I * p) - mi * mp[..., c:c + 1]
+		a = np.einsum(&#x27;hwij,hwj-&gt;hwi&#x27;, inv, cip)
+		b = mp[..., c] - (a * mi).sum(-1)
+		a = cv2.resize(box(a), (w, h))
+		b = cv2.resize(box(b), (w, h))
+		out[..., c] = (a * full).sum(-1) + b
+	out = np.clip((out - 0.12) / 0.76, 0, 1)      # el modelo casi nunca llega a 1: sin esto Hide deja un velo
+	return out / np.maximum(out.sum(2, keepdims=True), 1e-4)
+
+
+def _square(rgb, cx, cy, side, n, ang=0.0):
+	&quot;&quot;&quot;Recorte cuadrado girado de n x n y la matriz que lleva del recorte a la foto.&quot;&quot;&quot;
+	c, s = np.cos(ang) * side / n, np.sin(ang) * side / n
+	M = np.array([[c, -s, cx - (c - s) * n / 2], [s, c, cy - (s + c) * n / 2]], np.float32)
+	return cv2.warpAffine(rgb, M, (n, n), flags=cv2.INTER_LINEAR | cv2.WARP_INVERSE_MAP, borderMode=cv2.BORDER_REPLICATE), M
+
+
+def _anchors():
+	a = [((x + .5) / 16, (y + .5) / 16) for y in range(16) for x in range(16) for _ in range(2)]
+	return np.array(a + [((x + .5) / 8, (y + .5) / 8) for y in range(8) for x in range(8) for _ in range(6)], np.float32)
+
+
+ANCH = _anchors()
+
+
+def _detect(rgb, cx, cy, side):
+	&quot;&quot;&quot;Caras en un cuadrado de la foto: (nota, centro, ojo derecho, ojo izquierdo, lado de la cara).&quot;&quot;&quot;
+	# el cuadrado se reduce antes para que el muestreo no salte píxeles
+	k = min(1.0, 256.0 / side)
+	small = cv2.resize(rgb, None, fx=k, fy=k, interpolation=cv2.INTER_AREA) if k &lt; 1 else rgb
+	im, M = _square(small, cx * k, cy * k, side * k, 128)
+	MODEL[&#x27;det&#x27;].setInput((im.astype(np.float32) / 127.5 - 1.0).transpose(2, 0, 1)[None])
+	o = {v.shape[-1]: v[0] for v in MODEL[&#x27;det&#x27;].forward(MODEL[&#x27;det&#x27;].getUnconnectedOutLayersNames())}
+	sc = 1 / (1 + np.exp(-np.clip(o[1][:, 0], -50, 50)))
+	out = []
+	for i in np.argsort(-sc)[:40]:
+		if sc[i] &lt; 0.5:
+			break
+		r = o[16][i]
+		pts = np.array([r[0:2], r[4:6], r[6:8]]) + ANCH[i] * 128
+		pts = (pts @ M[:, :2].T + M[:, 2]) / k
+		size = float(max(r[2], r[3])) * side / 128
+		if all(np.hypot(*(pts[0] - q[1])) &gt; 0.5 * min(size, q[4]) for q in out):
+			out.append((float(sc[i]), pts[0], pts[1], pts[2], size))
+	return out
+
+
+def _mesh(rgb, cx, cy, side, ang):
+	im, M = _square(rgb, cx, cy, side, 256, ang)
+	MODEL[&#x27;mesh&#x27;].setInput((im.astype(np.float32) / 255.0).transpose(2, 0, 1)[None])
+	o = MODEL[&#x27;mesh&#x27;].forward(MODEL[&#x27;mesh&#x27;].getUnconnectedOutLayersNames())
+	pts = next(v for v in o if v.size == 1434).reshape(478, 3)[:, :2]
+	return pts @ M[:, :2].T + M[:, 2], [float(v.ravel()[0]) for v in o if v.size == 1]
+
+
+def _angle(a, b):
+	return float(np.arctan2(b[1] - a[1], b[0] - a[0]))
+
+
+def faces(rgb, skin):
+	&quot;&quot;&quot;Malla de 478 puntos de cada cara; se busca de cerca donde la segmentación ha visto piel de cara.&quot;&quot;&quot;
+	h, w = skin.shape
+	n, _, st, _ = cv2.connectedComponentsWithStats((skin &gt; 0.5).astype(np.uint8))
+	out = []
+	for i in sorted(range(1, n), key=lambda i: -st[i, 4])[:12]:
+		x, y, bw, bh, area = st[i]
+		if area &lt; 0.0004 * h * w or max(bw, bh) &lt; 24:
+			continue
+		for z in (1.5, 2.2, 1.1):
+			found = _detect(rgb, x + bw / 2, y + bh / 2, max(bw, bh) * z)
+			if found:
+				break
+		for sc, c, e0, e1, size in found:
+			if any(np.hypot(*(c - q.mean(0))) &lt; 0.4 * np.ptp(q[:, 1]) for q in out):
+				continue
+			ang = _angle(e0, e1)
+			pts, flag = _mesh(rgb, c[0], c[1], size * 1.5, ang)
+			if max(flag) &lt; 0.5:
+				continue
+			for _ in range(2):      # se vuelve a encuadrar con la propia malla
+				ang = _angle(pts[33], pts[263])
+				R = np.array([[np.cos(ang), -np.sin(ang)], [np.sin(ang), np.cos(ang)]])
+				q = pts @ R
+				lo, hi = q.min(0), q.max(0)
+				cc = R @ ((lo + hi) / 2)
+				pts, flag = _mesh(rgb, cc[0], cc[1], float((hi - lo).max()) * 1.5, ang)
+			out.append(pts)
+	return out
+
+
+def _fill(shape, meshes, polys):
+	m = np.zeros(shape, np.uint8)
+	for pts in meshes:
+		for p in polys:
+			cv2.fillPoly(m, [np.round(pts[list(p)] * 16).astype(np.int32)], 255, cv2.LINE_AA, 4)
+	return m.astype(np.float32) / 255.0
+
+
+def analyse(raw, px):
+	&quot;&quot;&quot;px: RGBA uint8, primera fila arriba. Devuelve máscaras uint8 (h, w, 12) en el orden de PARTS y las mallas (0-1).&quot;&quot;&quot;
+	al = px[..., 3:].astype(np.float32) / 255.0
+	rgb = px[..., :3]
+	if al.min() &lt; 1.0:      # TouchDesigner trae el color premultiplicado: sobre gris, para que el hueco no parezca pelo negro
+		rgb = np.clip(rgb + (1 - al) * 128, 0, 255).astype(np.uint8)
+	h, w = rgb.shape[:2]
+	k = min(1.0, SIDE / max(h, w))
+	if k &lt; 1:
+		rgb = cv2.resize(rgb, (int(round(w * k)), int(round(h * k))), interpolation=cv2.INTER_AREA)
+	rgb = np.ascontiguousarray(rgb)
+	h, w = rgb.shape[:2]
+	with LOCK:
+		load(raw)
+		m = segment(rgb)
+		m = islands(m)
+		fs = faces(rgb, m[..., 3])
+	m = refine(rgb, m)
+	mouth, nose = _fill((h, w), fs, MOUTH), _fill((h, w), fs, NOSE)
+	eyes, brows = _fill((h, w), fs, EYES), _fill((h, w), fs, BROWS) * (1 - m[..., 1])
+	mouth = mouth * (1 - eyes)      # sin solapes: cada píxel es de una sola parte
+	nose = nose * (1 - mouth) * (1 - eyes)
+	brows = brows * (1 - eyes) * (1 - nose)
+	keep = (1 - eyes) * (1 - brows) * (1 - nose) * (1 - mouth)
+	out = np.zeros((h, w, 12), np.float32)
+	for i, c in enumerate((0, 1, 3, 2, 4, 5)):
+		out[..., i] = m[..., c] * keep
+	out[..., 6], out[..., 7], out[..., 8], out[..., 9] = eyes, brows, nose, mouth
+	return (out * 255).round().astype(np.uint8), [f / (w, h) for f in fs]
+
+
+def zone(out, bits):
+	&quot;&quot;&quot;Máscara suave y distancia con signo al borde (dentro &gt; 0, en partes del lado corto) de un conjunto de partes.&quot;&quot;&quot;
+	z = out[&#x27;zones&#x27;].get(bits)
+	if z is None:
+		m = out[&#x27;m&#x27;]
+		h, w = m.shape[:2]
+		on = [i for i in range(10) if bits &gt;&gt; i &amp; 1]
+		# entre el total del píxel: con Invert no queda rastro por el redondeo
+		soft = m[..., on].sum(2, dtype=np.float32) / np.maximum(m[..., :10].sum(2, dtype=np.float32), 1) if on else np.zeros((h, w), np.float32)
+		b = (soft &gt; 0.5).astype(np.uint8)
+		if b.all() or not b.any():
+			d = np.full((h, w), 9.0 if b.all() else -9.0, np.float32)
+		else:
+			d = (cv2.distanceTransform(b, cv2.DIST_L2, 5) - cv2.distanceTransform(1 - b, cv2.DIST_L2, 5)) / min(h, w)
+		z = out[&#x27;zones&#x27;][bits] = np.dstack([soft, d]).astype(np.float32)
+		while len(out[&#x27;zones&#x27;]) &gt; 24:
+			out[&#x27;zones&#x27;].popitem(last=False)
+	return z
+
+
+def stamps(out, bits):
+	&quot;&quot;&quot;Un sello por parte: (x, y de 0 a 1 con y hacia arriba, ancho y alto en partes del lado corto, giro).&quot;&quot;&quot;
+	r = out[&#x27;stamps&#x27;].get(bits)
+	if r is not None:
+		return r
+	m = out[&#x27;m&#x27;]
+	h, w = m.shape[:2]
+	s = min(h, w)
+	r = []
+	for i, polys in ((2, None), (6, EYES), (7, BROWS), (8, NOSE), (9, MOUTH)):
+		if not bits &gt;&gt; i &amp; 1:
+			continue
+		for f in out[&#x27;faces&#x27;]:
+			q = f * (w, h)
+			ang = _angle(q[33], q[263])
+			rot = np.array([[math.cos(ang), -math.sin(ang)], [math.sin(ang), math.cos(ang)]])
+			for p in polys or (range(468),):
+				a = q[list(p)] @ rot
+				lo, hi = a.min(0), a.max(0)
+				c = rot @ ((lo + hi) / 2)
+				r.append((c[0] / w, 1 - c[1] / h, (hi[0] - lo[0]) / s, (hi[1] - lo[1]) / s, -ang))
+	for i in (0, 1, 3, 4, 5):
+		if bits &gt;&gt; i &amp; 1:
+			n, _, st, _ = cv2.connectedComponentsWithStats((m[..., i] &gt; 127).astype(np.uint8))
+			for k in sorted(range(1, n), key=lambda k: -st[k, 4])[:8]:
+				x, y, bw, bh, area = st[k]
+				if area &gt; 0.002 * h * w:
+					r.append(((x + bw / 2) / w, 1 - (y + bh / 2) / h, bw / s, bh / s, 0.0))
+	r = out[&#x27;stamps&#x27;][bits] = r[:STAMPS]
+	return r
+
+
+def _work(job, raw, px):
+	try:
+		m, fs = analyse(raw, px)
+		job[&#x27;out&#x27;] = {&#x27;m&#x27;: m, &#x27;faces&#x27;: fs, &#x27;px&#x27;: px, &#x27;zones&#x27;: OrderedDict(), &#x27;stamps&#x27;: {}}
+	except Exception as e:
+		job[&#x27;error&#x27;] = &#x27;{}: {}&#x27;.format(type(e).__name__, str(e)[:160])
+	job[&#x27;done&#x27;] = True
+
+
+# ---- con TouchDesigner (hilo principal) --------------------------------------
+def state(comp):
+	return S.setdefault(comp.path, {&#x27;out&#x27;: None, &#x27;job&#x27;: None, &#x27;cache&#x27;: OrderedDict(), &#x27;thumb&#x27;: None, &#x27;same&#x27;: 0,
+		&#x27;moving&#x27;: 0, &#x27;cooks&#x27;: -1, &#x27;read&#x27;: 0, &#x27;done&#x27;: False, &#x27;force&#x27;: False, &#x27;sym&#x27;: [None] * 3})
+
+
+def status(comp, txt):
+	if comp.par.Status.eval() != txt:
+		comp.par.Status = txt
+
+
+def show(comp, s, out):
+	s[&#x27;out&#x27;] = out
+	for n in (&#x27;still&#x27;, &#x27;parts0&#x27;, &#x27;parts1&#x27;, &#x27;parts2&#x27;, &#x27;zone0&#x27;, &#x27;zone1&#x27;, &#x27;zone2&#x27;, &#x27;data&#x27;):
+		comp.op(n).cook(force=True)
+
+
+def detect(comp):
+	state(comp)[&#x27;force&#x27;] = True
+
+
+def _start(comp, s):
+	a = comp.op(&#x27;photo&#x27;).numpyArray(delayed=False)
+	if a is None:
+		return
+	s[&#x27;done&#x27;] = True
+	px = np.ascontiguousarray(a[::-1])
+	if px.dtype != np.uint8:
+		px = (np.clip(px, 0, 1) * 255.0).round().astype(np.uint8)
+	key = (px.shape, hashlib.blake2b(px, digest_size=16).digest())
+	hit = s[&#x27;cache&#x27;].get(key)
+	if hit is not None:
+		s[&#x27;cache&#x27;].move_to_end(key)
+		_finish(comp, s, hit)
+		return
+	f = next((f for f in comp.vfs if f.name == FILE), None)
+	if f is None:
+		status(comp, &#x27;Error: model missing&#x27;)
+		return
+	job = {&#x27;key&#x27;: key, &#x27;done&#x27;: False}
+	s[&#x27;job&#x27;] = job
+	status(comp, &#x27;Detecting...&#x27;)
+	raw = None if &#x27;seg&#x27; in MODEL else bytes(f.byteArray)
+	threading.Thread(target=_work, args=(job, raw, px), daemon=True).start()
+
+
+def _finish(comp, s, out):
+	show(comp, s, out)
+	n = len(out[&#x27;faces&#x27;])
+	if out[&#x27;m&#x27;][..., 0].mean() &gt; 254:
+		status(comp, &#x27;No person found&#x27;)
+	else:
+		status(comp, &#x27;Ready: {} face{}&#x27;.format(n, &#x27;&#x27; if n == 1 else &#x27;s&#x27;) if n else &#x27;Ready: no face, body only&#x27;)
+
+
+def _symbols(comp, s):
+	&quot;&quot;&quot;Qué símbolos hay y qué trozo ocupan (sin el margen transparente). Solo lee los que han cambiado.&quot;&quot;&quot;
+	new = []
+	for i in range(3):
+		old = s[&#x27;sym&#x27;][i]
+		if not comp.inputConnectors[i + 1].connections:
+			new.append(None)
+			continue
+		t = comp.op(&#x27;sym%d&#x27; % i)
+		t.cook()
+		src = comp.op(&#x27;in%d&#x27; % (i + 2))
+		size = (src.width, src.height)
+		if old is None or old[&#x27;size&#x27;] != size:
+			old = {&#x27;size&#x27;: size, &#x27;cooks&#x27;: -1, &#x27;read&#x27;: 0, &#x27;boxes&#x27;: [], &#x27;box&#x27;: (0.0, 0.0, 1.0, 1.0)}
+		new.append(old)
+		if t.totalCooks != old[&#x27;cooks&#x27;]:
+			old[&#x27;cooks&#x27;], old[&#x27;read&#x27;] = t.totalCooks, 4
+		if old[&#x27;read&#x27;] &lt;= 0:
+			continue
+		old[&#x27;read&#x27;] -= 1
+		a = t.numpyArray(delayed=True)
+		if a is None:
+			continue
+		a = a[..., 3] &gt; (8 if a.dtype == np.uint8 else 0.03)
+		if a.any():
+			x, y = np.flatnonzero(a.any(0)), np.flatnonzero(a.any(1))
+			h, w = a.shape
+			old[&#x27;boxes&#x27;] = (old[&#x27;boxes&#x27;] + [(max(0, x[0] - 1) / w, max(0, y[0] - 1) / h, min(w, x[-1] + 2) / w, min(h, y[-1] + 2) / h)])[-HOLD:]
+			b = np.array(old[&#x27;boxes&#x27;])
+			old[&#x27;box&#x27;] = tuple(b[:, :2].min(0)) + tuple(b[:, 2:].max(0))
+	s[&#x27;sym&#x27;] = new
+	key = [q and (q[&#x27;size&#x27;], q[&#x27;box&#x27;]) for q in new]
+	if key != s.get(&#x27;symkey&#x27;):
+		s[&#x27;symkey&#x27;] = key
+		comp.op(&#x27;data&#x27;).cook(force=True)
+
+
+def tick(comp):
+	s = state(comp)
+	_symbols(comp, s)
+	hold = int(s[&#x27;out&#x27;] is not None)      # sin resultado todavía, pasa la foto tal cual
+	if comp.op(&#x27;hold&#x27;).par.index.eval() != hold:
+		comp.op(&#x27;hold&#x27;).par.index = hold
+	job = s[&#x27;job&#x27;]
+	if job is not None:
+		if not job[&#x27;done&#x27;]:
+			return
+		s[&#x27;job&#x27;] = None
+		if &#x27;error&#x27; in job:
+			status(comp, &#x27;Error: &#x27; + job[&#x27;error&#x27;])
+			print(comp.path, job[&#x27;error&#x27;])
+		else:
+			s[&#x27;cache&#x27;][job[&#x27;key&#x27;]] = job[&#x27;out&#x27;]
+			while len(s[&#x27;cache&#x27;]) &gt; KEEP:
+				s[&#x27;cache&#x27;].popitem(last=False)
+			_finish(comp, s, job[&#x27;out&#x27;])
+	if not comp.inputConnectors[0].connections:
+		if s[&#x27;out&#x27;] is not None or s[&#x27;thumb&#x27;] is not None:
+			s.update(thumb=None, same=0, done=False)
+			show(comp, s, None)
+		s[&#x27;force&#x27;] = False
+		status(comp, &#x27;No input&#x27;)
+		return
+	if s[&#x27;force&#x27;]:
+		s[&#x27;force&#x27;] = False
+		_start(comp, s)
+		return
+	if not comp.par.Auto.eval():
+		if not s[&#x27;done&#x27;]:
+			status(comp, &#x27;Press Detect&#x27;)
+		return
+	t = comp.op(&#x27;thumb&#x27;)
+	t.cook()
+	if t.totalCooks != s[&#x27;cooks&#x27;]:
+		s[&#x27;cooks&#x27;], s[&#x27;read&#x27;] = t.totalCooks, SETTLE + 4      # la lectura va un frame por detrás: seguir unos cuantos
+	if s[&#x27;read&#x27;] &lt;= 0:
+		return
+	s[&#x27;read&#x27;] -= 1
+	a = t.numpyArray(delayed=True)
+	if a is None:
+		return
+	a = a[..., :4].astype(np.float32) / (255.0 if a.dtype == np.uint8 else 1.0)
+	b = s[&#x27;thumb&#x27;]
+	p = comp.op(&#x27;photo&#x27;)
+	size = (p.width, p.height)
+	if b is None or b.shape != a.shape or s.get(&#x27;size&#x27;) != size or np.abs(a - b).max() &gt; 0.02:
+		s.update(thumb=a.copy(), size=size, same=0, done=False, read=SETTLE + 4)
+		s[&#x27;moving&#x27;] += 1
+		if s[&#x27;moving&#x27;] &gt; MOVING:
+			status(comp, &#x27;Moving image: press Detect&#x27;)
+		return
+	s[&#x27;same&#x27;] += 1
+	if s[&#x27;same&#x27;] &gt;= SETTLE:
+		s[&#x27;moving&#x27;] = 0
+		if not s[&#x27;done&#x27;]:
+			_start(comp, s)
+
+
+def draw(top, comp, i):
+	out = state(comp)[&#x27;out&#x27;]
+	if out is None:
+		a = np.zeros((16, 16, 4), np.uint8)
+		if i == 0:
+			a[..., 0] = 255      # todo es fondo
+	else:
+		a = out[&#x27;m&#x27;][::-1, :, i * 4:i * 4 + 4]
+	top.copyNumpyArray(np.ascontiguousarray(a))
+
+
+def draw_still(top, comp):
+	out = state(comp)[&#x27;out&#x27;]
+	top.copyNumpyArray(np.zeros((16, 16, 4), np.uint8) if out is None else np.ascontiguousarray(out[&#x27;px&#x27;][::-1]))
+
+
+def _bits(comp, r):
+	&quot;&quot;&quot;Partes que toca la regla r (1-6), con Invert ya aplicado.&quot;&quot;&quot;
+	b = sum(1 &lt;&lt; i for i, k in enumerate(KEYS) if comp.par[k + str(r)].eval())
+	return 1023 - b if comp.par[&#x27;Invert%d&#x27; % r].eval() else b
+
+
+def draw_zone(top, comp, i):
+	out = state(comp)[&#x27;out&#x27;]
+	rs = [r for r in (2 * i + 1, 2 * i + 2)]
+	on = [comp.par[&#x27;On%d&#x27; % r].eval() for r in rs]
+	bits = [_bits(comp, r) for r in rs]
+	if out is None or not any(on):
+		a = np.zeros((16, 16, 4), np.float32)
+		a[..., 1::2] = -9
+	else:
+		h, w = out[&#x27;m&#x27;].shape[:2]
+		off = np.zeros((h, w, 2), np.float32)
+		a = np.dstack([zone(out, b) if o else off for b, o in zip(bits, on)])[::-1]
+	top.copyNumpyArray(np.ascontiguousarray(a))
+
+
+def draw_data(top, comp):
+	s = state(comp)
+	out = s[&#x27;out&#x27;]
+	a = np.zeros((RULES + 1, 8 + 2 * STAMPS, 4), np.float32)
+	for r in range(1, RULES + 1):
+		P = lambda n: comp.par[n + str(r)]
+		v = lambda n: float(P(n).eval())
+		rgb = lambda n: [comp.par[&#x27;%s%d%s&#x27; % (n, r, c)].eval() for c in &#x27;rgb&#x27;]
+		d = a[r - 1]
+		on, act, bits = P(&#x27;On&#x27;).eval(), P(&#x27;Action&#x27;).menuIndex, _bits(comp, r)
+		d[0] = (act + 1 if on and out is not None else 0, P(&#x27;Symbol&#x27;).menuIndex, P(&#x27;Edge&#x27;).menuIndex, P(&#x27;Colormode&#x27;).menuIndex)
+		d[1] = (v(&#x27;Size&#x27;) / 100, v(&#x27;Spacing&#x27;), math.radians(v(&#x27;Rotate&#x27;)), math.radians(v(&#x27;Rotrandom&#x27;)))
+		d[2] = (v(&#x27;Sizerandom&#x27;), v(&#x27;Posrandom&#x27;), P(&#x27;Layout&#x27;).menuIndex, v(&#x27;Seed&#x27;))
+		d[3] = (*rgb(&#x27;Color&#x27;), v(&#x27;Opacity&#x27;))
+		d[4] = (*rgb(&#x27;Backcolor&#x27;), P(&#x27;Behind&#x27;).menuIndex)
+		d[5] = (v(&#x27;Grow&#x27;) / 100, v(&#x27;Feather&#x27;) / 100, 0, v(&#x27;Stampscale&#x27;))
+		if on and out is not None and act == 1:
+			st = stamps(out, bits)
+			d[5, 2] = len(st)
+			for k, q in enumerate(st):
+				d[8 + 2 * k] = q[:4]
+				d[9 + 2 * k, 0] = q[4]
+	trim = comp.par.Trim.eval()
+	have = [i for i in range(3) if s[&#x27;sym&#x27;][i]]
+	for i in have:
+		a[RULES, i] = s[&#x27;sym&#x27;][i][&#x27;box&#x27;] if trim else (0, 0, 1, 1)
+	for k, i in enumerate(have):
+		a[RULES, 4, k] = i
+	a[RULES, 3] = [i in have for i in range(3)] + [len(have)]
+	top.copyNumpyArray(a)
+</pre></details><details class="fold src" id="src-data_code"><summary><code>data_code</code> <small>python · 4 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python">def onCook(scriptOp):
+	me.parent().op(&#x27;engine&#x27;).module.draw_data(scriptOp, me.parent())
+	return
+</pre></details><details class="fold src" id="src-mask_code"><summary><code>mask_code</code> <small>python · 21 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python">#define MASK
+out vec4 fragColor;
+uniform vec2 uView;      // x: 0 todas / 1 una sola; y: parte
+void main() {
+	vec4 src = texture(sTD2DInputs[0], vUV.st);
+	vec4 a = texture(sTD2DInputs[1], vUV.st), b = texture(sTD2DInputs[2], vUV.st), c = texture(sTD2DInputs[3], vUV.st);
+	float w[12] = float[12](a.r, a.g, a.b, a.a, b.r, b.g, b.b, b.a, c.r, c.g, c.b, c.a);
+	float m = w[int(uView.y)];
+#ifdef MASK
+	fragColor = TDOutputSwizzle(vec4(vec3(uView.x &gt; .5 ? m : 1. - w[0]), 1.));
+#else
+	vec3 K[10] = vec3[10](vec3(.10), vec3(1., .22, .22), vec3(.98, .82, .24), vec3(.24, .78, .36), vec3(.27, .47, 1.),
+		vec3(.9, .3, .9), vec3(0., 1., 1.), vec3(1.), vec3(1., .55, 0.), vec3(.65, 0., .25));
+	vec3 col = vec3(0.);
+	for (int i = 0; i &lt; 10; i++) col += K[i] * w[i];
+	col = mix(src.rgb, col, .7);
+	if (uView.x &gt; .5) col = mix(src.rgb * .15, src.rgb, m);
+	fragColor = TDOutputSwizzle(vec4(col, 1.));
+#endif
+}
+</pre></details><details class="fold src" id="src-view_code"><summary><code>view_code</code> <small>python · 20 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python">out vec4 fragColor;
+uniform vec2 uView;      // x: 0 todas / 1 una sola; y: parte
+void main() {
+	vec4 src = texture(sTD2DInputs[0], vUV.st);
+	vec4 a = texture(sTD2DInputs[1], vUV.st), b = texture(sTD2DInputs[2], vUV.st), c = texture(sTD2DInputs[3], vUV.st);
+	float w[12] = float[12](a.r, a.g, a.b, a.a, b.r, b.g, b.b, b.a, c.r, c.g, c.b, c.a);
+	float m = w[int(uView.y)];
+#ifdef MASK
+	fragColor = TDOutputSwizzle(vec4(vec3(uView.x &gt; .5 ? m : 1. - w[0]), 1.));
+#else
+	vec3 K[10] = vec3[10](vec3(.10), vec3(1., .22, .22), vec3(.98, .82, .24), vec3(.24, .78, .36), vec3(.27, .47, 1.),
+		vec3(.9, .3, .9), vec3(0., 1., 1.), vec3(1.), vec3(1., .55, 0.), vec3(.65, 0., .25));
+	vec3 col = vec3(0.);
+	for (int i = 0; i &lt; 10; i++) col += K[i] * w[i];
+	col = mix(src.rgb, col, .7);
+	if (uView.x &gt; .5) col = mix(src.rgb * .15, src.rgb, m);
+	fragColor = TDOutputSwizzle(vec4(col, 1.));
+#endif
+}
+</pre></details><details class="fold src" id="src-rules_code"><summary><code>rules_code</code> <small>python · 140 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python">// 0 foto · 1 datos (una fila por regla) · 2-4 zonas (máscara suave, distancia; dos reglas por textura) · 5-7 símbolos
+out vec4 fragColor;
+#define T(x, r) texelFetch(sTD2DInputs[1], ivec2(x, r), 0)
+const float PI = 3.14159265;
+
+uvec3 pcg(uvec3 v) {
+	v = v * 1664525u + 1013904223u;
+	v.x += v.y * v.z; v.y += v.z * v.x; v.z += v.x * v.y;
+	v ^= v &gt;&gt; 16u;
+	v.x += v.y * v.z; v.y += v.z * v.x; v.z += v.x * v.y;
+	return v;
+}
+vec3 rnd(ivec2 c, float seed, uint k) { return vec3(pcg(uvec3(c + 40000, uint(int(seed) + 20000) * 8u + k)) &gt;&gt; 8u) / 16777216.; }
+
+vec2 zone(int r, vec2 uv) {
+	vec4 z = r &lt; 2 ? textureLod(sTD2DInputs[2], uv, 0.) : r &lt; 4 ? textureLod(sTD2DInputs[3], uv, 0.) : textureLod(sTD2DInputs[4], uv, 0.);
+	return (r &amp; 1) == 0 ? z.xy : z.zw;
+}
+
+// Zona con Grow y Feather. Sin ellos, la máscara suave tal cual (conserva los pelos sueltos)
+float cover(vec2 z, float grow, float feather, float px) {
+	float d = z.y + grow;
+	float hard = clamp(d / px + .5, 0., 1.);
+	float m = grow &gt; 0. ? max(z.x, hard) : grow &lt; 0. ? min(z.x, hard) : z.x;
+	float w = max(feather, px);
+	return mix(m, smoothstep(-.5 * w, .5 * w, d), clamp(feather / (4. * px), 0., 1.));
+}
+
+// Símbolo i en su cuadrado (q de -0,5 a 0,5), sin deformarlo; sz = lado en px. 3 = triángulo propio
+vec4 symbol(int i, vec2 q, float sz) {
+	if (i &gt; 2) {
+		vec2 t = vec2(abs(q.x), q.y + .433);                       // equilátero de lado 1
+		float d = max(-t.y, dot(t - vec2(.5, 0.), vec2(.8660254, .5)));
+		return vec4(clamp(.5 - d * sz, 0., 1.));
+	}
+	vec4 b = T(i, 6);
+	vec2 res = i == 0 ? vec2(textureSize(sTD2DInputs[5], 0)) : i == 1 ? vec2(textureSize(sTD2DInputs[6], 0)) : vec2(textureSize(sTD2DInputs[7], 0));
+	vec2 s = (b.zw - b.xy) * res;
+	float big = max(s.x, s.y);
+	q *= big / s;
+	vec2 e = (.5 - abs(q)) * s / big * sz + .5;
+	float in_ = clamp(min(e.x, e.y), 0., 1.);
+	if (in_ &lt;= 0.) return vec4(0.);
+	vec2 uv = mix(b.xy, b.zw, q + .5);
+	float lod = max(0., log2(big / max(sz, 1.)));
+	vec4 c = i == 0 ? textureLod(sTD2DInputs[5], uv, lod) : i == 1 ? textureLod(sTD2DInputs[6], uv, lod) : textureLod(sTD2DInputs[7], uv, lod);
+	return c * in_;
+}
+
+// Qué símbolo toca: el pedido; si no está conectado, el primero que haya; sin ninguno, el triángulo
+int pick(int want, float h) {
+	vec4 have = T(3, 6), list = T(4, 6);
+	int n = int(have.w + .5);
+	if (n == 0) return 3;
+	if (want &lt; 3 &amp;&amp; have[want] &gt; .5) return want;
+	return int(list[want &lt; 3 ? 0 : min(int(h * float(n)), n - 1)] + .5);
+}
+
+vec4 paint(vec4 c, int mode, vec3 tint, vec2 at, vec2 res, float sz) {
+	if (mode == 1) return vec4(tint * c.a, c.a);
+	if (mode == 2) {
+		vec4 f = textureLod(sTD2DInputs[0], clamp(at / res, 0., 1.), max(0., log2(sz) - 1.));
+		return vec4(f.rgb / max(f.a, 1e-3) * c.a, c.a);
+	}
+	return c;
+}
+
+vec2 turn(vec2 v, float a) { float c = cos(a), s = sin(a); return vec2(c * v.x + s * v.y, c * v.y - s * v.x); }
+
+void main() {
+	vec2 res = vec2(textureSize(sTD2DInputs[0], 0));
+	vec2 p = vUV.st * res;
+	float side = min(res.x, res.y), px = 1. / side;
+	vec4 acc = textureLod(sTD2DInputs[0], vUV.st, 0.);
+	float touched = 0.;
+	for (int r = 0; r &lt; 6; r++) {
+		vec4 a = T(0, r);
+		int act = int(a.x + .5);
+		if (act == 0) continue;
+		vec4 col = T(3, r), g = T(5, r), t1 = T(1, r), t2 = T(2, r);
+		float op = col.a;
+		int want = int(a.y + .5), mode = int(a.w + .5);
+		if (act == 2) {                                              // Stamp
+			for (int k = 0; k &lt; int(g.z + .5); k++) {
+				vec4 s = T(8 + 2 * k, r);
+				float sz = max(s.z, s.w) * g.w * side;
+				vec2 at = s.xy * res, d = p - at;
+				if (dot(d, d) &gt; sz * sz) continue;
+				vec3 h = rnd(ivec2(k, 0), t2.w, 0u);
+				vec4 c = symbol(pick(want, h.x), turn(d, T(9 + 2 * k, r).x + t1.z + (h.y * 2. - 1.) * t1.w) / sz, sz);
+				c = paint(c, mode, col.rgb, at, res, sz) * op;
+				acc = c + acc * (1. - c.a);
+				touched = max(touched, c.a);
+			}
+			continue;
+		}
+		float m = cover(zone(r, vUV.st), g.x, g.y, px) * op;
+		if (act == 3) { acc = vec4(col.rgb, 1.) * m + acc * (1. - m); touched = max(touched, m); continue; }
+		if (act == 4) { acc *= 1. - m; touched = max(touched, m); continue; }
+		vec4 back = T(4, r);                                         // Fill
+		int bm = int(back.w + .5);
+		if (bm == 1) acc = vec4(back.rgb, 1.) * m + acc * (1. - m);
+		if (bm == 2) acc *= 1. - m;
+		if (bm &gt; 0) touched = max(touched, m);
+		bool whole = a.z &gt; .5;
+		if (!whole &amp;&amp; m &lt;= 0.) continue;
+		float size = max(t1.x * side, 1.), step_ = size * max(t1.y, .3);
+		int N = clamp(int(ceil((.7072 * size + .5 * t2.y * step_) / step_ + .5 * t2.z - .01)), 1, 4);
+		vec2 o = (p - .5 * res) / step_;
+		int cy = int(floor(o.y));
+		vec4 f = vec4(0.);
+		for (int j = N; j &gt;= -N; j--) {                              // de arriba abajo: cada fila tapa la anterior, como tejas
+			int y = cy + j;
+			float shift = t2.z &gt; .5 &amp;&amp; (y &amp; 1) != 0 ? .5 : 0.;
+			int cx = int(floor(o.x - shift));
+			for (int i = -N; i &lt;= N; i++) {
+				ivec2 cell = ivec2(cx + i, y);
+				vec3 h = rnd(cell, t2.w, 0u), h2 = rnd(cell, t2.w, 1u);
+				vec2 at = (vec2(cell) + .5 + vec2(shift, 0.) + (h.xy - .5) * t2.y) * step_ + .5 * res;
+				float sz = size * (1. - t2.x * h.z);
+				vec2 d = p - at;
+				if (sz &lt; .5 || dot(d, d) &gt; .52 * sz * sz) continue;
+				if (whole &amp;&amp; zone(r, clamp(at / res, 0., 1.)).y + g.x &lt;= 0.) continue;
+				vec4 c = symbol(pick(want, h2.y), turn(d, t1.z + (h2.x * 2. - 1.) * t1.w) / sz, sz);
+				if (c.a &lt;= 0.) continue;
+				c = paint(c, mode, col.rgb, at, res, sz);
+				f = c + f * (1. - c.a);
+			}
+		}
+		f *= whole ? op : m;
+		acc = f + acc * (1. - f.a);
+		touched = max(touched, f.a);
+	}
+#ifdef MASK
+	fragColor = TDOutputSwizzle(vec4(vec3(touched), 1.));
+#else
+	fragColor = TDOutputSwizzle(acc);
+#endif
+}
+</pre></details><details class="fold src" id="src-still_code"><summary><code>still_code</code> <small>python · 4 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python">def onCook(scriptOp):
+	me.parent().op(&#x27;engine&#x27;).module.draw_still(scriptOp, me.parent())
+	return
+</pre></details><details class="fold src" id="src-zone0_code"><summary><code>zone0_code</code> <small>python · 4 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python">def onCook(scriptOp):
+	me.parent().op(&#x27;engine&#x27;).module.draw_zone(scriptOp, me.parent(), 0)
+	return
+</pre></details><details class="fold src" id="src-zone1_code"><summary><code>zone1_code</code> <small>python · 4 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python">def onCook(scriptOp):
+	me.parent().op(&#x27;engine&#x27;).module.draw_zone(scriptOp, me.parent(), 1)
+	return
+</pre></details><details class="fold src" id="src-zone2_code"><summary><code>zone2_code</code> <small>python · 4 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python">def onCook(scriptOp):
+	me.parent().op(&#x27;engine&#x27;).module.draw_zone(scriptOp, me.parent(), 2)
+	return
+</pre></details><details class="fold src" id="src-parts0_code"><summary><code>parts0_code</code> <small>python · 4 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python">def onCook(scriptOp):
+	me.parent().op(&#x27;engine&#x27;).module.draw(scriptOp, me.parent(), 0)
+	return
+</pre></details><details class="fold src" id="src-parts1_code"><summary><code>parts1_code</code> <small>python · 4 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python">def onCook(scriptOp):
+	me.parent().op(&#x27;engine&#x27;).module.draw(scriptOp, me.parent(), 1)
+	return
+</pre></details><details class="fold src" id="src-parts2_code"><summary><code>parts2_code</code> <small>python · 4 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python">def onCook(scriptOp):
+	me.parent().op(&#x27;engine&#x27;).module.draw(scriptOp, me.parent(), 2)
+	return
+</pre></details><details class="fold src" id="src-model_license"><summary><code>model_license</code> <small>text · 208 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="text">MediaPipe Multiclass Segmentation (Adel Ahmadyan, Google) and MediaPipe Face Landmarker / Face Detector (Google)
+https://ai.google.dev/edge/mediapipe - Licensed under the Apache License, Version 2.0 (full text below).
+Changes in partsFX: the segmentation model was converted from TFLite to ONNX and its weights stored as float16; the three
+models are packed in parts16.bin (in the VFS). The face models are unmodified.
+The CC BY 4.0 license of this module does not cover the models.
+
+                                 Apache License
+                           Version 2.0, January 2004
+                        http://www.apache.org/licenses/
+
+   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
+
+   1. Definitions.
+
+      &quot;License&quot; shall mean the terms and conditions for use, reproduction,
+      and distribution as defined by Sections 1 through 9 of this document.
+
+      &quot;Licensor&quot; shall mean the copyright owner or entity authorized by
+      the copyright owner that is granting the License.
+
+      &quot;Legal Entity&quot; shall mean the union of the acting entity and all
+      other entities that control, are controlled by, or are under common
+      control with that entity. For the purposes of this definition,
+      &quot;control&quot; means (i) the power, direct or indirect, to cause the
+      direction or management of such entity, whether by contract or
+      otherwise, or (ii) ownership of fifty percent (50%) or more of the
+      outstanding shares, or (iii) beneficial ownership of such entity.
+
+      &quot;You&quot; (or &quot;Your&quot;) shall mean an individual or Legal Entity
+      exercising permissions granted by this License.
+
+      &quot;Source&quot; form shall mean the preferred form for making modifications,
+      including but not limited to software source code, documentation
+      source, and configuration files.
+
+      &quot;Object&quot; form shall mean any form resulting from mechanical
+      transformation or translation of a Source form, including but
+      not limited to compiled object code, generated documentation,
+      and conversions to other media types.
+
+      &quot;Work&quot; shall mean the work of authorship, whether in Source or
+      Object form, made available under the License, as indicated by a
+      copyright notice that is included in or attached to the work
+      (an example is provided in the Appendix below).
+
+      &quot;Derivative Works&quot; shall mean any work, whether in Source or Object
+      form, that is based on (or derived from) the Work and for which the
+      editorial revisions, annotations, elaborations, or other modifications
+      represent, as a whole, an original work of authorship. For the purposes
+      of this License, Derivative Works shall not include works that remain
+      separable from, or merely link (or bind by name) to the interfaces of,
+      the Work and Derivative Works thereof.
+
+      &quot;Contribution&quot; shall mean any work of authorship, including
+      the original version of the Work and any modifications or additions
+      to that Work or Derivative Works thereof, that is intentionally
+      submitted to Licensor for inclusion in the Work by the copyright owner
+      or by an individual or Legal Entity authorized to submit on behalf of
+      the copyright owner. For the purposes of this definition, &quot;submitted&quot;
+      means any form of electronic, verbal, or written communication sent
+      to the Licensor or its representatives, including but not limited to
+      communication on electronic mailing lists, source code control systems,
+      and issue tracking systems that are managed by, or on behalf of, the
+      Licensor for the purpose of discussing and improving the Work, but
+      excluding communication that is conspicuously marked or otherwise
+      designated in writing by the copyright owner as &quot;Not a Contribution.&quot;
+
+      &quot;Contributor&quot; shall mean Licensor and any individual or Legal Entity
+      on behalf of whom a Contribution has been received by Licensor and
+      subsequently incorporated within the Work.
+
+   2. Grant of Copyright License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      copyright license to reproduce, prepare Derivative Works of,
+      publicly display, publicly perform, sublicense, and distribute the
+      Work and such Derivative Works in Source or Object form.
+
+   3. Grant of Patent License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      (except as stated in this section) patent license to make, have made,
+      use, offer to sell, sell, import, and otherwise transfer the Work,
+      where such license applies only to those patent claims licensable
+      by such Contributor that are necessarily infringed by their
+      Contribution(s) alone or by combination of their Contribution(s)
+      with the Work to which such Contribution(s) was submitted. If You
+      institute patent litigation against any entity (including a
+      cross-claim or counterclaim in a lawsuit) alleging that the Work
+      or a Contribution incorporated within the Work constitutes direct
+      or contributory patent infringement, then any patent licenses
+      granted to You under this License for that Work shall terminate
+      as of the date such litigation is filed.
+
+   4. Redistribution. You may reproduce and distribute copies of the
+      Work or Derivative Works thereof in any medium, with or without
+      modifications, and in Source or Object form, provided that You
+      meet the following conditions:
+
+      (a) You must give any other recipients of the Work or
+          Derivative Works a copy of this License; and
+
+      (b) You must cause any modified files to carry prominent notices
+          stating that You changed the files; and
+
+      (c) You must retain, in the Source form of any Derivative Works
+          that You distribute, all copyright, patent, trademark, and
+          attribution notices from the Source form of the Work,
+          excluding those notices that do not pertain to any part of
+          the Derivative Works; and
+
+      (d) If the Work includes a &quot;NOTICE&quot; text file as part of its
+          distribution, then any Derivative Works that You distribute must
+          include a readable copy of the attribution notices contained
+          within such NOTICE file, excluding those notices that do not
+          pertain to any part of the Derivative Works, in at least one
+          of the following places: within a NOTICE text file distributed
+          as part of the Derivative Works; within the Source form or
+          documentation, if provided along with the Derivative Works; or,
+          within a display generated by the Derivative Works, if and
+          wherever such third-party notices normally appear. The contents
+          of the NOTICE file are for informational purposes only and
+          do not modify the License. You may add Your own attribution
+          notices within Derivative Works that You distribute, alongside
+          or as an addendum to the NOTICE text from the Work, provided
+          that such additional attribution notices cannot be construed
+          as modifying the License.
+
+      You may add Your own copyright statement to Your modifications and
+      may provide additional or different license terms and conditions
+      for use, reproduction, or distribution of Your modifications, or
+      for any such Derivative Works as a whole, provided Your use,
+      reproduction, and distribution of the Work otherwise complies with
+      the conditions stated in this License.
+
+   5. Submission of Contributions. Unless You explicitly state otherwise,
+      any Contribution intentionally submitted for inclusion in the Work
+      by You to the Licensor shall be under the terms and conditions of
+      this License, without any additional terms or conditions.
+      Notwithstanding the above, nothing herein shall supersede or modify
+      the terms of any separate license agreement you may have executed
+      with Licensor regarding such Contributions.
+
+   6. Trademarks. This License does not grant permission to use the trade
+      names, trademarks, service marks, or product names of the Licensor,
+      except as required for reasonable and customary use in describing the
+      origin of the Work and reproducing the content of the NOTICE file.
+
+   7. Disclaimer of Warranty. Unless required by applicable law or
+      agreed to in writing, Licensor provides the Work (and each
+      Contributor provides its Contributions) on an &quot;AS IS&quot; BASIS,
+      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
+      implied, including, without limitation, any warranties or conditions
+      of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A
+      PARTICULAR PURPOSE. You are solely responsible for determining the
+      appropriateness of using or redistributing the Work and assume any
+      risks associated with Your exercise of permissions under this License.
+
+   8. Limitation of Liability. In no event and under no legal theory,
+      whether in tort (including negligence), contract, or otherwise,
+      unless required by applicable law (such as deliberate and grossly
+      negligent acts) or agreed to in writing, shall any Contributor be
+      liable to You for damages, including any direct, indirect, special,
+      incidental, or consequential damages of any character arising as a
+      result of this License or out of the use or inability to use the
+      Work (including but not limited to damages for loss of goodwill,
+      work stoppage, computer failure or malfunction, or any and all
+      other commercial damages or losses), even if such Contributor
+      has been advised of the possibility of such damages.
+
+   9. Accepting Warranty or Additional Liability. While redistributing
+      the Work or Derivative Works thereof, You may choose to offer,
+      and charge a fee for, acceptance of support, warranty, indemnity,
+      or other liability obligations and/or rights consistent with this
+      License. However, in accepting such obligations, You may act only
+      on Your own behalf and on Your sole responsibility, not on behalf
+      of any other Contributor, and only if You agree to indemnify,
+      defend, and hold each Contributor harmless for any liability
+      incurred by, or claims asserted against, such Contributor by reason
+      of your accepting any such warranty or additional liability.
+
+   END OF TERMS AND CONDITIONS
+
+   APPENDIX: How to apply the Apache License to your work.
+
+      To apply the Apache License to your work, attach the following
+      boilerplate notice, with the fields enclosed by brackets &quot;[]&quot;
+      replaced with your own identifying information. (Don&#x27;t include
+      the brackets!)  The text should be enclosed in the appropriate
+      comment syntax for the file format. We also recommend that a
+      file or class name and description of purpose be included on the
+      same &quot;printed page&quot; as the copyright notice for easier
+      identification within third-party archives.
+
+   Copyright [yyyy] [name of copyright owner]
+
+   Licensed under the Apache License, Version 2.0 (the &quot;License&quot;);
+   you may not use this file except in compliance with the License.
+   You may obtain a copy of the License at
+
+       http://www.apache.org/licenses/LICENSE-2.0
+
+   Unless required by applicable law or agreed to in writing, software
+   distributed under the License is distributed on an &quot;AS IS&quot; BASIS,
+   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   See the License for the specific language governing permissions and
+   limitations under the License.
+</pre></details><details class="fold src" id="src-rules_mask_code"><summary><code>rules_mask_code</code> <small>python · 141 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python">#define MASK
+// 0 foto · 1 datos (una fila por regla) · 2-4 zonas (máscara suave, distancia; dos reglas por textura) · 5-7 símbolos
+out vec4 fragColor;
+#define T(x, r) texelFetch(sTD2DInputs[1], ivec2(x, r), 0)
+const float PI = 3.14159265;
+
+uvec3 pcg(uvec3 v) {
+	v = v * 1664525u + 1013904223u;
+	v.x += v.y * v.z; v.y += v.z * v.x; v.z += v.x * v.y;
+	v ^= v &gt;&gt; 16u;
+	v.x += v.y * v.z; v.y += v.z * v.x; v.z += v.x * v.y;
+	return v;
+}
+vec3 rnd(ivec2 c, float seed, uint k) { return vec3(pcg(uvec3(c + 40000, uint(int(seed) + 20000) * 8u + k)) &gt;&gt; 8u) / 16777216.; }
+
+vec2 zone(int r, vec2 uv) {
+	vec4 z = r &lt; 2 ? textureLod(sTD2DInputs[2], uv, 0.) : r &lt; 4 ? textureLod(sTD2DInputs[3], uv, 0.) : textureLod(sTD2DInputs[4], uv, 0.);
+	return (r &amp; 1) == 0 ? z.xy : z.zw;
+}
+
+// Zona con Grow y Feather. Sin ellos, la máscara suave tal cual (conserva los pelos sueltos)
+float cover(vec2 z, float grow, float feather, float px) {
+	float d = z.y + grow;
+	float hard = clamp(d / px + .5, 0., 1.);
+	float m = grow &gt; 0. ? max(z.x, hard) : grow &lt; 0. ? min(z.x, hard) : z.x;
+	float w = max(feather, px);
+	return mix(m, smoothstep(-.5 * w, .5 * w, d), clamp(feather / (4. * px), 0., 1.));
+}
+
+// Símbolo i en su cuadrado (q de -0,5 a 0,5), sin deformarlo; sz = lado en px. 3 = triángulo propio
+vec4 symbol(int i, vec2 q, float sz) {
+	if (i &gt; 2) {
+		vec2 t = vec2(abs(q.x), q.y + .433);                       // equilátero de lado 1
+		float d = max(-t.y, dot(t - vec2(.5, 0.), vec2(.8660254, .5)));
+		return vec4(clamp(.5 - d * sz, 0., 1.));
+	}
+	vec4 b = T(i, 6);
+	vec2 res = i == 0 ? vec2(textureSize(sTD2DInputs[5], 0)) : i == 1 ? vec2(textureSize(sTD2DInputs[6], 0)) : vec2(textureSize(sTD2DInputs[7], 0));
+	vec2 s = (b.zw - b.xy) * res;
+	float big = max(s.x, s.y);
+	q *= big / s;
+	vec2 e = (.5 - abs(q)) * s / big * sz + .5;
+	float in_ = clamp(min(e.x, e.y), 0., 1.);
+	if (in_ &lt;= 0.) return vec4(0.);
+	vec2 uv = mix(b.xy, b.zw, q + .5);
+	float lod = max(0., log2(big / max(sz, 1.)));
+	vec4 c = i == 0 ? textureLod(sTD2DInputs[5], uv, lod) : i == 1 ? textureLod(sTD2DInputs[6], uv, lod) : textureLod(sTD2DInputs[7], uv, lod);
+	return c * in_;
+}
+
+// Qué símbolo toca: el pedido; si no está conectado, el primero que haya; sin ninguno, el triángulo
+int pick(int want, float h) {
+	vec4 have = T(3, 6), list = T(4, 6);
+	int n = int(have.w + .5);
+	if (n == 0) return 3;
+	if (want &lt; 3 &amp;&amp; have[want] &gt; .5) return want;
+	return int(list[want &lt; 3 ? 0 : min(int(h * float(n)), n - 1)] + .5);
+}
+
+vec4 paint(vec4 c, int mode, vec3 tint, vec2 at, vec2 res, float sz) {
+	if (mode == 1) return vec4(tint * c.a, c.a);
+	if (mode == 2) {
+		vec4 f = textureLod(sTD2DInputs[0], clamp(at / res, 0., 1.), max(0., log2(sz) - 1.));
+		return vec4(f.rgb / max(f.a, 1e-3) * c.a, c.a);
+	}
+	return c;
+}
+
+vec2 turn(vec2 v, float a) { float c = cos(a), s = sin(a); return vec2(c * v.x + s * v.y, c * v.y - s * v.x); }
+
+void main() {
+	vec2 res = vec2(textureSize(sTD2DInputs[0], 0));
+	vec2 p = vUV.st * res;
+	float side = min(res.x, res.y), px = 1. / side;
+	vec4 acc = textureLod(sTD2DInputs[0], vUV.st, 0.);
+	float touched = 0.;
+	for (int r = 0; r &lt; 6; r++) {
+		vec4 a = T(0, r);
+		int act = int(a.x + .5);
+		if (act == 0) continue;
+		vec4 col = T(3, r), g = T(5, r), t1 = T(1, r), t2 = T(2, r);
+		float op = col.a;
+		int want = int(a.y + .5), mode = int(a.w + .5);
+		if (act == 2) {                                              // Stamp
+			for (int k = 0; k &lt; int(g.z + .5); k++) {
+				vec4 s = T(8 + 2 * k, r);
+				float sz = max(s.z, s.w) * g.w * side;
+				vec2 at = s.xy * res, d = p - at;
+				if (dot(d, d) &gt; sz * sz) continue;
+				vec3 h = rnd(ivec2(k, 0), t2.w, 0u);
+				vec4 c = symbol(pick(want, h.x), turn(d, T(9 + 2 * k, r).x + t1.z + (h.y * 2. - 1.) * t1.w) / sz, sz);
+				c = paint(c, mode, col.rgb, at, res, sz) * op;
+				acc = c + acc * (1. - c.a);
+				touched = max(touched, c.a);
+			}
+			continue;
+		}
+		float m = cover(zone(r, vUV.st), g.x, g.y, px) * op;
+		if (act == 3) { acc = vec4(col.rgb, 1.) * m + acc * (1. - m); touched = max(touched, m); continue; }
+		if (act == 4) { acc *= 1. - m; touched = max(touched, m); continue; }
+		vec4 back = T(4, r);                                         // Fill
+		int bm = int(back.w + .5);
+		if (bm == 1) acc = vec4(back.rgb, 1.) * m + acc * (1. - m);
+		if (bm == 2) acc *= 1. - m;
+		if (bm &gt; 0) touched = max(touched, m);
+		bool whole = a.z &gt; .5;
+		if (!whole &amp;&amp; m &lt;= 0.) continue;
+		float size = max(t1.x * side, 1.), step_ = size * max(t1.y, .3);
+		int N = clamp(int(ceil((.7072 * size + .5 * t2.y * step_) / step_ + .5 * t2.z - .01)), 1, 4);
+		vec2 o = (p - .5 * res) / step_;
+		int cy = int(floor(o.y));
+		vec4 f = vec4(0.);
+		for (int j = N; j &gt;= -N; j--) {                              // de arriba abajo: cada fila tapa la anterior, como tejas
+			int y = cy + j;
+			float shift = t2.z &gt; .5 &amp;&amp; (y &amp; 1) != 0 ? .5 : 0.;
+			int cx = int(floor(o.x - shift));
+			for (int i = -N; i &lt;= N; i++) {
+				ivec2 cell = ivec2(cx + i, y);
+				vec3 h = rnd(cell, t2.w, 0u), h2 = rnd(cell, t2.w, 1u);
+				vec2 at = (vec2(cell) + .5 + vec2(shift, 0.) + (h.xy - .5) * t2.y) * step_ + .5 * res;
+				float sz = size * (1. - t2.x * h.z);
+				vec2 d = p - at;
+				if (sz &lt; .5 || dot(d, d) &gt; .52 * sz * sz) continue;
+				if (whole &amp;&amp; zone(r, clamp(at / res, 0., 1.)).y + g.x &lt;= 0.) continue;
+				vec4 c = symbol(pick(want, h2.y), turn(d, t1.z + (h2.x * 2. - 1.) * t1.w) / sz, sz);
+				if (c.a &lt;= 0.) continue;
+				c = paint(c, mode, col.rgb, at, res, sz);
+				f = c + f * (1. - c.a);
+			}
+		}
+		f *= whole ? op : m;
+		acc = f + acc * (1. - f.a);
+		touched = max(touched, f.a);
+	}
+#ifdef MASK
+	fragColor = TDOutputSwizzle(vec4(vec3(touched), 1.));
+#else
+	fragColor = TDOutputSwizzle(acc);
+#endif
+}
+</pre></details></div>
+<div><p class="esn"><span data-l="ca" lang="ca">Aquesta part és en castellà.</span><span data-l="es" lang="es"></span><span data-l="en" lang="en">This part is in Spanish.</span></p>
+<details class="fold "><summary>Decisiones de diseño</summary><div class="in md"><ul><li><b>Dos modelos de MediaPipe.</b> Uno separa pelo, piel, ropa y accesorios; el otro da 478 puntos de la cara, de donde salen ojos, cejas, nariz y boca. <code>face-parsing</code> (19 partes) quedó fuera: su licencia es solo para uso no comercial.</li><li><b>Dentro del <code>.tox</code>, con <code>cv2.dnn</code></b> y en un hilo, como cutoutFX.</li><li><b>Bordes ajustados a la foto.</b> La máscara del modelo es de 256 px; un filtro guiado la ajusta al pelo.</li><li><b>Reglas en orden y no una acción por parte:</b> con <code>Invert</code> y varias partes por regla se hace «todo menos la boca».</li><li><b>Símbolos por entradas</b>, para que valga cualquier TOP. Sin conectar, un triángulo propio.</li><li><b><code>Trim Symbols</code></b>: muchos símbolos llegan con margen transparente y salían pequeños y separados.</li><li>Sin tempo ni audio en esta versión.</li></ul></div></details>
+<details class="fold "><summary>Lo que falló y cómo se arregló</summary><div class="in md"><div class="table-wrap"><table><thead><tr><th>Síntoma</th><th>Causa</th><th>Solución</th></tr></thead><tbody><tr><td><code>cv2.dnn</code> no carga el <code>.tflite</code> de segmentación</td><td>No admite la operación SUM</td><td>Convertirlo a ONNX con un lector y un escritor propios</td></tr><tr><td>El resultado no coincide con el de onnxruntime</td><td>Resize nearest con <code>half_pixel</code></td><td><code>asymmetric</code> + <code>floor</code>, igual cuando se dobla el tamaño</td></tr><tr><td>Se pierden la ropa negra y el pelo largo</td><td>La entrada se normalizaba a 0…1</td><td>Es −1…1</td></tr><tr><td>Un hueco en el flequillo</td><td>Manchas pequeñas de otra parte dentro de la persona</td><td><code>islands</code> las pasa a su entorno, salvo si tocan el fondo</td></tr><tr><td><code>Hide</code> deja un velo</td><td>El fondo se quedaba en 0,92</td><td>Contraste 0,12–0,88</td></tr><tr><td>Al desconectar una entrada, la vista perdía un cable</td><td>Un OP de varias entradas corre las demás</td><td>Rehacer todas las conexiones</td></tr></tbody></table></div></div></details>
+<details class="fold "><summary>Cuánto cuesta</summary><div class="in md"><p>CPU de un portátil con una NVIDIA de 6 GB.</p>
+<div class="table-wrap"><table><thead><tr><th>Qué</th><th>Medido</th></tr></thead><tbody><tr><td>De cambiar la foto a verla</td><td>1,5–2,5 s, sin bajar la media de FPS</td></tr><tr><td>Volver a una foto ya vista</td><td>0,16 s</td></tr><tr><td>Todo quieto</td><td>0,03 ms por frame</td></tr><tr><td>Mover un ajuste (<code>data</code>)</td><td>0,85 ms</td></tr><tr><td>Shader con las seis reglas de fábrica a 1280 × 720</td><td>4,6 ms</td></tr><tr><td>Ese look con un símbolo que gira y cambia de tamaño</td><td>60 FPS</td></tr></tbody></table></div></div></details>
+</div>
+</div></section>
+<div class="pn"><a class="r-fx" href="cutoutFX.html">← cutoutFX</a><a class="r-fx" href="shapemaskFX.html">shapemaskFX →</a></div></div></div></div>
+<script type="application/json" id="mod-data">{"name":"partsFX","ver":"1.0.0","pages":[{"page":"Parts","pars":[{"n":"Drywet","l":"Dry/Wet","s":"Float","t":"Drywet","d":1.0,"r":[0.0,1.0]},{"n":"Bypass","l":"Bypass","s":"Toggle","t":"Bypass","d":false},{"n":"Auto","l":"Detect on New Photo","s":"Toggle","t":"Auto","sec":1,"d":true},{"n":"Detect","l":"Detect Now","s":"Pulse","t":"Detect"},{"n":"Status","l":"Status","s":"Str","t":"Status","ro":1,"d":""},{"n":"View","l":"View","s":"Menu","t":"View","sec":1,"d":"result","m":["Result","All Parts","One Part"],"mn":["result","all","one"]},{"n":"Part","l":"Part","s":"Menu","t":"Part","d":"hair","m":["Background","Hair","Face Skin","Body Skin","Clothes","Accessories","Eyes","Eyebrows","Nose","Mouth"],"mn":["background","hair","face","body","clothes","accessories","eyes","brows","nose","mouth"]},{"n":"Trim","l":"Trim Symbols","s":"Toggle","t":"Trim","sec":1,"d":true}]},{"page":"Rule 1","pars":[{"n":"On1","l":"Rule On","s":"Toggle","t":"On1","d":true},{"n":"Action1","l":"Action","s":"Menu","t":"Action1","d":"color","m":["Fill with Symbols","Stamp on Each Part","Solid Color","Hide"],"mn":["fill","stamp","color","hide"]},{"n":"Opacity1","l":"Opacity","s":"Float","t":"Opacity1","d":1.0,"r":[0.0,1.0]},{"n":"Hair1","l":"Hair","s":"Toggle","t":"Hair1","sec":1,"d":false},{"n":"Face1","l":"Face Skin","s":"Toggle","t":"Face1","d":false},{"n":"Eyes1","l":"Eyes","s":"Toggle","t":"Eyes1","d":false},{"n":"Brows1","l":"Eyebrows","s":"Toggle","t":"Brows1","d":false},{"n":"Nose1","l":"Nose","s":"Toggle","t":"Nose1","d":false},{"n":"Mouth1","l":"Mouth","s":"Toggle","t":"Mouth1","d":false},{"n":"Body1","l":"Body Skin","s":"Toggle","t":"Body1","d":false},{"n":"Clothes1","l":"Clothes","s":"Toggle","t":"Clothes1","d":false},{"n":"Accessories1","l":"Accessories","s":"Toggle","t":"Accessories1","d":false},{"n":"Background1","l":"Background","s":"Toggle","t":"Background1","d":false},{"n":"Invert1","l":"Invert (All But These)","s":"Toggle","t":"Invert1","d":true},{"n":"Grow1","l":"Grow / Shrink %","s":"Float","t":"Grow1","sec":1,"d":0.0,"r":[-10.0,10.0]},{"n":"Feather1","l":"Feather %","s":"Float","t":"Feather1","d":0.0,"r":[0.0,10.0]},{"n":"Symbol1","l":"Symbol","s":"Menu","t":"Symbol1","sec":1,"d":"a","m":["A","B","C","Mix"],"mn":["a","b","c","mix"]},{"n":"Size1","l":"Size %","s":"Float","t":"Size1","d":4.18,"r":[1.0,30.0]},{"n":"Spacing1","l":"Spacing","s":"Float","t":"Spacing1","d":0.763,"r":[0.4,3.0]},{"n":"Layout1","l":"Layout","s":"Menu","t":"Layout1","d":"brick","m":["Grid","Brick"],"mn":["grid","brick"]},{"n":"Edge1","l":"Edge","s":"Menu","t":"Edge1","d":"whole","m":["Cut at the Edge","Whole Symbols"],"mn":["cut","whole"]},{"n":"Stampscale1","l":"Stamp Scale","s":"Float","t":"Stampscale1","d":1.4,"r":[0.2,4.0]},{"n":"Rotate1","l":"Rotate","s":"Float","t":"Rotate1","d":0.0,"r":[-180.0,180.0]},{"n":"Rotrandom1","l":"Random Rotate","s":"Float","t":"Rotrandom1","sec":1,"d":0.0,"r":[0.0,180.0]},{"n":"Sizerandom1","l":"Random Size","s":"Float","t":"Sizerandom1","d":0.0,"r":[0.0,1.0]},{"n":"Posrandom1","l":"Random Position","s":"Float","t":"Posrandom1","d":0.0,"r":[0.0,1.0]},{"n":"Seed1","l":"Seed","s":"Int","t":"Seed1","d":1,"r":[0.0,100.0]},{"n":"Colormode1","l":"Symbol Color","s":"Menu","t":"Colormode1","sec":1,"d":"tint","m":["Original","Color","From Photo"],"mn":["original","tint","photo"]},{"n":"Color1r","l":"Color","s":"RGBA","t":"Color1","d":1.0,"r":[0.0,1.0]},{"n":"Color1g","l":"Color","s":"RGBA","t":"Color1","d":0.92,"r":[0.0,1.0]},{"n":"Color1b","l":"Color","s":"RGBA","t":"Color1","d":0.1,"r":[0.0,1.0]},{"n":"Behind1","l":"Behind Symbols","s":"Menu","t":"Behind1","d":"photo","m":["Photo","Color","Transparent"],"mn":["photo","color","none"]},{"n":"Backcolor1r","l":"Behind Color","s":"RGBA","t":"Backcolor1","d":0.05,"r":[0.0,1.0]},{"n":"Backcolor1g","l":"Behind Color","s":"RGBA","t":"Backcolor1","d":0.05,"r":[0.0,1.0]},{"n":"Backcolor1b","l":"Behind Color","s":"RGBA","t":"Backcolor1","d":0.05,"r":[0.0,1.0]}]},{"page":"Rule 2","pars":[{"n":"On2","l":"Rule On","s":"Toggle","t":"On2","d":true},{"n":"Action2","l":"Action","s":"Menu","t":"Action2","d":"fill","m":["Fill with Symbols","Stamp on Each Part","Solid Color","Hide"],"mn":["fill","stamp","color","hide"]},{"n":"Opacity2","l":"Opacity","s":"Float","t":"Opacity2","d":1.0,"r":[0.0,1.0]},{"n":"Hair2","l":"Hair","s":"Toggle","t":"Hair2","sec":1,"d":true},{"n":"Face2","l":"Face Skin","s":"Toggle","t":"Face2","d":false},{"n":"Eyes2","l":"Eyes","s":"Toggle","t":"Eyes2","d":false},{"n":"Brows2","l":"Eyebrows","s":"Toggle","t":"Brows2","d":false},{"n":"Nose2","l":"Nose","s":"Toggle","t":"Nose2","d":false},{"n":"Mouth2","l":"Mouth","s":"Toggle","t":"Mouth2","d":false},{"n":"Body2","l":"Body Skin","s":"Toggle","t":"Body2","d":false},{"n":"Clothes2","l":"Clothes","s":"Toggle","t":"Clothes2","d":false},{"n":"Accessories2","l":"Accessories","s":"Toggle","t":"Accessories2","d":false},{"n":"Background2","l":"Background","s":"Toggle","t":"Background2","d":false},{"n":"Invert2","l":"Invert (All But These)","s":"Toggle","t":"Invert2","d":false},{"n":"Grow2","l":"Grow / Shrink %","s":"Float","t":"Grow2","sec":1,"d":0.0,"r":[-10.0,10.0]},{"n":"Feather2","l":"Feather %","s":"Float","t":"Feather2","d":0.0,"r":[0.0,10.0]},{"n":"Symbol2","l":"Symbol","s":"Menu","t":"Symbol2","sec":1,"d":"a","m":["A","B","C","Mix"],"mn":["a","b","c","mix"]},{"n":"Size2","l":"Size %","s":"Float","t":"Size2","d":1.8,"r":[1.0,30.0]},{"n":"Spacing2","l":"Spacing","s":"Float","t":"Spacing2","d":0.8,"r":[0.4,3.0]},{"n":"Layout2","l":"Layout","s":"Menu","t":"Layout2","d":"brick","m":["Grid","Brick"],"mn":["grid","brick"]},{"n":"Edge2","l":"Edge","s":"Menu","t":"Edge2","d":"whole","m":["Cut at the Edge","Whole Symbols"],"mn":["cut","whole"]},{"n":"Stampscale2","l":"Stamp Scale","s":"Float","t":"Stampscale2","d":1.744,"r":[0.2,4.0]},{"n":"Rotate2","l":"Rotate","s":"Float","t":"Rotate2","d":0.0,"r":[-180.0,180.0]},{"n":"Rotrandom2","l":"Random Rotate","s":"Float","t":"Rotrandom2","sec":1,"d":0.0,"r":[0.0,180.0]},{"n":"Sizerandom2","l":"Random Size","s":"Float","t":"Sizerandom2","d":0.0,"r":[0.0,1.0]},{"n":"Posrandom2","l":"Random Position","s":"Float","t":"Posrandom2","d":0.0,"r":[0.0,1.0]},{"n":"Seed2","l":"Seed","s":"Int","t":"Seed2","d":2,"r":[0.0,100.0]},{"n":"Colormode2","l":"Symbol Color","s":"Menu","t":"Colormode2","sec":1,"d":"tint","m":["Original","Color","From Photo"],"mn":["original","tint","photo"]},{"n":"Color2r","l":"Color","s":"RGBA","t":"Color2","d":1.0,"r":[0.0,1.0]},{"n":"Color2g","l":"Color","s":"RGBA","t":"Color2","d":0.15,"r":[0.0,1.0]},{"n":"Color2b","l":"Color","s":"RGBA","t":"Color2","d":0.35,"r":[0.0,1.0]},{"n":"Behind2","l":"Behind Symbols","s":"Menu","t":"Behind2","d":"photo","m":["Photo","Color","Transparent"],"mn":["photo","color","none"]},{"n":"Backcolor2r","l":"Behind Color","s":"RGBA","t":"Backcolor2","d":0.05,"r":[0.0,1.0]},{"n":"Backcolor2g","l":"Behind Color","s":"RGBA","t":"Backcolor2","d":0.05,"r":[0.0,1.0]},{"n":"Backcolor2b","l":"Behind Color","s":"RGBA","t":"Backcolor2","d":0.05,"r":[0.0,1.0]}]},{"page":"Rule 3","pars":[{"n":"On3","l":"Rule On","s":"Toggle","t":"On3","d":true},{"n":"Action3","l":"Action","s":"Menu","t":"Action3","d":"fill","m":["Fill with Symbols","Stamp on Each Part","Solid Color","Hide"],"mn":["fill","stamp","color","hide"]},{"n":"Opacity3","l":"Opacity","s":"Float","t":"Opacity3","d":1.0,"r":[0.0,1.0]},{"n":"Hair3","l":"Hair","s":"Toggle","t":"Hair3","sec":1,"d":false},{"n":"Face3","l":"Face Skin","s":"Toggle","t":"Face3","d":false},{"n":"Eyes3","l":"Eyes","s":"Toggle","t":"Eyes3","d":false},{"n":"Brows3","l":"Eyebrows","s":"Toggle","t":"Brows3","d":false},{"n":"Nose3","l":"Nose","s":"Toggle","t":"Nose3","d":false},{"n":"Mouth3","l":"Mouth","s":"Toggle","t":"Mouth3","d":false},{"n":"Body3","l":"Body Skin","s":"Toggle","t":"Body3","d":false},{"n":"Clothes3","l":"Clothes","s":"Toggle","t":"Clothes3","d":true},{"n":"Accessories3","l":"Accessories","s":"Toggle","t":"Accessories3","d":false},{"n":"Background3","l":"Background","s":"Toggle","t":"Background3","d":false},{"n":"Invert3","l":"Invert (All But These)","s":"Toggle","t":"Invert3","d":false},{"n":"Grow3","l":"Grow / Shrink %","s":"Float","t":"Grow3","sec":1,"d":0.0,"r":[-10.0,10.0]},{"n":"Feather3","l":"Feather %","s":"Float","t":"Feather3","d":0.0,"r":[0.0,10.0]},{"n":"Symbol3","l":"Symbol","s":"Menu","t":"Symbol3","sec":1,"d":"b","m":["A","B","C","Mix"],"mn":["a","b","c","mix"]},{"n":"Size3","l":"Size %","s":"Float","t":"Size3","d":3.1,"r":[1.0,30.0]},{"n":"Spacing3","l":"Spacing","s":"Float","t":"Spacing3","d":0.8,"r":[0.4,3.0]},{"n":"Layout3","l":"Layout","s":"Menu","t":"Layout3","d":"brick","m":["Grid","Brick"],"mn":["grid","brick"]},{"n":"Edge3","l":"Edge","s":"Menu","t":"Edge3","d":"whole","m":["Cut at the Edge","Whole Symbols"],"mn":["cut","whole"]},{"n":"Stampscale3","l":"Stamp Scale","s":"Float","t":"Stampscale3","d":1.4,"r":[0.2,4.0]},{"n":"Rotate3","l":"Rotate","s":"Float","t":"Rotate3","d":0.0,"r":[-180.0,180.0]},{"n":"Rotrandom3","l":"Random Rotate","s":"Float","t":"Rotrandom3","sec":1,"d":0.0,"r":[0.0,180.0]},{"n":"Sizerandom3","l":"Random Size","s":"Float","t":"Sizerandom3","d":0.0,"r":[0.0,1.0]},{"n":"Posrandom3","l":"Random Position","s":"Float","t":"Posrandom3","d":0.0,"r":[0.0,1.0]},{"n":"Seed3","l":"Seed","s":"Int","t":"Seed3","d":3,"r":[0.0,100.0]},{"n":"Colormode3","l":"Symbol Color","s":"Menu","t":"Colormode3","sec":1,"d":"tint","m":["Original","Color","From Photo"],"mn":["original","tint","photo"]},{"n":"Color3r","l":"Color","s":"RGBA","t":"Color3","d":0.05,"r":[0.0,1.0]},{"n":"Color3g","l":"Color","s":"RGBA","t":"Color3","d":0.05,"r":[0.0,1.0]},{"n":"Color3b","l":"Color","s":"RGBA","t":"Color3","d":1.0,"r":[0.0,1.0]},{"n":"Behind3","l":"Behind Symbols","s":"Menu","t":"Behind3","d":"photo","m":["Photo","Color","Transparent"],"mn":["photo","color","none"]},{"n":"Backcolor3r","l":"Behind Color","s":"RGBA","t":"Backcolor3","d":0.05,"r":[0.0,1.0]},{"n":"Backcolor3g","l":"Behind Color","s":"RGBA","t":"Backcolor3","d":0.05,"r":[0.0,1.0]},{"n":"Backcolor3b","l":"Behind Color","s":"RGBA","t":"Backcolor3","d":0.05,"r":[0.0,1.0]}]},{"page":"Rule 4","pars":[{"n":"On4","l":"Rule On","s":"Toggle","t":"On4","d":true},{"n":"Action4","l":"Action","s":"Menu","t":"Action4","d":"fill","m":["Fill with Symbols","Stamp on Each Part","Solid Color","Hide"],"mn":["fill","stamp","color","hide"]},{"n":"Opacity4","l":"Opacity","s":"Float","t":"Opacity4","d":1.0,"r":[0.0,1.0]},{"n":"Hair4","l":"Hair","s":"Toggle","t":"Hair4","sec":1,"d":false},{"n":"Face4","l":"Face Skin","s":"Toggle","t":"Face4","d":true},{"n":"Eyes4","l":"Eyes","s":"Toggle","t":"Eyes4","d":false},{"n":"Brows4","l":"Eyebrows","s":"Toggle","t":"Brows4","d":false},{"n":"Nose4","l":"Nose","s":"Toggle","t":"Nose4","d":false},{"n":"Mouth4","l":"Mouth","s":"Toggle","t":"Mouth4","d":false},{"n":"Body4","l":"Body Skin","s":"Toggle","t":"Body4","d":false},{"n":"Clothes4","l":"Clothes","s":"Toggle","t":"Clothes4","d":false},{"n":"Accessories4","l":"Accessories","s":"Toggle","t":"Accessories4","d":false},{"n":"Background4","l":"Background","s":"Toggle","t":"Background4","d":false},{"n":"Invert4","l":"Invert (All But These)","s":"Toggle","t":"Invert4","d":false},{"n":"Grow4","l":"Grow / Shrink %","s":"Float","t":"Grow4","sec":1,"d":0.0,"r":[-10.0,10.0]},{"n":"Feather4","l":"Feather %","s":"Float","t":"Feather4","d":0.0,"r":[0.0,10.0]},{"n":"Symbol4","l":"Symbol","s":"Menu","t":"Symbol4","sec":1,"d":"b","m":["A","B","C","Mix"],"mn":["a","b","c","mix"]},{"n":"Size4","l":"Size %","s":"Float","t":"Size4","d":2.6,"r":[1.0,30.0]},{"n":"Spacing4","l":"Spacing","s":"Float","t":"Spacing4","d":0.8,"r":[0.4,3.0]},{"n":"Layout4","l":"Layout","s":"Menu","t":"Layout4","d":"brick","m":["Grid","Brick"],"mn":["grid","brick"]},{"n":"Edge4","l":"Edge","s":"Menu","t":"Edge4","d":"whole","m":["Cut at the Edge","Whole Symbols"],"mn":["cut","whole"]},{"n":"Stampscale4","l":"Stamp Scale","s":"Float","t":"Stampscale4","d":1.4,"r":[0.2,4.0]},{"n":"Rotate4","l":"Rotate","s":"Float","t":"Rotate4","d":0.0,"r":[-180.0,180.0]},{"n":"Rotrandom4","l":"Random Rotate","s":"Float","t":"Rotrandom4","sec":1,"d":0.0,"r":[0.0,180.0]},{"n":"Sizerandom4","l":"Random Size","s":"Float","t":"Sizerandom4","d":0.0,"r":[0.0,1.0]},{"n":"Posrandom4","l":"Random Position","s":"Float","t":"Posrandom4","d":0.0,"r":[0.0,1.0]},{"n":"Seed4","l":"Seed","s":"Int","t":"Seed4","d":4,"r":[0.0,100.0]},{"n":"Colormode4","l":"Symbol Color","s":"Menu","t":"Colormode4","sec":1,"d":"tint","m":["Original","Color","From Photo"],"mn":["original","tint","photo"]},{"n":"Color4r","l":"Color","s":"RGBA","t":"Color4","d":0.1,"r":[0.0,1.0]},{"n":"Color4g","l":"Color","s":"RGBA","t":"Color4","d":0.9,"r":[0.0,1.0]},{"n":"Color4b","l":"Color","s":"RGBA","t":"Color4","d":0.55,"r":[0.0,1.0]},{"n":"Behind4","l":"Behind Symbols","s":"Menu","t":"Behind4","d":"photo","m":["Photo","Color","Transparent"],"mn":["photo","color","none"]},{"n":"Backcolor4r","l":"Behind Color","s":"RGBA","t":"Backcolor4","d":0.05,"r":[0.0,1.0]},{"n":"Backcolor4g","l":"Behind Color","s":"RGBA","t":"Backcolor4","d":0.05,"r":[0.0,1.0]},{"n":"Backcolor4b","l":"Behind Color","s":"RGBA","t":"Backcolor4","d":0.05,"r":[0.0,1.0]}]},{"page":"Rule 5","pars":[{"n":"On5","l":"Rule On","s":"Toggle","t":"On5","d":true},{"n":"Action5","l":"Action","s":"Menu","t":"Action5","d":"fill","m":["Fill with Symbols","Stamp on Each Part","Solid Color","Hide"],"mn":["fill","stamp","color","hide"]},{"n":"Opacity5","l":"Opacity","s":"Float","t":"Opacity5","d":1.0,"r":[0.0,1.0]},{"n":"Hair5","l":"Hair","s":"Toggle","t":"Hair5","sec":1,"d":false},{"n":"Face5","l":"Face Skin","s":"Toggle","t":"Face5","d":false},{"n":"Eyes5","l":"Eyes","s":"Toggle","t":"Eyes5","d":false},{"n":"Brows5","l":"Eyebrows","s":"Toggle","t":"Brows5","d":false},{"n":"Nose5","l":"Nose","s":"Toggle","t":"Nose5","d":true},{"n":"Mouth5","l":"Mouth","s":"Toggle","t":"Mouth5","d":true},{"n":"Body5","l":"Body Skin","s":"Toggle","t":"Body5","d":true},{"n":"Clothes5","l":"Clothes","s":"Toggle","t":"Clothes5","d":false},{"n":"Accessories5","l":"Accessories","s":"Toggle","t":"Accessories5","d":true},{"n":"Background5","l":"Background","s":"Toggle","t":"Background5","d":false},{"n":"Invert5","l":"Invert (All But These)","s":"Toggle","t":"Invert5","d":false},{"n":"Grow5","l":"Grow / Shrink %","s":"Float","t":"Grow5","sec":1,"d":0.0,"r":[-10.0,10.0]},{"n":"Feather5","l":"Feather %","s":"Float","t":"Feather5","d":0.0,"r":[0.0,10.0]},{"n":"Symbol5","l":"Symbol","s":"Menu","t":"Symbol5","sec":1,"d":"a","m":["A","B","C","Mix"],"mn":["a","b","c","mix"]},{"n":"Size5","l":"Size %","s":"Float","t":"Size5","d":1.5,"r":[1.0,30.0]},{"n":"Spacing5","l":"Spacing","s":"Float","t":"Spacing5","d":0.8,"r":[0.4,3.0]},{"n":"Layout5","l":"Layout","s":"Menu","t":"Layout5","d":"brick","m":["Grid","Brick"],"mn":["grid","brick"]},{"n":"Edge5","l":"Edge","s":"Menu","t":"Edge5","d":"whole","m":["Cut at the Edge","Whole Symbols"],"mn":["cut","whole"]},{"n":"Stampscale5","l":"Stamp Scale","s":"Float","t":"Stampscale5","d":1.4,"r":[0.2,4.0]},{"n":"Rotate5","l":"Rotate","s":"Float","t":"Rotate5","d":0.0,"r":[-180.0,180.0]},{"n":"Rotrandom5","l":"Random Rotate","s":"Float","t":"Rotrandom5","sec":1,"d":0.0,"r":[0.0,180.0]},{"n":"Sizerandom5","l":"Random Size","s":"Float","t":"Sizerandom5","d":0.0,"r":[0.0,1.0]},{"n":"Posrandom5","l":"Random Position","s":"Float","t":"Posrandom5","d":0.0,"r":[0.0,1.0]},{"n":"Seed5","l":"Seed","s":"Int","t":"Seed5","d":5,"r":[0.0,100.0]},{"n":"Colormode5","l":"Symbol Color","s":"Menu","t":"Colormode5","sec":1,"d":"tint","m":["Original","Color","From Photo"],"mn":["original","tint","photo"]},{"n":"Color5r","l":"Color","s":"RGBA","t":"Color5","d":1.0,"r":[0.0,1.0]},{"n":"Color5g","l":"Color","s":"RGBA","t":"Color5","d":1.0,"r":[0.0,1.0]},{"n":"Color5b","l":"Color","s":"RGBA","t":"Color5","d":1.0,"r":[0.0,1.0]},{"n":"Behind5","l":"Behind Symbols","s":"Menu","t":"Behind5","d":"photo","m":["Photo","Color","Transparent"],"mn":["photo","color","none"]},{"n":"Backcolor5r","l":"Behind Color","s":"RGBA","t":"Backcolor5","d":0.05,"r":[0.0,1.0]},{"n":"Backcolor5g","l":"Behind Color","s":"RGBA","t":"Backcolor5","d":0.05,"r":[0.0,1.0]},{"n":"Backcolor5b","l":"Behind Color","s":"RGBA","t":"Backcolor5","d":0.05,"r":[0.0,1.0]}]},{"page":"Rule 6","pars":[{"n":"On6","l":"Rule On","s":"Toggle","t":"On6","d":true},{"n":"Action6","l":"Action","s":"Menu","t":"Action6","d":"fill","m":["Fill with Symbols","Stamp on Each Part","Solid Color","Hide"],"mn":["fill","stamp","color","hide"]},{"n":"Opacity6","l":"Opacity","s":"Float","t":"Opacity6","d":1.0,"r":[0.0,1.0]},{"n":"Hair6","l":"Hair","s":"Toggle","t":"Hair6","sec":1,"d":false},{"n":"Face6","l":"Face Skin","s":"Toggle","t":"Face6","d":false},{"n":"Eyes6","l":"Eyes","s":"Toggle","t":"Eyes6","d":true},{"n":"Brows6","l":"Eyebrows","s":"Toggle","t":"Brows6","d":false},{"n":"Nose6","l":"Nose","s":"Toggle","t":"Nose6","d":false},{"n":"Mouth6","l":"Mouth","s":"Toggle","t":"Mouth6","d":false},{"n":"Body6","l":"Body Skin","s":"Toggle","t":"Body6","d":false},{"n":"Clothes6","l":"Clothes","s":"Toggle","t":"Clothes6","d":false},{"n":"Accessories6","l":"Accessories","s":"Toggle","t":"Accessories6","d":false},{"n":"Background6","l":"Background","s":"Toggle","t":"Background6","d":false},{"n":"Invert6","l":"Invert (All But These)","s":"Toggle","t":"Invert6","d":false},{"n":"Grow6","l":"Grow / Shrink %","s":"Float","t":"Grow6","sec":1,"d":0.0,"r":[-10.0,10.0]},{"n":"Feather6","l":"Feather %","s":"Float","t":"Feather6","d":0.0,"r":[0.0,10.0]},{"n":"Symbol6","l":"Symbol","s":"Menu","t":"Symbol6","sec":1,"d":"a","m":["A","B","C","Mix"],"mn":["a","b","c","mix"]},{"n":"Size6","l":"Size %","s":"Float","t":"Size6","d":1.6,"r":[1.0,30.0]},{"n":"Spacing6","l":"Spacing","s":"Float","t":"Spacing6","d":0.8,"r":[0.4,3.0]},{"n":"Layout6","l":"Layout","s":"Menu","t":"Layout6","d":"brick","m":["Grid","Brick"],"mn":["grid","brick"]},{"n":"Edge6","l":"Edge","s":"Menu","t":"Edge6","d":"whole","m":["Cut at the Edge","Whole Symbols"],"mn":["cut","whole"]},{"n":"Stampscale6","l":"Stamp Scale","s":"Float","t":"Stampscale6","d":1.4,"r":[0.2,4.0]},{"n":"Rotate6","l":"Rotate","s":"Float","t":"Rotate6","d":0.0,"r":[-180.0,180.0]},{"n":"Rotrandom6","l":"Random Rotate","s":"Float","t":"Rotrandom6","sec":1,"d":0.0,"r":[0.0,180.0]},{"n":"Sizerandom6","l":"Random Size","s":"Float","t":"Sizerandom6","d":0.0,"r":[0.0,1.0]},{"n":"Posrandom6","l":"Random Position","s":"Float","t":"Posrandom6","d":0.0,"r":[0.0,1.0]},{"n":"Seed6","l":"Seed","s":"Int","t":"Seed6","d":6,"r":[0.0,100.0]},{"n":"Colormode6","l":"Symbol Color","s":"Menu","t":"Colormode6","sec":1,"d":"tint","m":["Original","Color","From Photo"],"mn":["original","tint","photo"]},{"n":"Color6r","l":"Color","s":"RGBA","t":"Color6","d":0.35,"r":[0.0,1.0]},{"n":"Color6g","l":"Color","s":"RGBA","t":"Color6","d":0.4,"r":[0.0,1.0]},{"n":"Color6b","l":"Color","s":"RGBA","t":"Color6","d":1.0,"r":[0.0,1.0]},{"n":"Behind6","l":"Behind Symbols","s":"Menu","t":"Behind6","d":"photo","m":["Photo","Color","Transparent"],"mn":["photo","color","none"]},{"n":"Backcolor6r","l":"Behind Color","s":"RGBA","t":"Backcolor6","d":0.05,"r":[0.0,1.0]},{"n":"Backcolor6g","l":"Behind Color","s":"RGBA","t":"Backcolor6","d":0.05,"r":[0.0,1.0]},{"n":"Backcolor6b","l":"Behind Color","s":"RGBA","t":"Backcolor6","d":0.05,"r":[0.0,1.0]}]},{"page":"About","pars":[{"n":"Version","l":"Version","s":"Str","t":"Version","ro":1,"d":"1.0.0"},{"n":"Module","l":"Module","s":"Str","t":"Module","ro":1,"d":"partsFX · Módulo 77 · FX"},{"n":"Docs","l":"Docs","s":"Str","t":"Docs","ro":1,"d":"docs/modulos/partsFX_documentacion.md"},{"n":"Model","l":"Model","s":"Str","t":"Model","ro":1,"d":"MediaPipe Multiclass Segmentation + Face Landmarker (Google), Apache License 2.0"},{"n":"Author","l":"Author","s":"Str","t":"Author","ro":1,"sec":1,"d":"l1vmet3s.av"},{"n":"License","l":"License","s":"Str","t":"License","ro":1,"d":"CC BY 4.0 · Creative Commons Attribution 4.0 International"},{"n":"Attribution","l":"Attribution","s":"Str","t":"Attribution","ro":1,"d":"partsFX 1.0.0 by l1vmet3s.av, CC BY 4.0"},{"n":"Licenseurl","l":"License URL","s":"Str","t":"Licenseurl","ro":1,"d":"https://creativecommons.org/licenses/by/4.0/"}]}],"net":[{"n":"in1","ty":"inTOP","f":"TOP","x":0,"y":0,"w":130,"h":90},{"n":"in2","ty":"inTOP","f":"TOP","x":0,"y":600,"w":130,"h":90},{"n":"in3","ty":"inTOP","f":"TOP","x":0,"y":450,"w":130,"h":90},{"n":"in4","ty":"inTOP","f":"TOP","x":0,"y":300,"w":130,"h":90},{"n":"data","ty":"scriptTOP","f":"TOP","x":350,"y":-750,"w":130,"h":90,"rf":["data_code"]},{"n":"hold","ty":"switchTOP","f":"TOP","x":525,"y":150,"w":130,"h":90,"i":["photo","still"]},{"n":"mask","ty":"glslmultiTOP","f":"TOP","x":525,"y":-300,"w":130,"h":90,"i":["hold","parts0","parts1","parts2"],"e":[["vec0valuex","max(parent().par.View.menuIndex - 1, 0)"],["vec0valuey","parent().par.Part.menuIndex"]],"rf":["mask_code"]},{"n":"out1","ty":"outTOP","f":"TOP","x":1400,"y":0,"w":130,"h":90,"i":["switch1"]},{"n":"out2","ty":"outTOP","f":"TOP","x":1400,"y":-300,"w":130,"h":90,"i":["null_mask"]},{"n":"sym0","ty":"resolutionTOP","f":"TOP","x":175,"y":600,"w":130,"h":90,"i":["in2"]},{"n":"sym1","ty":"resolutionTOP","f":"TOP","x":175,"y":450,"w":130,"h":90,"i":["in3"]},{"n":"sym2","ty":"resolutionTOP","f":"TOP","x":175,"y":300,"w":130,"h":90,"i":["in4"]},{"n":"tick","ty":"executeDAT","f":"DAT","x":0,"y":-150,"w":130,"h":90,"e":[["fromop","parent()"]]},{"n":"view","ty":"glslmultiTOP","f":"TOP","x":525,"y":0,"w":130,"h":90,"i":["hold","parts0","parts1","parts2"],"e":[["vec0valuex","max(parent().par.View.menuIndex - 1, 0)"],["vec0valuey","parent().par.Part.menuIndex"]],"rf":["view_code"]},{"n":"panel","ty":"parameterexecuteDAT","f":"DAT","x":175,"y":-150,"w":130,"h":90,"e":[["fromop","parent()"]],"rf":[".."]},{"n":"photo","ty":"nullTOP","f":"TOP","x":175,"y":0,"w":130,"h":90,"i":["in1"]},{"n":"rules","ty":"glslmultiTOP","f":"TOP","x":525,"y":-600,"w":130,"h":90,"i":["hold","data","zone0","zone1","zone2","in2","in3","in4"],"rf":["rules_code"]},{"n":"still","ty":"scriptTOP","f":"TOP","x":350,"y":-600,"w":130,"h":90,"rf":["still_code"]},{"n":"thumb","ty":"resolutionTOP","f":"TOP","x":350,"y":150,"w":130,"h":90,"i":["photo"]},{"n":"zone0","ty":"scriptTOP","f":"TOP","x":350,"y":-900,"w":130,"h":90,"rf":["zone0_code"]},{"n":"zone1","ty":"scriptTOP","f":"TOP","x":350,"y":-1050,"w":130,"h":90,"rf":["zone1_code"]},{"n":"zone2","ty":"scriptTOP","f":"TOP","x":350,"y":-1200,"w":130,"h":90,"rf":["zone2_code"]},{"n":"cross1","ty":"crossTOP","f":"TOP","x":1050,"y":0,"w":130,"h":90,"i":["hold","null_fx"],"e":[["cross","parent().par.Drywet"]]},{"n":"engine","ty":"textDAT","f":"DAT","x":0,"y":-300,"w":130,"h":90},{"n":"masksw","ty":"switchTOP","f":"TOP","x":700,"y":-300,"w":130,"h":90,"i":["rules_mask","mask"],"e":[["index","min(parent().par.View.menuIndex, 1)"]]},{"n":"parts0","ty":"scriptTOP","f":"TOP","x":350,"y":-150,"w":130,"h":90,"rf":["parts0_code"]},{"n":"parts1","ty":"scriptTOP","f":"TOP","x":350,"y":-300,"w":130,"h":90,"rf":["parts1_code"]},{"n":"parts2","ty":"scriptTOP","f":"TOP","x":350,"y":-450,"w":130,"h":90,"rf":["parts2_code"]},{"n":"viewsw","ty":"switchTOP","f":"TOP","x":700,"y":0,"w":130,"h":90,"i":["rules","view"],"e":[["index","min(parent().par.View.menuIndex, 1)"]]},{"n":"null_fx","ty":"nullTOP","f":"TOP","x":875,"y":0,"w":130,"h":90,"i":["viewsw"]},{"n":"switch1","ty":"switchTOP","f":"TOP","x":1225,"y":0,"w":130,"h":90,"i":["cross1","photo"],"e":[["index","int(parent().par.Bypass)"]]},{"n":"data_code","ty":"textDAT","f":"DAT","x":175,"y":-750,"w":130,"h":90},{"n":"mask_code","ty":"textDAT","f":"DAT","x":525,"y":-450,"w":130,"h":90},{"n":"null_mask","ty":"nullTOP","f":"TOP","x":875,"y":-300,"w":130,"h":90,"i":["masksw"]},{"n":"view_code","ty":"textDAT","f":"DAT","x":525,"y":-150,"w":130,"h":90},{"n":"rules_code","ty":"textDAT","f":"DAT","x":525,"y":-750,"w":130,"h":90},{"n":"rules_mask","ty":"glslmultiTOP","f":"TOP","x":525,"y":-900,"w":130,"h":90,"i":["hold","data","zone0","zone1","zone2","in2","in3","in4"],"rf":["rules_mask_code"]},{"n":"still_code","ty":"textDAT","f":"DAT","x":175,"y":-600,"w":130,"h":90},{"n":"zone0_code","ty":"textDAT","f":"DAT","x":175,"y":-900,"w":130,"h":90},{"n":"zone1_code","ty":"textDAT","f":"DAT","x":175,"y":-1050,"w":130,"h":90},{"n":"zone2_code","ty":"textDAT","f":"DAT","x":175,"y":-1200,"w":130,"h":90},{"n":"parts0_code","ty":"textDAT","f":"DAT","x":175,"y":-300,"w":130,"h":90},{"n":"parts1_code","ty":"textDAT","f":"DAT","x":175,"y":-450,"w":130,"h":90},{"n":"parts2_code","ty":"textDAT","f":"DAT","x":175,"y":-600,"w":130,"h":90},{"n":"model_license","ty":"textDAT","f":"DAT","x":175,"y":-450,"w":130,"h":90},{"n":"rules_mask_code","ty":"textDAT","f":"DAT","x":525,"y":-1050,"w":130,"h":90}],"notes":{"Drywet":"Mezcla entre la foto original y el resultado [0 – 1]","Bypass":"La foto tal cual","Auto":"Analiza solo cada vez que cambia la foto","Detect":"Analiza ahora lo que se ve, también con vídeo o con el automático apagado","Status":"Qué está haciendo (solo lectura)","View":"El resultado, todas las partes en colores o solo una [Result / All Parts / One Part]","Part":"Qué parte se ve con View en One Part [Background / Hair / Face Skin / Body Skin / Clothes / Accessories / Eyes / Eyebrows / Nose / Mouth]","Trim":"Quita el margen transparente de los símbolos","On1":"Enciende la regla","Action1":"Qué hace en sus partes [Fill with Symbols / Stamp on Each Part / Solid Color / Hide]","Opacity1":"Opacidad de la regla [0 – 1]","Hair1":"Toca el pelo","Face1":"Toca la piel de la cara","Eyes1":"Toca los ojos","Brows1":"Toca las cejas","Nose1":"Toca la nariz","Mouth1":"Toca la boca","Body1":"Toca la piel del cuerpo","Clothes1":"Toca la ropa","Accessories1":"Toca los accesorios","Background1":"Toca el fondo","Invert1":"Todo menos las partes marcadas; sin ninguna, toda la imagen","Grow1":"Agranda o encoge la zona [-10 – 10]","Feather1":"Suaviza el borde [0 – 10]","Symbol1":"Qué entrada usa; Mix las mezcla al azar [A / B / C / Mix]","Size1":"Tamaño de cada símbolo [1 – 30]","Spacing1":"Separación entre símbolos [0.4 – 3]","Layout1":"En cuadrícula o al tresbolillo [Grid / Brick]","Edge1":"Corta los símbolos en el borde o los deja enteros [Cut at the Edge / Whole Symbols]","Stampscale1":"Tamaño del sello respecto a su parte [0.2 – 4]","Rotate1":"Giro [-180 – 180]","Rotrandom1":"Giro al azar [0 – 180]","Sizerandom1":"Tamaño al azar [0 – 1]","Posrandom1":"Posición al azar [0 – 1]","Seed1":"Cambia el azar [0 – 100]","Colormode1":"El del símbolo, un color o el que hay debajo en la foto [Original / Color / From Photo]","Color1r":"Color de los símbolos o del relleno liso","Color1g":"Color de los símbolos o del relleno liso","Color1b":"Color de los símbolos o del relleno liso","Behind1":"Qué se ve entre los símbolos [Photo / Color / Transparent]","Backcolor1r":"Ese color, con Behind Symbols en Color","Backcolor1g":"Ese color, con Behind Symbols en Color","Backcolor1b":"Ese color, con Behind Symbols en Color","On2":"Enciende la regla","Action2":"Qué hace en sus partes [Fill with Symbols / Stamp on Each Part / Solid Color / Hide]","Opacity2":"Opacidad de la regla [0 – 1]","Hair2":"Toca el pelo","Face2":"Toca la piel de la cara","Eyes2":"Toca los ojos","Brows2":"Toca las cejas","Nose2":"Toca la nariz","Mouth2":"Toca la boca","Body2":"Toca la piel del cuerpo","Clothes2":"Toca la ropa","Accessories2":"Toca los accesorios","Background2":"Toca el fondo","Invert2":"Todo menos las partes marcadas; sin ninguna, toda la imagen","Grow2":"Agranda o encoge la zona [-10 – 10]","Feather2":"Suaviza el borde [0 – 10]","Symbol2":"Qué entrada usa; Mix las mezcla al azar [A / B / C / Mix]","Size2":"Tamaño de cada símbolo [1 – 30]","Spacing2":"Separación entre símbolos [0.4 – 3]","Layout2":"En cuadrícula o al tresbolillo [Grid / Brick]","Edge2":"Corta los símbolos en el borde o los deja enteros [Cut at the Edge / Whole Symbols]","Stampscale2":"Tamaño del sello respecto a su parte [0.2 – 4]","Rotate2":"Giro [-180 – 180]","Rotrandom2":"Giro al azar [0 – 180]","Sizerandom2":"Tamaño al azar [0 – 1]","Posrandom2":"Posición al azar [0 – 1]","Seed2":"Cambia el azar [0 – 100]","Colormode2":"El del símbolo, un color o el que hay debajo en la foto [Original / Color / From Photo]","Color2r":"Color de los símbolos o del relleno liso","Color2g":"Color de los símbolos o del relleno liso","Color2b":"Color de los símbolos o del relleno liso","Behind2":"Qué se ve entre los símbolos [Photo / Color / Transparent]","Backcolor2r":"Ese color, con Behind Symbols en Color","Backcolor2g":"Ese color, con Behind Symbols en Color","Backcolor2b":"Ese color, con Behind Symbols en Color","On3":"Enciende la regla","Action3":"Qué hace en sus partes [Fill with Symbols / Stamp on Each Part / Solid Color / Hide]","Opacity3":"Opacidad de la regla [0 – 1]","Hair3":"Toca el pelo","Face3":"Toca la piel de la cara","Eyes3":"Toca los ojos","Brows3":"Toca las cejas","Nose3":"Toca la nariz","Mouth3":"Toca la boca","Body3":"Toca la piel del cuerpo","Clothes3":"Toca la ropa","Accessories3":"Toca los accesorios","Background3":"Toca el fondo","Invert3":"Todo menos las partes marcadas; sin ninguna, toda la imagen","Grow3":"Agranda o encoge la zona [-10 – 10]","Feather3":"Suaviza el borde [0 – 10]","Symbol3":"Qué entrada usa; Mix las mezcla al azar [A / B / C / Mix]","Size3":"Tamaño de cada símbolo [1 – 30]","Spacing3":"Separación entre símbolos [0.4 – 3]","Layout3":"En cuadrícula o al tresbolillo [Grid / Brick]","Edge3":"Corta los símbolos en el borde o los deja enteros [Cut at the Edge / Whole Symbols]","Stampscale3":"Tamaño del sello respecto a su parte [0.2 – 4]","Rotate3":"Giro [-180 – 180]","Rotrandom3":"Giro al azar [0 – 180]","Sizerandom3":"Tamaño al azar [0 – 1]","Posrandom3":"Posición al azar [0 – 1]","Seed3":"Cambia el azar [0 – 100]","Colormode3":"El del símbolo, un color o el que hay debajo en la foto [Original / Color / From Photo]","Color3r":"Color de los símbolos o del relleno liso","Color3g":"Color de los símbolos o del relleno liso","Color3b":"Color de los símbolos o del relleno liso","Behind3":"Qué se ve entre los símbolos [Photo / Color / Transparent]","Backcolor3r":"Ese color, con Behind Symbols en Color","Backcolor3g":"Ese color, con Behind Symbols en Color","Backcolor3b":"Ese color, con Behind Symbols en Color","On4":"Enciende la regla","Action4":"Qué hace en sus partes [Fill with Symbols / Stamp on Each Part / Solid Color / Hide]","Opacity4":"Opacidad de la regla [0 – 1]","Hair4":"Toca el pelo","Face4":"Toca la piel de la cara","Eyes4":"Toca los ojos","Brows4":"Toca las cejas","Nose4":"Toca la nariz","Mouth4":"Toca la boca","Body4":"Toca la piel del cuerpo","Clothes4":"Toca la ropa","Accessories4":"Toca los accesorios","Background4":"Toca el fondo","Invert4":"Todo menos las partes marcadas; sin ninguna, toda la imagen","Grow4":"Agranda o encoge la zona [-10 – 10]","Feather4":"Suaviza el borde [0 – 10]","Symbol4":"Qué entrada usa; Mix las mezcla al azar [A / B / C / Mix]","Size4":"Tamaño de cada símbolo [1 – 30]","Spacing4":"Separación entre símbolos [0.4 – 3]","Layout4":"En cuadrícula o al tresbolillo [Grid / Brick]","Edge4":"Corta los símbolos en el borde o los deja enteros [Cut at the Edge / Whole Symbols]","Stampscale4":"Tamaño del sello respecto a su parte [0.2 – 4]","Rotate4":"Giro [-180 – 180]","Rotrandom4":"Giro al azar [0 – 180]","Sizerandom4":"Tamaño al azar [0 – 1]","Posrandom4":"Posición al azar [0 – 1]","Seed4":"Cambia el azar [0 – 100]","Colormode4":"El del símbolo, un color o el que hay debajo en la foto [Original / Color / From Photo]","Color4r":"Color de los símbolos o del relleno liso","Color4g":"Color de los símbolos o del relleno liso","Color4b":"Color de los símbolos o del relleno liso","Behind4":"Qué se ve entre los símbolos [Photo / Color / Transparent]","Backcolor4r":"Ese color, con Behind Symbols en Color","Backcolor4g":"Ese color, con Behind Symbols en Color","Backcolor4b":"Ese color, con Behind Symbols en Color","On5":"Enciende la regla","Action5":"Qué hace en sus partes [Fill with Symbols / Stamp on Each Part / Solid Color / Hide]","Opacity5":"Opacidad de la regla [0 – 1]","Hair5":"Toca el pelo","Face5":"Toca la piel de la cara","Eyes5":"Toca los ojos","Brows5":"Toca las cejas","Nose5":"Toca la nariz","Mouth5":"Toca la boca","Body5":"Toca la piel del cuerpo","Clothes5":"Toca la ropa","Accessories5":"Toca los accesorios","Background5":"Toca el fondo","Invert5":"Todo menos las partes marcadas; sin ninguna, toda la imagen","Grow5":"Agranda o encoge la zona [-10 – 10]","Feather5":"Suaviza el borde [0 – 10]","Symbol5":"Qué entrada usa; Mix las mezcla al azar [A / B / C / Mix]","Size5":"Tamaño de cada símbolo [1 – 30]","Spacing5":"Separación entre símbolos [0.4 – 3]","Layout5":"En cuadrícula o al tresbolillo [Grid / Brick]","Edge5":"Corta los símbolos en el borde o los deja enteros [Cut at the Edge / Whole Symbols]","Stampscale5":"Tamaño del sello respecto a su parte [0.2 – 4]","Rotate5":"Giro [-180 – 180]","Rotrandom5":"Giro al azar [0 – 180]","Sizerandom5":"Tamaño al azar [0 – 1]","Posrandom5":"Posición al azar [0 – 1]","Seed5":"Cambia el azar [0 – 100]","Colormode5":"El del símbolo, un color o el que hay debajo en la foto [Original / Color / From Photo]","Color5r":"Color de los símbolos o del relleno liso","Color5g":"Color de los símbolos o del relleno liso","Color5b":"Color de los símbolos o del relleno liso","Behind5":"Qué se ve entre los símbolos [Photo / Color / Transparent]","Backcolor5r":"Ese color, con Behind Symbols en Color","Backcolor5g":"Ese color, con Behind Symbols en Color","Backcolor5b":"Ese color, con Behind Symbols en Color","On6":"Enciende la regla","Action6":"Qué hace en sus partes [Fill with Symbols / Stamp on Each Part / Solid Color / Hide]","Opacity6":"Opacidad de la regla [0 – 1]","Hair6":"Toca el pelo","Face6":"Toca la piel de la cara","Eyes6":"Toca los ojos","Brows6":"Toca las cejas","Nose6":"Toca la nariz","Mouth6":"Toca la boca","Body6":"Toca la piel del cuerpo","Clothes6":"Toca la ropa","Accessories6":"Toca los accesorios","Background6":"Toca el fondo","Invert6":"Todo menos las partes marcadas; sin ninguna, toda la imagen","Grow6":"Agranda o encoge la zona [-10 – 10]","Feather6":"Suaviza el borde [0 – 10]","Symbol6":"Qué entrada usa; Mix las mezcla al azar [A / B / C / Mix]","Size6":"Tamaño de cada símbolo [1 – 30]","Spacing6":"Separación entre símbolos [0.4 – 3]","Layout6":"En cuadrícula o al tresbolillo [Grid / Brick]","Edge6":"Corta los símbolos en el borde o los deja enteros [Cut at the Edge / Whole Symbols]","Stampscale6":"Tamaño del sello respecto a su parte [0.2 – 4]","Rotate6":"Giro [-180 – 180]","Rotrandom6":"Giro al azar [0 – 180]","Sizerandom6":"Tamaño al azar [0 – 1]","Posrandom6":"Posición al azar [0 – 1]","Seed6":"Cambia el azar [0 – 100]","Colormode6":"El del símbolo, un color o el que hay debajo en la foto [Original / Color / From Photo]","Color6r":"Color de los símbolos o del relleno liso","Color6g":"Color de los símbolos o del relleno liso","Color6b":"Color de los símbolos o del relleno liso","Behind6":"Qué se ve entre los símbolos [Photo / Color / Transparent]","Backcolor6r":"Ese color, con Behind Symbols en Color","Backcolor6g":"Ese color, con Behind Symbols en Color","Backcolor6b":"Ese color, con Behind Symbols en Color","Version":"Versión del módulo","Module":"Nombre original del módulo","Docs":"Solo lectura","Author":"Firma","License":"Puedes usarlo, cambiarlo y compartirlo citando a l1vmet3s.av","Attribution":"Texto para citar","Licenseurl":"La licencia entera"},"types":{"crossTOP":["Fos entre dues imatges: el Dry/Wet.","Fundido entre dos imágenes: el Dry/Wet.","Crossfades two images: the Dry/Wet."],"executeDAT":["Executa Python al començament o al final de cada frame, o en carregar.","Ejecuta Python al principio o al final de cada frame, o al cargar.","Runs Python at the start or end of each frame, or on load."],"glslmultiTOP":["Un shader amb moltes entrades o diverses sortides.","Un shader con muchas entradas o varias salidas.","A shader with many inputs or several outputs."],"inTOP":["Entrada d'imatge del mòdul.","Entrada de imagen del módulo.","The module's image input."],"nullTOP":["No fa res: el punt net d'on llegeixen els altres.","No hace nada: el punto limpio de donde leen los demás.","Does nothing: the clean point others read from."],"outTOP":["Sortida d'imatge del mòdul.","Salida de imagen del módulo.","The module's image output."],"parameterexecuteDAT":["Executa Python quan canvia un paràmetre del panell.","Ejecuta Python cuando cambia un parámetro del panel.","Runs Python when a panel parameter changes."],"resolutionTOP":["Canvia la mida de la imatge.","Cambia el tamaño de la imagen.","Changes the image size."],"scriptTOP":["Una imatge calculada amb numpy: gairebé sempre dades.","Una imagen calculada con numpy: casi siempre datos.","An image computed with numpy: nearly always data."],"switchTOP":["Tria una imatge. La que no es tria no es calcula.","Elige una imagen. La que no se elige no se calcula.","Picks an image. The one not picked isn't computed."],"textDAT":["Text: codi Python, un shader o una nota.","Texto: código Python, un shader o una nota.","Text: Python code, a shader or a note."]}}</script>
+</main>
+<div class="wrap"><footer><span>l1vmet3s.av · <a href="https://www.instagram.com/l1vmet3s.av">Instagram</a> · <a href="https://github.com/l1vmet3s/touchdesigner">GitHub</a></span><span class="cc"><b>CC BY 4.0</b> <span data-l="ca" lang="ca"><a href="https://creativecommons.org/licenses/by/4.0/deed.ca">Creative Commons Reconeixement 4.0</a></span><span data-l="es" lang="es"><a href="https://creativecommons.org/licenses/by/4.0/deed.es">Creative Commons Reconocimiento 4.0</a></span><span data-l="en" lang="en"><a href="https://creativecommons.org/licenses/by/4.0/deed.en">Creative Commons Attribution 4.0</a></span></span></footer></div>
+<script src="docs.js"></script>
+</body>
+</html>

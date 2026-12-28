@@ -1041,6 +1041,30 @@
    }
   },
   {
+   "name": "partsFX",
+   "cat": "FX",
+   "version": "1.0.0",
+   "file": "tox/FX/partsFX.tox",
+   "size": 10081552,
+   "sha256": "e35a3d5cc3b2d5fa1ffe26a1f9ca0715240e833c2b8dbf8f9460c9c744845ed7",
+   "what": {
+    "ca": "Reconeix les parts de la cara i del cos en una foto i fa una cosa diferent a cadascuna: omplir els cabells de triangles, tapar els ulls o tapar-ho tot menys la boca.",
+    "es": "Reconoce las partes de la cara y del cuerpo en una foto y hace algo distinto en cada una: llenar el pelo de triángulos, tapar los ojos o tapar todo menos la boca.",
+    "en": "Recognises the parts of the face and body in a photo and does something different to each one: fill the hair with triangles, cover the eyes, or cover everything but the mouth."
+   },
+   "date": "2026-12-28",
+   "news": {
+    "ca": "Mòdul nou. Reconeix les parts de la cara i del cos en una foto i tu decideixes què passa a cadascuna: omplir-la amb els teus símbols, posar-n'hi un a mida, tapar-la amb un color o fer-la transparent.",
+    "es": "Módulo nuevo. Reconoce las partes de la cara y del cuerpo en una foto y tú decides qué ocurre en cada una: llenarla con tus símbolos, ponerle uno a medida, taparla con un color o hacerla transparente.",
+    "en": "New module. Recognises the parts of the face and body in a photo, and you decide what happens to each one: fill it with your symbols, fit one onto it, cover it with a colour or make it transparent."
+   },
+   "note": {
+    "ca": "Pensat per a foto fixa. Una cara molt de perfil pot sortir sense ulls, nas ni boca.",
+    "es": "Pensado para foto fija. Una cara muy de perfil puede salir sin ojos, nariz ni boca.",
+    "en": "Made for still photos. A face in strong profile may come out without eyes, nose or mouth."
+   }
+  },
+  {
    "name": "shapemaskFX",
    "cat": "FX",
    "version": "1.0.0",
