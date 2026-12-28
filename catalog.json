@@ -1017,6 +1017,30 @@
    }
   },
   {
+   "name": "cutoutFX",
+   "cat": "FX",
+   "version": "1.0.0",
+   "file": "tox/FX/cutoutFX.tox",
+   "size": 11916728,
+   "sha256": "d41d587683e8b8530e0e94a9e96921cc10ddbdef658c3aff8725cd3cd0caeeac",
+   "what": {
+    "ca": "Treu el fons a la foto d'una persona i la deixa sola sobre fons transparent, amb els cabells retallats i sense el color del fons a les puntes.",
+    "es": "Quita el fondo a la foto de una persona y la deja sola sobre fondo transparente, con el pelo recortado y sin el color del fondo en las puntas.",
+    "en": "Removes the background from a photo of a person and leaves them alone on a transparent background, hair included and without the old background colour on the edges."
+   },
+   "date": "2026-12-28",
+   "news": {
+    "ca": "Mòdul nou. Treu el fons a la foto d'una persona: canvies la foto i en un segon surt sola sobre fons transparent, llesta per compondre-la damunt del que vulguis.",
+    "es": "Módulo nuevo. Quita el fondo a la foto de una persona: cambias la foto y en un segundo sale sola sobre fondo transparente, lista para componerla encima de lo que quieras.",
+    "en": "New module. Removes the background from a photo of a person: change the photo and about a second later they stand alone on a transparent background, ready to compose over anything."
+   },
+   "note": {
+    "ca": "Pensat per a retrats i foto fixa. La roba molt fosca pot sortir amb algun forat.",
+    "es": "Pensado para retratos y foto fija. La ropa muy oscura puede salir con algún agujero.",
+    "en": "Made for portraits and still photos. Very dark clothes may come out with a hole."
+   }
+  },
+  {
    "name": "shapemaskFX",
    "cat": "FX",
    "version": "1.0.0",

@@ -1,0 +1,1003 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>cutoutFX · l1vmet3s.av</title>
+<meta name="description" content="Removes the background from a photo of a person and leaves them alone on a transparent background, hair included and without the old background colour on the edges.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Redaction+35:ital,wght@0,400;0,700;1,400&family=Datatype:wdth,wght@50..100,100..900&display=swap">
+<link rel="stylesheet" href="docs.css">
+<link rel="alternate" type="application/rss+xml" title="l1vmet3s.av" href="feed-en.xml">
+</head>
+<body>
+<div class="top"><div class="wrap"><a class="brand" href="index.html">l1vmet3s<span>.av</span></a><nav><a href="index.html" aria-current="page"><span data-l="ca" lang="ca">Mòduls</span><span data-l="es" lang="es">Módulos</span><span data-l="en" lang="en">Modules</span></a><a href="news.html"><span data-l="ca" lang="ca">Novetats</span><span data-l="es" lang="es">Novedades</span><span data-l="en" lang="en">News</span></a><a href="start.html"><span data-l="ca" lang="ca">Començar</span><span data-l="es" lang="es">Empezar</span><span data-l="en" lang="en">Start</span></a><a href="concepts.html"><span data-l="ca" lang="ca">Idees</span><span data-l="es" lang="es">Ideas</span><span data-l="en" lang="en">Ideas</span></a><a href="method.html"><span data-l="ca" lang="ca">Taller</span><span data-l="es" lang="es">Taller</span><span data-l="en" lang="en">Workshop</span></a><a href="contact.html"><span data-l="ca" lang="ca">Contacte</span><span data-l="es" lang="es">Contacto</span><span data-l="en" lang="en">Contact</span></a></nav>
+<div class="langs" role="group" aria-label="Idioma"><button data-lang="ca">CA</button><button data-lang="es">ES</button><button data-lang="en">EN</button></div></div></div>
+<main>
+<div class="r-fx"><header class="wrap mh"><div class="crumb"><a href="index.html"><span data-l="ca" lang="ca">Mòduls</span><span data-l="es" lang="es">Módulos</span><span data-l="en" lang="en">Modules</span></a><span>/</span><a href="index.html?fam=FX#moduls">FX</a></div>
+<h1>cutout<i>FX</i></h1><p class="lead"><span data-l="ca" lang="ca">Treu el fons a la foto d&#x27;una persona i la deixa sola sobre fons transparent, amb els cabells retallats i sense el color del fons a les puntes.</span><span data-l="es" lang="es">Quita el fondo a la foto de una persona y la deja sola sobre fondo transparente, con el pelo recortado y sin el color del fondo en las puntas.</span><span data-l="en" lang="en">Removes the background from a photo of a person and leaves them alone on a transparent background, hair included and without the old background colour on the edges.</span></p>
+<div class="facts"><span>v<b>1.0.0</b></span><span><b>13</b> <span data-l="ca" lang="ca">controls</span><span data-l="es" lang="es">controles</span><span data-l="en" lang="en">controls</span></span><span><b>19</b> <span data-l="ca" lang="ca">operadors</span><span data-l="es" lang="es">operadores</span><span data-l="en" lang="en">operators</span></span><span><b>475</b> <span data-l="ca" lang="ca">línies de codi</span><span data-l="es" lang="es">líneas de código</span><span data-l="en" lang="en">lines of code</span></span><span><b>11637</b> KB</span></div><div class="getbar"><a class="btn primary" href="https://llumetes.pages.dev/tox/FX/cutoutFX.tox" download><span data-l="ca" lang="ca">Baixa</span><span data-l="es" lang="es">Descargar</span><span data-l="en" lang="en">Download</span> cutoutFX.tox</a><a class="btn" href="news.html#cutoutFX-1.0.0"><span data-l="ca" lang="ca">Què hi ha de nou</span><span data-l="es" lang="es">Qué hay de nuevo</span><span data-l="en" lang="en">What's new</span></a><a class="btn" href="https://github.com/l1vmet3s/touchdesigner/issues/new?template=bug.yml&amp;title=cutoutFX:+&amp;module=cutoutFX&amp;version=1.0.0"><span data-l="ca" lang="ca">Alguna cosa falla?</span><span data-l="es" lang="es">¿Algo falla?</span><span data-l="en" lang="en">Something wrong?</span></a></div></header>
+<div class="wrap mbody"><aside class="rail"><ol><li><a href="#look"><span data-l="ca" lang="ca">Mirar</span><span data-l="es" lang="es">Mirar</span><span data-l="en" lang="en">Look</span></a></li><li><a href="#use"><span data-l="ca" lang="ca">Usar</span><span data-l="es" lang="es">Usar</span><span data-l="en" lang="en">Use</span></a></li><li><a href="#pars"><span data-l="ca" lang="ca">Paràmetres</span><span data-l="es" lang="es">Parámetros</span><span data-l="en" lang="en">Parameters</span></a></li><li><a href="#understand"><span data-l="ca" lang="ca">Entendre</span><span data-l="es" lang="es">Entender</span><span data-l="en" lang="en">Understand</span></a></li><li><a href="#inside"><span data-l="ca" lang="ca">Per dins</span><span data-l="es" lang="es">Por dentro</span><span data-l="en" lang="en">Inside</span></a></li><li><a href="#workshop"><span data-l="ca" lang="ca">Taller</span><span data-l="es" lang="es">Taller</span><span data-l="en" lang="en">Workshop</span></a></li></ol></aside><div>
+<section id="look" aria-label="Look">
+<div class="mimg"><img src="img/cutoutFX.webp" width="1120" height="630" alt="cutoutFX"></div>
+<div class="ports"><ul><li><b>in1</b><span class="fm">TOP</span><em>Photo</em></li></ul><div class="bx">cutoutFX</div><ul class="o"><li><b>out1</b><span class="fm">TOP</span><em>Image</em></li><li><b>out2</b><span class="fm">TOP</span><em>Mask</em></li></ul></div></section>
+<section id="use"><div class="sec-head"><h2><span data-l="ca" lang="ca">Usar</span><span data-l="es" lang="es">Usar</span><span data-l="en" lang="en">Use</span></h2></div><div class="stackv">
+<div class="try"><b><span data-l="ca" lang="ca">Prova això</span><span data-l="es" lang="es">Prueba esto</span><span data-l="en" lang="en">Try this</span></b><p><span data-l="ca" lang="ca">Connecta-hi un retrat i espera que <code>Status</code> digui Ready. Amb un vídeo, prem <code>Cut Now</code> per retallar el moment que es veu.</span><span data-l="es" lang="es">Conéctale un retrato y espera a que <code>Status</code> diga Ready. Con un vídeo, pulsa <code>Cut Now</code> para recortar el momento que se ve.</span><span data-l="en" lang="en">Connect a portrait and wait for <code>Status</code> to say Ready. With a video, press <code>Cut Now</code> to cut out the moment on screen.</span></p></div>
+<p class="esn"><span data-l="ca" lang="ca">Aquesta part és en castellà.</span><span data-l="es" lang="es"></span><span data-l="en" lang="en">This part is in Spanish.</span></p>
+<div class="md" lang="es"><ol><li>Arrastra <code>cutoutFX.tox</code> y conecta la foto (Movie File In TOP).</li><li>Espera a que <code>Status</code> diga Ready. <code>out1</code> ya se puede componer encima de otra imagen.</li><li>Con vídeo, pulsa <code>Cut Now</code> para recortar el momento que se ve.</li></ol>
+<p>Mejor el JPG o PNG original que una versión en HAP: la compresión ensucia los bordes.</p>
+<p>Export: <code>build2.py</code> en una copia sin entradas, guardar y firmar.</p>
+<p><b>Límites conocidos</b></p>
+<ul><li>Pensado para retratos. Con varias personas en la calle puede perder a alguna.</li><li>De 22 retratos, 3 con fallos: agujeros en una camiseta negra y restos de fondo en dos.</li><li>No es para vídeo en directo.</li><li>La vigilancia usa el timeline: en pausa no recorta.</li></ul></div>
+<h3><span data-l="ca" lang="ca">Va bé amb</span><span data-l="es" lang="es">Va bien con</span><span data-l="en" lang="en">Goes well with</span></h3><div class="mate"><a class="r-src" href="faceTrackGEN.html">faceTrackGEN</a></div>
+</div></section>
+<section id="pars"><div class="sec-head"><h2><span data-l="ca" lang="ca">Paràmetres</span><span data-l="es" lang="es">Parámetros</span><span data-l="en" lang="en">Parameters</span></h2></div><p class="hint" style="margin-bottom:16px"><span data-l="ca" lang="ca">El panell real del mòdul amb els seus valors per defecte. Prem una fila per saber què fa; les notes són en castellà.</span><span data-l="es" lang="es">El panel real del módulo con sus valores por defecto. Pulsa una fila para saber qué hace.</span><span data-l="en" lang="en">The module's real panel with its default values. Press a row to see what it does; notes are in Spanish.</span></p><div class="pp" id="panel"></div></section>
+<section id="understand"><div class="sec-head"><h2><span data-l="ca" lang="ca">Entendre</span><span data-l="es" lang="es">Entender</span><span data-l="en" lang="en">Understand</span></h2></div><div class="stackv"><p class="big"><span data-l="ca" lang="ca">Un model d&#x27;IA (MODNet, amb llicència Apache 2.0) va dins del mateix fitxer i calcula el retall un sol cop per foto, sense aturar la imatge. No cal internet, ni instal·lar res, ni una targeta NVIDIA.</span><span data-l="es" lang="es">Un modelo de IA (MODNet, con licencia Apache 2.0) va dentro del propio archivo y calcula el recorte una sola vez por foto, sin parar la imagen. No hace falta internet, ni instalar nada, ni una tarjeta NVIDIA.</span><span data-l="en" lang="en">An AI model (MODNet, Apache 2.0 licence) travels inside the file and works out the cutout once per photo, without stopping the picture. No internet, no installation and no NVIDIA card needed.</span></p>
+<h3><span data-l="ca" lang="ca">Les idees que hi ha a sota</span><span data-l="es" lang="es">Las ideas que hay debajo</span><span data-l="en" lang="en">The ideas underneath</span></h3><div class="mate"><a href="concepts.html#textures"><span data-l="ca" lang="ca">Imatges com a dades</span><span data-l="es" lang="es">Imágenes como datos</span><span data-l="en" lang="en">Images as data</span></a></div>
+</div></section>
+<section id="inside"><div class="sec-head"><h2><span data-l="ca" lang="ca">Per dins</span><span data-l="es" lang="es">Por dentro</span><span data-l="en" lang="en">Inside</span></h2></div><div class="netbar" id="netbar"></div><div class="inside"><div class="net" id="net"></div><aside class="info" id="netinfo" aria-live="polite"></aside></div>
+<div style="margin-top:24px"><p class="esn"><span data-l="ca" lang="ca">Aquesta part és en castellà.</span><span data-l="es" lang="es"></span><span data-l="en" lang="en">This part is in Spanish.</span></p>
+<details class="fold "><summary>El recorrido de la señal <small>esquema en texto</small></summary><div class="in md"><pre class="code">in1 → photo ┬→ thumb (64 × 64) ······ tick mira si la foto ha cambiado y si está quieta
+            └ lectura única → engine, en un hilo: MODNet + limpieza de color
+                                   └→ cut (Script TOP) ┬→ premult → null_fx → cross1 → switch1 → out1
+                                                       └→ mask → null_mask → out2
+panel (Parameter Execute) → Cut Now
+modnet16.bin en el VFS del COMP · model_license (Text DAT)</pre>
+<ul><li><code>engine</code>: el modelo, el recorte, la limpieza de color, la memoria de fotos y el estado.</li><li><code>tick</code>: Execute DAT, una llamada por frame.</li><li><code>cross1</code> toma el tamaño del recorte, no el de <code>in1</code>: mientras se calcula la foto siguiente, la anterior no se estira.</li></ul></div></details>
+<details class="fold "><summary>Operador a operador <small>configuración clave</small></summary><div class="in md"><ul><li><code>thumb</code>: Resolution TOP a 64 × 64; se lee con <code>numpyArray(delayed=True)</code>, que va un frame por detrás. Por eso se sigue leyendo unos frames después del último cook.</li><li><code>cut</code>: Script TOP; solo copia el último resultado, en color sin premultiplicar. <code>premult</code> lo premultiplica.</li><li>El modelo se descomprime en el primer recorte y se queda en memoria.</li></ul>
+<p><code>engine.py</code></p>
+<pre class="code"># engine de cutoutFX: recorta la persona con MODNet (cv2.dnn, CPU) en un hilo que no toca nada de TouchDesigner.
+#   tick(comp)   cada frame (Execute DAT tick): vigila la foto por su miniatura y recoge el resultado
+#   cut(comp)    recorta ya lo que haya en in1 (botón Cut)
+#   draw(top)    cook del Script TOP cut: copia el último resultado (color sin fondo + alfa, sin premultiplicar)
+# El modelo va en el VFS del COMP (modnet16.bin, ver pack_model.py): no hay archivos ni procesos fuera.
+import hashlib, json, threading, zlib
+from collections import OrderedDict
+import cv2
+import numpy as np
+
+S = {}             # estado por COMP: aquí y no en el storage, que viaja en el .toe
+MODEL = {}         # bytes del modelo ya abierto y última red
+LOCK = threading.Lock()
+SETTLE = 6         # lecturas seguidas iguales de la miniatura para dar la foto por quieta
+MOVING = 90        # frames sin quedarse quieta para avisar
+KEEP = 8           # recortes guardados en memoria
+
+
+# ---- sin TouchDesigner ------------------------------------------------------
+def _unpack(b):
+	n = int.from_bytes(b[:4], &#x27;little&#x27;)
+	h = json.loads(bytes(b[4:4 + n]).decode())
+	d = zlib.decompress(bytes(b[4 + n:]))
+	count = sum(l for _, l in h[&#x27;reg&#x27;])
+	w = np.frombuffer(d, np.uint8, offset=h[&#x27;size&#x27;] - count).view(np.float16).astype(np.float32).view(np.uint8)
+	rest = np.frombuffer(d, np.uint8, count=h[&#x27;size&#x27;] - count)
+	out = np.empty(h[&#x27;size&#x27;], np.uint8)
+	p = q = r = 0
+	for a, l in h[&#x27;reg&#x27;]:
+		out[p:a] = rest[q:q + a - p]
+		q += a - p
+		out[a:a + l] = w[r:r + l]
+		r += l
+		p = a + l
+	out[p:] = rest[q:]
+	return out, h[&#x27;patch&#x27;]
+
+
+def _net(raw, h, w):
+	if MODEL.get(&#x27;size&#x27;) != (h, w):
+		if &#x27;buf&#x27; not in MODEL:
+			MODEL[&#x27;buf&#x27;], MODEL[&#x27;patch&#x27;] = _unpack(raw)
+		b = MODEL[&#x27;buf&#x27;]
+		for ax, kind, i in MODEL[&#x27;patch&#x27;]:
+			v = h if ax == &#x27;h&#x27; else w
+			if kind == &#x27;div32&#x27;:
+				b[i] = v // 32
+			else:
+				b[i], b[i + 1] = v &amp; 127 | 128, v &gt;&gt; 7
+		MODEL[&#x27;net&#x27;], MODEL[&#x27;size&#x27;] = cv2.dnn.readNetFromONNX(b), (h, w)
+	return MODEL[&#x27;net&#x27;]
+
+
+def net_size(w, h):
+	&quot;&quot;&quot;Lado corto a 512 sin pasar de 1024 en el largo; múltiplos de 32.&quot;&quot;&quot;
+	k = min(512.0 / min(w, h), 1024.0 / max(w, h))
+	return tuple(int(min(1024, max(128, round(v * k / 32.0) * 32))) for v in (w, h))
+
+
+def matte(raw, rgb):
+	h, w = rgb.shape[:2]
+	nw, nh = net_size(w, h)
+	x = cv2.resize(rgb, (nw, nh), interpolation=cv2.INTER_AREA).astype(np.float32) / 127.5 - 1.0
+	with LOCK:
+		net = _net(raw, nh, nw)
+		net.setInput(x.transpose(2, 0, 1)[None])
+		m = net.forward()[0, 0].copy()
+	return np.clip(cv2.resize(m, (w, h), interpolation=cv2.INTER_CUBIC), 0.0, 1.0)
+
+
+def clean(rgb, m):
+	&quot;&quot;&quot;Color de la persona sin el del fondo en los bordes (blur fusion, dos pasadas).&quot;&quot;&quot;
+	img = rgb.astype(np.float32) / 255.0
+	a = m[..., None]
+	F = B = img
+	big = max(8, int(round(min(m.shape) * 0.12)))
+	for k in (big, 6):
+		blur = lambda z: cv2.blur(z, (k, k)).reshape(z.shape)
+		ba = blur(a)
+		f = blur(F * a) / (ba + 1e-5)
+		B = blur(B * (1 - a)) / (1 - ba + 1e-5)
+		F = np.clip(f + a * (img - a * f - (1 - a) * B), 0, 1)
+	return F
+
+
+def process(raw, px):
+	&quot;&quot;&quot;px: RGBA uint8 con la primera fila arriba. Devuelve RGBA uint8 (sin premultiplicar) y cuánto cubre la persona.&quot;&quot;&quot;
+	al = px[..., 3:].astype(np.float32) / 255.0
+	rgb = px[..., :3]
+	if al.min() &lt; 1.0:      # TouchDesigner trae el color premultiplicado
+		rgb = np.clip(rgb / np.maximum(al, 1 / 255.0), 0, 255).astype(np.uint8)
+	m = matte(raw, rgb)
+	F = clean(rgb, m)
+	return np.dstack([F * 255.0, m[..., None] * al * 255.0]).round().astype(np.uint8), float(m.mean())
+
+
+def _work(job, raw, px):
+	try:
+		job[&#x27;out&#x27;], job[&#x27;cover&#x27;] = process(raw, px)
+	except Exception as e:
+		job[&#x27;error&#x27;] = &#x27;{}: {}&#x27;.format(type(e).__name__, str(e)[:160])
+	job[&#x27;done&#x27;] = True
+
+
+# ---- con TouchDesigner (hilo principal) --------------------------------------
+def state(comp):
+	return S.setdefault(comp.path, {&#x27;out&#x27;: None, &#x27;job&#x27;: None, &#x27;cache&#x27;: OrderedDict(), &#x27;thumb&#x27;: None, &#x27;same&#x27;: 0,
+		&#x27;moving&#x27;: 0, &#x27;cooks&#x27;: -1, &#x27;read&#x27;: 0, &#x27;done&#x27;: False, &#x27;force&#x27;: False})
+
+
+def status(comp, txt):
+	if comp.par.Status.eval() != txt:
+		comp.par.Status = txt
+
+
+def show(comp, s, out):
+	s[&#x27;out&#x27;] = out
+	comp.op(&#x27;cut&#x27;).cook(force=True)
+
+
+def cut(comp):
+	state(comp)[&#x27;force&#x27;] = True
+
+
+def _start(comp, s):
+	a = comp.op(&#x27;photo&#x27;).numpyArray(delayed=False)
+	if a is None:
+		return
+	s[&#x27;done&#x27;] = True
+	px = np.ascontiguousarray(a[::-1])
+	if px.dtype != np.uint8:
+		px = (np.clip(px, 0, 1) * 255.0).round().astype(np.uint8)
+	key = (px.shape, hashlib.blake2b(px, digest_size=16).digest())
+	hit = s[&#x27;cache&#x27;].get(key)
+	if hit is not None:
+		s[&#x27;cache&#x27;].move_to_end(key)
+		_finish(comp, s, *hit)
+		return
+	f = next((f for f in comp.vfs if f.name == &#x27;modnet16.bin&#x27;), None)
+	if f is None:
+		status(comp, &#x27;Error: model missing&#x27;)
+		return
+	job = {&#x27;key&#x27;: key, &#x27;done&#x27;: False}
+	s[&#x27;job&#x27;] = job
+	status(comp, &#x27;Cutting...&#x27;)
+	raw = None if &#x27;buf&#x27; in MODEL else bytes(f.byteArray)
+	threading.Thread(target=_work, args=(job, raw, px), daemon=True).start()
+
+
+def _finish(comp, s, out, cover):
+	show(comp, s, out)
+	status(comp, &#x27;Ready&#x27; if cover &gt; 0.003 else &#x27;No person found&#x27;)
+
+
+def tick(comp):
+	s = state(comp)
+	job = s[&#x27;job&#x27;]
+	if job is not None:
+		if not job[&#x27;done&#x27;]:
+			return
+		s[&#x27;job&#x27;] = None
+		if &#x27;error&#x27; in job:
+			status(comp, &#x27;Error: &#x27; + job[&#x27;error&#x27;])
+			print(comp.path, job[&#x27;error&#x27;])
+		else:
+			s[&#x27;cache&#x27;][job[&#x27;key&#x27;]] = (job[&#x27;out&#x27;], job[&#x27;cover&#x27;])
+			while len(s[&#x27;cache&#x27;]) &gt; KEEP:
+				s[&#x27;cache&#x27;].popitem(last=False)
+			_finish(comp, s, job[&#x27;out&#x27;], job[&#x27;cover&#x27;])
+	if not comp.inputConnectors[0].connections:
+		if s[&#x27;out&#x27;] is not None or s[&#x27;thumb&#x27;] is not None:
+			s.update(thumb=None, same=0, done=False)
+			show(comp, s, None)
+		s[&#x27;force&#x27;] = False
+		status(comp, &#x27;No input&#x27;)
+		return
+	if s[&#x27;force&#x27;]:
+		s[&#x27;force&#x27;] = False
+		_start(comp, s)
+		return
+	if not comp.par.Auto.eval():
+		if not s[&#x27;done&#x27;]:
+			status(comp, &#x27;Press Cut&#x27;)
+		return
+	t = comp.op(&#x27;thumb&#x27;)
+	t.cook()
+	if t.totalCooks != s[&#x27;cooks&#x27;]:
+		s[&#x27;cooks&#x27;], s[&#x27;read&#x27;] = t.totalCooks, SETTLE + 4      # la lectura va un frame por detrás: seguir unos cuantos
+	if s[&#x27;read&#x27;] &lt;= 0:
+		return
+	s[&#x27;read&#x27;] -= 1
+	a = t.numpyArray(delayed=True)
+	if a is None:
+		return
+	a = a[..., :4].astype(np.float32) / (255.0 if a.dtype == np.uint8 else 1.0)
+	b = s[&#x27;thumb&#x27;]
+	p = comp.op(&#x27;photo&#x27;)
+	size = (p.width, p.height)
+	if b is None or b.shape != a.shape or s.get(&#x27;size&#x27;) != size or np.abs(a - b).max() &gt; 0.02:
+		s.update(thumb=a.copy(), size=size, same=0, done=False, read=SETTLE + 4)
+		s[&#x27;moving&#x27;] += 1
+		if s[&#x27;moving&#x27;] &gt; MOVING:
+			status(comp, &#x27;Moving image: press Cut&#x27;)
+		return
+	s[&#x27;same&#x27;] += 1
+	if s[&#x27;same&#x27;] &gt;= SETTLE:
+		s[&#x27;moving&#x27;] = 0
+		if not s[&#x27;done&#x27;]:
+			_start(comp, s)
+
+
+def draw(top, comp):
+	out = state(comp)[&#x27;out&#x27;]
+	if out is None:
+		p = comp.op(&#x27;photo&#x27;)
+		out = np.zeros((max(p.height, 16), max(p.width, 16), 4), np.uint8)
+	top.copyNumpyArray(np.ascontiguousarray(out[::-1]))</pre>
+<p><code>build1_src.py</code></p>
+<pre class="code"># cutoutFX — build1: motor. Foto fija de una persona por in1 → la persona sobre fondo transparente.
+# Ejecutar DENTRO del COMP (Text DAT build1 → Run Script). Idempotente; conserva los valores del panel.
+# build1.py se monta con assemble.py (build1_src.py + engine.py). El modelo (modnet16.bin, en esta carpeta) se guarda en
+# el VFS del COMP y viaja en el .tox: si aún no está dentro, el build pide el archivo (o lo toma de MODEL_FILE).
+#
+#   in1 → photo ┬→ thumb (64 × 64: solo para saber si la foto ha cambiado)
+#               └ (lectura única) → engine, en un hilo → cut (Script TOP) → premult → null_fx → cross1 → switch1 → out1
+#                                                                        └→ mask → null_mask → out2
+comp = me.parent()
+VERSION = &#x27;0.1.0&#x27;
+MODEL_FILE = globals().get(&#x27;MODEL_FILE&#x27;, &#x27;&#x27;)
+
+ENGINE = &#x27;&#x27;&#x27;@@ENGINE@@&#x27;&#x27;&#x27;
+
+def setpar(o, name, val):
+	p = getattr(o.par, name, None)
+	if p is None:
+		print(&#x27;build1: AVISO, {} no tiene par {}&#x27;.format(o.name, name))
+		return
+	try:
+		p.val = val
+	except Exception as e:
+		print(&#x27;build1: AVISO, {}.{} = {!r}: {}&#x27;.format(o.name, name, val, e))
+
+def setexpr(o, name, expr):
+	p = getattr(o.par, name, None)
+	if p is None:
+		print(&#x27;build1: AVISO, {} no tiene par {}&#x27;.format(o.name, name))
+		return
+	p.expr = expr
+	p.mode = ParMode.EXPRESSION
+
+def make(optype, name, x, y):
+	o = comp.op(name)
+	if o is not None and o.OPType != optype.__name__:
+		o.destroy()
+		o = None
+	if o is None:
+		o = comp.create(optype, name)
+	o.nodeX, o.nodeY = x, y
+	return o
+
+def connect(dst, idx, src):
+	ic = dst.inputConnectors[idx]
+	if ic.connections and ic.connections[0].owner != src:
+		ic.disconnect()
+	if not ic.connections:
+		ic.connect(src)
+
+def dat(name, x, y, txt):
+	d = make(textDAT, name, x, y)
+	setpar(d, &#x27;language&#x27;, &#x27;python&#x27;)
+	d.text = txt
+	return d
+
+def page(name):
+	return next((x for x in comp.customPages if x.name == name), None) or comp.appendCustomPage(name)
+
+def par(name, create, default=None, **kw):
+	p = getattr(comp.par, name, None)
+	new = p is None
+	if new:
+		p = create()[0]
+	for k, v in kw.items():
+		setattr(p, k, v)
+	if default is not None:
+		p.default = default
+		if new:
+			p.val = default
+	return p
+
+# 1. Parámetros
+pg = page(&#x27;Cutout&#x27;)
+par(&#x27;Drywet&#x27;, lambda: pg.appendFloat(&#x27;Drywet&#x27;, label=&#x27;Dry/Wet&#x27;), 1.0, min=0, max=1, normMin=0, normMax=1, clampMin=True, clampMax=True)
+par(&#x27;Bypass&#x27;, lambda: pg.appendToggle(&#x27;Bypass&#x27;, label=&#x27;Bypass&#x27;), False)
+par(&#x27;Auto&#x27;, lambda: pg.appendToggle(&#x27;Auto&#x27;, label=&#x27;Cut on New Photo&#x27;), True, startSection=True)
+par(&#x27;Cut&#x27;, lambda: pg.appendPulse(&#x27;Cut&#x27;, label=&#x27;Cut Now&#x27;))
+par(&#x27;Status&#x27;, lambda: pg.appendStr(&#x27;Status&#x27;, label=&#x27;Status&#x27;), &#x27;&#x27;, readOnly=True)
+pg = page(&#x27;About&#x27;)
+for n, v in ((&#x27;Version&#x27;, VERSION), (&#x27;Module&#x27;, &#x27;cutoutFX · Módulo 76 · FX&#x27;), (&#x27;Docs&#x27;, &#x27;docs/modulos/cutoutFX_documentacion.md&#x27;),
+			 (&#x27;Model&#x27;, &#x27;MODNet (Ke et al.), Apache License 2.0, github.com/ZHKKKe/MODNet&#x27;)):
+	p = par(n, lambda: pg.appendStr(n, label=n), readOnly=False)
+	p.val = p.default = v
+	p.readOnly = True
+
+# 2. Modelo en el VFS
+if not any(f.name == &#x27;modnet16.bin&#x27; for f in comp.vfs):
+	path = MODEL_FILE or ui.chooseFile(load=True, fileTypes=[&#x27;bin&#x27;], title=&#x27;modnet16.bin&#x27;)
+	if path:
+		with open(str(path), &#x27;rb&#x27;) as fh:
+			comp.vfs.addByteArray(bytearray(fh.read()), &#x27;modnet16.bin&#x27;)
+
+# 3. Red
+i1 = make(inTOP, &#x27;in1&#x27;, 0, 0)
+i1.par.label = &#x27;Photo&#x27;
+ph = make(nullTOP, &#x27;photo&#x27;, 175, 0)
+connect(ph, 0, i1)
+th = make(resolutionTOP, &#x27;thumb&#x27;, 350, 150)
+connect(th, 0, ph)
+for n, v in ((&#x27;outputresolution&#x27;, &#x27;custom&#x27;), (&#x27;resolutionw&#x27;, 64), (&#x27;resolutionh&#x27;, 64), (&#x27;outputaspect&#x27;, &#x27;resolution&#x27;)):
+	setpar(th, n, v)
+
+dat(&#x27;engine&#x27;, 0, -300, ENGINE)
+ct = make(scriptTOP, &#x27;cut&#x27;, 350, 0)
+cb = dat(&#x27;cut_code&#x27;, 350, -300, &quot;def onCook(scriptOp):\n\tme.parent().op(&#x27;engine&#x27;).module.draw(scriptOp, me.parent())\n\treturn\n&quot;)
+setpar(ct, &#x27;callbacks&#x27;, &#x27;cut_code&#x27;)
+for d in list(ct.docked):
+	if d.name != &#x27;cut_code&#x27;:
+		d.destroy()
+
+PRE = &#x27;out vec4 fragColor;\nvoid main() {\n\tvec4 c = texture(sTD2DInputs[0], vUV.st);\n\tfragColor = TDOutputSwizzle(%s);\n}\n&#x27;
+def glsl(name, x, y, expr):
+	g = make(glslTOP, name, x, y)
+	connect(g, 0, ct)
+	c = make(textDAT, name + &#x27;_code&#x27;, x, y - 300)
+	setpar(c, &#x27;language&#x27;, &#x27;glsl&#x27;)
+	c.text = PRE % expr
+	setpar(g, &#x27;pixeldat&#x27;, c.name)
+	for d in list(g.docked):
+		if d.name != c.name:
+			d.destroy()
+	return g
+g = glsl(&#x27;premult&#x27;, 525, 0, &#x27;vec4(c.rgb * c.a, c.a)&#x27;)
+m = glsl(&#x27;mask&#x27;, 525, -150, &#x27;vec4(vec3(c.a), 1.0)&#x27;)
+nf = make(nullTOP, &#x27;null_fx&#x27;, 700, 0)
+connect(nf, 0, g)
+nm = make(nullTOP, &#x27;null_mask&#x27;, 700, -150)
+connect(nm, 0, m)
+cr = make(crossTOP, &#x27;cross1&#x27;, 875, 0)
+connect(cr, 0, ph)
+connect(cr, 1, nf)
+setexpr(cr, &#x27;cross&#x27;, &#x27;parent().par.Drywet&#x27;)
+# La salida toma el tamaño del recorte: mientras se calcula la foto siguiente, la anterior no se estira
+setpar(cr, &#x27;outputresolution&#x27;, &#x27;custom&#x27;)
+setexpr(cr, &#x27;resolutionw&#x27;, &quot;op(&#x27;cut&#x27;).width&quot;)
+setexpr(cr, &#x27;resolutionh&#x27;, &quot;op(&#x27;cut&#x27;).height&quot;)
+setpar(cr, &#x27;outputaspect&#x27;, &#x27;resolution&#x27;)
+sw = make(switchTOP, &#x27;switch1&#x27;, 1050, 0)
+connect(sw, 0, cr)
+connect(sw, 1, ph)
+setexpr(sw, &#x27;index&#x27;, &#x27;int(parent().par.Bypass)&#x27;)
+for n, src, x, y, lab in ((&#x27;out1&#x27;, sw, 1225, 0, &#x27;Image&#x27;), (&#x27;out2&#x27;, nm, 1225, -150, &#x27;Mask&#x27;)):
+	o = make(outTOP, n, x, y)
+	connect(o, 0, src)
+	o.par.label = lab
+
+# 4. Vigilancia y botón
+tk = make(executeDAT, &#x27;tick&#x27;, 0, -150)
+tk.text = &#x27;&#x27;&#x27;def onStart():
+	return
+def onCreate():
+	return
+def onExit():
+	return
+def onFrameStart(frame):
+	me.parent().op(&#x27;engine&#x27;).module.tick(me.parent())
+	return
+def onFrameEnd(frame):
+	return
+def onPlayStateChange(state):
+	return
+def onDeviceChange():
+	return
+def onProjectPreSave():
+	return
+def onProjectPostSave():
+	return
+&#x27;&#x27;&#x27;
+setpar(tk, &#x27;framestart&#x27;, True)
+setpar(tk, &#x27;active&#x27;, True)
+pe = make(parameterexecuteDAT, &#x27;panel&#x27;, 175, -150)
+pe.text = &#x27;&#x27;&#x27;def onValueChange(par, prev):
+	return
+def onPulse(par):
+	me.parent().op(&#x27;engine&#x27;).module.cut(me.parent())
+	return
+def onExpressionChange(par, val, prev):
+	return
+def onExportChange(par, val, prev):
+	return
+def onEnableChange(par, val, prev):
+	return
+def onModeChange(par, val, prev):
+	return
+&#x27;&#x27;&#x27;
+for n, v in ((&#x27;op&#x27;, &#x27;..&#x27;), (&#x27;pars&#x27;, &#x27;Cut&#x27;), (&#x27;valuechange&#x27;, False), (&#x27;onpulse&#x27;, True), (&#x27;custom&#x27;, True), (&#x27;builtin&#x27;, False), (&#x27;active&#x27;, True)):
+	setpar(pe, n, v)
+comp.par.opviewer = &#x27;./out1&#x27;
+comp.viewer = True
+comp.showCustomOnly = True
+print(&#x27;build1: hecho, modelo en el VFS:&#x27;, [(f.name, f.size) for f in comp.vfs])</pre>
+<p><code>pack_model.py</code></p>
+<pre class="code">&quot;&quot;&quot;Prepara modnet16.bin, el modelo que cutoutFX lleva dentro (VFS). Con el Python de TouchDesigner:
+   python.exe pack_model.py &lt;modnet.onnx original&gt; &lt;carpeta con onnxruntime&gt;
+1. onnxruntime fija la entrada a 672x512 y pliega las formas dinámicas (sin eso cv2.dnn no lo carga: falla un Concat).
+2. Los pesos pasan a float16 (la mitad de peso); el módulo los devuelve a float32 al cargar.
+3. Guarda dónde van alto y ancho en el archivo: el módulo cambia esos bytes para cualquier tamaño múltiplo de 32.&quot;&quot;&quot;
+import sys, os, json, zlib, tempfile
+sys.path.insert(0, sys.argv[2])
+import numpy as np, onnxruntime as ort
+
+def fixed(h, w):
+	o = ort.SessionOptions(); o.graph_optimization_level = ort.GraphOptimizationLevel.ORT_ENABLE_BASIC
+	o.log_severity_level = 3
+	for d, v in ((&#x27;batch_size&#x27;, 1), (&#x27;height&#x27;, h), (&#x27;width&#x27;, w)): o.add_free_dimension_override_by_name(d, v)
+	p = os.path.join(tempfile.gettempdir(), f&#x27;cutout_{os.getpid()}.onnx&#x27;); o.optimized_model_filepath = p
+	ort.InferenceSession(sys.argv[1], o, providers=[&#x27;CPUExecutionProvider&#x27;])
+	b = open(p, &#x27;rb&#x27;).read(); os.remove(p); return b
+
+def fields(b, i, end):
+	def vi(i):
+		v = s = 0
+		while True:
+			c = b[i]; i += 1; v |= (c &amp; 127) &lt;&lt; s; s += 7
+			if c &lt; 128: return v, i
+	while i &lt; end:
+		t, i = vi(i); n, k = t &gt;&gt; 3, t &amp; 7
+		if k == 0: v, i = vi(i); yield n, v, i, i
+		elif k == 2: l, i = vi(i); yield n, None, i, i + l; i += l
+		elif k == 5: yield n, None, i, i + 4; i += 4
+		else: yield n, None, i, i + 8; i += 8
+
+base = fixed(672, 512); H = fixed(704, 512); W = fixed(672, 544)
+assert len(base) == len(H) == len(W)
+dif = lambda x: np.flatnonzero(np.frombuffer(base, np.uint8) != np.frombuffer(x, np.uint8)).tolist()
+pat = []
+for ax, idx, v in ((&#x27;h&#x27;, dif(H), 672), (&#x27;w&#x27;, dif(W), 512)):
+	for i in idx:
+		if base[i] == v // 32: pat.append([ax, &#x27;div32&#x27;, i])                       # int64 (alto o ancho / 32), byte bajo
+		elif base[i] == (v &amp; 127 | 128) and base[i + 1] == v &gt;&gt; 7: pat.append([ax, &#x27;varint&#x27;, i])   # dimensión en 2 bytes
+		else: assert base[i] == v &gt;&gt; 7, i
+reg = []   # pesos float32 en raw_data: ModelProto.graph(7).initializer(5).{data_type(2)=1, raw_data(9)}
+for n, _, a, z in fields(base, 0, len(base)):
+	if n != 7: continue
+	for n2, _, a2, z2 in fields(base, a, z):
+		if n2 != 5: continue
+		f = list(fields(base, a2, z2))
+		if any(x[0] == 2 and x[1] == 1 for x in f):
+			reg += [[x[2], x[3] - x[2]] for x in f if x[0] == 9 and x[3] - x[2] &gt;= 256]
+rest, w16, p = [], [], 0
+for a, n in reg:
+	rest.append(base[p:a]); w16.append(np.frombuffer(base[a:a + n], np.float32).astype(np.float16)); p = a + n
+rest.append(base[p:])
+w16 = np.concatenate(w16); assert np.isfinite(w16).all()
+blob = zlib.compress(b&#x27;&#x27;.join(rest) + w16.tobytes(), 9)
+head = json.dumps({&#x27;size&#x27;: len(base), &#x27;reg&#x27;: reg, &#x27;patch&#x27;: pat}).encode()
+out = os.path.join(os.path.dirname(os.path.abspath(__file__)), &#x27;modnet16.bin&#x27;)
+open(out, &#x27;wb&#x27;).write(len(head).to_bytes(4, &#x27;little&#x27;) + head + blob)
+print(out, os.path.getsize(out) // 1000, &#x27;KB;&#x27;, len(reg), &#x27;pesos;&#x27;, pat)</pre>
+<p><code>build1.py</code> es <code>build1_src.py</code> con <code>engine.py</code> dentro (<code>assemble.py</code>). <code>build2.py</code> pone la versión, los defaults y la licencia del modelo. <code>modnet16.bin</code> no está en el repositorio: va en el VFS del <code>.tox</code>, y <code>pack_model.py</code> lo rehace desde el <code>modnet.onnx</code> original.</p></div></details>
+</div>
+</section>
+<section id="workshop"><div class="sec-head"><h2><span data-l="ca" lang="ca">Taller</span><span data-l="es" lang="es">Taller</span><span data-l="en" lang="en">Workshop</span></h2></div><div class="stackv">
+<h3><span data-l="ca" lang="ca">El codi</span><span data-l="es" lang="es">El código</span><span data-l="en" lang="en">The code</span></h3><div><details class="fold src" id="src-tick"><summary><code>tick</code> <small>python · 20 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python">def onStart():
+	return
+def onCreate():
+	return
+def onExit():
+	return
+def onFrameStart(frame):
+	me.parent().op(&#x27;engine&#x27;).module.tick(me.parent())
+	return
+def onFrameEnd(frame):
+	return
+def onPlayStateChange(state):
+	return
+def onDeviceChange():
+	return
+def onProjectPreSave():
+	return
+def onProjectPostSave():
+	return
+</pre></details><details class="fold src" id="src-panel"><summary><code>panel</code> <small>python · 14 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python">def onValueChange(par, prev):
+	return
+def onPulse(par):
+	me.parent().op(&#x27;engine&#x27;).module.cut(me.parent())
+	return
+def onExpressionChange(par, val, prev):
+	return
+def onExportChange(par, val, prev):
+	return
+def onEnableChange(par, val, prev):
+	return
+def onModeChange(par, val, prev):
+	return
+</pre></details><details class="fold src" id="src-engine"><summary><code>engine</code> <small>python · 218 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python"># engine de cutoutFX: recorta la persona con MODNet (cv2.dnn, CPU) en un hilo que no toca nada de TouchDesigner.
+#   tick(comp)   cada frame (Execute DAT tick): vigila la foto por su miniatura y recoge el resultado
+#   cut(comp)    recorta ya lo que haya en in1 (botón Cut)
+#   draw(top)    cook del Script TOP cut: copia el último resultado (color sin fondo + alfa, sin premultiplicar)
+# El modelo va en el VFS del COMP (modnet16.bin, ver pack_model.py): no hay archivos ni procesos fuera.
+import hashlib, json, threading, zlib
+from collections import OrderedDict
+import cv2
+import numpy as np
+
+S = {}             # estado por COMP: aquí y no en el storage, que viaja en el .toe
+MODEL = {}         # bytes del modelo ya abierto y última red
+LOCK = threading.Lock()
+SETTLE = 6         # lecturas seguidas iguales de la miniatura para dar la foto por quieta
+MOVING = 90        # frames sin quedarse quieta para avisar
+KEEP = 8           # recortes guardados en memoria
+
+
+# ---- sin TouchDesigner ------------------------------------------------------
+def _unpack(b):
+	n = int.from_bytes(b[:4], &#x27;little&#x27;)
+	h = json.loads(bytes(b[4:4 + n]).decode())
+	d = zlib.decompress(bytes(b[4 + n:]))
+	count = sum(l for _, l in h[&#x27;reg&#x27;])
+	w = np.frombuffer(d, np.uint8, offset=h[&#x27;size&#x27;] - count).view(np.float16).astype(np.float32).view(np.uint8)
+	rest = np.frombuffer(d, np.uint8, count=h[&#x27;size&#x27;] - count)
+	out = np.empty(h[&#x27;size&#x27;], np.uint8)
+	p = q = r = 0
+	for a, l in h[&#x27;reg&#x27;]:
+		out[p:a] = rest[q:q + a - p]
+		q += a - p
+		out[a:a + l] = w[r:r + l]
+		r += l
+		p = a + l
+	out[p:] = rest[q:]
+	return out, h[&#x27;patch&#x27;]
+
+
+def _net(raw, h, w):
+	if MODEL.get(&#x27;size&#x27;) != (h, w):
+		if &#x27;buf&#x27; not in MODEL:
+			MODEL[&#x27;buf&#x27;], MODEL[&#x27;patch&#x27;] = _unpack(raw)
+		b = MODEL[&#x27;buf&#x27;]
+		for ax, kind, i in MODEL[&#x27;patch&#x27;]:
+			v = h if ax == &#x27;h&#x27; else w
+			if kind == &#x27;div32&#x27;:
+				b[i] = v // 32
+			else:
+				b[i], b[i + 1] = v &amp; 127 | 128, v &gt;&gt; 7
+		MODEL[&#x27;net&#x27;], MODEL[&#x27;size&#x27;] = cv2.dnn.readNetFromONNX(b), (h, w)
+	return MODEL[&#x27;net&#x27;]
+
+
+def net_size(w, h):
+	&quot;&quot;&quot;Lado corto a 512 sin pasar de 1024 en el largo; múltiplos de 32.&quot;&quot;&quot;
+	k = min(512.0 / min(w, h), 1024.0 / max(w, h))
+	return tuple(int(min(1024, max(128, round(v * k / 32.0) * 32))) for v in (w, h))
+
+
+def matte(raw, rgb):
+	h, w = rgb.shape[:2]
+	nw, nh = net_size(w, h)
+	x = cv2.resize(rgb, (nw, nh), interpolation=cv2.INTER_AREA).astype(np.float32) / 127.5 - 1.0
+	with LOCK:
+		net = _net(raw, nh, nw)
+		net.setInput(x.transpose(2, 0, 1)[None])
+		m = net.forward()[0, 0].copy()
+	return np.clip(cv2.resize(m, (w, h), interpolation=cv2.INTER_CUBIC), 0.0, 1.0)
+
+
+def clean(rgb, m):
+	&quot;&quot;&quot;Color de la persona sin el del fondo en los bordes (blur fusion, dos pasadas).&quot;&quot;&quot;
+	img = rgb.astype(np.float32) / 255.0
+	a = m[..., None]
+	F = B = img
+	big = max(8, int(round(min(m.shape) * 0.12)))
+	for k in (big, 6):
+		blur = lambda z: cv2.blur(z, (k, k)).reshape(z.shape)
+		ba = blur(a)
+		f = blur(F * a) / (ba + 1e-5)
+		B = blur(B * (1 - a)) / (1 - ba + 1e-5)
+		F = np.clip(f + a * (img - a * f - (1 - a) * B), 0, 1)
+	return F
+
+
+def process(raw, px):
+	&quot;&quot;&quot;px: RGBA uint8 con la primera fila arriba. Devuelve RGBA uint8 (sin premultiplicar) y cuánto cubre la persona.&quot;&quot;&quot;
+	al = px[..., 3:].astype(np.float32) / 255.0
+	rgb = px[..., :3]
+	if al.min() &lt; 1.0:      # TouchDesigner trae el color premultiplicado
+		rgb = np.clip(rgb / np.maximum(al, 1 / 255.0), 0, 255).astype(np.uint8)
+	m = matte(raw, rgb)
+	F = clean(rgb, m)
+	return np.dstack([F * 255.0, m[..., None] * al * 255.0]).round().astype(np.uint8), float(m.mean())
+
+
+def _work(job, raw, px):
+	try:
+		job[&#x27;out&#x27;], job[&#x27;cover&#x27;] = process(raw, px)
+	except Exception as e:
+		job[&#x27;error&#x27;] = &#x27;{}: {}&#x27;.format(type(e).__name__, str(e)[:160])
+	job[&#x27;done&#x27;] = True
+
+
+# ---- con TouchDesigner (hilo principal) --------------------------------------
+def state(comp):
+	return S.setdefault(comp.path, {&#x27;out&#x27;: None, &#x27;job&#x27;: None, &#x27;cache&#x27;: OrderedDict(), &#x27;thumb&#x27;: None, &#x27;same&#x27;: 0,
+		&#x27;moving&#x27;: 0, &#x27;cooks&#x27;: -1, &#x27;read&#x27;: 0, &#x27;done&#x27;: False, &#x27;force&#x27;: False})
+
+
+def status(comp, txt):
+	if comp.par.Status.eval() != txt:
+		comp.par.Status = txt
+
+
+def show(comp, s, out):
+	s[&#x27;out&#x27;] = out
+	comp.op(&#x27;cut&#x27;).cook(force=True)
+
+
+def cut(comp):
+	state(comp)[&#x27;force&#x27;] = True
+
+
+def _start(comp, s):
+	a = comp.op(&#x27;photo&#x27;).numpyArray(delayed=False)
+	if a is None:
+		return
+	s[&#x27;done&#x27;] = True
+	px = np.ascontiguousarray(a[::-1])
+	if px.dtype != np.uint8:
+		px = (np.clip(px, 0, 1) * 255.0).round().astype(np.uint8)
+	key = (px.shape, hashlib.blake2b(px, digest_size=16).digest())
+	hit = s[&#x27;cache&#x27;].get(key)
+	if hit is not None:
+		s[&#x27;cache&#x27;].move_to_end(key)
+		_finish(comp, s, *hit)
+		return
+	f = next((f for f in comp.vfs if f.name == &#x27;modnet16.bin&#x27;), None)
+	if f is None:
+		status(comp, &#x27;Error: model missing&#x27;)
+		return
+	job = {&#x27;key&#x27;: key, &#x27;done&#x27;: False}
+	s[&#x27;job&#x27;] = job
+	status(comp, &#x27;Cutting...&#x27;)
+	raw = None if &#x27;buf&#x27; in MODEL else bytes(f.byteArray)
+	threading.Thread(target=_work, args=(job, raw, px), daemon=True).start()
+
+
+def _finish(comp, s, out, cover):
+	show(comp, s, out)
+	status(comp, &#x27;Ready&#x27; if cover &gt; 0.003 else &#x27;No person found&#x27;)
+
+
+def tick(comp):
+	s = state(comp)
+	job = s[&#x27;job&#x27;]
+	if job is not None:
+		if not job[&#x27;done&#x27;]:
+			return
+		s[&#x27;job&#x27;] = None
+		if &#x27;error&#x27; in job:
+			status(comp, &#x27;Error: &#x27; + job[&#x27;error&#x27;])
+			print(comp.path, job[&#x27;error&#x27;])
+		else:
+			s[&#x27;cache&#x27;][job[&#x27;key&#x27;]] = (job[&#x27;out&#x27;], job[&#x27;cover&#x27;])
+			while len(s[&#x27;cache&#x27;]) &gt; KEEP:
+				s[&#x27;cache&#x27;].popitem(last=False)
+			_finish(comp, s, job[&#x27;out&#x27;], job[&#x27;cover&#x27;])
+	if not comp.inputConnectors[0].connections:
+		if s[&#x27;out&#x27;] is not None or s[&#x27;thumb&#x27;] is not None:
+			s.update(thumb=None, same=0, done=False)
+			show(comp, s, None)
+		s[&#x27;force&#x27;] = False
+		status(comp, &#x27;No input&#x27;)
+		return
+	if s[&#x27;force&#x27;]:
+		s[&#x27;force&#x27;] = False
+		_start(comp, s)
+		return
+	if not comp.par.Auto.eval():
+		if not s[&#x27;done&#x27;]:
+			status(comp, &#x27;Press Cut&#x27;)
+		return
+	t = comp.op(&#x27;thumb&#x27;)
+	t.cook()
+	if t.totalCooks != s[&#x27;cooks&#x27;]:
+		s[&#x27;cooks&#x27;], s[&#x27;read&#x27;] = t.totalCooks, SETTLE + 4      # la lectura va un frame por detrás: seguir unos cuantos
+	if s[&#x27;read&#x27;] &lt;= 0:
+		return
+	s[&#x27;read&#x27;] -= 1
+	a = t.numpyArray(delayed=True)
+	if a is None:
+		return
+	a = a[..., :4].astype(np.float32) / (255.0 if a.dtype == np.uint8 else 1.0)
+	b = s[&#x27;thumb&#x27;]
+	p = comp.op(&#x27;photo&#x27;)
+	size = (p.width, p.height)
+	if b is None or b.shape != a.shape or s.get(&#x27;size&#x27;) != size or np.abs(a - b).max() &gt; 0.02:
+		s.update(thumb=a.copy(), size=size, same=0, done=False, read=SETTLE + 4)
+		s[&#x27;moving&#x27;] += 1
+		if s[&#x27;moving&#x27;] &gt; MOVING:
+			status(comp, &#x27;Moving image: press Cut&#x27;)
+		return
+	s[&#x27;same&#x27;] += 1
+	if s[&#x27;same&#x27;] &gt;= SETTLE:
+		s[&#x27;moving&#x27;] = 0
+		if not s[&#x27;done&#x27;]:
+			_start(comp, s)
+
+
+def draw(top, comp):
+	out = state(comp)[&#x27;out&#x27;]
+	if out is None:
+		p = comp.op(&#x27;photo&#x27;)
+		out = np.zeros((max(p.height, 16), max(p.width, 16), 4), np.uint8)
+	top.copyNumpyArray(np.ascontiguousarray(out[::-1]))
+</pre></details><details class="fold src" id="src-cut_code"><summary><code>cut_code</code> <small>python · 4 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="python">def onCook(scriptOp):
+	me.parent().op(&#x27;engine&#x27;).module.draw(scriptOp, me.parent())
+	return
+</pre></details><details class="fold src" id="src-mask_code"><summary><code>mask_code</code> <small>glsl · 6 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="glsl">out vec4 fragColor;
+void main() {
+	vec4 c = texture(sTD2DInputs[0], vUV.st);
+	fragColor = TDOutputSwizzle(vec4(vec3(c.a), 1.0));
+}
+</pre></details><details class="fold src" id="src-premult_code"><summary><code>premult_code</code> <small>glsl · 6 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="glsl">out vec4 fragColor;
+void main() {
+	vec4 c = texture(sTD2DInputs[0], vUV.st);
+	fragColor = TDOutputSwizzle(vec4(c.rgb * c.a, c.a));
+}
+</pre></details><details class="fold src" id="src-model_license"><summary><code>model_license</code> <small>text · 207 <span data-l="ca" lang="ca">línies</span><span data-l="es" lang="es">líneas</span><span data-l="en" lang="en">lines</span></small></summary><pre class="code" data-lang="text">MODNet (Zhanghan Ke, Jiayu Sun, Kaican Li, Qiong Yan, Rynson W.H. Lau) - https://github.com/ZHKKKe/MODNet
+Licensed under the Apache License, Version 2.0 (full text below).
+Changes in cutoutFX: ONNX graph with a fixed input size, shapes folded, weights stored as float16 (modnet16.bin, in the VFS).
+The CC BY 4.0 license of this module does not cover the model.
+
+                                 Apache License
+                           Version 2.0, January 2004
+                        http://www.apache.org/licenses/
+
+   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
+
+   1. Definitions.
+
+      &quot;License&quot; shall mean the terms and conditions for use, reproduction,
+      and distribution as defined by Sections 1 through 9 of this document.
+
+      &quot;Licensor&quot; shall mean the copyright owner or entity authorized by
+      the copyright owner that is granting the License.
+
+      &quot;Legal Entity&quot; shall mean the union of the acting entity and all
+      other entities that control, are controlled by, or are under common
+      control with that entity. For the purposes of this definition,
+      &quot;control&quot; means (i) the power, direct or indirect, to cause the
+      direction or management of such entity, whether by contract or
+      otherwise, or (ii) ownership of fifty percent (50%) or more of the
+      outstanding shares, or (iii) beneficial ownership of such entity.
+
+      &quot;You&quot; (or &quot;Your&quot;) shall mean an individual or Legal Entity
+      exercising permissions granted by this License.
+
+      &quot;Source&quot; form shall mean the preferred form for making modifications,
+      including but not limited to software source code, documentation
+      source, and configuration files.
+
+      &quot;Object&quot; form shall mean any form resulting from mechanical
+      transformation or translation of a Source form, including but
+      not limited to compiled object code, generated documentation,
+      and conversions to other media types.
+
+      &quot;Work&quot; shall mean the work of authorship, whether in Source or
+      Object form, made available under the License, as indicated by a
+      copyright notice that is included in or attached to the work
+      (an example is provided in the Appendix below).
+
+      &quot;Derivative Works&quot; shall mean any work, whether in Source or Object
+      form, that is based on (or derived from) the Work and for which the
+      editorial revisions, annotations, elaborations, or other modifications
+      represent, as a whole, an original work of authorship. For the purposes
+      of this License, Derivative Works shall not include works that remain
+      separable from, or merely link (or bind by name) to the interfaces of,
+      the Work and Derivative Works thereof.
+
+      &quot;Contribution&quot; shall mean any work of authorship, including
+      the original version of the Work and any modifications or additions
+      to that Work or Derivative Works thereof, that is intentionally
+      submitted to Licensor for inclusion in the Work by the copyright owner
+      or by an individual or Legal Entity authorized to submit on behalf of
+      the copyright owner. For the purposes of this definition, &quot;submitted&quot;
+      means any form of electronic, verbal, or written communication sent
+      to the Licensor or its representatives, including but not limited to
+      communication on electronic mailing lists, source code control systems,
+      and issue tracking systems that are managed by, or on behalf of, the
+      Licensor for the purpose of discussing and improving the Work, but
+      excluding communication that is conspicuously marked or otherwise
+      designated in writing by the copyright owner as &quot;Not a Contribution.&quot;
+
+      &quot;Contributor&quot; shall mean Licensor and any individual or Legal Entity
+      on behalf of whom a Contribution has been received by Licensor and
+      subsequently incorporated within the Work.
+
+   2. Grant of Copyright License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      copyright license to reproduce, prepare Derivative Works of,
+      publicly display, publicly perform, sublicense, and distribute the
+      Work and such Derivative Works in Source or Object form.
+
+   3. Grant of Patent License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      (except as stated in this section) patent license to make, have made,
+      use, offer to sell, sell, import, and otherwise transfer the Work,
+      where such license applies only to those patent claims licensable
+      by such Contributor that are necessarily infringed by their
+      Contribution(s) alone or by combination of their Contribution(s)
+      with the Work to which such Contribution(s) was submitted. If You
+      institute patent litigation against any entity (including a
+      cross-claim or counterclaim in a lawsuit) alleging that the Work
+      or a Contribution incorporated within the Work constitutes direct
+      or contributory patent infringement, then any patent licenses
+      granted to You under this License for that Work shall terminate
+      as of the date such litigation is filed.
+
+   4. Redistribution. You may reproduce and distribute copies of the
+      Work or Derivative Works thereof in any medium, with or without
+      modifications, and in Source or Object form, provided that You
+      meet the following conditions:
+
+      (a) You must give any other recipients of the Work or
+          Derivative Works a copy of this License; and
+
+      (b) You must cause any modified files to carry prominent notices
+          stating that You changed the files; and
+
+      (c) You must retain, in the Source form of any Derivative Works
+          that You distribute, all copyright, patent, trademark, and
+          attribution notices from the Source form of the Work,
+          excluding those notices that do not pertain to any part of
+          the Derivative Works; and
+
+      (d) If the Work includes a &quot;NOTICE&quot; text file as part of its
+          distribution, then any Derivative Works that You distribute must
+          include a readable copy of the attribution notices contained
+          within such NOTICE file, excluding those notices that do not
+          pertain to any part of the Derivative Works, in at least one
+          of the following places: within a NOTICE text file distributed
+          as part of the Derivative Works; within the Source form or
+          documentation, if provided along with the Derivative Works; or,
+          within a display generated by the Derivative Works, if and
+          wherever such third-party notices normally appear. The contents
+          of the NOTICE file are for informational purposes only and
+          do not modify the License. You may add Your own attribution
+          notices within Derivative Works that You distribute, alongside
+          or as an addendum to the NOTICE text from the Work, provided
+          that such additional attribution notices cannot be construed
+          as modifying the License.
+
+      You may add Your own copyright statement to Your modifications and
+      may provide additional or different license terms and conditions
+      for use, reproduction, or distribution of Your modifications, or
+      for any such Derivative Works as a whole, provided Your use,
+      reproduction, and distribution of the Work otherwise complies with
+      the conditions stated in this License.
+
+   5. Submission of Contributions. Unless You explicitly state otherwise,
+      any Contribution intentionally submitted for inclusion in the Work
+      by You to the Licensor shall be under the terms and conditions of
+      this License, without any additional terms or conditions.
+      Notwithstanding the above, nothing herein shall supersede or modify
+      the terms of any separate license agreement you may have executed
+      with Licensor regarding such Contributions.
+
+   6. Trademarks. This License does not grant permission to use the trade
+      names, trademarks, service marks, or product names of the Licensor,
+      except as required for reasonable and customary use in describing the
+      origin of the Work and reproducing the content of the NOTICE file.
+
+   7. Disclaimer of Warranty. Unless required by applicable law or
+      agreed to in writing, Licensor provides the Work (and each
+      Contributor provides its Contributions) on an &quot;AS IS&quot; BASIS,
+      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
+      implied, including, without limitation, any warranties or conditions
+      of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A
+      PARTICULAR PURPOSE. You are solely responsible for determining the
+      appropriateness of using or redistributing the Work and assume any
+      risks associated with Your exercise of permissions under this License.
+
+   8. Limitation of Liability. In no event and under no legal theory,
+      whether in tort (including negligence), contract, or otherwise,
+      unless required by applicable law (such as deliberate and grossly
+      negligent acts) or agreed to in writing, shall any Contributor be
+      liable to You for damages, including any direct, indirect, special,
+      incidental, or consequential damages of any character arising as a
+      result of this License or out of the use or inability to use the
+      Work (including but not limited to damages for loss of goodwill,
+      work stoppage, computer failure or malfunction, or any and all
+      other commercial damages or losses), even if such Contributor
+      has been advised of the possibility of such damages.
+
+   9. Accepting Warranty or Additional Liability. While redistributing
+      the Work or Derivative Works thereof, You may choose to offer,
+      and charge a fee for, acceptance of support, warranty, indemnity,
+      or other liability obligations and/or rights consistent with this
+      License. However, in accepting such obligations, You may act only
+      on Your own behalf and on Your sole responsibility, not on behalf
+      of any other Contributor, and only if You agree to indemnify,
+      defend, and hold each Contributor harmless for any liability
+      incurred by, or claims asserted against, such Contributor by reason
+      of your accepting any such warranty or additional liability.
+
+   END OF TERMS AND CONDITIONS
+
+   APPENDIX: How to apply the Apache License to your work.
+
+      To apply the Apache License to your work, attach the following
+      boilerplate notice, with the fields enclosed by brackets &quot;[]&quot;
+      replaced with your own identifying information. (Don&#x27;t include
+      the brackets!)  The text should be enclosed in the appropriate
+      comment syntax for the file format. We also recommend that a
+      file or class name and description of purpose be included on the
+      same &quot;printed page&quot; as the copyright notice for easier
+      identification within third-party archives.
+
+   Copyright [yyyy] [name of copyright owner]
+
+   Licensed under the Apache License, Version 2.0 (the &quot;License&quot;);
+   you may not use this file except in compliance with the License.
+   You may obtain a copy of the License at
+
+       http://www.apache.org/licenses/LICENSE-2.0
+
+   Unless required by applicable law or agreed to in writing, software
+   distributed under the License is distributed on an &quot;AS IS&quot; BASIS,
+   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   See the License for the specific language governing permissions and
+   limitations under the License.
+</pre></details></div>
+<div><p class="esn"><span data-l="ca" lang="ca">Aquesta part és en castellà.</span><span data-l="es" lang="es"></span><span data-l="en" lang="en">This part is in Spanish.</span></p>
+<details class="fold "><summary>Decisiones de diseño</summary><div class="in md"><ul><li><b>MODNet y no BiRefNet.</b> Comparados con 22 retratos del autor. BiRefNet arregla casi todos los fallos, pero pesa 490 MB y tarda 11–18 s por foto en una RTX 3060 portátil (33–57 s en CPU). El autor eligió solo el modo rápido.</li><li><b>Sin NVIDIA Background TOP.</b> Pide RTX y está pensado para webcam; en la prueba dio máscaras vacías o rotas, aunque solo se probó con cooks forzados y no es concluyente.</li><li><b>Dentro del <code>.tox</code>, con <code>cv2.dnn</code>.</b> Se evita la carpeta y el proceso aparte de faceTrackGEN.</li><li><b>Un hilo, no un proceso.</b> El trabajo es de OpenCV y numpy, que sueltan el intérprete.</li><li><b>Limpieza de color siempre activa.</b> Sin ella, el fondo tiñe las puntas del pelo.</li><li><b>Memoria de 8 fotos</b> en RAM; no se escribe nada en disco.</li></ul></div></details>
+<details class="fold "><summary>Lo que falló y cómo se arregló</summary><div class="in md"><div class="table-wrap"><table><thead><tr><th>Síntoma</th><th>Causa</th><th>Solución</th></tr></thead><tbody><tr><td><code>cv2.dnn</code> no carga MODNet: falla un Concat</td><td>El <code>.onnx</code> calcula tamaños al vuelo</td><td>Fijar la entrada y plegar las formas con onnxruntime</td></tr><tr><td><code>cv2.dnn</code> falla en un Mul al cambiar de tamaño</td><td>Faltaba escribir el ancho en las formas anotadas del archivo</td><td>Comparar con un tamaño que cambie los dos bytes de cada dimensión</td></tr><tr><td><code>Status</code> vacío y no recorta</td><td><code>cookCount</code> no existe en los TOP</td><td><code>totalCooks</code></td></tr></tbody></table></div></div></details>
+<details class="fold "><summary>Cuánto cuesta</summary><div class="in md"><p>Medido en TouchDesigner con las 22 fotos (392–1200 px de ancho, salida hasta 1280 px), CPU de un portátil.</p>
+<div class="table-wrap"><table><thead><tr><th>Qué</th><th>Medido</th></tr></thead><tbody><tr><td>De cambiar la foto a verla recortada</td><td>0,6–1,4 s</td></tr><tr><td>Frame medio, calculando y sin calcular</td><td>22 ms y 22 ms</td></tr><tr><td>Frame más largo calculando</td><td>145 ms, suelto</td></tr><tr><td>Frame más largo al cambiar de foto</td><td>268 ms (incluye cargar el JPG y guardar la captura de la prueba)</td></tr><tr><td><code>tick</code> en reposo</td><td>0,04 ms de CPU</td></tr><tr><td>Foto de 12 Mpx (fuera de TD)</td><td>4,3 s</td></tr></tbody></table></div></div></details>
+</div>
+</div></section>
+<div class="pn"><a class="r-fx" href="gridmaskFX.html">← gridmaskFX</a><a class="r-fx" href="shapemaskFX.html">shapemaskFX →</a></div></div></div></div>
+<script type="application/json" id="mod-data">{"name":"cutoutFX","ver":"1.0.0","pages":[{"page":"Cutout","pars":[{"n":"Drywet","l":"Dry/Wet","s":"Float","t":"Drywet","d":1.0,"r":[0.0,1.0]},{"n":"Bypass","l":"Bypass","s":"Toggle","t":"Bypass","d":false},{"n":"Auto","l":"Cut on New Photo","s":"Toggle","t":"Auto","sec":1,"d":true},{"n":"Cut","l":"Cut Now","s":"Pulse","t":"Cut"},{"n":"Status","l":"Status","s":"Str","t":"Status","ro":1,"d":""}]},{"page":"About","pars":[{"n":"Version","l":"Version","s":"Str","t":"Version","ro":1,"d":"1.0.0"},{"n":"Module","l":"Module","s":"Str","t":"Module","ro":1,"d":"cutoutFX · Módulo 76 · FX"},{"n":"Docs","l":"Docs","s":"Str","t":"Docs","ro":1,"d":"docs/modulos/cutoutFX_documentacion.md"},{"n":"Model","l":"Model","s":"Str","t":"Model","ro":1,"d":"MODNet (Ke et al.), Apache License 2.0, github.com/ZHKKKe/MODNet"},{"n":"Author","l":"Author","s":"Str","t":"Author","ro":1,"sec":1,"d":"l1vmet3s.av"},{"n":"License","l":"License","s":"Str","t":"License","ro":1,"d":"CC BY 4.0 · Creative Commons Attribution 4.0 International"},{"n":"Attribution","l":"Attribution","s":"Str","t":"Attribution","ro":1,"d":"cutoutFX 1.0.0 by l1vmet3s.av, CC BY 4.0"},{"n":"Licenseurl","l":"License URL","s":"Str","t":"Licenseurl","ro":1,"d":"https://creativecommons.org/licenses/by/4.0/"}]}],"net":[{"n":"cut","ty":"scriptTOP","f":"TOP","x":350,"y":0,"w":130,"h":90,"rf":["cut_code"]},{"n":"in1","ty":"inTOP","f":"TOP","x":0,"y":0,"w":130,"h":90},{"n":"mask","ty":"glslTOP","f":"TOP","x":525,"y":-150,"w":130,"h":90,"i":["cut"],"rf":["mask_code"]},{"n":"out1","ty":"outTOP","f":"TOP","x":1225,"y":0,"w":130,"h":90,"i":["switch1"]},{"n":"out2","ty":"outTOP","f":"TOP","x":1225,"y":-150,"w":130,"h":90,"i":["null_mask"]},{"n":"tick","ty":"executeDAT","f":"DAT","x":0,"y":-150,"w":130,"h":90,"e":[["fromop","parent()"]]},{"n":"panel","ty":"parameterexecuteDAT","f":"DAT","x":175,"y":-150,"w":130,"h":90,"e":[["fromop","parent()"]],"rf":[".."]},{"n":"photo","ty":"nullTOP","f":"TOP","x":175,"y":0,"w":130,"h":90,"i":["in1"]},{"n":"thumb","ty":"resolutionTOP","f":"TOP","x":350,"y":150,"w":130,"h":90,"i":["photo"]},{"n":"cross1","ty":"crossTOP","f":"TOP","x":875,"y":0,"w":130,"h":90,"i":["photo","null_fx"],"e":[["cross","parent().par.Drywet"],["resolutionw","op('cut').width"],["resolutionh","op('cut').height"]]},{"n":"engine","ty":"textDAT","f":"DAT","x":0,"y":-300,"w":130,"h":90},{"n":"null_fx","ty":"nullTOP","f":"TOP","x":700,"y":0,"w":130,"h":90,"i":["premult"]},{"n":"premult","ty":"glslTOP","f":"TOP","x":525,"y":0,"w":130,"h":90,"i":["cut"],"rf":["premult_code"]},{"n":"switch1","ty":"switchTOP","f":"TOP","x":1050,"y":0,"w":130,"h":90,"i":["cross1","photo"],"e":[["index","int(parent().par.Bypass)"]]},{"n":"cut_code","ty":"textDAT","f":"DAT","x":350,"y":-300,"w":130,"h":90},{"n":"mask_code","ty":"textDAT","f":"DAT","x":525,"y":-450,"w":130,"h":90},{"n":"null_mask","ty":"nullTOP","f":"TOP","x":700,"y":-150,"w":130,"h":90,"i":["mask"]},{"n":"premult_code","ty":"textDAT","f":"DAT","x":525,"y":-300,"w":130,"h":90},{"n":"model_license","ty":"textDAT","f":"DAT","x":175,"y":-450,"w":130,"h":90}],"notes":{"Drywet":"Mezcla entre la foto original y el recorte [0 – 1]","Bypass":"La foto tal cual","Auto":"Recorta solo cada vez que cambia la foto","Cut":"Recorta ahora lo que se ve, también con vídeo o con el automático apagado","Status":"Qué está haciendo (solo lectura)","Version":"Versión del módulo","Module":"Nombre original del módulo","Docs":"Solo lectura","Author":"Firma","License":"Puedes usarlo, cambiarlo y compartirlo citando a l1vmet3s.av","Attribution":"Texto para citar","Licenseurl":"La licencia entera"},"types":{"crossTOP":["Fos entre dues imatges: el Dry/Wet.","Fundido entre dos imágenes: el Dry/Wet.","Crossfades two images: the Dry/Wet."],"executeDAT":["Executa Python al començament o al final de cada frame, o en carregar.","Ejecuta Python al principio o al final de cada frame, o al cargar.","Runs Python at the start or end of each frame, or on load."],"glslTOP":["Un shader: un petit programa que s'executa per a cada píxel a la GPU.","Un shader: un pequeño programa que se ejecuta para cada píxel en la GPU.","A shader: a small program run for every pixel on the GPU."],"inTOP":["Entrada d'imatge del mòdul.","Entrada de imagen del módulo.","The module's image input."],"nullTOP":["No fa res: el punt net d'on llegeixen els altres.","No hace nada: el punto limpio de donde leen los demás.","Does nothing: the clean point others read from."],"outTOP":["Sortida d'imatge del mòdul.","Salida de imagen del módulo.","The module's image output."],"parameterexecuteDAT":["Executa Python quan canvia un paràmetre del panell.","Ejecuta Python cuando cambia un parámetro del panel.","Runs Python when a panel parameter changes."],"resolutionTOP":["Canvia la mida de la imatge.","Cambia el tamaño de la imagen.","Changes the image size."],"scriptTOP":["Una imatge calculada amb numpy: gairebé sempre dades.","Una imagen calculada con numpy: casi siempre datos.","An image computed with numpy: nearly always data."],"switchTOP":["Tria una imatge. La que no es tria no es calcula.","Elige una imagen. La que no se elige no se calcula.","Picks an image. The one not picked isn't computed."],"textDAT":["Text: codi Python, un shader o una nota.","Texto: código Python, un shader o una nota.","Text: Python code, a shader or a note."]}}</script>
+</main>
+<div class="wrap"><footer><span>l1vmet3s.av · <a href="https://www.instagram.com/l1vmet3s.av">Instagram</a> · <a href="https://github.com/l1vmet3s/touchdesigner">GitHub</a></span><span class="cc"><b>CC BY 4.0</b> <span data-l="ca" lang="ca"><a href="https://creativecommons.org/licenses/by/4.0/deed.ca">Creative Commons Reconeixement 4.0</a></span><span data-l="es" lang="es"><a href="https://creativecommons.org/licenses/by/4.0/deed.es">Creative Commons Reconocimiento 4.0</a></span><span data-l="en" lang="en"><a href="https://creativecommons.org/licenses/by/4.0/deed.en">Creative Commons Attribution 4.0</a></span></span></footer></div>
+<script src="docs.js"></script>
+</body>
+</html>
