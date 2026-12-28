@@ -505,6 +505,30 @@
    }
   },
   {
+   "name": "fillGEN",
+   "cat": "GEN",
+   "version": "1.1.0",
+   "file": "tox/GEN/fillGEN.tox",
+   "size": 100430,
+   "sha256": "26550936080e935b369cdd0d22807e5b32f1f0bbc523d8eec9c6f7d5888421a3",
+   "what": {
+    "ca": "Omple una lletra, una paraula o una figura amb peces que es mouen: discos apilats que recorren el traç, línies, símbols, cel·les o imatges, fins a quatre farciments alhora.",
+    "es": "Rellena una letra, una palabra o una figura con piezas que se mueven: discos apilados que recorren el trazo, líneas, símbolos, celdas o imágenes, hasta cuatro rellenos a la vez.",
+    "en": "Fills a letter, a word or a figure with moving pieces: stacked discs that travel along the stroke, lines, symbols, cells or images, up to four fills at once."
+   },
+   "date": "2026-12-28",
+   "news": {
+    "ca": "Mòdul nou. Li dones una lletra, una paraula, una figura o la teva imatge i l'omple amb fins a quatre capes de símbols, línies, cel·les o imatges. Les peces poden trepitjar-se, sortir de la forma i recórrer-ne el traç, a tempo o amb l'àudio.",
+    "es": "Módulo nuevo. Le das una letra, una palabra, una figura o tu imagen y la rellena con hasta cuatro capas de símbolos, líneas, celdas o imágenes. Las piezas pueden pisarse, salirse de la forma y recorrer su trazo, a tempo o con el audio.",
+    "en": "New module. Give it a letter, a word, a figure or your own image and it fills it with up to four layers of symbols, lines, cells or images. The pieces can overlap, spill out of the shape and travel along its stroke, in tempo or with audio."
+   },
+   "note": {
+    "ca": "Si la forma canvia a cada fotograma, les peces que en segueixen el contorn o l'eix s'actualitzen a salts.",
+    "es": "Si la forma cambia en cada fotograma, las piezas que siguen su contorno o su eje se actualizan a saltos.",
+    "en": "If the shape changes on every frame, pieces that follow its outline or centre line update in jumps."
+   }
+  },
+  {
    "name": "garlandGEN",
    "cat": "GEN",
    "version": "1.2.0",
